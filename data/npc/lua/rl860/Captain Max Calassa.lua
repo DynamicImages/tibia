@@ -1,7 +1,7 @@
 -- Captain Max - ported from otservme/global860 (TFS 0.4) to RevScript (TFS 1.8)
 -- Original script: data/npc/scripts/Captain Max Calassa.lua
 
-local npcType = Game.createNpcType("Captain Max")
+local npcType = Game.createNpcType("Captain Max Calassa")
 npcType:outfit({lookType = 134, lookHead = 95, lookBody = 10, lookLegs = 56, lookFeet = 77, lookAddons = 0})
 npcType:health(100)
 npcType:maxHealth(100)
@@ -10,7 +10,7 @@ npcType:walkSpeed(100)
 npcType:spawnRadius(3)
 npcType:defaultBehavior()
 
-local handler = NpcsHandler("Captain Max")
+local handler = NpcsHandler("Captain Max Calassa")
 handler:setGreetKeywords({"hi", "hello"})
 handler:setFarewellKeywords({"bye", "farewell"})
 handler:setFarewellResponse({"Good bye."})

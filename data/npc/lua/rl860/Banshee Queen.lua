@@ -1,7 +1,7 @@
 -- The Queen of the Banshee - ported from otservme/global860 (TFS 0.4) to RevScript (TFS 1.8)
 -- Original script: bansheequeen.lua
 
-local npcType = Game.createNpcType("The Queen of the Banshee")
+local npcType = Game.createNpcType("Banshee Queen")
 npcType:outfit({lookType = 78, lookHead = 0, lookBody = 0, lookLegs = 0, lookFeet = 0, lookAddons = 0})
 npcType:health(100)
 npcType:maxHealth(100)
@@ -10,7 +10,7 @@ npcType:walkSpeed(100)
 npcType:spawnRadius(3)
 npcType:defaultBehavior()
 
-local handler = NpcsHandler("The Queen of the Banshee")
+local handler = NpcsHandler("Banshee Queen")
 handler:setGreetKeywords({"hi", "hello"})
 handler:setFarewellKeywords({"bye", "farewell"})
 handler:setFarewellResponse({"We will meet again."})

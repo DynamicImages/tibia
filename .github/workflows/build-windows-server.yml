@@ -35,8 +35,8 @@ jobs:
       - name: Cross-compile Lua 5.5.0 for mingw
         run: |
           set -euo pipefail
-          LUA_VERSION="5.5.0"
-          LUA_SHA256="57ccc32bbbd005cab75bcc52444052535af691789dba2b9016d5c50640d68b3d"
+          LUA_VERSION="5.4.6"
+          LUA_SHA256="7d5ea1b9cb6aa0b59ca3dde1c6adcb57ef83a1ba8e5432c0ecd06bf439b3ad88"
           WORK="$GITHUB_WORKSPACE/lua-mingw"
           mkdir -p "$WORK"
           cd "$WORK"

@@ -637,7 +637,7 @@ elseif(WASM)
 			-sALLOW_MEMORY_GROWTH=1
 			--preload-file=../otclientrc.lua@otclientrc.lua --preload-file=../init.lua@init.lua
 			--preload-file=../data@data --preload-file=../mods@mods --preload-file=../modules@modules
-			--shell-file=../browser/shell.html --use-preload-cache")
+			--shell-file=${CMAKE_SOURCE_DIR}/browser/shell.html --use-preload-cache")
 	set_target_properties(${PROJECT_NAME} PROPERTIES
   	LINK_FLAGS ${linkflags})
 	set(CMAKE_EXECUTABLE_SUFFIX ".html")

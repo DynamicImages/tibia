@@ -35,8 +35,8 @@ jobs:
       - name: Cross-compile Lua 5.5.0 for mingw
         run: |
           set -euo pipefail
-          LUA_VERSION="5.4.6"
-          LUA_SHA256="7d5ea1b9cb6aa0b59ca3dde1c6adcb57ef83a1ba8e5432c0ecd06bf439b3ad88"
+          LUA_VERSION="5.5.0"
+          LUA_SHA256="57ccc32bbbd005cab75bcc52444052535af691789dba2b9016d5c50640d68b3d"
           WORK="$GITHUB_WORKSPACE/lua-mingw"
           mkdir -p "$WORK"
           cd "$WORK"
@@ -44,6 +44,10 @@ jobs:
           printf '%s  %s\n' "$LUA_SHA256" "lua-${LUA_VERSION}.tar.gz" | sha256sum -c -
           tar -xzf "lua-${LUA_VERSION}.tar.gz"
           cd "lua-${LUA_VERSION}"
+          # Apply Mateuzkl's Lua 5.5.0 patches (incl. write-barrier GC fix)
+          for p in vs2015-impl-c99.patch fix-ios-system.patch uwp-no-popen.diff lua-5.5.0-write-barrier.patch; do
+            patch -p1 < "$GITHUB_WORKSPACE/engine/tools/lua-patches/$p"
+          done
           make mingw \
             CC=x86_64-w64-mingw32-gcc \
             AR="x86_64-w64-mingw32-ar rcu" \

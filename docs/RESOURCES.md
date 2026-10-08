@@ -62,3 +62,12 @@ pipeline/
 ### Reference
 - **Tibia Fandom Wiki:** https://tibia.fandom.com/ (quest data, NPC dialogue, item stats)
 - **Research report (local):** `~/workspace/research_notes/tibia-otserver-launch-research-20261006-2040/report.md`
+
+### Automation & Data (Jared's finds 2026-10-08)
+- **tibiawiki-sql:** https://github.com/Galarzaa90/tibiawiki-sql — Structured TibiaWiki as SQL. USE FOR: Quest/NPC scraper (no HTML parsing needed).
+- **otbm-render:** https://github.com/edceds/otbm-render — Render .otbm maps to images. USE FOR: Map verification (visual diff).
+- **tibia-map-data:** https://github.com/tibiamaps/tibia-map-data — Community map data. USE FOR: Quest coordinates, spawn verification.
+- **open-tibia-library:** https://github.com/gesior/open-tibia-library — Gesior's OT library. USE FOR: Reference implementations.
+- **tibia-hook:** https://github.com/supergillis/tibia-hook — Client memory hook. USE FOR: Research (not for production — bot territory).
+- **Interactive-map:** https://github.com/Open-Games-Community/Interactive-map — Web-based Tibia map. USE FOR: Reference for our web map.
+- **otg-br/global-11x:** https://github.com/otg-br/global-11x — OTG datapack for 11.x. USE FOR: Item mapping reference (we use their 8.6).

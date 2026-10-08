@@ -63,28 +63,48 @@ pipeline/
 - **Tibia Fandom Wiki:** https://tibia.fandom.com/ (quest data, NPC dialogue, item stats)
 - **Research report (local):** `~/workspace/research_notes/tibia-otserver-launch-research-20261006-2040/report.md`
 
-### Automation & Data (Jared's finds 2026-10-08, verified by reading)
-- **tibiawiki-sql:** https://github.com/Galarzaa90/tibiawiki-sql — SQLite DB generated from TibiaWiki API (inspired by Tibialyzer). USE FOR: Quest/NPC/item structured data — no HTML scraping.
-- **otbm-render:** https://github.com/edceds/otbm-render — Browser-based .otbm renderer (pixi.js). Reads .otbm + .dat/.spr/.otb, renders in browser. USE FOR: Visual map inspection (not automated).
-- **tibia-map-data:** https://github.com/tibiamaps/tibia-map-data — "Fully explored Tibia maps in human-readable format." USE FOR: Reference data.
-- **tibia_mcp:** https://github.com/miltonhit/tibia_mcp — "Give your AI access to the entire TibiaWiki database" (MCP server). USE FOR: AI integration research.
-- **PyTibia:** https://github.com/antedeguemon/PyTibia — Python bot for official Tibia 10.10 client (uses wmctrl/xdotool/X11). NOT USEFUL for OT server — wrong client, bot territory.
-- **tibia-hook:** https://github.com/supergillis/tibia-hook — Client memory hook. NOT FOR PRODUCTION — research only.
-- **otg-br/global-11x:** https://github.com/otg-br/global-11x — OTG datapack for 11.x. USE FOR: Item mapping reference.
+---
 
-### Map Tools & Data (Jared's finds 2026-10-08, batch 2, verified by reading)
-- **TibiaMapConverter:** https://github.com/TibiaDev/TibiaMapConverter — Converts maps between ServerID and ClientID (based on OTLand tool). USE FOR: Our map version converter — directly relevant.
-- **tibia-map-converter:** https://github.com/mcbisken/tibia-map-converter — Alternative map converter. USE FOR: Compare approaches.
-- **tibia_monster_loot_item_id:** https://github.com/gacerioni/tibia_monster_loot_item_id — "CLI and API to Tibia Items and Monsters." USE FOR: Loot table verification.
-- **canary-sprite-pack:** https://github.com/opentibiabr/canary-sprite-pack — Sprite pack for Canary. USE FOR: 15.x world later.
+## Complete Repo Index (All Verified by Reading, 2026-10-08)
 
-### Browser Clients & Tools (verified by reading)
-- **ts-client:** https://github.com/klatoszewski/ts-client — "An open source alternative Tibia client for modern browsers." Native TypeScript, NOT WASM. USE FOR: Reference for browser client architecture, or alternative to Emscripten approach.
-- **open-tibia-library:** https://github.com/gesior/open-tibia-library — TypeScript library to manipulate OT files (OTB, DAT, SPR, OTBM). USE FOR: Building our AIO tool (items/spells/maps editor).
-- **Interactive-map:** https://github.com/Open-Games-Community/Interactive-map — Interactive map for Tibia servers (has real_map.html). USE FOR: Web map reference.
-- **s2ward/tibia:** https://github.com/s2ward/tibia — "Advanced NPC transcript and library database." Contains `data/npcs/npc_transcript_database.json` + `npc_metadata.json`. USE FOR: NPC dialogue generation — this is the transcript source.
+### Map Conversion & Tools
+- **TibiaDev/TibiaMapConverter** — Converts .otbm item IDs between items.otb tables (e.g., 0.4/classic 8.60 → TFS 1.8/8.60) by anchoring on shared ClientID. USE FOR: Our version converter.
+- **mcbisken/tibia-map-converter** — "Convert a Tibia .otbm map's item IDs between items.otb tables by anchoring on shared clientID. Standalone GUI tool." (Python) — Alternative converter with GUI.
+- **V0RT4C/ot-otbm** — "Library that can read/write tibia .OTBM files." USE FOR: Building custom map tools.
+- **edceds/otbm-render** — Browser .otbm renderer (pixi.js). Reads .otbm + .dat/.spr/.otb, renders in browser. USE FOR: Visual map inspection, no-backend demos.
 
-### Testing & Automation Notes (Jared's corrections 2026-10-08)
-- **Bot automation IS useful for testing.** The PyTibia approach (automated client control) can be adapted for OUR server testing — build a bot that drives the OTClient through quests automatically. The technique is valid, even if PyTibia itself targets the official client.
-- **otbm-render IS useful for visualization.** As an AI, I can use it to SEE maps in the browser for verification. Also useful for browser-based game demos (real map + sprites, no backend).
-- **AIO Tool vision:** Combine open-tibia-library (file manipulation) + otbm-render (visualization) + our automation → single tool for items, spells, maps, monsters. AI features can be integrated (e.g., "generate quest from description").
+### Map Data
+- **tibiamaps/tibia-map-data** — "Fully explored Tibia maps in human-readable format."
+- **tibiamaps/tibia-historical-map-data** — "Historical Tibia maps, explored or edited using official references only." USE FOR: Comparing versions (8.6 vs 7.4 vs 15.x).
+- **tibiamaps/tibia-minimap-png** — "Helper to generate PNGs compatible with Tibia 11's minimap."
+- **tibiamaps/tibia-map-grammar** — Binary .map file grammar (for Hexinator/Synalyze). Old format, not .otbm.
+- **tibiamaps/tibia-count-walkable-tiles** — "Calculate walkable tiles from Tibia 11 pathfinding PNGs." USE FOR: Map validation.
+
+### Wiki Data & APIs
+- **Galarzaa90/tibiawiki-sql** — SQLite DB from TibiaWiki API (inspired by Tibialyzer). USE FOR: Structured quest/NPC/item data.
+- **giubatt/tibia-graphql-api** — GraphQL API wrapping tibiawiki-sql. USE FOR: If we prefer GraphQL over direct SQL.
+- **miltonhit/tibia_mcp** — "Give your AI access to the entire TibiaWiki database" (MCP server). USE FOR: AI integration.
+- **s2ward/tibia** — "Advanced NPC transcript and library database." Has `data/npcs/npc_transcript_database.json`. USE FOR: NPC dialogue generation.
+
+### Monster & Item Tools
+- **Coldensjo/MONx** — "A monster editor for OpenTibia servers. Open a workspace, pick a monster, edit, save. Supports the most popular engines." (TypeScript) USE FOR: Monster editing — part of the AIO tool vision.
+- **gacerioni/tibia_monster_loot_item_id** — "CLI and API to Tibia Items and Monsters." USE FOR: Loot table verification.
+
+### Client Reversing & Protocol
+- **supergillis/tibia-hook** — "Shared library injected into Tibia process. Can intercept and fake packets from client and server." USE FOR: Protocol reversing/understanding, NOT botting. Valuable for documenting the 8.6 wire protocol.
+- **umago/tibiadevel** — "Reads the Tibia process memory at runtime." (Python) USE FOR: Memory structure research.
+
+### Browser Clients
+- **klatoszewski/ts-client** — "An open source alternative Tibia client for modern browsers." Native TypeScript. USE FOR: Evaluate as alternative to WASM/Emscripten approach.
+- **Open-Games-Community/Interactive-map** — Interactive map with real_map.html. USE FOR: Web map UI reference.
+
+### Libraries
+- **gesior/open-tibia-library** — TypeScript library for OT files (OTB, DAT, SPR, OTBM). USE FOR: Building AIO tool.
+- **antedeguemon/PyTibia** — Python bot for official Tibia 10.10 (X11 automation). NOT for OT server — but the automation *technique* informs our test bot design.
+
+### Datapacks
+- **otg-br/global-11x** — "OTG, a serious project that aims to provide a stable and good global base." (Lua, 17 stars) — OTG's 11.x datapack. Same org as our 8.6 items.
+- **opentibiabr/canary-sprite-pack** — Sprite pack for Canary. USE FOR: 15.x world later.
+
+### Other
+- **Zawodowiec1532/OTSL** — "OTS based on real Tibia by Leon Zawodowiec. (8.6)" (C++) — Another 8.6 server, reference.

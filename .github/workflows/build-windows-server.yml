@@ -51,7 +51,12 @@ jobs:
             RANLIB=i686-w64-mingw32-ranlib \
             MYCFLAGS="-D_WIN32_WINNT=0x0601" \
             -j"$(nproc)"
-          make install INSTALL_TOP="$WORK/install"
+          # Lua's 'make install' is broken for mingw (looks for 'lua' not 'lua.exe')
+          # Manually install instead:
+          mkdir -p "$WORK/install/bin" "$WORK/install/include" "$WORK/install/lib"
+          cp src/lua.exe src/luac.exe "$WORK/install/bin/"
+          cp src/*.h "$WORK/install/include/"
+          cp src/liblua.a "$WORK/install/lib/"
 
       - name: Configure (CMake, mingw i686)
         run: |

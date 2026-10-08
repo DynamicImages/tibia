@@ -1,10 +1,10 @@
-# MinGW-w64 x86_64 toolchain for cross-compiling TFS to Windows 32-bit.
+# MinGW-w64 x86_64 toolchain for cross-compiling TFS to Windows 64-bit.
 # Targets Windows 7+ via _WIN32_WINNT=0x0601.
 # Used as VCPKG_CHAINLOAD_TOOLCHAIN_FILE so vcpkg's own toolchain picks up
 # the cross compiler (vcpkg calls include() on this file).
 
 set(CMAKE_SYSTEM_NAME Windows)
-set(CMAKE_SYSTEM_PROCESSOR X86)
+set(CMAKE_SYSTEM_PROCESSOR x86_64)
 
 set(CMAKE_C_COMPILER x86_64-w64-mingw32-gcc)
 set(CMAKE_CXX_COMPILER x86_64-w64-mingw32-g++)

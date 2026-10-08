@@ -132,3 +132,28 @@ The browser-based map editor should use approach #1 or #2:
 - File ops: open-tibia-library (TypeScript) for OTB/DAT/SPR manipulation
 
 This gives us a browser-based map editor without fighting wxWidgets.
+
+---
+
+## OTLand Threads & Tools (Jared's finds 2026-10-08, batch 3)
+
+### Item ID Conversion (CRITICAL for AST pipeline)
+- **Canary→TFS items.xml:** https://otland.net/threads/items-xml-converted-from-canary-to-tfs-up-to-13-40.289880/ — Nottinghster converted Canary's items.xml to TFS format (3.3MB, up to 13.40). This is the ID mapping we need for the AST downgrade. Download the `sorted_items.xml` attachment.
+
+### Map Editors
+- **MIOS Map Editor:** https://otland.net/threads/mios-map-editor-a-modern-collaborative-shader-powered-successor-to-rme.304943/ — Modern, collaborative, shader-powered RME successor.
+- **MME (repo):** https://github.com/Mioshiru/MME — "Mio's Map Editor" (C++). The MIOS editor source.
+- **OTClientV8 Offline Map Explorer:** https://otland.net/threads/tool-otclientv8-offline-map-explorer-browse-your-otbm-maps-without-a-server.302893/ — Browse OTBM maps without a server. USE FOR: Map verification without running TFS.
+
+### Client DLL
+- **Tibia 8.60 Extended Client DLL:** https://otland.net/threads/release-c-tibia-8-60-extended-client-dll-full-open-source-32-bit-alpha-extended-sprites-modern-dat-in-game-market-limit-removals.305562/ — Full open source, 32-bit alpha. Extended sprites, modern .DAT, in-game market, limit removals. USE FOR: Understanding client extensions.
+
+### Spell Tools
+- **Mateuzkl/Spell-Creator-v1.0:** https://github.com/Mateuzkl/Spell-Creator-v1.0 — Mateuzkl's spell creator (C++). "Could be converted for browser" (Jared). USE FOR: Basis for browser-based spell editor.
+
+### Packet Tools
+- **Tibia 11/12 Packet Sniffer:** https://otland.net/threads/tibia-11-12-packet-sniffer-rl-ot.265799/ — Sniff packets from real Tibia or OT. USE FOR: Protocol reversing.
+- **rwxsu/tibianic-dll:** https://github.com/rwxsu/tibianic-dll — Tibia DLL (likely packet/hooks). USE FOR: Research.
+
+### Data Extraction
+- **CipSoft files monster DB spawn extractor:** https://otland.net/threads/cipsoft-files-monster-db-spawn-extractor.271437/ — Extract monster DB and spawns from CipSoft files. USE FOR: Getting real spawn data.

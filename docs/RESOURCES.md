@@ -63,27 +63,17 @@ pipeline/
 - **Tibia Fandom Wiki:** https://tibia.fandom.com/ (quest data, NPC dialogue, item stats)
 - **Research report (local):** `~/workspace/research_notes/tibia-otserver-launch-research-20261006-2040/report.md`
 
-### Automation & Data (Jared's finds 2026-10-08)
-- **tibiawiki-sql:** https://github.com/Galarzaa90/tibiawiki-sql — Structured TibiaWiki as SQL. USE FOR: Quest/NPC scraper (no HTML parsing needed).
-- **otbm-render:** https://github.com/edceds/otbm-render — Render .otbm maps to images. USE FOR: Map verification (visual diff).
-- **tibia-map-data:** https://github.com/tibiamaps/tibia-map-data — Community map data. USE FOR: Quest coordinates, spawn verification.
-- **open-tibia-library:** https://github.com/gesior/open-tibia-library — Gesior's OT library. USE FOR: Reference implementations.
-- **tibia-hook:** https://github.com/supergillis/tibia-hook — Client memory hook. USE FOR: Research (not for production — bot territory).
-- **Interactive-map:** https://github.com/Open-Games-Community/Interactive-map — Web-based Tibia map. USE FOR: Reference for our web map.
-- **otg-br/global-11x:** https://github.com/otg-br/global-11x — OTG datapack for 11.x. USE FOR: Item mapping reference (we use their 8.6).
+### Automation & Data (Jared's finds 2026-10-08, verified by reading)
+- **tibiawiki-sql:** https://github.com/Galarzaa90/tibiawiki-sql — SQLite DB generated from TibiaWiki API (inspired by Tibialyzer). USE FOR: Quest/NPC/item structured data — no HTML scraping.
+- **otbm-render:** https://github.com/edceds/otbm-render — Browser-based .otbm renderer (pixi.js). Reads .otbm + .dat/.spr/.otb, renders in browser. USE FOR: Visual map inspection (not automated).
+- **tibia-map-data:** https://github.com/tibiamaps/tibia-map-data — "Fully explored Tibia maps in human-readable format." USE FOR: Reference data.
+- **tibia_mcp:** https://github.com/miltonhit/tibia_mcp — "Give your AI access to the entire TibiaWiki database" (MCP server). USE FOR: AI integration research.
+- **PyTibia:** https://github.com/antedeguemon/PyTibia — Python bot for official Tibia 10.10 client (uses wmctrl/xdotool/X11). NOT USEFUL for OT server — wrong client, bot territory.
+- **tibia-hook:** https://github.com/supergillis/tibia-hook — Client memory hook. NOT FOR PRODUCTION — research only.
+- **otg-br/global-11x:** https://github.com/otg-br/global-11x — OTG datapack for 11.x. USE FOR: Item mapping reference.
 
-### Map Tools & Data (Jared's finds 2026-10-08, batch 2)
-- **TibiaMapConverter:** https://github.com/TibiaDev/TibiaMapConverter — USE FOR: Map version conversion pipeline.
-- **tibia-map-converter:** https://github.com/mcbisken/tibia-map-converter — Alternative converter.
-- **PyTibia:** https://github.com/antedeguemon/PyTibia — Python Tibia library. USE FOR: Scripting, automation.
-- **tibia_monster_loot_item_id:** https://github.com/gacerioni/tibia_monster_loot_item_id — Monster loot → item ID mapping. USE FOR: Verifying loot tables.
-- **tibia-minimap-png:** https://github.com/tibiamaps/tibia-minimap-png — Minimap images. USE FOR: Visual reference.
-- **tibia-map-grammar:** https://github.com/tibiamaps/tibia-map-grammar — Map file parser grammar. USE FOR: Building custom map tools.
-- **tibia-historical-map-data:** https://github.com/tibiamaps/tibia-historical-map-data — Historical maps. USE FOR: Version comparison.
-- **tibia-count-walkable-tiles:** https://github.com/tibiamaps/tibia-count-walkable-tiles — Walkable tile counter. USE FOR: Map validation.
-- **ot-otbm:** https://github.com/V0RT4C/ot-otbm — OTBM handling. USE FOR: Reference.
-- **tibiadevel:** https://github.com/umago/tibiadevel — Tibia dev tools. USE FOR: Reference.
-- **tibia_mcp:** https://github.com/miltonhit/tibia_mcp — Tibia MCP server. USE FOR: AI integration research.
-- **tibia-graphql-api:** https://github.com/giubatt/tibia-graphql-api — GraphQL API. USE FOR: Alternative to tibiawiki-sql if needed.
-- **OTSL:** https://github.com/Zawodowiec1532/OTSL — Open Tibia Server List. USE FOR: Toplist integration reference.
+### Map Tools & Data (Jared's finds 2026-10-08, batch 2, verified by reading)
+- **TibiaMapConverter:** https://github.com/TibiaDev/TibiaMapConverter — Converts maps between ServerID and ClientID (based on OTLand tool). USE FOR: Our map version converter — directly relevant.
+- **tibia-map-converter:** https://github.com/mcbisken/tibia-map-converter — Alternative map converter. USE FOR: Compare approaches.
+- **tibia_monster_loot_item_id:** https://github.com/gacerioni/tibia_monster_loot_item_id — "CLI and API to Tibia Items and Monsters." USE FOR: Loot table verification.
 - **canary-sprite-pack:** https://github.com/opentibiabr/canary-sprite-pack — Sprite pack for Canary. USE FOR: 15.x world later.

@@ -108,3 +108,27 @@ pipeline/
 
 ### Other
 - **Zawodowiec1532/OTSL** — "OTS based on real Tibia by Leon Zawodowiec. (8.6)" (C++) — Another 8.6 server, reference.
+
+---
+
+## RME/WASM Technical Notes (Jared 2026-10-08)
+
+### The Problem
+RME (Remere's Map Editor) relies heavily on **wxWidgets** for its desktop GUI. While wxWidgets has experimental Emscripten/WASM support, mapping its heavy desktop-oriented windowing system into a canvas element is notoriously complex.
+
+### The Solution: RME: Redux
+Projects like **RME: Redux** have decoupled the core monolithic codebase and modernized the engine to **OpenGL 4.x**. This modular backend makes it much easier to isolate the core map-parsing logic (OTBM handling) if you want to write a custom WASM wrapper for it.
+
+### Approach Options
+1. **Custom WASM wrapper** — Isolate RME: Redux's OTBM parsing, write a minimal WASM module for it, build the UI in HTML/JS (not wxWidgets).
+2. **otbm-render** (already exists) — Browser-based renderer using pixi.js. Reads .otbm + .dat/.spr/.otb. Good for visualization, not full editing.
+3. **Full RME port** — Not recommended. wxWidgets → WASM is painful.
+
+### For Our AIO Tool
+The browser-based map editor should use approach #1 or #2:
+- OTBM parsing: RME: Redux core OR otbm-render's parser
+- Rendering: pixi.js (like otbm-render) or custom WebGL
+- UI: HTML/JS (not wxWidgets)
+- File ops: open-tibia-library (TypeScript) for OTB/DAT/SPR manipulation
+
+This gives us a browser-based map editor without fighting wxWidgets.

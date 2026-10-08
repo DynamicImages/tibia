@@ -165,7 +165,7 @@ endif()
 if (USE_LUAJIT)
     find_package(LuaJIT REQUIRED)
 else ()
-    set(TFS_LUA_REQUIRED_VERSION "5.5")
+    set(TFS_LUA_REQUIRED_VERSION "5.4")
     message(STATUS "LuaJIT disabled; requiring Lua ${TFS_LUA_REQUIRED_VERSION}. See README.md for the manual Lua 5.5 setup.")
 
     # Lua 5.5 changed its version defines to numeric *_N macros. CMake's

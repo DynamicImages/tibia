@@ -44,7 +44,6 @@ jobs:
           printf '%s  %s\n' "$LUA_SHA256" "lua-${LUA_VERSION}.tar.gz" | sha256sum -c -
           tar -xzf "lua-${LUA_VERSION}.tar.gz"
           cd "lua-${LUA_VERSION}"
-          patch -d src -p1 < "$GITHUB_WORKSPACE/engine/tools/patches/lua-5.5.0-write-barrier.patch"
           make mingw \
             CC=i686-w64-mingw32-gcc \
             AR="i686-w64-mingw32-ar rcu" \

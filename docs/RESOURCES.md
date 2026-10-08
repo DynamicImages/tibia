@@ -71,3 +71,19 @@ pipeline/
 - **tibia-hook:** https://github.com/supergillis/tibia-hook — Client memory hook. USE FOR: Research (not for production — bot territory).
 - **Interactive-map:** https://github.com/Open-Games-Community/Interactive-map — Web-based Tibia map. USE FOR: Reference for our web map.
 - **otg-br/global-11x:** https://github.com/otg-br/global-11x — OTG datapack for 11.x. USE FOR: Item mapping reference (we use their 8.6).
+
+### Map Tools & Data (Jared's finds 2026-10-08, batch 2)
+- **TibiaMapConverter:** https://github.com/TibiaDev/TibiaMapConverter — USE FOR: Map version conversion pipeline.
+- **tibia-map-converter:** https://github.com/mcbisken/tibia-map-converter — Alternative converter.
+- **PyTibia:** https://github.com/antedeguemon/PyTibia — Python Tibia library. USE FOR: Scripting, automation.
+- **tibia_monster_loot_item_id:** https://github.com/gacerioni/tibia_monster_loot_item_id — Monster loot → item ID mapping. USE FOR: Verifying loot tables.
+- **tibia-minimap-png:** https://github.com/tibiamaps/tibia-minimap-png — Minimap images. USE FOR: Visual reference.
+- **tibia-map-grammar:** https://github.com/tibiamaps/tibia-map-grammar — Map file parser grammar. USE FOR: Building custom map tools.
+- **tibia-historical-map-data:** https://github.com/tibiamaps/tibia-historical-map-data — Historical maps. USE FOR: Version comparison.
+- **tibia-count-walkable-tiles:** https://github.com/tibiamaps/tibia-count-walkable-tiles — Walkable tile counter. USE FOR: Map validation.
+- **ot-otbm:** https://github.com/V0RT4C/ot-otbm — OTBM handling. USE FOR: Reference.
+- **tibiadevel:** https://github.com/umago/tibiadevel — Tibia dev tools. USE FOR: Reference.
+- **tibia_mcp:** https://github.com/miltonhit/tibia_mcp — Tibia MCP server. USE FOR: AI integration research.
+- **tibia-graphql-api:** https://github.com/giubatt/tibia-graphql-api — GraphQL API. USE FOR: Alternative to tibiawiki-sql if needed.
+- **OTSL:** https://github.com/Zawodowiec1532/OTSL — Open Tibia Server List. USE FOR: Toplist integration reference.
+- **canary-sprite-pack:** https://github.com/opentibiabr/canary-sprite-pack — Sprite pack for Canary. USE FOR: 15.x world later.

@@ -77,3 +77,14 @@ pipeline/
 - **tibia-map-converter:** https://github.com/mcbisken/tibia-map-converter — Alternative map converter. USE FOR: Compare approaches.
 - **tibia_monster_loot_item_id:** https://github.com/gacerioni/tibia_monster_loot_item_id — "CLI and API to Tibia Items and Monsters." USE FOR: Loot table verification.
 - **canary-sprite-pack:** https://github.com/opentibiabr/canary-sprite-pack — Sprite pack for Canary. USE FOR: 15.x world later.
+
+### Browser Clients & Tools (verified by reading)
+- **ts-client:** https://github.com/klatoszewski/ts-client — "An open source alternative Tibia client for modern browsers." Native TypeScript, NOT WASM. USE FOR: Reference for browser client architecture, or alternative to Emscripten approach.
+- **open-tibia-library:** https://github.com/gesior/open-tibia-library — TypeScript library to manipulate OT files (OTB, DAT, SPR, OTBM). USE FOR: Building our AIO tool (items/spells/maps editor).
+- **Interactive-map:** https://github.com/Open-Games-Community/Interactive-map — Interactive map for Tibia servers (has real_map.html). USE FOR: Web map reference.
+- **s2ward/tibia:** https://github.com/s2ward/tibia — "Advanced NPC transcript and library database." Contains `data/npcs/npc_transcript_database.json` + `npc_metadata.json`. USE FOR: NPC dialogue generation — this is the transcript source.
+
+### Testing & Automation Notes (Jared's corrections 2026-10-08)
+- **Bot automation IS useful for testing.** The PyTibia approach (automated client control) can be adapted for OUR server testing — build a bot that drives the OTClient through quests automatically. The technique is valid, even if PyTibia itself targets the official client.
+- **otbm-render IS useful for visualization.** As an AI, I can use it to SEE maps in the browser for verification. Also useful for browser-based game demos (real map + sprites, no backend).
+- **AIO Tool vision:** Combine open-tibia-library (file manipulation) + otbm-render (visualization) + our automation → single tool for items, spells, maps, monsters. AI features can be integrated (e.g., "generate quest from description").

@@ -165,7 +165,7 @@ endif()
 if (USE_LUAJIT)
     find_package(LuaJIT REQUIRED)
 else ()
-    set(TFS_LUA_REQUIRED_VERSION "5.4")
+    set(TFS_LUA_REQUIRED_VERSION "5.5")
     message(STATUS "LuaJIT disabled; requiring Lua ${TFS_LUA_REQUIRED_VERSION}. See README.md for the manual Lua 5.5 setup.")
 
     # Lua 5.5 changed its version defines to numeric *_N macros. CMake's
@@ -180,7 +180,7 @@ else ()
         string(REGEX MATCH "LUA_VERSION_MINOR(_N)?[ \t]+\"?([0-9]+)" TFS_LUA_MINOR_MATCH "${TFS_LUA_VERSION_DEFINES}")
         set(TFS_LUA_VERSION_MINOR "${CMAKE_MATCH_2}")
 
-        if (NOT TFS_LUA_VERSION_MAJOR STREQUAL "5" OR NOT TFS_LUA_VERSION_MINOR STREQUAL "4")
+        if (NOT TFS_LUA_VERSION_MAJOR STREQUAL "5" OR NOT TFS_LUA_VERSION_MINOR STREQUAL "5")
             message(FATAL_ERROR "The explicit Lua headers at ${LUA_INCLUDE_DIR} are not Lua ${TFS_LUA_REQUIRED_VERSION}.")
         endif()
 

@@ -1,4 +1,4 @@
-name: Build Windows 32-bit Server (TFS)
+name: Build Windows 64-bit Server (TFS)
 
 # Cross-compiles the TFS engine for Windows 32-bit (i686) using mingw-w64.
 # Targets Windows 7+ (_WIN32_WINNT=0x0601).
@@ -23,7 +23,7 @@ jobs:
       - name: Install mingw-w64 and build tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y g++-mingw-w64-i686 ninja-build wget patch
+          sudo apt-get install -y g++-mingw-w64-x86-64 ninja-build wget patch
 
       - name: Set up vcpkg (pinned baseline)
         run: |
@@ -45,9 +45,9 @@ jobs:
           tar -xzf "lua-${LUA_VERSION}.tar.gz"
           cd "lua-${LUA_VERSION}"
           make mingw \
-            CC=i686-w64-mingw32-gcc \
-            AR="i686-w64-mingw32-ar rcu" \
-            RANLIB=i686-w64-mingw32-ranlib \
+            CC=x86_64-w64-mingw32-gcc \
+            AR="x86_64-w64-mingw32-ar rcu" \
+            RANLIB=x86_64-w64-mingw32-ranlib \
             MYCFLAGS="-D_WIN32_WINNT=0x0601" \
             -j"$(nproc)"
           # Lua's 'make install' is broken for mingw (looks for 'lua' not 'lua.exe')
@@ -63,8 +63,8 @@ jobs:
           cd "$GITHUB_WORKSPACE/engine"
           cmake -G Ninja \
             -DCMAKE_TOOLCHAIN_FILE="$GITHUB_WORKSPACE/vcpkg/scripts/buildsystems/vcpkg.cmake" \
-            -DVCPKG_TARGET_TRIPLET=x86-mingw-static \
-            -DVCPKG_CHAINLOAD_TOOLCHAIN_FILE="$GITHUB_WORKSPACE/engine/tools/mingw-i686-toolchain.cmake" \
+            -DVCPKG_TARGET_TRIPLET=x64-mingw-static \
+            -DVCPKG_CHAINLOAD_TOOLCHAIN_FILE="$GITHUB_WORKSPACE/engine/tools/mingw-x86_64-toolchain.cmake" \
             -DLUA_INCLUDE_DIR="$GITHUB_WORKSPACE/lua-mingw/install/include" \
             -DLUA_LIBRARY="$GITHUB_WORKSPACE/lua-mingw/install/lib/liblua.a" \
             -DCMAKE_BUILD_TYPE=Release \

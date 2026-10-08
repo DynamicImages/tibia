@@ -1,0 +1,5 @@
+<?xml version="1.0"?>
+<dailyOffers expiresAt="1791446819" offerCount="2" rotationSeconds="86400" minDiscountPercent="10" maxDiscountPercent="25" highlightMode="2">
+  <offer id="14131" discountPercent="18" state="timed" />
+  <offer id="14192" discountPercent="21" state="timed" />
+</dailyOffers>

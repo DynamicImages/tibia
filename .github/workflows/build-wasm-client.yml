@@ -1,0 +1,85 @@
+name: Build WASM Client (OTClient)
+
+# Builds the OTClient browser (WebAssembly) client with Emscripten 3.1.73.
+# IMPORTANT: -sUSE_ZLIB=1 is required in the link flags — without it the
+# custom APNG loader's inflate() calls fail silently and all PNG font
+# textures render as white blocks. It is set both in
+# client/src/CMakeLists.txt and explicitly below.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'client/**'
+      - '.github/workflows/build-wasm-client.yml'
+  workflow_dispatch:
+
+env:
+  EMSCRIPTEN_VERSION: 3.1.73
+  VCPKG_COMMIT: b322364f06
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build cmake python3 git
+
+      - name: Set up Emscripten
+        run: |
+          git clone https://github.com/emscripten-core/emsdk.git "$GITHUB_WORKSPACE/emsdk"
+          cd "$GITHUB_WORKSPACE/emsdk"
+          ./emsdk install "$EMSCRIPTEN_VERSION"
+          ./emsdk activate "$EMSCRIPTEN_VERSION"
+
+      - name: Set up vcpkg
+        run: |
+          git clone https://github.com/microsoft/vcpkg.git "$GITHUB_WORKSPACE/vcpkg"
+          cd "$GITHUB_WORKSPACE/vcpkg"
+          git checkout "$VCPKG_COMMIT"
+          ./bootstrap-vcpkg.sh
+
+      - name: Configure (Emscripten, wasm32)
+        run: |
+          set -euo pipefail
+          source "$GITHUB_WORKSPACE/emsdk/emsdk_env.sh"
+          cd "$GITHUB_WORKSPACE"
+          cmake -G Ninja \
+            -DCMAKE_TOOLCHAIN_FILE="$GITHUB_WORKSPACE/vcpkg/scripts/buildsystems/vcpkg.cmake" \
+            -DVCPKG_TARGET_TRIPLET=wasm32-emscripten \
+            -DVCPKG_OVERLAY_PORTS="$GITHUB_WORKSPACE/client/browser/overlay-ports" \
+            -DVCPKG_CHAINLOAD_TOOLCHAIN_FILE="$EMSDK/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake" \
+            -DTOGGLE_BIN_FOLDER=ON \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_CXX_FLAGS="-O2 -DNDEBUG" \
+            -DCMAKE_C_FLAGS="-O2 -DNDEBUG" \
+            -DCMAKE_EXE_LINKER_FLAGS="-sUSE_ZLIB=1" \
+            -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=OFF \
+            -B build-wasm -S client
+
+      - name: Build
+        run: |
+          set -euo pipefail
+          source "$GITHUB_WORKSPACE/emsdk/emsdk_env.sh"
+          cmake --build "$GITHUB_WORKSPACE/build-wasm" -- -j2
+
+      - name: Verify artifacts
+        run: |
+          ls -lh "$GITHUB_WORKSPACE/build-wasm/bin/"
+          file "$GITHUB_WORKSPACE/build-wasm/bin/otclient.wasm"
+
+      - name: Upload WASM client
+        uses: actions/upload-artifact@v4
+        with:
+          name: otclient-wasm
+          path: |
+            build-wasm/bin/otclient.wasm
+            build-wasm/bin/otclient.js
+            build-wasm/bin/otclient.data
+          if-no-files-found: error

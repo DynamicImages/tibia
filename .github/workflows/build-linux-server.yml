@@ -1,0 +1,35 @@
+name: Build Linux Server (TFS)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'engine/**'
+      - '.github/workflows/build-linux-server.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build TFS (engine/build.sh)
+        run: |
+          cd engine
+          chmod +x build.sh
+          ./build.sh --non-interactive
+
+      - name: Verify binary
+        run: |
+          ls -lh engine/tfs
+          file engine/tfs
+
+      - name: Upload tfs binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: tfs-linux-x86_64
+          path: engine/tfs
+          if-no-files-found: error

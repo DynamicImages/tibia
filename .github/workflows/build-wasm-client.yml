@@ -46,6 +46,14 @@ jobs:
           ./bootstrap-vcpkg.sh
 
       - name: Configure (Emscripten, wasm32)
+        env:
+          # -pthread must reach vcpkg port builds too: emcc appends EMCC_CFLAGS
+          # to every compile, enabling the atomics/bulk-memory features that
+          # wasm-ld requires when the final link passes --shared-memory
+          # (-sUSE_PTHREADS=1). VCPKG_C_FLAGS cannot do this: at the pinned
+          # vcpkg commit the wasm32-emscripten triplet silently drops
+          # VCPKG_*_FLAGS (no scripts/toolchains/emscripten.cmake yet).
+          EMCC_CFLAGS: "-pthread"
         run: |
           set -euo pipefail
           source "$GITHUB_WORKSPACE/emsdk/emsdk_env.sh"
@@ -61,6 +69,7 @@ jobs:
             -DCMAKE_C_FLAGS="-O2 -DNDEBUG -pthread" \
             -DCMAKE_EXE_LINKER_FLAGS="-sUSE_ZLIB=1" \
             -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=OFF \
+            -DOPTIONS_ENABLE_IPO=OFF \
             -B build-wasm -S client
 
       - name: Build

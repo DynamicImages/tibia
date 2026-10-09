@@ -13,6 +13,8 @@ set(CMAKE_RC_COMPILER x86_64-w64-mingw32-windres)
 # Windows 7 is the minimum supported target (0x0601).
 add_definitions(-D_WIN32_WINNT=0x0601)
 add_compile_definitions(_WIN32_WINNT=0x0601)
+# Disable IOCP to avoid AcceptEx link issue with MinGW (Boost.Asio will use select instead)
+add_compile_definitions(BOOST_ASIO_DISABLE_IOCP)
 
 # Don't try to run cross-compiled test binaries on the build host.
 set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)

@@ -17,6 +17,11 @@ add_compile_definitions(_WIN32_WINNT=0x0601)
 # Don't try to run cross-compiled test binaries on the build host.
 set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
 
-# Abseil (via protobuf) needs pthreads for thread_identity
-set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -pthread -lmswsock -lws2_32")
+# Abseil (via protobuf) needs pthreads for thread_identity.
+# NOTE: -lmswsock/-lws2_32 were removed here on purpose: flags from
+# CMAKE_EXE_LINKER_FLAGS are emitted BEFORE objects on the link line, where
+# GNU ld can never use them to resolve symbols (e.g. AcceptEx) referenced by
+# later objects. Winsock libs are linked via target_link_libraries in
+# engine/CMakeLists.txt instead.
+set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -pthread")
 set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -pthread")

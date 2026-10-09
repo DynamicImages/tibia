@@ -93,9 +93,36 @@ jobs:
           ls -lh "$GITHUB_WORKSPACE/engine/build-win32/tfs.exe"
           file "$GITHUB_WORKSPACE/engine/build-win32/tfs.exe"
 
+      - name: Bundle MinGW runtime DLLs
+        # tfs.exe links dynamically against the MinGW runtime
+        # (libwinpthread-1.dll, libgcc_s_seh-1.dll, libstdc++-6.dll),
+        # which does not exist on a stock Windows machine. Copy the
+        # exact DLLs from the toolchain's sysroot next to tfs.exe so
+        # the artifact is self-contained.
+        run: |
+          set -euo pipefail
+          OUT="$GITHUB_WORKSPACE/engine/build-win32"
+          for dll in libwinpthread-1.dll libgcc_s_seh-1.dll libstdc++-6.dll; do
+            found="$(find /usr/lib/gcc/x86_64-w64-mingw32 /usr/x86_64-w64-mingw32 \
+              -name "$dll" 2>/dev/null | head -n1)"
+            if [ -z "$found" ]; then
+              echo "ERROR: could not locate $dll in the mingw sysroot" >&2
+              exit 1
+            fi
+            cp -v "$found" "$OUT/"
+            file "$OUT/$dll"
+          done
+          echo "--- tfs.exe DLL imports ---"
+          x86_64-w64-mingw32-objdump -p "$OUT/tfs.exe" | grep -i 'DLL Name' || true
+
       - name: Upload tfs.exe
         uses: actions/upload-artifact@v4
         with:
           name: tfs-windows-x86
-          path: engine/build-win32/tfs.exe
+          path: |
+            engine/build-win32/tfs.exe
+            engine/build-win32/libwinpthread-1.dll
+            engine/build-win32/libgcc_s_seh-1.dll
+            engine/build-win32/libstdc++-6.dll
           if-no-files-found: error
+

@@ -72,6 +72,7 @@ jobs:
             -DLUA_INCLUDE_DIR="$GITHUB_WORKSPACE/lua-mingw/install/include" \
             -DLUA_LIBRARY="$GITHUB_WORKSPACE/lua-mingw/install/lib/liblua.a" \
             -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_EXE_LINKER_FLAGS="-pthread -lmswsock -lws2_32" \
             -B build-win32 -S .
 
       - name: Build

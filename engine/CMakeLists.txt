@@ -319,8 +319,16 @@ if (ENABLE_UNITY_BUILD)
 endif()
 
 ### INTERPROCEDURAL OPTIMIZATION ###
-if (ENABLE_ASAN)
-    message(STATUS "IPO/LTO disabled because ENABLE_ASAN is enabled")
+# NOTE: the plain set()s below shadow any -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=
+# cache var, so IPO needs its own option to be disable-able from the command
+# line (e.g. -DENABLE_IPO=OFF for the mingw cross build, where LTO is flaky).
+option(ENABLE_IPO "Enable interprocedural optimization (LTO) in Release/RelWithDebInfo builds" ON)
+if (ENABLE_ASAN OR NOT ENABLE_IPO)
+    if (ENABLE_ASAN)
+        message(STATUS "IPO/LTO disabled because ENABLE_ASAN is enabled")
+    else ()
+        message(STATUS "IPO/LTO disabled because ENABLE_IPO is OFF")
+    endif ()
 else ()
     include(CheckIPOSupported)
     check_ipo_supported(RESULT result OUTPUT error)
@@ -341,6 +349,12 @@ target_link_libraries(tfs tfslib ZLIB::ZLIB OpenSSL::Crypto absl::flat_hash_map)
 # Embed the application icon on Windows (rc.exe compiles the .rc -> MAINICON)
 if (WIN32)
     target_sources(tfs PRIVATE ${CMAKE_SOURCE_DIR}/vc18/theforgottenserver.rc)
+    # AcceptEx/GetAcceptExSockaddrs (used by asio) live in mswsock, not ws2_32.
+    # They must be added via target_link_libraries so they appear AFTER the
+    # objects on the link line: CMAKE_EXE_LINKER_FLAGS is emitted BEFORE the
+    # objects, where GNU ld's left-to-right archive resolution can never use
+    # them to satisfy references from later objects.
+    target_link_libraries(tfs mswsock ws2_32)
 endif()
 
 # Link mimalloc if enabled

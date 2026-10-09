@@ -632,7 +632,7 @@ elseif(WASM)
 			-lopenal -lidbfs.js -lwebsocket.js -sEXPORTED_RUNTIME_METHODS=ccall -sEXPORTED_FUNCTIONS=_main,_paste_return
 			-sINCOMING_MODULE_JS_API=[locateFile,preRun,postRun,print,printErr,canvas,setStatus,monitorRunDependencies]
 			-sFORCE_FILESYSTEM -sMALLOC=mimalloc -sWEBSOCKET_SUBPROTOCOL=binary -sOFFSCREENCANVAS_SUPPORT=1
-			-sOFFSCREEN_FRAMEBUFFER -sENVIRONMENT=web -sFULL_ES2=1
+			-sOFFSCREEN_FRAMEBUFFER -sENVIRONMENT=web,worker -sUSE_PTHREADS=1 -sPROXY_TO_PTHREAD -sPTHREAD_POOL_SIZE=4 -sFULL_ES2=1
 			-sMIN_WEBGL_VERSION=2 -sMAX_WEBGL_VERSION=2 -sFETCH=1 -sUSE_ZLIB=1
 			-sALLOW_MEMORY_GROWTH=1
 			--preload-file=${CMAKE_SOURCE_DIR}/otclientrc.lua@otclientrc.lua --preload-file=${CMAKE_SOURCE_DIR}/init.lua@init.lua

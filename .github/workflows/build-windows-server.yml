@@ -12,30 +12,9 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
+  build-x86:
     runs-on: ubuntu-latest
     timeout-minutes: 180
-    strategy:
-      fail-fast: false
-      matrix:
-        arch: [x86, x64]
-        include:
-          - arch: x86
-            mingw_prefix: i686-w64-mingw32
-            mingw_pkg: g++-mingw-w64-i686
-            triplet: x86-mingw-static
-            toolchain: mingw-i686-toolchain.cmake
-            build_dir: build-x86
-            gcc_dll: libgcc_s_dw2-1.dll
-            artifact: tfs-windows-x86
-          - arch: x64
-            mingw_prefix: x86_64-w64-mingw32
-            mingw_pkg: g++-mingw-w64-x86-64
-            triplet: x64-mingw-static
-            toolchain: mingw-x86_64-toolchain.cmake
-            build_dir: build-x64
-            gcc_dll: libgcc_s_seh-1.dll
-            artifact: tfs-windows-x64
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -43,7 +22,7 @@ jobs:
       - name: Install mingw-w64 and build tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y ${{ matrix.mingw_pkg }} ninja-build wget patch
+          sudo apt-get install -y g++-mingw-w64-i686 ninja-build wget patch
 
       - name: Set up vcpkg (pinned baseline)
         run: |
@@ -52,7 +31,7 @@ jobs:
           git checkout 9e593bb18ea69cc5095e012465dcd675a822ed0d
           ./bootstrap-vcpkg.sh
 
-      - name: Cross-compile Lua 5.5.0 for mingw (${{ matrix.arch }})
+      - name: Cross-compile Lua 5.5.0 for mingw
         run: |
           set -euo pipefail
           LUA_VERSION="5.5.0"
@@ -69,9 +48,9 @@ jobs:
             patch -p1 < "$GITHUB_WORKSPACE/engine/tools/lua-patches/$p"
           done
           make mingw \
-            CC=${{ matrix.mingw_prefix }}-gcc \
-            AR="${{ matrix.mingw_prefix }}-ar rcu" \
-            RANLIB=${{ matrix.mingw_prefix }}-ranlib \
+            CC=i686-w64-mingw32-gcc \
+            AR="i686-w64-mingw32-ar rcu" \
+            RANLIB=i686-w64-mingw32-ranlib \
             MYCFLAGS="-D_WIN32_WINNT=0x0601" \
             -j"$(nproc)"
           # Lua's 'make install' is broken for mingw (looks for 'lua' not 'lua.exe')
@@ -81,49 +60,49 @@ jobs:
           cp src/*.h "$WORK/install/include/"
           cp src/liblua.a "$WORK/install/lib/"
 
-      - name: Configure (CMake, mingw ${{ matrix.arch }})
+      - name: Configure (CMake, mingw x86_64)
         run: |
           set -euo pipefail
           cd "$GITHUB_WORKSPACE/engine"
           # ENABLE_UNITY_BUILD=OFF and ENABLE_IPO=OFF: the mingw LTO plugin
           # emits duplicate linkonce destructor/thunk symbols across unity
-          # partitions ("multiple definition"); disabling both is the
-          # correctness-first fix for this cross build.
+          # partitions ("multiple definition", run 37885526718); disabling
+          # both is the correctness-first fix for this cross build.
           # Winsock libs (-lmswsock/-lws2_32) are linked via target_link_libraries
-          # in engine/CMakeLists.txt (correct post-object position).
+          # in engine/CMakeLists.txt (correct post-object position); the copies
+          # here were emitted before objects where GNU ld could never use them.
           cmake -G Ninja \
             -DCMAKE_TOOLCHAIN_FILE="$GITHUB_WORKSPACE/vcpkg/scripts/buildsystems/vcpkg.cmake" \
-            -DVCPKG_TARGET_TRIPLET=${{ matrix.triplet }} \
-            -DVCPKG_CHAINLOAD_TOOLCHAIN_FILE="$GITHUB_WORKSPACE/engine/tools/${{ matrix.toolchain }}" \
+            -DVCPKG_TARGET_TRIPLET=x86-mingw-static \
+            -DVCPKG_CHAINLOAD_TOOLCHAIN_FILE="$GITHUB_WORKSPACE/engine/tools/mingw-i686-toolchain.cmake" \
             -DLUA_INCLUDE_DIR="$GITHUB_WORKSPACE/lua-mingw/install/include" \
             -DLUA_LIBRARY="$GITHUB_WORKSPACE/lua-mingw/install/lib/liblua.a" \
             -DCMAKE_BUILD_TYPE=Release \
             -DCMAKE_EXE_LINKER_FLAGS="-pthread" \
             -DENABLE_UNITY_BUILD=OFF \
             -DENABLE_IPO=OFF \
-            -B ${{ matrix.build_dir }} -S .
+            -B build-x86 -S .
 
       - name: Build
         run: |
-          cmake --build "$GITHUB_WORKSPACE/engine/${{ matrix.build_dir }}" -- -j"$(nproc)"
+          cmake --build "$GITHUB_WORKSPACE/engine/build-x86" -- -j"$(nproc)"
 
       - name: Verify binary
         run: |
-          ls -lh "$GITHUB_WORKSPACE/engine/${{ matrix.build_dir }}/tfs.exe"
-          file "$GITHUB_WORKSPACE/engine/${{ matrix.build_dir }}/tfs.exe"
+          ls -lh "$GITHUB_WORKSPACE/engine/build-x86/tfs.exe"
+          file "$GITHUB_WORKSPACE/engine/build-x86/tfs.exe"
 
       - name: Bundle MinGW runtime DLLs
-        # tfs.exe links dynamically against the MinGW runtime, which does
-        # not exist on a stock Windows machine. Copy the exact DLLs from
-        # the toolchain's sysroot next to tfs.exe so the artifact is
-        # self-contained.
-        # Note: 32-bit uses libgcc_s_dw2-1.dll (DWARF exceptions),
-        # 64-bit uses libgcc_s_seh-1.dll (SEH exceptions).
+        # tfs.exe links dynamically against the MinGW runtime
+        # (libwinpthread-1.dll, libgcc_s_dw2-1.dll, libstdc++-6.dll),
+        # which does not exist on a stock Windows machine. Copy the
+        # exact DLLs from the toolchain's sysroot next to tfs.exe so
+        # the artifact is self-contained.
         run: |
           set -euo pipefail
-          OUT="$GITHUB_WORKSPACE/engine/${{ matrix.build_dir }}"
-          for dll in libwinpthread-1.dll ${{ matrix.gcc_dll }} libstdc++-6.dll; do
-            found="$(find /usr/lib/gcc/${{ matrix.mingw_prefix }} /usr/${{ matrix.mingw_prefix }} \
+          OUT="$GITHUB_WORKSPACE/engine/build-x86"
+          for dll in libwinpthread-1.dll libgcc_s_dw2-1.dll libstdc++-6.dll; do
+            found="$(find /usr/lib/gcc/i686-w64-mingw32 /usr/i686-w64-mingw32 \
               -name "$dll" 2>/dev/null | head -n1)"
             if [ -z "$found" ]; then
               echo "ERROR: could not locate $dll in the mingw sysroot" >&2
@@ -133,12 +112,128 @@ jobs:
             file "$OUT/$dll"
           done
           echo "--- tfs.exe DLL imports ---"
-          ${{ matrix.mingw_prefix }}-objdump -p "$OUT/tfs.exe" | grep -i 'DLL Name' || true
+          i686-w64-mingw32-objdump -p "$OUT/tfs.exe" | grep -i 'DLL Name' || true
 
       - name: Upload tfs.exe
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.artifact }}
+          name: tfs-windows-x86
           path: |
-            ${{ github.workspace }}/engine/${{ matrix.build_dir }}/tfs.exe
-            ${{ github.workspace }}/engine/${{ matrix.build_dir }}/*.dll
+            engine/build-x86/tfs.exe
+            engine/build-x86/libwinpthread-1.dll
+            engine/build-x86/libgcc_s_dw2-1.dll
+            engine/build-x86/libstdc++-6.dll
+          if-no-files-found: error
+
+  build-x64:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install mingw-w64 and build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++-mingw-w64-x86-64 ninja-build wget patch
+
+      - name: Set up vcpkg (pinned baseline)
+        run: |
+          git clone https://github.com/microsoft/vcpkg.git "$GITHUB_WORKSPACE/vcpkg"
+          cd "$GITHUB_WORKSPACE/vcpkg"
+          git checkout 9e593bb18ea69cc5095e012465dcd675a822ed0d
+          ./bootstrap-vcpkg.sh
+
+      - name: Cross-compile Lua 5.5.0 for mingw
+        run: |
+          set -euo pipefail
+          LUA_VERSION="5.5.0"
+          LUA_SHA256="57ccc32bbbd005cab75bcc52444052535af691789dba2b9016d5c50640d68b3d"
+          WORK="$GITHUB_WORKSPACE/lua-mingw"
+          mkdir -p "$WORK"
+          cd "$WORK"
+          wget -O "lua-${LUA_VERSION}.tar.gz" "https://www.lua.org/ftp/lua-${LUA_VERSION}.tar.gz"
+          printf '%s  %s\n' "$LUA_SHA256" "lua-${LUA_VERSION}.tar.gz" | sha256sum -c -
+          tar -xzf "lua-${LUA_VERSION}.tar.gz"
+          cd "lua-${LUA_VERSION}"
+          # Apply Mateuzkl's Lua 5.5.0 patches (incl. write-barrier GC fix)
+          for p in vs2015-impl-c99.patch fix-ios-system.patch uwp-no-popen.diff lua-5.5.0-write-barrier.patch; do
+            patch -p1 < "$GITHUB_WORKSPACE/engine/tools/lua-patches/$p"
+          done
+          make mingw \
+            CC=x86_64-w64-mingw32-gcc \
+            AR="x86_64-w64-mingw32-ar rcu" \
+            RANLIB=x86_64-w64-mingw32-ranlib \
+            MYCFLAGS="-D_WIN32_WINNT=0x0601" \
+            -j"$(nproc)"
+          # Lua's 'make install' is broken for mingw (looks for 'lua' not 'lua.exe')
+          # Manually install instead:
+          mkdir -p "$WORK/install/bin" "$WORK/install/include" "$WORK/install/lib"
+          cp src/lua.exe src/luac.exe "$WORK/install/bin/"
+          cp src/*.h "$WORK/install/include/"
+          cp src/liblua.a "$WORK/install/lib/"
+
+      - name: Configure (CMake, mingw x86_64)
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE/engine"
+          # ENABLE_UNITY_BUILD=OFF and ENABLE_IPO=OFF: the mingw LTO plugin
+          # emits duplicate linkonce destructor/thunk symbols across unity
+          # partitions ("multiple definition", run 37885526718); disabling
+          # both is the correctness-first fix for this cross build.
+          # Winsock libs (-lmswsock/-lws2_32) are linked via target_link_libraries
+          # in engine/CMakeLists.txt (correct post-object position); the copies
+          # here were emitted before objects where GNU ld could never use them.
+          cmake -G Ninja \
+            -DCMAKE_TOOLCHAIN_FILE="$GITHUB_WORKSPACE/vcpkg/scripts/buildsystems/vcpkg.cmake" \
+            -DVCPKG_TARGET_TRIPLET=x64-mingw-static \
+            -DVCPKG_CHAINLOAD_TOOLCHAIN_FILE="$GITHUB_WORKSPACE/engine/tools/mingw-x86_64-toolchain.cmake" \
+            -DLUA_INCLUDE_DIR="$GITHUB_WORKSPACE/lua-mingw/install/include" \
+            -DLUA_LIBRARY="$GITHUB_WORKSPACE/lua-mingw/install/lib/liblua.a" \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_EXE_LINKER_FLAGS="-pthread" \
+            -DENABLE_UNITY_BUILD=OFF \
+            -DENABLE_IPO=OFF \
+            -B build-x64 -S .
+
+      - name: Build
+        run: |
+          cmake --build "$GITHUB_WORKSPACE/engine/build-x64" -- -j"$(nproc)"
+
+      - name: Verify binary
+        run: |
+          ls -lh "$GITHUB_WORKSPACE/engine/build-x64/tfs.exe"
+          file "$GITHUB_WORKSPACE/engine/build-x64/tfs.exe"
+
+      - name: Bundle MinGW runtime DLLs
+        # tfs.exe links dynamically against the MinGW runtime
+        # (libwinpthread-1.dll, libgcc_s_seh-1.dll, libstdc++-6.dll),
+        # which does not exist on a stock Windows machine. Copy the
+        # exact DLLs from the toolchain's sysroot next to tfs.exe so
+        # the artifact is self-contained.
+        run: |
+          set -euo pipefail
+          OUT="$GITHUB_WORKSPACE/engine/build-x64"
+          for dll in libwinpthread-1.dll libgcc_s_seh-1.dll libstdc++-6.dll; do
+            found="$(find /usr/lib/gcc/x86_64-w64-mingw32 /usr/x86_64-w64-mingw32 \
+              -name "$dll" 2>/dev/null | head -n1)"
+            if [ -z "$found" ]; then
+              echo "ERROR: could not locate $dll in the mingw sysroot" >&2
+              exit 1
+            fi
+            cp -v "$found" "$OUT/"
+            file "$OUT/$dll"
+          done
+          echo "--- tfs.exe DLL imports ---"
+          x86_64-w64-mingw32-objdump -p "$OUT/tfs.exe" | grep -i 'DLL Name' || true
+
+      - name: Upload tfs.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: tfs-windows-x64
+          path: |
+            engine/build-x64/tfs.exe
+            engine/build-x64/libwinpthread-1.dll
+            engine/build-x64/libgcc_s_seh-1.dll
+            engine/build-x64/libstdc++-6.dll
+          if-no-files-found: error

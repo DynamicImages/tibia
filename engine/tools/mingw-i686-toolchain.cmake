@@ -16,3 +16,7 @@ add_compile_definitions(_WIN32_WINNT=0x0601)
 
 # Don't try to run cross-compiled test binaries on the build host.
 set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
+
+# Abseil (via protobuf) needs pthreads for thread_identity.
+set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -pthread")
+set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -pthread")

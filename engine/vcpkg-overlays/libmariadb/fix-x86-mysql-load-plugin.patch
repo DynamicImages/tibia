@@ -1,11 +1,11 @@
---- a/libmariadb/ma_client_plugin.c
-+++ b/libmariadb/ma_client_plugin.c
-@@ -495,7 +495,7 @@
-  * Load a client plugin
-  */
- struct st_mysql_client_plugin *
+--- a/libmariadb/ma_client_plugin.c.in
++++ b/libmariadb/ma_client_plugin.c.in
+@@ -479,7 +479,7 @@
+ 
+ /* see <mysql/client_plugin.h> for a full description */
+ struct st_mysql_client_plugin * STDCALL
 -mysql_load_plugin(MYSQL *mysql, const char *name, int type, int argc, ...)
 +mysql_load_plugin(struct st_mysql *mysql, const char *name, int type, int argc, ...)
  {
+   struct st_mysql_client_plugin *p;
    va_list args;
-   struct st_mysql_client_plugin *plugin;

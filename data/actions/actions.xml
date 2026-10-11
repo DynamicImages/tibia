@@ -1,0 +1,383 @@
+<?xml version='1.0' encoding='utf-8'?>
+<actions>
+	
+	<action fromid="2146" toid="2147" script="other/enchanting.lua" />
+	<action fromid="2149" toid="2150" script="other/enchanting.lua" />
+	<action itemid="2342" script="other/enchanting.lua" />
+	<action fromid="7759" toid="7762" script="other/enchanting.lua" />
+
+	
+	<action actionid="2000" script="quests/quests.lua" />
+	<action actionid="2001" script="quests/non_container_quests.lua" />
+    <action actionid="2002" script="quests/simple_levers.lua" />
+	<action actionid="4210" script="quests/Carlin/alawars_vault_lever.lua" />
+	<action actionid="9900" script="quests/banshee_queen_flame.lua" />
+	<action uniqueid="15043" script="quests/banshee_queen_reward.lua" />
+
+	
+	<action actionid="51901" script="quests/pits_of_inferno/voc_levers.lua" />
+	<action actionid="51902" script="quests/pits_of_inferno/voc_levers.lua" />
+	<action actionid="51903" script="quests/pits_of_inferno/voc_levers.lua" />
+	<action actionid="51904" script="quests/pits_of_inferno/voc_levers.lua" />
+	<action actionid="51905" script="quests/pits_of_inferno/lever_wall.lua" />
+	<action actionid="51908" script="quests/pits_of_inferno/lever_wall.lua" />
+	<action actionid="51909" script="quests/pits_of_inferno/lever_wall.lua" />
+	<action actionid="51910" script="quests/pits_of_inferno/lever_wall.lua" />
+	<action actionid="51911" script="quests/pits_of_inferno/lever_wall.lua" />
+	<action actionid="51912" script="quests/pits_of_inferno/lever_wall.lua" />
+	<action actionid="51913" script="quests/pits_of_inferno/lever_wall.lua" />
+	<action actionid="51914" script="quests/pits_of_inferno/lever_wall.lua" />
+	<action actionid="51915" script="quests/pits_of_inferno/lever_wall.lua" />
+	<action actionid="51916" script="quests/pits_of_inferno/lever_wall.lua" />
+	<action actionid="51917" script="quests/pits_of_inferno/lever_wall.lua" />
+	<action actionid="51918" script="quests/pits_of_inferno/lever_wall.lua" />
+	<action actionid="51919" script="quests/pits_of_inferno/lever_wall.lua" />
+	<action actionid="51920" script="quests/pits_of_inferno/lever_wall.lua" />
+	<action actionid="51921" script="quests/pits_of_inferno/floor_lever.lua" />
+	<action actionid="51922" script="quests/pits_of_inferno/floor_lever.lua" />
+	<action actionid="51932" script="quests/pits_of_inferno/floor_lever.lua" />
+	<action actionid="51940" script="quests/pits_of_inferno/floor_lever.lua" />
+	<action actionid="51941" script="quests/pits_of_inferno/floor_lever.lua" />
+	<action actionid="51943" script="quests/pits_of_inferno/mirror.lua" />
+	<action actionid="51954" script="quests/pits_of_inferno/completo.lua" />
+	<action uniqueid="10203" script="quests/pits_of_inferno/oil_lever.lua" />
+	<action uniqueid="10544" script="quests/pits_of_inferno/poireward.lua" />
+	<action uniqueid="10545" script="quests/pits_of_inferno/poireward.lua" />
+	<action uniqueid="10546" script="quests/pits_of_inferno/poireward.lua" />
+	<action uniqueid="10547" script="quests/pits_of_inferno/poireward.lua" />
+	<action uniqueid="10548" script="quests/pits_of_inferno/poireward.lua" />
+	<action uniqueid="10549" script="quests/pits_of_inferno/poireward.lua" />
+	<action uniqueid="10550" script="quests/pits_of_inferno/poireward.lua" />
+	<action uniqueid="10551" script="quests/pits_of_inferno/poireward.lua" />
+	<action uniqueid="10552" script="quests/pits_of_inferno/poireward.lua" />
+	<action uniqueid="2005" script="quests/demon_helmet_lever.lua" /> 
+	<action fromuid="4020" touid="4022" script="quests/demon_helmet_reward.lua" /> 
+	<action uniqueid="2208" script="quests/annihilator.lua" />
+	<action uniqueid="5000" script="quests/annihilator.lua" />
+	<action fromuid="4015" touid="4018" script="quests/annihilator_reward.lua" />
+	<action uniqueid="15091" script="quests/fire_axe.lua" /> 
+	<action uniqueid="15092" script="quests/fire_axe_bones.lua" /> 
+	<action uniqueid="15040" script="quests/white_pearl.lua" /> 
+	<action uniqueid="15089" script="quests/hydra_egg.lua" /> 
+	<action uniqueid="25278" script="quests/behemoth_quest.lua" /> 
+	<action uniqueid="25281" script="quests/behemoth_quest_gate.lua" /> 
+	<action actionid="50027" script="quests/hellgate_lever.lua" /> 
+	<action actionid="3012" script="quests/hellgate_door.lua" /> 
+	<action fromuid="8058" touid="8061" script="quests/elvenbane_quest.lua" /> 
+	<action actionid="4109" script="quests/paradox_tower_switches.lua" /> 
+	<action actionid="4110" script="quests/paradox_tower_switches.lua" /> 
+	<action actionid="4111" script="quests/paradox_tower_switches.lua" /> 
+	<action actionid="4112" script="quests/paradox_tower_switches.lua" /> 
+	<action fromuid="15044" touid="15047" script="quests/paradox_tower_reward.lua" /> 
+
+	
+	<action itemid="2120" script="tools/rope.lua" />
+	<action itemid="2416" script="tools/crowbar.lua" />
+	<action itemid="2420" script="tools/machete.lua" />
+	<action itemid="2442" script="tools/machete.lua" />
+	<action itemid="2550" script="tools/scythe.lua" />
+	<action itemid="2553" script="tools/pick.lua" />
+	<action itemid="2566" script="tools/kitchen_knife.lua" />
+	<action itemid="2580" script="tools/fishing.lua" allowfaruse="1" />
+	<action itemid="2554" script="tools/shovel.lua" />
+	<action itemid="5710" script="tools/shovel.lua" />
+	<action itemid="7731" script="tools/rope.lua" />
+	<action itemid="10511" script="tools/tool_gear.lua" />
+	<action itemid="10513" script="tools/tool_gear.lua" />
+	<action itemid="10515" script="tools/tool_gear.lua" />
+
+	
+	<action fromid="1873" toid="1876" script="other/decayto.lua" />
+	<action fromid="2041" toid="2042" script="other/decayto.lua" />
+	<action fromid="2044" toid="2045" script="other/decayto.lua" />
+	<action fromid="2047" toid="2048" script="other/decayto.lua" />
+	<action fromid="2050" toid="2055" script="other/decayto.lua" />
+	<action fromid="2162" toid="2163" script="other/decayto.lua" />
+	<action fromid="5812" toid="5813" script="other/decayto.lua" />
+	<action itemid="7183" script="other/decayto.lua" />
+	<action itemid="10719" script="other/decayto.lua" />
+	<action itemid="11401" script="other/decayto.lua" />
+
+	
+	<action itemid="2362" script="other/food.lua" />
+	<action fromid="2666" toid="2691" script="other/food.lua" />
+	<action fromid="2695" toid="2696" script="other/food.lua" />
+	<action fromid="2787" toid="2796" script="other/food.lua" />
+	<action itemid="5097" script="other/food.lua" />
+	<action itemid="6125" script="other/food.lua" />
+	<action fromid="6278" toid="6279" script="other/food.lua" />
+	<action fromid="6393" toid="6394" script="other/food.lua" />
+	<action itemid="6501" script="other/food.lua" />
+	<action fromid="6541" toid="6545" script="other/food.lua" />
+	<action itemid="6569" script="other/food.lua" />
+	<action itemid="6574" script="other/food.lua" />
+	<action fromid="7158" toid="7159" script="other/food.lua" />
+	<action fromid="7372" toid="7377" script="other/food.lua" />
+	<action fromid="7909" toid="7910" script="other/food.lua" />
+	<action itemid="7963" script="other/food.lua" />
+	<action itemid="8112" script="other/food.lua" />
+	<action fromid="8838" toid="8845" script="other/food.lua" />
+	<action itemid="8847" script="other/food.lua" />
+	<action itemid="9005" script="other/food.lua" />
+	<action itemid="9111" script="other/food.lua" />
+	<action itemid="9114" script="other/food.lua" />
+	<action itemid="9116" script="other/food.lua" />
+	<action itemid="9996" script="other/food.lua" />
+	<action itemid="10454" script="other/food.lua" />
+	<action itemid="11246" script="other/food.lua" />
+	<action itemid="11370" script="other/food.lua" />
+	<action itemid="11429" script="other/food.lua" />
+	<action fromid="12415" toid="12418" script="other/food.lua" />
+	<action fromid="12637" toid="12639" script="other/food.lua" />
+
+	
+	<action fromid="2070" toid="2085" script="other/music.lua" />
+	<action itemid="2332" script="other/music.lua" />
+	<action itemid="2364" script="other/music.lua" />
+	<action fromid="2367" toid="2373" script="other/music.lua" />
+	<action fromid="3951" toid="3953" script="other/music.lua" />
+	<action itemid="3957" script="other/music.lua" />
+	<action itemid="5786" script="other/music.lua" />
+	<action fromid="6572" toid="6573" script="other/music.lua" />
+
+	
+	<action fromid="3901" toid="3938" script="other/construction_kits.lua" />
+	<action fromid="5086" toid="5088" script="other/construction_kits.lua" />
+	<action itemid="6114" script="other/construction_kits.lua" />
+	<action itemid="6115" script="other/construction_kits.lua" />
+	<action itemid="6372" script="other/construction_kits.lua" />
+	<action itemid="6373" script="other/construction_kits.lua" />
+	<action itemid="8692" script="other/construction_kits.lua" />
+	<action itemid="9974" script="other/construction_kits.lua" />
+	<action itemid="11124" script="other/construction_kits.lua" />
+	<action itemid="11126" script="other/construction_kits.lua" />
+	<action itemid="11133" script="other/construction_kits.lua" />
+	<action itemid="11205" script="other/construction_kits.lua" />
+
+	
+	<action itemid="1775" script="other/fluids.lua" />
+	<action fromid="2005" toid="2009" script="other/fluids.lua" />
+	<action fromid="2011" toid="2015" script="other/fluids.lua" />
+	<action itemid="2023" script="other/fluids.lua" />
+	<action fromid="2031" toid="2034" script="other/fluids.lua" />
+	<action fromid="2574" toid="2577" script="other/fluids.lua" />
+	<action itemid="5553" script="other/fluids.lua" />
+
+	
+	<action itemid="6558" script="other/potions.lua" />
+	<action fromid="7439" toid="7440" script="other/potions.lua" />
+	<action itemid="7443" script="other/potions.lua" />
+	<action fromid="7588" toid="7591" script="other/potions.lua" />
+	<action itemid="7618" script="other/potions.lua" />
+	<action itemid="7620" script="other/potions.lua" />
+	<action fromid="8472" toid="8474" script="other/potions.lua" />
+	<action itemid="8704" script="other/potions.lua" />
+
+	
+	<action itemid="430" script="other/teleport.lua" />
+	<action itemid="486" script="other/snow_heap.lua" />
+	<action itemid="1369" script="other/teleport.lua" />
+	<action itemid="1386" script="other/teleport.lua" />
+	<action fromid="1728" toid="1731" script="other/watch.lua" />
+	<action fromid="1816" toid="1817" script="other/wall_mirror.lua" />
+	<action fromid="1843" toid="1844" script="other/wall_mirror.lua" />
+	<action fromid="1846" toid="1847" script="other/wall_mirror.lua" />
+	<action fromid="1849" toid="1850" script="other/wall_mirror.lua" />
+	<action itemid="2036" script="other/watch.lua" />
+	<action itemid="2093" script="other/water_pipe.lua" />
+	<action itemid="2095" script="other/bird_cage.lua" />
+	<action itemid="2096" script="other/candlestick.lua" />
+	<action itemid="2099" script="other/water_pipe.lua" />
+	<action itemid="2114" script="other/piggy_bank.lua" />
+    <action itemid="2229" script="other/candlestick.lua" />
+	<action fromid="2376" toid="2404" script="other/destroy.lua" />
+	<action fromid="2406" toid="2415" script="other/destroy.lua" />
+	<action fromid="2417" toid="2419" script="other/destroy.lua" />
+	<action fromid="2421" toid="2441" script="other/destroy.lua" />
+	<action fromid="2443" toid="2453" script="other/destroy.lua" />
+	<action itemid="2579" script="other/trap.lua" />
+	<action itemid="2692" script="other/create_bread.lua" />
+	<action itemid="2693" script="other/create_bread.lua" />
+	<action itemid="2694" script="other/create_bread.lua" />
+    <action itemid="6277" script="other/create_bread.lua" />
+    <action itemid="6280" script="other/create_bread.lua" />
+    <action itemid="6523" script="other/gingerbread_recipe.lua" />
+    <action itemid="8846" script="other/create_bread.lua" />
+    <action itemid="8848" script="other/create_bread.lua" />
+    <action itemid="9112" script="other/create_bread.lua" />
+    <action itemid="9113" script="other/create_bread.lua" />
+    <action itemid="9115" script="other/create_bread.lua" />
+	<action itemid="2785" script="other/blueberry_bush.lua" />
+	<action itemid="3678" script="other/teleport.lua" />
+	<action itemid="3900" script="other/watch.lua" />
+	<action itemid="5543" script="other/teleport.lua" />
+	<action fromid="5792" toid="5797" script="other/die.lua" />
+	<action itemid="6092" script="other/watch.lua" />
+	<action itemid="6576" script="other/fireworks_rocket.lua" />
+	<action itemid="6578" script="other/party_hat.lua" />
+    <action itemid="7498" script="other/potionpack.lua" />
+	<action itemid="7552" script="other/large_seashell.lua" />
+	<action itemid="7828" script="other/watch.lua" />
+	<action fromid="7904" toid="7907" script="other/bed_modification_kits.lua" />
+	<action fromid="9443" toid="9444" script="other/watch.lua" />
+
+    <action fromaid="50030" toaid="50056" script="other/thaisExhibition.lua" />
+
+    
+    <action actionid="15074" script="quests/rookgaard/rat_bridge.lua" />
+    <action actionid="3101" script="quests/rookgaard/academy_switch.lua" />
+    <action actionid="3102" script="quests/rookgaard/train_monster1.lua" />
+    <action actionid="3103" script="quests/rookgaard/train_monster2.lua" />
+    <action actionid="3104" script="quests/rookgaard/train_monster3.lua" />
+    <action actionid="3105" script="quests/rookgaard/train_monster4.lua" />
+    <action actionid="3106" script="quests/rookgaard/bear_room_stone.lua" />
+    <action actionid="3107" script="quests/rookgaard/katana_door.lua" />
+    <action actionid="3109" script="quests/rookgaard/golden_key.lua" />
+    <action actionid="3111" script="quests/rookgaard/minomage_door.lua" />
+    <action actionid="3112" script="quests/rookgaard/spike_sword_door.lua" />
+    <action uniqueid="25062" script="quests/rookgaard/rogers_door.lua" />
+
+    
+    <action actionid="25009" script="quests/bright_sword_oven.lua" />
+    <action actionid="25010" script="quests/bright_sword_ring.lua" />
+    <action actionid="25011" script="quests/bright_sword_barrel.lua" />
+
+    
+    <action uniqueid="8890" script="quests/desert_quest.lua" />
+
+    
+    <action uniqueid="25102" script="quests/demon_legs.lua" />
+    <action uniqueid="25105" script="quests/demon_legs_start.lua" />
+    <action uniqueid="25106" script="quests/demon_legs_chest.lua" />
+
+    
+    <action uniqueid="1654" script="quests/draconia_parede.lua" />
+    <action uniqueid="1657" script="quests/draconia_pedra.lua" />
+
+    
+    <action actionid="42366" script="quests/arena_doors.lua" />
+    <action actionid="42376" script="quests/arena_doors.lua" />
+    <action actionid="42386" script="quests/arena_doors.lua" />
+    <action actionid="42357" script="quests/arena_doors.lua" />
+    <action fromaid="42361" toaid="42365" script="quests/arena_reward.lua" />
+    <action fromaid="42371" toaid="42375" script="quests/arena_reward.lua" />
+    <action fromaid="42381" toaid="42385" script="quests/arena_reward.lua" />
+
+    
+    <action uniqueid="8604" script="quests/blue_djinn_quest1.lua" />
+    <action uniqueid="8501" script="quests/green_djinn_final.lua" />
+
+    
+    <action uniqueid="25020" script="quests/secret_boh.lua" />
+    <action uniqueid="25021" script="quests/secret_boh_switch.lua" />
+    <action uniqueid="25024" script="quests/secret_boh_reward.lua" />
+
+    
+    <action uniqueid="15064" script="quests/blessed_shield.lua" />
+    <action uniqueid="2503" script="quests/dwarven_armor.lua" />
+    <action uniqueid="15041" script="quests/vampire_shield.lua" />
+
+    
+    <action uniqueid="25001" script="quests/warlock_hell.lua" />
+    <action uniqueid="2381" script="quests/devil_helmet.lua" />
+    <action uniqueid="25077" script="quests/mintwallin_quest.lua" />
+    <action uniqueid="25076" script="quests/mintwallin_door.lua" />
+    <action uniqueid="15082" script="quests/naginata_quest.lua" />
+    <action uniqueid="15083" script="quests/naginata_switch.lua" />
+    
+    <action uniqueid="41710" script="quests/inquisition_reward.lua" />
+    <action uniqueid="41711" script="quests/inquisition_reward.lua" />
+    <action uniqueid="41712" script="quests/inquisition_reward.lua" />
+    <action uniqueid="41713" script="quests/inquisition_reward.lua" />
+    <action uniqueid="41714" script="quests/inquisition_reward.lua" />
+    <action uniqueid="41715" script="quests/inquisition_reward.lua" />
+    <action uniqueid="41716" script="quests/inquisition_reward.lua" />
+    <action uniqueid="41717" script="quests/inquisition_reward.lua" />
+    <action uniqueid="41718" script="quests/inquisition_reward.lua" />
+    
+    <action uniqueid="41719" script="quests/inquisition_grimoire.lua" />
+    
+    <action itemid="133" script="quests/inquisition_haunted_ruin.lua" />
+    
+
+    
+    
+    <action itemid="7537" script="quests/spider_cult_eggs.lua" />
+    
+    <action itemid="5908" script="quests/botany_sampling.lua" />
+    
+    <action actionid="15100" script="quests/formorgar_hoist.lua" />
+    <action actionid="15101" script="quests/formorgar_hoist.lua" />
+    
+    <action actionid="1000" script="quests/ghoul_room_well.lua" />
+    
+    <action itemid="4863" script="quests/bone_pit_ectoplasm.lua" />
+    
+    <action itemid="8205" script="quests/exterminator_flask.lua" />
+    
+    <action itemid="12545" script="quests/fathers_burden_corpses.lua" />
+    <action itemid="12546" script="quests/fathers_burden_corpses.lua" />
+    <action itemid="12547" script="quests/fathers_burden_corpses.lua" />
+    <action actionid="2000" script="quests/fathers_burden_corpses.lua" />
+    
+    <action itemid="7142" script="quests/barbarian_test.lua" />
+    <action itemid="7140" script="quests/barbarian_test.lua" />
+    <action itemid="7141" script="quests/barbarian_test.lua" />
+    <action itemid="7174" script="quests/barbarian_test.lua" />
+    <action itemid="7175" script="quests/barbarian_test.lua" />
+    <action itemid="5902" script="quests/barbarian_test.lua" />
+    <action itemid="5666" script="quests/barbarian_test.lua" />
+    <action itemid="5667" script="quests/barbarian_test.lua" />
+    <action itemid="5668" script="quests/barbarian_test.lua" />
+    <action itemid="6074" script="quests/barbarian_test.lua" />
+<action actionid="60001" script="quests/large/demon_oak.lua" />
+	&lt;!-- Demon Oak Quest --&gt;
+<action actionid="60002" script="quests/large/yalahar_service.lua" />
+	&lt;!-- In Service of Yalahar --&gt;
+<action actionid="60003" script="quests/large/wrath_emperor.lua" />
+	&lt;!-- Wrath of the Emperor --&gt;
+<action actionid="60004" script="quests/large/ice_islands.lua" />
+	&lt;!-- Ice Islands --&gt;
+<action actionid="60005" script="quests/large/thieves_guild.lua" />
+	&lt;!-- Thieves Guild --&gt;
+<action actionid="60006" script="quests/large/new_frontier.lua" />
+	&lt;!-- New Frontier --&gt;
+<action actionid="60007" script="quests/large/shadows_yalahar.lua" />
+	&lt;!-- Shadows of Yalahar --&gt;
+<action actionid="60008" script="quests/large/ancient_tombs.lua" />
+	&lt;!-- Ancient Tombs --&gt;
+<action actionid="60009" script="quests/large/ape_city.lua" />
+	&lt;!-- Ape City --&gt;
+<action actionid="60010" script="quests/large/blessed_stake.lua" />
+	&lt;!-- Blessed Stake --&gt;
+<action actionid="60011" script="quests/large/sea_of_light.lua" />
+	&lt;!-- Sea of Light --&gt;
+<action actionid="60012" script="quests/large/koshei.lua" />
+	&lt;!-- Koshei the Rotten --&gt;
+<action actionid="60013" script="quests/large/kissing_pig.lua" />
+	&lt;!-- Kissing a Pig --&gt;
+<action actionid="60014" script="quests/large/killing_name.lua" />
+	&lt;!-- Killing in the Name of --&gt;
+<action actionid="60015" script="quests/large/pilgrimage_ashes.lua" />
+	&lt;!-- Pilgrimage of Ashes --&gt;
+<action actionid="60016" script="quests/large/machinery_war.lua" />
+	&lt;!-- Machinery of War --&gt;
+<action actionid="60017" script="quests/large/nomads_land.lua" />
+	&lt;!-- Nomads Land --&gt;
+<action actionid="60018" script="quests/large/hot_cuisine.lua" />
+	&lt;!-- Hot Cuisine --&gt;
+<action actionid="60019" script="quests/large/dreamer_challenge.lua" />
+	&lt;!-- Dreamer's Challenge --&gt;
+<action actionid="60020" script="quests/large/blood_brothers.lua" />
+	&lt;!-- Blood Brothers --&gt;
+<action actionid="60021" script="quests/large/children_revolution.lua" />
+	&lt;!-- Children of the Revolution --&gt;
+<action actionid="60022" script="quests/large/elemental_spheres.lua" />
+	&lt;!-- Elemental Spheres --&gt;
+<action actionid="60023" script="quests/large/beregar.lua" />
+	&lt;!-- Hidden City of Beregar --&gt;
+<action actionid="60024" script="quests/large/spirit_will.lua" />
+	&lt;!-- Spirit Will Get You --&gt;
+<action actionid="60025" script="quests/large/treasure_hunt.lua" />
+	&lt;!-- Treasure Hunt --&gt;
+</actions>

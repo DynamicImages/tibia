@@ -60,7 +60,6 @@ end
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()
-	local mission = Storage.Quest.U8_2.TrollSabotage
 	if not npcHandler:checkInteraction(npc, creature) then
 		return false
 	end
@@ -72,10 +71,10 @@ local function creatureSayCallback(npc, creature, type, message)
 				"Could you look for this mean beast, find out why he did and either get me some money ormy necklace to rebuild my business?",
 			}, npc, creature)
 			npcHandler:setTopic(playerId, 1)
-		elseif player:getStorageValue(Storage.Quest.U8_2.TrollSabotageQuest.Questline) == 2 and player:removeItem(7754, 1) then
+		elseif player:getStorageValue(Storage.Quest.U8_2.TrollSabotageQuest.Questline) == 2 and player:removeItem(8584, 1) then
 			npcHandler:say("Thank you sooo much <sniffs>. Well, you know I lost everything, but recently I found this strange rope here. I don't need it, here take it!", npc, creature)
 			player:setStorageValue(Storage.Quest.U8_2.TrollSabotageQuest.Questline, 3)
-			player:addItem(646, 1)
+			player:addItem(7731, 1)
 		end
 	elseif MsgContains(message, "yes") then
 		if npcHandler:getTopic(playerId) == 1 then

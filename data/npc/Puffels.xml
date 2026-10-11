@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Puffels" script="Puffels.lua" walkinterval="2000" floorchange="0">
+	<health now="100" max="100" />
+	<look type="21" head="0" body="0" legs="0" feet="0" />
+	<spawn x="33269" y="31850" z="8" />
+	<parameters>
+		<parameter key="message_greet" value="Yeah, another fool disturbing me, what a joy." />
+		<parameter key="message_farewell" value="Whatever." />
+	</parameters>
+</npc>

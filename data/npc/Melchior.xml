@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Melchior" script="Melchior.lua" walkinterval="2000" floorchange="0">
+	<health now="100" max="100" />
+	<look type="130" head="0" body="25" legs="59" feet="115" />
+	<spawn x="33143" y="32828" z="7" />
+	<parameters>
+		<parameter key="message_greet" value="Greetings, |PLAYERNAME|. I do not see your face, but I can read a thousand things in your voice!" />
+		<parameter key="message_farewell" value="May the light be with you." />
+	</parameters>
+</npc>

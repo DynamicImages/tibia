@@ -53,7 +53,13 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
-	local storage = Storage.Quest.U7_24.TheParadoxTower
+	-- This engine has no Storage.Quest.* tables; map the canary field names
+	-- onto this datapack's PlayerStorageKeys (see data/lib/core/storages.lua).
+	local storage = {
+		TheFearedHugo = PlayerStorageKeys.paradoxTowerFearedHugo,
+		FavoriteColour = PlayerStorageKeys.paradoxTowerFavoriteColour,
+		Mathemagics = PlayerStorageKeys.paradoxTowerMathemagics,
+	}
 	if MsgContains(message, "test") then
 		npcHandler:say("Death awaits those who fail the test of the three seals! Do you really want me to test you?", npc, creature)
 		npcHandler:setTopic(playerId, 1)

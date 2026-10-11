@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Pydar" script="Pydar.lua" walkinterval="2000" floorchange="0">
+	<health now="100" max="100" />
+	<look type="160" head="95" body="94" legs="132" feet="118" />
+	<spawn x="32655" y="31893" z="11" />
+	<parameters>
+		<parameter key="message_greet" value="Be greeted |PLAYERNAME|! I can smell the scent of a phoenix on you!" />
+		<parameter key="message_farewell" value="May the fire in your heart never die." />
+	</parameters>
+</npc>

@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<npc name="Padreia" script="Padreia.lua" walkinterval="2000" floorchange="0">
+	<health now="100" max="100" />
+	<look type="138" head="0" body="87" legs="85" feet="95" />
+	<spawn x="32300" y="31816" z="7" />
+	<parameters>
+		<parameter key="message_greet" value="Crunor's blessings. I am glad to see you again, |PLAYERNAME|!" />
+		<parameter key="message_farewell" value="Farewell, |PLAYERNAME|. May Crunor be with you, my child." />
+	<parameter key="shop_sellable" value="Flask of Cough Syrup,4839,50" /><parameter key="module_shop" value="1" /></parameters>
+</npc>

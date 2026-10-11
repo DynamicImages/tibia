@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="A Wrinkled Beholder" script="A Wrinkled Beholder.lua" walkinterval="2000" floorchange="0">
+	<health now="100" max="100" />
+	<look type="17" head="0" body="0" legs="0" feet="0" />
+	<spawn x="32788" y="31690" z="13" />
+	<parameters>
+		<parameter key="message_greet" value="What is this? An optically challenged entity called |PLAYERNAME|. How fascinating!" />
+		<parameter key="message_farewell" value="Strange entity. I will record this encounter." />
+	</parameters>
+</npc>

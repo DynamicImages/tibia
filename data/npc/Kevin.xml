@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Kevin" script="Kevin.lua" walkinterval="2000" floorchange="0">
+	<health now="100" max="100" />
+	<look type="128" head="76" body="43" legs="38" feet="76" />
+	<spawn x="32569" y="32018" z="6" />
+	<parameters>
+		<parameter key="message_greet" value="Greetings |PLAYERNAME|, what brings you here?" />
+		<parameter key="message_farewell" value="How rude!" />
+	</parameters>
+</npc>

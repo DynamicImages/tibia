@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Charles" script="Charles.lua" walkinterval="2000" floorchange="0">
+	<health now="100" max="100" />
+	<look type="134" head="57" body="29" legs="95" feet="98" />
+	<spawn x="32529" y="32785" z="6" />
+	<parameters>
+		<parameter key="message_greet" value="Ahoi." />
+		<parameter key="message_farewell" value="Bye." />
+	</parameters>
+</npc>

@@ -104,7 +104,7 @@ local function creatureSayCallback(npc, creature, type, message)
 
 	-- The paradox tower quest
 	if MsgContains(message, "math") then
-		if player:getStorageValue(Storage.Quest.U7_24.TheParadoxTower.Mathemagics) < 1 then
+		if player:getStorageValue(PlayerStorageKeys.paradoxTowerMathemagics) < 1 then
 			npcHandler:say(
 				"My surreal numbers are based on astonishing facts. \z
 				Are you interested in learning the secret of mathemagics?",
@@ -123,8 +123,8 @@ local function creatureSayCallback(npc, creature, type, message)
 		npcHandler:say("Very interesting. So are you ready to proceed in your lesson in mathemagics?", npc, creature)
 		npcHandler:setTopic(playerId, 8)
 	elseif MsgContains(message, "yes") and npcHandler:getTopic(playerId) == 8 then
-		if player:getStorageValue(Storage.Quest.U7_24.TheParadoxTower.Mathemagics) < 1 then
-			player:setStorageValue(Storage.Quest.U7_24.TheParadoxTower.Mathemagics, 1)
+		if player:getStorageValue(PlayerStorageKeys.paradoxTowerMathemagics) < 1 then
+			player:setStorageValue(PlayerStorageKeys.paradoxTowerMathemagics, 1)
 			player:addAchievement("Mathemagician")
 			npcHandler:say("So know that everything is based on the simple fact that 1 + 1 = 1!", npc, creature)
 			npcHandler:setTopic(playerId, 0)

@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<npc name="Kroox" script="Kroox.lua" walkinterval="2000" floorchange="0">
+	<health now="100" max="100" />
+	<look type="160" head="0" body="120" legs="82" feet="95" />
+<voices>
+<voice text="By the sons of fire! Best weapons in town!" interval2="100" margin="1" yell="no" />
+</voices>
+	<parameters>
+		<parameter key="message_greet" value="Welcome to Kroox Quality Armor, |PLAYERNAME|! Wanna take a look, ask me for a {trade}." />
+		<parameter key="message_farewell" value="Good bye. Come back soon." />
+		<parameter key="message_walkaway" value="Good bye. Come back soon." />
+		<parameter key="message_sendtrade" value="You look, you like, you buy!" />
+		<parameter key="module_shop" value="1" />
+		<parameter key="shop_buyable" value="steel helmet,2457,580;chain helmet,2458,52;iron helmet,2459,390;brass helmet,2460,120;brass legs,2478,195;chain legs,2648,80;plate armor,2463,1200;chain armor,2464,200;brass armor,2465,450;steel shield,2509,240;plate shield,2510,125;dwarven shield,2525,500;Doublet,2485,16;Jacket,2650,12;Leather Boots,2643,10;Soldier Helmet,2481,110;Studded Helmet,2482,63;Viking Helmet,2473,265;Viking Shield,2531,260" />
+		<parameter key="shop_sellable" value="steel helmet,2457,293;chain helmet,2458,17;iron helmet,2459,150;brass helmet,2460,30;devil helmet,2462,450;viking helmet,2473,66;warrior helmet,2475,696;knight legs,2477,375;brass legs,2478,49;plate legs,2647,115;chain legs,2648,25;plate armor,2463,400;chain armor,2464,70;brass armor,2465,150;plate shield,2510,45;brass shield,2511,25;wooden shield,2512,5;battle shield,2513,95;dwarven shield,2525,100;Doublet,2485,3;Jacket,2650,1;Leather Boots,2643,2;Legion Helmet,2480,22;Small Axe,2559,5;Soldier Helmet,2481,16;Steel Shield,2509,80;Studded Helmet,2482,20;Viking Shield,2531,85" />
+	</parameters>
+</npc>

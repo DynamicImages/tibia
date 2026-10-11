@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<npc name="Anerui" script="Anerui.lua" walkinterval="2000" floorchange="0">
+	<health now="100" max="100" />
+	<look type="63" head="0" body="0" legs="0" feet="0" />
+	<spawn x="32669" y="31659" z="7" />
+	<parameters>
+		<parameter key="message_greet" value="Ashari |PLAYERNAME|." />
+		<parameter key="message_farewell" value="Asha Thrazi." />
+		<parameter key="shop_buyable" value="meat,2666,4;ham,2671,6;" />
+	<parameter key="shop_sellable" value="Ham,2671,6;Meat,2666,4" /><parameter key="module_shop" value="1" /></parameters>
+</npc>

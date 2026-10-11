@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<npc name="Tom" script="Tom.lua" walkinterval="2000" floorchange="0">
+	<health now="100" max="100" />
+	<look type="129" head="113" body="115" legs="58" feet="115" />
+	<spawn x="32085" y="32199" z="7" />
+	<parameters>
+		<parameter key="message_greet" value="I'm Tom the Tanner. How can I help you |PLAYERNAME|?" />
+		<parameter key="message_farewell" value="Doh?" />
+	<parameter key="shop_sellable" value="bear paw,5896,10;dead rabbit,2992,2;dead rat,2813,2;dead wolf,2826,5;minotaur leather,5878,12;wolf paw,5897,7;Antlers,11214,5;Bunch of Troll Hair,10606,5;Lump of Dirt,10609,2;Minotaur Horn,12428,15;Orc Leather,12435,8;Orc Tooth,11113,40;Pelvis Bone,12437,5;Pig Foot,10610,2;Poison Spider Shell,12441,3;Spider Fangs,8859,4;Wool,11236,10" /><parameter key="module_shop" value="1" /></parameters>
+</npc>

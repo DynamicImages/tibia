@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<npc name="Perod" script="Perod.lua" walkinterval="2000" floorchange="0">
+	<health now="100" max="100" />
+	<look type="128" head="39" body="125" legs="29" feet="114" addons="0" />
+<parameters>
+<parameter key="message_greet" value="Greetings, dear |PLAYERNAME|. What do you need? I sell general {equipment} and {distance} weapons." />
+		<parameter key="message_sendtrade" value="Of course, just browse through my wares. If you're only interested in {distance} equipment or a {football}, let me know." />
+		<parameter key="module_shop" value="1" />
+		<parameter key="shop_buyable" value="arrow,2544,3;bolt,2543,4;bow,2456,400;camouflage backpack,3940,20;camouflage bag,3939,5;crossbow,2455,500;earth arrow,7850,5;fishing rod,2580,150;flaming arrow,7840,5;flash arrow,7838,5;machete,2420,35;onyx arrow,7365,7;pick,2553,50;piercing bolt,7363,5;power bolt,2547,7;present,1990,10;rope,2120,50;royal spear,7378,15;scroll,1949,5;scythe,2550,50;shiver arrow,7839,5;shovel,2554,50;sniper arrow,7364,5;spear,2389,9;throwing star,2399,42;torch,2050,2;valentine's card,6538,30;watch,6091,20;worm,3976,1;Blue Quiver,38504,400;Bottle,2007,3;Candelabrum,2041,8;Candlestick,2047,2;Closed Trap,2578,280;Crowbar,2416,260;Crystalline Arrow,18304,20;Cup,2013,2;Drill Bolt,18436,12;Envenomed Arrow,18437,12;Greeting Card,6387,30;Hand Auger,33990,25;Mug,2012,4;Net,34145,50;Plate,2035,6;Prismatic Bolt,18435,20;Red Quiver,38505,400;Tarsal Arrow,15648,6;Vortex Bolt,15649,6" />
+		<parameter key="shop_sellable" value="bow,2456,100;crossbow,2455,120;spear,2389,3;Closed Trap,2578,75;Crowbar,2416,50;Fishing Rod,2580,40;Machete,2420,6;Scythe,2550,10;Watch,2036,6;Wooden Hammer,2556,15" />
+	</parameters>
+</npc>

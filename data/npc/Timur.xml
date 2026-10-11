@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<npc name="Timur" script="Timur.lua" walkinterval="2000" floorchange="0">
+	<health now="100" max="100" />
+	<look type="128" head="0" body="116" legs="102" feet="95" />
+	<spawn x="32191" y="32443" z="7" />
+	<parameters>
+		<parameter key="message_greet" value="Hello, |PLAYERNAME|. Come in and buy." />
+		<parameter key="message_farewell" value="Bye, bye." />
+		<parameter key="shop_buyable" value="arrow,2544,3;bolt,2543,4;fishing rod,2580,150;rope,2120,50;viking helmet,2473,265;worm,3976,1;Bottle,2007,3;Candelabrum,2041,8;Candlestick,2047,2;Closed Trap,2578,280;Crowbar,2416,260;Hand Auger,33990,25;Machete,2420,35;Net,34145,50;Scythe,2550,50;Watch,2036,20" />
+		<parameter key="shop_sellable" value="bow,2456,130;crossbow,2455,160;hatchet,2388,25;mace,2398,30;viking helmet,2473,66;Closed Trap,2578,75;Crowbar,2416,50;Fishing Rod,2580,40;Machete,2420,6;Scythe,2550,10;Watch,2036,6;Wooden Hammer,2556,15" />
+	<parameter key="module_shop" value="1" /></parameters>
+</npc>

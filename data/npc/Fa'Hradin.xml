@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Fa'hradin" script="Fa'hradin.lua" walkinterval="2000" floorchange="0">
+	<health now="100" max="100" />
+	<look type="80" head="0" body="0" legs="0" feet="0" />
+	<spawn x="33106" y="32541" z="5" />
+	<parameters>
+		<parameter key="message_greet" value="Aaaah... what have we here. A human - interesting. And such an ugly specimen, too... All right, human |PLAYERNAME|. How can I help you?" />
+		<parameter key="message_farewell" value="Farewell, human." />
+	</parameters>
+</npc>

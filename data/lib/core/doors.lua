@@ -2,7 +2,8 @@
 -- Replaces the old flat door ID lists that were in global.lua
 
 -- ID of the keys
-keysID = { 2967, 2968, 2969, 2970, 2971, 2972, 2973, 21392 }
+-- 2088 = silver key (Black Knight villa, key number 5010), 2091 = golden key (Deeper Fibula, key number 3980)
+keysID = { 2088, 2091, 2967, 2968, 2969, 2970, 2971, 2972, 2973, 21392 }
 
 -- The lockedDoor is the doors with the description "It is locked". Use this (with no action) to keep a door permanently isolated.
 -- The closedDoor is the doors that are unlocked, when using them open normally.

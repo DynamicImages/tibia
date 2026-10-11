@@ -14,7 +14,7 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 		return true
 	end
 
-    local reward = rewardItems[item.uid]
+    local reward = rewardItems[item:getUniqueId()]
     if not reward or ItemType(reward.id):getId() == 0 then
         player:getPosition():sendMagicEffect(CONST_ME_POFF)
         return true

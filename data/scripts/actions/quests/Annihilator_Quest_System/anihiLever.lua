@@ -61,19 +61,17 @@ local function doResetAnnihilator(leverPos)
     for x = config.quest_range.fromPos.x, config.quest_range.toPos.x do
         for y = config.quest_range.fromPos.y, config.quest_range.toPos.y do
             local t = Tile(Position(x, y, config.quest_range.fromPos.z))
-            if not t then goto continue end
-
-            for _, creature in pairs(t:getCreatures() or {}) do
-                if creature:isPlayer() then
-                    creature:teleportTo(config.quest_range.exit)
-                    config.quest_range.exit:sendMagicEffect(CONST_ME_TELEPORT)
-                    creature:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Your time has run out!")
-                elseif creature:isMonster() then
-                    creature:remove()
+            if t then
+                for _, creature in pairs(t:getCreatures() or {}) do
+                    if creature:isPlayer() then
+                        creature:teleportTo(config.quest_range.exit)
+                        config.quest_range.exit:sendMagicEffect(CONST_ME_TELEPORT)
+                        creature:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Your time has run out!")
+                    elseif creature:isMonster() then
+                        creature:remove()
+                    end
                 end
             end
-
-            ::continue::
         end
     end
 
@@ -83,7 +81,7 @@ end
 
 local annihilator = Action()
 function annihilator.onUse(player, item, fromPosition, target, toPosition, isHotkey)
-    if item.itemid ~= config.lever_id then
+    if item:getId() ~= config.lever_id then
         player:sendCancelMessage("The quest is currently in use. Please wait for the reset.")
         return true
     end

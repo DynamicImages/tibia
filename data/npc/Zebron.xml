@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Zebron" script="Zebron.lua" walkinterval="2000" floorchange="0">
+	<health now="100" max="100" />
+	<look type="128" head="95" body="15" legs="109" feet="76" />
+	<spawn x="32931" y="32071" z="9" />
+	<parameters>
+		<parameter key="message_greet" value="Greetings, high roller. So you care for a game, |PLAYERNAME|?" />
+		<parameter key="message_farewell" value="Hey, you can't leave. Luck is smiling on you. I can feel it!" />
+	</parameters>
+</npc>

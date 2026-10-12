@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<npc name="Bozo" script="Bozo.lua" walkinterval="2000" floorchange="0">
+	<health now="100" max="100" />
+	<look type="128" head="86" body="93" legs="82" feet="79" />
+	<spawn x="32313" y="32183" z="7" />
+	<parameters>
+		<parameter key="message_greet" value="Hello, hello, hello, little lady |PLAYERNAME|!" />
+		<parameter key="message_farewell" value="How did he do that??" />
+	<parameter key="message_decline" value="Is |TOTALCOST| gold coins too much for you? Get out of here!" /></parameters>
+</npc>

@@ -366,6 +366,16 @@ if NpcHandler == nil then
 
     -- Translates all message tags found in msg using parseInfo
     function NpcHandler:parseMessage(msg, parseInfo)
+        -- Table messages are supported by NpcHandler:say (doNPCTalkALot);
+        -- parse each line so greet()/unGreet() don't crash on them.
+        if type(msg) == "table" then
+            local parsed = {}
+            for i, m in ipairs(msg) do
+                parsed[i] = self:parseMessage(m, parseInfo)
+            end
+            return parsed
+        end
+
         local ret = msg
         for search, replace in pairs(parseInfo) do
             ret = string.gsub(ret, search, replace)

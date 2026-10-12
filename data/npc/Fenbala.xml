@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Fenbala" script="Fenbala.lua" walkinterval="2000" floorchange="0">
+	<health now="100" max="100" />
+	<look type="139" head="77" body="52" legs="64" feet="115" />
+	<spawn x="32320" y="31755" z="7" />
+	<parameters>
+		<parameter key="message_greet" value="HAIL TO THE QUEEN!" />
+		<parameter key="message_farewell" value="LONG LIVE THE QUEEN!" />
+	</parameters>
+</npc>

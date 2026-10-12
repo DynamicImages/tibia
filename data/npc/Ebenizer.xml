@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Ebenizer" script="Ebenizer.lua" walkinterval="2000" floorchange="0">
+	<health now="100" max="100" />
+	<look type="128" head="59" body="95" legs="87" feet="76" />
+	<spawn x="33175" y="31801" z="7" />
+	<parameters>
+		<parameter key="message_greet" value="Yes? What may I do for you, |PLAYERNAME|?" />
+		<parameter key="message_farewell" value="Have a nice day." />
+	</parameters>
+</npc>

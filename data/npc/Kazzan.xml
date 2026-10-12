@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Kazzan" script="Kazzan.lua" walkinterval="2000" floorchange="0">
+	<health now="100" max="100" />
+	<look type="130" head="95" body="13" legs="15" feet="76" />
+	<spawn x="33231" y="32389" z="6" />
+	<parameters>
+		<parameter key="message_greet" value="Feel welcome in the lands of the children of the enlightened Daraman, |PLAYERNAME|." />
+		<parameter key="message_farewell" value="May your soul flourish" />
+	</parameters>
+</npc>

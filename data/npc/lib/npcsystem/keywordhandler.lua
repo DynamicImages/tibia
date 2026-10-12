@@ -9,11 +9,13 @@ if not KeywordHandler then
 	}
 
 	-- Created a new keywordnode with the given keywords, callback function and parameters and without any childNodes.
-	function KeywordNode:new(keys, func, param)
+	function KeywordNode:new(keys, func, param, condition, action)
 		local obj = {}
 		obj.keywords = keys
 		obj.callback = func
 		obj.parameters = param
+		obj.condition = condition
+		obj.action = action
 		obj.children = {}
 		setmetatable(obj, self)
 		self.__index = self
@@ -22,6 +24,22 @@ if not KeywordHandler then
 
 	-- Calls the underlying callback function if it is not nil.
 	function KeywordNode:processMessage(cid, message)
+		if self.condition then
+			local player = Player(cid)
+			if player then
+				if not self.condition(player) then
+					return false
+				end
+			end
+		end
+
+		if self.action then
+			local player = Player(cid)
+			if player then
+				self.action(player)
+			end
+		end
+
 		return (not self.callback or
 			       self.callback(cid, message, self.keywords, self.parameters, self))
 	end
@@ -52,8 +70,8 @@ if not KeywordHandler then
 	function KeywordNode:getKeywords() return self.keywords end
 
 	-- Adds a childNode to this node. Creates the childNode based on the parameters (k = keywords, c = callback, p = parameters)
-	function KeywordNode:addChildKeyword(keywords, callback, parameters)
-		local new = KeywordNode:new(keywords, callback, parameters)
+	function KeywordNode:addChildKeyword(keywords, callback, parameters, condition, action)
+		local new = KeywordNode:new(keywords, callback, parameters, condition, action)
 		return self:addChildKeywordNode(new)
 	end
 
@@ -147,8 +165,8 @@ if not KeywordHandler then
 	end
 
 	-- Adds a new keyword to the root keywordnode. Returns the new node.
-	function KeywordHandler:addKeyword(keys, callback, parameters)
-		return self:getRoot():addChildKeyword(keys, callback, parameters)
+	function KeywordHandler:addKeyword(keys, callback, parameters, condition, action)
+		return self:getRoot():addChildKeyword(keys, callback, parameters, condition, action)
 	end
 
 	-- Adds an alias keyword for the previous node.

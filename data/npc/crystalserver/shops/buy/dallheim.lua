@@ -36,6 +36,15 @@ npcConfig.voices = {
 local keywordHandler = KeywordHandler:new()
 local npcHandler = NpcHandler:new(keywordHandler)
 
+-- Player.hasRookgaardShield is defined in canary's data/libs/functions/player.lua
+-- but was never ported to this datapack's data/lib. Define it here (guarded).
+if not Player.hasRookgaardShield then
+	function Player.hasRookgaardShield(self)
+		-- Wooden Shield, Studded Shield, Brass Shield, Plate Shield, Copper Shield
+		return self:getItemCount(3412) > 0 or self:getItemCount(3426) > 0 or self:getItemCount(3411) > 0 or self:getItemCount(3410) > 0 or self:getItemCount(3430) > 0
+	end
+end
+
 npcType.onThink = function(npc, interval)
 	npcHandler:onThink(npc, interval)
 end

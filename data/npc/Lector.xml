@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<npc name="Lector" script="Lector.lua" walkinterval="2000" floorchange="0">
+	<health now="100" max="100" />
+	<look type="128" head="79" body="38" legs="0" feet="124" />
+	<spawn x="32351" y="31795" z="7" />
+	<parameters>
+		<parameter key="message_greet" value="Welcome to my humble shop, |PLAYERNAME|." />
+		<parameter key="message_farewell" value="Please come and buy again." />
+		<parameter key="shop_buyable" value="meat,2666,3;ham,2671,6;" />
+	<parameter key="shop_sellable" value="Ham,2671,6;Meat,2666,3" /><parameter key="module_shop" value="1" /></parameters>
+</npc>

@@ -70,31 +70,49 @@ keywordHandler:addAliasKeyword({ "hello" })
 keywordHandler:addFarewellKeyword({ "bye" }, { npcHandler = npcHandler, text = "Good bye, |PLAYERNAME|! And remember: No running up and down in the academy!" })
 keywordHandler:addAliasKeyword({ "farewell" })
 
--- Rats
-local ratsKeyword = keywordHandler:addKeyword({ "%d+", "dead", "rat" }, StdModule.say, { npcHandler = npcHandler }, function(player, data)
-	npcHandler.rats[player.uid] = data[1]
-	return data[1] and data[1] > 0 and data[1] < 0xFFFFFFFF
-end, function(player)
-	npcHandler:say(string.format("Have you brought %d dead rats to me to pick up your reward?", npcHandler.rats[player.uid]), player.uid)
-end)
+-- Rats (e.g. "5 dead rats" or just "dead rat")
+-- NOTE: this engine's KeywordNode calls condition callbacks as condition(player)
+-- (single argument), so the original canary-style `function(player, data)` with
+-- data[1] can never work here (data is always nil). The count is parsed from the
+-- spoken message instead.
+local ratsKeyword = keywordHandler:addKeyword({ "%d+", "dead", "rat" }, function(cid, message, keywords, parameters, node)
+	local player = Player(cid)
+	if not player then
+		return false
+	end
+	local hasNumber = message:match("%d+") ~= nil
+	local count = tonumber(message:match("%d+")) or 1
+	if count < 1 or count >= 0xFFFFFFFF then
+		return false
+	end
+	npcHandler.rats[player.uid] = count
+	if hasNumber then
+		npcHandler:say(string.format("Have you brought %d dead rats to me to pick up your reward?", count), cid)
+	else
+		npcHandler:say("Have you brought a dead rat to me to pick up your reward?", cid)
+	end
+	return true
+end, { npcHandler = npcHandler })
 ratsKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "Thank you! Here is your reward.", reset = true }, function(player)
-	return player:getItemCount(3994) >= npcHandler.rats[player.uid]
+	local count = npcHandler.rats[player.uid] or 1
+	return player:getItemCount(3994) >= count
 end, function(player)
-	player:removeItem(3994, npcHandler.rats[player.uid])
-	player:addMoney(2 * npcHandler.rats[player.uid])
+	local count = npcHandler.rats[player.uid] or 1
+	player:removeItem(3994, count)
+	player:addMoney(2 * count)
 end)
-ratsKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "HEY! You don't have so many!", reset = true })
+ratsKeyword:addChildKeyword({ "yes" }, function(cid, message, keywords, parameters, node)
+	local player = Player(cid)
+	local count = (player and npcHandler.rats[player.uid]) or 1
+	if count > 1 then
+		npcHandler:say("HEY! You don't have so many!", cid)
+	else
+		npcHandler:say("HEY! You don't have one! Stop playing tricks on me or I'll give you some extra work!", cid)
+	end
+	npcHandler:resetNpc(cid)
+	return true
+end, { npcHandler = npcHandler })
 ratsKeyword:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "Go and find some rats to kill!", reset = true })
-
-local ratKeyword = keywordHandler:addKeyword({ "dead", "rat" }, StdModule.say, { npcHandler = npcHandler, text = "Have you brought a dead rat to me to pick up your reward?" })
-ratKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "Thank you! Here is your reward.", reset = true }, function(player)
-	return player:getItemCount(3994) > 0
-end, function(player)
-	player:removeItem(3994, 1)
-	player:addMoney(2)
-end)
-ratKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "HEY! You don't have one! Stop playing tricks on me or I'll give you some extra work!", reset = true })
-ratKeyword:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "Go and find some rats to kill!", reset = true })
 
 -- Quest
 local boxKeyword = keywordHandler:addKeyword({ "box" }, StdModule.say, { npcHandler = npcHandler, text = "Do you have a suitable present box for me?" })
@@ -105,6 +123,16 @@ end, function(player)
 	player:addItem(3374, 1)
 end)
 boxKeyword:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "HEY! You don't have one! Stop playing tricks on me or I'll give you some extra work!", reset = true })
+
+-- "present" is the word Seymour himself uses in the mission text ("a little present").
+local presentKeyword = keywordHandler:addKeyword({ "present" }, StdModule.say, { npcHandler = npcHandler, text = "Do you have a suitable present box for me?" })
+presentKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "THANK YOU! Here is a helmet that will serve you well.", reset = true }, function(player)
+	return player:getItemCount(2856) > 0
+end, function(player)
+	player:removeItem(2856, 1)
+	player:addItem(3374, 1)
+end)
+presentKeyword:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "HEY! You don't have one! Stop playing tricks on me or I'll give you some extra work!", reset = true })
 
 keywordHandler:addKeyword({ "mission" }, StdModule.say, { npcHandler = npcHandler, text = "Well, I would like to send our king a little present but I do not have a suitable box. If you find a nice box, please bring it to me." }, function(player)
 	return player:getLevel() >= 4

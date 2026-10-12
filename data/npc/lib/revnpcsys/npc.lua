@@ -112,13 +112,26 @@ dofile('data/npc/lib/revnpcsys/requirements.lua')
 dofile('data/npc/lib/revnpcsys/modules.lua')
 dofile('data/npc/lib/revnpcsys/voices.lua')
 
--- Compatibility: protocol 8.60 has no bank system, so getTotalMoney/removeTotalMoney
--- are aliases for getMoney/removeMoney.
-if not Player.getTotalMoney then
-    function Player:getTotalMoney() return self:getMoney() end
-end
+-- Compatibility: 8.60 DOES have a bank system. getTotalMoney/removeTotalMoney
+-- must be bank-aware to match data/npc/lib/npc.lua:273 (getTotalMoney =
+-- getMoney + getBankBalance). The old inventory-only alias caused silent
+-- shop buy failures (gold not deducted) when data/lib/lib.lua failed to load.
+-- If the bank-aware version from data/lib/core/player.lua is missing, define
+-- a bank-aware fallback here rather than a wrong inventory-only alias.
 if not Player.removeTotalMoney then
-    function Player:removeTotalMoney(amount) return self:removeMoney(amount) end
+    function Player:removeTotalMoney(amount)
+        local money = self:getMoney()
+        if amount <= money then
+            return self:removeMoney(amount)
+        end
+        local bank = self:getBankBalance()
+        if amount <= money + bank then
+            self:removeMoney(money)
+            self:setBankBalance(bank - (amount - money))
+            return true
+        end
+        return false
+    end
 end
 if not Player.sendInboxItems then
     function Player:sendInboxItems(items, containerId)

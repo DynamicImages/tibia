@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<npc name="Elvith" script="Elvith.lua" walkinterval="2000" floorchange="0">
+	<health now="100" max="100" />
+	<look type="144" head="76" body="3" legs="0" feet="76" />
+	<spawn x="32669" y="31607" z="7" />
+	<parameters>
+		<parameter key="message_greet" value="Ashari |PLAYERNAME|." />
+		<parameter key="message_farewell" value="Asha Thrazi." />
+		<parameter key="shop_buyable" value="lyre,2071,120;lute,2072,195;drum,2073,140;simple fanfare,2075,150;" />
+	<parameter key="shop_sellable" value="Elven Poetry Book,4855,500" /><parameter key="module_shop" value="1" /></parameters>
+</npc>

@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<npc name="Pemaret" script="Pemaret.lua" walkinterval="2000" floorchange="0">
+	<health now="100" max="100" />
+	<look type="128" head="79" body="10" legs="127" feet="127" />
+	<spawn x="33287" y="31956" z="6" />
+	<parameters>
+		<parameter key="message_greet" value="Greetings, young man. Looking for a passage or some fish, |PLAYERNAME|?" />
+		<parameter key="message_farewell" value="Good bye. You are welcome." />
+		<parameter key="shop_sellable" value="   green perch,7159,100;   marlin,7963,800;   northern pike,2669,100;   rainbow trout,7158,100" />
+	<parameter key="shop_buyable" value="fish,2667,5;" /><parameter key="module_shop" value="1" /></parameters>
+</npc>

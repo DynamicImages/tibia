@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<npc name="Sherry McRonald" script="Sherry McRonald.lua" walkinterval="2000" floorchange="0">
+	<health now="100" max="100" />
+	<look type="136" head="78" body="94" legs="38" feet="58" />
+	<spawn x="32390" y="32241" z="7" />
+	<parameters>
+		<parameter key="message_greet" value="Hello |PLAYERNAME|! Welcome to our humble farm." />
+		<parameter key="message_farewell" value="What a strange person." />
+		<parameter key="shop_buyable" value="    cheese,2696,5;    cherry,2679,1;    melon,2682,8;    pumpkin,2683,10;" />
+	<parameter key="shop_sellable" value="bread,2689,2;" /><parameter key="module_shop" value="1" /></parameters>
+</npc>

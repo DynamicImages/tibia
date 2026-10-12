@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Gregor" script="Gregor.lua" walkinterval="2000" floorchange="0">
+	<health now="100" max="100" />
+	<look type="131" head="38" body="38" legs="38" feet="38" />
+	<spawn x="32407" y="32202" z="6" />
+	<parameters>
+		<parameter key="message_greet" value="Welcome home, Knight |PLAYERNAME|!" />
+		<parameter key="message_farewell" value="Be careful on your journeys." />
+	</parameters>
+</npc>

@@ -99,6 +99,9 @@ local function rollbackCreatedShopItems(items)
 	end
 end
 
+-- FIX: ITEM_BACKPACK=21411 is wrong for 8.6 (it's a newer version's ID).
+-- 8.6 backpack is 1988. Override the C++ global.
+ITEM_BACKPACK = 1988
 function doNpcSellItem(cid, itemid, amount, subType, ignoreCap, inBackpacks,
                        backpack)
 	local amount = amount or 1
@@ -148,6 +151,7 @@ function doNpcSellItem(cid, itemid, amount, subType, ignoreCap, inBackpacks,
 
 				local count = itemType:isStackable() and math.min(remaining, stackSize) or itemSubType
 				local added = container:addItem(itemid, count)
+				print("[SHOPDBG7] addItem(" .. tostring(itemid) .. ") to backpack 1988: " .. tostring(added ~= nil))
 				if not added then
 					rollbackCreatedShopItems(createdItems)
 					return 0, 0, "room"

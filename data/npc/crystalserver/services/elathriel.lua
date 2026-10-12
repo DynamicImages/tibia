@@ -207,6 +207,9 @@ local function creatureSayCallback(npc, creature, type, message)
 				if key then
 					key:setActionId(3012)
 				end
+				if player:getStorageValue(PlayerStorageKeys.hellgateQuest) < 1 then
+					player:setStorageValue(PlayerStorageKeys.hellgateQuest, 1)
+				end
 			else
 				npcHandler:say("Come back when you have enough money.", npc, creature)
 			end

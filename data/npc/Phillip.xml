@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Phillip" script="Phillip.lua" walkinterval="2000" floorchange="0">
+	<health now="100" max="100" />
+	<look type="128" head="116" body="54" legs="68" feet="76" />
+	<spawn x="32369" y="31764" z="7" />
+	<parameters>
+		<parameter key="message_greet" value="Hello, pupil |PLAYERNAME|. I hope I can help you on your quest for knowledge." />
+		<parameter key="message_farewell" value="Did the bell ring?" />
+	</parameters>
+</npc>

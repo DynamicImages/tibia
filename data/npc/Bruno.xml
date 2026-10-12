@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<npc name="Bruno" script="Bruno.lua" walkinterval="2000" floorchange="0">
+	<health now="100" max="100" />
+	<look type="128" head="113" body="10" legs="95" feet="95" />
+	<spawn x="32486" y="31604" z="7" />
+	<parameters>
+		<parameter key="message_greet" value="Ahoi, |PLAYERNAME|. You want to buy some fresh fish?" />
+		<parameter key="message_farewell" value="Good bye and come again!" />
+		<parameter key="shop_buyable" value="fish,2667,5;" />
+	<parameter key="module_shop" value="1" /></parameters>
+</npc>

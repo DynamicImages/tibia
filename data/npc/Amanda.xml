@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Amanda" script="Amanda.lua" walkinterval="2000" floorchange="0">
+	<health now="100" max="100" />
+	<look type="138" head="96" body="95" legs="0" feet="95" />
+	<spawn x="33222" y="31814" z="8" />
+	<parameters>
+		<parameter key="message_greet" value="Welcome to the temple of Banor's blood |PLAYERNAME|." />
+		<parameter key="message_farewell" value="If you are heavily wounded or poisoned, feel free to return for a healing." />
+	</parameters>
+</npc>

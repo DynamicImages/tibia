@@ -1,0 +1,33 @@
+-- Rookgaard Train Monster 1 Switch (AID 3102)
+-- Toggles framework wall at (32088,32149,10).
+-- Ported from 7.4 "switch/rook/train monster1.lua" to TFS 1.8.
+
+local GATE_POS = Position(32088, 32149, 10)
+local WALL_ID = 1037  -- framework wall
+local SWITCH_OFF = 1945
+local SWITCH_ON = 1946
+
+function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+    local tile = Tile(GATE_POS)
+    if not tile then
+        return false
+    end
+
+    if item:getId() == SWITCH_OFF then
+        local wall = tile:getItemById(WALL_ID)
+        if wall then
+            wall:remove()
+        end
+        item:transform(SWITCH_ON)
+    elseif item:getId() == SWITCH_ON then
+        if not tile:getItemById(WALL_ID) then
+            Game.createItem(WALL_ID, 1, GATE_POS)
+        end
+        item:transform(SWITCH_OFF)
+    else
+        player:sendCancelMessage("Sorry not possible.")
+        return false
+    end
+
+    return true
+end

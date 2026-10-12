@@ -2,7 +2,8 @@
 -- Chest containing the Witches' Grimoire
 -- Sets storage 41709 when looted
 
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
     -- Check if on Mission 2
     if player:getStorageValue(41693) < 1 then
         player:sendCancelMessage("You have no business here.")
@@ -25,3 +26,6 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
     end
     return true
 end
+
+action:uid(41719)
+action:register()

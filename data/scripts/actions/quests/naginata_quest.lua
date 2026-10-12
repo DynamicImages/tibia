@@ -1,6 +1,7 @@
 -- Fire axe Dragon Cave Quest --
 
-function onUse(cid, item, frompos, item2, topos)
+local action = Action()
+function action.onUse(cid, item, frompos, item2, topos)
 if item.uid == 15082 then
   queststatus = getPlayerStorageValue(cid,15082)
   if queststatus == -1 or queststatus == 0 then
@@ -21,3 +22,6 @@ end
 return 1
 end
 
+
+action:uid(15082)
+action:register()

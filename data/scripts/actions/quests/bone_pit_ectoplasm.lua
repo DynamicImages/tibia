@@ -7,7 +7,8 @@
 local EMPTY_CONTAINER = 4863
 local FILLED_CONTAINER = 4864  -- "It is filled with a desecrated bone."
 
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
     if item:getId() ~= EMPTY_CONTAINER then
         return false
     end
@@ -30,3 +31,6 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
         "You collect ectoplasm from the corpse. Bring the container back to Muriel.")
     return true
 end
+
+action:id(4863)
+action:register()

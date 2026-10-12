@@ -15,7 +15,8 @@
 -- MAP NOTE: chest uid 15040 must be placed in the Serpentine Tower quest room.
 -- (Ground truth: map_gap - chest absent from World.otbm, needs placement.)
 
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	local storage = PlayerStorageKeys.whitePearlQuest
 
 	if player:getStorageValue(storage) ~= -1 then
@@ -36,3 +37,6 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have found a white pearl.")
 	return true
 end
+
+action:uid(15040)
+action:register()

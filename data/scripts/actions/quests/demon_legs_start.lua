@@ -1,4 +1,5 @@
-function onUse(cid, item, frompos, item2, topos)
+local action = Action()
+function action.onUse(cid, item, frompos, item2, topos)
 enterpos = {x=33161, y=31667, z=12}
 
 if item.uid == 25105 and item.itemid == 1945 then
@@ -13,3 +14,6 @@ doPlayerSendCancel(cid,"Sorry not possible.")
 end
   return 1
   end
+
+action:uid(25105)
+action:register()

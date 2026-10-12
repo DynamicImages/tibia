@@ -19,7 +19,8 @@ local WATER_ID = 493   -- water (bridge removed)
 local SWITCH_OFF = 1945
 local SWITCH_ON = 1946
 
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
     -- Check both switches are in the same state
     local switch1 = Tile(switchPositions[1]):getItemById(SWITCH_OFF) or Tile(switchPositions[1]):getItemById(SWITCH_ON)
     local switch2 = Tile(switchPositions[2]):getItemById(SWITCH_OFF) or Tile(switchPositions[2]):getItemById(SWITCH_ON)
@@ -60,3 +61,6 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 
     return true
 end
+
+action:aid(15074)
+action:register()

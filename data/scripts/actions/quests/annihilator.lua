@@ -71,7 +71,8 @@ local function clearRoom()
 	end
 end
 
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	local itemId = item:getId()
 	if itemId == 1945 then
 		-- Quest ready: verify the team
@@ -129,3 +130,6 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 
 	return true
 end
+
+action:uid(2208, 5000)
+action:register()

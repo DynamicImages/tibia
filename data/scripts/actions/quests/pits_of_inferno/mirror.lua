@@ -10,7 +10,8 @@
 local MIRROR_ID = 1847
 local MIRROR_DESTINATION = Position(32726, 32512, 13)
 
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	if item:getActionId() == 51943 and item:getId() == MIRROR_ID then
 		player:teleportTo(MIRROR_DESTINATION)
 	else
@@ -18,3 +19,6 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	end
 	return true
 end
+
+action:aid(51943)
+action:register()

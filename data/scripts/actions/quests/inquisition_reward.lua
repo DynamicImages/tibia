@@ -16,7 +16,8 @@ local rewards = {
     [41718] = 8890, -- Robe of the Underworld
 }
 
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
     -- Check if player has completed the quest (questline == 25)
     if player:getStorageValue(41691) < 25 then
         player:sendCancelMessage("You have not completed the Inquisition Quest.")
@@ -45,3 +46,6 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
     end
     return true
 end
+
+action:uid(41710, 41711, 41712, 41713, 41714, 41715, 41716, 41717, 41718)
+action:register()

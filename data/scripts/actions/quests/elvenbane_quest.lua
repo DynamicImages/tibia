@@ -77,7 +77,8 @@ local function itemWeight(id, count)
 	return weight
 end
 
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	local chest = chests[item:getUniqueId()]
 	if not chest then
 		return false
@@ -126,3 +127,6 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, chest.message)
 	return true
 end
+
+action:uid(8058, 8059, 8060, 8061)
+action:register()

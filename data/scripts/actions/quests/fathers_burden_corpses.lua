@@ -73,7 +73,8 @@ local function genericQuestChest(player, chest)
     return true
 end
 
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
     local id = item:getId()
 
     if id == HEONI_ID then
@@ -104,3 +105,7 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 
     return genericQuestChest(player, item)
 end
+
+action:id(12545, 12546, 12547)
+action:aid(2000)
+action:register()

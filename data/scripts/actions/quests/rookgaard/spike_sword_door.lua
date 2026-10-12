@@ -12,7 +12,8 @@ local DOOR_AID = 7037
 local SWITCH_OFF = 1945
 local SWITCH_ON = 1946
 
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
     if item:getId() == SWITCH_OFF then
         -- Check if either switch is already ON
         local s1tile = Tile(SWITCH1_POS)
@@ -44,3 +45,6 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 
     return true
 end
+
+action:aid(3112)
+action:register()

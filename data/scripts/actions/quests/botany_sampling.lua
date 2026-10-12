@@ -18,7 +18,8 @@ local PLANT_AIDS = {
     [15104] = true,
 }
 
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
     if item:getId() ~= KNIFE_ID then
         return false
     end
@@ -51,3 +52,6 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
     end
     return true
 end
+
+action:id(5908)
+action:register()

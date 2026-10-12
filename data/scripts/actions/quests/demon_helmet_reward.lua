@@ -15,7 +15,8 @@ local rewards = {
 	[4022] = { id = 2645, storage = PlayerStorageKeys.demonHelmetQuestBoots },  -- steel boots
 }
 
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	local reward = rewards[item:getUniqueId()]
 	if not reward then
 		return false
@@ -41,3 +42,6 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have found a " .. itemType:getName() .. ".")
 	return true
 end
+
+action:uid(4020, 4021, 4022)
+action:register()

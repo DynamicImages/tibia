@@ -37,7 +37,8 @@ local function hasVocation(player, allowed)
 	return false
 end
 
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	local gate = vocationGates[item:getActionId()]
 	if not gate then
 		return false
@@ -70,3 +71,6 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	end
 	return true
 end
+
+action:aid(51901, 51902, 51903, 51904)
+action:register()

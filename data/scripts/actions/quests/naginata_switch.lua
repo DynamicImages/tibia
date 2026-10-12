@@ -1,4 +1,5 @@
-function onUse(cid, item, frompos, item2, topos)
+local action = Action()
+function action.onUse(cid, item, frompos, item2, topos)
 gatepos = {x=32356, y=32075, z=10, stackpos=1}
 getgate = getThingfromPos(gatepos)
 
@@ -13,3 +14,6 @@ doPlayerSendCancel(cid,"Sorry not possible.")
 end
   return 1
   end
+
+action:uid(15083)
+action:register()

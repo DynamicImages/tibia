@@ -13,7 +13,8 @@ local function isWater(id)
     return (id >= 4828 and id <= 4831) or id == 493
 end
 
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
     if item:getId() ~= FLASK_ID then
         return false
     end
@@ -35,3 +36,6 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
         "You pour the poison into the water. The slimes will die off. Report back to Padreia.")
     return true
 end
+
+action:id(8205)
+action:register()

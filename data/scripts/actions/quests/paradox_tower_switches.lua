@@ -137,7 +137,8 @@ local function onChessSwitch(player, item)
 	return true
 end
 
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	local actionId = item:getActionId()
 	if actionId == 4109 then
 		return onSixSwitches(player, item)
@@ -150,3 +151,6 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	end
 	return false
 end
+
+action:aid(4109, 4110, 4111, 4112)
+action:register()

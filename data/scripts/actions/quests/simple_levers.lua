@@ -96,7 +96,8 @@ local transformId = {
     [369] = 9021, [9021] = 369, -- dirt floor becomes trapdoor
 }
 
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
     local questId = item:getUniqueId()
     if questId == nil then
         return false
@@ -146,3 +147,6 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
     item:transform(transformId[item:getId()])
     return true
 end
+
+action:aid(2002)
+action:register()

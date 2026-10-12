@@ -10,7 +10,8 @@
 local HOIST_UP_AID = 15100
 local HOIST_DOWN_AID = 15101
 
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
     local aid = item:getActionId()
     if aid ~= HOIST_UP_AID and aid ~= HOIST_DOWN_AID then
         return false
@@ -35,3 +36,6 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
     dest:sendMagicEffect(CONST_ME_TELEPORT)
     return true
 end
+
+action:aid(15100, 15101)
+action:register()

@@ -7,7 +7,8 @@
 
 local WELL_AID = 1000
 
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
     if item:getActionId() ~= WELL_AID then
         return false
     end
@@ -24,3 +25,6 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
     player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You climb down the well.")
     return true
 end
+
+action:aid(1000)
+action:register()

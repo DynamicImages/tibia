@@ -13,7 +13,8 @@ local SEALED_DOOR = 5099
 local OPEN_DOOR = 5100
 local KEY_ACTIONID = 3012
 
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	-- Using the Hellgate key on the sealed door (any item carrying aid 3012:
 	-- the key is 2089 in npc/scripts/Elathriel.lua, 2970 in the crystalserver
 	-- variant).
@@ -45,3 +46,6 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 
 	return false
 end
+
+action:aid(3012)
+action:register()

@@ -1,4 +1,5 @@
-function onUse(cid, item, frompos, item2, topos)
+local action = Action()
+function action.onUse(cid, item, frompos, item2, topos)
 
 if item.uid == 25106 then
 	if item.itemid == 1223 or item.itemid == 1225 or item.itemid == 1227 or item.itemid == 1229 then
@@ -34,3 +35,6 @@ else
 return 0
 end
 end
+
+action:uid(25106)
+action:register()

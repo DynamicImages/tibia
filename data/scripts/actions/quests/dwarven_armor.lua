@@ -1,4 +1,5 @@
-function onUse(cid, item, frompos, item2, topos)
+local action = Action()
+function action.onUse(cid, item, frompos, item2, topos)
 if item.uid == 2503 then
   queststatus = getPlayerStorageValue(cid,2503)
   if queststatus == -1 or queststatus == 0 then
@@ -19,3 +20,6 @@ end
 return 1
 end
 
+
+action:uid(2503)
+action:register()

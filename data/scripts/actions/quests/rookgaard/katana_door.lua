@@ -13,7 +13,8 @@ local DOOR_CLOSED_ID = 1025
 local SWITCH_OFF = 1945
 local SWITCH_ON = 1946
 
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
     local gateTile = Tile(GATE_POS)
     if not gateTile then
         return false
@@ -69,3 +70,6 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 
     return true
 end
+
+action:aid(3107)
+action:register()

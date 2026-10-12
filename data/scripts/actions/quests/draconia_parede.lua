@@ -1,6 +1,7 @@
 -- by Nottinghster
 
-function onUse(cid, item, fromPosition, itemEx, toPosition)
+local action = Action()
+function action.onUse(cid, item, fromPosition, itemEx, toPosition)
 	local gatepos = {x=32792, y=31581, z=7, stackpos=1}
 	local getgate = getThingfromPos(gatepos)
 
@@ -16,3 +17,6 @@ function onUse(cid, item, fromPosition, itemEx, toPosition)
 
 	return true
 end
+
+action:uid(1654)
+action:register()

@@ -54,7 +54,8 @@ local function canTakeReward(player, storage)
 	return player:getStorageValue(storage) == -1
 end
 
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	local uid = item:getUniqueId()
 
 	if uid == 10548 then
@@ -120,3 +121,6 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	end
 	return true
 end
+
+action:uid(10544, 10545, 10546, 10547, 10548, 10549, 10550, 10551, 10552)
+action:register()

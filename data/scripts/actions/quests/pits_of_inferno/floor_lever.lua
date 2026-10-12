@@ -51,7 +51,8 @@ local function replaceTileItem(pos, oldId, newId)
 	end
 end
 
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	local config = floorLevers[item:getActionId()]
 	if not config then
 		return false
@@ -88,3 +89,6 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	item:transform(pulled and 1946 or 1945)
 	return true
 end
+
+action:aid(51921, 51922, 51932, 51940, 51941)
+action:register()

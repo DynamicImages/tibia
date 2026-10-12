@@ -8,7 +8,8 @@
 -- MAP NOTE (2026-10-11): world.otbm is the real 8.6 map since 2026-10-09. the POI area does not exist in it. Registered
 -- and dormant; no coordinates were invented.
 
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	if player:getStorageValue(PlayerStorageKeys.pitsOfInfernoComplete) == 1 then
 		item:transform(item:getId() == 1945 and 1946 or 1945)
 	else
@@ -16,3 +17,6 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	end
 	return true
 end
+
+action:aid(51954)
+action:register()

@@ -1,4 +1,5 @@
-function onUse(cid, item, fromPosition, itemEx, toPosition)
+local action = Action()
+function action.onUse(cid, item, fromPosition, itemEx, toPosition)
 	if item.actionid >= 42361 and item.actionid <= 42365 and getPlayerStorageValue(cid, 42361) ~= 1 then
 		local reward = 0
 		if item.actionid == 42361 then
@@ -83,3 +84,6 @@ function onUse(cid, item, fromPosition, itemEx, toPosition)
 	end
 	return TRUE
 end
+
+action:aid(42361, 42362, 42363, 42364, 42365, 42371, 42372, 42373, 42374, 42375, 42381, 42382, 42383, 42384, 42385)
+action:register()

@@ -20,7 +20,8 @@ local rewards = {
 	{id = 2145, count = 7}, -- small diamonds
 }
 
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	local storage = PlayerStorageKeys.fireAxeQuest
 
 	if player:getStorageValue(storage) ~= -1 then
@@ -56,3 +57,6 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have found a ring, a necklace and some diamonds.")
 	return true
 end
+
+action:uid(15091)
+action:register()

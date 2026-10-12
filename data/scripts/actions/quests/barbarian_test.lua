@@ -18,7 +18,8 @@ local MAMMOTH_IDS = { [5666] = true, [5667] = true, [5668] = true, [6074] = true
 local function isBear(id) return BEAR_IDS[id] == true end
 local function isMammoth(id) return MAMMOTH_IDS[id] == true end
 
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
     local id = item:getId()
 
     -- Test 1: drink from the mead bucket (needs honeycomb to sweeten it)
@@ -114,3 +115,6 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 
     return false
 end
+
+action:id(7142, 7140, 7141, 7174, 7175, 5902, 5666, 5667, 5668, 6074)
+action:register()

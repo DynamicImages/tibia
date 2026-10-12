@@ -31,7 +31,8 @@ local chests = {
 	[15047] = {storage = PlayerStorageKeys.paradoxTowerRewardWand, reward = {id = 2189, count = 1}, name = "wand of cosmic energy"},
 }
 
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	local chest = chests[item:getUniqueId()]
 	if not chest then
 		return false
@@ -65,3 +66,6 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have found " .. (chest.reward.count > 1 and "" or "a ") .. chest.name .. ".")
 	return true
 end
+
+action:uid(15044, 15045, 15046, 15047)
+action:register()

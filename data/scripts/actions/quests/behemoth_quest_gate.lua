@@ -38,7 +38,8 @@ local function closeGate()
 	end
 end
 
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	if item.uid ~= 25281 then
 		return false
 	end
@@ -54,3 +55,6 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	end
 	return true
 end
+
+action:uid(25281)
+action:register()

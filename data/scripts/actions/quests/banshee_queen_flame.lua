@@ -4,7 +4,8 @@
 -- Ported from 7.4 actions/scripts/banshe/9900.lua
 local destination = Position(32245, 31861, 14)
 
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	if item.actionid ~= 9900 then
 		return false
 	end
@@ -17,3 +18,6 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	end
 	return true
 end
+
+action:aid(9900)
+action:register()

@@ -38,7 +38,8 @@ local function getTopCreature(pos)
     return tile and tile:getTopCreature() or nil
 end
 
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
     local getpiece1 = getTopItem(piece1pos)
     local getpiece2 = getTopItem(piece2pos)
     local getpiece3 = getTopItem(piece3pos)
@@ -119,3 +120,6 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 
     return true
 end
+
+action:uid(8890)
+action:register()

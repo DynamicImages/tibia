@@ -11,7 +11,8 @@
 -- This script is registered and dormant until a Pile of Bones with
 -- uniqueid 15092 is placed on the map; no coordinates were invented.
 
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	local storage = PlayerStorageKeys.fireAxeBones
 
 	if player:getStorageValue(storage) ~= -1 then
@@ -30,3 +31,6 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have found a fire axe.")
 	return true
 end
+
+action:uid(15092)
+action:register()

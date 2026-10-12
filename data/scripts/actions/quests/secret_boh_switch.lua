@@ -1,4 +1,5 @@
-function onUse(cid, item, frompos, item2, topos)
+local action = Action()
+function action.onUse(cid, item, frompos, item2, topos)
 bohpos = {x=1541, y=973, z=10, stackpos=1}
 getbohpos = getThingfromPos(bohpos)
 
@@ -16,3 +17,6 @@ doPlayerSendCancel(cid,"Where is the boots of haste?")
 end
   return 1
   end
+
+action:uid(25021)
+action:register()

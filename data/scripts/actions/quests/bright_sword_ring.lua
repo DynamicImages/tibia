@@ -35,7 +35,8 @@ local function relocate(fromPos, toPos)
     end
 end
 
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
     local ringItem = getItemById(ringPos, RING_ID)
 
     if item:getId() == 1945 and ringItem and ringItem:getId() == RING_ID then
@@ -108,3 +109,6 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 
     return true
 end
+
+action:aid(25010)
+action:register()

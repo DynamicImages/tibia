@@ -22,7 +22,8 @@ local bridgeTiles = {
 local WATER = 493
 local BRIDGE = 1284
 
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	local raise = (item:getId() == 1945)
 	if not raise and item:getId() ~= 1946 then
 		return false
@@ -52,3 +53,6 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	end
 	return true
 end
+
+action:aid(50027)
+action:register()

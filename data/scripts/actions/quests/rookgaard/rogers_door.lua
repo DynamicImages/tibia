@@ -5,7 +5,8 @@
 
 local STORAGE_KEY = 25062
 
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
     if item:getUniqueId() ~= STORAGE_KEY then
         return false
     end
@@ -40,3 +41,6 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 
     return true
 end
+
+action:uid(25062)
+action:register()

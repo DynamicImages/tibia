@@ -1,4 +1,5 @@
-function onUse(cid, item, frompos, item2, topos)
+local action = Action()
+function action.onUse(cid, item, frompos, item2, topos)
 	if item.uid==8604 then
 	if getPlayerFreeCap(cid) <= 100 then
 doPlayerSendTextMessage(cid,22,"You need 100 cap or more to loot this!")
@@ -13,3 +14,6 @@ end
 		return 1
 	end
 end
+
+action:uid(8604)
+action:register()

@@ -1,4 +1,5 @@
-function onUse(player, chest, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, chest, fromPosition, target, toPosition, isHotkey)
     local questId = chest:getUniqueId()
     if questId == nil then
         return false
@@ -35,3 +36,6 @@ function onUse(player, chest, fromPosition, target, toPosition, isHotkey)
     end
     return true
 end
+
+action:aid(2000)
+action:register()

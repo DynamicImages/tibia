@@ -5,7 +5,8 @@
 local gatePos = Position(33154, 31667, 12)
 local GATE_ID = 1498
 
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
     local gateTile = Tile(gatePos)
     local gate = gateTile and gateTile:getTopDownItem()
 
@@ -22,3 +23,6 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
     end
     return true
 end
+
+action:uid(25102)
+action:register()

@@ -28,7 +28,8 @@ local function relocate(fromPos, toPos)
     end
 end
 
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
     local barrelTile = Tile(barrelPos)
     local barrelItem = barrelTile and barrelTile:getItemById(BARREL_ID) or nil
     local ringTile = Tile(ringPos)
@@ -71,3 +72,6 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 
     return true
 end
+
+action:aid(25011)
+action:register()

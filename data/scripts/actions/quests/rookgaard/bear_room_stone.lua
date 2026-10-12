@@ -9,7 +9,8 @@ local STONE_ID = 1304  -- stone wall
 local SWITCH_OFF = 1945
 local SWITCH_ON = 1946
 
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
     local tile = Tile(GATE_POS)
     if not tile then
         return false
@@ -33,3 +34,6 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 
     return true
 end
+
+action:aid(3106)
+action:register()

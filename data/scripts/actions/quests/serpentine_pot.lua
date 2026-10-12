@@ -20,7 +20,8 @@ local FORCEFIELD_ITEMID = 1387 -- magic forcefield (teleport)
 local FORCEFIELD_POS = Position(0, 0, 0) -- east side of north room, ground floor
 local QUEST_ROOM_POS = Position(0, 0, 0) -- quest room with chest uid 15040
 
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	-- Only trigger when using a pot on a fire
 	if item:getId() ~= POT_ITEMID then
 		return false
@@ -55,3 +56,6 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "A magic forcefield shimmers into existence.")
 	return true
 end
+
+action:id(2562)
+action:register()

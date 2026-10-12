@@ -26,7 +26,8 @@ local wallLevers = {
 	[51918] = {}, [51919] = {}, [51920] = {},
 }
 
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	local config = wallLevers[item:getActionId()]
 	if not config then
 		return false
@@ -52,3 +53,6 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	end
 	return true
 end
+
+action:aid(51905, 51908, 51909, 51910, 51911, 51912, 51913, 51914, 51915, 51916, 51917, 51918, 51919, 51920)
+action:register()

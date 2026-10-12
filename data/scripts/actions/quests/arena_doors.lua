@@ -1,4 +1,5 @@
-function onUse(cid, item, fromPosition, itemEx, toPosition)
+local action = Action()
+function action.onUse(cid, item, fromPosition, itemEx, toPosition)
 	local cidPosition = getCreaturePosition(cid)
 	if item.actionid ~= 42357 then
 		if (item.actionid == 42366 and getPlayerStorageValue(cid,42355) >= 1) or (item.actionid == 42376 and getPlayerStorageValue(cid,42355) >= 2) or (item.actionid == 42386 and getPlayerStorageValue(cid,42355) == 3) then
@@ -25,3 +26,6 @@ function onUse(cid, item, fromPosition, itemEx, toPosition)
 	end
 	return FALSE
 end
+
+action:aid(42366, 42376, 42386, 42357)
+action:register()

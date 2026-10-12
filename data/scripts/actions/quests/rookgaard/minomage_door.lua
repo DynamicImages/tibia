@@ -9,7 +9,8 @@ local DOOR_AID = 7037
 local SWITCH_OFF = 1945
 local SWITCH_ON = 1946
 
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
     if item:getId() == SWITCH_OFF then
         local tile = Tile(WALL_POS)
         if tile then
@@ -33,3 +34,6 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 
     return true
 end
+
+action:aid(3111)
+action:register()

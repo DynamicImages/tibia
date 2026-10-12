@@ -6,7 +6,8 @@ local mwalPos = {
     {x=32189, y=31626, z=8, stackpos=1}
 }
 
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
     if item:getId() == 1945 or item:getId() == 1946 then  -- Remove magic walls
         for _, mwallCoord in pairs(mwalPos) do
             local mwall = Tile(mwallCoord):getItemById(mwalID)
@@ -19,3 +20,6 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 
     return true
 end
+
+action:aid(4210)
+action:register()

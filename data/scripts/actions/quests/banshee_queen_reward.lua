@@ -17,7 +17,8 @@ local rewards = {
 	{ id = 2152, count = 100 }, -- platinum coin
 }
 
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	if item.uid ~= 15043 then
 		return false
 	end
@@ -47,3 +48,6 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	window:sendToPlayer(player)
 	return true
 end
+
+action:uid(15043)
+action:register()

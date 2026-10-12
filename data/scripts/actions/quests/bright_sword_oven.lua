@@ -7,7 +7,8 @@ local nextTile = Position(32623, 32189, 9)
 local nextTile2 = Position(32623, 32190, 9)
 local OVEN_ID = 1787
 
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
     if item:getId() == 1945 then
         local ovenTile = Tile(ovenPos)
         local ovenItem = ovenTile and ovenTile:getTopDownItem()
@@ -38,3 +39,6 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 
     return true
 end
+
+action:aid(25009)
+action:register()

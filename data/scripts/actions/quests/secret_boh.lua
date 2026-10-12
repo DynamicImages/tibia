@@ -1,4 +1,5 @@
-function onUse(cid, item, frompos, item2, topos)
+local action = Action()
+function action.onUse(cid, item, frompos, item2, topos)
 corpse1 = {x=1560, y=953, z=11, stackpos=1}
 corpse1 = getThingfromPos(corpse1)
 
@@ -19,3 +20,6 @@ doPlayerSendCancel(cid,"Where is the dragon lord corpse?")
 end
   return 1
   end
+
+action:uid(25020)
+action:register()

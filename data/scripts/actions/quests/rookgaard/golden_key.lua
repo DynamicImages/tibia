@@ -22,7 +22,8 @@ local requiredItems = {
     {pos = Position(32127, 32070, 11), itemId = 2530, msg = "Copper shield is missing."},   -- copper shield
 }
 
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
     if item:getId() == SWITCH_ON then
         item:transform(SWITCH_OFF)
         return true
@@ -77,3 +78,6 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 
     return true
 end
+
+action:aid(3109)
+action:register()

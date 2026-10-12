@@ -33,7 +33,8 @@ local function oilIsPresent()
 	return oil ~= nil and oil:getFluidType() == OIL_FLUID_TYPE
 end
 
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	if item:getId() == 1945 and tileHasDrawbridge() and oilIsPresent() then
 		local bridge = Tile(GATE_POS):getItemById(DRAWBRIDGE)
 		if bridge then
@@ -50,3 +51,6 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	end
 	return true
 end
+
+action:uid(10203)
+action:register()

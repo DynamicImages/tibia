@@ -8,7 +8,8 @@
 local EGG_ID = 7537
 local EGGS_REQUIRED = 4
 
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
     if item:getId() ~= EGG_ID then
         return false
     end
@@ -31,3 +32,6 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
     end
     return true
 end
+
+action:id(7537)
+action:register()

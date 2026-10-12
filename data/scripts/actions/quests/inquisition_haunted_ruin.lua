@@ -7,7 +7,8 @@
 
 dofile("data/actions/scripts/quests/hallowed_ground_graves.lua")
 
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
     -- Check if on Mission 4 (item must be vial of holy water, id 133)
     if item:getId() ~= 133 then
         return false
@@ -39,3 +40,6 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
     item:remove(1)
     return true
 end
+
+action:id(133)
+action:register()

@@ -21,7 +21,8 @@ local blackKnightQuestStages = {
 	[55003] = 3,
 }
 
-function onUse(player, nonContainer, fromPosition, target, toPosition, isHotkey)
+local action = Action()
+function action.onUse(player, nonContainer, fromPosition, target, toPosition, isHotkey)
     local questId = nonContainer:getUniqueId()
     if questId == nil then
         return false
@@ -79,3 +80,6 @@ function onUse(player, nonContainer, fromPosition, target, toPosition, isHotkey)
 
     return true
 end
+
+action:aid(2001)
+action:register()

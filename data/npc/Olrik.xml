@@ -5,5 +5,5 @@
 	<parameters>
 		<parameter key="module_shop" value="1" />
 		<parameter key="shop_buyable" value="parcel,2595,15;letter,2597,8;label,2599,1;" />
-	<parameter key="shop_sellable" value="Blank Poetry Parchment,7528,60;Label,2599,1" /></parameters>
+	<parameter key="shop_sellable" value="Blank Poetry Parchment,7528,60;Label,2599,1;Letter,3505,8" /></parameters>
 </npc>

@@ -1,9 +1,9 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version='1.0' encoding='utf-8'?>
 <npc name="Talphion" script="Talphion.lua" walkinterval="2000" floorchange="0">
 	<health now="100" max="100" />
 	<look type="160" head="27" body="86" legs="126" feet="127" />
 	<parameters>
 		<parameter key="module_shop" value="1" />
 		<parameter key="shop_buyable" value="crossbow,2455,1150;bolt,2543,5" />
-	<parameter key="shop_sellable" value="Crossbow,2455,500" /><parameter key="message_greet" value="HIHOOOO |PLAYERNAME|! waves his hands" /></parameters>
+	<parameter key="shop_sellable" value="Crossbow,2455,500;Bolt,3446,4" /><parameter key="message_greet" value="HIHOOOO |PLAYERNAME|! waves his hands" /></parameters>
 </npc>

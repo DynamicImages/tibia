@@ -12,5 +12,5 @@
 		<parameter key="message_farewell" value="Good bye." />
 		<parameter key="message_walkaway" value="Good bye." />
 		<parameter key="message_sendtrade" value="Of course, take a look at my tasty offers." />
-	<parameter key="shop_sellable" value="Banana,2676,5;Blueberry,2677,1;Ham,2671,8;Juice Squeezer,5865,100;Mango,5097,10;Meat,2666,5;Orange,2675,10;Pear,2673,5;Pineapple,12415,12;Pumpkin,2683,10;Red Apple,2674,5;Strawberry,2680,2;Valentine's Cake,6393,100" /></parameters>
+	<parameter key="shop_sellable" value="Banana,2676,5;Blueberry,2677,1;Ham,2671,8;Juice Squeezer,5865,100;Mango,5097,10;Meat,2666,5;Orange,2675,10;Pear,2673,5;Pineapple,12415,12;Pumpkin,2683,10;Red Apple,2674,5;Strawberry,2680,2;Valentine's Cake,6393,100;Cheese,3607,6;Melon,3593,10" /></parameters>
 </npc>

@@ -4,6 +4,6 @@
 	<look type="155" head="95" body="21" legs="23" feet="114" addons="1" />
 	<parameters>
 		<parameter key="module_shop" value="1" />
-		<parameter key="shop_buyable" value="fishing rod,2580,150;green backpack,1998,20;green bag,1991,4;pick,2553,50;rope,2120,50;scythe,2550,50;shovel,2554,50;Backpack,1988,20;Bottle,2007,3;Candelabrum,2041,8;Candlestick,2047,2;Closed Trap,2578,280;Crowbar,2416,260;Cup,2013,2;Hand Auger,33990,25;Machete,2420,35;Mug,2012,4;Net,34145,50;Plate,2035,6;Watch,2036,20;Worm,3976,1" />
+		<parameter key="shop_buyable" value="fishing rod,2580,150;green backpack,1998,20;green bag,1991,4;pick,2553,50;rope,2120,50;scythe,2550,50;shovel,2554,50;Backpack,1988,20;Bottle,2007,3;Candelabrum,2041,8;Candlestick,2047,2;Closed Trap,2578,280;Crowbar,2416,260;Cup,2013,2;Hand Auger,33990,25;Machete,2420,35;Mug,2012,4;Net,34145,50;Plate,2035,6;Watch,2036,20;Worm,3976,1;Basket,2855,6;Crusher,46627,500" />
 	<parameter key="shop_sellable" value="Closed Trap,2578,75;Crowbar,2416,50;Fishing Rod,2580,40;Machete,2420,6;Scythe,2550,10;Watch,2036,6;Wooden Hammer,2556,15" /></parameters>
 </npc>

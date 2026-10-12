@@ -1,9 +1,9 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version='1.0' encoding='utf-8'?>
 <npc name="Nienna" script="Nienna.lua" walkinterval="2000" floorchange="0">
 	<health now="100" max="100" />
 	<look type="159" head="78" body="85" legs="58" feet="76" addons="0" />
 	<parameters>
 		<parameter key="module_shop" value="1" />
 		<parameter key="shop_buyable" value="    black pearl,2144,560;    candelabrum,2041,8;    candlestick,2047,2;    exotic flowers,2107,310;    fireworks rocket,6576,1000;    flower bouquet,7733,500;    flower bowl,2102,6;    god flowers,2100,5;    heart pillow,1685,30;    honey flower,2103,5;    lyre,2071,120;    orange star,2759,50;    potter flower,2104,5;    present,1990,10;    red rose,2744,11;    ruby necklace,2133,3560;    small amethyst,2150,400;    small diamond,2145,600;    small emerald,2149,500;    small ruby,2147,500;    small sapphire,2146,500;    white pearl,2143,320;" />
-	<parameter key="shop_sellable" value="Black Pearl,2144,560;Candelabrum,2041,8;Candlestick,2047,2;Orange Star,2759,50;Red Rose,2744,11;Small Amethyst,2150,400;Small Diamond,2145,600;Small Emerald,2149,500;Small Ruby,2147,500;Small Sapphire,2146,500;White Pearl,2143,320" /><parameter key="message_greet" value="Greetings, |PLAYERNAME|." /><parameter key="message_farewell" value="Farewell." /></parameters>
+	<parameter key="shop_sellable" value="Black Pearl,2144,560;Candelabrum,2041,8;Candlestick,2047,2;Orange Star,2759,50;Red Rose,2744,11;Small Amethyst,2150,400;Small Diamond,2145,600;Small Emerald,2149,500;Small Ruby,2147,500;Small Sapphire,2146,500;White Pearl,2143,320;Heart Pillow,2393,30" /><parameter key="message_greet" value="Greetings, |PLAYERNAME|." /><parameter key="message_farewell" value="Farewell." /></parameters>
 </npc>

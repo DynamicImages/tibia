@@ -6,6 +6,6 @@
 	<parameters>
 		<parameter key="message_greet" value="Oh, a customer. Hello |PLAYERNAME|." />
 		<parameter key="message_farewell" value="Oh, good bye." />
-		<parameter key="shop_buyable" value="    belted cape,8872,1300;    cape,2654,9;    green tunic,2652,25;    jacket,2650,12;    rangers cloak,2660,550;    leather legs,2649,10;    leather boots,2643,2;    sandals,2642,2;    scarf,2661,15;" />
+		<parameter key="shop_buyable" value="belted cape,8872,1300;cape,2654,9;green tunic,2652,25;jacket,2650,12;rangers cloak,2660,550;leather legs,2649,10;leather boots,2643,2;sandals,2642,2;scarf,2661,15;Ranger's Cloak,3571,550" />
 	<parameter key="shop_sellable" value="belted cape,8872,500;" /><parameter key="module_shop" value="1" /></parameters>
 </npc>

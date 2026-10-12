@@ -1,9 +1,9 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version='1.0' encoding='utf-8'?>
 <npc name="Tanaro" script="Tanaro.lua" walkinterval="2000" floorchange="0">
 	<health now="100" max="100" />
 	<look type="144" head="113" body="0" legs="97" feet="115" addons="1" />
 	<parameters>
 		<parameter key="module_shop" value="1" />
 		<parameter key="shop_buyable" value="    bottle of water,2007,2,1;    green flask of wine,2009,3,15;    wine,2006,10,15;" />
-	<parameter key="shop_sellable" value="Bottle,2007,2;Bread,2689,2;Cookie,2687,2;Green Flask,2009,3;Ham,2671,6;Meat,2666,3;Roll,2690,2;Valentine's Cake,6393,100;White Mushroom,2787,6" /><parameter key="message_greet" value="Greetings, |PLAYERNAME|." /><parameter key="message_farewell" value="Farewell." /></parameters>
+	<parameter key="shop_sellable" value="Bottle,2007,2;Bread,2689,2;Cookie,2687,2;Green Flask,2009,3;Ham,2671,6;Meat,2666,3;Roll,2690,2;Valentine's Cake,6393,100;White Mushroom,2787,6;Cheese,3607,4;Salmon,3579,6" /><parameter key="message_greet" value="Greetings, |PLAYERNAME|." /><parameter key="message_farewell" value="Farewell." /></parameters>
 </npc>

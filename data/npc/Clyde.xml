@@ -11,5 +11,5 @@
     		<parameter key="message_greet" value="Greetings, dear customer. Have a {drink} and some {food}." />
 		<parameter key="message_farewell" value="Good bye, visit us again." />
 		<parameter key="message_walkaway" value="Good bye." />
-	<parameter key="shop_sellable" value="Bread,2689,4;Cookie,2687,2;Ham,2671,8;Meat,2666,5;Mug,2012,1;Tomato,2685,3" /></parameters>
+	<parameter key="shop_sellable" value="Bread,2689,4;Cookie,2687,2;Ham,2671,8;Meat,2666,5;Mug,2012,1;Tomato,2685,3;Cheese,3607,6" /></parameters>
 </npc>

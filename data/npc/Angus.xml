@@ -5,7 +5,7 @@
 	<parameters>
 		<parameter key="module_shop" value="1" />
 		<parameter key="shop_buyable" value="   atlas,6108,150;   butterfly conservation kit,4865,250;   ectoplasm container,4863,750;   botanist s container,4869,500;   orichalcum pearl,5022,80;   crown backpack,10522,800" />
-		<parameter key="shop_sellable" value="explorer brooch,4873,50;hydra egg,4850,500;old parchment,4842,500;Skull of Ratha,2320,250" />
+		<parameter key="shop_sellable" value="explorer brooch,4873,50;hydra egg,4850,500;old parchment,4842,500;Skull of Ratha,2320,250;Giant Smithhammer,3208,250" />
 		<parameter key="message_greet" value="Be greeted, noble |PLAYERNAME| and welcome to the Explorer Society." />
 		<parameter key="message_farewell" value="Come back soon, noble |PLAYERNAME|." />
 		<parameter key="message_walkaway" value="Come back soon, noble." />

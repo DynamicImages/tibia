@@ -277,9 +277,6 @@ shopModule:addSellableItem({'zaogun shoulderplates'},11331, 150, 'zaogun shoulde
 shopModule:addSellableItem({'high guards shoulderplates'},11333, 130, 'high guards shoulderplates')
 shopModule:addSellableItem({'legionnaire flags'},11334, 500, 'legionnaire flags')
 shopModule:addSellableItem({'broken halberd'},11335, 100, 'broken halberd')
-shopModule:addSellableItem({'twiceslicer'},12613, 28000, 'twiceslicer')
-shopModule:addSellableItem({'draken boots'},12646, 40000, 'draken boots')
-shopModule:addSellableItem({'trashed draken boots'},12660, 40000, 'trashed draken boots')
 
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

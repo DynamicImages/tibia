@@ -6,5 +6,5 @@
 	<parameters>
 		<parameter key="message_greet" value="Uhm oh hello... not so loud please... my head..." />
 		<parameter key="message_farewell" value="Silence at last." />
-	<parameter key="shop_sellable" value="scroll of heroic deeds,12466,230;small notebook,12406,480;" /><parameter key="module_shop" value="1" /></parameters>
+	<parameter key="shop_sellable" value="scroll of heroic deeds,11510,230;small notebook,11450,480;" /><parameter key="module_shop" value="1" /></parameters>
 </npc>

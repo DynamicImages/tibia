@@ -26,7 +26,7 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 		return true
 	end
 
-	player:addItem(2432, 1) -- fire axe
+	player:addItem(3320, 1) -- fire axe
 	player:setStorageValue(storage, 1)
 	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have found a fire axe.")
 	return true

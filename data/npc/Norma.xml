@@ -6,7 +6,7 @@
 	<parameters>
 		<parameter key="message_greet" value="Hello, hello, |PLAYERNAME|! Please come in, look, and buy!" />
 		<parameter key="message_farewell" value="Bye, bye." />
-		<parameter key="shop_buyable" value="spear,2389,10;rapier,2384,15;sabre,2385,25;dagger,2379,5;sickle,2405,8;hand axe,2380,8;axe,2386,20;short sword,2406,30;jacket,2650,10;coat,2651,8;doublet,2485,16;leather armor,2467,25;leather legs,2649,10;leather helmet,2461,12;studded helmet,2482,63;chain helmet,2458,52;wooden shield,2512,15;studded shield,2526,50;torch,2050,2;bag,1987,4;scroll,1949,5;shovel,2554,10;backpack,1988,10;scythe,2550,12;rope,2120,50;rod,36585,150;worm,3976,5;" />
+		<parameter key="shop_buyable" value="spear,2389,10;rapier,2384,15;sabre,2385,25;dagger,2379,5;sickle,2405,8;hand axe,2380,8;axe,2386,20;short sword,2406,30;jacket,2650,10;coat,2651,8;doublet,2485,16;leather armor,2467,25;leather legs,2649,10;leather helmet,2461,12;studded helmet,2482,63;chain helmet,2458,52;wooden shield,2512,15;studded shield,2526,50;torch,2050,2;bag,1987,4;scroll,1949,5;shovel,2554,10;backpack,1988,10;scythe,2550,12;rope,2120,50;worm,3976,5;" />
 		<parameter key="shop_sellable" value="dagger,2379,2;spear,2389,3;hand axe,2380,4;rapier,2384,5;axe,2386,7;hatchet,2388,25;sabre,2385,12;sword,2376,25;mace,2398,30;short sword,2406,10;doublet,2485,3;leather armor,2467,5;chain armor,2464,40;brass armor,2465,150;leather helmet,2461,3;chain helmet,2458,12;studded helmet,2482,20;wooden shield,2512,3;studded shield,2526,16;brass shield,2511,25;plate shield,2510,40;copper shield,2530,50;leather boots,2643,2;rope,2120,8;Bread,3600,3;Cheese,3607,5;Mug,2880,3;Party Cake,6279,50" />
 	<parameter key="module_shop" value="1" /></parameters>
 </npc>

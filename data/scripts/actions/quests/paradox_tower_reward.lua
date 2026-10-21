@@ -26,9 +26,9 @@
 
 local chests = {
 	[15044] = {storage = PlayerStorageKeys.paradoxTowerRewardEgg, reward = {id = 11400, count = 1}, name = "phoenix egg"},
-	[15045] = {storage = PlayerStorageKeys.paradoxTowerRewardGold, reward = {id = 2152, count = 100}, name = "100 platinum coins"},
-	[15046] = {storage = PlayerStorageKeys.paradoxTowerRewardTalons, reward = {id = 2151, count = 32}, name = "32 talons"},
-	[15047] = {storage = PlayerStorageKeys.paradoxTowerRewardWand, reward = {id = 2189, count = 1}, name = "wand of cosmic energy"},
+	[15045] = {storage = PlayerStorageKeys.paradoxTowerRewardGold, reward = {id = 3035, count = 100}, name = "100 platinum coins"},
+	[15046] = {storage = PlayerStorageKeys.paradoxTowerRewardTalons, reward = {id = 3034, count = 32}, name = "32 talons"},
+	[15047] = {storage = PlayerStorageKeys.paradoxTowerRewardWand, reward = {id = 3073, count = 1}, name = "wand of cosmic energy"},
 }
 
 local action = Action()

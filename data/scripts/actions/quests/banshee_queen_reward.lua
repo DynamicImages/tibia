@@ -9,12 +9,12 @@ local BUTTON_CHOOSE = 1
 local BUTTON_CANCEL = 2
 
 local rewards = {
-	{ id = 2195, count = 1 },   -- boots of haste
-	{ id = 2393, count = 1 },   -- giant sword
-	{ id = 2528, count = 1 },   -- tower shield
-	{ id = 2165, count = 1 },   -- stealth ring
-	{ id = 2197, count = 1 },   -- stone skin amulet (1x, not 10x)
-	{ id = 2152, count = 100 }, -- platinum coin
+	{ id = 3079, count = 1 },   -- boots of haste
+	{ id = 3281, count = 1 },   -- giant sword
+	{ id = 3428, count = 1 },   -- tower shield
+	{ id = 3049, count = 1 },   -- stealth ring
+	{ id = 3081, count = 1 },   -- stone skin amulet (1x, not 10x)
+	{ id = 3035, count = 100 }, -- platinum coin
 }
 
 local action = Action()

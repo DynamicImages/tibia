@@ -10,6 +10,6 @@
 	<parameters>
 		<parameter key="module_shop" value="1" />
 		<parameter key="shop_buyable" value="cookie,2687,7;flour,2692,30;kitchen knife,2566,20;vial,2006,50;vial of milk,2006,50;juice squeezer,5865,100;rope,2120,50;hoe,2552,15;shovel,2554,50" />
-		<parameter key="shop_sellable" value="black pearl,2144,280;small ruby,2147,250;small topaz,9970,200;white pearl,2143,160;Onyx Chip,24849,500;Opal,24850,500" />
+		<parameter key="shop_sellable" value="black pearl,2144,280;small ruby,2147,250;small topaz,9970,200;white pearl,2143,160" />
 	<parameter key="message_greet" value="Greetings, |PLAYERNAME|." /><parameter key="message_farewell" value="Farewell." /></parameters>
  </npc>

@@ -14,7 +14,7 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 
 	-- Reward: demonbone and rare items from the heart of the tree
 	player:addItem(7431, 1) -- demonbone
-	player:addItem(2152, 50) -- 50 platinum coins
+	player:addItem(3035, 50) -- 50 platinum coins
 	player:setStorageValue(PlayerStorageKeys.DemonOak.Reward, 1)
 	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You found the heart of the demon oak!")
 	toPosition:sendMagicEffect(CONST_ME_MAGIC_BLUE)

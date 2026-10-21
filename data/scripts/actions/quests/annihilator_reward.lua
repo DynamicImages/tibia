@@ -3,10 +3,10 @@
 -- Chest order west -> east: demon armor, magic sword, stonecutter axe, present.
 
 local rewards = {
-	[4015] = { id = 2494 }, -- demon armor
-	[4016] = { id = 2400 }, -- magic sword
-	[4017] = { id = 2431 }, -- stonecutter axe
-	[4018] = { id = 1990, extra = 2326 }, -- present (+ annihilation bear)
+	[4015] = { id = 3388 }, -- demon armor
+	[4016] = { id = 3288 }, -- magic sword
+	[4017] = { id = 3319 }, -- stonecutter axe
+	[4018] = { id = 906, extra = 3213 }, -- present (+ annihilation bear)
 }
 
 local action = Action()

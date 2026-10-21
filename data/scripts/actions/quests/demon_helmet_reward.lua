@@ -10,9 +10,9 @@
 -- gate at (33314, 31575, 15) (see demon_helmet_lever.lua, uid 2005).
 
 local rewards = {
-	[4020] = { id = 2520, storage = PlayerStorageKeys.demonHelmetQuestShield }, -- demon shield
-	[4021] = { id = 2493, storage = PlayerStorageKeys.demonHelmetQuestHelmet }, -- demon helmet
-	[4022] = { id = 2645, storage = PlayerStorageKeys.demonHelmetQuestBoots },  -- steel boots
+	[4020] = { id = 3420, storage = PlayerStorageKeys.demonHelmetQuestShield }, -- demon shield
+	[4021] = { id = 3387, storage = PlayerStorageKeys.demonHelmetQuestHelmet }, -- demon helmet
+	[4022] = { id = 3554, storage = PlayerStorageKeys.demonHelmetQuestBoots },  -- steel boots
 }
 
 local action = Action()

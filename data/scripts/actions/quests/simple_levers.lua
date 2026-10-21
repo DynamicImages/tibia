@@ -1,7 +1,7 @@
 -- Simple Lever System by Giorox
 local levers = {
 	[2007] = {  -- Behemoth Quest Lever - Edron
-        id = 1304,  -- Big rock
+        id = 1772,  -- Big rock
         pos = {
             {x=33295, y=31677, z=15, stackpos=1},
             {x=33296, y=31677, z=15, stackpos=1},
@@ -12,7 +12,7 @@ local levers = {
         effect = CONST_ME_HITAREA
     },
     [2008] = {  -- MoLS Lever
-        id = 383,  -- Hole
+        id = 385,  -- Hole
         pos = {
             {x=32483, y=31633, z=9, stackpos=1}
         },
@@ -20,14 +20,14 @@ local levers = {
         action = "transform"
     },
     [4249] = { -- First Floor, Lever A - Draconia
-        id = 1037,  -- Framework wall
+        id = 1281,  -- Framework wall
         pos =  {
             {x=32792, y=31581, z=7, stackpos=1}
         },
         effect = CONST_ME_POFF
     },
     [4250] = { -- First Floor, Lever B - Draconia
-        id = 1285,  -- Stone
+        id = 1772,  -- Stone
         pos =  {
             {x=32790, y=31594, z=7, stackpos=1}
         },
@@ -41,7 +41,7 @@ local levers = {
         action = "transform"
     },
 	[5638] = { -- Bear Room Lever - Rookgaard
-        id = 1304,
+        id = 1772,
         pos =  {
             {x=32145, y=32101, z=11, stackpos=1}
         },
@@ -55,7 +55,7 @@ local levers = {
         action = "transform"
     },
     [45503] = { -- Thais Lighthouse Teleport Lever - Thais
-        id = 1387,
+        id = 1949,
         pos =  {
             {x=32233, y=32276, z=9, stackpos=1}
         },

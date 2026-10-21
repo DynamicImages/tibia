@@ -8,5 +8,5 @@
 		<parameter key="message_walkaway" value="Good bye." />
 		<parameter key="module_shop" value="1" />
 		<parameter key="shop_buyable" value="orange,2675,10;banana,2676,5;cherry,2679,1;strawberry,2680,2;grapes,2681,3;melon,2682,10;pumpkin,2683,10;carrot,2684,3;corncob,2686,3;white mushroom,2787,10;mango,5097,10;potato,8838,4;lemon,8841,3" />
-	<parameter key="shop_sellable" value="Aubergine,12416,8;Banana,2676,5;Blueberry,2677,1;Corncob,2686,3;Grapes,2681,3;Juice Squeezer,5865,100;Lemon,8841,3;Mango,5097,10;Orange,2675,10;Potato,8838,4;Pumpkin,2683,10;Strawberry,2680,2;White Mushroom,2787,10;Cherry,3590,1;Melon,3593,10" /></parameters>
+	<parameter key="shop_sellable" value="Aubergine,11460,8;Banana,2676,5;Blueberry,2677,1;Corncob,2686,3;Grapes,2681,3;Juice Squeezer,5865,100;Lemon,8841,3;Mango,5097,10;Orange,2675,10;Potato,8838,4;Pumpkin,2683,10;Strawberry,2680,2;White Mushroom,2787,10;Cherry,3590,1;Melon,3593,10" /></parameters>
 </npc>

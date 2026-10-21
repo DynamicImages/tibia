@@ -15,9 +15,9 @@
 -- coordinates were invented.
 
 local rewards = {
-	{id = 2214, count = 1}, -- ring of healing
-	{id = 2201, count = ItemType(2201):getCharges()}, -- dragon necklace, full charges
-	{id = 2145, count = 7}, -- small diamonds
+	{id = 3098, count = 1}, -- ring of healing
+	{id = 3085, count = ItemType(3085):getCharges()}, -- dragon necklace, full charges
+	{id = 3028, count = 7}, -- small diamonds
 }
 
 local action = Action()
@@ -44,7 +44,7 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 		return true
 	end
 
-	local bag = player:addItem(1987, 1)
+	local bag = player:addItem(235, 1)
 	if not bag then
 		return false
 	end

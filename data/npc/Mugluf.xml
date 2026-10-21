@@ -5,5 +5,5 @@
 	<parameters>
 		<parameter key="module_shop" value="1" />
 		<parameter key="shop_buyable" value="meat,2666,5;ham,2671,8;salmon,2668,6;" />
-	<parameter key="shop_sellable" value="Ham,2671,10;Meat,2666,7;Salmon,3579,6;Salt,33930,5" /><parameter key="message_greet" value="Greetings |PLAYERNAME|, seeker of delicacies." /><parameter key="message_farewell" value="May Daraman's wisdom enlighten your soul." /><parameter key="module_keywords" value="1" /><parameter key="keywords" value="name;job;offer;" /><parameter key="keyword_reply1" value="I am known as Mugluf the younger." /><parameter key="keyword_reply2" value="I sell meat, ham and salmon." /><parameter key="keyword_reply3" value="I can offer you meat, ham, and salmon." /></parameters>
+	<parameter key="shop_sellable" value="Ham,2671,10;Meat,2666,7;Salmon,3579,6" /><parameter key="message_greet" value="Greetings |PLAYERNAME|, seeker of delicacies." /><parameter key="message_farewell" value="May Daraman's wisdom enlighten your soul." /><parameter key="module_keywords" value="1" /><parameter key="keywords" value="name;job;offer;" /><parameter key="keyword_reply1" value="I am known as Mugluf the younger." /><parameter key="keyword_reply2" value="I sell meat, ham and salmon." /><parameter key="keyword_reply3" value="I can offer you meat, ham, and salmon." /></parameters>
 </npc>

@@ -32,7 +32,7 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	end
 
 	-- Wiki: ONE white pearl (not four)
-	player:addItem(2143, 1)
+	player:addItem(3026, 1)
 	player:setStorageValue(storage, 1)
 	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have found a white pearl.")
 	return true

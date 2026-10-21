@@ -25,27 +25,7 @@ local shopModule = ShopModule:new()
 npcHandler:addModule(shopModule)
 
 
-shopModule:addSellableItem({''}, 					0, 2)
-shopModule:addSellableItem({''}, 					0, 2)
-shopModule:addSellableItem({''}, 					0, 2)
-shopModule:addSellableItem({''}, 					0, 2)
-shopModule:addSellableItem({''}, 					0, 2)
-shopModule:addSellableItem({''}, 					0, 2)
-shopModule:addSellableItem({''}, 					0, 2)
-shopModule:addSellableItem({''}, 					0, 2)
-shopModule:addSellableItem({''}, 					0, 2)
-shopModule:addSellableItem({''}, 					0, 2)
 
-shopModule:addBuyableItem({''}, 					0, 2)
-shopModule:addBuyableItem({''}, 					0, 2)
-shopModule:addBuyableItem({''}, 					0, 2)
-shopModule:addBuyableItem({''}, 					0, 2)
-shopModule:addBuyableItem({''}, 					0, 2)
-shopModule:addBuyableItem({''}, 					0, 2)
-shopModule:addBuyableItem({''}, 					0, 2)
-shopModule:addBuyableItem({''}, 					0, 2)
-shopModule:addBuyableItem({''}, 					0, 2)
-shopModule:addBuyableItem({''}, 					0, 2)
  
 
 

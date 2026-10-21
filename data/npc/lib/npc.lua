@@ -1392,3 +1392,9 @@ do
 		FEYRIST = 18,
 	}
 end
+
+-- titleCase: shared helper expected by ported Crystal NPC scripts
+-- (e.g. Sebastian Nargor's travel keywords). Canonical def from TibiaLegacy.
+function titleCase(str)
+	return (str:gsub("^%l", string.upper))
+end

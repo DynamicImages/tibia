@@ -55,18 +55,18 @@ end
 -- aid 4111: the six fruits must lie in order: melon, banana, cherry,
 -- red apple, grapes, coconut (x 32476-32481, y 31900, z 4)
 local fruits = {
-	{pos = Position(32476, 31900, 4), id = 2682}, -- melon
-	{pos = Position(32477, 31900, 4), id = 2676}, -- banana
-	{pos = Position(32478, 31900, 4), id = 2679}, -- cherry
-	{pos = Position(32479, 31900, 4), id = 2674}, -- red apple
-	{pos = Position(32480, 31900, 4), id = 2681}, -- grapes
-	{pos = Position(32481, 31900, 4), id = 2678}, -- coconut
+	{pos = Position(32476, 31900, 4), id = 3593}, -- melon
+	{pos = Position(32477, 31900, 4), id = 3587}, -- banana
+	{pos = Position(32478, 31900, 4), id = 3590}, -- cherry
+	{pos = Position(32479, 31900, 4), id = 3585}, -- red apple
+	{pos = Position(32480, 31900, 4), id = 3592}, -- grapes
+	{pos = Position(32481, 31900, 4), id = 3589}, -- coconut
 }
 local fruitLadder = Position(32476, 31904, 4)
 
 -- aid 4112: white knight token and black knight token must stand on their tiles
-local chessWhites = {pos = Position(32478, 31903, 3), id = 2628} -- white knight
-local chessBlacks = {pos = Position(32479, 31903, 3), id = 2634} -- black knight
+local chessWhites = {pos = Position(32478, 31903, 3), id = 3537} -- white knight
+local chessBlacks = {pos = Position(32479, 31903, 3), id = 3543} -- black knight
 local chessLadder = Position(32479, 31904, 3)
 
 local function toggleLever(item)

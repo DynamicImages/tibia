@@ -12,14 +12,14 @@ local SWITCH_ON = 1946
 
 -- {position, expectedItemId, missingMessage}
 local requiredItems = {
-    {pos = Position(32160, 32163, 8),  itemId = 2480, msg = "Legion helmet is missing."},   -- legion helmet
-    {pos = Position(32154, 32222, 8),  itemId = 2464, msg = "Chain armor is missing."},     -- chain armor
-    {pos = Position(32052, 32233, 8),  itemId = 2468, msg = "Studded legs is missing."},    -- studded legs
-    {pos = Position(31984, 32213, 8),  itemId = 2643, msg = "Leather boots is missing."},   -- leather boots
-    {pos = Position(32015, 32202, 8),  itemId = 2006, msg = "Vial is missing."},            -- vial
-    {pos = Position(32168, 32139, 9),  itemId = 2395, msg = "Carlin sword is missing."},    -- carlin sword
-    {pos = Position(32002, 32116, 8),  itemId = 2170, msg = "Silver amulet is missing."},   -- silver amulet
-    {pos = Position(32127, 32070, 11), itemId = 2530, msg = "Copper shield is missing."},   -- copper shield
+    {pos = Position(32160, 32163, 8),  itemId = 3374, msg = "Legion helmet is missing."},   -- legion helmet
+    {pos = Position(32154, 32222, 8),  itemId = 3358, msg = "Chain armor is missing."},     -- chain armor
+    {pos = Position(32052, 32233, 8),  itemId = 3362, msg = "Studded legs is missing."},    -- studded legs
+    {pos = Position(31984, 32213, 8),  itemId = 3552, msg = "Leather boots is missing."},   -- leather boots
+    {pos = Position(32015, 32202, 8),  itemId = 2874, msg = "Vial is missing."},            -- vial
+    {pos = Position(32168, 32139, 9),  itemId = 3283, msg = "Carlin sword is missing."},    -- carlin sword
+    {pos = Position(32002, 32116, 8),  itemId = 3054, msg = "Silver amulet is missing."},   -- silver amulet
+    {pos = Position(32127, 32070, 11), itemId = 3430, msg = "Copper shield is missing."},   -- copper shield
 }
 
 local action = Action()

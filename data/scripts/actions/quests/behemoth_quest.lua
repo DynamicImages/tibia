@@ -14,14 +14,14 @@
 -- Guardian Halberd. Fixed 2026-10-11 per quest_behavior.json.
 
 local rewards = {
-	{id = 2427, count = 1}, -- guardian halberd
-	{id = 2466, count = 1}, -- golden armor
-	{id = 2520, count = 1}, -- demon shield
-	{id = 2171, count = 1}, -- platinum amulet
-	{id = 2168, count = 1}, -- life ring
-	{id = 2124, count = 1}, -- crystal ring
-	{id = 2145, count = 3}, -- small diamond
-	{id = 2146, count = 4}, -- small sapphire
+	{id = 3315, count = 1}, -- guardian halberd
+	{id = 3360, count = 1}, -- golden armor
+	{id = 3420, count = 1}, -- demon shield
+	{id = 3055, count = 1}, -- platinum amulet
+	{id = 3052, count = 1}, -- life ring
+	{id = 3007, count = 1}, -- crystal ring
+	{id = 3028, count = 3}, -- small diamond
+	{id = 3029, count = 4}, -- small sapphire
 }
 
 local action = Action()

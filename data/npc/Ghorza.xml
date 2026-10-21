@@ -19,7 +19,7 @@
 			Mana Potion,7620,50;			
 			Strong Health Potion,7588,100;
 			Strong Mana Potion,7589,80;
-			Ultimate Health Potion,8473,310; />
+			Ultimate Health Potion,8473,310;" />
 		<parameter key="shop_sellable" value="
 			empty potion flask,7634,5;
 			empty potion flask,7635,5;

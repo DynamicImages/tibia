@@ -7,7 +7,7 @@
 --   8059: dwarven shield (2525) x1
 --   8060: vial of mana fluid (2006, fluid type 7) x1
 --         (the 7.4 doPlayerAddItem(cid, 2006, 7) gives ONE vial with fluid
---         subtype 7 = mana; same semantics as Player:addItem(2006, 7) in TFS 1.x)
+--         subtype 7 = mana; same semantics as Player:addItem(2874, 7) in TFS 1.x)
 --   8061: bag (1987) containing 100 gold coins (2148), 2 small diamonds (2145),
 --         a spellbook (2175) and a blank rune (2260)
 --
@@ -42,27 +42,27 @@ local FLUID_MANA = 7
 local chests = {
 	[8058] = {
 		storage = PlayerStorageKeys.elvenbaneMorningStar,
-		items = {{id = 2394, count = 1}}, -- morning star
+		items = {{id = 3282, count = 1}}, -- morning star
 		message = "You have found a morning star.",
 	},
 	[8059] = {
 		storage = PlayerStorageKeys.elvenbaneDwarvenShield,
-		items = {{id = 2525, count = 1}}, -- dwarven shield
+		items = {{id = 3425, count = 1}}, -- dwarven shield
 		message = "You have found a dwarven shield.",
 	},
 	[8060] = {
 		storage = PlayerStorageKeys.elvenbaneManaFluid,
-		items = {{id = 2006, count = FLUID_MANA}}, -- one vial of mana fluid (count = fluid subtype)
+		items = {{id = 2874, count = FLUID_MANA}}, -- one vial of mana fluid (count = fluid subtype)
 		message = "You have found a mana fluid.",
 	},
 	[8061] = {
 		storage = PlayerStorageKeys.elvenbaneTreasureBag,
 		container = 1987, -- bag
 		contents = {
-			{id = 2148, count = 100}, -- gold coins
-			{id = 2145, count = 2},   -- small diamonds
-			{id = 2175, count = 1},   -- spellbook
-			{id = 2260, count = 1},   -- blank rune
+			{id = 3031, count = 100}, -- gold coins
+			{id = 3028, count = 2},   -- small diamonds
+			{id = 648, count = 1},   -- spellbook
+			{id = 3147, count = 1},   -- blank rune
 		},
 		message = "You have found a bag.",
 	},

@@ -4,7 +4,7 @@
 	<look type="64" />
 	<parameters>
 		<parameter key="module_shop" value="1" />
-		<parameter key="shop_buyable" value="arrow,2544,3;bolt,2543,4;bow,2456,400;crossbow,2455,500;spear,2389,9;Blue Quiver,38504,400;Red Quiver,38505,400;Quiver,35562,400" />
+		<parameter key="shop_buyable" value="arrow,2544,3;bolt,2543,4;bow,2456,400;crossbow,2455,500;spear,2389,9" />
 		<parameter key="shop_sellable" value="spear,2389,3;" />
 	<parameter key="message_greet" value="Ashari |PLAYERNAME|, welcome to the distance store." /><parameter key="message_farewell" value="Asha Thrazi." /><parameter key="message_sendtrade" value="Of course, just browse through my wares." /><parameter key="module_keywords" value="1" /><parameter key="keywords" value="name;job;offer;" /><parameter key="keyword_reply1" value="I am known as Irea." /><parameter key="keyword_reply2" value="I sell bows, arrows, crossbows and bolts." /><parameter key="keyword_reply3" value="I sell distance weapons and ammunition." /></parameters>
 </npc>

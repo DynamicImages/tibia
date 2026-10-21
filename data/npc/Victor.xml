@@ -5,7 +5,7 @@
 
   <parameters>
 		<parameter key="module_shop" value="1" />
-		<parameter key="shop_buyable" value="    stone,24173,5000;    rusty,24181,5000    " />
+		<parameter key="shop_buyable" value="" />
 
 	<parameter key="message_greet" value="Greetings, |PLAYERNAME|." /><parameter key="message_farewell" value="Farewell." /></parameters>
 </npc>

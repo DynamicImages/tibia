@@ -5,7 +5,7 @@
 -- Also handles Rest in Hallowed Ground Quest: the same vial (item 133)
 -- used on a grave blesses it (see quests/hallowed_ground_graves.lua).
 
-dofile("data/actions/scripts/quests/hallowed_ground_graves.lua")
+dofile("data/scripts/actions/quests/hallowed_ground_graves.lua")
 
 local action = Action()
 function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)

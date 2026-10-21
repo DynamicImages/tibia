@@ -31,14 +31,14 @@
 -- coordinates were invented.
 
 local REWARD = {
-	[10544] = {storage = PlayerStorageKeys.pitsOfInfernoRewardWeaponChoice, itemId = 2453, count = 1,  message = "You have chosen an arcane staff."},
-	[10545] = {storage = PlayerStorageKeys.pitsOfInfernoRewardWeaponChoice, itemId = 2438, count = 1,  message = "You have chosen an epee."},
-	[10546] = {storage = PlayerStorageKeys.pitsOfInfernoRewardWeaponChoice, itemId = 2352, count = 1, message = "You have chosen a crystal arrow."},
-	[10547] = {storage = PlayerStorageKeys.pitsOfInfernoRewardSoftBoots,    itemId = 2640, count = 1,  message = "You have found a pair of soft boots."},
+	[10544] = {storage = PlayerStorageKeys.pitsOfInfernoRewardWeaponChoice, itemId = 3341, count = 1,  message = "You have chosen an arcane staff."},
+	[10545] = {storage = PlayerStorageKeys.pitsOfInfernoRewardWeaponChoice, itemId = 3326, count = 1,  message = "You have chosen an epee."},
+	[10546] = {storage = PlayerStorageKeys.pitsOfInfernoRewardWeaponChoice, itemId = 3239, count = 1, message = "You have chosen a crystal arrow."},
+	[10547] = {storage = PlayerStorageKeys.pitsOfInfernoRewardSoftBoots,    itemId = 3549, count = 1,  message = "You have found a pair of soft boots."},
 	[10549] = {storage = PlayerStorageKeys.pitsOfInfernoRewardPandaTeddy,   itemId = 5080, count = 1,  message = "You have found a panda bear."},
-	[10550] = {storage = PlayerStorageKeys.pitsOfInfernoRewardFrozenStarlight, itemId = 2361, count = 1, message = "You have found a frozen starlight."},
-	[10551] = {storage = PlayerStorageKeys.pitsOfInfernoRewardOrnamentedAnkh, itemId = 2354, count = 1, message = "You have found an ornamented ankh."},
-	[10552] = {storage = PlayerStorageKeys.pitsOfInfernoRewardHolyTible,   itemId = 1970, count = 1,  message = "You have found the Holy Tible."},
+	[10550] = {storage = PlayerStorageKeys.pitsOfInfernoRewardFrozenStarlight, itemId = 3249, count = 1, message = "You have found a frozen starlight."},
+	[10551] = {storage = PlayerStorageKeys.pitsOfInfernoRewardOrnamentedAnkh, itemId = 3241, count = 1, message = "You have found an ornamented ankh."},
+	[10552] = {storage = PlayerStorageKeys.pitsOfInfernoRewardHolyTible,   itemId = 4844, count = 1,  message = "You have found the Holy Tible."},
 }
 
 local HOLY_TIBLE_TEXT = "Banor I praise your name.\nBe with me in the battle.\nBe my shield, let me be your sword.\nI will honour the godly spark in my soul. May it flourish and grow."
@@ -64,7 +64,7 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The chest is empty.")
 			return true
 		end
-		local backpack = player:addItem(1988, 1)
+		local backpack = player:addItem(2854, 1)
 		if not backpack then
 			return false
 		end

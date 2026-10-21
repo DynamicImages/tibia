@@ -6,6 +6,6 @@
 	<parameters>
 		<parameter key="message_greet" value="Hello |PLAYERNAME|! What do you need?" />
 		<parameter key="message_farewell" value="Good bye." />
-		<parameter key="shop_buyable" value="    banana,2676,2;    brown bread,2691,3;    carrot,2684,2;    cheese,2696,5;    cherry,2679,1;    cookie,2687,2;    egg,2695,2;    grapes,2681,3;    melon,2682,8;    peas,12639,2;    pumpkin,2683,10;    roll,2690,2;" />
-	<parameter key="shop_sellable" value="Banana,2676,2;Brown Bread,2691,3;Cookie,2687,2;Grapes,2681,3;Peas,12639,2;Pumpkin,2683,10;Roll,2690,2;Cheese,3607,5;Cherry,3590,1;Melon,3593,8" /><parameter key="module_shop" value="1" /></parameters>
+		<parameter key="shop_buyable" value="    banana,2676,2;    brown bread,2691,3;    carrot,2684,2;    cheese,2696,5;    cherry,2679,1;    cookie,2687,2;    egg,2695,2;    grapes,2681,3;    melon,2682,8;peas,11683,2;    pumpkin,2683,10;    roll,2690,2;" />
+	<parameter key="shop_sellable" value="Banana,2676,2;Brown Bread,2691,3;Cookie,2687,2;Grapes,2681,3;Peas,11683,2;Pumpkin,2683,10;Roll,2690,2;Cheese,3607,5;Cherry,3590,1;Melon,3593,8" /><parameter key="module_shop" value="1" /></parameters>
 </npc>

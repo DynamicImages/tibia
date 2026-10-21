@@ -19,7 +19,9 @@ TFS_HOME="/home/hatch/workspace/projects/tibia-server/mateuzkl-86"
 LIBS_DIR="/home/hatch/workspace/local/tfs-libs/lib"
 MARIADB_HOME="/home/hatch/workspace/local/mariadb"
 
-export LD_LIBRARY_PATH="$LIBS_DIR:$LD_LIBRARY_PATH"
+export LD_LIBRARY_PATH="$LIBS_DIR:$HOME/.local/lib:$LD_LIBRARY_PATH"
+# 2026-10-21: absl 2206 libs (libabsl_city, libabsl_low_level_hash) live in
+# ~/.local/lib, not tfs-libs — without this path ./tfs fails to start.
 
 # Check libraries exist
 if [ ! -d "$LIBS_DIR" ]; then

@@ -3,12 +3,15 @@
 -- open.lua" switch uid). Flipping the lever opens/closes a 5-tile stone wall
 -- blocking the passage into the behemoth area.
 --
--- The wall uses item id 1304 (stone wall variant, not pickupable).
--- Verified: items.xml defines 1304 as stone; the real 8.6 World.otbm has 1304
--- on all 5 gate tiles (33295-33299, 31677, 15); the original 7.4 script also
--- used 1304. (An earlier port wrongly used 1293, the pickupable single stone,
--- based on a false claim that 1304 "does not exist in 8.6". Fixed 2026-10-11
--- per ground_truth.json dispute #1.)
+-- The wall uses item id 1791 ("stone"). Ground truth 2026-10-21 (single-pass
+-- OTBM scan): the real 8.6 World.otbm holds 1791 on all 5 gate tiles
+-- (33295-33299, 31677, 15), NOT 1304. The 2026-10-11 header claiming 1304 was
+-- wrong; the script now matches the map. (An earlier port wrongly used 1293,
+-- the pickupable single stone, based on a false claim that 1304 "does not
+-- exist in 8.6".)
+--
+-- Lever ids: this datapack's items.xml defines 1945/1946 as "mill" — the real
+-- quest levers are 2772/2773 ("switch"). Fixed 2026-10-21 (P3).
 
 local gatePositions = {
 	Position(33295, 31677, 15),
@@ -18,7 +21,7 @@ local gatePositions = {
 	Position(33299, 31677, 15),
 }
 
-local stoneId = 1304 -- stone wall variant (not pickupable)
+local stoneId = 1791 -- "stone": what the real 8.6 map holds on the gate tiles
 
 local function openGate()
 	for _, gatePos in ipairs(gatePositions) do
@@ -40,16 +43,16 @@ end
 
 local action = Action()
 function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
-	if item.uid ~= 25281 then
+	if item:getUniqueId() ~= 25281 then
 		return false
 	end
 
-	if item.itemid == 1945 then
+	if item:getId() == 2772 then
 		openGate()
-		item:transform(1946)
-	elseif item.itemid == 1946 then
+		item:transform(2773)
+	elseif item:getId() == 2773 then
 		closeGate()
-		item:transform(1945)
+		item:transform(2772)
 	else
 		player:sendCancelMessage(RETURNVALUE_NOTPOSSIBLE)
 	end

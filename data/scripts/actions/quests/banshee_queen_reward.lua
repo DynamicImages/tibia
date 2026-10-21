@@ -19,7 +19,7 @@ local rewards = {
 
 local action = Action()
 function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
-	if item.uid ~= 15043 then
+	if item:getUniqueId() ~= 15043 then
 		return false
 	end
 

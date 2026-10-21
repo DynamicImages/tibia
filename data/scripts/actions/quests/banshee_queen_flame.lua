@@ -6,7 +6,7 @@ local destination = Position(32245, 31861, 14)
 
 local action = Action()
 function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
-	if item.actionid ~= 9900 then
+	if item:getActionId() ~= 9900 then
 		return false
 	end
 

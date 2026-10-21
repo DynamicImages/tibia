@@ -4,8 +4,8 @@
 -- Ported from OTServ 0.6 to TFS 1.8.
 
 local switchUniqueID = 8890
-local switchID = 1945
-local switch2ID = 1946
+local switchID = 2772
+local switch2ID = 2773
 local swordID = 2376
 local crossbowID = 2455
 local appleID = 2674

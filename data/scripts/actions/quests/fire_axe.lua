@@ -4,15 +4,13 @@
 -- Rewards (inside a bag):
 --   ring of healing (2214) x1, dragon necklace (2201, full charges),
 --   small diamond (2145) x7
--- NOTE: The fire axe (2432) does NOT come from this chest. It comes from
+-- NOTE: The fire axe (3320) does NOT come from this chest. It comes from
 -- USING the Pile of Bones (see fire_axe_bones.lua, uid 15092).
 -- Confirmed against TibiaWiki (Fire Axe Quest: Edron Dragon Lair).
 --
--- MAP NOTE (2026-10-09): our world.otbm is a small custom map
--- (x 722-1285, y 791-1344) -- Edron and the Dragon Lair do not exist in it,
--- and no chest with uid 15091 is placed anywhere. This script is registered
--- and dormant until a chest with uniqueid 15091 is added to the map; no
--- coordinates were invented.
+-- MAP NOTE (2026-10-21): the chest (uid 15091) is stamped by the P3 pass
+-- into the Edron Dragon Lair of the real 8.6 map. An earlier note claiming
+-- the lair did not exist predates the real-map import (2026-10-20).
 
 local rewards = {
 	{id = 3098, count = 1}, -- ring of healing

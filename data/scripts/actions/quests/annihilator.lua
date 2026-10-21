@@ -2,9 +2,9 @@
 -- Registered on uniqueids: 2208 (lever in the real 8.6 map) and
 -- 5000 (classic OT scripts convention).
 --
--- The lever rests at itemid 1945 (unpulled / quest ready), matching the
--- state found in the real map. Pulling it (1945 -> 1946) starts the quest.
--- Using it again while pulled (1946) resets the lever (1946 -> 1945) once
+-- The lever rests at itemid 2772 (unpulled / quest ready), matching the
+-- state found in the real map. Pulling it (2772 -> 2773) starts the quest.
+-- Using it again while pulled (2773) resets the lever (2773 -> 2772) once
 -- the demon room is empty, clearing any leftover demons.
 
 local requiredLevel = 100
@@ -74,7 +74,7 @@ end
 local action = Action()
 function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	local itemId = item:getId()
-	if itemId == 1945 then
+	if itemId == 2772 then
 		-- Quest ready: verify the team
 		local participants = {}
 		for i, position in ipairs(playerPositions) do
@@ -113,18 +113,18 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 			teleportPositions[i]:sendMagicEffect(CONST_ME_ENERGYAREA)
 		end
 
-		item:transform(1946)
+		item:transform(2773)
 		return true
 	end
 
-	if itemId == 1946 then
+	if itemId == 2773 then
 		-- Lever pulled: reset only when the room is empty
 		if isRoomOccupied() then
 			player:sendCancelMessage("There is already a team inside the quest room.")
 			return true
 		end
 		clearRoom()
-		item:transform(1945)
+		item:transform(2772)
 		return true
 	end
 

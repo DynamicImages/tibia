@@ -27,7 +27,7 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 		return true
 	end
 
-	local totalWeight = ItemType(1987):getWeight() -- bag
+	local totalWeight = ItemType(2853):getWeight() -- bag
 	for _, reward in ipairs(rewards) do
 		local itemType = ItemType(reward.id)
 		local weight = itemType:getWeight()

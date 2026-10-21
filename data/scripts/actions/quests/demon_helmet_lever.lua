@@ -3,7 +3,7 @@
 -- ("lever - demon helmet", aid 25014 in the 7.x sources).
 --
 -- 8.6 map coordinates verified via OTBM scan of data/world/World.otbm:
---   lever (item 1945, uid 2005) at (33330, 31574, 15)
+--   lever (item 2772 (switch), uid 2005) at (33330, 31574, 15)
 --   gate  (item 1355)          at (33314, 31575, 15), guarding the chest room
 -- The 7.x teleport step has no counterpart in the 8.6 map, so the lever is a
 -- pure gate toggle: pull once to remove the gate, pull again to restore it
@@ -18,18 +18,18 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 		return false
 	end
 
-	if item:getId() == 1945 then
+	if item:getId() == 2772 then
 		local gate = gateTile:getItemById(GATE_ID)
 		if gate then
 			gate:remove()
 		end
-		item:transform(1946)
-	elseif item:getId() == 1946 then
+		item:transform(2773)
+	elseif item:getId() == 2773 then
 		if not gateTile:getItemById(GATE_ID) then
 			gateTile:relocateTo(Position(gatePosition.x + 1, gatePosition.y, gatePosition.z))
 			Game.createItem(GATE_ID, 1, gatePosition)
 		end
-		item:transform(1945)
+		item:transform(2772)
 	end
 	return true
 end

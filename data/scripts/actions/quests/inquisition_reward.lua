@@ -5,15 +5,15 @@
 -- Fireborn Giant Armor, Robe of the Underworld
 
 local rewards = {
-    [41710] = 8930, -- Emerald Sword
-    [41711] = 8924, -- Hellforged Axe
-    [41712] = 8928, -- Obsidian Truncheon
-    [41713] = 8854, -- Warsinger Bow
-    [41714] = 8851, -- Royal Crossbow
-    [41715] = 8918, -- Spellbook of Dark Mysteries
-    [41716] = 8888, -- Master Archer's Armor
-    [41717] = 8881, -- Fireborn Giant Armor
-    [41718] = 8890, -- Robe of the Underworld
+    [41710] = 8102, -- Emerald Sword
+    [41711] = 8096, -- Hellforged Axe
+    [41712] = 8100, -- Obsidian Truncheon
+    [41713] = 8026, -- Warsinger Bow
+    [41714] = 8023, -- Royal Crossbow
+    [41715] = 8090, -- Spellbook of Dark Mysteries
+    [41716] = 8060, -- Master Archer's Armor
+    [41717] = 8053, -- Fireborn Giant Armor
+    [41718] = 8062, -- Robe of the Underworld
 }
 
 local action = Action()

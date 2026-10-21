@@ -6,10 +6,10 @@
 local switchUniqueID = 8890
 local switchID = 2772
 local switch2ID = 2773
-local swordID = 2376
-local crossbowID = 2455
-local appleID = 2674
-local spellbookID = 2175
+local swordID = 3264
+local crossbowID = 3349
+local appleID = 3585
+local spellbookID = 3101
 
 local questlevel = 20
 

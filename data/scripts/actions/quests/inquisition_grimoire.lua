@@ -16,8 +16,8 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
         return true
     end
 
-    -- Give the grimoire (item 8702)
-    local grimoire = player:addItem(8702, 1)
+    -- Give the grimoire (item 7874)
+    local grimoire = player:addItem(7874, 1)
     if grimoire then
         player:setStorageValue(41709, 1)
         player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have found the Witches' Grimoire.")

@@ -1,5 +1,11 @@
 -- Behemoth Quest (Edron behemoth area)
--- Registered on uniqueid: 25278 (the dedicated 7.4 "edron behemoth quest.lua" chest uid).
+-- Registered on uniqueids 1296-1299: the FOUR real reward chests at the
+-- northern end of the final room (33294/33295/33297/33298, 31658, 13),
+-- as the real 8.6 map ships them (verified by OTBM scan 2026-10-21).
+-- An earlier port targeted the 7.4 single-chest uid 25278; retargeted
+-- 2026-10-21 (P3) to the real map's chests. The script is storage-gated
+-- (one full set per player): whichever chest is opened first grants the
+-- set, the rest report "It is empty."
 --
 -- Rewards (given directly to the player, classic single-chest quest set),
 -- verified against TibiaWiki (Behemoth Quest):
@@ -59,5 +65,5 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	return true
 end
 
-action:uid(25278)
+action:uid(1296, 1297, 1298, 1299)
 action:register()

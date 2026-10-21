@@ -14,9 +14,9 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 		end
 	elseif uid == 3082 then
 		if player:getStorageValue(PlayerStorageKeys.InServiceofYalahar.Questline) >= 24 then
-			if item:getId() == 6260 then
+			if item:getId() == 5287 then
 				player:teleportTo(toPosition, true)
-				item:transform(6261)
+				item:transform(5288)
 				player:setStorageValue(PlayerStorageKeys.InServiceofYalahar.MrWestDoor, 2)
 			end
 		end

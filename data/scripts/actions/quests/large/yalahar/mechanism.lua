@@ -1,6 +1,8 @@
 -- In Service of Yalahar Quest (8.4) - Gate mechanisms
 -- UIDs 3091-3102: quarter gates (require questline progress)
--- UIDs 1018-1019: direct teleports
+-- UIDs 9235-9236: direct teleports (the real 8.6 map's mechanism uids at
+-- (32775,31118,7) and (32778,31118,7); retargeted 2026-10-21 (P3) from the
+-- 7.4-era 1018/1019 which exist nowhere in the real map)
 
 local mechanisms = {
 	[3091] = { pos = { x = 32744, y = 31161, z = 5 }, value = 21 }, -- Alchemist
@@ -18,8 +20,8 @@ local mechanisms = {
 }
 
 local mechanisms2 = {
-	[1018] = { pos = { x = 32773, y = 31116, z = 7 } },
-	[1019] = { pos = { x = 32780, y = 31115, z = 7 } },
+	[9235] = { pos = { x = 32773, y = 31116, z = 7 } },
+	[9236] = { pos = { x = 32780, y = 31115, z = 7 } },
 }
 
 local action = Action()
@@ -43,5 +45,5 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	return true
 end
 
-action:uid(1018, 1019, 3091, 3092, 3093, 3094, 3095, 3096, 3097, 3098, 3099, 3100, 3101, 3102)
+action:uid(9235, 9236, 3091, 3092, 3093, 3094, 3095, 3096, 3097, 3098, 3099, 3100, 3101, 3102)
 action:register()

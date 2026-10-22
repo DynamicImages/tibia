@@ -85362,4 +85362,73 @@
     <monster name="Flamethrower" x="-3" y="6" z="15" spawntime="60"/>
     <monster name="Flamethrower" x="2" y="6" z="15" spawntime="60"/>
   </spawn>
+  <spawn centerx="32138" centery="32171" centerz="4" radius="2">
+    <npc name="Hyacinth" x="0" y="0" z="4" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32092" centery="32180" centerz="6" radius="2">
+    <npc name="Dallheim" x="0" y="0" z="6" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32104" centery="32190" centerz="6" radius="1">
+    <npc name="The Oracle" x="0" y="0" z="6" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32105" centery="32207" centerz="6" radius="2">
+    <npc name="Dixi" x="0" y="0" z="6" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32097" centery="32177" centerz="7" radius="2">
+    <npc name="Norma" x="0" y="0" z="7" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32063" centery="32180" centerz="7" radius="3">
+    <npc name="Al Dee" x="0" y="0" z="7" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32034" centery="32187" centerz="7" radius="3">
+    <npc name="Loui" x="0" y="0" z="7" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32103" centery="32195" centerz="7" radius="2">
+    <npc name="Seymour" x="0" y="0" z="7" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32085" centery="32199" centerz="7" radius="2">
+    <npc name="Tom" x="0" y="0" z="7" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32109" centery="32203" centerz="7" radius="2">
+    <npc name="Obi" x="0" y="0" z="7" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32046" centery="32204" centerz="7" radius="3">
+    <npc name="Willie" x="0" y="0" z="7" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32040" centery="32205" centerz="7" radius="3">
+    <npc name="Billy" x="0" y="0" z="7" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32096" centery="32219" centerz="7" radius="2">
+    <npc name="Cipfried" x="0" y="0" z="7" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32067" centery="32225" centerz="7" radius="3">
+    <npc name="Lily" x="0" y="0" z="7" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32103" centery="32182" centerz="8" radius="2">
+    <npc name="Amber" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32117" centery="32188" centerz="8" radius="2">
+    <npc name="Paulie" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32024" centery="32196" centerz="7" radius="2">
+    <npc name="Lee'Delle" x="0" y="0" z="7" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32022" centery="32203" centerz="6" radius="1">
+    <npc name="Zerbrus" x="0" y="0" z="6" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32096" centery="31989" centerz="7" radius="2">
+    <npc name="Raffael" x="0" y="0" z="7" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32111" centery="31991" centerz="7" radius="2">
+    <npc name="Paladin Narai" x="0" y="0" z="7" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32089" centery="31992" centerz="7" radius="2">
+    <npc name="Knight Hykrion" x="0" y="0" z="7" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32090" centery="32003" centerz="7" radius="2">
+    <npc name="Sorcerer Estrella" x="0" y="0" z="7" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32109" centery="32004" centerz="7" radius="2">
+    <npc name="Druid Yandur" x="0" y="0" z="7" spawntime="60"/>
+  </spawn>
 </spawns>

@@ -2,7 +2,7 @@
 -- Real Tibia behavior (wiki: The_Queen_of_the_Banshees_Quest):
 -- the reward room has SIX chests and the player may CHOOSE ONE reward.
 -- This script opens a modal dialog with the six choices; the actual
--- item grant happens in data/creaturescripts/scripts/banshee_reward_modal.lua
+-- item grant happens in data/scripts/creaturescripts/others/banshee_reward_modal.lua
 -- (registered as "BansheeRewardModal" on login).
 local MODAL_WINDOW_ID = 15043
 local BUTTON_CHOOSE = 1

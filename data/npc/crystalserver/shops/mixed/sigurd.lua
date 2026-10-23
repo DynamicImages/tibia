@@ -147,6 +147,26 @@ npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye. Come back soon.")
 npcHandler:setMessage(MESSAGE_SENDTRADE, "Of course, just browse through my wares. Or do you want to look only at " .. GetFormattedShopCategoryNames(itemsTable) .. ".")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
+-- Classic dialogue ported from data/npc/scripts/Sigurd.lua (dialect-residual c4u):
+-- lore keywords only; the crystal magic-shop template stands.
+keywordHandler:addKeyword({ "explosive runes" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you fireball runes, great fireball runes and explosion runes." })
+keywordHandler:addKeyword({ "wand of inferno" }, StdModule.say, { npcHandler = npcHandler, text = "Sorry, this wand contains magic far too powerful and we are afraid to store it here. I heard they have a few of these at the Edron academy though" })
+keywordHandler:addKeyword({ "healing runes" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you antidote runes, intense healing runes and ultimate healing runes." })
+keywordHandler:addKeyword({ "missile rune" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you light magic missile runes, heavy magic missile runes and sudden death runes." })
+keywordHandler:addKeyword({ "field runes" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you fire field runes, energy field runes, poison field runes and destroy field runes." })
+keywordHandler:addKeyword({ "tempest rod" }, StdModule.say, { npcHandler = npcHandler, text = "Sorry, this rod contains magic far too powerful and we are afraid to store it here. I heard they have a few of these at the Edron academy though." })
+keywordHandler:addKeyword({ "spell rune" }, StdModule.say, { npcHandler = npcHandler, text = "I sell missile runes, explosive runes, field runes, wall runes, bomb runes, healing runes, convince creature runes and chameleon runes." })
+keywordHandler:addKeyword({ "bomb runes" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you firebomb runes." })
+keywordHandler:addKeyword({ "wall rune" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you fire wall runes, energy wall runes and poison wall runes." })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I'm selling life and mana fluids, runes, wands, rods and spellbooks." })
+keywordHandler:addKeyword({ "rune" }, StdModule.say, { npcHandler = npcHandler, text = "I sell blank runes and spell runes." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am Sigurd Fireworker, brother to Etzel Fireworker, son of fire, of the Molten Rocks." })
+keywordHandler:addKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, text = "I'm selling life and mana fluids, runes, wands, rods and spellbooks." })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "I'm selling life and mana fluids, runes, wands, rods and spellbooks." })
+keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "I'm selling life and mana fluids, runes, wands, rods and spellbooks." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It's |TIME| right now." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I help my brother handling his little magic store so he can focus on studying spells." })
+
 -- On buy npc shop message
 npcType.onBuyItem = function(npc, player, itemId, subType, amount, ignore, inBackpacks, totalCost)
 	npc:sellItem(player, itemId, amount, subType, 0, ignore, inBackpacks)

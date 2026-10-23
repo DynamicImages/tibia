@@ -1,37 +1,16 @@
 AstraHelper = AstraHelper or {}
 
+-- Extended opcodes 210 (cavebot), 211 (cast on foot) and 212 (smart follow)
+-- are ENGINE-reserved: src/protocolgame.cpp consumes them natively
+-- (HELPER_OPCODE_* constants, storages 99997/99998) before Lua dispatch.
+-- They are not free numbers and no Lua registration for them exists or is
+-- needed; the old Lua mirror table and its never-called helpers were
+-- removed 2026-10-23 (opcode hygiene audit) after a repo-wide caller proof
+-- showed zero references. Opcode 230 (bot check alert) had no sender calls
+-- anywhere and was removed with them.
 AstraHelper.OPCODES = {
-	Cavebot = 210,
-	CastOnFoot = 211,
-	SmartFollow = 212,
 	NpcConversationEnd = 213,
-	BotCheckAlert = 230,
 }
-
-AstraHelper.STORAGES = {
-	Cavebot = 99997,
-	SmartFollow = 99998,
-}
-
-function AstraHelper.isCavebotEnabled(player)
-	return player and player:getStorageValue(AstraHelper.STORAGES.Cavebot) == 1
-end
-
-function AstraHelper.isSmartFollowEnabled(player)
-	return player and player:getStorageValue(AstraHelper.STORAGES.SmartFollow) == 1
-end
-
-function AstraHelper.isHelperToolEnabled(player)
-	return AstraHelper.isCavebotEnabled(player) or AstraHelper.isSmartFollowEnabled(player)
-end
-
-function AstraHelper.sendBotCheckAlert(player, enabled)
-	if not player or not player.sendExtendedOpcode then
-		return false
-	end
-
-	return player:sendExtendedOpcode(AstraHelper.OPCODES.BotCheckAlert, enabled and "start" or "stop")
-end
 
 -- An explicit focus-release signal; do not infer farewell from localized text
 -- or mistake a shop-close packet for the end of a conversation.

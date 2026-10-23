@@ -56,7 +56,7 @@ if Modules == nil then
             return false
         end
 
-        local parseInfo = {[TAG_PLAYERNAME] = Player(cid):getName(), ["|TIME|"] = Game.getFormattedWorldTime()}
+        local parseInfo = {[TAG_PLAYERNAME] = Player(cid):getName(), ["|TIME|"] = Game.getFormattedWorldTime(), ["|BLESSCOST|"] = getBlessingsCost(Player(cid):getLevel()), ["|PVPBLESSCOST|"] = getPvpBlessingCost(Player(cid):getLevel())}
         npcHandler:say(npcHandler:parseMessage(parameters.text or
                                                    parameters.message, parseInfo),
                        cid, parameters.publicize and true)
@@ -149,14 +149,25 @@ if Modules == nil then
 
         local player = Player(cid)
         if player:isPremium() or not parameters.premium then
+            -- Reference-pack semantics (orts2 modules.lua): scripts pass
+            -- the cost as a "|BLESSCOST|" / "|PVPBLESSCOST|" tag string;
+            -- resolve it against the level-based price curves before
+            -- charging. Passing the raw tag to removeTotalMoney raised
+            -- "attempt to compare string with number" and no blessing
+            -- could ever be bought (tranche 6).
+            local parseInfo = {["|BLESSCOST|"] = getBlessingsCost(player:getLevel()), ["|PVPBLESSCOST|"] = getPvpBlessingCost(player:getLevel())}
+            -- parseMessage returns a string; this fork's removeTotalMoney
+            -- is a Lua function that compares raw, so coerce to a number.
+            local cost = type(parameters.cost) == "string" and tonumber(npcHandler:parseMessage(parameters.cost, parseInfo)) or parameters.cost
             if player:hasBlessing(parameters.bless) then
                 npcHandler:say(
                     "Gods have already blessed you with this blessing!", cid)
-            elseif not player:removeTotalMoney(parameters.cost) then
+            elseif not player:removeTotalMoney(cost) then
                 npcHandler:say("You don't have enough money for blessing.", cid)
             else
                 player:addBlessing(parameters.bless)
-                npcHandler:say("You have been blessed by one of the five gods!",
+                npcHandler:say(parameters.text or
+                                   "You have been blessed by one of the five gods!",
                                cid)
             end
         else

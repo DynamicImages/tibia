@@ -91,6 +91,11 @@ function CrystalStdModule.say(...)
 	local parseInfo = {
 		[TAG_PLAYERNAME] = player:getName(),
 		["|TIME|"] = Game.getFormattedWorldTime(),
+		-- Blessing offer texts carry the price as a tag (orts2 semantics);
+		-- without these entries players saw the raw "|BLESSCOST|" text
+		-- (tranche 6). StdModule.bless resolves the same tags as cost.
+		["|BLESSCOST|"] = getBlessingsCost(player:getLevel()),
+		["|PVPBLESSCOST|"] = getPvpBlessingCost(player:getLevel()),
 	}
 
 	if parameters.cost then

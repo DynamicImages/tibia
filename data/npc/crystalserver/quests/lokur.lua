@@ -113,5 +113,22 @@ npcHandler:setCallback(CALLBACK_GREET, NpcBankGreetCallback)
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
+-- Post shop restored from the classic Lokur.xml (angelion-86): parcel/letter/label.
+npcConfig.shop = {
+	{ itemName = "label", clientId = 3507, buy = 1 },
+	{ itemName = "letter", clientId = 3505, buy = 8 },
+	{ itemName = "parcel", clientId = 3503, buy = 15 },
+}
+-- On buy npc shop message
+npcType.onBuyItem = function(npc, player, itemId, subType, amount, ignore, inBackpacks, totalCost)
+	npc:sellItem(player, itemId, amount, subType, 0, ignore, inBackpacks)
+end
+-- On sell npc shop message
+npcType.onSellItem = function(npc, player, itemId, subtype, amount, ignore, name, totalCost)
+	player:sendTextMessage(MESSAGE_INFO_DESCR, string.format("Sold %ix %s for %i gold.", amount, name, totalCost))
+end
+-- On check npc shop message (look item)
+npcType.onCheckItem = function(npc, player, clientId, subType) end
+
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

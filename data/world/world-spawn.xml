@@ -85444,4 +85444,14 @@
   <spawn centerx="32109" centery="32004" centerz="7" radius="2">
     <npc name="Druid Yandur" x="0" y="0" z="7" spawntime="60"/>
   </spawn>
+  <!-- Tranche 2 (2026-10-23): banker spawns restored from the shelf packs
+       (angelion-86/orts2 consensus; both absent from this spawn file
+       while their scripts served). Eighty/Gnomillion/Kepar/Kaya have no
+       placeable tile in this world — see readiness TRANCHE-2.md. -->
+  <spawn centerx="32070" centery="32335" centerz="7" radius="2">
+    <npc name="Elgar" x="0" y="0" z="7" spawntime="90"/>
+  </spawn>
+  <spawn centerx="32648" centery="31904" centerz="8" radius="1">
+    <npc name="Lokur" x="-1" y="0" z="8" spawntime="240" direction="2"/>
+  </spawn>
 </spawns>

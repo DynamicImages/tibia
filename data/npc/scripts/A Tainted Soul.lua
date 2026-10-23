@@ -7,4 +7,12 @@ function onCreatureDisappear(cid)		npcHandler:onCreatureDisappear(cid)			end
 function onCreatureSay(cid, type, msg)		npcHandler:onCreatureSay(cid, type, msg)		end
 function onThink()				npcHandler:onThink()					end
 
+
+local function greetCallback(cid)
+	npcHandler:setMessage(MESSAGE_GREET, "Bye..")
+	return false
+end
+
+npcHandler:setCallback(CALLBACK_GREET, greetCallback)
+
 npcHandler:addModule(FocusModule:new())

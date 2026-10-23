@@ -70,7 +70,15 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
-	if MsgContains(message, "yes") then
+	-- Ported from the legacy script: she teleports you out of the Dark Cathedral cell, free of charge.
+	if MsgContains(message, "teleport") then
+		npcHandler:say("I am still gathering my strength for a teleport home, but some power already has returned. Do you wish to be teleported out of this cell?", npc, creature)
+		npcHandler:setTopic(playerId, 1)
+	elseif npcHandler:getTopic(playerId) == 1 and MsgContains(message, "yes") then
+		npcHandler:setTopic(playerId, 0)
+		player:teleportTo(Position(32626, 32402, 10))
+		player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
+	elseif MsgContains(message, "yes") then
 		if player:getStorageValue(Storage.Quest.U7_8.MageAndSummonerOutfits.AddonWand) < 1 then
 			npcHandler:say("I will tell you a small secret now. My friend Lynda in Thais can create a blessed wand. Greet her from me, maybe she will aid you.", npc, creature)
 			player:setStorageValue(Storage.Quest.U7_8.MageAndSummonerOutfits.AddonWand, 1)

@@ -38,4 +38,24 @@ keywordHandler:addKeyword({'language'}, StdModule.say, {npcHandler = npcHandler,
 npcHandler:setMessage(MESSAGE_GREET, "What is this? An optically challenged entity called |PLAYERNAME|. How fascinating!")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Wait right there. I will eat you after writing down what I found out.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Wait right there. I will eat you after writing down what I found out.")
+
+local fire = Condition(CONDITION_FIRE)
+fire:setParameter(CONDITION_PARAM_DELAYED, 1)
+fire:addDamage(25, 3000, -10)
+
+local function creatureSayCallback(cid, type, msg)
+	if not npcHandler:isFocused(cid) then
+		return false
+	end
+	if msgcontains(msg, 'blinky') then
+		local player = Player(cid)
+		player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
+		player:addCondition(fire)
+		npcHandler:say("How interesting you are that stupid. Let me apply this on you and see how long you last", cid)
+	end
+	return true
+end
+
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+
 npcHandler:addModule(FocusModule:new())

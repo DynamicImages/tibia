@@ -200,6 +200,26 @@ keywordHandler:addKeyword({ "man" }, StdModule.say, { npcHandler = npcHandler, t
 keywordHandler:addKeyword({ "power wand" }, StdModule.say, { npcHandler = npcHandler, text = "The power of the wand can only be used by witches." })
 keywordHandler:addKeyword({ "wand" }, StdModule.say, { npcHandler = npcHandler, text = "I use a wooden wand. Why are you asking?" })
 
+-- Ported from the legacy script: her greeting depends on the visitor's vocation (and a druid's wand).
+local function greetCallback(npc, creature)
+	local player = Player(creature)
+	local vocation = player:getVocation():getId()
+	if vocation == 2 or vocation == 6 then
+		if player:getItemCount(2182) >= 1 or player:getItemCount(2186) >= 1 or player:getItemCount(2185) >= 1 or player:getItemCount(2181) >= 1 or player:getItemCount(2183) >= 1 then
+			npcHandler:setMessage(MESSAGE_GREET, "Welcome back, " .. player:getName() .. ". Hey, nice wand you have there!")
+		else
+			npcHandler:setMessage(MESSAGE_GREET, "Welcome to my hut, " .. player:getName() .. "! It's always nice to see a druid here.")
+		end
+	elseif vocation == 1 or vocation == 5 then
+		npcHandler:setMessage(MESSAGE_GREET, "What do you want, " .. player:getName() .. "?")
+	else
+		npcHandler:setMessage(MESSAGE_GREET, "Good day, " .. player:getName() .. ".")
+	end
+	return true
+end
+
+npcHandler:setCallback(CALLBACK_GREET, greetCallback)
+
 npcHandler:setMessage(MESSAGE_GREET, "What? A mundane talking to me? Amusing.")
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

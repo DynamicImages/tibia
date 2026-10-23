@@ -50,6 +50,11 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
+-- Ported from the legacy script: the crystal trap's fire (25 ticks of -25).
+local condition = Condition(CONDITION_FIRE)
+condition:setParameter(CONDITION_PARAM_DELAYED, 1)
+condition:addDamage(25, 3000, -25)
+
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()
@@ -196,6 +201,19 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("Then no.", npc, creature)
 			npcHandler:setTopic(playerId, 0)
 		end
+	end
+
+	-- The Gamel errand trap (ported from the legacy script).
+	if MsgContains(message, "death to noodles") then
+		npcHandler:say("So, I guess you bring me a magic crystal?", npc, creature)
+		npcHandler:setTopic(playerId, 20)
+	elseif npcHandler:getTopic(playerId) == 20 and MsgContains(message, "yes") then
+		player:removeItem(2177, 1)
+		npcHandler:say("Fine. Now you get what you deserve, you fool! DIE IN AGONY!", npc, creature)
+		npc:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
+		player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
+		player:addCondition(condition)
+		npcHandler:setTopic(playerId, 0)
 	end
 	return true
 end

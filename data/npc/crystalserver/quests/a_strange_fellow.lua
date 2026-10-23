@@ -86,9 +86,13 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("Hey! Don't touch that hat! Leave it alone!!! Don't do this!!!!", npc, creature)
 			npcHandler:setTopic(playerId, 5)
 		elseif npcHandler:getTopic(playerId) == 5 then
-			for i = 1, 5 do
-				Game.createMonster("Rabbit", npc:getPosition())
-			end
+			-- Ported from the legacy script: the rabbits burst out around the player.
+			local playerPos = player:getPosition()
+			Game.createMonster("Rabbit", Position(playerPos.x + 1, playerPos.y - 1, playerPos.z))
+			Game.createMonster("Rabbit", Position(playerPos.x - 1, playerPos.y - 1, playerPos.z))
+			Game.createMonster("Rabbit", Position(playerPos.x + 1, playerPos.y + 1, playerPos.z))
+			Game.createMonster("Rabbit", Position(playerPos.x - 1, playerPos.y + 1, playerPos.z))
+			player:setStorageValue(229, 2)
 			npcHandler:say("Noooooo! Argh, ok, ok, I guess I can't deny it anymore, I am David Brassacres, the magnificent, so what do you want?", npc, creature)
 			npcHandler:setTopic(playerId, 6)
 		end

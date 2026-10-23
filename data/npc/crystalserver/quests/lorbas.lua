@@ -28,6 +28,16 @@ local npcHandler = NpcHandler:new(keywordHandler)
 
 npcType.onThink = function(npc, interval)
 	npcHandler:onThink(npc, interval)
+	-- Ported from the legacy script: every other think, banish strong monsters lurking nearby.
+	if math.random(1, 2) == 1 then
+		local spectators = Game.getSpectators(npc:getPosition(), false, false, 5, 5, 5, 5)
+		for _, spectator in ipairs(spectators) do
+			if spectator:isMonster() and spectator:getMaxHealth() >= 401 then
+				spectator:remove()
+				npc:say("Get lost your beast!", TALKTYPE_MONSTER_SAY)
+			end
+		end
+	end
 end
 
 npcType.onAppear = function(npc, creature)

@@ -112,6 +112,39 @@ keywordHandler:addKeyword({ "fight" }, StdModule.say, { npcHandler = npcHandler,
 keywordHandler:addKeyword({ "what" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "There's nothing I need, better ask others." })
 
 
+-- Ported from the legacy script: he heals the badly wounded, on greeting and on 'heal'.
+local function greetCallback(npc, creature)
+	local player = Player(creature)
+	if player:getHealth() <= 39 then
+		npcHandler:setMessage(MESSAGE_GREET, "You are looking really bad, " .. player:getName() .. ". Let me heal your wounds.")
+		player:addHealth(40 - player:getHealth())
+		player:getPosition():sendMagicEffect(CONST_ME_ENERGYHIT)
+	else
+		npcHandler:setMessage(MESSAGE_GREET, "Welcome " .. player:getName() .. "! May earth protect you!")
+	end
+	return true
+end
+
+local function creatureSayCallback(npc, creature, type, message)
+	local player = Player(creature)
+	if not npcHandler:checkInteraction(npc, creature) then
+		return false
+	end
+	if MsgContains(message, "heal") then
+		if player:getHealth() <= 64 then
+			npcHandler:say("You are looking really bad. Let me heal your wounds.", npc, creature)
+			player:addHealth(65 - player:getHealth())
+			player:getPosition():sendMagicEffect(CONST_ME_ENERGYHIT)
+		else
+			npcHandler:say("You aren't looking really bad. Sorry, I can't help you.", npc, creature)
+		end
+	end
+	return true
+end
+
+npcHandler:setCallback(CALLBACK_GREET, greetCallback)
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+
 npcHandler:setMessage(MESSAGE_GREET, "Welcome |PLAYERNAME|! May earth protect you!")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Earth under your feet, |PLAYERNAME|!")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Earth under your feet, pilgrim. What brings you here?")

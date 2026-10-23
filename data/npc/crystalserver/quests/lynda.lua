@@ -58,6 +58,25 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
+	-- Healing service (ported from the legacy script).
+	if MsgContains(message, "heal") or MsgContains(message, "help") then
+		if player:getCondition(CONDITION_FIRE) then
+			npcHandler:say("You are burning. I will help you.", npc, creature)
+			player:removeCondition(CONDITION_FIRE)
+			player:getPosition():sendMagicEffect(CONST_ME_MAGIC_RED)
+		elseif player:getCondition(CONDITION_POISON) then
+			npcHandler:say("You are poisoned. I will help you.", npc, creature)
+			player:removeCondition(CONDITION_POISON)
+			player:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
+		elseif player:getHealth() < 40 then
+			npcHandler:say("You are looking really bad. Let me heal your wounds.", npc, creature)
+			player:addHealth(40 - player:getHealth())
+			player:getPosition():sendMagicEffect(CONST_ME_ENERGYHIT)
+		else
+			npcHandler:say("You aren't looking that bad. Sorry, I can't help you. But if you are looking for additional protection you should go on the pilgrimage of ashes.", npc, creature)
+		end
+	end
+
 	if MsgContains(message, "angelina") then
 		if player:getStorageValue(Storage.Quest.U7_8.MageAndSummonerOutfits.AddonWand) == 1 then
 			npcHandler:say({

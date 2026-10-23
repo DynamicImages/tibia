@@ -178,6 +178,10 @@ keywordHandler:addKeyword({ "cyclops" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = "I don't like the way they look at you. Their eye seems to pierce right through you. Creepy!",
 })
+keywordHandler:addKeyword({ "minotaur" }, StdModule.say, {
+	npcHandler = npcHandler,
+	text = "They are nasty monsters, particularly as they have distance fighters and mages in their clans. My {backpack} is handmade from minotaur leather.",
+})
 keywordHandler:addKeyword({ "dragon" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = "Their breath is so hot! I had to cut my hair after my last encounter with a dragon because the ends were all burnt. That's what you gotta deal with as a female adventurer!",

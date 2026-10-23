@@ -85460,10 +85460,13 @@
   <spawn centerx="32102" centery="32129" centerz="4" radius="2">
     <npc name="Blind Orc" x="0" y="0" z="4" spawntime="90"/>
   </spawn>
-  <!-- Tranche 3 (2026-10-23): Virgil spawn restored from orts2
-       (center 33626,31894,5, offset 0,0, direction 2; absent from this
-       spawn file while his script served). -->
-  <spawn centerx="33626" centery="31894" centerz="5" radius="1">
-    <npc name="Virgil" x="0" y="0" z="5" spawntime="60" direction="2"/>
-  </spawn>
+  <!-- Tranche 3 correction (2026-10-23): a Virgil spawn restored from
+       orts2 (33626,31894,5) was deployed in the tranche-3 window but
+       that tile is VOID on this map lineage -- boot warning
+       'Couldn't spawn npc "Virgil"' locally and on the live server;
+       the live entry is inert and awaits a cleanup micro-deploy.
+       Virgil also has no data/npc/Virgil.xml registration in this
+       fork. Placement on a verified walkable tile of THIS map is a
+       placement decision, not a consensus restoration. See
+       readiness/ledger/TRANCHE-3.md section 4. -->
 </spawns>

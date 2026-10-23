@@ -6639,7 +6639,7 @@ void ProtocolGame::sendFeatures(bool advertiseAstraItemState)
 	std::unordered_map<GameFeature, bool> features;
 	features[GameFeature::ExtendedOpcode] = true;
 	features[GameFeature::SkillsBase] = true;
-	features[GameFeature::PlayerMounts] = true;
+	features[GameFeature::PlayerMounts] = false; // 8.6 has no mounts; the client refuses them at login too
 	features[GameFeature::MagicEffectU16] = true;
 	features[GameFeature::OfflineTrainingTime] = true;
 	features[GameFeature::DoubleSkills] = true;

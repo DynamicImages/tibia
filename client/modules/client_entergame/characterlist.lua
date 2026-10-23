@@ -53,6 +53,53 @@ local PINNED_CHARACTERS_SETTING = 'characterlist-pinned-characters'
 ]]
 local SHOW_PREMIUM_WIDGETS = true
 
+-- Root-level Up/Down fallback for the character list (see CharacterList.show).
+-- The window's own bindings (characterlist.otui) only fire while keyboard
+-- focus is inside the window; clicking the background or dismissing a box
+-- moves focus to the root window and the arrows silently stop working.
+local charListRootKeysBound = false
+
+local function focusInsideCharactersWindow()
+    -- Walk the focus chain from the root window down: the event already
+    -- reaches the window's own bindings whenever any widget on this chain
+    -- is the characters window, so the root fallback must stay out of the
+    -- way in that case (otherwise the selection would move twice).
+    local widget = rootWidget
+    while widget do
+        if widget == charactersWindow then
+            return true
+        end
+        widget = widget:getFocusedChild()
+    end
+    return false
+end
+
+local function bindCharListRootKeys()
+    if charListRootKeysBound then
+        return
+    end
+    charListRootKeysBound = true
+    g_keyboard.bindKeyPress('Up', function()
+        if charactersWindow and charactersWindow:isVisible() and not focusInsideCharactersWindow() then
+            characterList:focusPreviousChild(KeyboardFocusReason)
+        end
+    end, rootWidget)
+    g_keyboard.bindKeyPress('Down', function()
+        if charactersWindow and charactersWindow:isVisible() and not focusInsideCharactersWindow() then
+            characterList:focusNextChild(KeyboardFocusReason)
+        end
+    end, rootWidget)
+end
+
+local function unbindCharListRootKeys()
+    if not charListRootKeysBound then
+        return
+    end
+    charListRootKeysBound = false
+    g_keyboard.unbindKeyPress('Up', rootWidget)
+    g_keyboard.unbindKeyPress('Down', rootWidget)
+end
+
 -- autoReconnect Button
 local autoReconnectButton
 local autoReconnectEvent
@@ -876,6 +923,7 @@ function CharacterList.show()
     charactersWindow:show()
     charactersWindow:raise()
     charactersWindow:focus()
+    bindCharListRootKeys()
 
     if showHiddenCheckbox then
         setCheckedWithoutCallback(showHiddenCheckbox, getShowHiddenCharacters())
@@ -899,6 +947,7 @@ end
 
 function CharacterList.hide(showLogin)
     removeAutoReconnectEvent()
+    unbindCharListRootKeys()
     charactersWindow:hide()
 
     if showLogin and EnterGame and not g_game.isOnline() then

@@ -195,6 +195,23 @@ function bindKeys()
         }
     }, gameRootPanel)
 
+    -- Fallback: the binding above sits on gameRootPanel, so it only fires
+    -- while keyboard focus is inside the game panels. After a window is
+    -- closed or the top menu / background is clicked, focus ends up on the
+    -- root window and Ctrl+L silently does nothing until the player clicks
+    -- back into the game area. Binding the same keys on the root widget
+    -- catches those cases; the event reaches the root last and tryLogout()
+    -- ignores the call when the logout window is already open, so the two
+    -- bindings never double-fire. The isOnline() guard keeps the fallback
+    -- out of the menus: without it, Ctrl+L at the character list would hit
+    -- tryLogout()'s offline branch and exit the client.
+    g_keyboard.bindKeyPress('Ctrl+L', function()
+        if g_game.isOnline() then tryLogout(false) end
+    end, rootWidget)
+    g_keyboard.bindKeyPress('Ctrl+Q', function()
+        if g_game.isOnline() then tryLogout(false) end
+    end, rootWidget)
+
     Keybind.new("UI", "Clear All Texts", "Ctrl+W", "")
     Keybind.bind("UI", "Clear All Texts", {
         {
@@ -245,6 +262,8 @@ function terminate()
     Keybind.delete("Movement", "Stop All Actions")
     Keybind.delete("Misc", "Logout")
     Keybind.delete("UI", "Clear All Texts")
+    g_keyboard.unbindKeyPress('Ctrl+L', rootWidget)
+    g_keyboard.unbindKeyPress('Ctrl+Q', rootWidget)
 end
 
 function onGameStart()

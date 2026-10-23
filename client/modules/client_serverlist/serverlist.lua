@@ -14,6 +14,49 @@ local serverTextList = nil
 local removeWindow = nil
 local servers = {}
 
+-- Root-level Up/Down fallback, same pattern as the character list: the
+-- window's own bindings (serverlist.otui) only fire while keyboard focus
+-- is inside the window; clicking the background moves focus to the root
+-- window and the arrows silently stop working.
+local serverListRootKeysBound = false
+
+local function focusInsideServerListWindow()
+    local widget = rootWidget
+    while widget do
+        if widget == serverListWindow then
+            return true
+        end
+        widget = widget:getFocusedChild()
+    end
+    return false
+end
+
+local function bindServerListRootKeys()
+    if serverListRootKeysBound then
+        return
+    end
+    serverListRootKeysBound = true
+    g_keyboard.bindKeyPress('Up', function()
+        if serverListWindow and serverListWindow:isVisible() and not focusInsideServerListWindow() then
+            serverTextList:focusPreviousChild(KeyboardFocusReason)
+        end
+    end, rootWidget)
+    g_keyboard.bindKeyPress('Down', function()
+        if serverListWindow and serverListWindow:isVisible() and not focusInsideServerListWindow() then
+            serverTextList:focusNextChild(KeyboardFocusReason)
+        end
+    end, rootWidget)
+end
+
+local function unbindServerListRootKeys()
+    if not serverListRootKeysBound then
+        return
+    end
+    serverListRootKeysBound = false
+    g_keyboard.unbindKeyPress('Up', rootWidget)
+    g_keyboard.unbindKeyPress('Down', rootWidget)
+end
+
 -- public functions
 function ServerList.init()
     serverListWindow = g_ui.displayUI('serverlist')
@@ -149,9 +192,11 @@ function ServerList.show()
     serverListWindow:show()
     serverListWindow:raise()
     serverListWindow:focus()
+    bindServerListRootKeys()
 end
 
 function ServerList.hide()
+    unbindServerListRootKeys()
     serverListWindow:hide()
 end
 

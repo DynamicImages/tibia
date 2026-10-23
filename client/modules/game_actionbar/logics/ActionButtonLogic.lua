@@ -143,27 +143,33 @@ local function bindHotkey(button, hotkey)
         return
     end
 
+    -- Bound on the root widget, not gameRootPanel: key events only reach a
+    -- widget on the keyboard-focus path, so panel-bound combos silently
+    -- died whenever focus sat outside the game panels (top menu clicked,
+    -- a standalone window open/closed, ...). The classic hotkey manager
+    -- already binds at root; the canPerformKeyCombo() checks in these
+    -- callbacks are the guard that keeps combos out of chat typing.
     local combo = hotkey
     g_keyboard.bindKeyPress(combo, function()
         if not modules.game_hotkeys.canPerformKeyCombo(combo) then
             return
         end
         onExecuteAction(button, true)
-    end, gameRootPanel)
+    end, rootWidget)
 
     g_keyboard.bindKeyDown(combo, function()
         if not modules.game_hotkeys.canPerformKeyCombo(combo) then
             return
         end
         onExecuteAction(button, false)
-    end, gameRootPanel)
+    end, rootWidget)
 
     g_keyboard.bindKeyUp(combo, function()
         if not modules.game_hotkeys.canPerformKeyCombo(combo) then
             return
         end
         onCheckKeyUp(button)
-    end, gameRootPanel)
+    end, rootWidget)
 end
 
 local hotkeyCache = {}

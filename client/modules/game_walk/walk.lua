@@ -124,6 +124,18 @@ local function onTeleport(player, newPos, oldPos)
         return
     end
 
+    -- A teleport (ladder climb, teleport tile, ...) moves the player
+    -- without walking, so an auto walk that is still pending belongs to
+    -- the old position/floor and will never complete. Leaving it set
+    -- wedges Game::walk: isAutoWalking() stays true forever and every
+    -- arrow-key press takes the "cancel auto walk" branch, restarting a
+    -- one-tile auto walk that the next key repeat restarts again before
+    -- it can step -- the player appears stuck and can only move by
+    -- clicking a tile (a fresh auto walk). Clear the stale auto walk.
+    if player:isAutoWalking() then
+        player:stopAutoWalk()
+    end
+
     local offsetX, offsetY, offsetZ =
         Position.offsetX(newPos, oldPos), Position.offsetY(newPos, oldPos), Position.offsetZ(newPos, oldPos)
 
@@ -132,6 +144,42 @@ local function onTeleport(player, newPos, oldPos)
 
     local delay = (offsetX >= 3 or offsetY >= 3 or offsetZ >= 2) and TELEPORT_DELAY or STAIRS_DELAY
     player:lockWalk(delay)
+end
+
+-- Autowalk stall watchdog: if the server silently abandons an autowalk
+-- path mid-route (a creature or player steps onto the next path tile, a
+-- door closes on it, ...), the client keeps isAutoWalking() true forever
+-- with no step ever completing, and arrow keys degrade into
+-- cancel-autowalk no-ops -- the same wedge as the ladder bug, reached
+-- without any teleport. Nothing else in the client times a stalled
+-- autowalk out, so poll for it: autowalking + not stepping + able to
+-- walk + position frozen for a few seconds means the path is dead.
+-- Clear it and hand control back to the player.
+local autoWalkWatchEvent = nil
+local autoWalkLastPos = nil
+local autoWalkLastMove = 0
+
+local function autoWalkWatchdog()
+    local player = g_game.getLocalPlayer()
+    if not player then
+        return
+    end
+    if not player:isAutoWalking() or player:isWalking() or not player:canWalk() then
+        autoWalkLastPos = nil
+        return
+    end
+    local pos = player:getPosition()
+    local now = g_clock.millis()
+    if autoWalkLastPos and pos.x == autoWalkLastPos.x and pos.y == autoWalkLastPos.y
+        and pos.z == autoWalkLastPos.z then
+        if now - autoWalkLastMove >= 3500 then
+            player:stopAutoWalk()
+            autoWalkLastPos = nil
+        end
+    else
+        autoWalkLastPos = {x = pos.x, y = pos.y, z = pos.z}
+        autoWalkLastMove = now
+    end
 end
 
 --- Handles the end of a walking event.
@@ -177,11 +225,20 @@ function WalkController:onGameStart()
     else
         g_game.disableFeature(GameForceFirstAutoWalkStep)
     end
+
+    if not autoWalkWatchEvent then
+        autoWalkWatchEvent = cycleEvent(autoWalkWatchdog, 500)
+    end
 end
 
 --- Cleans up resources when the game ends.
 function WalkController:onGameEnd()
     stopSmartWalk()
+    if autoWalkWatchEvent then
+        removeEvent(autoWalkWatchEvent)
+        autoWalkWatchEvent = nil
+    end
+    autoWalkLastPos = nil
 end
 
 --- Utility functions for binding and unbinding keys.

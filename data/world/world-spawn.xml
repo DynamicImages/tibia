@@ -9672,6 +9672,9 @@
   <spawn centerx="33186" centery="31039" centerz="6" radius="1">
     <monster name="Death Blob" x="1" y="0" z="6" spawntime="60"/>
   </spawn>
+  <spawn centerx="33193" centery="31044" centerz="6" radius="1">
+    <npc name="Cranky Lizard Crone" x="-1" y="0" z="6" spawntime="60"/>
+  </spawn>
   <spawn centerx="33193" centery="31039" centerz="6" radius="1">
     <monster name="Death Blob" x="1" y="0" z="6" spawntime="60"/>
   </spawn>

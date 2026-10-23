@@ -59,10 +59,8 @@ controller:registerEvents(g_game, {
 
         if(version >= 860) then
             g_game.enableFeature(GameAttackSeq)
-            g_game.enableFeature(GameBot)
             g_game.enableFeature(GameExtendedOpcode)       
             g_game.enableFeature(GameSkillsBase)
-            g_game.enableFeature(GamePlayerMounts)
             g_game.enableFeature(GameMagicEffectU16)
             g_game.enableFeature(GameDistanceEffectU16)
             g_game.enableFeature(GameDoubleHealth)
@@ -77,7 +75,6 @@ controller:registerEvents(g_game, {
 --             g_game.enableFeature(GameSpritesU32)
             g_game.enableFeature(GameDoublePlayerGoodsMoney) 
             g_game.enableFeature(GameCreatureIcons)
-            g_game.enableFeature(GamePurseSlot)
             g_game.enableFeature(GamePrey)
             g_game.enableFeature(GameSpellList)
             g_game.enableFeature(GameThingUpgradeClassification)
@@ -292,6 +289,28 @@ controller:registerEvents(g_game, {
 
         if version >= 1500 then
             g_game.enableFeature(GameVocationMonk)
+        end
+    end,
+
+    onGameStart = function()
+        -- Era purity (8.6): servers built from modern TFS advertise
+        -- PlayerMounts to every modern client at login (mounts arrived
+        -- in 8.7) and the purse slot is a much later system. This client
+        -- refuses both no matter what the server offers. The server's
+        -- feature packet is parsed after onGameStart fires, and it is
+        -- sent exactly once during the login burst, so the refusal is
+        -- re-asserted across that window.
+        local function refusePostEraFeatures()
+            g_game.disableFeature(GamePlayerMounts)
+            g_game.disableFeature(GamePurseSlot)
+        end
+        refusePostEraFeatures()
+        for _, delay in ipairs({ 1000, 3000, 6000, 10000 }) do
+            scheduleEvent(function()
+                if g_game.isOnline() then
+                    refusePostEraFeatures()
+                end
+            end, delay)
         end
     end
 })

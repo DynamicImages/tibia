@@ -623,3 +623,5 @@ locale = {
     ["Your connection has been lost.\nEither your network or the server went down."] = false
   }
 }
+
+modules.client_locales.installLocale(locale)

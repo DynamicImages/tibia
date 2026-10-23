@@ -1,0 +1,100 @@
+MainWindow
+  id: taskWindow
+  size: 300 265
+  !text: tr('Task Tracker')
+
+  @onEscape: modules.game_taskTracker.toggleWindow()
+
+  Label
+    id: pointsLabel
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: 8
+    margin-left: 8
+    text: Task points: -
+    text-auto-resize: true
+
+  HorizontalSeparator
+    id: sep1
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: pointsLabel.bottom
+    margin-top: 8
+    margin-left: 8
+    margin-right: 8
+
+  Label
+    id: currentHeader
+    anchors.top: sep1.bottom
+    anchors.left: parent.left
+    margin-top: 10
+    margin-left: 8
+    text: Current task
+
+  Label
+    id: taskNameLabel
+    anchors.top: currentHeader.bottom
+    anchors.left: parent.left
+    margin-top: 4
+    margin-left: 8
+    text: No active task
+    text-auto-resize: true
+
+  Panel
+    id: barBg
+    anchors.top: taskNameLabel.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 8
+    margin-left: 8
+    margin-right: 8
+    height: 12
+    background-color: #1a1a1a
+
+    Panel
+      id: barFill
+      anchors.top: parent.top
+      anchors.left: parent.left
+      height: 12
+      width: 0
+      background-color: #5f9e3f
+
+  Label
+    id: progressLabel
+    anchors.top: barBg.bottom
+    anchors.left: parent.left
+    margin-top: 4
+    margin-left: 8
+    text:
+    text-auto-resize: true
+
+  Label
+    id: completedLabel
+    anchors.top: progressLabel.bottom
+    anchors.left: parent.left
+    margin-top: 10
+    margin-left: 8
+    text: Completed tasks: -
+    text-auto-resize: true
+
+  Label
+    id: hintLabel
+    anchors.top: completedLabel.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-left: 8
+    margin-right: 8
+    margin-top: 12
+    text: Take new tasks from Grizzly Adams in Port Hope.
+    text-wrap: true
+    text-auto-resize: true
+
+  Button
+    id: refreshButton
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    margin-bottom: 8
+    margin-right: 8
+    width: 70
+    text: Refresh
+    @onClick: modules.game_taskTracker.refresh()

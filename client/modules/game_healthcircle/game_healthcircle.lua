@@ -29,8 +29,14 @@ manaShieldCircleOffsetY = 7
 
 optionPanel = nil
 
-isHealthCircle = not g_settings.getBoolean('healthcircle_hpcircle')
-isManaCircle = not g_settings.getBoolean('healthcircle_mpcircle')
+-- Era default (8.6): the modern HP/MP circles stay OFF until a player
+-- enables them in Options. Upstream stored these two keys inverted
+-- (true = hidden) unlike the exp/skill keys; the readers here and the
+-- writers in setHealthCircle/setManaCircle are de-inverted together,
+-- so unset now reads as hidden. A value stored by the old scheme
+-- flips meaning once -- acceptable pre-launch.
+isHealthCircle = g_settings.getBoolean('healthcircle_hpcircle')
+isManaCircle = g_settings.getBoolean('healthcircle_mpcircle')
 isExpCircle = g_settings.getBoolean('healthcircle_expcircle')
 isSkillCircle = g_settings.getBoolean('healthcircle_skillcircle')
 skillTypes = g_settings.getNode('healthcircle_skilltypes')
@@ -611,7 +617,7 @@ function setHealthCircle(value)
         resetManaCircleImages()
     end
 
-    g_settings.set('healthcircle_hpcircle', not value)
+    g_settings.set('healthcircle_hpcircle', value)
 end
 
 function setManaCircle(value)
@@ -626,7 +632,7 @@ function setManaCircle(value)
         manaCircleFront:setVisible(false)
     end
 
-    g_settings.set('healthcircle_mpcircle', not value)
+    g_settings.set('healthcircle_mpcircle', value)
 end
 
 function setExpCircle(value)

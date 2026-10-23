@@ -1,0 +1,12 @@
+Module
+  name: game_taskTracker
+  description: Shows your current task, kill progress and task points
+  author: Patch
+  sandboxed: true
+  autoload: true
+  autoload-priority: 1002
+  dependencies: [ game_interface ]
+  scripts: [ tasktracker ]
+
+  @onLoad: init()
+  @onUnload: terminate()

@@ -90,6 +90,38 @@ addTravelKeyword("kazordoon", { "Do you want to go to Kazordoon to try the beer 
 addTravelKeyword("gnomprona", { "Would you like to travel to Gnomprona for |TRAVELCOST|?", "Full steam ahead!", "Then not." }, 200, "postman", Position(33516, 32856, 14))
 keywordHandler:addKeyword({ "passage" }, StdModule.say, { npcHandler = npcHandler, text = "Where do you want me to take you? To {Kazordoon}, {Farmine} or {Gnomprona}?" })
 
+-- Classic dialogue ported from data/npc/scripts/Gurbasch.lua (dialect-residual
+-- sweep): the crystal file answered none of these; wording is the classic's own.
+-- The classic registers "beer" twice; its LAST text wins. "steamship" is
+-- registered before "ship" and "elves" before "elf" (substring matching).
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "As should be quite obvious, I am operating a steamship." })
+keywordHandler:addKeyword({ "work" }, StdModule.say, { npcHandler = npcHandler, text = "As should be quite obvious, I am operating a steamship." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am Gurbasch Firejuggler, son of the machine, of the Molten Rock." })
+keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "Tibia? Just don't ask." })
+keywordHandler:addKeyword({ "steamship" }, StdModule.say, { npcHandler = npcHandler, text = "It is indeed something we dwarfs may be proud of: a ship operating by steam power." })
+keywordHandler:addKeyword({ "ship" }, StdModule.say, { npcHandler = npcHandler, text = "It is indeed something we dwarfs may be proud of: a ship operating by steam power." })
+keywordHandler:addKeyword({ "captain" }, StdModule.say, { npcHandler = npcHandler, text = "Captain" })
+keywordHandler:addKeyword({ "technomancer" }, StdModule.say, { npcHandler = npcHandler, text = "A technomancer wields power over incredible machines, as his knowledge is his magic." })
+keywordHandler:addKeyword({ "inventors" }, StdModule.say, { npcHandler = npcHandler, text = "You know, elves may be intelligent, but they are too lazy to invent. Really." })
+keywordHandler:addKeyword({ "inventions" }, StdModule.say, { npcHandler = npcHandler, text = "You know, elves may be intelligent, but they are too lazy to invent. Really." })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "I am not a vendor." })
+keywordHandler:addKeyword({ "buy" }, StdModule.say, { npcHandler = npcHandler, text = "I am not a vendor." })
+keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, text = "" })
+keywordHandler:addKeyword({ "ab'dendriel" }, StdModule.say, { npcHandler = npcHandler, text = "How do you expect me to go there? Fly? Hm, wait... no, sorry." })
+keywordHandler:addKeyword({ "carlin" }, StdModule.say, { npcHandler = npcHandler, text = "How do you expect me to go there? Fly? Hm, wait... no, sorry." })
+keywordHandler:addKeyword({ "venore" }, StdModule.say, { npcHandler = npcHandler, text = "How do you expect me to go there? Fly? Hm, wait... no, sorry." })
+keywordHandler:addKeyword({ "senja" }, StdModule.say, { npcHandler = npcHandler, text = "How do you expect me to go there? Fly? Hm, wait... no, sorry." })
+keywordHandler:addKeyword({ "folda" }, StdModule.say, { npcHandler = npcHandler, text = "How do you expect me to go there? Fly? Hm, wait... no, sorry." })
+keywordHandler:addKeyword({ "vega" }, StdModule.say, { npcHandler = npcHandler, text = "How do you expect me to go there? Fly? Hm, wait... no, sorry." })
+keywordHandler:addKeyword({ "ice" }, StdModule.say, { npcHandler = npcHandler, text = "How do you expect me to go there? Fly? Hm, wait... no, sorry." })
+keywordHandler:addKeyword({ "darashia" }, StdModule.say, { npcHandler = npcHandler, text = "How do you expect me to go there? Fly? Hm, wait... no, sorry." })
+keywordHandler:addKeyword({ "darama" }, StdModule.say, { npcHandler = npcHandler, text = "How do you expect me to go there? Fly? Hm, wait... no, sorry." })
+keywordHandler:addKeyword({ "cormaya" }, StdModule.say, { npcHandler = npcHandler, text = "Hey, we ARE at Cormaya! Must be the cavemadness..." })
+keywordHandler:addKeyword({ "beer" }, StdModule.say, { npcHandler = npcHandler, text = "We are an old and proud race, although we posess the best inventions." })
+keywordHandler:addKeyword({ "brodrosch" }, StdModule.say, { npcHandler = npcHandler, text = "He is my brother working the Kazordoon steamship." })
+keywordHandler:addKeyword({ "elves" }, StdModule.say, { npcHandler = npcHandler, text = "Have one elf onboard a ship, and you are doomed." })
+keywordHandler:addKeyword({ "elf" }, StdModule.say, { npcHandler = npcHandler, text = "Have one elf onboard a ship, and you are doomed." })
+
 npcHandler:setMessage(MESSAGE_GREET, "Welcome, |PLAYERNAME|! Lovely steamboat, ain't it? I can even offer you a {passage} if you like.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Until next time.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Until next time.")

@@ -346,17 +346,17 @@ function setFpsVisible(enable)
 end
 
 function setPlayersOnline(value)
-    topLeftOnlinePlayersLabel:setText(value .. " " .. tr('players online'))
+    topLeftOnlinePlayersLabel:setText((value or 0) .. " " .. tr('players online'))
 end
 function setDiscordStreams(value)
-    topLeftDiscordStreamersLabel:setText(value)
+    topLeftDiscordStreamersLabel:setText(tostring(value or "-"))
 end
 
 function setYoutubeStreams(value)
-    topLeftYoutubeStreamersLabel:setText(value)
+    topLeftYoutubeStreamersLabel:setText(tostring(value or "-"))
 end
 function setYoutubeViewers(value)
-    topLeftYoutubeViewersLabel:setText(value)
+    topLeftYoutubeViewersLabel:setText(tostring(value or "-"))
 end
 
 function setLinkYoutube(value)

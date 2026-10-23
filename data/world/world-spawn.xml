@@ -28355,6 +28355,9 @@
   <spawn centerx="32389" centery="32220" centerz="7" radius="2">
     <npc name="Quero" x="1" y="-1" z="7" spawntime="60"/>
   </spawn>
+  <spawn centerx="32407" centery="32220" centerz="7" radius="1">
+    <npc name="Hanna" x="1" y="0" z="7" spawntime="60"/>
+  </spawn>
   <spawn centerx="32399" centery="32220" centerz="7" radius="2">
     <npc name="Xodet" x="0" y="2" z="7" spawntime="60"/>
   </spawn>

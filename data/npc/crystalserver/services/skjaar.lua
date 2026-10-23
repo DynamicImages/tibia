@@ -82,6 +82,14 @@ local function creatureSayCallback(npc, creature, type, message)
 		if key then
 			key:setActionId(3142)
 		end
+	elseif table.contains({ "idiot", "asshole", "fuck" }, message) then
+		-- Ported from the legacy script: insult punishment.
+		npcHandler:say("Take this for your words!", npc, creature)
+		npc:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
+		player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
+		player:addHealth(1 - player:getHealth())
+		npcHandler:removeInteraction(npc, creature)
+		npcHandler:resetNpc(creature)
 	end
 	return true
 end

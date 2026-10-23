@@ -50,6 +50,11 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
+-- General behaviour (ported from the legacy script): insult/corruption fire (1 tick).
+local condition = Condition(CONDITION_FIRE)
+condition:setParameter(CONDITION_PARAM_DELAYED, 1)
+condition:addDamage(1, 2000, -10)
+
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()
@@ -57,6 +62,32 @@ local function creatureSayCallback(npc, creature, type, message)
 	-- Check if NPC can interact with the creature
 	if not npcHandler:checkInteraction(npc, creature) then
 		return false
+	end
+	-- General behaviour (ported from the legacy script): forms of address, the corruption test, the insult reaction.
+	if MsgContains(message, "hi") or MsgContains(message, "hello") then
+		npcHandler:say("Address me properly " .. player:getName() .. "!", npc, creature)
+		npcHandler:setTopic(playerId, 0)
+	elseif MsgContains(message, "hail") or MsgContains(message, "salutations") then
+		npcHandler:say("Address me with my title, commoner " .. player:getName() .. "!", npc, creature)
+		npcHandler:setTopic(playerId, 0)
+	elseif MsgContains(message, "sell") then
+		npcHandler:say("Are you suggesting I am corruptible?", npc, creature)
+		npcHandler:setTopic(playerId, 10)
+	elseif npcHandler:getTopic(playerId) == 10 then
+		if MsgContains(message, "yes") then
+			npc:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
+			player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
+			player:addCondition(condition)
+			npcHandler:say("Take this!", npc, creature)
+		else
+			npcHandler:say("You should be careful with your words!", npc, creature)
+		end
+		npcHandler:setTopic(playerId, 0)
+	elseif table.contains({ "fuck", "idiot", "asshole", "ass", "fag", "stupid", "tyrant", "shit", "lunatic", "retard", "sucker", "shut up", "ugly", "smell", "blow", "cock", "dick", "pussy", "vagina", "bitch", "nigger" }, message) then
+		npc:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
+		player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
+		player:addCondition(condition)
+		npcHandler:say("Take this!", npc, creature)
 	end
 
 	-- Check if the message contains "mission"
@@ -89,7 +120,11 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-keywordHandler:addKeyword({ "hail general" }, StdModule.say, { npcHandler = npcHandler, text = "Salutations, commoner |PLAYERNAME|!" })
+local function generalGreetCallback(npc, creature, message)
+	return true
+end
+
+keywordHandler:addCustomGreetKeyword({ "hail general", "salutations general" }, generalGreetCallback, { npcHandler = npcHandler })
 keywordHandler:addKeyword({ "how", "are", "you" }, StdModule.say, { npcHandler = npcHandler, text = "We are in constant training and in perfect health." })
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am the general of the queen's army. I don't have time to explain this concept to you." })
 keywordHandler:addKeyword({ "bonecrusher" }, StdModule.say, { npcHandler = npcHandler, text = "Our family has been serving the Carlin army since countless generations!" })

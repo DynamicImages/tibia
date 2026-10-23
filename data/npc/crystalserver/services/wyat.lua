@@ -92,6 +92,37 @@ keywordHandler:addKeyword({ "monster" }, StdModule.say, { npcHandler = npcHandle
 keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "If you have any news about the whereabouts of that blade, report it to me." })
 keywordHandler:addKeyword({ "rebellion" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Luckily that's nothing I have to care about." })
 
+-- Guard behaviour (ported from the legacy script): insult reaction.
+local condition = Condition(CONDITION_FIRE)
+condition:setParameter(CONDITION_PARAM_DELAYED, 1)
+condition:addDamage(1, 3000, -10)
+
+local function creatureSayCallback(npc, creature, type, message)
+	local player = Player(creature)
+
+	if not npcHandler:checkInteraction(npc, creature) then
+		return false
+	end
+
+	if table.contains({ "fuck", "idiot", "asshole", "ass", "fag", "stupid", "tyrant", "shit", "lunatic", "retard", "sucker", "shut up", "ugly", "smell", "blow", "cock", "dick", "pussy", "vagina", "bitch", "nigger" }, message) then
+		npcHandler:say("Take this!", npc, creature)
+		npc:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
+		player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
+		player:addCondition(condition)
+		npcHandler:removeInteraction(npc, creature)
+		npcHandler:resetNpc(creature)
+	end
+	return true
+end
+
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+
+local function greetCallback(npc, creature, message)
+	return true
+end
+
+keywordHandler:addCustomGreetKeyword({ "salutations", "hail" }, greetCallback, { npcHandler = npcHandler })
+
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table

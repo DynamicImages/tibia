@@ -26,8 +26,21 @@ npcConfig.flags = {
 local keywordHandler = KeywordHandler:new()
 local npcHandler = NpcHandler:new(keywordHandler)
 
+local barbaraLoadTime = os.time()
+local barbaraStepNorth = false
+local barbaraStepSouth = false
+
 npcType.onThink = function(npc, interval)
 	npcHandler:onThink(npc, interval)
+	-- Ported from the legacy script: shortly after boot she steps north, then back south.
+	local uptime = os.time() - barbaraLoadTime
+	if not barbaraStepNorth and uptime >= 5 then
+		barbaraStepNorth = true
+		npc:move(0)
+	elseif not barbaraStepSouth and uptime >= 10 then
+		barbaraStepSouth = true
+		npc:move(2)
+	end
 end
 
 npcType.onAppear = function(npc, creature)
@@ -61,7 +74,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
-	if table.contains({ "fuck", "idiot", "asshole", "ass", "fag", "stupid", "tyrant", "shit", "lunatic" }, message) then
+	if table.contains({ "fuck", "idiot", "asshole", "ass", "fag", "stupid", "tyrant", "shit", "lunatic", "retard", "sucker", "shut up", "ugly", "smell", "blow", "cock", "dick", "pussy", "vagina", "bitch", "nigger" }, message) then
 		local player = Player(creature)
 		local conditions = { CONDITION_POISON, CONDITION_FIRE, CONDITION_ENERGY, CONDITION_BLEEDING, CONDITION_PARALYZE, CONDITION_DROWN, CONDITION_FREEZING, CONDITION_DAZZLED, CONDITION_CURSED }
 		for i = 1, #conditions do
@@ -80,6 +93,9 @@ end
 -- Greeting
 keywordHandler:addGreetKeyword({ "hail queen" }, { npcHandler = npcHandler, text = "HAIL TO THE QUEEN!" })
 keywordHandler:addGreetKeyword({ "salutations queen" }, { npcHandler = npcHandler, text = "HAIL TO THE QUEEN!" })
+keywordHandler:addGreetKeyword({ "hi queen" }, { npcHandler = npcHandler, text = "HAIL TO THE QUEEN!" })
+keywordHandler:addGreetKeyword({ "hello queen" }, { npcHandler = npcHandler, text = "HAIL TO THE QUEEN!" })
+keywordHandler:addGreetKeyword({ "salutations" }, { npcHandler = npcHandler, text = "HAIL TO THE QUEEN!" })
 
 npcHandler:setMessage(MESSAGE_WALKAWAY, "LONG LIVE THE QUEEN!")
 npcHandler:setMessage(MESSAGE_FAREWELL, "LONG LIVE THE QUEEN! You may leave now!")

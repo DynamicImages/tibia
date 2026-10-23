@@ -93,6 +93,62 @@ keywordHandler:addKeyword({ "monster" }, StdModule.say, { npcHandler = npcHandle
 keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "In the legends it is told, that this weapon made its wielder able to fight the mightiest demons hand to hand." })
 keywordHandler:addKeyword({ "rebellion" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Ask Chester of the T.B.I. about that." })
 
+-- General behaviour (ported from the legacy script): insult/corruption fire (1 tick).
+local condition = Condition(CONDITION_FIRE)
+condition:setParameter(CONDITION_PARAM_DELAYED, 1)
+condition:addDamage(1, 2000, -10)
+
+local function creatureSayCallback(npc, creature, type, message)
+	local player = Player(creature)
+	local playerId = player:getId()
+
+	if not npcHandler:checkInteraction(npc, creature) then
+		return false
+	end
+	-- General behaviour (ported from the legacy script): forms of address, the corruption test, the insult reaction.
+	if MsgContains(message, "hi") or MsgContains(message, "hello") then
+		npcHandler:say("Address me properly " .. player:getName() .. "!", npc, creature)
+		npcHandler:setTopic(playerId, 0)
+	elseif MsgContains(message, "hail") or MsgContains(message, "salutations") then
+		npcHandler:say("Address me with my title, commoner " .. player:getName() .. "!", npc, creature)
+		npcHandler:setTopic(playerId, 0)
+	elseif MsgContains(message, "job") then
+		if player:getSex() == PLAYERSEX_MALE then
+			npcHandler:say("I am the general of the king's army.", npc, creature)
+		else
+			npcHandler:say("My Lady, I am the general of the king's army.", npc, creature)
+		end
+		npcHandler:setTopic(playerId, 0)
+	elseif MsgContains(message, "sell") then
+		npcHandler:say("Are you suggesting I am corruptible?", npc, creature)
+		npcHandler:setTopic(playerId, 2)
+	elseif npcHandler:getTopic(playerId) == 2 then
+		if MsgContains(message, "yes") then
+			npc:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
+			player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
+			player:addCondition(condition)
+			npcHandler:say("Take this!", npc, creature)
+		else
+			npcHandler:say("You should be careful with your words!", npc, creature)
+		end
+		npcHandler:setTopic(playerId, 0)
+	elseif table.contains({ "fuck", "idiot", "asshole", "ass", "fag", "stupid", "tyrant", "shit", "lunatic", "retard", "sucker", "shut up", "ugly", "smell", "blow", "cock", "dick", "pussy", "vagina", "bitch", "nigger" }, message) then
+		npc:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
+		player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
+		player:addCondition(condition)
+		npcHandler:say("Take this!", npc, creature)
+	end
+	return true
+end
+
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+
+local function generalGreetCallback(npc, creature, message)
+	return true
+end
+
+keywordHandler:addCustomGreetKeyword({ "hail general", "salutations general" }, generalGreetCallback, { npcHandler = npcHandler })
+
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table

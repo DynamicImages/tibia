@@ -58,6 +58,12 @@ keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler,
 keywordHandler:addKeyword({ "alcohol" }, StdModule.say, { npcHandler = npcHandler, text = "Alcohol makes people too aggressive. We don't need such stuff in Carlin." })
 keywordHandler:addKeyword({ "beer" }, StdModule.say, { npcHandler = npcHandler, text = "Alcohol makes people too aggressive. We don't need such stuff in Carlin." })
 keywordHandler:addKeyword({ "wine" }, StdModule.say, { npcHandler = npcHandler, text = "Alcohol makes people too aggressive. We don't need such stuff in Carlin." })
+keywordHandler:addKeyword({ "saloon" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am the owner of this place of relaxation." })
+keywordHandler:addKeyword({ "cellar" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "It's pretty, isn't it?" })
+keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I heard nothing interesting lately." })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I can offer you milk, water, and lemonade." })
+keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I can offer you milk, water, and lemonade." })
+keywordHandler:addKeyword({ "food" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Sorry, we just sell drinks." })
 
 npcHandler:setMessage(MESSAGE_GREET, "Welcome to the wave cellar, |PLAYERNAME|.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Please come back from time to time.")

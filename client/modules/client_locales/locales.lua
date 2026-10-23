@@ -21,8 +21,22 @@ function createWindow()
     local spacing = layout:getCellSpacing()
     local size = layout:getCellSize()
 
-    local count = 0
+    -- Esc keeps the default language instead of trapping the user here
+    localesWindow.onEscape = function()
+        selectFirstLocale(defaultLocaleName)
+    end
+
+    local sortedLocales = {}
     for name, locale in pairs(installedLocales) do
+        sortedLocales[#sortedLocales + 1] = { name = name, locale = locale }
+    end
+    table.sort(sortedLocales, function(a, b)
+        return (a.locale.languageName or a.name) < (b.locale.languageName or b.name)
+    end)
+
+    local count = 0
+    for _, entry in ipairs(sortedLocales) do
+        local name, locale = entry.name, entry.locale
         local widget = g_ui.createWidget('LocalesButton', localesPanel)
         widget:setImageSource('/images/flags/' .. name .. '')
         widget:setText(locale.languageName)

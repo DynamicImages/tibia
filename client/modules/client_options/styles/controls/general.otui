@@ -19,6 +19,31 @@ UIWidget
     height: 32
     margin-top: 7
 
+    Label
+      id: languageLabel
+      anchors.left: parent.left
+      margin-left: 18
+      color: #c0c0c0ff
+      anchors.verticalCenter: parent.verticalCenter
+      text-align: left
+      !text: tr('Language:')
+
+    QtComboBox
+      id: languageCombo
+      width: 120
+      margin-left: 10
+      anchors.verticalCenter: prev.verticalCenter
+      anchors.left: prev.right
+      mouse-scroll: false
+      !tooltip: tr('Change the client language. The interface reloads to apply it.')
+
+  SmallReversedQtPanel
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: prev.bottom
+    height: 32
+    margin-top: 7
+
     $mobile:
       height: 0
       margin-top: 0

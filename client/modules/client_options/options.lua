@@ -147,6 +147,31 @@ local function setupComboBox()
         -- classicControl and smartLeftClick, and their UI visibility
     end
 
+    local languageCombobox = panels.generalPanel:recursiveGetChildById('languageCombo')
+    if languageCombobox and modules.client_locales then
+        local sortedLocales = {}
+        for name, locale in pairs(modules.client_locales.getInstalledLocales()) do
+            sortedLocales[#sortedLocales + 1] = { name = name, languageName = locale.languageName or name }
+        end
+        table.sort(sortedLocales, function(a, b)
+            return a.languageName < b.languageName
+        end)
+        for _, entry in ipairs(sortedLocales) do
+            languageCombobox:addOption(entry.languageName, entry.name)
+        end
+        local currentLocale = modules.client_locales.getCurrentLocale()
+        if currentLocale then
+            languageCombobox:setCurrentOptionByData(currentLocale.name, true)
+        end
+        languageCombobox.onOptionChange = function(comboBox, option)
+            local selected = comboBox:getCurrentOption()
+            if selected and modules.client_locales.setLocale(selected.data) then
+                -- same apply path as the first-run language picker
+                g_modules.reloadModules()
+            end
+        end
+    end
+
     for k, t in pairs({ 'None', 'Antialiasing', 'Smooth Retro' }) do
         antialiasingModeCombobox:addOption(t, k - 1)
     end

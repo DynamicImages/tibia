@@ -128,8 +128,7 @@ addTravelKeyword("cormaya", { "Do you seek a ride to Cormaya for |TRAVELCOST|?",
 	end
 end)
 
-addTravelKeyword("gnomprona", { "Would you like to travel to Gnomprona for |TRAVELCOST|?", "Full steam ahead!", "Then not." }, 200, "postman", Position(33516, 32856, 14))
-keywordHandler:addKeyword({ "passage" }, StdModule.say, { npcHandler = npcHandler, text = "Do you want me take you to {Cormaya}, {Farmine} or to {Gnomprona}?" })
+keywordHandler:addKeyword({ "passage" }, StdModule.say, { npcHandler = npcHandler, text = "Do you want me take you to {Cormaya} or {Farmine}?" })
 
 -- Classic dialogue ported from data/npc/scripts/Brodrosch.lua (dialect-residual
 -- sweep): the crystal file answered none of these; wording is the classic's own.

@@ -87,8 +87,7 @@ end, function(player)
 end)
 
 addTravelKeyword("kazordoon", { "Do you want to go to Kazordoon to try the beer there? |TRAVELCOST|?", "Set the sails!", "Then not." }, 160, "postman", Position(32660, 31957, 15))
-addTravelKeyword("gnomprona", { "Would you like to travel to Gnomprona for |TRAVELCOST|?", "Full steam ahead!", "Then not." }, 200, "postman", Position(33516, 32856, 14))
-keywordHandler:addKeyword({ "passage" }, StdModule.say, { npcHandler = npcHandler, text = "Where do you want me to take you? To {Kazordoon}, {Farmine} or {Gnomprona}?" })
+keywordHandler:addKeyword({ "passage" }, StdModule.say, { npcHandler = npcHandler, text = "Where do you want me to take you? To {Kazordoon} or {Farmine}?" })
 
 -- Classic dialogue ported from data/npc/scripts/Gurbasch.lua (dialect-residual
 -- sweep): the crystal file answered none of these; wording is the classic's own.

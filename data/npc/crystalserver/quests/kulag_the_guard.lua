@@ -50,12 +50,24 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
+local condition = Condition(CONDITION_FIRE)
+condition:setParameter(CONDITION_PARAM_DELAYED, 1)
+condition:addDamage(10, 1000, -10)
+
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()
 
 	if not npcHandler:checkInteraction(npc, creature) then
 		return false
+	end
+
+	if table.contains({ "idiot", "asshole", "retard", "sucker", "fag", "fuck", "shut up", "shit", "ugly", "smell", "blow", "cock", "dick", "pussy", "vagina", "bitch", "nigger" }, message) then
+		npcHandler:say("Take this!", npc, creature)
+		player:getPosition():sendMagicEffect(CONST_ME_EXPLOSIONAREA)
+		player:addCondition(condition)
+		npcHandler:removeInteraction(npc, creature)
+		npcHandler:resetNpc(creature)
 	end
 
 	if MsgContains(message, "trouble") and player:getStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.KulagGuard) < 1 and player:getStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.Mission01) ~= -1 then
@@ -76,6 +88,9 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "It's my duty to protect the city." })
+keywordHandler:addKeyword({ "buy" }, StdModule.say, { npcHandler = npcHandler, text = "Visit Tibia's shopkeepers to buy their fine wares." })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "Visit Tibia's shopkeepers to buy their fine wares." })
+keywordHandler:addKeyword({ "city" }, StdModule.say, { npcHandler = npcHandler, text = "Behave while in the city or we get you! Do you want to know where to find a shop or a guild?" })
 
 npcHandler:setMessage(MESSAGE_GREET, "LONG LIVE THE KING!")
 npcHandler:setMessage(MESSAGE_FAREWELL, "LONG LIVE THE KING!")

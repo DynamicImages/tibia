@@ -1,0 +1,12 @@
+Module
+  name: game_blessings
+  description: Shows which blessings your character currently has
+  author: Patch
+  sandboxed: true
+  autoload: true
+  autoload-priority: 1003
+  dependencies: [ game_interface ]
+  scripts: [ blessings ]
+
+  @onLoad: init()
+  @onUnload: terminate()

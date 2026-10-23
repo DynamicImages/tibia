@@ -1,0 +1,71 @@
+BlessRow < Panel
+  height: 20
+
+  Label
+    id: name
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 4
+
+  Label
+    id: status
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 4
+    width: 34
+    text-align: center
+
+MainWindow
+  id: blessingsWindow
+  size: 260 330
+  !text: tr('Blessings')
+
+  @onEscape: modules.game_blessings.toggleWindow()
+
+  Label
+    id: headerLabel
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: 8
+    margin-left: 8
+    text: Your blessings
+
+  Panel
+    id: rowsPanel
+    anchors.top: headerLabel.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: hintLabel.top
+    margin-top: 6
+    margin-left: 8
+    margin-right: 8
+    layout:
+      type: verticalBox
+
+  Label
+    id: emptyLabel
+    anchors.centerIn: rowsPanel
+    text: Waiting for the server...
+    visible: true
+
+  Label
+    id: hintLabel
+    anchors.bottom: refreshButton.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-left: 8
+    margin-right: 8
+    margin-bottom: 8
+    text: Blessings protect your equipment and experience when you die. Twist of Fate protects your other blessings.
+    text-auto-resize: true
+    text-wrap: true
+
+  Button
+    id: refreshButton
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    margin-bottom: 8
+    margin-right: 8
+    width: 70
+    text: Refresh
+    @onClick: modules.game_blessings.refresh()

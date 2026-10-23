@@ -50,6 +50,22 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
+-- Temple of Light passage restored from data/npc/scripts/Lucius.lua
+-- (the classic both this datapack's and angelion-86's Lucius.xml bind;
+-- the crystal file was an empty shell). The seasonal Luciuslight.lua
+-- variant is NOT ported: its magical torch (item 9956) does not exist
+-- in this datapack's items.xml, its storages 45250-45253 collide with
+-- this datapack's crystal-quest series (45250 = Crystal5), and no
+-- Lightbringer basin actions exist here. Lucius is currently unspawned
+-- in world-spawn.xml; the behaviour is correct if he is placed.
+npcHandler:setMessage(MESSAGE_GREET, "Want to go back to {Temple} of Light for 50 gold? Just ask me.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye then.")
+
+local travelKeyword = keywordHandler:addKeyword({ "temple" }, StdModule.say, { npcHandler = npcHandler, text = "Do you seek a passage to Temple of Light. for |TRAVELCOST|?", cost = 50 })
+travelKeyword:addChildKeyword({ "yes" }, StdModule.travel, { npcHandler = npcHandler, premium = false, cost = 50, destination = Position(32441, 31844, 12) })
+travelKeyword:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, reset = true, text = "Oh well." })
+
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table

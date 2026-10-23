@@ -76,7 +76,7 @@ local function getTable(player)
 		{name = "Spectral Cloth", id = 12502, buy = 4000},		-- Spectral Cloth
 		{name = "Spectral Dress", id = 4847, buy = 15000},		-- Spectral Dress
 		{name = "Secret letter", id = 12666, buy = 1000},		-- Secret letter
-		{name = "Spyreport", id = 2345, buy = 3000},		-- Spyreport
+		{name = "Spyreport", id = 3232, buy = 3000},		-- Spyreport (live client-id space; was period id 2345)
 		{name = "Stabilizer", id = 10166, buy = 12500},		-- Stabilizer
 		{name = "Strange Powder", id = 15389, buy = 5000},		-- Strange Powder
 		{name = "Strong Sinew", id = 12504, buy = 4000},		-- Strong Sinew

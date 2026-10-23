@@ -41,8 +41,60 @@ keywordHandler:addKeyword({'lamp'}, StdModule.say, {npcHandler = npcHandler, onl
 keywordHandler:addKeyword({'melchior'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Hm. No - doesn\'t ring a bell.'})
 keywordHandler:addKeyword({'alesar'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'His defection was a serious blow to our cause. Both Gabel and Fa\'hradin are more concerned about it than they dare admit. ...'})
 keywordHandler:addKeyword({'baa\'leal'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Baa\'leal is Malor\'s lieutenant. He is fiercely loyal to his boss, and that is one of the main reasons why no Efreet has ever dared challenge Malor\'s authority. If it hadn\'t been for him a new leader would have come up in Malor\'s absen'})
-keywordHandler:addKeyword({'report'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'You have come for the report? Great! I have been working hard on it during the last months. And nobody came to pick it up. I thought everybody had forgotten about me! ...'})
-keywordHandler:addKeyword({'report'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Ok, have you brought me the cheese, I\'ve asked for?'})
-keywordHandler:addKeyword({'report'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'I already gave you the report. I\'m not going to write another one!'})
+-- Spy report hand-off (stamp pass 3, 2026-10-22). The NPC Converter left
+-- 'report' as three static keyword replies, so this NPC could never set
+-- MaridFaction.RataMari or hand over the report, and Fa'hradin's mission 2
+-- could never be completed. The exchange below restores the canonical
+-- flow (reference: this pack's own canary-dialect module,
+-- data/npc/crystalserver/quests/rata_mari.lua), expressed in the classic
+-- idiom with the live flat storage tree and live item ids
+-- (cheese 3607, spy report 3232).
+local function creatureSayCallback(cid, type, msg)
+	if not npcHandler:isFocused(cid) then
+		return false
+	end
+
+	local player = Player(cid)
+	if msgcontains(msg, 'spy report') then
+		if player:getStorageValue(Storage.DjinnWar.MaridFaction.Mission02) < 1 then
+			return false
+		end
+
+		local reportProgress = player:getStorageValue(Storage.DjinnWar.MaridFaction.RataMari)
+		if reportProgress < 1 then
+			npcHandler:say({
+				'You have come for the report? Great! I have been working hard on it during the last months. And nobody came to pick it up. I thought everybody had forgotten about me! ...',
+				'Do you have any idea how difficult it is to hold a pen when you have claws instead of hands? ...',
+				'But - you know - now I have worked so hard on this report I somehow don\'t want to part with it. At least not without some decent payment. ...',
+				'All right - listen - I know Fa\'hradin would not approve of this, but I can\'t help it. I need some cheese! I need it now! ...',
+				'And I will not give the report to you until you get me some! Meep!'
+			}, cid)
+			player:setStorageValue(Storage.DjinnWar.MaridFaction.RataMari, 1)
+		elseif reportProgress == 1 then
+			npcHandler:say('Ok, have you brought me the cheese, I\'ve asked for?', cid)
+			npcHandler.topic[cid] = 1
+		else
+			npcHandler:say('I already gave you the report. I\'m not going to write another one!', cid)
+		end
+
+	elseif npcHandler.topic[cid] == 1 then
+		if msgcontains(msg, 'yes') then
+			if not player:removeItem(3607, 1) then -- cheese
+				npcHandler:say('No cheese - no report.', cid)
+				return true
+			end
+
+			player:setStorageValue(Storage.DjinnWar.MaridFaction.RataMari, 2)
+			player:addItem(3232, 1) -- spy report
+			npcHandler:say('Meep! Meep! Great! Here is the spyreport for you!', cid)
+		else
+			npcHandler:say('No cheese - no report.', cid)
+		end
+		npcHandler.topic[cid] = 0
+	end
+	return true
+end
+
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
 npcHandler:addModule(FocusModule:new())

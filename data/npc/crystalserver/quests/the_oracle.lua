@@ -226,9 +226,6 @@ local function creatureSayCallback(npc, creature, type, message)
 			local targetVocation = config.starterKits[Vocation(chosenVocation):getName():lower()]
 			if targetVocation then
 				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have received a backpack with starting items for reaching the mainlands.")
-				for i = 1, #targetVocation[1] do
-					player:addItem(targetVocation[1][i][1], targetVocation[1][i][2])
-				end
 				-- The backpack is created and FILLED first, then given
 				-- -- this fork's own container-gift idiom
 				-- (data/npc/lib/npc.lua, doPlayerBuyItemContainer).
@@ -238,19 +235,30 @@ local function creatureSayCallback(npc, creature, type, message)
 				-- is not the instance that gets saved, so filling
 				-- through it fills nothing (rig-proven 2026-10-23:
 				-- backpack landed empty, isolated and composite).
+				-- It is also granted BEFORE the equipment: this
+				-- engine capacity-gates every add (Player::queryAdd /
+				-- hasCapacity), and with the modern FirstItems login
+				-- kit stacked (493.7 oz total vs cap 470) something
+				-- must overflow -- in this order the overflow is a
+				-- single equipment piece, floor-dropped at the
+				-- temple (recoverable), instead of the whole filled
+				-- backpack. When everything fits -- the normal case
+				-- -- the order is unobservable and the end state is
+				-- exactly the classic's.
 				local backpack = Game.createItem(2854, 1)
 				if backpack then
 					for i = 1, #targetVocation[2] do
 						backpack:addItem(targetVocation[2][i][1], targetVocation[2][i][2])
 					end
 					if player:addItemEx(backpack, false) ~= RETURNVALUE_NOERROR then
-						-- Over capacity -- only reachable when the
-						-- modern FirstItems login kit is stacked under
-						-- the classic kit. Drop the filled backpack at
-						-- the player's feet instead of losing it
-						-- (internalPlayerAddItem's drop-on-map path).
+						-- Over capacity even for the backpack alone:
+						-- drop it filled at the player's feet instead
+						-- of losing it (drop-on-map fallback).
 						player:addItemEx(backpack, true, CONST_SLOT_WHEREEVER)
 					end
+				end
+				for i = 1, #targetVocation[1] do
+					player:addItem(targetVocation[1][i][1], targetVocation[1][i][2])
 				end
 			end
 		else

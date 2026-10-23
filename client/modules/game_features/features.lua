@@ -75,10 +75,13 @@ controller:registerEvents(g_game, {
 --             g_game.enableFeature(GameSpritesU32)
             g_game.enableFeature(GameDoublePlayerGoodsMoney) 
             g_game.enableFeature(GameCreatureIcons)
-            g_game.enableFeature(GamePrey)
-            g_game.enableFeature(GameSpellList)
-            g_game.enableFeature(GameThingUpgradeClassification)
-            g_game.enableFeature(GameItemTierByte)
+            -- Era purity (8.6): GamePrey, GameSpellList,
+            -- GameThingUpgradeClassification and GameItemTierByte are
+            -- deliberately NOT enabled for 860. Prey (2016), the spell
+            -- list window and item tiers are post-8.6 systems with no
+            -- support on our server (prey is disabled server-side,
+            -- tiers do not exist there). The higher-version blocks
+            -- below keep their own enables for those protocols.
         end
 
         if version >= 862 then

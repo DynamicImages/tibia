@@ -14,8 +14,6 @@ Module
     - game_inventory
     - game_mainpanel
     - game_prey
-    - game_imbuing
-    - game_imbuementtracker
     - game_hotkeys
     - game_questlog
     - game_textmessage
@@ -40,16 +38,13 @@ Module
     - game_shaders
     - game_attachedeffects
     - game_paperdolls
-    - game_stash
     - game_healthcircle
     - game_notifications
     - game_highscore
     - game_blessing
     - game_store
     - game_quickloot
-    - game_cyclopedia
     - game_creatureinformation
     - game_rewardwall
-    - game_forge
   @onLoad: init()
   @onUnload: terminate()

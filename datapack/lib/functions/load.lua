@@ -1,0 +1,8 @@
+-- Load core functions
+
+dofile(CORE_DIRECTORY .. '/lib/functions/astra_helper.lua')
+dofile(CORE_DIRECTORY .. '/lib/functions/boosted_list.lua')
+dofile(CORE_DIRECTORY .. '/lib/functions/boss_lever.lua')
+dofile(CORE_DIRECTORY .. '/lib/functions/exercise_training.lua')
+dofile(CORE_DIRECTORY .. '/lib/functions/monk_harmony.lua')
+dofile(CORE_DIRECTORY .. '/lib/functions/killing_in_the_name_of.lua')

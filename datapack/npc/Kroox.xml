@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <npc name="Kroox" script="Kroox.lua" walkinterval="2000" floorchange="0">
 	<health now="100" max="100" />
 	<look type="160" head="0" body="120" legs="82" feet="95" />
@@ -11,7 +11,7 @@
 		<parameter key="message_walkaway" value="Good bye. Come back soon." />
 		<parameter key="message_sendtrade" value="You look, you like, you buy!" />
 		<parameter key="module_shop" value="1" />
-		<parameter key="shop_buyable" value="steel helmet,2457,580;chain helmet,2458,52;iron helmet,2459,390;brass helmet,2460,120;brass legs,2478,195;chain legs,2648,80;plate armor,2463,1200;chain armor,2464,200;brass armor,2465,450;steel shield,2509,240;plate shield,2510,125;dwarven shield,2525,500" />
-		<parameter key="shop_sellable" value="steel helmet,2457,300;chain helmet,2458,12;iron helmet,2459,140;brass helmet,2460,30;devil helmet,2462,450;viking helmet,2473,70;warrior helmet,2475,700;knight legs,2477,380;brass legs,2478,50;plate legs,2647,115;chain legs,2648,20;plate armor,2463,240;chain armor,2464,40;brass armor,2465,110;plate shield,2510,45;brass shield,2511,16;wooden shield,2512,3;battle shield,2513,60;dwarven shield,2525,100" />
+		<parameter key="shop_buyable" value="steel helmet,2457,580;chain helmet,2458,52;iron helmet,2459,390;brass helmet,2460,120;brass legs,2478,195;chain legs,2648,80;plate armor,2463,1200;chain armor,2464,200;brass armor,2465,450;steel shield,2509,240;plate shield,2510,125;dwarven shield,2525,500;Doublet,2485,16;Jacket,2650,12;Leather Boots,2643,10;Soldier Helmet,2481,110;Studded Helmet,2482,63;Viking Helmet,2473,265;Viking Shield,2531,260;Brass Shield,3411,65;Coat,3562,8;Leather Armor,3361,35;Leather Helmet,3355,12;Leather Legs,3559,10;Scale Armor,3377,260;Studded Armor,3378,90;Studded Legs,3362,50;Studded Shield,3426,50;Wooden Shield,3412,15" />
+		<parameter key="shop_sellable" value="steel helmet,2457,293;chain helmet,2458,17;iron helmet,2459,150;brass helmet,2460,30;devil helmet,2462,450;viking helmet,2473,66;warrior helmet,2475,696;knight legs,2477,375;brass legs,2478,49;plate legs,2647,115;chain legs,2648,25;plate armor,2463,400;chain armor,2464,70;brass armor,2465,150;plate shield,2510,45;brass shield,2511,25;wooden shield,2512,5;battle shield,2513,95;dwarven shield,2525,100;Doublet,2485,3;Jacket,2650,1;Leather Boots,2643,2;Legion Helmet,2480,22;Small Axe,2559,5;Soldier Helmet,2481,16;Steel Shield,2509,80;Studded Helmet,2482,20;Viking Shield,2531,85;Coat,3562,1;Copper Shield,3430,50;Leather Armor,3361,12;Leather Helmet,3355,4;Leather Legs,3559,9;Scale Armor,3377,75;Studded Armor,3378,25;Studded Legs,3362,15;Studded Shield,3426,16" />
 	</parameters>
 </npc>

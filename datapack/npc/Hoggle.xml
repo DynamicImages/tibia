@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <npc name="Hoggle" script="Hoggle.lua" walkinterval="2000" floorchange="0">
 	<health now="100" max="100" />
-	<look type="128" head="21" body="46" legs="88" feet="94" addons="0" />
+	<look type="128" head="20" body="46" legs="88" feet="94" />
+	<spawn x="32537" y="32143" z="6" />
+	<parameters>
+		<parameter key="message_greet" value="Welcome to my humble home!" />
+		<parameter key="message_farewell" value="Good bye." />
+	</parameters>
 </npc>

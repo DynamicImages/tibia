@@ -1,5 +1,10 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <npc name="Gundralph" script="Gundralph.lua" walkinterval="2000" floorchange="0">
 	<health now="100" max="100" />
-	<look type="9" />
+	<look type="9" head="0" body="0" legs="0" feet="0" />
+	<spawn x="33268" y="31849" z="5" />
+	<parameters>
+		<parameter key="message_greet" value="Oh, be welcome |PLAYERNAME|." />
+		<parameter key="message_farewell" value="Goodbye." />
+	<parameter key="module_keywords" value="1" /><parameter key="keywords" value="spells;spell runes" /><parameter key="keyword_reply1" value="I can teach you, antidote, create illusion, energy beam, energy wave, energy strike, enchant staff,  flame strike, find person, force strike,  great energy beam, great light, haste, intense healing, invisibility, levitate,  light, light healing, magic shield, magic rope, strong haste,  summon creature, ultimate light, ultimate explosion  and ultimate healing." /><parameter key="keyword_reply2" value="I can teach you, animate dead, create antidote, explosion, heavy magic missile, desintegrate, destroy field, energy field, fire field, light magic missile, magic wall, poison field and sudden Death." /></parameters>
 </npc>

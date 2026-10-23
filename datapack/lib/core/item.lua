@@ -63,6 +63,10 @@ function Item:getAttackSpeed()
 end
 
 function Item:getClassification()
+	if not configManager.getBoolean(configKeys.FORGE_SYSTEM_ENABLED) then
+		return 0
+	end
+
 	if self:hasAttribute(ITEM_ATTRIBUTE_CLASSIFICATION) then
 		return self:getAttribute(ITEM_ATTRIBUTE_CLASSIFICATION) --[[@as integer]]
 	end
@@ -70,6 +74,10 @@ function Item:getClassification()
 end
 
 function Item:getTier()
+	if not configManager.getBoolean(configKeys.FORGE_SYSTEM_ENABLED) then
+		return 0
+	end
+
 	if self:hasAttribute(ITEM_ATTRIBUTE_TIER) then
 		return self:getAttribute(ITEM_ATTRIBUTE_TIER) --[[@as integer]]
 	end
@@ -194,8 +202,8 @@ do
 	local housePriceVisible = configManager.getBoolean(configKeys.HOUSE_DOOR_SHOW_PRICE)
 	local pricePerSQM = configManager.getNumber(configKeys.HOUSE_PRICE)
 
-	local showAtkWeaponTypes = {WEAPON_CLUB, WEAPON_SWORD, WEAPON_AXE, WEAPON_DISTANCE}
-	local showDefWeaponTypes = {WEAPON_CLUB, WEAPON_SWORD, WEAPON_AXE, WEAPON_DISTANCE, WEAPON_SHIELD}
+	local showAtkWeaponTypes = {WEAPON_CLUB, WEAPON_SWORD, WEAPON_AXE, WEAPON_DISTANCE, WEAPON_FIST}
+	local showDefWeaponTypes = {WEAPON_CLUB, WEAPON_SWORD, WEAPON_AXE, WEAPON_DISTANCE, WEAPON_SHIELD, WEAPON_FIST}
 	local suppressedConditionNames = {
 		-- NOTE: these names are made up just to match dwarven ring attribute style
 		[CONDITION_POISON] = "antidote",
@@ -211,8 +219,47 @@ do
 		[CONDITION_CURSED] = "curse immunity"
 	}
 
+	-- ====================== IMBUEMENT HELPERS ======================
+	-- Maps ImbuementType -> definition name from imbuements.xml
+	local IMBUEMENT_DEF_NAMES = {
+		[IMBUEMENT_TYPE_SWORD_SKILL]          = "Slash",
+		[IMBUEMENT_TYPE_AXE_SKILL]            = "Chop",
+		[IMBUEMENT_TYPE_CLUB_SKILL]           = "Bash",
+		[IMBUEMENT_TYPE_DISTANCE_SKILL]       = "Precision",
+		[IMBUEMENT_TYPE_SHIELD_SKILL]         = "Blockade",
+		[IMBUEMENT_TYPE_FIST_SKILL]           = "Punch",
+		[IMBUEMENT_TYPE_FISHING_SKILL]        = "Fish",
+		[IMBUEMENT_TYPE_MAGIC_LEVEL]          = "Epiphany",
+		[IMBUEMENT_TYPE_LIFE_LEECH]           = "Vampirism",
+		[IMBUEMENT_TYPE_MANA_LEECH]           = "Void",
+		[IMBUEMENT_TYPE_CRITICAL_CHANCE]      = "Strike",
+		[IMBUEMENT_TYPE_CRITICAL_AMOUNT]      = "Strike",
+		[IMBUEMENT_TYPE_FIRE_DAMAGE]          = "Scorch",
+		[IMBUEMENT_TYPE_EARTH_DAMAGE]         = "Venom",
+		[IMBUEMENT_TYPE_ICE_DAMAGE]           = "Frost",
+		[IMBUEMENT_TYPE_ENERGY_DAMAGE]        = "Electrify",
+		[IMBUEMENT_TYPE_DEATH_DAMAGE]         = "Reap",
+		[IMBUEMENT_TYPE_HOLY_DAMAGE]          = "Divine",
+		[IMBUEMENT_TYPE_FIRE_RESIST]          = "Dragon Hide",
+		[IMBUEMENT_TYPE_EARTH_RESIST]         = "Snake Skin",
+		[IMBUEMENT_TYPE_ICE_RESIST]           = "Quara Scale",
+		[IMBUEMENT_TYPE_ENERGY_RESIST]        = "Cloud Fabric",
+		[IMBUEMENT_TYPE_DEATH_RESIST]         = "Lich Shroud",
+		[IMBUEMENT_TYPE_HOLY_RESIST]          = "Demon Presence",
+		[IMBUEMENT_TYPE_PARALYSIS_DEFLECTION] = "Vibrancy",
+		[IMBUEMENT_TYPE_SPEED_BOOST]          = "Swiftness",
+		[IMBUEMENT_TYPE_CAPACITY_BOOST]       = "Featherweight",
+	}
+
+	-- Tier names: baseId -> display name
+	local IMBUEMENT_BASE_NAMES = {
+		[1] = "Basic",
+		[2] = "Intricate",
+		[3] = "Powerful",
+	}
+
 	-- first argument: Item, itemType or item id
-	local function internalItemGetDescription(item, lookDistance, subType, addArticle)
+	local function internalItemGetDescription(item, lookDistance, subType, addArticle, player)
 		-- optional, but true by default
 		if addArticle == nil then addArticle = true end
 
@@ -302,7 +349,9 @@ do
 				-- melee weapons and missiles
 				-- atk x physical +y% element
 			elseif itemType:isWand() then
-				descriptions[#descriptions + 1] = fmt("Magic Atk:%d", attack)
+				if attack ~= 0 then
+					descriptions[#descriptions + 1] = fmt("Magic Atk:%d", attack)
+				end
 			elseif table.contains(showAtkWeaponTypes, weaponType) then
 				local atkString = fmt("Atk:%d", attack)
 				local elementDmg = itemType:getElementDamage()
@@ -319,6 +368,24 @@ do
 		do
 			local atkSpeed = item:getAttackSpeed()
 			if atkSpeed ~= 0 then descriptions[#descriptions + 1] = fmt("AS:%0.2f/turn", 2000 / atkSpeed) end
+		end
+
+		-- equipment combat bonuses
+		do
+			local attackSpeedPercent = itemType:getAttackSpeedPercent()
+			if attackSpeedPercent > 0 then
+				descriptions[#descriptions + 1] = fmt("Attack Speed: +%d%%", attackSpeedPercent)
+			end
+
+			local damagePercent = itemType:getDamagePercent()
+			if damagePercent > 0 then
+				descriptions[#descriptions + 1] = fmt("Damage Increase: +%d%%", damagePercent)
+			end
+
+			local damageReductionPercent = itemType:getDamageReductionPercent()
+			if damageReductionPercent > 0 then
+				descriptions[#descriptions + 1] = fmt("Damage Reduction: +%d%%", damageReductionPercent)
+			end
 		end
 
 		-- defense attributes
@@ -348,10 +415,23 @@ do
 			end
 		end
 
-		-- armor
+		-- armor and mantra
 		do
 			local arm = item:getArmor()
-			if arm > 0 then descriptions[#descriptions + 1] = fmt("Arm:%d", arm) end
+			local mantra = itemType:getMantra()
+			if arm > 0 or mantra ~= 0 then
+				local str = ""
+				if arm > 0 then
+					str = fmt("Arm:%d", arm)
+				end
+				if mantra ~= 0 then
+					if str ~= "" then
+						str = str .. " "
+					end
+					str = str .. fmt("Mantra: %d", mantra)
+				end
+				descriptions[#descriptions + 1] = str
+			end
 		end
 
 		-- skill loss reduction
@@ -360,12 +440,54 @@ do
 			if reduceSkillLoss > 0 then descriptions[#descriptions + 1] = fmt("reduces skill loss by %d%%", reduceSkillLoss) end
 		end
 
-		-- classification and tier
-		do
+		-- classification and tier + forge abilities
+		local forgeDescriptions = {}
+		if configManager.getBoolean(configKeys.FORGE_SYSTEM_ENABLED) then
 			local classification = item:getClassification()
 			local tier = item:getTier()
 			if classification > 0 then
-				descriptions[#descriptions + 1] = fmt("Classification: %d Tier: %d", classification, tier)
+				forgeDescriptions[#forgeDescriptions + 1] = fmt("Classification: %d Tier: %d", classification, tier)
+			end
+
+			if tier > 0 and not isVirtual then
+				-- Show forge ability based on item slot
+				local slotPos = itemType:getSlotPosition()
+				local fatalChance = item:getFatalChance()
+				local dodgeChance = item:getDodgeChance()
+				local momentumChance = item:getMomentumChance()
+				local transcendenceChance = item:getTranscendenceChance()
+				local amplification = 0
+				if player and player:isPlayer() then
+					local feet = player:getSlotItem(CONST_SLOT_FEET)
+					if feet then
+						amplification = feet:getMomentumChance()
+					end
+				end
+
+				-- Weapon (hand slot) -> Onslaught
+				if fatalChance > 0 and itemType:isWeapon() then
+					local finalChance = fatalChance * (1.0 + (amplification * 0.02))
+					forgeDescriptions[#forgeDescriptions + 1] = fmt("Onslaught: %.2f%%", finalChance)
+				end
+				-- Armor or Shield -> Ruse (Dodge)
+				if dodgeChance > 0 and (itemType:isArmor() or itemType:isShield()) then
+					local finalChance = dodgeChance * (1.0 + (amplification * 0.02))
+					forgeDescriptions[#forgeDescriptions + 1] = fmt("Ruse: %.2f%%", finalChance)
+				end
+				-- Helmet -> Momentum
+				if momentumChance > 0 and itemType:isHelmet() then
+					local finalChance = momentumChance * (1.0 + (amplification * 0.02))
+					forgeDescriptions[#forgeDescriptions + 1] = fmt("Momentum: %.2f%%", finalChance)
+				end
+				-- Legs -> Transcendence
+				if transcendenceChance > 0 and itemType:isLegs() then
+					local finalChance = transcendenceChance * (1.0 + (amplification * 0.02))
+					forgeDescriptions[#forgeDescriptions + 1] = fmt("Transcendence: %.2f%%", finalChance)
+				end
+				-- Boots -> (amplifies other abilities)
+				if momentumChance > 0 and itemType:isBoots() then
+					forgeDescriptions[#forgeDescriptions + 1] = fmt("Amplification: %.2f%%", momentumChance)
+				end
 			end
 		end
 
@@ -423,6 +545,17 @@ do
 			end
 		end
 
+		-- perfect shot
+		do
+			if abilities.perfectShotDamage ~= 0 and abilities.perfectShotRange ~= 0 then
+				descriptions[#descriptions + 1] = fmt(
+					"perfect shot %+d at range %d",
+					abilities.perfectShotDamage,
+					abilities.perfectShotRange
+				)
+			end
+		end
+
 		-- experience rates
 		do
 			for type, rate in ipairs(abilities.experienceRate) do
@@ -436,18 +569,16 @@ do
 		do
 			for skill, value in pairs(abilities.specialSkills) do
 				if value ~= 0 then
-					-- add + symbol to special skill "amount" fields
-					if skill-1 < 6 and skill % 2 == 0 and not (skill-1 == SPECIALSKILL_CRITICALHITAMOUNT) then
-						value = string.format("%+d", value/100)
-					elseif skill-1 < 6 and skill % 2 == 1 then
-						value = fmt("%+d", value)
-					elseif skill - 1 >= 6 then
-						-- fatal, dodge, momentum coming from the item natively
-						-- (stats coming from tier are near tier info)
-						value = fmt("%0.2f", value / 100)
+					local formattedValue
+					if skill - 1 >= 6 then
+						-- fatal, dodge, momentum
+						formattedValue = fmt("%g", value / 100)
+					else
+						-- critical chance, critical amount, leech chance, leech amount
+						formattedValue = fmt("%+g", value / 100)
 					end
 
-					descriptions[#descriptions + 1] = fmt("%s %s%%", getSpecialSkillName(skill - 1), value)
+					descriptions[#descriptions + 1] = fmt("%s %s%%", getSpecialSkillName(skill - 1), formattedValue)
 				end
 			end
 		end
@@ -481,10 +612,44 @@ do
 		end
 
 		-- damage reflection
-		-- to do
 		do
 			local reflectPercent = abilities.reflectPercent
 			local reflectChance = abilities.reflectChance
+
+			local allPercent = reflectPercent[1] --[[@as integer?]]
+			local allChance = reflectChance[1] --[[@as integer?]]
+			for elem = 2, #reflectPercent do
+				if allPercent ~= reflectPercent[elem] then allPercent = nil; break end
+			end
+			if allPercent then
+				for elem = 2, #reflectChance do
+					if allChance ~= reflectChance[elem] then allChance = nil; break end
+				end
+			end
+
+			if allPercent and allPercent ~= 0 then
+				if allChance and allChance ~= 0 then
+					descriptions[#descriptions + 1] = fmt("reflect all %+d%% (chance: %d%%)", allPercent, allChance)
+				else
+					descriptions[#descriptions + 1] = fmt("reflect all %+d%%", allPercent)
+				end
+			else
+				local reflections = {}
+				for element, value in pairs(reflectPercent) do
+					if value ~= 0 then
+						local chance = reflectChance[element] or 0
+						if chance ~= 0 then
+							reflections[#reflections + 1] = fmt("%s %+d%% (chance: %d%%)", getCombatName(2 ^ (element - 1)), value, chance)
+						else
+							reflections[#reflections + 1] = fmt("%s %+d%%", getCombatName(2 ^ (element - 1)), value)
+						end
+					end
+				end
+
+				if #reflections > 0 then
+					descriptions[#descriptions + 1] = fmt("reflect %s", concat(reflections, ", "))
+				end
+			end
 		end
 
 		-- boost percent
@@ -568,6 +733,14 @@ do
 			descriptions[#descriptions + 1] = fmt("speed %+d", math.floor(abilities.speed / 2))
 		end
 
+		-- drop bonus
+		do
+   			local dropBonus = itemType:getDropBonus()
+    		if dropBonus ~= 0 then
+        		descriptions[#descriptions + 1] = fmt("drop %+d%%", dropBonus)
+    		end
+		end
+
 		-- collecting attributes finished
 		-- build the output text
 		local response = {itemName}
@@ -600,6 +773,8 @@ do
 
 		-- primary attributes parenthesis
 		if #descriptions > 0 then response[#response + 1] = fmt(" (%s)", concat(descriptions, ", ")) end
+
+		if #forgeDescriptions > 0 then response[#response + 1] = fmt(".\n%s", concat(forgeDescriptions, ", ")) end
 
 		-- charges and duration
 		do
@@ -638,6 +813,35 @@ do
 
 		-- dot after primary attributes info
 		response[#response + 1] = "."
+
+		local augmentDescription = itemType:getAugmentDescription()
+		if augmentDescription ~= "" then response[#response + 1] = augmentDescription end
+
+		-- imbuements
+		if configManager.getBoolean(configKeys.IMBUEMENT_SYSTEM_ENABLED) then
+			local totalSlots = isVirtual and itemType:getImbuementSlot() or item:getImbuementSlots()
+			if totalSlots > 0 then
+				local activeImbuements = not isVirtual and item:getImbuements() or nil
+				local activeCount = activeImbuements and #activeImbuements or 0
+				local parts = {}
+
+				for i = 1, totalSlots do
+					local imbue = activeImbuements and activeImbuements[i]
+					if imbue and imbue.getType then
+						local baseName = IMBUEMENT_BASE_NAMES[imbue:getBaseId()] or ""
+						local defName = IMBUEMENT_DEF_NAMES[imbue:getType()] or "Unknown"
+						local dur = imbue:getDuration()
+						local hours = math.floor(dur / 3600)
+						local minutes = math.floor((dur % 3600) / 60)
+						parts[#parts + 1] = fmt("%s %s %02d:%02dh", baseName, defName, hours, minutes)
+					else
+						parts[#parts + 1] = "Empty Slot"
+					end
+				end
+
+				response[#response + 1] = fmt("\nImbuements: (%s).", concat(parts, ", "))
+			end
+		end
 
 		-- empty fluid container suffix
 		if itemGroup == ITEM_GROUP_FLUID and subType < 1 then response[#response + 1] = " It is empty." end
@@ -708,8 +912,14 @@ do
 						wieldAttrs[#wieldAttrs + 1] = fmt("of %s or higher", concat(levelInfo, " and "))
 					end
 
-					response[#response + 1] = fmt("\n%s can only be wielded properly by %s.",
-					                              (count > 1 and "They" or "It"), concat(wieldAttrs, " "))
+					local slotPosition = itemType:getSlotPosition()
+					local wieldStr = "wielded"
+					if (slotPosition & (SLOTP_HEAD | SLOTP_NECKLACE | SLOTP_ARMOR | SLOTP_LEGS | SLOTP_FEET | SLOTP_RING)) ~= 0 then
+						wieldStr = "worn"
+					end
+
+					response[#response + 1] = fmt("\n%s can only be %s properly by %s.",
+					                              (count > 1 and "They" or "It"), wieldStr, concat(wieldAttrs, " "))
 				end
 			end
 		end
@@ -717,8 +927,7 @@ do
 		if lookDistance <= 1 then
 			local weight = item:getWeight()
 			if isPickupable and not isUnique and item:getId() ~= ITEM_REWARD_CONTAINER then
-				response[#response + 1] = fmt("\n%s %0.2f oz.", (count == 1 or not itemType:hasShowCount()) and
-					                              "It weighs" or "They weigh", weight / 100)
+				response[#response + 1] = fmt("\n%s", item:getWeightDescription())
 			end
 		end
 
@@ -776,8 +985,8 @@ do
 		return concat(response, "")
 	end
 
-	function Item:getDescription(lookDistance, subType, addArticle)
-		return internalItemGetDescription(self, lookDistance, subType, addArticle)
+	function Item:getDescription(lookDistance, subType, addArticle, player)
+		return internalItemGetDescription(self, lookDistance, subType, addArticle, player)
 	end
 
 	function ItemType:getItemDescription(lookDistance, subType, addArticle)

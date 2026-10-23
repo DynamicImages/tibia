@@ -1,5 +1,98 @@
-local foodCondition = Condition(CONDITION_REGENERATION, CONDITIONID_DEFAULT)
+function Player.getPlayerDatabaseInfo(name_or_guid)
+	local sql_where = ""
 
+	if type(name_or_guid) == 'string' then
+		sql_where = "WHERE `p`.`name`=" .. db.escapeString(name_or_guid) .. ""
+	elseif type(name_or_guid) == 'number' then
+		sql_where = "WHERE `p`.`id`='" .. name_or_guid .. "'"
+	else
+		return false
+	end
+
+	local sql_query = [[
+		SELECT
+			`p`.`id` as `guid`,
+			`p`.`name`,
+			CASE WHEN `po`.`player_id` IS NULL
+				THEN 0
+				ELSE 1
+			END AS `online`,
+			`p`.`group_id`,
+			`p`.`level`,
+			`p`.`experience`,
+			`p`.`vocation`,
+			`p`.`maglevel`,
+			`p`.`skill_fist`,
+			`p`.`skill_club`,
+			`p`.`skill_sword`,
+			`p`.`skill_axe`,
+			`p`.`skill_dist`,
+			`p`.`skill_shielding`,
+			`p`.`skill_fishing`,
+			`p`.`town_id`,
+			`p`.`balance`,
+			`gm`.`guild_id`,
+			`gm`.`nick`,
+			`g`.`name` AS `guild_name`,
+			CASE WHEN `p`.`id` = `g`.`ownerid`
+				THEN 1
+				ELSE 0
+			END AS `is_leader`,
+			`gr`.`name` AS `rank_name`,
+			`gr`.`level` AS `rank_level`,
+			`h`.`id` AS `house_id`,
+			`h`.`name` AS `house_name`,
+			`h`.`town_id` AS `house_town`
+		FROM `players` AS `p`
+		LEFT JOIN `players_online` AS `po`
+			ON `p`.`id` = `po`.`player_id`
+		LEFT JOIN `guild_membership` AS `gm`
+			ON `p`.`id` = `gm`.`player_id`
+		LEFT JOIN `guilds` AS `g`
+			ON `gm`.`guild_id` = `g`.`id`
+		LEFT JOIN `guild_ranks` AS `gr`
+			ON `gm`.`rank_id` = `gr`.`id`
+		LEFT JOIN `houses` AS `h`
+			ON `p`.`id` = `h`.`owner`
+	]] .. sql_where
+
+	local query = db.storeQuery(sql_query)
+	if not query then return false end
+
+	local info = {
+		["guid"] = result.getNumber(query, "guid"),
+		["name"] = result.getString(query, "name"),
+		["online"] = result.getNumber(query, "online"),
+		["group_id"] = result.getNumber(query, "group_id"),
+		["level"] = result.getNumber(query, "level"),
+		["experience"] = result.getNumber(query, "experience"),
+		["vocation"] = result.getNumber(query, "vocation"),
+		["maglevel"] = result.getNumber(query, "maglevel"),
+		["skill_fist"] = result.getNumber(query, "skill_fist"),
+		["skill_club"] = result.getNumber(query, "skill_club"),
+		["skill_sword"] = result.getNumber(query, "skill_sword"),
+		["skill_axe"] = result.getNumber(query, "skill_axe"),
+		["skill_dist"] = result.getNumber(query, "skill_dist"),
+		["skill_shielding"] = result.getNumber(query, "skill_shielding"),
+		["skill_fishing"] = result.getNumber(query, "skill_fishing"),
+		["town_id"] = result.getNumber(query, "town_id"),
+		["balance"] = result.getNumber(query, "balance"),
+		["guild_id"] = result.getNumber(query, "guild_id"),
+		["nick"] = result.getString(query, "nick"),
+		["guild_name"] = result.getString(query, "guild_name"),
+		["is_leader"] = result.getNumber(query, "is_leader"),
+		["rank_name"] = result.getString(query, "rank_name"),
+		["rank_level"] = result.getNumber(query, "rank_level"),
+		["house_id"] = result.getNumber(query, "house_id"),
+		["house_name"] = result.getString(query, "house_name"),
+		["house_town"] = result.getNumber(query, "house_town")
+	}
+
+	result.free(query)
+	return info
+end
+
+local foodCondition = Condition(CONDITION_REGENERATION, CONDITIONID_DEFAULT)
 function Player.feed(self, food)
 	local condition = self:getCondition(CONDITION_REGENERATION, CONDITIONID_DEFAULT)
 	if condition then
@@ -16,7 +109,36 @@ function Player.feed(self, food)
 
 		self:addCondition(foodCondition)
 	end
+	self:sendStats()
 	return true
+end
+
+function Player.isSorcerer(self)
+	return table.contains({ VOCATION.ID.SORCERER, VOCATION.ID.MASTER_SORCERER }, self:getVocation():getId())
+end
+
+function Player.isDruid(self)
+	return table.contains({ VOCATION.ID.DRUID, VOCATION.ID.ELDER_DRUID }, self:getVocation():getId())
+end
+
+function Player.isKnight(self)
+	return table.contains({ VOCATION.ID.KNIGHT, VOCATION.ID.ELITE_KNIGHT }, self:getVocation():getId())
+end
+
+function Player.isPaladin(self)
+	return table.contains({ VOCATION.ID.PALADIN, VOCATION.ID.ROYAL_PALADIN }, self:getVocation():getId())
+end
+
+function Player.isMage(self)
+	return table.contains({ VOCATION.ID.SORCERER, VOCATION.ID.MASTER_SORCERER, VOCATION.ID.DRUID, VOCATION.ID.ELDER_DRUID }, self:getVocation():getId())
+end
+
+function Player.isMonk(self)
+	if not configManager.getBoolean(configKeys.MONK_VOCATION_ENABLED) then
+		return false
+	end
+
+	return table.contains({ VOCATION.ID.MONK, VOCATION.ID.EXALTED_MONK }, self:getVocation():getId())
 end
 
 function Player.getClosestFreePosition(self, position, extended)
@@ -32,24 +154,14 @@ function Player.hasFlag(self, flag) return self:getGroup():hasFlag(flag) end
 
 function Player.getLossPercent(self)
 	local blessings = 0
-	local blessingNames = {"First", "Second", "Third", "Fourth", "Fifth"}
-	local hasBlessings = {}
-	
-	for i = 1, 5 do
+	for i = 1, 8 do
 		if self:hasBlessing(i) then
 			blessings = blessings + 1
-			hasBlessings[i] = true
-		else
-			hasBlessings[i] = false
 		end
 	end
-	
 	local blessingReduction = blessings * 8
-	
 	local basePenalty = self:getDeathPenalty()
-	
 	local finalPenalty = math.max(0, basePenalty - blessingReduction)
-	
 	return finalPenalty
 end
 
@@ -90,16 +202,68 @@ function Player.sendCancelMessage(self, message)
 	return self:sendTextMessage(MESSAGE_STATUS_SMALL, message)
 end
 
-function Player.isUsingOtClient(self) return self:getClient().os >= CLIENTOS_OTCLIENT_LINUX end
+function Player.isUsingOtClient(self)
+	if self.isUsingOtc and self:isUsingOtc() then
+		return true
+	end
+
+	if self.isUsingOtcV8 and self:isUsingOtcV8() then
+		return true
+	end
+
+	if self.isUsingFonticakClient and self:isUsingFonticakClient() then
+		return true
+	end
+
+	local client = self:getClient()
+	local os = client and client.os or CLIENTOS_NONE
+	return os == CLIENTOS_OTCLIENT_LINUX or os == CLIENTOS_OTCLIENT_WINDOWS or os == CLIENTOS_OTCLIENT_MAC or
+		       (os >= CLIENTOS_OTCLIENTV8_LINUX and os <= CLIENTOS_OTCLIENTV8_WEB)
+end
+
+function Player.supportsColorizedLoot(self)
+	if not self then
+		return false
+	end
+	if self.isUsingAstraClient and self:isUsingAstraClient() then
+		return true
+	end
+	return self.isUsingFonticakClient and self:isUsingFonticakClient()
+end
+
+function Player.supportsCustomItemNetwork(self)
+	return self:supportsColorizedLoot()
+end
 
 function Player.sendExtendedOpcode(self, opcode, buffer)
 	if not self:isUsingOtClient() then return false end
+	buffer = buffer or ""
+	if type(buffer) ~= "string" then
+		buffer = tostring(buffer)
+	end
+	-- NetworkMessage::addString silently refuses strings above 8192 bytes.
+	-- Avoid sending a malformed packet containing only 0x32 + opcode.
+	if #buffer > 8192 then
+		return false
+	end
 
 	local networkMessage<close> = NetworkMessage()
 	networkMessage:addByte(0x32)
 	networkMessage:addByte(opcode)
 	networkMessage:addString(buffer)
 	networkMessage:sendToPlayer(self)
+	return true
+end
+
+function Player.sendFightMode(self)
+	if not self:isUsingOtClient() then return false end
+
+	local msg<close> = NetworkMessage()
+	msg:addByte(0xA7)
+	msg:addByte(self:getFightMode())
+	msg:addByte(self:isChasingEnabled() and 1 or 0)
+	msg:addByte(self:isSecureModeEnabled() and 1 or 0)
+	msg:sendToPlayer(self)
 	return true
 end
 
@@ -198,6 +362,10 @@ function Player.removeTotalMoney(self, amount)
 	return false
 end
 
+function Player.removeMoneyBank(self, amount)
+	return self:removeTotalMoney(amount)
+end
+
 function Player.addLevel(self, amount, round)
 	round = round or false
 	local level, amount = self:getLevel(), amount or 1
@@ -271,8 +439,16 @@ end
 
 function Player.isPromoted(self)
 	local vocation = self:getVocation()
-	local fromVocId = vocation:getDemotion():getId()
-	return vocation:getId() ~= fromVocId
+	if not vocation then
+		return false
+	end
+
+	local demotion = vocation:getDemotion()
+	if not demotion then
+		return false
+	end
+
+	return vocation:getId() ~= demotion:getId()
 end
 
 function Player.setAccountStorageValue(self, key, value)
@@ -305,6 +481,10 @@ end
 
 function Player.hasExhaustion(self, key) return self:getExhaustion(key) > 0 end
 
+function Player.questKV(self, questName)
+	return self:kv():scoped("quests"):scoped(questName)
+end
+
 ---@param type ExperienceRateType
 ---@param value integer
 function Player:addExperienceRate(type, value)
@@ -313,6 +493,19 @@ end
 
 do
 	if not nextUseStaminaTime then nextUseStaminaTime = {} end
+
+	local function useXpBoost(player, seconds)
+		if not player.getXpBoostTime or not player.setXpBoostTime then return end
+
+		local boostTime = player:getXpBoostTime()
+		if boostTime <= 0 then return end
+
+		if player:getStamina() <= 840 then
+			return
+		end
+
+		player:setXpBoostTime(math.max(0, boostTime - seconds))
+	end
 
 	local function useStamina(player)
 		local staminaMinutes = player:getStamina()
@@ -332,9 +525,11 @@ do
 				staminaMinutes = 0
 			end
 			nextUseStaminaTime[playerId] = currentTime + 120
+			useXpBoost(player, 120)
 		else
 			staminaMinutes = staminaMinutes - 1
 			nextUseStaminaTime[playerId] = currentTime + 60
+			useXpBoost(player, 60)
 		end
 		player:setStamina(math.floor(staminaMinutes))
 	end
@@ -348,6 +543,8 @@ do
 		if staminaMinutes > 2400 and self:isPremium() then
 			self:setExperienceRate(ExperienceRateType.STAMINA, 150)
 		elseif staminaMinutes <= 840 then
+			self:setExperienceRate(ExperienceRateType.STAMINA, 50)
+		else
 			self:setExperienceRate(ExperienceRateType.STAMINA, 100)
 		end
 		return true
@@ -423,6 +620,4 @@ do
 		end
 		return guild:getBankBalance()
 	end
-	
-
 end

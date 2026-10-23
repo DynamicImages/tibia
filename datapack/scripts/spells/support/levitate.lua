@@ -1,5 +1,3 @@
--- gerado por Spell Converter
--- script original
 local function levitate(creature, parameter)
 	local fromPosition = creature:getPosition()
 	parameter = parameter:trim():lower()
@@ -59,5 +57,5 @@ spell:groupCooldown(2 * 1000)
 spell:needLearn(false)
 spell:isAggressive(false)
 spell:hasParams(true)
-spell:vocation("sorcerer", "master sorcerer", "druid", "elder druid", "paladin", "royal paladin", "knight", "elite knight")
+spell:vocation("druid", "elder druid", "paladin", "royal paladin", "sorcerer", "master sorcerer", "knight", "elite knight", "monk", "exalted monk")
 spell:register()

@@ -4,8 +4,7 @@
 	<look type="22" corpse="5962"/>
 	<parameters>
 		<parameter key="module_shop" value="1" />
-		<parameter key="shop_buyable" 
-		value="
+		<parameter key="shop_buyable" value="
 		nail,8309,30;
 		bat wing,5894,200;
 		beholder eye,5898,200;

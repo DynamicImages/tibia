@@ -1,0 +1,45 @@
+-- Annihilator reward chests (real 8.6 map, uniqueids 4015-4018)
+-- One reward per player ever, gated by PlayerStorageKeys.annihilatorReward (30015).
+-- Chest order west -> east: demon armor, magic sword, stonecutter axe, present.
+
+local rewards = {
+	[4015] = { id = 3388 }, -- demon armor
+	[4016] = { id = 3288 }, -- magic sword
+	[4017] = { id = 3319 }, -- stonecutter axe
+	[4018] = { id = 906, extra = 3213 }, -- present (+ annihilation bear)
+}
+
+local action = Action()
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	local reward = rewards[item:getUniqueId()]
+	if not reward then
+		return false
+	end
+
+	if player:getStorageValue(PlayerStorageKeys.annihilatorReward) ~= -1 then
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "It is empty.")
+		return true
+	end
+
+	local itemType = ItemType(reward.id)
+	if itemType:getId() == 0 then
+		return false
+	end
+
+	if player:getFreeCapacity() < itemType:getWeight() then
+		player:sendCancelMessage(RETURNVALUE_NOTENOUGHCAPACITY)
+		return true
+	end
+
+	player:addItem(reward.id, 1)
+	if reward.extra then
+		player:addItem(reward.extra, 1)
+	end
+	player:setStorageValue(PlayerStorageKeys.annihilatorReward, 1)
+	player:addAchievement("Annihilator")
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have found a " .. itemType:getName() .. ".")
+	return true
+end
+
+action:uid(4015, 4016, 4017, 4018)
+action:register()

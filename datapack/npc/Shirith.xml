@@ -1,5 +1,10 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <npc name="Shirith" script="Shirith.lua" walkinterval="2000" floorchange="0">
 	<health now="100" max="100" />
-	<look type="159" head="59" body="39" legs="58" feet="76" />
+	<look type="144" head="59" body="97" legs="58" feet="76" />
+	<spawn x="32646" y="31655" z="9" />
+	<parameters>
+		<parameter key="message_greet" value="Ashari |PLAYERNAME|." />
+		<parameter key="message_farewell" value="Asha Thrazi." />
+	<parameter key="shop_sellable" value="" /><parameter key="module_shop" value="1" /></parameters>
 </npc>

@@ -80,79 +80,50 @@ function Player:onTradeCompleted(target, item, targetItem, isSuccess)
 	if hasEvent.onTradeCompleted then Event.onTradeCompleted(self, target, item, targetItem, isSuccess) end
 end
 
-function Player:onGainExperience(source, exp, rawExp)
-	return hasEvent.onGainExperience and math.floor(Event.onGainExperience(self, source, exp, rawExp)) or exp
+function Player:onGainExperience(source, exp, rawExp, sendText)
+	if not hasEvent.onGainExperience then
+		return exp
+	end
+
+	local result = Event.onGainExperience(self, source, exp, rawExp, sendText)
+	if type(result) ~= "number" then
+		return exp
+	end
+
+	if ResetBonusConfig then
+		local vocation = self:getVocation()
+		local vocId = vocation and vocation:getId() or 0
+		local resetXpBonus = ResetBonusConfig.getTotalBonus("experience", self:getResetCount(), vocId)
+		if resetXpBonus > 0 then
+			result = result * (1 + resetXpBonus / 100)
+		end
+	end
+
+	if ResetStages then
+		result = result * ResetStages.getMultiplier(self:getResetCount())
+	end
+
+	return math.floor(result)
 end
 
 function Player:onLoseExperience(exp)
 	return hasEvent.onLoseExperience and Event.onLoseExperience(self, exp) or exp
 end
 
-function getMagicLevelStage(a)
-	local b = 1
-	if a >= 0 and a <= 20 then
-		b = 50
-		elseif a >= 21 and a <= 35 then
-		b = 15
-		elseif a >= 36 and a <= 50 then
-		b = 10
-		elseif a >= 51 and a <= 60 then
-		b = 7
-		elseif a >= 61 and a <= 70 then
-		b = 3
-		elseif a >= 71 and a <= 80 then
-		b = 2
-		elseif a >= 81 and a <= 90 then
-		b = 1
-		elseif a >= 91 and a <= 100 then
-		b = 1
-	elseif a >= 101 then
-	b = 1
+function Player:onGainSkillTries(skill, tries, artificial)
+	if artificial then
+		return hasEvent.onGainSkillTries and Event.onGainSkillTries(self, skill, tries, artificial) or
+			tries
 	end
-	
-    return b
-end
-	
-function getSkillStage(a)
-	local b = 1
-	if a >= 0 and a <= 20 then
-	b = 50
-	elseif a >= 21 and a <= 40 then
-	b = 25
-	elseif a >= 41 and a <= 60 then
-	b = 15
-	elseif a >= 61 and a <= 70 then
-	b = 10
-	elseif a >= 71 and a <= 80 then
-	b = 7
-	elseif a >= 81 and a <= 90 then
-	b = 5
-	elseif a >= 91 and a <= 100 then
-	b = 2
-	elseif a >= 101 and a <= 120 then
-	b = 1
-	elseif a >= 121 then
-	b = 1
-	end
-	
-	return b
-end
-	
-function Player:onGainSkillTries(skill, tries)
-	if not tries then
-		local tries = 1
-	end
-	
-	if APPLY_SKILL_MULTIPLIER == false then
-		return tries
-	end
-	
+
 	if skill == SKILL_MAGLEVEL then
-		return tries * getMagicLevelStage(self:getMagicLevel(skill))
+		tries = tries * Game.getMagicLevelStage(self:getMagicLevel())
+		return hasEvent.onGainSkillTries and math.floor(Event.onGainSkillTries(self, skill, tries, artificial)) or
+			tries
 	end
-	
-	return tries * getSkillStage(self:getSkillLevel(skill))
-	
+	tries = math.floor(tries * Game.getSkillStage(self:getSkillLevel(skill)))
+	return hasEvent.onGainSkillTries and math.floor(Event.onGainSkillTries(self, skill, tries, artificial)) or
+		tries
 end
 
 function Player:onNetworkMessage(recvByte, msg)
@@ -166,8 +137,8 @@ function Player:onNetworkMessage(recvByte, msg)
 	handler(self, msg)
 end
 
-function Player:onUpdateStorage(key, value, oldValue, isLogin)
-	if hasEvent.onUpdateStorage then Event.onUpdateStorage(self, key, value, oldValue, isLogin) end
+function Player:onUpdateStorage(key, value, oldValue)
+	if hasEvent.onUpdateStorage then Event.onUpdateStorage(self, key, value, oldValue) end
 end
 
 function Player:onUpdateInventory(item, slot, equip)
@@ -184,8 +155,21 @@ function Player:onSpellCheck(spell)
 end
 
 function Player:onStepTile(fromPosition, toPosition)
+    addEvent(function(playerId)
+        local player = Player(playerId)
+        if player and CustomMarket and CustomMarket.checkAccess then
+            CustomMarket.checkAccess(player)
+        end
+    end, 0, self:getId())
+
     if hasEvent.onStepTile then
         return Event.onStepTile(self, fromPosition, toPosition)
     end
     return true
+end
+
+function Player:onFightModeChanged(stance, chase, secure)
+	if hasEvent.onFightModeChanged then
+		Event.onFightModeChanged(self, stance, chase, secure)
+	end
 end

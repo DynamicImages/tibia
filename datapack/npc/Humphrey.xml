@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <npc name="Humphrey" script="Humphrey.lua" walkinterval="2000" floorchange="0">
 	<health now="100" max="100" />
-	<look type="133" head="0" body="115" legs="102" feet="95" addons="0" />
+	<look type="133" head="0" body="96" legs="101" feet="76" />
+	<spawn x="32359" y="31683" z="6" />
+	<parameters>
+		<parameter key="message_greet" value="Welcome, child of nature." />
+		<parameter key="message_farewell" value="Remember: If you are heavily wounded or poisoned, I will heal you." />
+	</parameters>
 </npc>

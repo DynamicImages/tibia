@@ -1,5 +1,3 @@
--- gerado por Spell Converter
--- script original
 local spell = Spell("instant")
 function spell.onCastSpell(creature, variant)
 	if creature:getSkull() == SKULL_BLACK then
@@ -39,7 +37,7 @@ function spell.onCastSpell(creature, variant)
 	end
 
 	local position = creature:getPosition()
-	local summon = Game.createMonster(monsterName, position, true)
+	local summon = Game.createMonster(monsterName, position, true, false, CONST_ME_TELEPORT, creature:getInstanceId())
 	if not summon then
 		creature:sendCancelMessage(RETURNVALUE_NOTENOUGHROOM)
 		position:sendMagicEffect(CONST_ME_POFF)

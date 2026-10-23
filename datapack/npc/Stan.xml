@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <npc name="Stan" script="Stan.lua" walkinterval="2000" floorchange="0">
 	<health now="100" max="100" />
 	<look type="12" head="94" body="128" legs="81" feet="128" addons="0" />
@@ -9,5 +9,5 @@
 
 		<parameter key="module_shop" value="1" />
 		<parameter key="shop_buyable" value="bag,7737,500;bag,7739,1500;bag,9076,1000;party hat,6578,600;" />
-	</parameters>
+	<parameter key="shop_sellable" value="Party Hat,6578,600" /></parameters>
 </npc>

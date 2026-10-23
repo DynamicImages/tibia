@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <npc name="Rose" script="Rose.lua" walkinterval="2000" floorchange="0">
 	<health now="100" max="100" />
 	<look type="136" head="79" body="77" legs="112" feet="116" addons="0" />
@@ -14,5 +14,5 @@
 		<parameter key="keyword_reply1" value="Here you may buy some of the most beautiful flowers." />
 		<parameter key="module_shop" value="1" />
 		<parameter key="shop_buyable" value="exotic flowers,2107,300;indoor plant kit,3937,8;god flowers,2100,5;flower bowl,2102,6;honey flower,2103,5;potted flower,2104,5;" />
-	</parameters>
+	<parameter key="shop_sellable" value="Hydra Tongue,7250,100;Indoor Plant,2101,8" /></parameters>
 </npc>

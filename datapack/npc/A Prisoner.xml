@@ -1,5 +1,10 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <npc name="A Prisoner" script="A Prisoner.lua" walkinterval="2000" floorchange="0">
 	<health now="100" max="100" />
-	<look type="130" head="81" body="21" legs="54" feet="94" addons="0" />
+	<look type="130" head="81" body="40" legs="55" feet="94" />
+	<spawn x="32393" y="32137" z="13" />
+	<parameters>
+		<parameter key="message_greet" value="Huh? What? I can see! Wow! A non-mino. Did they capture you as well?" />
+		<parameter key="message_farewell" value="Good bye! Don't forget about the secrets of mathemagics." />
+	<parameter key="shop_sellable" value="Blank Rune,2260,10" /><parameter key="module_shop" value="1" /></parameters>
 </npc>

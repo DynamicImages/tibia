@@ -1,5 +1,10 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <npc name="Ormuhn" script="Ormuhn.lua" walkinterval="2000" floorchange="0">
 	<health now="100" max="100" />
-	<look type="18" />
+	<look type="18" head="0" body="0" legs="0" feet="0" />
+	<spawn x="33160" y="32810" z="5" />
+	<parameters>
+		<parameter key="message_greet" value="Be mourned pilgrim in flesh." />
+		<parameter key="message_farewell" value="May enlightenment be your path." />
+	<parameter key="module_keywords" value="1" /><parameter key="keywords" value="spells" /><parameter key="keyword_reply1" value="I can teach you, antidote, berserk, challenge,  find person, great light, haste, levitate, light, light healing and magic rope." /></parameters>
 </npc>

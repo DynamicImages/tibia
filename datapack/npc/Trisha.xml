@@ -1,5 +1,10 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <npc name="Trisha" script="Trisha.lua" walkinterval="2000" floorchange="0">
 	<health now="100" max="100" />
-	<look type="142" head="94" body="67" legs="38" feet="95" addons="1" />
+	<look type="139" head="94" body="67" legs="38" feet="95" />
+	<spawn x="32348" y="31748" z="7" />
+	<parameters>
+		<parameter key="message_greet" value="Welcome back, knight |PLAYERNAME|!" />
+		<parameter key="message_farewell" value="Be careful on your journeys." />
+	<parameter key="module_keywords" value="1" /><parameter key="keywords" value="spells" /><parameter key="keyword_reply1" value="I can teach you, antidote, find person, great light, light and light healing." /></parameters>
 </npc>

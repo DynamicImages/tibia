@@ -1,8 +1,8 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <npc name="Melfar" script="Melfar.lua" walkinterval="2000" floorchange="0">
 	<health now="100" max="100" />
 	<look type="69" />
 	<parameters>
 		<parameter key="message_greet" value="Just great, another disturbance. Just what I need. " />
-	</parameters>
+	<parameter key="shop_buyable" value="Flask with Beaver Bait,11100,100" /><parameter key="shop_sellable" value="Broken Crossbow,12407,30;Minotaur Horn,12428,75;Piece of Archer Armor,12439,20;Piece of Warrior Armor,12438,50;Purple Robe,12429,110" /></parameters>
 </npc>

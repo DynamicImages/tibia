@@ -1,11 +1,7 @@
 local serverstartup = GlobalEvent("serverstartup")
 function serverstartup.onStartup()
-	logInfo("Loading map attributes")
-	logInfo(
-		"Loaded " .. Game.getNpcCount() .. " npcs and spawned " .. Game.getMonsterCount() ..
-			" monsters")
-	logInfo("Loaded " .. #Game.getTowns() .. " towns with " .. #Game.getHouses() ..
-		        " houses in total")
+	logInfo(">> Loading map attributes")
+
 	-- Sign table
 	-- loadLuaMapSign(SignTable)
 	-- logInfo("Loaded " .. (#SignTable) .. " signs in the map")
@@ -61,12 +57,12 @@ function serverstartup.onStartup()
 	-- -- Update old quest storage keys
 	-- updateKeysStorage(QuestKeysUpdate)
 
-	logInfo("Loaded all actions in the map")
-	logInfo("Loaded all uniques in the map")
+	logInfo(">> Loaded all actions in the map")
+	logInfo(">> Loaded all uniques in the map")
 
 	-- load map trainers
 	--Game.loadMap("data/world/trainers/trainers-custom.otbm")
-	logInfo("Loaded map trainers")
+	logInfo(">> Loaded map trainers")
 
 	-- for i = 1, #startupGlobalStorages do
 	-- 	Game.setStorageValue(startupGlobalStorages[i], 0)
@@ -132,7 +128,7 @@ function serverstartup.onStartup()
 	if configManager.getBoolean(configKeys.CHECK_DUPLICATE_STORAGE_KEYS) then
 		local variableNames = {"AccountStorageKeys", "PlayerStorageKeys", "GlobalStorageKeys", "actionIds", "uniqueIds"}
 		for _, variableName in ipairs(variableNames) do
-			local duplicates = checkDuplicateStorageKeys(variableName)
+			local duplicates = Game.checkDuplicateStorageKeys(variableName)
 			if duplicates then
 				local message = "Duplicate keys found: " .. table.concat(duplicates, ", ")
 				print(">> Checking " .. variableName .. ": " .. message)

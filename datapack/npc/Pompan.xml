@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <npc name="Pompan" script="Pompan.lua" walkinterval="2000" floorchange="0">
 	<health now="100" max="100" />
 	<look type="132" head="78" body="13" legs="32" feet="108" addons="0" />
-</npc>
+<parameters><parameter key="shop_buyable" value="Backpack,1988,20;Blue Quiver,38504,400;Bow,2456,400;Candlestick,2047,2;Closed Trap,2578,280;Crossbow,2455,500;Crowbar,2416,260;Crystalline Arrow,18304,20;Dragon Backpack,11243,200;Dragon Tapestry,11264,80;Drill Bolt,18436,12;Earth Arrow,7850,5;Envenomed Arrow,18437,12;Expedition Backpack,11241,100;Expedition Bag,11242,50;Fishing Rod,2580,150;Flaming Arrow,7840,5;Flash Arrow,7838,5;Minotaur Backpack,11244,200;Onyx Arrow,7365,7;Prismatic Bolt,18435,20;Red Quiver,38505,400;Royal Spear,7378,15;Scythe,2550,50;Shiver Arrow,7839,5;Spear,2389,9;Tarsal Arrow,15648,6;Throwing Star,2399,42;Vortex Bolt,15649,6;Watch,2036,20;Worm,3976,1;Arrow,3447,3;Basket,2855,6;Bolt,3446,4;Firestorm Arrow,53169,75;Froststorm Arrow,53171,75;Piercing Bolt,7363,5;Power Bolt,3450,7;Quiver,35562,400;Shatterstorm Arrow,53168,45;Sniper Arrow,7364,5;Terrastorm Arrow,53170,75;Thunderstorm Arrow,53172,75" /><parameter key="shop_sellable" value="Bow,2456,100;Closed Trap,2578,75;Corrupted Flag,11326,700;Crossbow,2455,120;Crowbar,2416,50;Fishing Rod,2580,40;High Guard Flag,11332,550;Legionnaire Flags,11334,500;Mirror,2560,10;Scythe,2550,10;Spear,2389,3;Watch,2036,6;Zaogun Flag,11330,600;Sickle,3293,3" /></parameters></npc>

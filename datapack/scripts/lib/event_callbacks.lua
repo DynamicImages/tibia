@@ -61,9 +61,13 @@ ec.onLoseExperience = {[2] = 1}
 ec.onGainSkillTries = {[3] = 1}
 ec.onUpdateInventory = {}
 ec.onRotateItem = {}
+ec.onFightModeChanged = {}
 -- Monster
 ec.onDropLoot = {}
 ec.onSpawn = {}
+-- Item
+ec.onImbue = {}
+ec.onRemoveImbue = {}
 
 local EventMeta = {
 	__newindex = function(self, key, callback)

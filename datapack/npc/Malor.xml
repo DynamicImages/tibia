@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <npc name="Malor" script="Malor.lua" walkinterval="2000" floorchange="0">
 	<health now="100" max="100" />
-	<look type="103" />
+	<look type="51" head="0" body="0" legs="0" feet="0" />
+	<spawn x="33044" y="32621" z="1" />
+	<parameters>
+		<parameter key="message_greet" value="Greetings, human |PLAYERNAME|. My patience with your kind is limited, so speak quickly and choose your words well." />
+		<parameter key="message_farewell" value="Farewell, human. When I have taken my rightful place I shall remember those who served me well. Even if they are only humans." />
+	</parameters>
 </npc>

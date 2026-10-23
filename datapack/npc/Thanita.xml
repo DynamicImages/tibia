@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <npc name="Thanita" script="Thanita.lua" walkinterval="2000" floorchange="0">
 	<health now="100" max="100" />
 	<look type="139" head="77" body="71" legs="82" feet="71" addons="0" />
-</npc>
+<parameters><parameter key="message_greet" value="How could you sneak up on me like this? I thought you were one of THEM! Well, since you are not, what brings you to this wilderness?" /><parameter key="message_placedinqueue" value="Please wait." /><parameter key="message_walkaway" value="Take good care of yourself traveler!" /><parameter key="message_farewell" value="Take good care of yourself traveler. Would be a shame to lose such a courageous wanderer to those green monsters." /><parameter key="message_idletimeout" value="Take good care of yourself traveler. Would be a shame to lose such a courageous wanderer to those green monsters." /></parameters></npc>

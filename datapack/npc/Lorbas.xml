@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <npc name="Lorbas" script="Lorbas.lua" walkinterval="1000" floorchange="0">
 	<health now="100" max="100" />
 	<look type="57" head="0" body="0" legs="0" feet="0" addons="0" />
@@ -17,5 +17,5 @@
 		<parameter key="keyword_reply8" value="I know nothing about that topic. If you would excuse me, I have things to attend." />
 		<parameter key="keyword_reply9" value="I am not worthy to speak about the gods." />
 		<parameter key="keyword_reply10" value="My name is Lorbas." />
-	</parameters>
+	<parameter key="message_greet" value="Be greeted, dear traveller." /><parameter key="message_placedinqueue" value="Please wait a moment, |PLAYERNAME|." /><parameter key="message_walkaway" value="Accept my sincere good wishes." /><parameter key="message_idletimeout" value="Accept my sincere good wishes." /></parameters>
 </npc>

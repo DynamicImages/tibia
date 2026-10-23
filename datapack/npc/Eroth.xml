@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <npc name="Eroth" script="Eroth.lua" walkinterval="2000" floorchange="0">
 	<health now="100" max="100" />
-	<look type="63" />
+	<look type="63" head="0" body="0" legs="0" feet="0" />
+	<spawn x="32661" y="31685" z="6" />
+	<parameters>
+		<parameter key="message_greet" value="I greet thee, outsider." />
+		<parameter key="message_farewell" value="Asha Thrazi." />
+	</parameters>
 </npc>

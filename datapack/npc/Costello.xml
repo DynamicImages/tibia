@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <npc name="Costello" script="Costello.lua" walkinterval="2000" floorchange="0">
 	<health now="100" max="100" />
-	<look type="57" />
+	<look type="57" head="0" body="0" legs="0" feet="0" />
+	<spawn x="32180" y="31936" z="7" />
+	<parameters>
+		<parameter key="message_greet" value="WHAT? You have to be that trespasser my brothers told me about! Entering the restricted area is a horrible crime!" />
+		<parameter key="message_farewell" value="Remember: If you are heavily wounded or poisoned, I will heal you." />
+	</parameters>
 </npc>

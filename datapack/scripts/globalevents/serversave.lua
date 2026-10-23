@@ -3,6 +3,10 @@ local config = {
 }
 
 local function ServerSave()
+    if CustomMarket and CustomMarket.updateStatistics then
+        CustomMarket.updateStatistics()
+    end
+
     if configManager.getBoolean(configKeys.SERVER_SAVE_SHUTDOWN) then
         Game.setGameState(GAME_STATE_SHUTDOWN)
     else
@@ -23,29 +27,51 @@ local function ServerSave()
     end
 end
 
-local function ServerSaveWarning(time)
-    local remainingTime = tonumber(time) - 60000
-
-    if configManager.getBoolean(configKeys.SERVER_SAVE_NOTIFY_MESSAGE) then
-        Game.broadcastMessage("Server is saving game in " .. (remainingTime / 60000) .. " minute(s). Please logout.", MESSAGE_STATUS_WARNING)
-    end
-
-    if remainingTime > 60000 then
-        addEvent(ServerSaveWarning, 60000, remainingTime)
+local function ServerSaveWarning(remainingTime)
+    local nextWarning = remainingTime - 60000
+    
+    if nextWarning > 0 and configManager.getBoolean(configKeys.SERVER_SAVE_NOTIFY_MESSAGE) then
+        local minutes = math.floor(nextWarning / 60000)
+        local message = string.format(
+            "Server is %s in %d minute(s). Please logout.",
+            configManager.getBoolean(configKeys.SERVER_SAVE_SHUTDOWN) and "shutting down" or "saving game",
+            minutes
+        )
+        Game.broadcastMessage(message, MESSAGE_STATUS_WARNING)
+        
+        if nextWarning > 60000 then
+            addEvent(ServerSaveWarning, 60000, nextWarning)
+        else
+            addEvent(ServerSave, 60000)
+        end
     else
-        addEvent(ServerSave, 60000)
+        addEvent(ServerSave, nextWarning > 0 and nextWarning or 1000)
     end
 end
 
 local serverSave = GlobalEvent("ServerSave")
-function serverSave.onTime(interval)
-    local remainingTime = configManager.getNumber(configKeys.SERVER_SAVE_NOTIFY_DURATION) * 60000
-    if configManager.getBoolean(configKeys.SERVER_SAVE_NOTIFY_MESSAGE) then
-        Game.broadcastMessage("Server is saving game in " .. (remainingTime / 60000) .. " minute(s). Please logout.", MESSAGE_STATUS_WARNING)
-    end
 
-    addEvent(ServerSaveWarning, 60000, remainingTime)
+function serverSave.onTime(interval)
+    local notifyDuration = configManager.getNumber(configKeys.SERVER_SAVE_NOTIFY_DURATION)
+    local remainingTime = notifyDuration * 60000
+    
+    if configManager.getBoolean(configKeys.SERVER_SAVE_NOTIFY_MESSAGE) then
+        local message = string.format(
+            "Server is %s in %d minute(s). Please logout.",
+            configManager.getBoolean(configKeys.SERVER_SAVE_SHUTDOWN) and "shutting down" or "saving game",
+            notifyDuration
+        )
+        Game.broadcastMessage(message, MESSAGE_STATUS_WARNING)
+    end
+    
+    if remainingTime > 60000 then
+        addEvent(ServerSaveWarning, 60000, remainingTime)
+    else
+        addEvent(ServerSave, remainingTime)
+    end
+    
     return not configManager.getBoolean(configKeys.SERVER_SAVE_SHUTDOWN)
 end
+
 serverSave:time(config.time)
 serverSave:register()

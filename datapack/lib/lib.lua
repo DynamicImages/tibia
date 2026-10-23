@@ -1,9 +1,19 @@
+DATA_DIRECTORY = "data"
+CORE_DIRECTORY = DATA_DIRECTORY
+
 -- Core API functions implemented in Lua
-dofile('data/lib/core/core.lua')
+dofile(CORE_DIRECTORY .. '/lib/core/core.lua')
 
 -- Compatibility library for our old Lua API
-dofile('data/lib/compat/compat.lua')
+dofile(CORE_DIRECTORY .. '/lib/compat/compat.lua')
 
 -- Debugging helper function for Lua developers
-dofile('data/lib/debugging/dump.lua')
-dofile('data/lib/debugging/lua_version.lua')
+dofile(CORE_DIRECTORY .. '/lib/debugging/dump.lua')
+
+dofile(CORE_DIRECTORY .. '/lib/functions/load.lua')
+
+local startupFile = io.open("data/startup/startup.lua", "r")
+if startupFile ~= nil then
+	dofile("data/startup/startup.lua")
+	io.close(startupFile)
+end

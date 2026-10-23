@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <npc name="Ezean" script="Ezean.lua" walkinterval="0" floorchange="0">
 
 <health now="100" max="100" />
@@ -19,5 +19,5 @@
       		<parameter key="message_farewell" value="It was a pleasure to help you, |PLAYERNAME|." />
 		<parameter key="message_walkaway" value="Good bye." />
 		<parameter key="message_sendtrade" value="Here. Don't forget that you need to buy a label too if you want to send a parcel. Always write the name of the {receiver} in the first line and the name of the {city} in the second line." />
- 	</parameters>
+ 	<parameter key="shop_sellable" value="Label,2599,1" /></parameters>
 </npc>

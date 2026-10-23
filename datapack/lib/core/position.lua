@@ -1,11 +1,21 @@
 local mt = rawgetmetatable("Position")
 
+local function mergeInstanceId(lhs, rhs)
+	if lhs.instanceId and lhs.instanceId ~= 0 then
+		return lhs.instanceId
+	end
+	if rhs.instanceId and rhs.instanceId ~= 0 then
+		return rhs.instanceId
+	end
+	return 0
+end
+
 ---@param lhs Position
 ---@param rhs Position
 function mt.__add(lhs, rhs)
 	local stackpos = lhs.stackpos or rhs.stackpos
 	return Position(lhs.x + (rhs.x or 0), lhs.y + (rhs.y or 0), lhs.z + (rhs.z or 0),
-	                stackpos)
+	                stackpos, mergeInstanceId(lhs, rhs))
 end
 
 ---@param lhs Position
@@ -13,7 +23,7 @@ end
 function mt.__sub(lhs, rhs)
 	local stackpos = lhs.stackpos or rhs.stackpos
 	return Position(lhs.x - (rhs.x or 0), lhs.y - (rhs.y or 0), lhs.z - (rhs.z or 0),
-	                stackpos)
+	                stackpos, mergeInstanceId(lhs, rhs))
 end
 
 ---@param lhs Position
@@ -74,10 +84,14 @@ do
 		local defaultPosition = self + Position.directionOffset[DIRECTION_SOUTH]
 		local toTile = Tile(defaultPosition)
 		if not toTile or not toTile:isWalkable() then
+			local currentDirection
 			for direction = DIRECTION_NORTH, DIRECTION_NORTHEAST do
-				if direction == DIRECTION_SOUTH then direction = DIRECTION_WEST end
+				currentDirection = direction
+				if currentDirection == DIRECTION_SOUTH then
+					currentDirection = DIRECTION_WEST
+				end
 
-				local position = self + Position.directionOffset[direction]
+				local position = self + Position.directionOffset[currentDirection]
 				toTile = Tile(position)
 				if toTile and toTile:isWalkable() then
 					swap(self, position)
@@ -115,6 +129,14 @@ function Position:notifySummonAppear(summon)
 	local spectators = Game.getSpectators(self)
 	for _, spectator in ipairs(spectators) do
 		local monster = spectator:getMonster()
-		if monster and monster ~= summon then monster:addTarget(summon) end
+		if monster and monster ~= summon and monster:canSeeCreature(summon) then monster:addTarget(summon) end
 	end
+end
+
+function Position.getDistanceBetween(firstPosition, secondPosition)
+	local xDif = math.abs(firstPosition.x - secondPosition.x)
+	local yDif = math.abs(firstPosition.y - secondPosition.y)
+	local posDif = math.max(xDif, yDif)
+	if firstPosition.z ~= secondPosition.z then posDif = posDif + 15 end
+	return posDif
 end

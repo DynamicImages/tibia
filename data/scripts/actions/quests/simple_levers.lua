@@ -12,12 +12,17 @@ local levers = {
         effect = CONST_ME_HITAREA
     },
     [2008] = {  -- MoLS Lever
-        id = 385,  -- Hole
+        id = 385,  -- Hole (cid on this map; the sid original used 383)
         pos = {
             {x=32483, y=31633, z=9, stackpos=1}
         },
-        effect = CONST_ME_HITAREA,
-        action = "transform"
+        effect = CONST_ME_HITAREA
+        -- No action="transform": the sid transform pair for the hole
+        -- (383 <-> 9024) is meaningless in this map's id space (383 is a
+        -- stone wall here, 9024 is a dead gozzler), so transformId has no
+        -- [385] entry and the transform branch called transform(nil).
+        -- Remove/create semantics instead: the lever opens the hole when
+        -- the tile is covered and covers it (removes the hole) when open.
     },
     [4249] = { -- First Floor, Lever A - Draconia
         id = 1281,  -- Framework wall
@@ -117,7 +122,9 @@ local function leverUse(questId, player, item, fromPosition, target, toPosition,
     end
 
     local itemExists = Tile(target.pos[1]):getItemById(target.id)
-    local isTransform = target.action ~= nil
+    -- Defensive: a transform entry whose id has no pair in transformId
+    -- must never reach transform(nil) -- fall back to remove/create.
+    local isTransform = target.action ~= nil and transformId[target.id] ~= nil
 
     if itemExists then
         for _, coord in pairs(target.pos) do
@@ -138,7 +145,9 @@ local function leverUse(questId, player, item, fromPosition, target, toPosition,
         for _, coord in pairs(target.pos) do
             if isTransform then
                 local targetItem = Tile(coord):getItemById(transformId[target.id])
-                targetItem:transform(target.id)
+                if targetItem then
+                    targetItem:transform(target.id)
+                end
             else
                 local newItem = Game.createItem(target.id, 1, coord)
                 if target.destination ~= nil then
@@ -148,7 +157,9 @@ local function leverUse(questId, player, item, fromPosition, target, toPosition,
         end
     end
 
-    item:transform(transformId[item:getId()])
+    if transformId[item:getId()] then
+        item:transform(transformId[item:getId()])
+    end
     return true
 end
 

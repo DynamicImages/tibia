@@ -16003,6 +16003,9 @@
   <spawn centerx="32794" centery="31068" centerz="7" radius="2">
     <monster name="Nightmare Scion" x="0" y="1" z="7" spawntime="60"/>
   </spawn>
+  <spawn centerx="32890" centery="31087" centerz="7" radius="1">
+    <npc name="Lucius" x="0" y="0" z="7" spawntime="60"/>
+  </spawn>
   <spawn centerx="32889" centery="31068" centerz="7" radius="2">
     <monster name="Blue Butterfly" x="-1" y="0" z="7" spawntime="60"/>
   </spawn>

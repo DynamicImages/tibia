@@ -123,8 +123,6 @@ addTravelKeyword("femor hills", "", 60, Position(32536, 31837, 4))
 keywordHandler:addAliasKeyword({ "hills" })
 addTravelKeyword("kazordoon", "", 80, Position(32588, 31941, 0))
 keywordHandler:addAliasKeyword({ "kazor" })
-addTravelKeyword("issavi", "", 100, Position(33957, 31515, 0))
-addTravelKeyword("marapur", "Marapur", 70, Position(33805, 32767, 2))
 
 -- The classic's topic exchanges (flying-carpet joke, airmail explainer,
 -- conversational parcel sale), as keyword nodes. Parcel: 15 gold, items
@@ -156,7 +154,7 @@ parcelKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandle
 npcHandler:setMessage(MESSAGE_GREET, "Daraman's blessings, traveller |PLAYERNAME|.")
 keywordHandler:addKeyword({ "fly" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "I can fly you to {Edron}, {Issavi}, {Svargrond}, {Kazordoon}, {Femor Hills} or to {Marapur} if you like. Where do you want to go?",
+	text = "I can fly you to {Edron}, {Svargrond}, {Kazordoon} or {Femor Hills} if you like. Where do you want to go?",
 })
 
 -- Classic airmail dialogue, ported from data/npc/scripts/Chemar.lua (the
@@ -176,12 +174,12 @@ keywordHandler:addKeyword({ "carlin" }, StdModule.say, { npcHandler = npcHandler
 keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "Our carpetpilots bring in too many news to recall them all." })
 keywordHandler:addKeyword({ "rumour" }, StdModule.say, { npcHandler = npcHandler, text = "Our carpetpilots bring in too many news to recall them all." })
 keywordHandler:addKeyword({ "rumor" }, StdModule.say, { npcHandler = npcHandler, text = "Our carpetpilots bring in too many news to recall them all." })
-keywordHandler:addKeyword({ "passage" }, StdModule.say, { npcHandler = npcHandler, text = "I can fly you to {Edron}, {Issavi}, {Svargrond}, {Kazordoon}, {Femor Hills} or to {Marapur} if you like. Where do you want to go?" })
-keywordHandler:addKeyword({ "go" }, StdModule.say, { npcHandler = npcHandler, text = "I can fly you to {Edron}, {Issavi}, {Svargrond}, {Kazordoon}, {Femor Hills} or to {Marapur} if you like. Where do you want to go?" })
-keywordHandler:addKeyword({ "transport" }, StdModule.say, { npcHandler = npcHandler, text = "I can fly you to {Edron}, {Issavi}, {Svargrond}, {Kazordoon}, {Femor Hills} or to {Marapur} if you like. Where do you want to go?" })
-keywordHandler:addKeyword({ "ride" }, StdModule.say, { npcHandler = npcHandler, text = "I can fly you to {Edron}, {Issavi}, {Svargrond}, {Kazordoon}, {Femor Hills} or to {Marapur} if you like. Where do you want to go?" })
-keywordHandler:addKeyword({ "trip" }, StdModule.say, { npcHandler = npcHandler, text = "I can fly you to {Edron}, {Issavi}, {Svargrond}, {Kazordoon}, {Femor Hills} or to {Marapur} if you like. Where do you want to go?" })
-keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "I can fly you to {Edron}, {Issavi}, {Svargrond}, {Kazordoon}, {Femor Hills} or to {Marapur} if you like. Where do you want to go?" })
+keywordHandler:addKeyword({ "passage" }, StdModule.say, { npcHandler = npcHandler, text = "I can fly you to {Edron}, {Svargrond}, {Kazordoon} or {Femor Hills} if you like. Where do you want to go?" })
+keywordHandler:addKeyword({ "go" }, StdModule.say, { npcHandler = npcHandler, text = "I can fly you to {Edron}, {Svargrond}, {Kazordoon} or {Femor Hills} if you like. Where do you want to go?" })
+keywordHandler:addKeyword({ "transport" }, StdModule.say, { npcHandler = npcHandler, text = "I can fly you to {Edron}, {Svargrond}, {Kazordoon} or {Femor Hills} if you like. Where do you want to go?" })
+keywordHandler:addKeyword({ "ride" }, StdModule.say, { npcHandler = npcHandler, text = "I can fly you to {Edron}, {Svargrond}, {Kazordoon} or {Femor Hills} if you like. Where do you want to go?" })
+keywordHandler:addKeyword({ "trip" }, StdModule.say, { npcHandler = npcHandler, text = "I can fly you to {Edron}, {Svargrond}, {Kazordoon} or {Femor Hills} if you like. Where do you want to go?" })
+keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "I can fly you to {Edron}, {Svargrond}, {Kazordoon} or {Femor Hills} if you like. Where do you want to go?" })
 keywordHandler:addKeyword({ "femur" }, StdModule.say, { npcHandler = npcHandler, text = "Are you sure that you are not talking about the FEMOR Hills?" })
 keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It's |TIME|, precisely." })
 

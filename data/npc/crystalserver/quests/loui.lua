@@ -89,7 +89,7 @@ keywordHandler:addKeyword({ "norma" }, StdModule.say, { npcHandler = npcHandler,
 keywordHandler:addKeyword({ "loui" }, StdModule.say, { npcHandler = npcHandler, text = "Waaaah! Don't shock me like that!" })
 keywordHandler:addKeyword({ "santiago" }, StdModule.say, { npcHandler = npcHandler, text = "He has his own monsters, I believe." })
 keywordHandler:addKeyword({ "zirella" }, StdModule.say, { npcHandler = npcHandler, text = "Harmless old woman." })
-keywordHandler:addKeyword({ "al", "dee" }, StdModule.say, { npcHandler = npcHandler, text = "He owns a shop in town." })
+keywordHandler:addKeyword({ "al dee" }, StdModule.say, { npcHandler = npcHandler, text = "He owns a shop in town." })
 keywordHandler:addKeyword({ "amber" }, StdModule.say, { npcHandler = npcHandler, text = "Who's that? Never heard about her." })
 keywordHandler:addKeyword({ "obi" }, StdModule.say, { npcHandler = npcHandler, text = "He owns a shop in town." })
 keywordHandler:addKeyword({ "billy" }, StdModule.say, { npcHandler = npcHandler, text = "He's a farmer." })

@@ -297,7 +297,7 @@ keywordHandler:addKeyword({ "norma" }, StdModule.say, { npcHandler = npcHandler,
 keywordHandler:addKeyword({ "loui" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, let's not talk about Loui." })
 keywordHandler:addKeyword({ "santiago" }, StdModule.say, { npcHandler = npcHandler, text = "A fine and helpful man. Without him, many new adventurers would be quite clueless." })
 keywordHandler:addKeyword({ "zirella" }, StdModule.say, { npcHandler = npcHandler, text = "This is Tom the tanner's mother. Other than that, I don't think she is of importance." })
-keywordHandler:addKeyword({ "al", "dee" }, StdModule.say, { npcHandler = npcHandler, text = "Al Dee has a general {equipment} store in the north-western part of the village. He sells useful stuff such as {ropes}." })
+keywordHandler:addKeyword({ "al dee" }, StdModule.say, { npcHandler = npcHandler, text = "Al Dee has a general {equipment} store in the north-western part of the village. He sells useful stuff such as {ropes}." })
 keywordHandler:addKeyword({ "amber" }, StdModule.say, { npcHandler = npcHandler, text = "A traveller from the {main} continent. I wonder what brought her here. No one comes here of his own free will." })
 keywordHandler:addKeyword({ "billy" }, StdModule.say, { npcHandler = npcHandler, text = "Billy is {Willie}'s cousin, but he has his farm on the {premium} side of the village." })
 keywordHandler:addKeyword({ "willie" }, StdModule.say, { npcHandler = npcHandler, text = "Willie is a fine farmer, although he is short-tempered. He sells and buys {food}." })

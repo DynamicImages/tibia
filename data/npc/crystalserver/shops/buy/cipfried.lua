@@ -156,7 +156,7 @@ keywordHandler:addKeyword({ "norma" }, StdModule.say, { npcHandler = npcHandler,
 keywordHandler:addKeyword({ "loui" }, StdModule.say, { npcHandler = npcHandler, text = "That's a sad story. He used to help me guard this temple, but for some reason he went out of his mind." })
 keywordHandler:addKeyword({ "santiago" }, StdModule.say, { npcHandler = npcHandler, text = "I absolutely appreciate what he's doing. He has helped me a lot since he took up the job of welcoming newcomers to this island." })
 keywordHandler:addKeyword({ "zirella" }, StdModule.say, { npcHandler = npcHandler, text = "That old lady hasn't had an easy life. Her son {Tom} completely abandoned her, but I have no idea why." })
-keywordHandler:addKeyword({ "al", "dee" }, StdModule.say, { npcHandler = npcHandler, text = "In Al Dee's shop you'll find important general equipment such as {ropes}, {shovels} and torches." })
+keywordHandler:addKeyword({ "al dee" }, StdModule.say, { npcHandler = npcHandler, text = "In Al Dee's shop you'll find important general equipment such as {ropes}, {shovels} and torches." })
 keywordHandler:addKeyword({ "amber" }, StdModule.say, { npcHandler = npcHandler, text = "Amber is such a lovely girl, and also a very experienced {explorer} and {adventurer}. It's always interesting to chat with her." })
 keywordHandler:addKeyword({ "billy" }, StdModule.say, { npcHandler = npcHandler, text = "He's a farmer, just like his cousin {Willie}. He doesn't talk to everybody, though." })
 keywordHandler:addKeyword({ "willie" }, StdModule.say, { npcHandler = npcHandler, text = "Willie is a farmer, just like his cousin {Billy}. His farm is located left of the temple. You can buy and sell {food} there." })

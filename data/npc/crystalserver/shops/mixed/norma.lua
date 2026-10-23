@@ -132,7 +132,7 @@ keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, 
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I used to be a merchant, but being a barkeeper is so much more fun. It's been my dream since I was a little girl." })
 keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It's about |TIME|. Time just flies, doesn't it?" })
 keywordHandler:addKeyword({ "merchant" }, StdModule.say, { npcHandler = npcHandler, text = "To view the offers of a merchant, simply talk to him or her and ask for a {trade}. They will gladly show you their offers and also the things they buy from you." })
-keywordHandler:addKeyword({ "how", "are", "you" }, StdModule.say, { npcHandler = npcHandler, text = "I've never been better! I love my new {job}!" })
+keywordHandler:addKeyword({ "how are you" }, StdModule.say, { npcHandler = npcHandler, text = "I've never been better! I love my new {job}!" })
 keywordHandler:addKeyword({ "weapon" }, StdModule.say, { npcHandler = npcHandler, text = "No sorry, I'm out of that business. Please ask {Obi} or {Lee'Delle} if you need a weapon." })
 keywordHandler:addKeyword({ "equipment" }, StdModule.say, { npcHandler = npcHandler, text = "As an adventurer, you should always have at least a {backpack}, a {rope}, a {shovel}, a {weapon}, an {armor} and a {shield}." })
 keywordHandler:addKeyword({ "monster" }, StdModule.say, { npcHandler = npcHandler, text = "Ah, the monsters are far away. Let's party now!" })
@@ -163,7 +163,7 @@ keywordHandler:addAliasKeyword({ "stuff" })
 
 -- Names
 keywordHandler:addKeyword({ "mary" }, StdModule.say, { npcHandler = npcHandler, text = "<gets a dreamy look in her eyes>" })
-keywordHandler:addKeyword({ "al", "dee" }, StdModule.say, { npcHandler = npcHandler, text = "Al Dee treats his customers friendly, but he's badmouthing them once he had a few beers." })
+keywordHandler:addKeyword({ "al dee" }, StdModule.say, { npcHandler = npcHandler, text = "Al Dee treats his customers friendly, but he's badmouthing them once he had a few beers." })
 keywordHandler:addKeyword({ "amber" }, StdModule.say, { npcHandler = npcHandler, text = "I'm curious about her adventures. She really should come here more often!" })
 keywordHandler:addKeyword({ "billy" }, StdModule.say, { npcHandler = npcHandler, text = "He got lucky when Willie and him played a game of dice about who gets to farm on which side of the river. Ever since, Willie holds a grudge against him." })
 keywordHandler:addKeyword({ "willie" }, StdModule.say, { npcHandler = npcHandler, text = "Hehe, that guy doesn't pretend to be anyone that he isn't. He is what he is - rude, but honest." })

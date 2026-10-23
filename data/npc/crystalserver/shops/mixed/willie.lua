@@ -174,7 +174,7 @@ keywordHandler:addKeyword({ "god" }, StdModule.say, {
 })
 
 -- Names
-keywordHandler:addKeyword({ "al", "dee" }, StdModule.say, {
+keywordHandler:addKeyword({ "al dee" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = "Can't stand him.",
 })

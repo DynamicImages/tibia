@@ -66,7 +66,7 @@ keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, 
 keywordHandler:addKeyword({ "bank" }, StdModule.say, { npcHandler = npcHandler, text = "Well, it's a good idea to leave most of your money in the bank and only take what you need. That way your gold is safe." })
 keywordHandler:addKeyword({ "cookie" }, StdModule.say, { npcHandler = npcHandler, text = "Oh no! I've got to watch what I eat. {Lily} loves cookies, though." })
 keywordHandler:addKeyword({ "merchant" }, StdModule.say, { npcHandler = npcHandler, text = "There are many merchants in this village. Just ask them for a {trade} to see their offers. But I can promise you - my offers are the best around!" })
-keywordHandler:addKeyword({ "how", "are", "you" }, StdModule.say, { npcHandler = npcHandler, text = "I'm fine. I'm delighted to welcome you as my customer." })
+keywordHandler:addKeyword({ "how are you" }, StdModule.say, { npcHandler = npcHandler, text = "I'm fine. I'm delighted to welcome you as my customer." })
 keywordHandler:addKeyword({ "information" }, StdModule.say, { npcHandler = npcHandler, text = "What kind of information do you need? I could tell you about different topics such as {equipment}, {monsters} or {Rookgaard} in general." })
 keywordHandler:addKeyword({ "help" }, StdModule.say, { npcHandler = npcHandler, text = "How can I help you? Would you like to {trade} with me? I can also give you general {hints}. Or just ask me anything you'd like to know." })
 keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "You should really take some time and travel around the marvellous areas of Tibia. There's everything - ice islands, deserts, jungles and mountains!" })

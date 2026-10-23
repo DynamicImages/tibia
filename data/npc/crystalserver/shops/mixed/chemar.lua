@@ -111,7 +111,7 @@ addTravelKeyword("zao", "Do you seek a ride to Farmine for |TRAVELCOST|?", 60, P
 	return player:getStorageValue(TheNewFrontier.Mission10[1]) ~= 2
 end)
 
-addTravelKeyword("edron", "", 60, Position(33193, 31784, 3))
+addTravelKeyword("edron", "", 40, Position(33193, 31784, 3))
 addTravelKeyword("svargrond", "", 60, Position(32253, 31097, 4))
 addTravelKeyword("femor hills", "", 60, Position(32536, 31837, 4))
 keywordHandler:addAliasKeyword({ "hills" })
@@ -120,11 +120,65 @@ keywordHandler:addAliasKeyword({ "kazor" })
 addTravelKeyword("issavi", "", 100, Position(33957, 31515, 0))
 addTravelKeyword("marapur", "Marapur", 70, Position(33805, 32767, 2))
 
+-- The classic's topic exchanges (flying-carpet joke, airmail explainer,
+-- conversational parcel sale), as keyword nodes. Parcel: 15 gold, items
+-- in this datapack's ids (parcel 3503, label 3507, crystal coin 3043).
+-- The "flying" node is registered BEFORE the "fly" keyword below on
+-- purpose: keyword matching is substring-based, so "flying" would
+-- otherwise be swallowed by "fly" (in the classic, the callback saw
+-- "flying" first too).
+local flyingKeyword = keywordHandler:addKeyword({ "flying" }, StdModule.say, { npcHandler = npcHandler, text = "Do you want to buy a flying carpet for 5000 platinum coins?" })
+flyingKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, I am sorry, but you have no pilot licence.", reset = true }, function(player)
+	return player:getItemCount(3043) >= 500
+end)
+flyingKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "You don't own enough worldly wealth to afford this item.", reset = true })
+flyingKeyword:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, text = "Maybe another day then, my friend.", reset = true })
+
+local mailKeyword = keywordHandler:addKeyword({ "mail" }, StdModule.say, { npcHandler = npcHandler, text = "Our mail system is unique! And everyone can use it. Do you want to know more about it?" })
+mailKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "The Darashian Airmail System enables you to send and receive letters and parcels. You can buy them here if you want.", reset = true })
+
+local parcelKeyword = keywordHandler:addKeyword({ "parcel" }, StdModule.say, { npcHandler = npcHandler, text = "Do you want to buy a parcel for 15 gold?" })
+parcelKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "Here you are. Don't forget to write the name and the address of the receiver on the label. The label has to be in the parcel before you put the parcel in a mailbox.", reset = true }, function(player)
+	return player:getMoney() >= 15
+end, function(player)
+	player:removeMoney(15)
+	player:addItem(3503, 1)
+	player:addItem(3507, 1)
+end)
+parcelKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, you have not enough gold to buy a parcel.", reset = true })
+
 npcHandler:setMessage(MESSAGE_GREET, "Daraman's blessings, traveller |PLAYERNAME|.")
 keywordHandler:addKeyword({ "fly" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = "I can fly you to {Edron}, {Issavi}, {Svargrond}, {Kazordoon}, {Femor Hills} or to {Marapur} if you like. Where do you want to go?",
 })
+
+-- Classic airmail dialogue, ported from data/npc/scripts/Chemar.lua (the
+-- shadowed classic). The passage family points at this file's own route
+-- list (the classic text named only Femor Hills/Edron; the live file
+-- flies more routes, so its own "fly" wording is reused for truth).
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Chemar Ibn Kalith." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am a licensed carpetpilot and responsible for the Darashian airmail. I can bring you to the Femor Hills, Edron, or you can buy letters and parcels." })
+keywordHandler:addKeyword({ "caliph" }, StdModule.say, { npcHandler = npcHandler, text = "The caliph depends heavily on his carpetfleet for commerce and for war alike." })
+keywordHandler:addKeyword({ "kazzan" }, StdModule.say, { npcHandler = npcHandler, text = "The caliph depends heavily on his carpetfleet for commerce and for war alike." })
+keywordHandler:addKeyword({ "daraman" }, StdModule.say, { npcHandler = npcHandler, text = "The prophet of our people; praised be his name." })
+keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, text = "This scourge of the west may have connections to the evil soils in Drefia." })
+keywordHandler:addKeyword({ "derfia" }, StdModule.say, { npcHandler = npcHandler, text = "In the west a big city existed. Its people were corrupted and drew the wrath of the djinn upon them and Drefia was destroyed." })
+keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "I have been almost everywhere in the world and think it's only a myth." })
+keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, text = "I think it's a rolemodel for what befalls people if they forget the teachings of Daraman." })
+keywordHandler:addKeyword({ "carlin" }, StdModule.say, { npcHandler = npcHandler, text = "That city is getting noisier and more crowded each month." })
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "Our carpetpilots bring in too many news to recall them all." })
+keywordHandler:addKeyword({ "rumour" }, StdModule.say, { npcHandler = npcHandler, text = "Our carpetpilots bring in too many news to recall them all." })
+keywordHandler:addKeyword({ "rumor" }, StdModule.say, { npcHandler = npcHandler, text = "Our carpetpilots bring in too many news to recall them all." })
+keywordHandler:addKeyword({ "passage" }, StdModule.say, { npcHandler = npcHandler, text = "I can fly you to {Edron}, {Issavi}, {Svargrond}, {Kazordoon}, {Femor Hills} or to {Marapur} if you like. Where do you want to go?" })
+keywordHandler:addKeyword({ "go" }, StdModule.say, { npcHandler = npcHandler, text = "I can fly you to {Edron}, {Issavi}, {Svargrond}, {Kazordoon}, {Femor Hills} or to {Marapur} if you like. Where do you want to go?" })
+keywordHandler:addKeyword({ "transport" }, StdModule.say, { npcHandler = npcHandler, text = "I can fly you to {Edron}, {Issavi}, {Svargrond}, {Kazordoon}, {Femor Hills} or to {Marapur} if you like. Where do you want to go?" })
+keywordHandler:addKeyword({ "ride" }, StdModule.say, { npcHandler = npcHandler, text = "I can fly you to {Edron}, {Issavi}, {Svargrond}, {Kazordoon}, {Femor Hills} or to {Marapur} if you like. Where do you want to go?" })
+keywordHandler:addKeyword({ "trip" }, StdModule.say, { npcHandler = npcHandler, text = "I can fly you to {Edron}, {Issavi}, {Svargrond}, {Kazordoon}, {Femor Hills} or to {Marapur} if you like. Where do you want to go?" })
+keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "I can fly you to {Edron}, {Issavi}, {Svargrond}, {Kazordoon}, {Femor Hills} or to {Marapur} if you like. Where do you want to go?" })
+keywordHandler:addKeyword({ "femur" }, StdModule.say, { npcHandler = npcHandler, text = "Are you sure that you are not talking about the FEMOR Hills?" })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It's |TIME|, precisely." })
+
 npcHandler:setMessage(MESSAGE_FAREWELL, "It was a pleasure to help you, |PLAYERNAME|.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "It was a pleasure to help you, |PLAYERNAME|.")
 

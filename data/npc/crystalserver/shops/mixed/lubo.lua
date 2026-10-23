@@ -153,6 +153,22 @@ keywordHandler:addKeyword({ "hat" }, StdModule.say, { npcHandler = npcHandler, t
 keywordHandler:addKeyword({ "finger" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, you sure mean this old story about the mage Dago, who lost two fingers when he conjured a dragon." })
 keywordHandler:addKeyword({ "pet" }, StdModule.say, { npcHandler = npcHandler, text = "There are some strange stories about a magicians pet names. Ask Hoggle about it." })
 
+-- Classic dialogue the crystal dropped, ported from data/npc/scripts/Lubo.lua.
+keywordHandler:addKeyword({ "lubo" }, StdModule.say, { npcHandler = npcHandler, text = "I am Lubo, the owner of this shop." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It is exactly |TIME|." })
+keywordHandler:addKeyword({ "mountain" }, StdModule.say, { npcHandler = npcHandler, text = "It is said that once there lived a great magician on the top of this mountain." })
+keywordHandler:addKeyword({ "magician" }, StdModule.say, { npcHandler = npcHandler, text = "I don't remember his name, but it's said that his banner was the black eye." })
+keywordHandler:addKeyword({ "food" }, StdModule.say, { npcHandler = npcHandler, text = "I sell the best apples in Tibia." })
+keywordHandler:addKeyword({ "map" }, StdModule.say, { npcHandler = npcHandler, text = "Oh! I'm sorry, I sold the last one just five minutes ago." })
+keywordHandler:addKeyword({ "magic" }, StdModule.say, { npcHandler = npcHandler, text = "There's a lot of magic flowing in the mountain to the north." })
+keywordHandler:addKeyword({ "weapon" }, StdModule.say, { npcHandler = npcHandler, text = "If you want to buy weapons, you'll have to go to a town or city." })
+keywordHandler:addKeyword({ "inn" }, StdModule.say, { npcHandler = npcHandler, text = "Frodo runs a nice inn in the near town Thais." })
+keywordHandler:addKeyword({ "flower" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, I mean druids of course. They sold the cottage to my family after some of them died in an accident or something like that." })
+keywordHandler:addKeyword({ "equipment" }, StdModule.say, { npcHandler = npcHandler, text = "I sell torches, fishing rods, sixpacks of worms, ropes, water hoses, backpacks, apples, and maps." })
+keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = "I sell torches, fishing rods, sixpacks of worms, ropes, water hoses, backpacks, apples, and maps." })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "I sell torches, fishing rods, sixpacks of worms, ropes, water hoses, backpacks, apples, and maps." })
+keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "I sell torches, fishing rods, sixpacks of worms, ropes, water hoses, backpacks, apples, and maps." })
+
 npcHandler:setMessage(MESSAGE_GREET, "Welcome to my adventurer shop, |PLAYERNAME|! What do you need? Ask me for a {trade} to look at my wares.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, |PLAYERNAME|.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye.")
@@ -161,6 +177,11 @@ npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {
+	-- Classic staples restored at classic prices (torch was missing
+	-- entirely; rope 60, fishing rod 175). The crystal's crusher, hand
+	-- auger and net entries named items that do not exist in this
+	-- datapack's items.xml (46627/31334/31489) and are removed.
+	{ itemName = "torch", clientId = 2920, buy = 3 },
 	{ itemName = "backpack", clientId = 2854, buy = 25 },
 	{ itemName = "basket", clientId = 2855, buy = 6 },
 	{ itemName = "bottle", clientId = 2875, buy = 3 },
@@ -169,15 +190,12 @@ npcConfig.shop = {
 	{ itemName = "candlestick", clientId = 2917, buy = 2 },
 	{ itemName = "closed trap", clientId = 3481, buy = 280, sell = 75 },
 	{ itemName = "crowbar", clientId = 3304, buy = 260, sell = 50 },
-	{ itemName = "crusher", clientId = 46627, buy = 500 },
-	{ itemName = "fishing rod", clientId = 3483, buy = 150, sell = 40 },
-	{ itemName = "hand auger", clientId = 31334, buy = 25 },
+	{ itemName = "fishing rod", clientId = 3483, buy = 175, sell = 40 },
 	{ itemName = "machete", clientId = 3308, buy = 35, sell = 6 },
-	{ itemName = "net", clientId = 31489, buy = 50 },
 	{ itemName = "pick", clientId = 3456, buy = 50, sell = 15 },
 	{ itemName = "present", clientId = 2856, buy = 10 },
 	{ itemName = "red apple", clientId = 3585, buy = 3 },
-	{ itemName = "rope", clientId = 3003, buy = 50, sell = 15 },
+	{ itemName = "rope", clientId = 3003, buy = 60, sell = 15 },
 	{ itemName = "scythe", clientId = 3453, buy = 50, sell = 10 },
 	{ itemName = "shovel", clientId = 3457, buy = 50, sell = 8 },
 	{ itemName = "watch", clientId = 2906, buy = 20, sell = 6 },

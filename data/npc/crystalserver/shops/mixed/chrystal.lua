@@ -82,8 +82,10 @@ npcHandler:setMessage(MESSAGE_SENDTRADE, "Here. Don't forget that you need to bu
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {
-	{ itemName = "label", clientId = 3507, buy = 1 },
-	{ itemName = "letter", clientId = 3505, buy = 8 },
+	-- Sell side restored from the classic Chrystal.xml shop parameters
+	-- (shop_sellable: Label 1, Letter 8); the crystal table was buy-only.
+	{ itemName = "label", clientId = 3507, buy = 1, sell = 1 },
+	{ itemName = "letter", clientId = 3505, buy = 8, sell = 8 },
 	{ itemName = "parcel", clientId = 3503, buy = 15 },
 }
 -- On buy npc shop message

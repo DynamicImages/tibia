@@ -50118,6 +50118,9 @@
   <spawn centerx="33270" centery="31879" centerz="9" radius="1">
     <monster name="Rotworm" x="0" y="-1" z="9" spawntime="60"/>
   </spawn>
+  <spawn centerx="32598" centery="31879" centerz="9" radius="2">
+    <npc name="Humgolf" x="0" y="1" z="9" spawntime="60"/>
+  </spawn>
   <spawn centerx="32555" centery="31880" centerz="9" radius="1">
     <monster name="Dwarf" x="-1" y="-1" z="9" spawntime="60"/>
     <monster name="Rotworm" x="0" y="-1" z="9" spawntime="60"/>

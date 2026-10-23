@@ -111,7 +111,7 @@ keywordHandler:addKeyword({ "norma" }, StdModule.say, { npcHandler = npcHandler,
 keywordHandler:addKeyword({ "loui" }, StdModule.say, { npcHandler = npcHandler, text = "Sometimes, I see him walking outside the village near some hole." })
 keywordHandler:addKeyword({ "santiago" }, StdModule.say, { npcHandler = npcHandler, text = "He dedicated his life to welcome newcomers to this island." })
 keywordHandler:addKeyword({ "zirella" }, StdModule.say, { npcHandler = npcHandler, text = "Poor old woman, her son {Tom} never visits her." })
-keywordHandler:addKeyword({ "al", "dee" }, StdModule.say, { npcHandler = npcHandler, text = "Al Dee has a general {equipment} store in the north-western part of the village." })
+keywordHandler:addKeyword({ "al dee" }, StdModule.say, { npcHandler = npcHandler, text = "Al Dee has a general {equipment} store in the north-western part of the village." })
 keywordHandler:addKeyword({ "amber" }, StdModule.say, { npcHandler = npcHandler, text = "She lives under the {academy}. Always nice to chat with her!" })
 keywordHandler:addKeyword({ "billy" }, StdModule.say, { npcHandler = npcHandler, text = "He's a local farmer. If you need fresh {food} to regain health, it's a good place to go. He's only trading with premium adventurers, though." })
 keywordHandler:addKeyword({ "willie" }, StdModule.say, { npcHandler = npcHandler, text = "He's a local farmer. If you need fresh {food} to regain your health, it's a good place to go. However, many monsters carry also food such as meat. Or you could simply pick {blueberries}." })

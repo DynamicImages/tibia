@@ -203,7 +203,16 @@ local function creatureSayCallback(npc, creature, type, message)
 	elseif npcHandler:getTopic(playerId) == 3 then
 		if MsgContains(message, "yes") then
 			npcHandler:say("SO BE IT!", npc, creature)
-			player:setVocation(Vocation(vocation[playerId]))
+			-- Capture the chosen vocation BEFORE the teleport: this
+			-- handler's FocusModule releases the interaction the moment
+			-- the teleport moves the player out of range, and
+			-- onReleaseFocus clears vocation[playerId] -- reading it
+			-- after teleportTo returns nil (proven in the rig,
+			-- 2026-10-23). The classic script reads its own state after
+			-- the teleport safely because the classic npc system does
+			-- not clear talk state mid-callback.
+			local chosenVocation = vocation[playerId]
+			player:setVocation(Vocation(chosenVocation))
 			player:setTown(Town(town[playerId]))
 			player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
 			player:teleportTo(Town(town[playerId]):getTemplePosition())
@@ -214,7 +223,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			-- items. Runs only on this confirmation, so it can fire
 			-- exactly once: afterwards the greet gate refuses the
 			-- player with "YOU ALREADY HAVE A VOCATION!".
-			local targetVocation = config.starterKits[Vocation(vocation[playerId]):getName():lower()]
+			local targetVocation = config.starterKits[Vocation(chosenVocation):getName():lower()]
 			if targetVocation then
 				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have received a backpack with starting items for reaching the mainlands.")
 				for i = 1, #targetVocation[1] do

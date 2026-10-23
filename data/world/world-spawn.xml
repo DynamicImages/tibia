@@ -569,6 +569,9 @@
   <spawn centerx="33102" centery="32520" centerz="1" radius="1">
     <npc name="Gabel" x="-1" y="0" z="1" spawntime="60"/>
   </spawn>
+  <spawn centerx="33102" centery="32519" centerz="5" radius="1">
+    <npc name="Bo'ques" x="-1" y="1" z="5" spawntime="60"/>
+  </spawn>
   <spawn centerx="33096" centery="32527" centerz="1" radius="2">
     <monster name="Blue Djinn" x="1" y="-1" z="1" spawntime="59"/>
     <monster name="Blue Djinn" x="0" y="0" z="1" spawntime="60"/>

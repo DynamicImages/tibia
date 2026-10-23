@@ -3,9 +3,9 @@
 -- Ported from 7.4 "switch/rook/train monster1.lua" to TFS 1.8.
 
 local GATE_POS = Position(32088, 32149, 10)
-local WALL_ID = 1037  -- framework wall
-local SWITCH_OFF = 1945
-local SWITCH_ON = 1946
+local WALL_ID = 1282  -- framework wall (cid; sid was 1037)
+local SWITCH_OFF = 2772
+local SWITCH_ON = 2773
 
 local action = Action()
 function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)

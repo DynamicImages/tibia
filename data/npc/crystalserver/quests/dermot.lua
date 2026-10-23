@@ -102,6 +102,15 @@ npcHandler:setMessage(MESSAGE_FAREWELL, "See you again.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "See you again.")
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+-- Classic keywords the crystal dropped, ported from
+-- data/npc/scripts/Dermot.lua.
+keywordHandler:addKeyword({ "equipment" }, StdModule.say, { npcHandler = npcHandler, text = 'I am not selling equipment. You\'ll have to visit Timur.' })
+keywordHandler:addKeyword({ "timur" }, StdModule.say, { npcHandler = npcHandler, text = 'He is the salesman in this village. ' })
+keywordHandler:addKeyword({ "wolf" }, StdModule.say, { npcHandler = npcHandler, text = 'There are a lot of wolves outside the townwall. They disturb our farmers.' })
+keywordHandler:addKeyword({ "farmer" }, StdModule.say, { npcHandler = npcHandler, text = 'The inhabitants of Fibula live on fishing, farming, and hunting.' })
+keywordHandler:addKeyword({ "entrance" }, StdModule.say, { npcHandler = npcHandler, text = 'The entrance is near here.' })
+keywordHandler:addKeyword({ "sewer" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, my god. In the dungeon of Fibula are a lot of monsters. That's why we have sealed it with a solid door." })
+
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table

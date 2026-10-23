@@ -27772,6 +27772,9 @@
   <spawn centerx="32852" centery="32169" centerz="7" radius="1">
     <monster name="Scorpion" x="0" y="-1" z="7" spawntime="60"/>
   </spawn>
+  <spawn centerx="32415" centery="32170" centerz="7" radius="1">
+    <npc name="Topsy" x="0" y="0" z="7" spawntime="60"/>
+  </spawn>
   <spawn centerx="32408" centery="32170" centerz="7" radius="1">
     <npc name="Gamon" x="0" y="0" z="7" spawntime="60"/>
   </spawn>

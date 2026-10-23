@@ -80,6 +80,9 @@ end
 -- Greeting
 keywordHandler:addGreetKeyword({ "hail queen" }, { npcHandler = npcHandler, text = "HAIL TO THE QUEEN!" })
 keywordHandler:addGreetKeyword({ "salutations queen" }, { npcHandler = npcHandler, text = "HAIL TO THE QUEEN!" })
+keywordHandler:addGreetKeyword({ "hi queen" }, { npcHandler = npcHandler, text = "HAIL TO THE QUEEN!" })
+keywordHandler:addGreetKeyword({ "hello queen" }, { npcHandler = npcHandler, text = "HAIL TO THE QUEEN!" })
+keywordHandler:addGreetKeyword({ "salutations" }, { npcHandler = npcHandler, text = "HAIL TO THE QUEEN!" })
 
 npcHandler:setMessage(MESSAGE_WALKAWAY, "LONG LIVE THE QUEEN!")
 npcHandler:setMessage(MESSAGE_FAREWELL, "LONG LIVE THE QUEEN! You may leave now!")

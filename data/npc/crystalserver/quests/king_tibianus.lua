@@ -445,6 +445,18 @@ keywordHandler:addGreetKeyword({ "salutations king" }, {
 	npcHandler = npcHandler,
 	text = "I greet thee, my loyal subject |PLAYERNAME|.",
 })
+keywordHandler:addGreetKeyword({ "hi king" }, {
+	npcHandler = npcHandler,
+	text = "I greet thee, my loyal subject |PLAYERNAME|.",
+})
+keywordHandler:addGreetKeyword({ "hello king" }, {
+	npcHandler = npcHandler,
+	text = "I greet thee, my loyal subject |PLAYERNAME|.",
+})
+keywordHandler:addGreetKeyword({ "hail the king" }, {
+	npcHandler = npcHandler,
+	text = "I greet thee, my loyal subject |PLAYERNAME|.",
+})
 
 npcHandler:setMessage(MESSAGE_WALKAWAY, "How rude!")
 

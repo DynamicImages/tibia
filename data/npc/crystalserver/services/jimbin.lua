@@ -55,6 +55,8 @@ end
 -- by the other taverns (mug 2880; count = fluid subtype); the classic
 -- also buys back empty mugs for 1 (classic XML shop_sellable).
 npcHandler:setMessage(MESSAGE_GREET, "Welcome to the Jolly Axeman, have a good time, |PLAYERNAME|!")
+keywordHandler:addGreetKeyword({ "hi jimbin" }, { npcHandler = npcHandler, text = "Welcome to the Jolly Axeman, have a good time, |PLAYERNAME|!" })
+keywordHandler:addGreetKeyword({ "hello jimbin" }, { npcHandler = npcHandler, text = "Welcome to the Jolly Axeman, have a good time, |PLAYERNAME|!" })
 npcHandler:setMessage(MESSAGE_FAREWELL, "Come back if you enjoyed my tavern, if not ... well, get eaten by a dragon, jawoll.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Come back if you enjoyed my tavern, if not ... well, get eaten by a dragon, jawoll.")
 

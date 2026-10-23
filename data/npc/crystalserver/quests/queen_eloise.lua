@@ -181,6 +181,9 @@ end)
 -- Greeting
 keywordHandler:addGreetKeyword({ "hail queen" }, { npcHandler = npcHandler, text = "I greet thee, my loyal {subject}." })
 keywordHandler:addGreetKeyword({ "salutations queen" }, { npcHandler = npcHandler, text = "I greet thee, my loyal {subject}." })
+keywordHandler:addGreetKeyword({ "hi queen" }, { npcHandler = npcHandler, text = "I greet thee, my loyal {subject}." })
+keywordHandler:addGreetKeyword({ "hello queen" }, { npcHandler = npcHandler, text = "I greet thee, my loyal {subject}." })
+keywordHandler:addGreetKeyword({ "hail the queen" }, { npcHandler = npcHandler, text = "I greet thee, my loyal {subject}." })
 
 keywordHandler:addKeyword({ "uniforms" }, StdModule.say, { npcHandler = npcHandler, text = "The uniforms of our guards and soldiers are of unparraleled quality of course." })
 

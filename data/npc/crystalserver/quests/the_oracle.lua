@@ -229,10 +229,27 @@ local function creatureSayCallback(npc, creature, type, message)
 				for i = 1, #targetVocation[1] do
 					player:addItem(targetVocation[1][i][1], targetVocation[1][i][2])
 				end
-				local backpack = player:addItem(2854)
+				-- The backpack is created and FILLED first, then given
+				-- -- this fork's own container-gift idiom
+				-- (data/npc/lib/npc.lua, doPlayerBuyItemContainer).
+				-- The classic's give-then-fill order silently loses
+				-- the contents on the current engine build: the
+				-- handle returned by player:addItem for a container
+				-- is not the instance that gets saved, so filling
+				-- through it fills nothing (rig-proven 2026-10-23:
+				-- backpack landed empty, isolated and composite).
+				local backpack = Game.createItem(2854, 1)
 				if backpack then
 					for i = 1, #targetVocation[2] do
 						backpack:addItem(targetVocation[2][i][1], targetVocation[2][i][2])
+					end
+					if player:addItemEx(backpack, false) ~= RETURNVALUE_NOERROR then
+						-- Over capacity -- only reachable when the
+						-- modern FirstItems login kit is stacked under
+						-- the classic kit. Drop the filled backpack at
+						-- the player's feet instead of losing it
+						-- (internalPlayerAddItem's drop-on-map path).
+						player:addItemEx(backpack, true, CONST_SLOT_WHEREEVER)
 					end
 				end
 			end

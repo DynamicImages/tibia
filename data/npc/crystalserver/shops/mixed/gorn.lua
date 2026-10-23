@@ -106,6 +106,21 @@ keywordHandler:addKeyword({ "oswald" }, StdModule.say, { npcHandler = npcHandler
 keywordHandler:addKeyword({ "quentin" }, StdModule.say, { npcHandler = npcHandler, text = "He advices newcomers to buy at my store. I love that guy!" })
 keywordHandler:addKeyword({ "sam" }, StdModule.say, { npcHandler = npcHandler, text = "Strong as an ox, could armwrestle a minotaur, I bet." })
 keywordHandler:addKeyword({ "xodet" }, StdModule.say, { npcHandler = npcHandler, text = "He owns the magic shop here. But be aware: The prices are enormous." })
+-- Classic category dialogue ported from Gorn.lua (dialect-shadow sweep):
+-- the people keywords above already stood; these equipment/food/fluid
+-- category texts were the missing set. Wording is the classic's own.
+keywordHandler:addKeyword({ "ammunition" }, StdModule.say, { npcHandler = npcHandler, text = "Galuna sells them now in her own shop. Go and ask her about that." })
+keywordHandler:addKeyword({ "crossbow" }, StdModule.say, { npcHandler = npcHandler, text = "Galuna sells them now in her own shop. Go and ask her about that." })
+keywordHandler:addKeyword({ "bow" }, StdModule.say, { npcHandler = npcHandler, text = "Galuna sells them now in her own shop. Go and ask her about that." })
+keywordHandler:addKeyword({ "arrow" }, StdModule.say, { npcHandler = npcHandler, text = "Galuna sells them now in her own shop. Go and ask her about that." })
+keywordHandler:addKeyword({ "bolt" }, StdModule.say, { npcHandler = npcHandler, text = "Galuna sells them now in her own shop. Go and ask her about that." })
+keywordHandler:addKeyword({ "food" }, StdModule.say, { npcHandler = npcHandler, text = "If you are looking for food, go to Frodo's Hut." })
+keywordHandler:addKeyword({ "fluid" }, StdModule.say, { npcHandler = npcHandler, text = "Find the magic shop." })
+keywordHandler:addKeyword({ "equipment" }, StdModule.say, { npcHandler = npcHandler, text = "My inventory is large, just have a look at the blackboards." })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "My inventory is large, just have a look at the blackboards." })
+keywordHandler:addKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, text = "My inventory is large, just have a look at the blackboards." })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "My inventory is large, just have a look at the blackboards." })
+keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "My inventory is large, just have a look at the blackboards." })
 npcHandler:setMessage(MESSAGE_GREET, "Oh, please come in, |PLAYERNAME|. What do you need?")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye.")
@@ -114,6 +129,8 @@ npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {
+	{ itemName = "backpack", clientId = 2854, buy = 20 },
+	{ itemName = "bag", clientId = 2853, buy = 5 },
 	{ itemName = "basket", clientId = 2855, buy = 6 },
 	{ itemName = "black book", clientId = 2838, buy = 15 },
 	{ itemName = "blue book", clientId = 2844, sell = 20 },
@@ -128,6 +145,7 @@ npcConfig.shop = {
 	{ itemName = "cup", clientId = 2884, buy = 2 },
 	{ itemName = "document", clientId = 2818, buy = 12 },
 	{ itemName = "fishing rod", clientId = 3483, buy = 150, sell = 40 },
+	{ itemName = "football", clientId = 2990, buy = 111 },
 	{ itemName = "gemmed book", clientId = 2842, sell = 100 },
 	{ itemName = "green book", clientId = 2846, sell = 15 },
 	{ itemName = "greeting card", clientId = 6386, buy = 30 },

@@ -74,8 +74,20 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
+	-- The greeting asks if the player wants information and a map guide.
+	-- Arm that question here (topic 2) so a plain "yes" can answer it.
+	if npcHandler:getTopic(playerId) == 0 and (MsgContains(message, "hi") or MsgContains(message, "hello")) then
+		npcHandler:setTopic(playerId, 2)
+	end
+
 	if table.contains({ "map", "marks" }, message) then
 		npcHandler:say("Would you like me to mark locations like - for example - the depot, bank and shops on your map?", npc, creature)
+		npcHandler:setTopic(playerId, 1)
+	elseif MsgContains(message, "yes") and npcHandler:getTopic(playerId) == 2 then
+		npcHandler:say({
+			"Currently, I can tell you all about the town, its temple, the bank, shops, spell trainers and the depot, as well as about the world status.",
+			"Would you like me to mark locations like - for example - the depot, bank and shops on your map?",
+		}, npc, creature)
 		npcHandler:setTopic(playerId, 1)
 	elseif MsgContains(message, "yes") and npcHandler:getTopic(playerId) == 1 then
 		npcHandler:say("Here you go.", npc, creature)

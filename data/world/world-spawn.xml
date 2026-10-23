@@ -61285,6 +61285,9 @@
     <monster name="Dragon Lord" x="3" y="0" z="10" spawntime="59"/>
     <monster name="Dragon" x="0" y="3" z="10" spawntime="59"/>
   </spawn>
+  <spawn centerx="32829" centery="32245" centerz="10" radius="1">
+    <npc name="A Ghostly Sage" x="-1" y="0" z="10" spawntime="60"/>
+  </spawn>
   <spawn centerx="32830" centery="32284" centerz="10" radius="3">
     <monster name="Nightmare" x="-2" y="-3" z="10" spawntime="60"/>
     <monster name="Phantasm" x="0" y="-2" z="10" spawntime="60"/>

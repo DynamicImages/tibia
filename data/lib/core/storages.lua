@@ -3626,6 +3626,7 @@ PlayerStorageKeys.DemonOak.AxeBlowsRight = 600482
 PlayerStorageKeys.DemonOak.Done = 600483
 PlayerStorageKeys.DemonOak.Progress = 600484
 PlayerStorageKeys.DemonOak.Reward = 600485
+PlayerStorageKeys.DemonOak.Squares = 600594 -- added 2026-10-23 (tier-1 ports): first value free in both storage namespaces; angelion-86 uses 1014 in its own numbering
 PlayerStorageKeys.InServiceofYalahar.GoodSide = 600486
 PlayerStorageKeys.InServiceofYalahar.MatrixState = 600487
 PlayerStorageKeys.InServiceofYalahar.Mission06 = 600488

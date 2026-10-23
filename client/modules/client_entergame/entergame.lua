@@ -387,14 +387,19 @@ local function reportRequestWarning(requestType, msg, errorCode)
     g_logger.warning(("[Webscraping - %s] %s"):format(requestType, msg), errorCode)
 end
 
-function EnterGame.postCacheInfo()
+function EnterGame.postCacheInfo(attempt)
     local requestType = 'cacheinfo'
+    attempt = attempt or 1
+    local answered = false
 
     local onRecvInfo = function(message, err)
-
+        answered = true
         if err then
-            -- onError(nil, 'Bad Request. Game_entergame postCacheInfo1 ', 400)
-            reportRequestWarning(requestType, "Bad Request. Game_entergame postCacheInfo1")
+            if attempt < 5 then
+                scheduleEvent(function() EnterGame.postCacheInfo(attempt + 1) end, 3000)
+            else
+                reportRequestWarning(requestType, "Bad Request. Game_entergame postCacheInfo1")
+            end
             return
         end
 
@@ -427,6 +432,15 @@ function EnterGame.postCacheInfo()
     HTTP.post(Services.status, json.encode({
         type = requestType
     }), onRecvInfo, false)
+
+    -- This client's HTTP layer occasionally never delivers a completion
+    -- (neither success nor error); re-post a few times so the welcome
+    -- screen reliably populates.
+    scheduleEvent(function()
+        if not answered and attempt < 5 then
+            EnterGame.postCacheInfo(attempt + 1)
+        end
+    end, 4000)
 end
 
 function EnterGame.postEventScheduler()
@@ -495,12 +509,18 @@ function EnterGame.postShowOff()
     }), onRecvInfo, false)
 end
 
-function EnterGame.postShowCreatureBoost()
+function EnterGame.postShowCreatureBoost(attempt)
     local requestType = 'boostedcreature'
+    attempt = attempt or 1
+    local answered = false
     local onRecvInfo = function(message, err)
+        answered = true
         if err then
-            -- onError(nil, 'Bad Request. 1 Game_entergame postShowCreatureBoost', 400)
-            reportRequestWarning(requestType, "Bad Request.Game_entergame postShowCreatureBoost1")
+            if attempt < 5 then
+                scheduleEvent(function() EnterGame.postShowCreatureBoost(attempt + 1) end, 3000)
+            else
+                reportRequestWarning(requestType, "Bad Request.Game_entergame postShowCreatureBoost1")
+            end
             return
         end
 
@@ -527,6 +547,13 @@ function EnterGame.postShowCreatureBoost()
     HTTP.post(Services.status, json.encode({
         type = requestType
     }), onRecvInfo, false)
+
+    -- Same lost-completion watchdog as postCacheInfo.
+    scheduleEvent(function()
+        if not answered and attempt < 5 then
+            EnterGame.postShowCreatureBoost(attempt + 1)
+        end
+    end, 4000)
 end
 
 function EnterGame.show()

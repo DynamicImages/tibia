@@ -19,17 +19,32 @@ local monsterOutfit
 local monsterImage
 local bossOutfit
 local bossImage
+local creaturePanel
+local creatureLabel
+local bossPanel
+local bossLabel
 
 local default_info = {
     -- hint 1
     {
         image = "images/randomhint",
-        Title = "Enabling Boosted Creature Panel",
-        description = "Boosted creatures panel requires configuring a webservice (init.lua) and preloading a client version by either setting one server in Servers_init (init.lua) or by altering entergame.lua.\n\nFor more hints, visit:\t\t https://github.com/mehah/otclient/wiki"
+        Title = "Boosted Creature",
+        description = "One creature is boosted every day at the server save: it gives bonus experience and better loot until the next save. Today's boosted creature is shown in the Boosted panel on this screen."
     },
 
     -- hint 2
-    -- {image = "image of label", Title = "title", description = "your hint here"},
+    {
+        image = "images/randomhint",
+        Title = "Depot Inbox",
+        description = "Parcels, letters and purchases from the in-game Store are delivered to the inbox inside your depot. Remember to check it when you visit a town."
+    },
+
+    -- hint 3
+    {
+        image = "images/randomhint",
+        Title = "Blessings",
+        description = "Blessings soften the cost of death: with them you lose less experience, fewer skills and fewer items. Blessing NPCs in the temples can grant all five for gold."
+    },
 }
 
 function init()
@@ -54,6 +69,10 @@ function init()
     boostedWindow = bottomMenu:recursiveGetChildById('boostedWindow')
     monsterOutfit = boostedWindow:recursiveGetChildById('creature')
     bossOutfit = boostedWindow:recursiveGetChildById('boss')
+    creaturePanel = boostedWindow:recursiveGetChildById('creaturePanel')
+    creatureLabel = boostedWindow:recursiveGetChildById('creatureLabel')
+    bossPanel = boostedWindow:recursiveGetChildById('bossPanel')
+    bossLabel = boostedWindow:recursiveGetChildById('bossLabel')
 
 --  if not Services.status and default_info then
     if default_info then
@@ -510,31 +529,57 @@ end
 
 -- (internal)
 -- set creature/boss to boosted slot
-local function applyToBoostedSlot(raceId, outfitWidget, imageWidget, fileName)
+-- Returns the resolved creature name when one is known, or nil.
+local function applyToBoostedSlot(raceId, outfitWidget, imageWidget, fileName, responseName)
     -- check if raceId was provided in the JSON response
     if not raceId then
-        return
+        return nil
     end
 
-    -- fetch race data
+    -- fetch race data (the race bank is only populated on 1281+ clients)
     local raceData = g_things.getRaceData(raceId)
 
-    -- check if race id is present in the staticdata
-    if raceData.raceId == 0 then
-        local msg = string.format("[%s] Creature with race id %s was not found.", fileName, data.creatureraceid)
-        g_logger.warning(msg)
-        return
+    if raceData and raceData.raceId ~= 0 then
+        -- apply to selected widget
+        outfitWidget:setOutfit(raceData.outfit)
+        outfitWidget:getCreature():setStaticWalking(1000)
+        outfitWidget:setVisible(true)
+        imageWidget:setVisible(false)
+        return responseName or raceData.name
     end
 
-    -- apply to selected widget
-    outfitWidget:setOutfit(raceData.outfit)
+    -- Protocol 860 path: the race bank stays empty, but the full DAT is
+    -- loaded and on our server the webservice's raceid IS the creature's
+    -- lookType, so resolve the outfit straight from the DAT.
+    local thingType = g_things.getThingType(raceId, ThingCategoryCreature)
+    if not thingType then
+        g_logger.warning(string.format("[%s] Creature with race id %s was not found.", fileName, raceId))
+        return nil
+    end
+
+    outfitWidget:setOutfit({ type = raceId })
     outfitWidget:getCreature():setStaticWalking(1000)
     outfitWidget:setVisible(true)
     imageWidget:setVisible(false)
+
+    if responseName then
+        return responseName
+    end
+    local ok, datName = pcall(function() return thingType:getName() end)
+    if ok and datName and datName ~= "" then
+        return datName
+    end
+    return nil
 end
 
-function setBoostedCreatureAndBoss(data)
+function setBoostedCreatureAndBoss(data, attempts)
     if not modules.game_things.isLoaded() then
+        -- The webservice usually answers before the DAT/SPR finish
+        -- loading; defer instead of dropping the panel data.
+        attempts = (attempts or 0) + 1
+        if attempts <= 15 then
+            scheduleEvent(function() setBoostedCreatureAndBoss(data, attempts) end, 1000)
+        end
         return
     end
 
@@ -545,8 +590,30 @@ function setBoostedCreatureAndBoss(data)
     -- before bosstiary was introduced, the webservice was sending creature race in 'raceid' field
     -- after bosstiary was added, it was changed to 'creatureraceid'
     -- this 'or' statement ensures backwards compatibility
-    applyToBoostedSlot(data.creatureraceid or data.raceid, monsterOutfit, monsterImage, fileName)
+    local creatureName = applyToBoostedSlot(data.creatureraceid or data.raceid, monsterOutfit, monsterImage,
+        fileName, data.creaturename or data.name)
+    if creatureName and creatureName ~= "" then
+        creatureLabel:setText(creatureName)
+    end
 
     -- boosted boss
-    applyToBoostedSlot(data.bossraceid, bossOutfit, bossImage, fileName)
+    -- The boss half is fed by the bosstiary (protocol 1340+); our 860
+    -- webservice never sends a boss race, so rather than leaving a
+    -- permanent "?" on the first screen, the boss slot is hidden and
+    -- the creature slot is centered.
+    if data.bossraceid then
+        bossPanel:setVisible(true)
+        bossLabel:setVisible(true)
+        applyToBoostedSlot(data.bossraceid, bossOutfit, bossImage, fileName, data.bossname)
+    else
+        bossPanel:setVisible(false)
+        bossLabel:setVisible(false)
+        local ok, err = pcall(function()
+            creaturePanel:removeAnchor(AnchorLeft)
+            creaturePanel:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
+        end)
+        if not ok then
+            g_logger.warning("Failed to center boosted creature slot: " .. tostring(err))
+        end
+    end
 end

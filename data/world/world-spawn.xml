@@ -85462,11 +85462,11 @@
   </spawn>
   <!-- Tranche 3 correction (2026-10-23): a Virgil spawn restored from
        orts2 (33626,31894,5) was deployed in the tranche-3 window but
-       that tile is VOID on this map lineage -- boot warning
-       'Couldn't spawn npc "Virgil"' locally and on the live server;
-       the live entry is inert and awaits a cleanup micro-deploy.
-       Virgil also has no data/npc/Virgil.xml registration in this
-       fork. Placement on a verified walkable tile of THIS map is a
+       that tile is VOID on this map lineage (boot warning: Couldn't
+       spawn npc Virgil; locally and on the live server). The live
+       entry is inert and awaits a cleanup micro-deploy. Virgil also
+       has no data/npc/Virgil.xml registration in this fork.
+       Placement on a verified walkable tile of THIS map is a
        placement decision, not a consensus restoration. See
        readiness/ledger/TRANCHE-3.md section 4. -->
 </spawns>

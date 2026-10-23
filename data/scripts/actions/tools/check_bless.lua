@@ -1,6 +1,6 @@
 local blessings = {
-	"Spiritual Shielding", "Embrace of Tibia", "Fire of the Suns",
- "Spark of the Phoenix", "Wisdom of Solitude", "Twist of Fate"
+	"Twist of Fate", "Wisdom of Solitude", "Spark of the Phoenix",
+ "Fire of the Suns", "Spiritual Shielding", "Embrace of Tibia"
 }
 
 local checkBless = Action()

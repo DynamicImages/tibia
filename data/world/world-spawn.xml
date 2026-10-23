@@ -85469,4 +85469,7 @@
        Placement on a verified walkable tile of THIS map is a
        placement decision, not a consensus restoration. See
        readiness/ledger/TRANCHE-3.md section 4. -->
+	<spawn centerx="33322" centery="31883" centerz="7" radius="1">
+		<npc name="Eremo" x="0" y="0" z="7" spawntime="240" direction="2" />
+	</spawn>
 </spawns>

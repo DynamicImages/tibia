@@ -23,7 +23,7 @@ end
 
 local function getMissingBlessings(player)
 	local missing = 0
-	for b = 1, 5 do
+	for b = 2, 6 do
 		if not player:hasBlessing(b) then
 			missing = missing + 1
 		end
@@ -229,8 +229,10 @@ local function creatureSayCallback(cid, type, msg)
 				npcHandler:say("You already have been blessed!", cid)
 			elseif player:removeTotalMoney(totalBlessPrice) then
 				npcHandler:say("You have been blessed by all of five gods!, |PLAYERNAME|.", cid)
-				for b = 1, 5 do
-					player:addBlessing(b)
+				for b = 2, 6 do
+					if not player:hasBlessing(b) then
+						player:addBlessing(b)
+					end
 				end
 				player:getPosition():sendMagicEffect(CONST_ME_HOLYAREA)
 			else

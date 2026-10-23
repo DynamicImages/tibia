@@ -1,10 +1,10 @@
 local BLESS_PRICE = 100000
 local BLESSINGS = {
-    {id = 1, name = "Twist of Fate"},
-    {id = 2, name = "The Spiritual Shielding"},
-    {id = 3, name = "The Embrace of Tibia"},
+    {id = 2, name = "The Wisdom of Solitude"},
+    {id = 3, name = "The Spark of the Phoenix"},
     {id = 4, name = "The Fire of the Suns"},
-    {id = 5, name = "The Spark of the Phoenix"}
+    {id = 5, name = "The Spiritual Shielding"},
+    {id = 6, name = "The Embrace of Tibia"}
 }
 
 local talkaction = TalkAction("!bless", "/bless")

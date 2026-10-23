@@ -415,9 +415,9 @@ std::string StoreService::deliverPremium(Player& player, const StoreOffer& offer
 std::string StoreService::deliverBlessing(Player& player, const StoreOffer& offer)
 {
 	if (offer.value == -1) {
-		// All regular blessings (1-5).
+		// All regular blessings (2-6; slot 1 is Twist of Fate in this engine).
 		bool added = false;
-		for (uint8_t blessing = 1; blessing <= 5; ++blessing) {
+		for (uint8_t blessing = 2; blessing <= 6; ++blessing) {
 			if (!player.hasBlessing(blessing)) {
 				player.addBlessing(blessing);
 				added = true;
@@ -429,7 +429,7 @@ std::string StoreService::deliverBlessing(Player& player, const StoreOffer& offe
 		return "";
 	}
 
-	if (offer.value >= 1 && offer.value <= 5) {
+	if (offer.value >= 1 && offer.value <= 8) {
 		if (player.hasBlessing(static_cast<uint8_t>(offer.value))) {
 			return "You already have this blessing.";
 		}

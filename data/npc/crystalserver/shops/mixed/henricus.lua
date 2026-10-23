@@ -60,7 +60,27 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
-	local missing, totalBlessPrice = Blessings.getInquisitionPrice(player)
+	-- Tranche 7: the upstream Blessings library (Blessings.getInquisitionPrice /
+	-- player:addMissingBless) was never ported to this datapack, so this
+	-- callback errored on every message and Henricus' blessing (and mission)
+	-- conversation was dead. Local implementation with the classic script's
+	-- semantics (data/npc/scripts/Henricus.lua): the five REGULAR blessings
+	-- are slots 2..6 in this engine (slot 1 is Twist of Fate, src/player.cpp).
+	local missing = 0
+	for b = 2, 6 do
+		if not player:hasBlessing(b) then
+			missing = missing + 1
+		end
+	end
+	local function inquisitionBlessingCost(level)
+		if level <= 30 then
+			return 2000
+		elseif level >= 120 then
+			return 20000 + 75 * (level - 120)
+		end
+		return 200 * (level - 20)
+	end
+	local totalBlessPrice = math.floor(inquisitionBlessingCost(player:getLevel()) * missing * 1.1)
 
 	if MsgContains(message, "inquisitor") then
 		npcHandler:say("The churches of the gods entrusted me with the enormous and responsible task to lead the inquisition. I leave the field work to inquisitors who I recruit from fitting people that cross my way.", npc, creature)
@@ -244,7 +264,11 @@ local function creatureSayCallback(npc, creature, type, message)
 				npcHandler:say("You already have been blessed!", npc, creature)
 			elseif player:removeMoneyBank(totalBlessPrice) then
 				npcHandler:say("You have been blessed by all of five gods!, |PLAYERNAME|.", npc, creature)
-				player:addMissingBless(false)
+				for b = 2, 6 do
+					if not player:hasBlessing(b) then
+						player:addBlessing(b)
+					end
+				end
 				player:getPosition():sendMagicEffect(CONST_ME_HOLYAREA)
 			else
 				npcHandler:say("Come back when you have enough money.", npc, creature)

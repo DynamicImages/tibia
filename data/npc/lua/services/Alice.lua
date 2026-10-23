@@ -42,8 +42,8 @@ local function setupBless(blessId, keywords)
     noNode:respond("Too expensive, eh?")
 end
 
-setupBless(1, {"first bless"})
-setupBless(2, {"second bless"})
-setupBless(3, {"third bless"})
-setupBless(4, {"fourth bless"})
-setupBless(5, {"fifth bless"})
+setupBless(2, {"first bless"})
+setupBless(3, {"second bless"})
+setupBless(4, {"third bless"})
+setupBless(5, {"fourth bless"})
+setupBless(6, {"fifth bless"})

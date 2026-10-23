@@ -548,7 +548,7 @@ std::shared_ptr<const StoreCatalog> StoreCatalog::loadFromXML(std::string_view p
 					continue;
 				}
 			} else if (offer.type == StoreOfferType::Blessing) {
-				if (offer.value != -1 && (offer.value < 1 || offer.value > 5)) {
+				if (offer.value != -1 && (offer.value < 1 || offer.value > 8)) { // blessing slots are 1..8 in this engine (1 = Twist of Fate); see deliverBlessing
 					LOG_ERROR(fmt::format(
 					    "[StoreCatalog::loadFromXML] Offer id={} has invalid blessing value {}.",
 					    offer.id, offer.value));

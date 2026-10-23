@@ -159,12 +159,37 @@ if Modules == nil then
             -- parseMessage returns a string; this fork's removeTotalMoney
             -- is a Lua function that compares raw, so coerce to a number.
             local cost = type(parameters.cost) == "string" and tonumber(npcHandler:parseMessage(parameters.cost, parseInfo)) or parameters.cost
+            -- Reference guards (orts2 StdModule.bless), keyed to THIS
+            -- fork's blessing slots (tranche 7 audit): slot 1 is Twist of
+            -- Fate in the engine death path (src/player.cpp), slot 3 is
+            -- the Spark of the Phoenix at Pydar. orts2's own numbers
+            -- (twist 6, spark 4) do NOT apply here.
+            local kawillStorage = (Storage and Storage.KawillBlessing) or 30014
+            local function hasRegularBlessing(pl)
+                for b = 2, 8 do
+                    if pl:hasBlessing(b) then return true end
+                end
+                return false
+            end
             if player:hasBlessing(parameters.bless) then
                 npcHandler:say(
                     "Gods have already blessed you with this blessing!", cid)
+            elseif parameters.bless == 3 and
+                player:getStorageValue(kawillStorage) ~= 1 then
+                npcHandler:say(
+                    "You need the blessing of the great geomancer first.",
+                    cid)
+            elseif parameters.bless == 1 and not hasRegularBlessing(player) and
+                not player:getItemById(2173, true) then
+                npcHandler:say(
+                    "You don't have any of the other blessings nor an amulet of loss, so it wouldn't make sense to bestow this protection on you now. Remember that it can only protect you from the loss of those!",
+                    cid)
             elseif not player:removeTotalMoney(cost) then
                 npcHandler:say("You don't have enough money for blessing.", cid)
             else
+                if parameters.bless == 3 then
+                    player:setStorageValue(kawillStorage, 0)
+                end
                 player:addBlessing(parameters.bless)
                 npcHandler:say(parameters.text or
                                    "You have been blessed by one of the five gods!",

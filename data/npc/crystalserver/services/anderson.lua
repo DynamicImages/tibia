@@ -80,8 +80,8 @@ local function addTravelKeyword(keyword, cost, destination)
 end
 
 addTravelKeyword("tibia", 0, { x = 32235, y = 31674, z = 7 })
-addTravelKeyword("vega", 20, { x = 32020, y = 31692, z = 7 })
-addTravelKeyword("folda", 20, { x = 32046, y = 31578, z = 7 })
+addTravelKeyword("vega", 10, { x = 32020, y = 31692, z = 7 })
+addTravelKeyword("folda", 10, { x = 32046, y = 31578, z = 7 })
 
 -- Basic
 keywordHandler:addKeyword({ "passage" }, StdModule.say, {

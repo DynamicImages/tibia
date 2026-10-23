@@ -69,7 +69,13 @@ local function addTravelKeyword(keyword, text, cost, destination, condition)
 			npcHandler = npcHandler,
 			text = "Never heard about a place like this.",
 		}, condition)
-		return
+		-- No return here: the travel node below must still register, or a
+		-- player who HAS met the condition can never ride (the refusal
+		-- node's condition simply stops matching and the handler falls
+		-- through to the travel node). Same helper shape as the other
+		-- carpet pilots (uzon/pino/gewen/...). Chemar's used to return
+		-- early, which made his farmine/zao routes unreachable for
+		-- everyone -- proven in readiness/DIALECT-RESIDUAL.md.
 	end
 
 	local travelKeyword = keywordHandler:addKeyword({ keyword }, StdModule.say, {

@@ -95,14 +95,14 @@ void Connection::connect(const std::string_view host, const uint16_t port, const
     m_connectCallback = connectCallback;
 
     const asio::ip::tcp::resolver::query query(host.data(), stdext::unsafe_cast<std::string>(port));
-    m_resolver.async_resolve(query, [this](auto&& error, auto&& endpointIterator) {
-        onResolve(std::move(error), std::move(endpointIterator));
+    m_resolver.async_resolve(query, [capture0 = asConnection()](auto&& error, auto&& endpointIterator) {
+        capture0->onResolve(std::move(error), std::move(endpointIterator));
     });
 
     m_readTimer.cancel();
     m_readTimer.expires_after(std::chrono::seconds(static_cast<uint32_t>(READ_TIMEOUT)));
-    m_readTimer.async_wait([this](auto&& error) {
-        onTimeout(std::move(error));
+    m_readTimer.async_wait([capture0 = asConnection()](auto&& error) {
+        capture0->onTimeout(std::move(error));
     });
 }
 

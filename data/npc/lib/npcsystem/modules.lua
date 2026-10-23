@@ -42,7 +42,19 @@ if Modules == nil then
         end
         local onlyFocus =
             (parameters.onlyFocus == nil or parameters.onlyFocus == true)
-        if not npcHandler:isFocused(cid) and onlyFocus then return false end
+        -- Reference-pack semantics (angelion-86 modules.lua): a node with
+        -- onlyUnfocus=true answers ONLY while the player is not focused
+        -- (e.g. Blind Orc's root catch-all, royal guards' greeting scold)
+        -- and is inert while focused. This fork previously never read
+        -- onlyUnfocus, so such nodes fired on every focused message and
+        -- swallowed the whole conversation (tranche 3, readiness
+        -- ledger/TRANCHE-3.md). For all other calls the guard below is
+        -- equivalent to the previous single condition.
+        local focused = npcHandler:isFocused(cid)
+        if parameters.onlyUnfocus and focused then return false end
+        if not parameters.onlyUnfocus and not focused and onlyFocus then
+            return false
+        end
 
         local parseInfo = {[TAG_PLAYERNAME] = Player(cid):getName(), ["|TIME|"] = Game.getFormattedWorldTime()}
         npcHandler:say(npcHandler:parseMessage(parameters.text or

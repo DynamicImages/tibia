@@ -67200,6 +67200,9 @@
   <spawn centerx="32652" centery="31887" centerz="9" radius="3">
     <npc name="Kroox" x="-1" y="0" z="9" spawntime="60"/>
   </spawn>
+  <spawn centerx="32663" centery="31895" centerz="9" radius="1">
+    <npc name="Uzgod" x="1" y="-1" z="9" spawntime="60"/>
+  </spawn>
   <spawn centerx="32636" centery="31888" centerz="9" radius="3">
     <npc name="Jimbin" x="2" y="0" z="9" spawntime="60"/>
     <npc name="Maryza" x="-2" y="1" z="9" spawntime="60"/>

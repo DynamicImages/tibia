@@ -1,7 +1,7 @@
 -- Rookgaard Rat Bridge
 -- Toggles the drawbridge over the stream at the rat cave entrance.
 -- Two switches at (32098,32204,8) and (32104,32204,8) control the
--- bridge tiles at (32100,32205,8) and (32101,32205,8).
+-- bridge tiles at (32099,32205,8), (32100,32205,8) and (32101,32205,8).
 -- Ported from 7.4 "switch/rook-lader-switch.lua" to TFS 1.8.
 --
 -- 2026-10-22 traversal fix. The 7.4 port was dead three ways on this
@@ -19,8 +19,17 @@
 -- switches are set to match (off 2772 = bridge up, as shipped).
 -- Binding is by switch POSITION (soulpit idiom); the AID registration
 -- is kept so stamping AID 15074 later is sufficient on its own.
+--
+-- 2026-10-23 Exhibit-1 fix: the span is THREE tiles wide, not two.
+-- (32099,32205,8) is also ground 5770 (server-probed on the live map
+-- file; the 2026-10-22 probe only ever read the two eastern tiles).
+-- With only the eastern pair listed, a pull left the western tile up
+-- as a permanent plank: the crossing read as "half working" -- the
+-- char could step onto (32099,32205,8) and was stuck mid-stream with
+-- water ahead. All three tiles are now toggled together.
 
 local bridgePositions = {
+    Position(32099, 32205, 8),
     Position(32100, 32205, 8),
     Position(32101, 32205, 8),
 }

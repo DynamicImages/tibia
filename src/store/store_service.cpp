@@ -8,6 +8,7 @@
 #include "account_coins.h"
 #include "configmanager.h"
 #include "game.h"
+#include "inbox.h"
 #include "iologindata.h"
 #include "item.h"
 #include "logger.h"
@@ -48,7 +49,7 @@ struct InboxItemSnapshot
 	uint16_t count;
 };
 
-std::vector<InboxItemSnapshot> snapshotInboxItems(const StoreInbox& inbox)
+std::vector<InboxItemSnapshot> snapshotInboxItems(const Container& inbox)
 {
 	std::vector<InboxItemSnapshot> snapshot;
 	snapshot.reserve(inbox.size());
@@ -60,7 +61,7 @@ std::vector<InboxItemSnapshot> snapshotInboxItems(const StoreInbox& inbox)
 	return snapshot;
 }
 
-void rollbackInboxDelivery(StoreInbox& inbox, const std::vector<InboxItemSnapshot>& snapshot,
+void rollbackInboxDelivery(Container& inbox, const std::vector<InboxItemSnapshot>& snapshot,
 	                       const Player& player)
 {
 	std::unordered_map<Item*, uint16_t> originalCounts;
@@ -518,9 +519,11 @@ std::string StoreService::deliverItem(Player& player, const StoreOffer& offer)
 		return "Invalid item.";
 	}
 
-	StoreInbox* inbox = player.getStoreInbox();
+	// Store items are delivered to the depot inbox: the 8.6 client has no
+	// store inbox UI, so deliveries there would be unreachable by players.
+	Inbox* inbox = player.getInbox();
 	if (!inbox) {
-		return "Your store inbox is not available.";
+		return "Your depot inbox is not available.";
 	}
 
 	const ItemType& itemType = Item::items[offer.itemId];
@@ -557,33 +560,35 @@ std::string StoreService::deliverItem(Player& player, const StoreOffer& offer)
 		return "Failed to create item.";
 	}
 
+	// FLAG_NOLIMIT is mandatory: Inbox::queryAdd rejects any add without it
+	// (this is the established mail/rent-letter delivery pattern).
 	uint32_t maxQueryCount = 0;
 	const ReturnValue capacityResult = inbox->queryMaxCount(
-	    INDEX_WHEREEVER, *deliveryItems.front(), offer.count, maxQueryCount, 0);
+	    INDEX_WHEREEVER, *deliveryItems.front(), offer.count, maxQueryCount, FLAG_NOLIMIT);
 	if (capacityResult != RETURNVALUE_NOERROR || maxQueryCount < offer.count) {
-		return "Your store inbox is full.";
+		return "Your depot inbox is full.";
 	}
 
 	const auto snapshot = snapshotInboxItems(*inbox);
 	for (const auto& item : deliveryItems) {
 		uint32_t remainderCount = 0;
 		const ReturnValue addResult = g_game.internalAddItem(
-		    inbox, item.get(), INDEX_WHEREEVER, 0, false, remainderCount);
+		    inbox, item.get(), INDEX_WHEREEVER, FLAG_NOLIMIT, false, remainderCount);
 		if (addResult != RETURNVALUE_NOERROR || remainderCount != 0) {
 			rollbackInboxDelivery(*inbox, snapshot, player);
-			return "Your store inbox is full.";
+			return "Your depot inbox is full.";
 		}
 	}
 
-	player.sendTextMessage(MESSAGE_STATUS_SMALL, "Your item was sent to your store inbox.");
+	player.sendTextMessage(MESSAGE_STATUS_SMALL, "Your item was sent to your depot inbox.");
 	return "";
 }
 
 std::string StoreService::deliverHouseItem(Player& player, const StoreOffer& offer)
 {
-	StoreInbox* inbox = player.getStoreInbox();
+	Inbox* inbox = player.getInbox();
 	if (!inbox) {
-		return "Your store inbox is not available.";
+		return "Your depot inbox is not available.";
 	}
 
 	std::vector<uint16_t> deliveryIds = offer.items;
@@ -616,7 +621,7 @@ std::string StoreService::deliverHouseItem(Player& player, const StoreOffer& off
 
 	std::vector<std::shared_ptr<Item>> insertedItems;
 	for (auto& item : createdItems) {
-		if (g_game.internalAddItem(inbox, item.get(), INDEX_WHEREEVER, 0) != RETURNVALUE_NOERROR) {
+		if (g_game.internalAddItem(inbox, item.get(), INDEX_WHEREEVER, FLAG_NOLIMIT) != RETURNVALUE_NOERROR) {
 			for (auto& inserted : insertedItems) {
 				const ReturnValue ret = g_game.internalRemoveItem(inserted.get());
 				if (ret != RETURNVALUE_NOERROR) {
@@ -625,12 +630,12 @@ std::string StoreService::deliverHouseItem(Player& player, const StoreOffer& off
 					    inserted->getID(), static_cast<int>(ret), player.getName()));
 				}
 			}
-			return "Your store inbox is full.";
+			return "Your depot inbox is full.";
 		}
 		insertedItems.push_back(item);
 	}
 
-	player.sendTextMessage(MESSAGE_STATUS_SMALL, "Your house item was sent to your store inbox.");
+	player.sendTextMessage(MESSAGE_STATUS_SMALL, "Your house item was sent to your depot inbox.");
 	return "";
 }
 

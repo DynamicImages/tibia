@@ -10,8 +10,10 @@
 #include "../store/store_protocol.h"
 #include "../store/store_service.h"
 #include "../store/store_types.h"
+#include "../inbox.h"
 #include "../storeinbox.h"
 #include "../tools.h"
+#include "../town.h"
 
 #include <filesystem>
 #include <fstream>
@@ -466,13 +468,14 @@ TEST_CASE(test_store_item_delivery_preserves_full_stackable_quantity)
 	                             uint16_t{250}, uint16_t{255}, uint16_t{256}, uint16_t{300},
 	                             std::numeric_limits<uint16_t>::max()}) {
 		Player player(nullptr);
+		player.setTown(std::make_shared<Town>(1)); // depot inbox requires a town
 		StoreOffer offer;
 		offer.itemId = itemType.id;
 		offer.count = count;
 
 		CHECK(StoreServiceTestAccess::deliverItem(player, offer).empty());
 
-		const StoreInbox* inbox = player.getStoreInbox();
+		const Inbox* inbox = player.getInbox();
 		CHECK(inbox != nullptr);
 		uint32_t deliveredCount = 0;
 		for (const auto& item : inbox->getItemList()) {
@@ -495,12 +498,13 @@ TEST_CASE(test_store_item_delivery_creates_distinct_nonstackable_items)
 	CHECK(!itemType.stackable);
 
 	Player player(nullptr);
+	player.setTown(std::make_shared<Town>(1)); // depot inbox requires a town
 	StoreOffer offer;
 	offer.itemId = ITEM_BAG;
 	offer.count = 3;
 
 	CHECK(StoreServiceTestAccess::deliverItem(player, offer).empty());
-	const StoreInbox* inbox = player.getStoreInbox();
+	const Inbox* inbox = player.getInbox();
 	CHECK(inbox != nullptr);
 	CHECK(inbox->size() == 3);
 	for (const auto& item : inbox->getItemList()) {

@@ -12,11 +12,11 @@
 	</category>
 	<category name="Blessings" icon="store_blessings" description="Blessings reduce experience, skill and equipment loss when your character dies. They are added directly to your character and cannot exceed the regular blessing limit." parent="Consumables">
 		<offer id="2001" name="All regular Blessings" icon="All_regular_Blessings" price="130" eid="0" itemid="0" type="blessing" value="-1" count="5" description="Reduces your character's chance to lose items as well as the amount of experience and skill loss upon death.&#10;&#10;Added directly to your character's Record of Blessings. Characters with a red or black skull will always lose all equipment upon death."/>
-		<offer id="2002" name="The Spiritual Shielding" icon="The_Spiritual_Shielding" price="25" eid="0" itemid="0" type="blessing" value="1" count="1" description="Reduces your character's chance to lose items as well as the amount of experience and skill loss upon death.&#10;&#10;Added directly to your character's Record of Blessings. Characters with a red or black skull will always lose all equipment upon death."/>
-		<offer id="2003" name="The Embrace of Tibia" icon="The_Embrace_of_Tibia" price="25" eid="0" itemid="0" type="blessing" value="2" count="1" description="Reduces your character's chance to lose items as well as the amount of experience and skill loss upon death.&#10;&#10;Added directly to your character's Record of Blessings. Characters with a red or black skull will always lose all equipment upon death."/>
-		<offer id="2004" name="The Fire of the Suns" icon="The_Fire_of_the_Suns" price="25" eid="0" itemid="0" type="blessing" value="3" count="1" description="Reduces your character's chance to lose items as well as the amount of experience and skill loss upon death.&#10;&#10;Added directly to your character's Record of Blessings. Characters with a red or black skull will always lose all equipment upon death."/>
-		<offer id="2005" name="The Wisdom of Solitude" icon="The_Wisdom_of_Solitude" price="25" eid="0" itemid="0" type="blessing" value="4" count="1" description="Reduces your character's chance to lose items as well as the amount of experience and skill loss upon death.&#10;&#10;Added directly to your character's Record of Blessings. Characters with a red or black skull will always lose all equipment upon death."/>
-		<offer id="2006" name="The Spark of the Phoenix" icon="The_Spark_of_the_Phoenix" price="25" eid="0" itemid="0" type="blessing" value="5" count="1" description="Reduces your character's chance to lose items as well as the amount of experience and skill loss upon death.&#10;&#10;Added directly to your character's Record of Blessings. Characters with a red or black skull will always lose all equipment upon death."/>
+		<offer id="2002" name="The Spiritual Shielding" icon="The_Spiritual_Shielding" price="25" eid="0" itemid="0" type="blessing" value="5" count="1" description="Reduces your character's chance to lose items as well as the amount of experience and skill loss upon death.&#10;&#10;Added directly to your character's Record of Blessings. Characters with a red or black skull will always lose all equipment upon death."/>
+		<offer id="2003" name="The Embrace of Tibia" icon="The_Embrace_of_Tibia" price="25" eid="0" itemid="0" type="blessing" value="6" count="1" description="Reduces your character's chance to lose items as well as the amount of experience and skill loss upon death.&#10;&#10;Added directly to your character's Record of Blessings. Characters with a red or black skull will always lose all equipment upon death."/>
+		<offer id="2004" name="The Fire of the Suns" icon="The_Fire_of_the_Suns" price="25" eid="0" itemid="0" type="blessing" value="4" count="1" description="Reduces your character's chance to lose items as well as the amount of experience and skill loss upon death.&#10;&#10;Added directly to your character's Record of Blessings. Characters with a red or black skull will always lose all equipment upon death."/>
+		<offer id="2005" name="The Wisdom of Solitude" icon="The_Wisdom_of_Solitude" price="25" eid="0" itemid="0" type="blessing" value="2" count="1" description="Reduces your character's chance to lose items as well as the amount of experience and skill loss upon death.&#10;&#10;Added directly to your character's Record of Blessings. Characters with a red or black skull will always lose all equipment upon death."/>
+		<offer id="2006" name="The Spark of the Phoenix" icon="The_Spark_of_the_Phoenix" price="25" eid="0" itemid="0" type="blessing" value="3" count="1" description="Reduces your character's chance to lose items as well as the amount of experience and skill loss upon death.&#10;&#10;Added directly to your character's Record of Blessings. Characters with a red or black skull will always lose all equipment upon death."/>
 	</category>
 	<category name="Consumables" icon="store_consumables" description="Consumables and character protection services."/>
 	<category name="Potions" icon="store_potions" description="Potions are delivered to your depot inbox." parent="Consumables">
@@ -75,12 +75,13 @@
 		<offer id="15101" name="Bed (Green)" icon="" price="50" eid="694" itemid="694" type="house" value="0" count="1" description="House decoration.&#10;&#10;Delivered to your depot inbox as a decoration kit. Unwrap it in your own house to place the decoration."/>
 		<offer id="15102" name="Bed (Blue)" icon="" price="50" eid="706" itemid="706" type="house" value="0" count="1" description="House decoration.&#10;&#10;Delivered to your depot inbox as a decoration kit. Unwrap it in your own house to place the decoration."/>
 		<offer id="15103" name="Bed (Red)" icon="" price="50" eid="718" itemid="718" type="house" value="0" count="1" description="House decoration.&#10;&#10;Delivered to your depot inbox as a decoration kit. Unwrap it in your own house to place the decoration."/>
-		<!-- Tranche 7 note: single-blessing offer values below are constrained to 1..5
-     by the CURRENT live binary's StoreCatalog validator. Do NOT rewrite them to
-     canonical blessing slots (2..6) until the store rebuild lane ships the
-     extended validator/deliverBlessing (src/store/store_catalog.cpp,
-     store_service.cpp, slots 1..8) -- the catalog refuses to load otherwise.
-     The offers are dormant (not purchasable) in the meantime. -->
+		<!-- Blessing offer values use the canonical engine slots (1 Twist of
+     Fate, 2 Solitude, 3 Spark, 4 Fire, 5 Spiritual, 6 Embrace, 7 Heart,
+     8 Blood). The flip to canonical values shipped together with the
+     extended StoreCatalog validator and deliverBlessing (slots 1..8) in
+     the binary bundle of 2026-10-23; do not pair these values with an
+     older binary whose validator still gates blessing values to 1..5,
+     because the catalog would refuse to load. -->
 <offer id="15104" name="Bed (Yellow)" icon="" price="50" eid="731" itemid="731" type="house" value="0" count="1" description="House decoration.&#10;&#10;Delivered to your depot inbox as a decoration kit. Unwrap it in your own house to place the decoration."/>
 	</category>
 </store>

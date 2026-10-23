@@ -28,6 +28,14 @@ local npcHandler = NpcHandler:new(keywordHandler)
 
 npcType.onThink = function(npc, interval)
 	npcHandler:onThink(npc, interval)
+	-- Guard behaviour (ported from the legacy script): banish strong monsters lured nearby.
+	local spectators = Game.getSpectators(npc:getPosition(), false, false, 5, 5, 5, 5)
+	for _, spectator in ipairs(spectators) do
+		if spectator:isMonster() and spectator:getMaxHealth() >= 401 then
+			spectator:remove()
+			npc:say("Get lost your beast!", TALKTYPE_MONSTER_SAY)
+		end
+	end
 end
 
 npcType.onAppear = function(npc, creature)
@@ -50,12 +58,27 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
+-- Guard behaviour (ported from the legacy script): insult reaction.
+local condition = Condition(CONDITION_FIRE)
+condition:setParameter(CONDITION_PARAM_DELAYED, 1)
+condition:addDamage(10, 3000, -10)
+
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()
 
 	if not npcHandler:checkInteraction(npc, creature) then
 		return false
+	end
+
+	if table.contains({ "fuck", "idiot", "asshole", "ass", "fag", "stupid", "tyrant", "shit", "lunatic", "retard", "sucker", "shut up", "ugly", "smell", "blow", "cock", "dick", "pussy", "vagina", "bitch", "nigger" }, message) then
+		npcHandler:say("Take this!", npc, creature)
+		npc:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
+		player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
+		player:addCondition(condition)
+		npcHandler:removeInteraction(npc, creature)
+		npcHandler:resetNpc(creature)
+		return true
 	end
 
 	if MsgContains(message, "trouble") and player:getStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.WalterGuard) < 1 and player:getStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.Mission01) ~= -1 then
@@ -88,6 +111,7 @@ end
 npcHandler:setMessage(MESSAGE_GREET, "LONG LIVE THE KING!")
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table

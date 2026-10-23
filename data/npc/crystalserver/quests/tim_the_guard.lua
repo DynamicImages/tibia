@@ -52,7 +52,7 @@ end
 
 local condition = Condition(CONDITION_FIRE)
 condition:setParameter(CONDITION_PARAM_DELAYED, 1)
-condition:addDamage(10, 1000, -10)
+condition:addDamage(10, 3000, -10)
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)

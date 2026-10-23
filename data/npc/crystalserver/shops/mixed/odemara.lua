@@ -50,6 +50,22 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
+npcHandler:setMessage(MESSAGE_GREET, "Be greeted, dear |PLAYERNAME|. Have a look at our gems.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Farewell, |PLAYERNAME|.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Farewell, |PLAYERNAME|.")
+
+-- Classic dialogue ported from data/npc/scripts/Odemara.lua
+-- (dialect-shadow sweep): the crystal file had the shop but no
+-- dialogue at all; wording is the classic's own.
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am responsible for buying and selling gems, pearls, and the like." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am Odemara Taleris, it's a pleasure to meet you." })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "We offer a great assortment of gems and pearls." })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "We offer a great assortment of gems and pearls." })
+keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "We offer a great assortment of gems and pearls." })
+keywordHandler:addKeyword({ "gem" }, StdModule.say, { npcHandler = npcHandler, text = "We trade small diamonds, sapphires, rubies, emeralds, and amethysts." })
+keywordHandler:addKeyword({ "pearls" }, StdModule.say, { npcHandler = npcHandler, text = "We trade white and black pearls." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It's |TIME|." })
+
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {

@@ -70,8 +70,20 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
+	-- The greeting asks if the player wants information and a map guide.
+	-- Arm that question here (topic 2) so a plain "yes" can answer it.
+	if npcHandler:getTopic(playerId) == 0 and (MsgContains(message, "hi") or MsgContains(message, "hello")) then
+		npcHandler:setTopic(playerId, 2)
+	end
+
 	if table.contains({ "map", "marks" }, message) then
 		npcHandler:say("Would you like me to mark locations like - for example - the depot, bank and shops on your map?", npc, creature)
+		npcHandler:setTopic(playerId, 1)
+	elseif MsgContains(message, "yes") and npcHandler:getTopic(playerId) == 2 then
+		npcHandler:say({
+			"Currently, I can tell you all about the town, its temple, the bank, shops, spell trainers and the depot, as well as about the world status.",
+			"Would you like me to mark locations like - for example - the depot, bank and shops on your map?",
+		}, npc, creature)
 		npcHandler:setTopic(playerId, 1)
 	elseif MsgContains(message, "yes") and npcHandler:getTopic(playerId) == 1 then
 		npcHandler:say("Here you go.", npc, creature)
@@ -95,7 +107,7 @@ keywordHandler:addKeyword({ "shops" }, StdModule.say, { npcHandler = npcHandler,
 keywordHandler:addKeyword({ "depot" }, StdModule.say, { npcHandler = npcHandler, text = "The depot is a place where you can safely store your belongings. You are also protected against attacks there. I escort newcomers there, but it's just north of here." })
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I'm the only feline guide in Tibia. I might not have fingers anymore, but with my paw I can still mark important locations on your map and give you some information about the town and the world status." })
 keywordHandler:addKeyword({ "town" }, StdModule.say, { npcHandler = npcHandler, text = "Yalahar is a very old city of gigantic size, consisting of a city centre and eight quarters. The beings that are closest to be called rulers of the city are the Yalahari." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I'm Jonathan. Pleased to meet you." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I'm Edna. Pleased to meet you." })
 
 npcHandler:setMessage(MESSAGE_GREET, "Meow, welcome to Yalahar |PLAYERNAME|! Even though I might not look like it, I can give you {information} and a {map} guide. Need some?")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye.")

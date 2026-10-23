@@ -48,10 +48,16 @@ end
 local vocation = {}
 local town = {}
 local config = {
+	-- 2026-10-22 traversal fix: TOWNS_LIST comes from the engine's stock
+	-- town table, whose ids do NOT match this map (THAIS resolved to
+	-- town 13 = Yalahar; a "thais" choice teleported the player to the
+	-- Yalahar temple and set town_id 13). Pin this map's real town ids,
+	-- read from World.otbm's town nodes (same ids the classic script in
+	-- data/npc/scripts uses): Venore 1, Thais 2, Carlin 4.
 	towns = {
-		["venore"] = TOWNS_LIST.VENORE,
-		["thais"] = TOWNS_LIST.THAIS,
-		["carlin"] = TOWNS_LIST.CARLIN,
+		["venore"] = 1,
+		["thais"] = 2,
+		["carlin"] = 4,
 	},
 	vocations = {
 		["sorcerer"] = {
@@ -81,8 +87,14 @@ local function greetCallback(npc, creature)
 	local playerId = creature:getId()
 	local player = Player(creature)
 	local level = player:getLevel()
-	local minLevelLeaveRook = configManager.getNumber(configKeys.MIN_LEVEL_LEAVE_ROOK)
-	local maxLevelLeaveRook = configManager.getNumber(configKeys.MAX_LEVEL_LEAVE_ROOK)
+	-- 2026-10-22 traversal fix: configKeys.MIN_LEVEL_LEAVE_ROOK /
+	-- MAX_LEVEL_LEAVE_ROOK do not exist in this engine (no such keys in
+	-- config.lua, configmanager, or src); the lookups returned a garbage
+	-- minimum that made the Oracle refuse EVERY player as "CHILD!".
+	-- Canonical Rookgaard bounds, matching the classic script in
+	-- data/npc/scripts and this file's own "LEVEL 9 OR LOWER" text.
+	local minLevelLeaveRook = 8
+	local maxLevelLeaveRook = 10
 
 	if level < minLevelLeaveRook then
 		npcHandler:say("CHILD! COME BACK WHEN YOU HAVE GROWN UP!", npc, creature)

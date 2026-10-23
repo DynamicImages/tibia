@@ -142,10 +142,15 @@ function portalMovement.onStepIn(creature, item, position, fromPosition)
 
     local instanceId = player:getInstanceId()
 
+	-- 2026-10-22 traversal fix: AID 1001 is this map's GENERIC DOOR STAMP
+	-- (katana door, minomage door, Svargrond gates, ...). With the forge
+	-- disabled, the old code bounced every player stepping onto any
+	-- AID-1001 tile ("Sorry, not possible"), making every such door
+	-- impassable even when open. The forge has no portal tile on this
+	-- map, so while it is disabled the movement must be inert. If the
+	-- forge is ever enabled, stamp its real portal with a DEDICATED aid
+	-- instead of 1001 before relying on the branch below.
 	if not isForgeEnabled() and instanceId == 0 then
-		player:sendCancelMessage(RETURNVALUE_NOTPOSSIBLE)
-		player:teleportTo(fromPosition, false, CONST_ME_NONE)
-		fromPosition:sendMagicEffect(CONST_ME_POFF)
 		return true
 	end
 

@@ -226,16 +226,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			local targetVocation = config.starterKits[Vocation(chosenVocation):getName():lower()]
 			if targetVocation then
 				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have received a backpack with starting items for reaching the mainlands.")
-				-- The backpack is created and FILLED first, then given
-				-- -- this fork's own container-gift idiom
-				-- (data/npc/lib/npc.lua, doPlayerBuyItemContainer).
-				-- The classic's give-then-fill order silently loses
-				-- the contents on the current engine build: the
-				-- handle returned by player:addItem for a container
-				-- is not the instance that gets saved, so filling
-				-- through it fills nothing (rig-proven 2026-10-23:
-				-- backpack landed empty, isolated and composite).
-				-- It is also granted BEFORE the equipment: this
+				-- The backpack is granted BEFORE the equipment: this
 				-- engine capacity-gates every add (Player::queryAdd /
 				-- hasCapacity), and with the modern FirstItems login
 				-- kit stacked (493.7 oz total vs cap 470) something
@@ -245,17 +236,33 @@ local function creatureSayCallback(npc, creature, type, message)
 				-- backpack. When everything fits -- the normal case
 				-- -- the order is unobservable and the end state is
 				-- exactly the classic's.
-				local backpack = Game.createItem(2854, 1)
-				if backpack then
+				--
+				-- The shell is placed with an EXPLICIT slot add. A
+				-- plain WHEREVER add on the current engine build
+				-- routes through its quick-loot collect path, which
+				-- clones and scrambles containers (rig-proven
+				-- 2026-10-23: a WHEREVER container grant produced
+				-- two backpacks in random slots with the contents
+				-- split/lost; a fill-first addItemEx hit the same
+				-- path). The slot add returns the live instance, so
+				-- the classic's fill-through-the-handle works.
+				-- If the backpack slot is already taken (the
+				-- FirstItems login backpack), the contents go into
+				-- that backpack and the extra backpack is granted
+				-- as a plain item -- the player still receives
+				-- every classic item.
+				local backpack = player:addItem(2854, 1, true, 1, CONST_SLOT_BACKPACK)
+				local fillTarget = backpack
+				if not fillTarget then
+					fillTarget = player:getSlotItem(CONST_SLOT_BACKPACK)
+				end
+				if fillTarget then
 					for i = 1, #targetVocation[2] do
-						backpack:addItem(targetVocation[2][i][1], targetVocation[2][i][2])
+						fillTarget:addItem(targetVocation[2][i][1], targetVocation[2][i][2])
 					end
-					if player:addItemEx(backpack, false) ~= RETURNVALUE_NOERROR then
-						-- Over capacity even for the backpack alone:
-						-- drop it filled at the player's feet instead
-						-- of losing it (drop-on-map fallback).
-						player:addItemEx(backpack, true, CONST_SLOT_WHEREEVER)
-					end
+				end
+				if not backpack then
+					player:addItem(2854)
 				end
 				for i = 1, #targetVocation[1] do
 					player:addItem(targetVocation[1][i][1], targetVocation[1][i][2])

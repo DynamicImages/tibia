@@ -52,6 +52,17 @@ end
 
 keywordHandler:addKeyword({ "food" }, StdModule.say, { npcHandler = npcHandler, text = "I offer quite a lot of food. Ask me for a {trade} if you're hungry" })
 
+-- Classic dialogue ported from Imalas.lua (dialect-shadow sweep):
+-- the crystal file answered only "food"; wording is the classic's own.
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I'm a shopkeeper. You can buy food here." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Imalas." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Sorry, I have no watch." })
+keywordHandler:addKeyword({ "ghostlands" }, StdModule.say, { npcHandler = npcHandler, text = "Sorry I know nothing more then it has to be a horrible place and that scares me enough." })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "Just have a look at my blackboard." })
+keywordHandler:addKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, text = "Just have a look at my blackboard." })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "Just have a look at my blackboard." })
+keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "Just have a look at my blackboard." })
+
 npcHandler:setMessage(MESSAGE_GREET, "Hello |PLAYERNAME|! What do you need? If it's {food}, you've come to the right place.")
 npcHandler:setMessage(MESSAGE_SENDTRADE, "Yep, take a good look.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)

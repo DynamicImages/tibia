@@ -63,5 +63,23 @@ npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye and come again!")
 npcHandler:setMessage(MESSAGE_SENDTRADE, "Buy all the fish you want. It's fresh and healthy, promised.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
+-- Shop created: Bruno's dialogue promises fish ("You want to buy some
+-- fresh fish?", "Buy all the fish you want") but the crystal file
+-- defined no shop at all -- the classic XML is the only side carrying
+-- his stock: fish, buy 5.
+npcConfig.shop = {
+	{ itemName = "fish", clientId = 3578, buy = 5 },
+}
+
+npcType.onBuyItem = function(npc, player, itemId, subType, amount, ignore, inBackpacks, totalCost)
+	npc:sellItem(player, itemId, amount, subType, 0, ignore, inBackpacks)
+end
+
+npcType.onSellItem = function(npc, player, itemId, subtype, amount, ignore, name, totalCost)
+	player:sendTextMessage(MESSAGE_INFO_DESCR, string.format("Sold %ix %s for %i gold.", amount, name, totalCost))
+end
+
+npcType.onCheckItem = function(npc, player, clientId, subType) end
+
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

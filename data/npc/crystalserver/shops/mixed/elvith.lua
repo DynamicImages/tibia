@@ -108,6 +108,32 @@ npcHandler:setMessage(MESSAGE_GREET, "Ashari |PLAYERNAME|.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Asha Thrazi, |PLAYERNAME|!")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Asha Thrazi, |PLAYERNAME|!")
 
+-- Classic dialogue ported from Elvith.lua (dialect-shadow sweep):
+-- the crystal file answered none of these; wording is the classic's own.
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am Elvith Rollingstone." })
+keywordHandler:addKeyword({ "carlin" }, StdModule.say, { npcHandler = npcHandler, text = "Carlin is a city that thrives for a harmony it can never achive." })
+keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, text = "I heared about Thais and id did not sound like a place I'd want to visit." })
+keywordHandler:addKeyword({ "venore" }, StdModule.say, { npcHandler = npcHandler, text = "By all what I heared this city is not only built into a swamp but its a swamp of intrigue and corruption itself." })
+keywordHandler:addKeyword({ "roderick" }, StdModule.say, { npcHandler = npcHandler, text = "This man trys too hard not to offend someone." })
+keywordHandler:addKeyword({ "olrik" }, StdModule.say, { npcHandler = npcHandler, text = "He appreciates my music and allthough he is loud and clumsy as all humans it seems not everything is lost." })
+keywordHandler:addKeyword({ "harmonies" }, StdModule.say, { npcHandler = npcHandler, text = "Everything is a song. Life, death, history ... everything. To listen to the song of something is the first step to understand it." })
+keywordHandler:addKeyword({ "melodies" }, StdModule.say, { npcHandler = npcHandler, text = "Everything is a song. Life, death, history ... everything. To listen to the song of something is the first step to understand it." })
+keywordHandler:addKeyword({ "harmony" }, StdModule.say, { npcHandler = npcHandler, text = "Everything is a song. Life, death, history ... everything. To listen to the song of something is the first step to understand it." })
+keywordHandler:addKeyword({ "sing" }, StdModule.say, { npcHandler = npcHandler, text = "Sorry, but there is a melody in my heart that wants to be born. I would loose it before by singing right now." })
+keywordHandler:addKeyword({ "elve" }, StdModule.say, { npcHandler = npcHandler, text = "We are the most graceful of all races. We feel the music of the universe in our hearts and souls." })
+keywordHandler:addKeyword({ "dwar" }, StdModule.say, { npcHandler = npcHandler, text = "They could at least use their picks and hammers with more rythm." })
+keywordHandler:addKeyword({ "abdaisim" }, StdModule.say, { npcHandler = npcHandler, text = "The wanderers have no patience. You need patience and passion to create and to enjoy music." })
+keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, text = "Only humans made songs about him and his evil deeds." })
+keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "There are too many songs about that weapon to retell them all. Most of them are human and therefore quite crude anyways." })
+keywordHandler:addKeyword({ "spell" }, StdModule.say, { npcHandler = npcHandler, text = "Sorry, I don't feel like teaching magic today." })
+keywordHandler:addKeyword({ "poetry" }, StdModule.say, { npcHandler = npcHandler, text = "Sorry, I have no issue of this book left." })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I sell lyres, lutes, drums, and simple fanfares." })
+keywordHandler:addKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, text = "I sell lyres, lutes, drums, and simple fanfares." })
+keywordHandler:addKeyword({ "buy" }, StdModule.say, { npcHandler = npcHandler, text = "I sell lyres, lutes, drums, and simple fanfares." })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "I sell lyres, lutes, drums, and simple fanfares." })
+keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "I sell lyres, lutes, drums, and simple fanfares." })
+keywordHandler:addKeyword({ "instrum" }, StdModule.say, { npcHandler = npcHandler, text = "I sell lyres, lutes, drums, and simple fanfares." })
+
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {

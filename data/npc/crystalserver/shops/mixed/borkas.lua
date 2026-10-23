@@ -46,6 +46,23 @@ npcType.onThink = function(npc, interval)
 	npcHandler:onThink(npc, interval)
 end
 
+-- Classic dialogue ported from Borkas.lua (dialect-shadow sweep):
+-- the crystal file answered none of these; wording is the classic's own.
+keywordHandler:addKeyword({ "container" }, StdModule.say, { npcHandler = npcHandler, text = "I seel wooden drawer, dresser, locker, large trunk, box, chest, crate, barrel and trough." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I'm into sellin' furniture. My grandfather was in that business, then my father, and so am I." })
+keywordHandler:addKeyword({ "shop" }, StdModule.say, { npcHandler = npcHandler, text = "I'm into sellin' furniture. My grandfather was in that business, then my father, and so am I." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I'm Borkas Flersson, but let's not waste precious tradin' time with smalltalk" })
+keywordHandler:addKeyword({ "thank" }, StdModule.say, { npcHandler = npcHandler, text = "No prob." })
+keywordHandler:addKeyword({ "allen" }, StdModule.say, { npcHandler = npcHandler, text = "Hes my boss but he likes to be one of us and sells some of his wares personally." })
+keywordHandler:addKeyword({ "richardson" }, StdModule.say, { npcHandler = npcHandler, text = "Hes my boss but he likes to be one of us and sells some of his wares personally." })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I'm selling containers here." })
+keywordHandler:addKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, text = "I'm selling containers here." })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "I'm selling containers here." })
+keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "I'm selling containers here." })
+keywordHandler:addKeyword({ "furniture" }, StdModule.say, { npcHandler = npcHandler, text = "I'm selling containers here." })
+keywordHandler:addKeyword({ "equipment" }, StdModule.say, { npcHandler = npcHandler, text = "I'm selling containers here." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Time is |TIME| now." })
+
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {

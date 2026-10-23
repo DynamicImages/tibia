@@ -98,6 +98,18 @@ npcConfig.shop = {
 	{ itemName = "ultimate mana potion", clientId = 23373, buy = 488 },
 	{ itemName = "ultimate spirit potion", clientId = 23374, buy = 488 },
 	{ itemName = "wild growth rune", clientId = 3156, buy = 160 },
+	{ itemName = "spellbook", clientId = 648, buy = 150 },
+	{ itemName = "snakebite rod", clientId = 3066, buy = 500 },
+	{ itemName = "wand of vortex", clientId = 3074, buy = 500 },
+	{ itemName = "moonlight rod", clientId = 3070, buy = 1000 },
+	{ itemName = "wand of dragonbreath", clientId = 3075, buy = 1000 },
+	{ itemName = "necrotic rod", clientId = 3069, buy = 5000 },
+	{ itemName = "wand of decay", clientId = 3072, buy = 5000 },
+	{ itemName = "terra rod", clientId = 3065, buy = 10000 },
+	{ itemName = "wand of cosmic energy", clientId = 3073, buy = 10000 },
+	{ itemName = "hailstorm rod", clientId = 3067, buy = 15000 },
+	{ itemName = "wand of voodoo", clientId = 8094, buy = 22000 },
+	{ itemName = "underworld rod", clientId = 8082, buy = 30000 },
 }
 -- On buy npc shop message
 npcType.onBuyItem = function(npc, player, itemId, subType, amount, ignore, inBackpacks, totalCost)

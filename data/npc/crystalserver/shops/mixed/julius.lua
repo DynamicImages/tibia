@@ -515,6 +515,8 @@ npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 npcConfig.shop = {
 	{ itemName = "blood preservation", clientId = 11449, sell = 320 },
 	{ itemName = "vampire teeth", clientId = 9685, sell = 275 },
+	{ itemName = "flour", clientId = 3603, buy = 10 },
+	{ itemName = "bulb of garlic", clientId = 8197, buy = 15 },
 }
 
 npcType.onBuyItem = function(npc, player, itemId, subType, amount, ignore, inBackpacks, totalCost)

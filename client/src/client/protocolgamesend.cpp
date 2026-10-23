@@ -26,6 +26,7 @@
 #include "item.h"
 #include "protocolgame.h"
 #include <framework/core/application.h>
+#include <framework/core/graphicalapplication.h> // LINUX-PATCH: g_app is declared here (GraphicalApplication), not in application.h
 #include <framework/stdext/string.h>
 #include "framework/net/outputmessage.h"
 #include "protocolcodes.h"

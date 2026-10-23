@@ -25,6 +25,7 @@
 #include <framework/luaengine/luaobject.h>
 
 #include "attachableobject.h"
+#include "creature.h" // LINUX-PATCH: complete Creature type needed for inline recalculateThingFlag() under GCC two-phase lookup
 #include "declarations.h"
 #include "staticdata.h"
 #include "statictext.h"

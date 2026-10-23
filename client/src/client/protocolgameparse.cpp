@@ -21,6 +21,7 @@
 */
 
 #include "animatedtext.h"
+#include "client.h" // LINUX-PATCH: g_client declaration (was only visible via unity amalgamation order)
 #include "attachedeffect.h"
 #include "attachedeffectmanager.h"
 #include "effect.h"

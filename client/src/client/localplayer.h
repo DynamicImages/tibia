@@ -22,6 +22,8 @@
 
 #pragma once
 
+#include <framework/core/clock.h> // LINUX-PATCH: g_clock used by inline isWalkLocked(); not pulled in by player.h chain
+
 #include "player.h"
 
  // @bindclass

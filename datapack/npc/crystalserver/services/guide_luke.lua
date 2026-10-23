@@ -83,11 +83,21 @@ local function creatureSayCallback(npc, creature, type, message)
 		npcHandler:say("Would you like me to mark locations like - for example - the depot, bank and shops on your map?", npc, creature)
 		npcHandler:setTopic(playerId, 1)
 	elseif MsgContains(message, "yes") and npcHandler:getTopic(playerId) == 2 then
+		-- The greeting asked for information AND a map guide in one
+		-- question, so this "yes" accepts both: give the information
+		-- and add the marks now. (Exhibit 2: previously this branch
+		-- only re-asked the marks question and armed topic 1, so the
+		-- natural hi -> yes -> walk away delivered zero marks.)
 		npcHandler:say({
 			"I can tell you all about the {town}, its {temple}, the {bank}, {shops}, {spell trainers} and the {depot}, as well as about the {world status}.",
-			"Would you like me to mark locations like - for example - the depot, bank and shops on your map?",
+			"Here you go.",
 		}, npc, creature)
-		npcHandler:setTopic(playerId, 1)
+		local mark
+		for i = 1, #configMarks do
+			mark = configMarks[i]
+			player:addMapMark(mark.position, mark.markId, mark.description)
+		end
+		npcHandler:setTopic(playerId, 0)
 	elseif MsgContains(message, "yes") and npcHandler:getTopic(playerId) == 1 then
 		npcHandler:say("Here you go.", npc, creature)
 		local mark

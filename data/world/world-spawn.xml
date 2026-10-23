@@ -9717,7 +9717,7 @@
     <monster name="Souleater" x="1" y="0" z="6" spawntime="60"/>
   </spawn>
   <spawn centerx="31946" centery="31046" centerz="6" radius="4">
-    <npc name="Captain Haba Ship" x="-1" y="-3" z="6" spawntime="59"/>
+    <npc name="Captain Haba (Open Sea)" x="-1" y="-3" z="6" spawntime="59"/>
   </spawn>
   <spawn centerx="33160" centery="31046" centerz="6" radius="1">
     <monster name="Souleater" x="1" y="0" z="6" spawntime="60"/>
@@ -14308,7 +14308,7 @@
     <monster name="Sibang" x="-1" y="3" z="6" spawntime="60"/>
   </spawn>
   <spawn centerx="32161" centery="32556" centerz="6" radius="3">
-    <npc name="Jack Fate Goroma" x="0" y="2" z="6" spawntime="60"/>
+    <npc name="Jack Fate (Goroma)" x="0" y="2" z="6" spawntime="60"/>
   </spawn>
   <spawn centerx="33090" centery="32556" centerz="6" radius="2">
     <monster name="Larva" x="2" y="-2" z="6" spawntime="59"/>
@@ -14526,7 +14526,7 @@
     <monster name="Lich" x="-1" y="2" z="6" spawntime="59"/>
   </spawn>
   <spawn centerx="31914" centery="32710" centerz="6" radius="3">
-    <npc name="Captain Max Calassa" x="1" y="0" z="6" spawntime="60"/>
+    <npc name="Captain Max (Calassa)" x="1" y="0" z="6" spawntime="60"/>
   </spawn>
   <spawn centerx="33049" centery="32721" centerz="6" radius="2">
     <monster name="Dragon" x="0" y="-1" z="6" spawntime="60"/>
@@ -17913,7 +17913,7 @@
     <monster name="Lizard Legionnaire" x="1" y="3" z="7" spawntime="60"/>
   </spawn>
   <spawn centerx="32463" centery="31174" centerz="7" radius="2">
-    <npc name="Buddel Helheim" x="-1" y="-1" z="7" spawntime="59"/>
+    <npc name="Buddel (Helheim)" x="-1" y="-1" z="7" spawntime="59"/>
   </spawn>
   <spawn centerx="32703" centery="31174" centerz="7" radius="2">
     <monster name="Mutated Human" x="-2" y="0" z="7" spawntime="60"/>
@@ -18050,7 +18050,7 @@
     <monster name="Skeleton" x="-1" y="-1" z="7" spawntime="60"/>
   </spawn>
   <spawn centerx="32942" centery="31182" centerz="7" radius="2">
-    <npc name="Tarak Sunken" x="-1" y="-1" z="7" spawntime="60"/>
+    <npc name="Tarak (Sunken)" x="-1" y="-1" z="7" spawntime="60"/>
   </spawn>
   <spawn centerx="33036" centery="31182" centerz="7" radius="1">
     <monster name="Lizard Legionnaire" x="1" y="0" z="7" spawntime="60"/>
@@ -18678,7 +18678,7 @@
     <monster name="Lizard Legionnaire" x="2" y="1" z="7" spawntime="60"/>
   </spawn>
   <spawn centerx="32333" centery="31228" centerz="7" radius="2">
-    <npc name="Buddel Tyrsung" x="-1" y="-1" z="7" spawntime="59"/>
+    <npc name="Buddel (Tyrsung)" x="-1" y="-1" z="7" spawntime="59"/>
   </spawn>
   <spawn centerx="32895" centery="31228" centerz="7" radius="1">
     <npc name="Oliver" x="-1" y="0" z="7" spawntime="60"/>
@@ -20416,7 +20416,7 @@
     <monster name="Snake" x="2" y="0" z="7" spawntime="59"/>
   </spawn>
   <spawn centerx="32564" centery="31313" centerz="7" radius="1">
-    <npc name="Maris Fenrock" x="0" y="0" z="7" spawntime="59"/>
+    <npc name="Maris (Fenrock)" x="0" y="0" z="7" spawntime="59"/>
   </spawn>
   <spawn centerx="32722" centery="31313" centerz="7" radius="1">
     <monster name="Smuggler" x="0" y="-1" z="7" spawntime="60"/>
@@ -21269,7 +21269,7 @@
     <monster name="sandcrawler" x="2" y="3" z="7" spawntime="60"/>
   </spawn>
   <spawn centerx="32153" centery="31375" centerz="7" radius="2">
-    <npc name="Buddel Raider Camp" x="0" y="1" z="7" spawntime="59"/>
+    <npc name="Buddel (Raider Camp)" x="0" y="1" z="7" spawntime="59"/>
   </spawn>
   <spawn centerx="33287" centery="31375" centerz="7" radius="6">
     <monster name="sandcrawler" x="0" y="-4" z="7" spawntime="60"/>
@@ -21302,7 +21302,7 @@
     <monster name="Barbarian Brutetamer" x="-1" y="3" z="7" spawntime="59"/>
   </spawn>
   <spawn centerx="32225" centery="31381" centerz="7" radius="2">
-    <npc name="Buddel Okolnir" x="-1" y="0" z="7" spawntime="59"/>
+    <npc name="Buddel (Okolnir)" x="-1" y="0" z="7" spawntime="59"/>
   </spawn>
   <spawn centerx="31997" centery="31382" centerz="7" radius="3">
     <monster name="Barbarian Brutetamer" x="3" y="1" z="7" spawntime="59"/>
@@ -21922,7 +21922,7 @@
     <monster name="Cyclops Smith" x="-1" y="-1" z="7" spawntime="60"/>
   </spawn>
   <spawn centerx="32640" centery="31438" centerz="7" radius="1">
-    <npc name="Maris Fenrock" x="0" y="-1" z="7" spawntime="59"/>
+    <npc name="Maris (Fenrock)" x="0" y="-1" z="7" spawntime="59"/>
   </spawn>
   <spawn centerx="33199" centery="31438" centerz="7" radius="6">
     <monster name="Gnarlhound" x="4" y="-3" z="7" spawntime="60"/>
@@ -23080,7 +23080,7 @@
     <monster name="Lizard Sentinel" x="2" y="2" z="7" spawntime="60"/>
   </spawn>
   <spawn centerx="32857" centery="31549" centerz="7" radius="1">
-    <npc name="Harlow Vengoth" x="0" y="0" z="7" spawntime="59"/>
+    <npc name="Harlow (Vengoth)" x="0" y="0" z="7" spawntime="59"/>
   </spawn>
   <spawn centerx="32904" centery="31549" centerz="7" radius="3">
     <monster name="Haunted Treeling" x="3" y="-3" z="7" spawntime="60"/>
@@ -34321,7 +34321,7 @@
     <monster name="Lizard Sentinel" x="-1" y="1" z="7" spawntime="60"/>
   </spawn>
   <spawn centerx="32026" centery="32814" centerz="7" radius="2">
-    <npc name="Sebastian Nargor" x="1" y="0" z="7" spawntime="60"/>
+    <npc name="Sebastian (Nargor)" x="1" y="0" z="7" spawntime="60"/>
   </spawn>
   <spawn centerx="32653" centery="32814" centerz="7" radius="1">
     <monster name="spider" x="1" y="0" z="7" spawntime="60"/>

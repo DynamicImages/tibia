@@ -17,8 +17,11 @@
 -- (transformId 5770 <-> 4615). The toggle is driven by the CURRENT
 -- bridge ground so every pull visibly flips the bridge, and the
 -- switches are set to match (off 2772 = bridge up, as shipped).
--- Binding is by switch POSITION (soulpit idiom); the AID registration
--- is kept so stamping AID 15074 later is sufficient on its own.
+-- Binding is by switch POSITION (soulpit idiom). The legacy AID 15074
+-- registration was retired 2026-10-23 (verification pilot, mechanical
+-- queue): the stamp census proves AID 15074 exists nowhere on the map,
+-- and the position binding below is the proven live mechanism — see
+-- readiness/MECHANICAL-QUEUE.md.
 --
 -- 2026-10-23 Exhibit-1 fix: the span is THREE tiles wide, not two.
 -- (32099,32205,8) is also ground 5770 (server-probed on the live map
@@ -80,7 +83,6 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
     return true
 end
 
-action:aid(15074)
 for _, switchPos in ipairs(switchPositions) do
     action:position(switchPos)
 end

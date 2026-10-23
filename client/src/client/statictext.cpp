@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2010-2024 OTClient <https://github.com/edubart/otclient>
+ * Copyright (c) 2010-2026 OTClient <https://github.com/edubart/otclient>
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -21,11 +21,14 @@
  */
 
 #include "statictext.h"
-#include "framework/core/graphicalapplication.h"
+#include <regex>
+
+#include "gameconfig.h"
 #include "map.h"
-#include <framework/core/clock.h>
-#include <framework/core/eventdispatcher.h>
-#include <framework/graphics/fontmanager.h>
+#include "framework/core/clock.h"
+#include "framework/core/eventdispatcher.h"
+#include "framework/core/graphicalapplication.h"
+#include "framework/graphics/fontmanager.h"
 
 StaticText::StaticText()
 {
@@ -35,17 +38,16 @@ StaticText::StaticText()
 
 void StaticText::drawText(const Point& dest, const Rect& parentRect)
 {
-    const auto& textSize = m_cachedText.getTextSize();
+    Size textSize = m_cachedText.getTextSize();
+    // OTC-Fonticak base offset is Point(20, 5), but their MapView adds Point(8, 0) before calling drawText.
+    // Since this client doesn't add the 8 in MapView, we apply the total +28 X offset here.
+    Rect rect = Rect(dest.x + 28 - (textSize.width() / 2), dest.y + 5 - textSize.height(), textSize);
+    rect.bind(parentRect);
 
-    auto rect = Rect(dest - Point(textSize.width() / 2, textSize.height()) + (Point(20, 5) / g_app.getStaticTextScale()), textSize);
-    if (g_app.getStaticTextScale() == PlatformWindow::DEFAULT_DISPLAY_DENSITY)
-        rect.bind(parentRect);
-
-    // draw only if the real center is not too far from the parent center, or its a yell
-    //if(g_map.isAwareOfPosition(m_position) || isYell()) {
     m_cachedText.draw(rect, m_color);
-    //}
 }
+
+
 
 void StaticText::setText(const std::string_view text) { m_cachedText.setText(text); }
 void StaticText::setFont(const std::string_view fontName) { m_cachedText.setFont(g_fonts.getFont(fontName)); }
@@ -147,6 +149,48 @@ void StaticText::compose()
             text += "\n";
     }
 
-    m_cachedText.setText(text);
+    std::vector<std::pair<int, Color>> textColors;
+    std::string finalCleanText;
+    
+    static const std::regex expColor(R"(\{([^\}]+),[ ]*([^\}]+)\})");
+    std::smatch res;
+    std::string _text = text;
+
+    while (std::regex_search(_text, res, expColor)) {
+        std::string prefix = res.prefix().str();
+        if (!prefix.empty()) {
+            textColors.emplace_back(finalCleanText.size(), m_color);
+            finalCleanText.append(prefix);
+        }
+        
+        auto color = Color(res[2].str());
+        std::string colorContent = res[1].str();
+        
+        static const std::regex expEvent(R"(\[text-event\](.*?)\[/text-event\])");
+        std::smatch eventMatch;
+        std::string cleanColorContent;
+        std::string tempColorContent = colorContent;
+        while(std::regex_search(tempColorContent, eventMatch, expEvent)) {
+            cleanColorContent += eventMatch.prefix().str();
+            std::string eventContent = eventMatch[1].str();
+            if (!eventContent.empty() && eventContent[0] == '\x01')
+                eventContent = eventContent.substr(1);
+            cleanColorContent += eventContent;
+            tempColorContent = eventMatch.suffix().str();
+        }
+        cleanColorContent += tempColorContent;
+
+        textColors.emplace_back(finalCleanText.size(), color);
+        finalCleanText.append(cleanColorContent);
+        _text = res.suffix().str();
+    }
+    
+    if (!_text.empty()) {
+        textColors.emplace_back(finalCleanText.size(), m_color);
+        finalCleanText.append(_text);
+    }
+
+    m_cachedText.setTextColors(textColors);
+    m_cachedText.setText(textColors.empty() ? text : finalCleanText);
     m_cachedText.wrapText(275);
 }

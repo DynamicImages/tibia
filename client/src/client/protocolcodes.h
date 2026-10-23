@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2010-2024 OTClient <https://github.com/edubart/otclient>
+ * Copyright (c) 2010-2026 OTClient <https://github.com/edubart/otclient>
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -77,12 +77,17 @@ namespace Proto
         GameServerCreatureShader = 54,
         GameServerMapShader = 55,
         GameServerCreatureTyping = 56,
+        GameServerAttachedPaperdoll = 60,
+        GameServerDetachPaperdoll = 61,
         GameServerFeatures = 67,
         GameServerFloorDescription = 75,
+        GameServerItemsPriceList = 83,
 
         // original tibia ONLY
+        GameServerWeaponProficiencyExperience = 92,
         GameServerImbuementDurations = 93,
         GameServerPassiveCooldown = 94,
+        GameServerOpenWheelWindow = 95, // 0x5F
         GameServerBosstiaryData = 97,
         GameServerBosstiarySlots = 98,
         GameServerSendClientCheck = 99,
@@ -117,8 +122,10 @@ namespace Proto
         GameServerTextEffect = 132,
         GameServerMissleEffect = 133, // Anthem on 13.x
         GameServerItemClasses = 134,
-        GameServerTrappers = 135,
+        GameServerTrappers = 135, // GameServerOpenForge = 135,
+        GameServerBrowseForgeHistory = 136,
         GameServerCloseForgeWindow = 137,
+        GameServerForgeResult = 138,
         GameServerCreatureData = 139,
         GameServerCreatureHealth = 140,
         GameServerCreatureLight = 141,
@@ -170,10 +177,13 @@ namespace Proto
         GameServerFloorChangeUp = 190,
         GameServerFloorChangeDown = 191,
         GameServerLootContainers = 192,
+        GameServerMonkData = 193,
         GameServerCyclopediaHouseAuctionMessage = 195,
+        GameServerWeaponProficiencyInfo = 196,
         GameServerCyclopediaHousesInfo = 198,
         GameServerCyclopediaHouseList = 199,
         GameServerChooseOutfit = 200,
+        GameServerExivaRestrictions = 202,
         GameServerSendUpdateImpactTracker = 204,
         GameServerSendItemsPrice = 205,
         GameServerSendUpdateSupplyTracker = 206,
@@ -235,6 +245,7 @@ namespace Proto
         ClientPingBack = 30,
         ClientUseStash = 40,
         ClientBestiaryTrackerStatus = 42,
+        ClientPartyAnalyzerAction = 43,
 
         // all in game opcodes must be equal or greater than 50
         ClientFirstGameOpcode = 50,
@@ -248,6 +259,8 @@ namespace Proto
 
         // original tibia ONLY
         ClientImbuementDurations = 96,
+        ClientOpenWheel = 97, // server received 0x61
+        ClientSaveWheel = 98, // server received 0x62
         ClientAutoWalk = 100,
         ClientWalkNorth = 101,
         ClientWalkEast = 102,
@@ -315,8 +328,10 @@ namespace Proto
         ClientBosstiaryRequestSlotAction = 176,
         ClientRequestHighscore = 177,
         ClientCancelAttackAndFollow = 190,
+        ClientForgeEnter = 191,
+        ClientForgeBrowseHistory = 192,
         ClientUpdateTile = 201,
-        ClientRefreshContainer = 202,
+        ClientRefreshContainer = 202, // > 11.00 ClientExivaRestrictions 
         ClientBrowseField = 203,
         ClientSeekInContainer = 204,
         ClientInspectionObject = 205,
@@ -341,7 +356,7 @@ namespace Proto
         ClientCyclopediaSendBuyCharmRune = 228,
         ClientCyclopediaRequestCharacterInfo = 229,
         ClientBugReport = 230,
-        ClientRuleViolation = 231,
+        ClientWheelGemAction = 231, // 0xE7 usado em gemas, desabilitado para ClientRuleViolation = 231
         ClientDebugReport = 232,
         ClientPreyAction = 235,
         ClientPreyRequest = 237,

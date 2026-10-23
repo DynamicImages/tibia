@@ -7,26 +7,58 @@ Services = {
     --status = "http://localhost/login.php", --./client_entergame | ./client_topmenu
     --websites = "http://localhost/?subtopic=accountmanagement", --./client_entergame "Forgot password and/or email"
     --createAccount = "http://localhost/clientcreateaccount.php", --./client_entergame -- createAccount.lua
+    --getCoinsUrl = "http://localhost/?subtopic=shop&step=terms", --./game_market
 }
 
---[[
-Servers_init = {
-    ["http://127.0.0.1/login.php"] = {
-        ["port"] = 80,
-        ["protocol"] = 1320,
-        ["httpLogin"] = true
-    },
-    ["ip.net"] = {
-        ["port"] = 7171,
-        ["protocol"] = 860,
-        ["httpLogin"] = false
-    },
-}
-]]
+--- Enables or disables the entire server configuration block.
+-- Set to `false` to disable all configuration below.
+local ENABLE_SERVERS = true
 
-g_app.setName("OTClient - Redemption");
-g_app.setCompactName("otclient");
-g_app.setOrganizationName("otcr");
+---
+-- @module Servers_init
+-- Configuration table for all servers used by the system.
+--
+-- This entire block is conditionally enabled based on ENABLE_SERVERS.
+-- When ENABLE_SERVERS == false, everything is ignored/disabled.
+--
+
+---
+-- Server configuration system for multi-server or multi-world clients.
+--
+-- This structure allows a single client build to connect to multiple servers
+-- without requiring duplicate client folders.
+--
+-- A server that hosts several worlds, or that provides a separate test environment,
+-- can simply define additional entries inside this configuration table.
+--
+-- Instead of maintaining multiple client installations (one per world/server),
+-- the client can switch between servers by selecting the desired configuration entry.
+-- This simplifies testing, avoids redundant directories, and centralizes connection settings.
+--
+-- The ENABLE_SERVERS flag allows the entire configuration block to be enabled or disabled
+-- without deleting or commenting out individual entries.
+--
+
+Servers_init = {}
+
+if ENABLE_SERVERS then
+
+    ---
+    -- List of servers and their configuration parameters.
+    -- Each entry defines port, protocol, and authentication options.
+    -- @table Servers_init
+    --
+    Servers_init = {
+        ["127.0.0.1"] = {
+            port = 7171,
+            protocol = 860
+        }
+    }
+end
+
+g_app.setName("OTClient - Fonticak");
+g_app.setCompactName("otcFonticak");
+g_app.setOrganizationName("otcFonticak");
 
 g_app.hasUpdater = function()
     return (Services.updater and Services.updater ~= "" and g_modules.getModule("updater"))
@@ -59,6 +91,9 @@ end
 if not g_resources.addSearchPath(g_resources.getWorkDir() .. 'modules', true) then
     g_logger.fatal('Unable to add modules directory to the search path.')
 end
+
+g_html.addGlobalStyle('/data/styles/html.css')
+g_html.addGlobalStyle('/data/styles/custom.css')
 
 -- try to add mods path too
 g_resources.addSearchPath(g_resources.getWorkDir() .. 'mods', true)

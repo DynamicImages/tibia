@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2010-2024 OTClient <https://github.com/edubart/otclient>
+ * Copyright (c) 2010-2026 OTClient <https://github.com/edubart/otclient>
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -22,13 +22,7 @@
 
 #pragma once
 
-#include "thingtype.h"
 #include "staticdata.h"
-#include <framework/global.h>
-
-#ifdef FRAMEWORK_EDITOR
-#include "itemtype.h"
-#endif
 
 using RaceList = std::vector<RaceType>;
 static const RaceType emptyRaceType{};
@@ -80,9 +74,10 @@ public:
 
     uint32_t getDatSignature() { return m_datSignature; }
     uint16_t getContentRevision() { return m_contentRevision; }
+    const std::string& getAssetIdentifier() { return m_assetIdentifier; }
 
     bool isDatLoaded() { return m_datLoaded; }
-    bool isValidDatId(const uint16_t id, const ThingCategory category) const { return id >= 1 && id < m_thingTypes[category].size(); }
+    bool isValidDatId(const uint16_t id, const ThingCategory category) const { return category < ThingLastCategory && id >= 1 && id < m_thingTypes[category].size(); }
 
 private:
     ThingTypeList m_thingTypes[ThingLastCategory];
@@ -94,6 +89,7 @@ private:
 
     uint32_t m_datSignature{ 0 };
     uint16_t m_contentRevision{ 0 };
+    std::string m_assetIdentifier;
 
 #ifdef FRAMEWORK_EDITOR
     ItemTypePtr m_nullItemType;

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2010-2024 OTClient <https://github.com/edubart/otclient>
+ * Copyright (c) 2010-2026 OTClient <https://github.com/edubart/otclient>
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,6 +23,7 @@
 #pragma once
 
 #include "scheduledevent.h"
+#include <framework/util/spinlock.h>
 
 enum class TaskGroup : int8_t
 {
@@ -83,12 +84,13 @@ public:
     void poll();
 
     EventPtr addEvent(const std::function<void()>& callback);
-    void asyncEvent(std::function<void()>&& callback);
+    EventPtr addEventEx(const std::string& function, const std::function<void()>& callback);
     void deferEvent(const std::function<void()>& callback);
+    void deferEventEx(const std::string& function, const std::function<void()>& callback);
     ScheduledEventPtr scheduleEvent(const std::function<void()>& callback, int delay);
+    ScheduledEventPtr scheduleEventEx(const std::string& function, const std::function<void()>& callback, int delay);
     ScheduledEventPtr cycleEvent(const std::function<void()>& callback, int delay);
-
-    void startEvent(const ScheduledEventPtr& event);
+    ScheduledEventPtr cycleEventEx(const std::string& function, const std::function<void()>& callback, int delay);
 
     const auto& context() const {
         return dispacherContext;
@@ -96,6 +98,14 @@ public:
 
 private:
     thread_local static DispatcherContext dispacherContext;
+
+    enum class ThreadTaskEventState
+    {
+        ADDING,
+        ADDED,
+        MERGING,
+        MERGED,
+    };
 
     // Thread Events
     struct ThreadTask
@@ -107,21 +117,29 @@ private:
 
         std::vector<EventPtr> events;
         std::vector<Event> deferEvents;
-        std::vector<Event> asyncEvents;
         std::vector<ScheduledEventPtr> scheduledEventList;
-        std::mutex mutex;
-        std::atomic_bool hasEvents;
-        std::atomic_bool hasDeferEvents;
+        SpinLock lock;
     };
 
     inline void mergeEvents();
     inline void executeEvents();
-    inline void executeAsyncEvents();
     inline void executeDeferEvents();
     inline void executeScheduledEvents();
 
     const std::unique_ptr<ThreadTask>& getThreadTask() const {
         return m_threads[stdext::getThreadId() % m_threads.size()];
+    }
+
+    template<typename Result = void, typename Inserter>
+    Result pushThreadTask(Inserter inserter) {
+        const auto& thread = getThreadTask();
+        SpinLock::Guard guard(thread->lock);
+        if constexpr (std::is_void_v<Result>) {
+            inserter(thread);
+        } else {
+            Result result = inserter(thread);
+            return result;
+        }
     }
 
     size_t m_pollEventsSize{};
@@ -132,7 +150,6 @@ private:
     // Main Events
     std::vector<EventPtr> m_eventList;
     std::vector<Event> m_deferEventList;
-    std::vector<Event> m_asyncEventList;
     phmap::btree_multiset<ScheduledEventPtr, ScheduledEvent::Compare> m_scheduledEventList;
 };
 

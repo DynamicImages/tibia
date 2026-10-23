@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2010-2024 OTClient <https://github.com/edubart/otclient>
+ * Copyright (c) 2010-2026 OTClient <https://github.com/edubart/otclient>
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -21,22 +21,27 @@
  */
 
 #include "texture.h"
-#include "framebuffer.h"
+
+#include "drawpoolmanager.h"
 #include "graphics.h"
 #include "image.h"
+#include "textureatlas.h"
 #include "texturemanager.h"
-
-#include <framework/core/application.h>
-#include <framework/core/eventdispatcher.h>
+#include "framework/core/eventdispatcher.h"
 #include <framework/core/graphicalapplication.h>
+#include <framework/util/stats.h>
 
  // UINT16_MAX = just to avoid conflicts with GL generated ID.
 static std::atomic_uint32_t UID(UINT16_MAX);
 
-Texture::Texture() : m_uniqueId(UID.fetch_add(1)) { generateHash(); }
+Texture::Texture() : m_uniqueId(UID.fetch_add(1)) {
+    generateHash();
+    g_stats.addTexture();
+}
 Texture::Texture(const Size& size) : m_uniqueId(UID.fetch_add(1))
 {
     generateHash();
+    g_stats.addTexture();
     if (!setupSize(size))
         return;
 
@@ -50,6 +55,7 @@ Texture::Texture(const Size& size) : m_uniqueId(UID.fetch_add(1))
 Texture::Texture(const ImagePtr& image, const bool buildMipmaps, const bool compress) : m_uniqueId(UID.fetch_add(1))
 {
     generateHash();
+    g_stats.addTexture();
 
     setProp(Prop::compress, compress);
     setProp(Prop::buildMipmaps, buildMipmaps);
@@ -63,10 +69,12 @@ Texture::~Texture()
     assert(!g_app.isTerminated());
 #endif
     if (g_graphics.ok() && m_id != 0) {
-        g_mainDispatcher.addEvent([id = m_id] {
+        g_mainDispatcher.addEvent([id = m_id, smooth = isSmooth()]() mutable {
+            g_drawPool.removeTextureFromAtlas(id, smooth);
             glDeleteTextures(1, &id);
         });
     }
+    g_stats.removeTexture();
 }
 
 void Texture::create()
@@ -126,10 +134,21 @@ void Texture::setSmooth(const bool smooth)
         return;
 
     setProp(Prop::smooth, smooth);
+
     if (!m_id) return;
 
-    bind();
-    setupFilters();
+    if (!canCacheInAtlas()) {
+        bind();
+        setupFilters();
+    } else
+        g_drawPool.removeTextureFromAtlas(m_id, !smooth);
+}
+
+void Texture::allowAtlasCache() {
+    bool smooth = isSmooth();
+    if (smooth) setSmooth(false);
+    setProp(Prop::_allowAtlasCache, true);
+    setSmooth(smooth);
 }
 
 void Texture::setRepeat(const bool repeat)
@@ -138,6 +157,7 @@ void Texture::setRepeat(const bool repeat)
         return;
 
     setProp(Prop::repeat, repeat);
+
     if (!m_id) return;
 
     bind();
@@ -216,6 +236,16 @@ void Texture::setupTranformMatrix()
     m_transformMatrixId = g_textures.getMatrixId(m_size, getProp(upsideDown));
 }
 
+const AtlasRegion* Texture::getAtlasRegion() const {
+    if (g_drawPool.isValid() && g_drawPool.getAtlas()) {
+        if (const auto region = m_atlas[g_drawPool.getAtlas()->getType()]) {
+            return region->isEnabled() ? region : nullptr;
+        }
+    }
+
+    return nullptr;
+}
+
 void Texture::setupPixels(const int level, const Size& size, const uint8_t* pixels, const int channels, const bool
 #ifndef OPENGL_ES
                           compress
@@ -223,12 +253,15 @@ void Texture::setupPixels(const int level, const Size& size, const uint8_t* pixe
 ) const
 {
     GLenum format = 0;
+    GLenum internalFormat = GL_R8;
     switch (channels) {
         case 4:
             format = GL_RGBA;
+            internalFormat = GL_RGBA;
             break;
         case 3:
             format = GL_RGB;
+            internalFormat = GL_RGB;
             break;
         case 2:
             format = GL_LUMINANCE_ALPHA;
@@ -237,8 +270,6 @@ void Texture::setupPixels(const int level, const Size& size, const uint8_t* pixe
             format = GL_LUMINANCE;
             break;
     }
-
-    GLenum internalFormat = GL_RGBA;
 
 #ifdef OPENGL_ES
     //TODO

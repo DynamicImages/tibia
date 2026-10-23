@@ -159,6 +159,14 @@ function zoomOut()
     mapController.ui.minimapBorder.minimap:zoomOut()
 end
 
+function openCyclopediaMap()
+    if g_game.getClientVersion() >= 1310 then
+        modules.game_cyclopedia.toggle('map')
+    else
+        return fullscreen()
+    end
+end
+
 function fullscreen()
     local minimapWidget = mapController.ui.minimapBorder.minimap
     if not minimapWidget then
@@ -174,7 +182,7 @@ function fullscreen()
         fullscreenWidget = nil
         minimapWidget:setParent(mapController.ui.minimapBorder)
         minimapWidget:fill('parent')
-        mapController.ui:show(true)
+        mapController.ui:show()
         zoom = minimapWidget.zoomMinimap
         g_keyboard.unbindKeyDown('Escape')
         minimapWidget.fullMapView = false
@@ -267,7 +275,7 @@ function extendedView(extendedView)
         if not mainRightPanel:hasChild(mapController.ui) then
             mainRightPanel:insertChild(1, mapController.ui)
         end
-        mapController.ui:show(true)
+        mapController.ui:show()
 
     end
     mapController.ui.moveOnlyToMain = not extendedView

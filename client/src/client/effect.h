@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2010-2024 OTClient <https://github.com/edubart/otclient>
+ * Copyright (c) 2010-2026 OTClient <https://github.com/edubart/otclient>
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,17 +23,18 @@
 #pragma once
 
 #include "thing.h"
-#include <framework/core/timer.h>
 
-// @bindclass
+ // @bindclass
 class Effect final : public Thing
 {
 public:
-    void draw(const Point& /*dest*/, bool drawThings = true, const LightViewPtr & = nullptr) override;
+    void draw(const Point& /*dest*/, bool drawThings = true, LightView* = nullptr) override;
     void setId(uint32_t id) override;
-    void setPosition(const Position& position, uint8_t stackPos = 0, bool hasElevation = false) override;
+    void setPosition(const Position& position, uint8_t stackPos = 0) override;
+    void setPermanent(bool permanent) { m_permanent = permanent; }
 
-    bool isEffect() override { return true; }
+    bool isEffect() const override { return true; }
+    bool isPermanent() const { return m_permanent; }
     bool waitFor(const EffectPtr&);
 
     EffectPtr asEffect() { return static_self_cast<Effect>(); }
@@ -47,4 +48,5 @@ private:
 
     uint16_t m_duration{ 0 };
     uint16_t m_timeToStartDrawing{ 0 };
+    bool m_permanent{ false };
 };

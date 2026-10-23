@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2010-2024 OTClient <https://github.com/edubart/otclient>
+ * Copyright (c) 2010-2026 OTClient <https://github.com/edubart/otclient>
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -24,10 +24,8 @@
 
 #include "framework/graphics/texture.h"
 #include "framework/graphics/texturemanager.h"
-
-#include <framework/platform/platformwindow.h>
-
 #include "shader/shadersources.h"
+#include <framework/platform/platformwindow.h>
 
 std::unique_ptr<Painter> g_painter = nullptr;
 

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2010-2024 OTClient <https://github.com/edubart/otclient>
+ * Copyright (c) 2010-2026 OTClient <https://github.com/edubart/otclient>
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -20,10 +20,9 @@
  * THE SOFTWARE.
  */
 
-#include "eventdispatcher.h"
 #include "asyncdispatcher.h"
-
-#include "timer.h"
+#include "eventdispatcher.h"
+#include <framework/util/stats.h>
 
 thread_local DispatcherContext EventDispatcher::dispacherContext;
 
@@ -35,7 +34,7 @@ void EventDispatcher::init() {
     for (size_t i = 0; i < g_asyncDispatcher.get_thread_count(); ++i) {
         m_threads.emplace_back(std::make_unique<ThreadTask>());
     }
-};
+}
 
 void EventDispatcher::shutdown()
 {
@@ -53,56 +52,53 @@ void EventDispatcher::shutdown()
 
 void EventDispatcher::poll()
 {
+    AutoStat s(this == &g_dispatcher ? STATS_MAIN : STATS_RENDER, "PollDispatcher");
     mergeEvents();
     executeEvents();
     executeScheduledEvents();
     executeDeferEvents();
-    executeAsyncEvents();
-}
-
-void EventDispatcher::startEvent(const ScheduledEventPtr& event)
-{
-    if (m_disabled)
-        return;
-
-    if (!event) {
-        g_logger.error("EventDispatcher::startEvent called with null event");
-        return;
-    }
-
-    const auto& thread = getThreadTask();
-    thread->hasEvents.store(true, std::memory_order_release);
-    std::scoped_lock l(thread->mutex);
-    thread->scheduledEventList.emplace_back(event);
 }
 
 ScheduledEventPtr EventDispatcher::scheduleEvent(const std::function<void()>& callback, int delay)
 {
+    return scheduleEventEx("ScheduledEvent", callback, delay);
+}
+
+ScheduledEventPtr EventDispatcher::scheduleEventEx(const std::string& function, const std::function<void()>& callback, int delay)
+{
     if (m_disabled)
-        return std::make_shared<ScheduledEvent>(nullptr, delay, 1);
+        return std::make_shared<ScheduledEvent>(function, nullptr, delay, 1);
 
     assert(delay >= 0);
 
-    const auto& thread = getThreadTask();
-    thread->hasEvents.store(true, std::memory_order_release);
-    std::scoped_lock l(thread->mutex);
-    return thread->scheduledEventList.emplace_back(std::make_shared<ScheduledEvent>(callback, delay, 1));
+    return pushThreadTask<ScheduledEventPtr>([&](const std::unique_ptr<ThreadTask>& thread) {
+        return thread->scheduledEventList.emplace_back(std::make_shared<ScheduledEvent>(function, callback, delay, 1));
+    });
 }
 
 ScheduledEventPtr EventDispatcher::cycleEvent(const std::function<void()>& callback, int delay)
 {
+    return cycleEventEx("CycleEvent", callback, delay);
+}
+
+ScheduledEventPtr EventDispatcher::cycleEventEx(const std::string& function, const std::function<void()>& callback, int delay)
+{
     if (m_disabled)
-        return std::make_shared<ScheduledEvent>(nullptr, delay, 0);
+        return std::make_shared<ScheduledEvent>(function, nullptr, delay, 0);
 
     assert(delay > 0);
 
-    const auto& thread = getThreadTask();
-    thread->hasEvents.store(true, std::memory_order_release);
-    std::scoped_lock l(thread->mutex);
-    return thread->scheduledEventList.emplace_back(std::make_shared<ScheduledEvent>(callback, delay, 0));
+    return pushThreadTask<ScheduledEventPtr>([&](const std::unique_ptr<ThreadTask>& thread) {
+        return thread->scheduledEventList.emplace_back(std::make_shared<ScheduledEvent>(function, callback, delay, 0));
+    });
 }
 
 EventPtr EventDispatcher::addEvent(const std::function<void()>& callback)
+{
+    return addEventEx("Event", callback);
+}
+
+EventPtr EventDispatcher::addEventEx(const std::string& function, const std::function<void()>& callback)
 {
     if (m_disabled)
         return std::make_shared<Event>(nullptr);
@@ -112,30 +108,22 @@ EventPtr EventDispatcher::addEvent(const std::function<void()>& callback)
         return std::make_shared<Event>(nullptr);
     }
 
-    const auto& thread = getThreadTask();
-    thread->hasEvents.store(true, std::memory_order_release);
-    std::scoped_lock l(thread->mutex);
-    return thread->events.emplace_back(std::make_shared<Event>(callback));
-}
-
-void EventDispatcher::asyncEvent(std::function<void()>&& callback) {
-    if (m_disabled)
-        return;
-
-    const auto& thread = getThreadTask();
-    thread->hasEvents.store(true, std::memory_order_release);
-    std::scoped_lock l(thread->mutex);
-    thread->asyncEvents.emplace_back(std::move(callback));
+    return pushThreadTask<EventPtr>([&](const std::unique_ptr<ThreadTask>& thread) {
+        return thread->events.emplace_back(std::make_shared<Event>(callback, function));
+    });
 }
 
 void EventDispatcher::deferEvent(const std::function<void()>& callback) {
+    deferEventEx("DeferEvent", callback);
+}
+
+void EventDispatcher::deferEventEx(const std::string& function, const std::function<void()>& callback) {
     if (m_disabled)
         return;
 
-    const auto& thread = getThreadTask();
-    thread->hasDeferEvents.store(true, std::memory_order_release);
-    std::scoped_lock l(thread->mutex);
-    thread->deferEvents.emplace_back(callback);
+    pushThreadTask([&](const std::unique_ptr<ThreadTask>& thread) {
+        thread->deferEvents.emplace_back(callback, function);
+    });
 }
 
 void EventDispatcher::executeEvents() {
@@ -146,60 +134,13 @@ void EventDispatcher::executeEvents() {
     dispacherContext.group = TaskGroup::Serial;
     dispacherContext.type = DispatcherType::Event;
 
-    for (const auto& event : m_eventList)
+    for (const auto& event : m_eventList) {
+        AutoStat s(STATS_DISPATCHER, event->getFunction());
         event->execute();
+    }
 
     m_eventList.clear();
     dispacherContext.reset();
-}
-
-std::vector<std::pair<uint64_t, uint64_t>> generatePartition(const size_t size) {
-    if (size == 0)
-        return {};
-
-    static const int threads = g_asyncDispatcher.get_thread_count();
-    std::vector<std::pair<uint64_t, uint64_t>> list;
-    list.reserve(threads);
-
-    const auto size_per_block = std::ceil(size / static_cast<float>(threads));
-    for (uint_fast64_t i = 0; i < size; i += size_per_block)
-        list.emplace_back(i, std::min<uint64_t >(size, i + size_per_block));
-
-    return list;
-}
-
-void EventDispatcher::executeAsyncEvents() {
-    if (m_asyncEventList.empty())
-        return;
-
-    const auto& partitions = generatePartition(m_asyncEventList.size());
-
-    BS::multi_future<void> retFuture;
-
-    if (partitions.size() > 1) {
-        const auto min = partitions[1].first;
-        const auto max = partitions[partitions.size() - 1].second;
-        retFuture = g_asyncDispatcher.submit_loop(min, max, [&](const unsigned int i) {
-            dispacherContext.type = DispatcherType::AsyncEvent;
-            dispacherContext.group = TaskGroup::GenericParallel;
-            m_asyncEventList[i].execute();
-            dispacherContext.reset();
-        });
-    }
-
-    dispacherContext.type = DispatcherType::AsyncEvent;
-    dispacherContext.group = TaskGroup::GenericParallel;
-
-    const auto& [min, max] = partitions[0];
-    for (uint_fast64_t i = min; i < max; ++i)
-        m_asyncEventList[i].execute();
-
-    dispacherContext.reset();
-
-    if (partitions.size() > 1)
-        retFuture.wait();
-
-    m_asyncEventList.clear();
 }
 
 void EventDispatcher::executeDeferEvents() {
@@ -207,15 +148,14 @@ void EventDispatcher::executeDeferEvents() {
     dispacherContext.type = DispatcherType::DeferEvent;
 
     do {
-        for (auto& event : m_deferEventList)
+        for (auto& event : m_deferEventList) {
+            AutoStat s(STATS_DISPATCHER, event.getFunction());
             event.execute();
+        }
         m_deferEventList.clear();
 
         for (const auto& thread : m_threads) {
-            if (!thread->hasDeferEvents.exchange(false, std::memory_order_acquire))
-                continue;
-
-            std::scoped_lock lock(thread->mutex);
+            SpinLock::Guard guard(thread->lock);
             if (m_deferEventList.size() < thread->deferEvents.size())
                 m_deferEventList.swap(thread->deferEvents);
             if (!thread->deferEvents.empty()) {
@@ -240,6 +180,7 @@ void EventDispatcher::executeScheduledEvents() {
         dispacherContext.type = scheduledEvent->maxCycles() > 0 ? DispatcherType::CycleEvent : DispatcherType::ScheduledEvent;
         dispacherContext.group = TaskGroup::Serial;
 
+        AutoStat s(STATS_DISPATCHER, scheduledEvent->getFunction());
         scheduledEvent->execute();
 
         if (scheduledEvent->nextCycle())
@@ -257,10 +198,7 @@ void EventDispatcher::executeScheduledEvents() {
 
 void EventDispatcher::mergeEvents() {
     for (const auto& thread : m_threads) {
-        if (!thread->hasEvents.exchange(false, std::memory_order_acquire))
-            continue;
-
-        std::scoped_lock l(thread->mutex);
+        SpinLock::Guard guard(thread->lock);
         if (!thread->events.empty()) {
             if (m_eventList.size() < thread->events.size())
                 m_eventList.swap(thread->events);
@@ -268,16 +206,6 @@ void EventDispatcher::mergeEvents() {
             if (!thread->events.empty()) {
                 m_eventList.insert(m_eventList.end(), make_move_iterator(thread->events.begin()), make_move_iterator(thread->events.end()));
                 thread->events.clear();
-            }
-        }
-
-        if (!thread->asyncEvents.empty()) {
-            if (m_asyncEventList.size() < thread->asyncEvents.size())
-                m_asyncEventList.swap(thread->asyncEvents);
-
-            if (!thread->asyncEvents.empty()) {
-                m_asyncEventList.insert(m_asyncEventList.end(), make_move_iterator(thread->asyncEvents.begin()), make_move_iterator(thread->asyncEvents.end()));
-                thread->asyncEvents.clear();
             }
         }
 

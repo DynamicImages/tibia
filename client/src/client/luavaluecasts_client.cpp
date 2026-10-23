@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2010-2024 OTClient <https://github.com/edubart/otclient>
+ * Copyright (c) 2010-2026 OTClient <https://github.com/edubart/otclient>
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -21,7 +21,10 @@
  */
 
 #include "luavaluecasts_client.h"
-#include <framework/luaengine/luainterface.h>
+
+#include "game.h"
+#include "item.h"
+#include "framework/luaengine/luainterface.h"
 
 int push_luavalue(const Outfit& outfit)
 {
@@ -309,9 +312,11 @@ int push_luavalue(const Imbuement& i)
 
 int push_luavalue(const ImbuementTrackerItem& i)
 {
-    g_lua.createTable(0, 3);
+    g_lua.createTable(0, 4);
     g_lua.pushInteger(i.slot);
     g_lua.setField("slot");
+    g_lua.pushInteger(i.totalSlots);
+    g_lua.setField("totalSlots");
     g_lua.pushObject(i.item);
     g_lua.setField("item");
     g_lua.createTable(i.slots.size(), 0);
@@ -480,7 +485,6 @@ int push_luavalue(const SubOffer& subOffer) {
         g_lua.setField("basePrice");
     }
     if (g_game.getClientVersion() < 1310) {
-
         g_lua.pushString(subOffer.name);
         g_lua.setField("name");
         g_lua.pushString(subOffer.description);
@@ -530,7 +534,7 @@ int push_luavalue(const StoreOffer& offer) {
             g_lua.pushString(offer.reasonIdDisable);
             g_lua.setField("reasonIdDisable");
         }
-    } else{
+    } else {
         g_lua.pushBoolean(offer.configurable);
         g_lua.setField("configurable");
     }
@@ -813,7 +817,7 @@ int push_luavalue(const BestiaryMonsterData& data) {
 }
 
 int push_luavalue(const CharmData& charm) {
-    g_lua.createTable(0, 7);
+    g_lua.createTable(0, 10);
     g_lua.pushInteger(charm.id);
     g_lua.setField("id");
     g_lua.pushString(charm.name);
@@ -830,13 +834,26 @@ int push_luavalue(const CharmData& charm) {
     g_lua.setField("raceId");
     g_lua.pushInteger(charm.removeRuneCost);
     g_lua.setField("removeRuneCost");
+    //if (g_game.getClientVersion() >= 1410) {
+    g_lua.pushInteger(charm.availableCharmSlots);
+    g_lua.setField("availableCharmSlots");
+    g_lua.pushInteger(charm.tier);
+    g_lua.setField("tier");
+    // }
+
     return 1;
 }
 
 int push_luavalue(const BestiaryCharmsData& charmData) {
-    g_lua.createTable(0, 3);
+    g_lua.createTable(0, 5);
     g_lua.pushInteger(charmData.points);
     g_lua.setField("points");
+
+    g_lua.pushInteger(charmData.resetAllCharmsCost);
+    g_lua.setField("resetAllCharmsCost");
+
+    g_lua.pushInteger(charmData.availableCharmSlots);
+    g_lua.setField("availableCharmSlots");
 
     g_lua.createTable(charmData.charms.size(), 0);
     for (size_t i = 0; i < charmData.charms.size(); ++i) {
@@ -1282,4 +1299,553 @@ int push_luavalue(const DailyRewardData& data) {
     g_lua.setField("maxUnlockableDragons");
 
     return 1;
+}
+
+int push_luavalue(const CyclopediaCharacterOffenceStats& data)
+{
+    g_lua.createTable(0, 30);
+
+    g_lua.pushNumber(data.critChanceTotal);
+    g_lua.setField("critChance");
+
+    g_lua.pushNumber(data.critDamageTotal);
+    g_lua.setField("critDamage");
+
+    g_lua.pushNumber(data.critDamageEquipament);
+    g_lua.setField("critDamageBase");
+
+    g_lua.pushNumber(data.critDamageImbuement);
+    g_lua.setField("critDamageImbuement");
+
+    g_lua.pushNumber(data.critDamageWheel);
+    g_lua.setField("critDamageWheel");
+
+    g_lua.pushNumber(data.lifeLeechTotal);
+    g_lua.setField("lifeLeech");
+
+    g_lua.pushNumber(data.lifeLeechEquipament);
+    g_lua.setField("lifeLeechBase");
+
+    g_lua.pushNumber(data.lifeLeechImbuement);
+    g_lua.setField("lifeLeechImbuement");
+
+    g_lua.pushNumber(data.lifeLeechWheel);
+    g_lua.setField("lifeLeechWheel");
+
+    g_lua.pushNumber(data.manaLeechTotal);
+    g_lua.setField("manaLeech");
+
+    g_lua.pushNumber(data.manaLeechEquipament);
+    g_lua.setField("manaLeechBase");
+
+    g_lua.pushNumber(data.manaLeechImbuement);
+    g_lua.setField("manaLeechImbuement");
+
+    g_lua.pushNumber(data.manaLeechWheel);
+    g_lua.setField("manaLeechWheel");
+
+    g_lua.pushNumber(data.onslaught);
+    g_lua.setField("onslaught");
+
+    g_lua.pushNumber(data.onslaughtBase);
+    g_lua.setField("onslaughtBase");
+
+    g_lua.pushNumber(data.onslaughtBonus);
+    g_lua.setField("onslaughtBonus");
+
+    g_lua.pushNumber(data.cleavePercent);
+    g_lua.setField("cleavePercent");
+
+    g_lua.createTable(data.perfectShotDamage.size(), 0);
+    for (size_t i = 0; i < data.perfectShotDamage.size(); ++i) {
+        g_lua.pushInteger(data.perfectShotDamage[i]);
+        g_lua.rawSeti(i + 1);
+    }
+    g_lua.setField("perfectShotDamage");
+
+    g_lua.pushInteger(data.flatDamage);
+    g_lua.setField("flatDamage");
+
+    g_lua.pushInteger(data.flatDamageBase);
+    g_lua.setField("flatDamageBase");
+
+    g_lua.pushInteger(data.weaponAttack);
+    g_lua.setField("weaponAttack");
+
+    g_lua.pushInteger(data.weaponFlatModifier);
+    g_lua.setField("weaponFlatModifier");
+
+    g_lua.pushInteger(data.weaponDamage);
+    g_lua.setField("weaponDamage");
+
+    g_lua.pushInteger(data.weaponSkillType);
+    g_lua.setField("weaponSkillType");
+
+    g_lua.pushInteger(data.weaponSkillLevel);
+    g_lua.setField("weaponSkillLevel");
+
+    g_lua.pushInteger(data.weaponSkillModifier);
+    g_lua.setField("weaponSkillModifier");
+
+    g_lua.pushInteger(data.weaponElement);
+    g_lua.setField("weaponElement");
+
+    g_lua.pushNumber(data.weaponElementDamage);
+    g_lua.setField("weaponElementDamage");
+
+    g_lua.pushInteger(data.weaponElementType);
+    g_lua.setField("weaponElementType");
+
+    g_lua.createTable(data.weaponAccuracy.size(), 0);
+    for (size_t i = 0; i < data.weaponAccuracy.size(); ++i) {
+        g_lua.pushNumber(data.weaponAccuracy[i]);
+        g_lua.rawSeti(i + 1);
+    }
+    g_lua.setField("weaponAccuracy");
+
+    return 1;
+}
+
+int push_luavalue(const CyclopediaCharacterDefenceStats& data)
+{
+    g_lua.createTable(0, 20);
+
+    g_lua.pushNumber(data.dodgeTotal);
+    g_lua.setField("dodgeTotal");
+
+    g_lua.pushNumber(data.dodgeBase);
+    g_lua.setField("dodgeBase");
+
+    g_lua.pushNumber(data.dodgeBonus);
+    g_lua.setField("dodgeBonus");
+
+    g_lua.pushNumber(data.dodgeWheel);
+    g_lua.setField("dodgeWheel");
+
+    g_lua.pushInteger(data.magicShieldCapacity);
+    g_lua.setField("magicShieldCapacity");
+
+    g_lua.pushInteger(data.magicShieldCapacityFlat);
+    g_lua.setField("magicShieldCapacityFlat");
+
+    g_lua.pushNumber(data.magicShieldCapacityPercent);
+    g_lua.setField("magicShieldCapacityPercent");
+
+    g_lua.pushInteger(data.reflectPhysical);
+    g_lua.setField("reflectPhysical");
+
+    g_lua.pushInteger(data.armor);
+    g_lua.setField("armor");
+
+    g_lua.pushInteger(data.defense);
+    g_lua.setField("defense");
+
+    g_lua.pushInteger(data.defenseEquipment);
+    g_lua.setField("defenseEquipment");
+
+    g_lua.pushInteger(data.defenseSkillType);
+    g_lua.setField("defenseSkillType");
+
+    g_lua.pushInteger(data.shieldingSkill);
+    g_lua.setField("shieldingSkill");
+
+    g_lua.pushInteger(data.defenseWheel);
+    g_lua.setField("defenseWheel");
+
+    g_lua.pushNumber(data.mitigation);
+    g_lua.setField("mitigation");
+
+    g_lua.pushNumber(data.mitigationBase);
+    g_lua.setField("mitigationBase");
+
+    g_lua.pushNumber(data.mitigationEquipment);
+    g_lua.setField("mitigationEquipment");
+
+    g_lua.pushNumber(data.mitigationShield);
+    g_lua.setField("mitigationShield");
+
+    g_lua.pushNumber(data.mitigationWheel);
+    g_lua.setField("mitigationWheel");
+
+    g_lua.pushNumber(data.mitigationCombatTactics);
+    g_lua.setField("mitigationCombatTactics");
+
+    g_lua.createTable(data.resistances.size(), 0);
+    for (size_t i = 0; i < data.resistances.size(); ++i) {
+        g_lua.createTable(0, 2);
+        g_lua.pushInteger(data.resistances[i].element);
+        g_lua.setField("element");
+        g_lua.pushNumber(data.resistances[i].value);
+        g_lua.setField("value");
+        g_lua.rawSeti(i + 1);
+    }
+    g_lua.setField("resistances");
+
+    return 1;
+}
+
+int push_luavalue(const CyclopediaCharacterMiscStats& data)
+{
+    g_lua.createTable(0, 14);
+
+    g_lua.pushNumber(data.momentumTotal);
+    g_lua.setField("momentumTotal");
+
+    g_lua.pushNumber(data.momentumBase);
+    g_lua.setField("momentumBase");
+
+    g_lua.pushNumber(data.momentumBonus);
+    g_lua.setField("momentumBonus");
+
+    g_lua.pushNumber(data.momentumWheel);
+    g_lua.setField("momentumWheel");
+
+    g_lua.pushNumber(data.dodgeTotal);
+    g_lua.setField("dodgeTotal");
+
+    g_lua.pushNumber(data.dodgeBase);
+    g_lua.setField("dodgeBase");
+
+    g_lua.pushNumber(data.dodgeBonus);
+    g_lua.setField("dodgeBonus");
+
+    g_lua.pushNumber(data.dodgeWheel);
+    g_lua.setField("dodgeWheel");
+
+    g_lua.pushNumber(data.damageReflectionTotal);
+    g_lua.setField("damageReflectionTotal");
+
+    g_lua.pushNumber(data.damageReflectionBase);
+    g_lua.setField("damageReflectionBase");
+
+    g_lua.pushNumber(data.damageReflectionBonus);
+    g_lua.setField("damageReflectionBonus");
+
+    g_lua.pushInteger(data.haveBlesses);
+    g_lua.setField("haveBlesses");
+
+    g_lua.pushInteger(data.totalBlesses);
+    g_lua.setField("totalBlesses");
+
+    g_lua.createTable(data.concoctions.size(), 0);
+    for (size_t i = 0; i < data.concoctions.size(); ++i) {
+        g_lua.createTable(0, 2);
+        g_lua.pushInteger(data.concoctions[i].id);
+        g_lua.setField("id");
+        g_lua.pushInteger(data.concoctions[i].duration);
+        g_lua.setField("duration");
+        g_lua.rawSeti(i + 1);
+    }
+    g_lua.setField("concoctions");
+
+    return 1;
+}
+
+int push_luavalue(const ForgeHistory& item) {
+    g_lua.createTable(0, 4);
+    g_lua.pushInteger(item.createdAt);
+    g_lua.setField("createdAt");
+    g_lua.pushInteger(item.actionType);
+    g_lua.setField("actionType");
+    g_lua.pushString(item.description);
+    g_lua.setField("description");
+    g_lua.pushInteger(item.bonus);
+    g_lua.setField("bonus");
+    return 1;
+}
+
+int push_luavalue(const ForgeItemInfo& item) {
+    g_lua.createTable(0, 3);
+    g_lua.pushInteger(item.id);
+    g_lua.setField("id");
+    g_lua.pushInteger(item.tier);
+    g_lua.setField("tier");
+    g_lua.pushInteger(item.count);
+    g_lua.setField("count");
+    return 1;
+}
+
+int push_luavalue(const ForgeTierPrice& data) {
+    g_lua.createTable(0, 2);
+    g_lua.pushInteger(data.tier);
+    g_lua.setField("tier");
+    g_lua.pushInteger(data.price);
+    g_lua.setField("price");
+    return 1;
+}
+
+int push_luavalue(const ForgeGradeData& data) {
+    g_lua.createTable(0, 2);
+    g_lua.pushInteger(data.tier);
+    g_lua.setField("tier");
+    g_lua.pushInteger(data.exaltedCores);
+    g_lua.setField("exaltedCores");
+    return 1;
+}
+
+int push_luavalue(const ForgeClassTierPrices& data) {
+    g_lua.createTable(0, 2);
+    g_lua.pushInteger(data.classId);
+    g_lua.setField("classId");
+
+    g_lua.createTable(data.tiers.size(), 0);
+    for (size_t i = 0; i < data.tiers.size(); ++i) {
+        push_luavalue(data.tiers[i]);
+        g_lua.rawSeti(i + 1);
+    }
+    g_lua.setField("tiers");
+    return 1;
+}
+
+int push_luavalue(const ForgeTransferData& data) {
+    g_lua.createTable(0, 2);
+    g_lua.createTable(data.donors.size(), 0);
+    for (size_t i = 0; i < data.donors.size(); ++i) {
+        push_luavalue(data.donors[i]);
+        g_lua.rawSeti(i + 1);
+    }
+    g_lua.setField("donors");
+
+    g_lua.createTable(data.receivers.size(), 0);
+    for (size_t i = 0; i < data.receivers.size(); ++i) {
+        push_luavalue(data.receivers[i]);
+        g_lua.rawSeti(i + 1);
+    }
+    g_lua.setField("receivers");
+    return 1;
+}
+
+int push_luavalue(const ForgeOpenData& data) {
+    g_lua.createTable(0, 5);
+
+    g_lua.createTable(data.fusionItems.size(), 0);
+    for (size_t i = 0; i < data.fusionItems.size(); ++i) {
+        push_luavalue(data.fusionItems[i]);
+        g_lua.rawSeti(i + 1);
+    }
+    g_lua.setField("fusionItems");
+
+    g_lua.createTable(data.convergenceFusion.size(), 0);
+    for (size_t i = 0; i < data.convergenceFusion.size(); ++i) {
+        g_lua.createTable(data.convergenceFusion[i].size(), 0);
+        for (size_t j = 0; j < data.convergenceFusion[i].size(); ++j) {
+            push_luavalue(data.convergenceFusion[i][j]);
+            g_lua.rawSeti(j + 1);
+        }
+        g_lua.rawSeti(i + 1);
+    }
+    g_lua.setField("convergenceFusion");
+
+    g_lua.createTable(data.transfers.size(), 0);
+    for (size_t i = 0; i < data.transfers.size(); ++i) {
+        push_luavalue(data.transfers[i]);
+        g_lua.rawSeti(i + 1);
+    }
+    g_lua.setField("transfers");
+
+    g_lua.createTable(data.convergenceTransfers.size(), 0);
+    for (size_t i = 0; i < data.convergenceTransfers.size(); ++i) {
+        push_luavalue(data.convergenceTransfers[i]);
+        g_lua.rawSeti(i + 1);
+    }
+    g_lua.setField("convergenceTransfers");
+
+    g_lua.pushInteger(data.dustLevel);
+    g_lua.setField("dustLevel");
+    return 1;
+}
+
+int push_luavalue(const ForgeResultData& data) {
+    g_lua.createTable(0, 8);
+    g_lua.pushInteger(data.actionType);
+    g_lua.setField("actionType");
+    g_lua.pushBoolean(data.convergence);
+    g_lua.setField("convergence");
+    g_lua.pushBoolean(data.success);
+    g_lua.setField("success");
+    g_lua.pushInteger(data.leftItemId);
+    g_lua.setField("leftItemId");
+    g_lua.pushInteger(data.leftTier);
+    g_lua.setField("leftTier");
+    g_lua.pushInteger(data.rightItemId);
+    g_lua.setField("rightItemId");
+    g_lua.pushInteger(data.rightTier);
+    g_lua.setField("rightTier");
+    g_lua.pushInteger(data.bonus);
+    g_lua.setField("bonus");
+    g_lua.pushInteger(data.coreCount);
+    g_lua.setField("coreCount");
+    return 1;
+}
+
+int push_luavalue(const ForgeConfigData& data) {
+    g_lua.createTable(0, 14);
+
+    g_lua.createTable(data.classPrices.size(), 0);
+    for (size_t i = 0; i < data.classPrices.size(); ++i) {
+        push_luavalue(data.classPrices[i]);
+        g_lua.rawSeti(i + 1);
+    }
+    g_lua.setField("classPrices");
+
+    g_lua.createTable(data.fusionGrades.size(), 0);
+    for (size_t i = 0; i < data.fusionGrades.size(); ++i) {
+        push_luavalue(data.fusionGrades[i]);
+        g_lua.rawSeti(i + 1);
+    }
+    g_lua.setField("fusionGrades");
+
+    g_lua.createTable(data.convergenceFusionPrices.size(), 0);
+    for (size_t i = 0; i < data.convergenceFusionPrices.size(); ++i) {
+        push_luavalue(data.convergenceFusionPrices[i]);
+        g_lua.rawSeti(i + 1);
+    }
+    g_lua.setField("convergenceFusionPrices");
+
+    g_lua.createTable(data.convergenceTransferPrices.size(), 0);
+    for (size_t i = 0; i < data.convergenceTransferPrices.size(); ++i) {
+        push_luavalue(data.convergenceTransferPrices[i]);
+        g_lua.rawSeti(i + 1);
+    }
+    g_lua.setField("convergenceTransferPrices");
+
+    g_lua.pushInteger(data.dustPercent);
+    g_lua.setField("dustPercent");
+
+    g_lua.pushInteger(data.dustToSliver);
+    g_lua.setField("dustToSliver");
+
+    g_lua.pushInteger(data.sliverToCore);
+    g_lua.setField("sliverToCore");
+
+    g_lua.pushInteger(data.dustPercentUpgrade);
+    g_lua.setField("dustPercentUpgrade");
+
+    g_lua.pushInteger(data.maxDustLevel);
+    g_lua.setField("maxDustLevel");
+
+    g_lua.pushInteger(data.maxDustCap);
+    g_lua.setField("maxDustCap");
+
+    g_lua.pushInteger(data.normalDustFusion);
+    g_lua.setField("normalDustFusion");
+
+    if (data.hasConvergence) {
+        g_lua.pushInteger(data.convergenceDustFusion);
+        g_lua.setField("convergenceDustFusion");
+    }
+
+    g_lua.pushInteger(data.normalDustTransfer);
+    g_lua.setField("normalDustTransfer");
+
+    if (data.hasConvergence) {
+        g_lua.pushInteger(data.convergenceDustTransfer);
+        g_lua.setField("convergenceDustTransfer");
+    }
+
+    g_lua.pushInteger(data.fusionChanceBase);
+    g_lua.setField("fusionChanceBase");
+
+    g_lua.pushInteger(data.fusionChanceImproved);
+    g_lua.setField("fusionChanceImproved");
+
+    g_lua.pushInteger(data.fusionReduceTierLoss);
+    g_lua.setField("fusionReduceTierLoss");
+
+    g_lua.pushBoolean(data.hasConvergence);
+    g_lua.setField("hasConvergence");
+
+    return 1;
+}
+// Custom structs implementations
+int push_luavalue(const BossCooldownData& data) {
+    g_lua.createTable(0, 2);
+    g_lua.pushInteger(data.bossRaceId);
+    g_lua.setField("bossRaceId");
+    g_lua.pushInteger(data.cooldownTime);
+    g_lua.setField("cooldownTime");
+    return 1;
+}
+
+int push_luavalue(const PartyMemberData& data) {
+    g_lua.createTable(0, 6);
+    g_lua.pushInteger(data.memberID);
+    g_lua.setField("memberID");
+    g_lua.pushInteger(data.highlight);
+    g_lua.setField("highlight");
+    g_lua.pushInteger(data.loot);
+    g_lua.setField("loot");
+    g_lua.pushInteger(data.supply);
+    g_lua.setField("supply");
+    g_lua.pushInteger(data.damage);
+    g_lua.setField("damage");
+    g_lua.pushInteger(data.healing);
+    g_lua.setField("healing");
+    return 1;
+}
+
+int push_luavalue(const PartyMemberName& data) {
+    g_lua.createTable(0, 2);
+    g_lua.pushInteger(data.memberID);
+    g_lua.setField("memberID");
+    g_lua.pushString(data.memberName);
+    g_lua.setField("memberName");
+    return 1;
+}
+
+int push_luavalue(const GemData& gem)
+{
+    g_lua.createTable(0, 7);
+
+    g_lua.pushInteger(gem.gemID);
+    g_lua.setField("gemID");
+
+    g_lua.pushInteger(gem.locked);
+    g_lua.setField("locked");
+
+    g_lua.pushInteger(gem.gemDomain);
+    g_lua.setField("gemDomain");
+
+    g_lua.pushInteger(gem.gemType);
+    g_lua.setField("gemType");
+
+    g_lua.pushInteger(gem.lesserBonus);
+    g_lua.setField("lesserBonus");
+
+    g_lua.pushInteger(gem.regularBonus);
+    g_lua.setField("regularBonus");
+
+    g_lua.pushInteger(gem.supremeBonus);
+    g_lua.setField("supremeBonus");
+
+    return 1;
+}
+
+bool luavalue_cast(int index, GemData& gem)
+{
+    if (!g_lua.isTable(index))
+        return false;
+
+    g_lua.getField("gemID", index);
+    gem.gemID = g_lua.popInteger();
+
+    g_lua.getField("locked", index);
+    gem.locked = g_lua.popInteger();
+
+    g_lua.getField("gemDomain", index);
+    gem.gemDomain = g_lua.popInteger();
+
+    g_lua.getField("gemType", index);
+    gem.gemType = g_lua.popInteger();
+
+    g_lua.getField("lesserBonus", index);
+    gem.lesserBonus = g_lua.popInteger();
+
+    g_lua.getField("regularBonus", index);
+    gem.regularBonus = g_lua.popInteger();
+
+    g_lua.getField("supremeBonus", index);
+    gem.supremeBonus = g_lua.popInteger();
+
+    return true;
 }

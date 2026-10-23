@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2010-2024 OTClient <https://github.com/edubart/otclient>
+ * Copyright (c) 2010-2026 OTClient <https://github.com/edubart/otclient>
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -21,11 +21,12 @@
  */
 
 #include "animatedtext.h"
+
 #include "game.h"
 #include "gameconfig.h"
 #include "map.h"
-#include <framework/core/eventdispatcher.h>
-#include <framework/core/graphicalapplication.h>
+#include "framework/core/eventdispatcher.h"
+#include "framework/core/graphicalapplication.h"
 
 AnimatedText::AnimatedText()
 {
@@ -42,13 +43,26 @@ void AnimatedText::drawText(const Point& dest, const Rect& visibleRect)
     const float t = m_animationTimer.ticksElapsed();
 
     Point p = dest;
-    p.x += (24.f / g_app.getAnimatedTextScale() - (textSize.width() / 2.f));
+    p.x += (35.f / g_app.getAnimatedTextScale() - (textSize.width() / 2.f));
+
     if (g_game.getFeature(Otc::GameDiagonalAnimatedText)) {
         p.x -= (4 * g_app.getAnimatedTextScale() * t / tf) + (8 * g_app.getAnimatedTextScale() * t * t / tftf);
     }
 
     p.y += ((8.f / g_app.getAnimatedTextScale()) + ((-48.f * g_app.getAnimatedTextScale() * t) / tf));
-    p += m_offset;
+
+    // Smooth movement interpolation
+    if (m_offset != m_targetOffset) {
+        m_offset.x += (m_targetOffset.x - m_offset.x) * 0.15f;
+        m_offset.y += (m_targetOffset.y - m_offset.y) * 0.15f;
+        
+        // Snap to target if very close
+        if (std::abs(m_offset.x - m_targetOffset.x) < 0.1f) m_offset.x = m_targetOffset.x;
+        if (std::abs(m_offset.y - m_targetOffset.y) < 0.1f) m_offset.y = m_targetOffset.y;
+    }
+
+    p.x += m_offset.x;
+    p.y += m_offset.y;
 
     if (!visibleRect.contains({ p, textSize }))
         return;

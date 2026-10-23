@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2010-2024 OTClient <https://github.com/edubart/otclient>
+ * Copyright (c) 2010-2026 OTClient <https://github.com/edubart/otclient>
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,11 +23,12 @@
 #pragma once
 
 #include "declarations.h"
-#include <framework/core/timer.h>
+
+#include "framework/core/timer.h"
 #include <framework/graphics/cachedtext.h>
 #include <framework/luaengine/luaobject.h>
 
- // @bindclass
+// @bindclass
 class AnimatedText final : public LuaObject
 {
 public:
@@ -43,11 +44,11 @@ public:
 
     void setColor(const int color) { m_color = Color::from8bit(color); }
     void setText(const std::string_view text) { m_cachedText.setText(text); }
-    void setOffset(const Point& offset) { m_offset = offset; }
+    void setOffset(const Point& offset) { m_targetOffset = PointF(offset.x, offset.y); if(m_offset.isNull()) m_offset = m_targetOffset; }
 
     Color getColor() { return m_color; }
     const CachedText& getCachedText() const { return m_cachedText; }
-    Point getOffset() { return m_offset; }
+    Point getOffset() { return Point(m_offset.x, m_offset.y); }
     Timer getTimer() const { return m_animationTimer; }
     std::string getText() { return m_cachedText.getText(); }
 
@@ -55,12 +56,17 @@ public:
     Position getPosition() const { return m_position; }
     void setPosition(const Position& position) { m_position = position; }
 
+    void setHasCollision(const bool collision) { m_hasCollision = collision; }
+    bool hasCollision() const { return m_hasCollision; }
+
     AnimatedTextPtr asAnimatedText() { return static_self_cast<AnimatedText>(); }
 
 private:
     Color m_color{ Color::white };
     Timer m_animationTimer;
     CachedText m_cachedText;
-    Point m_offset;
+    PointF m_offset;
+    PointF m_targetOffset;
     Position m_position;
+    bool m_hasCollision{ false };
 };

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2010-2024 OTClient <https://github.com/edubart/otclient>
+ * Copyright (c) 2010-2026 OTClient <https://github.com/edubart/otclient>
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -21,23 +21,31 @@
  */
 
 #include "creature.h"
+
+#include "animator.h"
+#include "attachedeffect.h"
 #include "game.h"
+#include "gameconfig.h"
 #include "lightview.h"
 #include "localplayer.h"
 #include "luavaluecasts_client.h"
 #include "map.h"
+#include "framework/graphics/texturemanager.h"
+#include "protocolcodes.h"
+#include "statictext.h"
+#include "thingtype.h"
 #include "thingtypemanager.h"
 #include "tile.h"
-
-#include <framework/core/clock.h>
-#include <framework/core/eventdispatcher.h>
+#include "paperdoll.h"
+#include "framework/core/clock.h"
+#include "framework/core/eventdispatcher.h"
+#include "framework/core/scheduledevent.h"
+#include "framework/graphics/drawpoolmanager.h"
+#include "framework/graphics/painter.h"
+#include "framework/graphics/shadermanager.h"
+#include "framework/ui/uiwidget.h"
 #include <framework/core/graphicalapplication.h>
-#include <framework/graphics/drawpoolmanager.h>
-#include <framework/graphics/shadermanager.h>
-#include <framework/graphics/texturemanager.h>
-#include <framework/ui/uiwidget.h>
-
-#include "statictext.h"
+#include <framework/util/stats.h>
 
 double Creature::speedA = 0;
 double Creature::speedB = 0;
@@ -45,6 +53,7 @@ double Creature::speedC = 0;
 
 Creature::Creature() :m_type(Proto::CreatureTypeUnknown)
 {
+    g_stats.addCreature();
     m_name.setFont(g_gameConfig.getCreatureNameFont());
     m_name.setAlign(Fw::AlignTopCenter);
     m_typingIconTexture = g_textures.getTexture(g_gameConfig.getTypingIcon());
@@ -52,15 +61,16 @@ Creature::Creature() :m_type(Proto::CreatureTypeUnknown)
 
 Creature::~Creature() {
     setWidgetInformation(nullptr);
+    g_stats.removeCreature();
 }
 
 void Creature::onCreate() {
     callLuaField("onCreate");
 }
 
-void Creature::draw(const Point& dest, const bool drawThings, const LightViewPtr& /*lightView*/)
+void Creature::draw(const Point& dest, const bool drawThings, LightView* /*lightView*/)
 {
-    if (!canBeSeen() || !canDraw())
+    if (!canBeSeen() || !canDraw() || isDead())
         return;
 
     if (drawThings) {
@@ -72,11 +82,15 @@ void Creature::draw(const Point& dest, const bool drawThings, const LightViewPtr
             g_drawPool.addBoundingRect(Rect(dest + (m_walkOffset - getDisplacement()) * g_drawPool.getScaleFactor(), Size(g_gameConfig.getSpriteSize() * g_drawPool.getScaleFactor())), m_staticSquareColor, std::max<int>(static_cast<int>(2 * g_drawPool.getScaleFactor()), 1));
         }
 
-        const auto& _dest = dest + m_walkOffset * g_drawPool.getScaleFactor();
+        auto _dest = dest + m_walkOffset * g_drawPool.getScaleFactor();
 
         auto oldScaleFactor = g_drawPool.getScaleFactor();
 
         g_drawPool.setScaleFactor(getScaleFactor() + (oldScaleFactor - 1.f));
+
+        if (oldScaleFactor != g_drawPool.getScaleFactor()) {
+            _dest -= ((Point(g_gameConfig.getSpriteSize()) + getDisplacement()) / 2) * (g_drawPool.getScaleFactor() - oldScaleFactor);
+        }
 
         internalDraw(_dest);
 
@@ -91,7 +105,7 @@ void Creature::draw(const Point& dest, const bool drawThings, const LightViewPtr
     // drawLight(dest, lightView);
 }
 
-void Creature::drawLight(const Point& dest, const LightViewPtr& lightView) {
+void Creature::drawLight(const Point& dest, LightView* lightView) {
     if (!lightView) return;
 
     auto light = getLight();
@@ -109,6 +123,9 @@ void Creature::drawLight(const Point& dest, const LightViewPtr& lightView) {
     }
 
     drawAttachedLightEffect(dest + m_walkOffset * g_drawPool.getScaleFactor(), lightView);
+
+    for (const auto& paperdoll : m_paperdolls)
+        paperdoll->drawLight(dest, m_outfit.hasMount(), lightView);
 }
 
 void Creature::draw(const Rect& destRect, const uint8_t size, const bool center)
@@ -116,21 +133,26 @@ void Creature::draw(const Rect& destRect, const uint8_t size, const bool center)
     if (!canDraw())
         return;
 
-    uint8_t frameSize = getExactSize();
-    if (size > 0)
-        frameSize = std::max<int>(frameSize * (size / 100.f), 2 * g_gameConfig.getSpriteSize() * (size / 100.f));
+    const int baseSprite = g_gameConfig.getSpriteSize();
+    const int nativeSize = g_gameConfig.isUseCropSizeForUIDraw()
+        ? getExactSize(0, 0, 0)
+        : std::max<int>(getRealSize(), getExactSize());
+    const int tileCount = 2;
+    const int fbSize = tileCount * baseSprite;
 
-    g_drawPool.bindFrameBuffer(frameSize); {
-        auto p = Point(frameSize - g_gameConfig.getSpriteSize()) + getDisplacement();
-        if (center)
-            p /= 2;
+    g_drawPool.bindFrameBuffer(fbSize); {
+        Point p = center
+            ? Point((fbSize - nativeSize) / 2 + (nativeSize - baseSprite)) + getDisplacement()
+            : Point(fbSize - baseSprite) + getDisplacement();
 
         internalDraw(p);
-        if (isMarked())
-            internalDraw(p, getMarkedColor());
-        else if (isHighlighted())
-            internalDraw(p, getHighlightColor());
-    } g_drawPool.releaseFrameBuffer(destRect);
+        if (isMarked())           internalDraw(p, getMarkedColor());
+        else if (isHighlighted()) internalDraw(p, getHighlightColor());
+    }
+
+    Rect out = destRect;
+    if (size > 0) out = Rect(destRect.topLeft(), Size(size, size));
+    g_drawPool.releaseFrameBuffer(out);
 }
 
 void Creature::drawInformation(const MapPosInfo& mapRect, const Point& dest, const int drawFlags)
@@ -174,13 +196,19 @@ void Creature::drawInformation(const MapPosInfo& mapRect, const Point& dest, con
     const int cropSizeText = g_gameConfig.isAdjustCreatureInformationBasedCropSize() ? getExactSize() : 12;
     const int cropSizeBackGround = g_gameConfig.isAdjustCreatureInformationBasedCropSize() ? cropSizeText - nameSize.height() : 0;
 
-    const bool isScaled = g_app.getCreatureInformationScale() != PlatformWindow::DEFAULT_DISPLAY_DENSITY;
+    const bool isScaled = g_app.getCreatureInformationScale() != DEFAULT_DISPLAY_DENSITY;
     if (isScaled) {
         p.scale(g_app.getCreatureInformationScale());
     }
 
-    auto backgroundRect = Rect(p.x - (13.5), p.y - cropSizeBackGround, 27, 4);
+    auto backgroundRect = Rect(p.x - (15.5), p.y - cropSizeBackGround, 31, 4);
     auto textRect = Rect(p.x - nameSize.width() / 2.0, p.y - cropSizeText, nameSize);
+
+    constexpr int minNameBarSpacing = 2;
+    const int currentSpacing = backgroundRect.top() - textRect.bottom();
+    if (currentSpacing < minNameBarSpacing) {
+        backgroundRect.moveTop(textRect.bottom() + minNameBarSpacing);
+    }
 
     if (!isScaled) {
         backgroundRect.bind(parentRect);
@@ -200,29 +228,86 @@ void Creature::drawInformation(const MapPosInfo& mapRect, const Point& dest, con
 
     // health rect is based on background rect, so no worries
     Rect healthRect = backgroundRect.expanded(-1);
-    healthRect.setWidth((m_healthPercent / 100.0) * 25);
+    healthRect.setWidth((m_healthPercent / 100.0) * 29);
 
-    if (drawFlags & Otc::DrawBars) {
+    Rect barsRect = backgroundRect;
+
+    if ((drawFlags & Otc::DrawBars) && (g_game.getClientVersion() >= 1100 ? !isNpc() : true)) {
         g_drawPool.addFilledRect(backgroundRect, Color::black);
         g_drawPool.addFilledRect(healthRect, fillColor);
 
         if (drawFlags & Otc::DrawManaBar && isLocalPlayer()) {
             if (const auto& player = g_game.getLocalPlayer()) {
-                backgroundRect.moveTop(backgroundRect.bottom());
+                if (player->isMage() && player->getMaxManaShield() > 0) {
+                    barsRect.moveTop(barsRect.bottom());
+                    g_drawPool.addFilledRect(barsRect, Color::black);
 
-                g_drawPool.addFilledRect(backgroundRect, Color::black);
+                    Rect manaShieldRect = barsRect.expanded(-1);
+                    const double maxManaShield = player->getMaxManaShield();
+                    manaShieldRect.setWidth((maxManaShield ? player->getManaShield() / maxManaShield : 1) * 29);
 
-                Rect manaRect = backgroundRect.expanded(-1);
+                    g_drawPool.addFilledRect(manaShieldRect, Color::darkPink);
+                }
+
+                barsRect.moveTop(barsRect.bottom());
+                g_drawPool.addFilledRect(barsRect, Color::black);
+
+                Rect manaRect = barsRect.expanded(-1);
                 const double maxMana = player->getMaxMana();
-                manaRect.setWidth((maxMana ? player->getMana() / maxMana : 1) * 25);
+                manaRect.setWidth((maxMana ? player->getMana() / maxMana : 1) * 29);
 
                 g_drawPool.addFilledRect(manaRect, Color::blue);
             }
         }
+
+        backgroundRect = barsRect;
     }
 
+    if (drawFlags & Otc::DrawHarmony && isLocalPlayer() && g_game.getFeature(Otc::GameVocationMonk)) {
+        if (const auto& player = g_game.getLocalPlayer()) {
+            if (player->isMonk()) {
+                // Harmony
+                backgroundRect.moveTop(backgroundRect.bottom());
+                g_drawPool.addFilledRect(backgroundRect, Color::black);
+                for (int i = 0; i < 5; i++) {
+                    Rect subBarRect = backgroundRect.expanded(-1);
+                    subBarRect.setX(backgroundRect.x() + 1 + i * (5 + 1));
+                    subBarRect.setWidth(5);
+                    Color subBarColor;
+                    if (i < player->getHarmony()) {
+                        subBarColor = Color(0xFF, 0x98, 0x54);
+                    } else {
+                        subBarColor = Color(64, 64, 64);
+                    }
+                    g_drawPool.addFilledRect(subBarRect, subBarColor);
+                }
+                // Serene
+                backgroundRect.moveTop(backgroundRect.bottom());
+                Rect sereneBackgroundRect(backgroundRect.center().x - (11 / 2) - 1, backgroundRect.y(), 11 + 2, backgroundRect.height() - 2 + 2);
+                g_drawPool.addFilledRect(sereneBackgroundRect, Color::black);
+                Color sereneColor = player->isSerene() ? Color(0xD4, 0x37, 0xFF) : Color(64, 64, 64);
+                Rect sereneSubBarRect = sereneBackgroundRect.expanded(-1);
+                sereneSubBarRect.setWidth(11);
+                sereneSubBarRect.setHeight(backgroundRect.height() - 2);
+                g_drawPool.addFilledRect(sereneSubBarRect, sereneColor);
+            }
+        }
+    }
+
+    g_drawPool.setDrawOrder(DrawOrder::SECOND);
+
     if (drawFlags & Otc::DrawNames) {
+        PainterShaderProgramPtr nameProgram;
+        if (!m_nameShader.empty())
+            nameProgram = g_shaders.getShader(m_nameShader);
+
+        if (nameProgram)
+            g_drawPool.setShaderProgram(nameProgram);
+
         m_name.draw(textRect, fillColor);
+
+        if (nameProgram)
+            g_drawPool.resetShaderProgram();
 
         if (m_text) {
             auto extraTextSize = m_text->getTextSize();
@@ -232,19 +317,19 @@ void Creature::drawInformation(const MapPosInfo& mapRect, const Point& dest, con
     }
 
     if (m_skull != Otc::SkullNone && m_skullTexture)
-        g_drawPool.addTexturedPos(m_skullTexture, backgroundRect.x() + 13.5 + 12, backgroundRect.y() + 5);
+        g_drawPool.addTexturedPos(m_skullTexture, backgroundRect.x() + 15.5 + 12, backgroundRect.y() + 5);
 
     if (m_shield != Otc::ShieldNone && m_shieldTexture && m_showShieldTexture)
-        g_drawPool.addTexturedPos(m_shieldTexture, backgroundRect.x() + 13.5, backgroundRect.y() + 5);
+        g_drawPool.addTexturedPos(m_shieldTexture, backgroundRect.x() + 15.5, backgroundRect.y() + 5);
 
     if (m_emblem != Otc::EmblemNone && m_emblemTexture)
-        g_drawPool.addTexturedPos(m_emblemTexture, backgroundRect.x() + 13.5 + 12, backgroundRect.y() + 16);
+        g_drawPool.addTexturedPos(m_emblemTexture, backgroundRect.x() + 15.5 + 12, backgroundRect.y() + 16);
 
     if (m_type != Proto::CreatureTypeUnknown && m_typeTexture)
-        g_drawPool.addTexturedPos(m_typeTexture, backgroundRect.x() + 13.5 + 12 + 12, backgroundRect.y() + 16);
+        g_drawPool.addTexturedPos(m_typeTexture, backgroundRect.x() + 15.5 + 12 + 12, backgroundRect.y() + 16);
 
     if (m_icon != Otc::NpcIconNone && m_iconTexture)
-        g_drawPool.addTexturedPos(m_iconTexture, backgroundRect.x() + 13.5 + 12, backgroundRect.y() + 5);
+        g_drawPool.addTexturedPos(m_iconTexture, backgroundRect.x() + 15.5 + 12, backgroundRect.y() + 5);
 
     if (g_gameConfig.drawTyping() && getTyping() && m_typingIconTexture)
         g_drawPool.addTexturedPos(m_typingIconTexture, p.x + (nameSize.width() / 2.0) + 2, textRect.y() - 4);
@@ -253,15 +338,20 @@ void Creature::drawInformation(const MapPosInfo& mapRect, const Point& dest, con
         int iconOffset = 0;
         for (const auto& iconTex : m_icons->atlasGroups) {
             if (!iconTex.texture) continue;
-            const Rect dest(backgroundRect.x() + 13.5 + 12, backgroundRect.y() + 5 + iconOffset * 14, iconTex.clip.size());
+            const Rect dest(backgroundRect.x() + 15.5 + 12, backgroundRect.y() + 5 + iconOffset * 14, iconTex.clip.size());
             g_drawPool.addTexturedRect(dest, iconTex.texture, iconTex.clip);
-            m_icons->numberText.setText(std::to_string(iconTex.count));
-            const auto textSize = m_icons->numberText.getTextSize();
-            const Rect numberRect(dest.right() + 2, dest.y() + (dest.height() - textSize.height()) / 2, textSize);
-            m_icons->numberText.draw(numberRect, Color::white);
+            // draw count only when greater than 0
+            if (iconTex.count > 0) {
+                m_icons->numberText.setText(std::to_string(iconTex.count));
+                const auto textSize = m_icons->numberText.getTextSize();
+                const Rect numberRect(dest.right() + 2, dest.y() + (dest.height() - textSize.height()) / 2, textSize);
+                m_icons->numberText.draw(numberRect, Color::white);
+            }
             ++iconOffset;
         }
     }
+
+    g_drawPool.resetDrawOrder();
 }
 
 void Creature::internalDraw(Point dest, const Color& color)
@@ -273,13 +363,29 @@ void Creature::internalDraw(Point dest, const Color& color)
         m_shader->setUniformValue(ShaderManager::OUTFIT_ID_UNIFORM, id);
     };*/
 
+    Point originalDest = dest;
+
+    if (!m_jumpOffset.isNull()) {
+        const auto& jumpOffset = m_jumpOffset * g_drawPool.getScaleFactor();
+        dest -= Point(std::round(jumpOffset.x), std::round(jumpOffset.y));
+    } else if (m_bounce.height > 0 && m_bounce.speed > 0) {
+        const auto minHeight = m_bounce.minHeight * g_drawPool.getScaleFactor();
+        const auto height = m_bounce.height * g_drawPool.getScaleFactor();
+        dest -= minHeight + (height - std::abs(height - static_cast<int>(m_bounce.timer.ticksElapsed() / (m_bounce.speed / 100.f)) % static_cast<int>(height * 2)));
+    }
+
     const bool replaceColorShader = color != Color::white;
     if (replaceColorShader)
         g_drawPool.setShaderProgram(g_painter->getReplaceColorShader());
     else
-        drawAttachedEffect(dest, nullptr, false); // On Bottom
+        drawAttachedEffect(originalDest, dest, nullptr, false); // On Bottom
 
     if (!isHided()) {
+        const int animationPhase = getCurrentAnimationPhase();
+
+        for (const auto& paperdoll : m_paperdolls)
+            paperdoll->draw(dest, animationPhase, m_outfit.hasMount(), false, true, color);
+
         // outfit is a real creature
         if (m_outfit.isCreature()) {
             if (m_outfit.hasMount()) {
@@ -296,17 +402,7 @@ void Creature::internalDraw(Point dest, const Color& color)
                 dest += getDisplacement() * g_drawPool.getScaleFactor();
             }
 
-            if (!m_jumpOffset.isNull()) {
-                const auto& jumpOffset = m_jumpOffset * g_drawPool.getScaleFactor();
-                dest -= Point(std::round(jumpOffset.x), std::round(jumpOffset.y));
-            } else if (m_bounce.height > 0 && m_bounce.speed > 0) {
-                const auto minHeight = m_bounce.minHeight * g_drawPool.getScaleFactor();
-                const auto height = m_bounce.height * g_drawPool.getScaleFactor();
-                dest -= (minHeight * 1.f) + std::abs((m_bounce.speed / 2) - g_clock.millis() % m_bounce.speed) / (m_bounce.speed * 1.f) * height;
-            }
-
             const auto& datType = getThingType();
-            const int animationPhase = getCurrentAnimationPhase();
             const bool useFramebuffer = !replaceColorShader && hasShader() && g_shaders.getShaderById(m_shaderId)->useFramebuffer();
 
             const auto& drawCreature = [&](const Point& dest) {
@@ -346,6 +442,9 @@ void Creature::internalDraw(Point dest, const Color& color)
                 g_drawPool.resetShaderProgram();
             } else drawCreature(dest);
 
+            for (const auto& paperdoll : m_paperdolls)
+                paperdoll->draw(dest, animationPhase, m_outfit.hasMount(), true, true, color);
+
             // outfit is a creature imitating an item or the invisible effect
         } else {
             int animationPhases = getThingType()->getAnimationPhases();
@@ -359,7 +458,9 @@ void Creature::internalDraw(Point dest, const Color& color)
             }
 
             int animationPhase = 0;
-            if (animationPhases > 1) {
+            if (auto* animator = getThingType()->getIdleAnimator(); animator && m_outfit.isItem()) {
+                animationPhase = animator->getPhase();
+            } else if (animationPhases > 1) {
                 animationPhase = (g_clock.millis() % (static_cast<long long>(animateTicks) * animationPhases)) / animateTicks;
             }
 
@@ -375,8 +476,8 @@ void Creature::internalDraw(Point dest, const Color& color)
     if (replaceColorShader)
         g_drawPool.resetShaderProgram();
     else {
-        drawAttachedEffect(dest, nullptr, true); // On Top
-        drawAttachedParticlesEffect(dest);
+        drawAttachedEffect(originalDest, dest, nullptr, true); // On Top
+        drawAttachedParticlesEffect(originalDest);
     }
 }
 
@@ -491,7 +592,7 @@ void Creature::updateJump()
 
 void Creature::onPositionChange(const Position& newPos, const Position& oldPos)
 {
-    callLuaField("onPositionChange", newPos, oldPos);
+    callLuaFieldUnchecked("onPositionChange", newPos, oldPos);
 }
 
 void Creature::onAppear()
@@ -575,12 +676,6 @@ void Creature::updateWalkAnimation()
     if (footAnimPhases == 0)
         return;
 
-    // diagonal walk is taking longer than the animation, thus why don't animate continously
-    if (m_walkTimer.ticksElapsed() < getStepDuration() && m_walkedPixels == g_gameConfig.getSpriteSize()) {
-        m_walkAnimationPhase = 0;
-        return;
-    }
-
     int minFootDelay = 20;
     const int maxFootDelay = footAnimPhases > 2 ? 80 : 205;
     int footAnimDelay = footAnimPhases;
@@ -663,41 +758,42 @@ void Creature::nextWalkUpdate()
 
     // do the update
     updateWalk();
-    onWalking();
+    if (isCameraFollowing()) {
+        g_map.notificateCameraMove(m_walkOffset);
+    }
 
     if (!m_walking) return;
 
-    auto action = [self = static_self_cast<Creature>()] {
+    // schedules next update
+    auto self = static_self_cast<Creature>();
+    m_walkUpdateEvent = g_dispatcher.scheduleEvent([self] {
         self->m_walkUpdateEvent = nullptr;
         self->nextWalkUpdate();
-    };
-
-    m_walkUpdateEvent = isCameraFollowing() ? g_dispatcher.addEvent(action) : g_dispatcher.scheduleEvent(action, m_stepCache.walkDuration);
+    }, m_stepCache.walkDuration);
 }
 
-void Creature::updateWalk()
+void Creature::updateWalk(const bool isPreWalking)
 {
-    const int stepDuration = getStepDuration(true);
-    const float stabilizeCam = isCameraFollowing() && g_window.vsyncEnabled() ? 6.f : 0.f;
-    const float walkTicksPerPixel = (stepDuration + stabilizeCam) / static_cast<float>(g_gameConfig.getSpriteSize());
+    const float walkTicksPerPixel = getStepDuration(true) / static_cast<float>(g_gameConfig.getSpriteSize());
 
     const int totalPixelsWalked = std::min<int>(m_walkTimer.ticksElapsed() / walkTicksPerPixel, g_gameConfig.getSpriteSize());
 
     // needed for paralyze effect
     m_walkedPixels = std::max<int>(m_walkedPixels, totalPixelsWalked);
 
-    const auto oldWalkOffset = m_walkOffset;
-
     updateWalkAnimation();
     updateWalkOffset(m_walkedPixels);
     updateWalkingTile();
 
-    if (isCameraFollowing() && oldWalkOffset != m_walkOffset) {
-        g_map.notificateCameraMove(m_walkOffset);
-    }
-
     if (m_walkedPixels == g_gameConfig.getSpriteSize()) {
-        terminateWalk();
+        if (isPreWalking) {
+            const auto self = static_self_cast<Creature>();
+            m_walkFinishAnimEvent = g_dispatcher.scheduleEvent([self] {
+                self->m_walkAnimationPhase = 0;
+                self->m_walkFinishAnimEvent = nullptr;
+            }, g_game.getServerBeat());
+        }
+        else terminateWalk();
     }
 }
 
@@ -781,24 +877,39 @@ void Creature::setDirection(const Otc::Direction direction)
         m_numPatternX = direction;
 
     setAttachedEffectDirection(static_cast<Otc::Direction>(m_numPatternX));
+    setPaperdollsDirection(static_cast<Otc::Direction>(m_numPatternX));
 }
 
-void Creature::setOutfit(const Outfit& outfit)
+void Creature::setOutfit(const Outfit& outfit, bool fireEvent)
 {
     if (m_outfit == outfit)
         return;
 
+    Outfit newOutfit = outfit;
+    if (newOutfit.isInvalid()) {
+        newOutfit.setCategory(newOutfit.getAuxId() > 0 ? ThingCategoryItem : ThingCategoryCreature);
+    }
+
     const Outfit oldOutfit = m_outfit;
 
-    m_outfit = outfit;
+    m_outfit = newOutfit;
     m_numPatternZ = 0;
     m_exactSize = 0;
-    m_walkAnimationPhase = 0; // might happen when player is walking and outfit is changed.
+    if (m_walkingAnimationSpeed == 0) {
+        m_walkAnimationPhase = 0; // might happen when player is walking and outfit is changed.
+    }
 
     if (m_outfit.isInvalid())
         m_outfit.setCategory(m_outfit.getAuxId() > 0 ? ThingCategoryItem : ThingCategoryCreature);
 
-    m_clientId = getThingType()->getId();
+    const auto thingType = getThingType();
+    if (!thingType) {
+        g_logger.error("Creature::setOutfit - Invalid thing type for creature {}.", getId());
+        m_outfit = oldOutfit;
+        return;
+    }
+
+    m_clientId = thingType->getId();
 
     if (m_outfit.hasMount()) {
         m_numPatternZ = std::min<int>(1, getNumPatternZ() - 1);
@@ -814,7 +925,8 @@ void Creature::setOutfit(const Outfit& outfit)
     if (const auto& tile = getTile())
         tile->checkForDetachableThing();
 
-    callLuaField("onOutfitChange", m_outfit, oldOutfit);
+    if (fireEvent)
+        callLuaField("onOutfitChange", m_outfit, oldOutfit);
 }
 
 void Creature::setSpeed(uint16_t speed)
@@ -945,18 +1057,21 @@ int getSmoothedElevation(const Creature* creature, const int currentElevation, c
 }
 
 int Creature::getDrawElevation() {
-    int elevation = 0;
     if (m_walkingTile) {
-        elevation = m_walkingTile->getDrawElevation();
+        int elevation = m_walkingTile->getDrawElevation();
 
         if (g_game.getFeature(Otc::GameSmoothWalkElevation)) {
             const float factor = std::clamp<float>(getWalkTicksElapsed() / static_cast<float>(m_stepCache.getDuration(m_lastStepDirection)), .0f, 1.f);
             elevation = getSmoothedElevation(this, elevation, factor);
         }
-    } else if (const auto& tile = getTile())
-        elevation = tile->getDrawElevation();
 
-    return elevation;
+        return elevation;
+    }
+
+    if (const auto& tile = g_map.getTile(getPosition()))
+        return tile->getDrawElevation();
+
+    return 0;
 }
 
 bool Creature::hasSpeedFormula() { return g_game.getFeature(Otc::GameNewSpeedLaw) && speedA != 0 && speedB != 0 && speedC != 0; }
@@ -991,7 +1106,7 @@ uint16_t Creature::getStepDuration(const bool ignoreDiagonal, const Otc::Directi
             stepDuration = ((stepDuration + serverBeat - 1) / serverBeat) * serverBeat;
         }
 
-        m_stepCache.duration = stepDuration;
+        m_stepCache.duration = stepDuration + 10;
 
         m_stepCache.walkDuration = std::min<int>(stepDuration / g_gameConfig.getSpriteSize(), DrawPool::FPS60);
 
@@ -1002,14 +1117,6 @@ uint16_t Creature::getStepDuration(const bool ignoreDiagonal, const Otc::Directi
     }
 
     auto duration = ignoreDiagonal ? m_stepCache.duration : m_stepCache.getDuration(m_lastStepDirection);
-
-    if (isCameraFollowing() && g_game.getFeature(Otc::GameLatencyAdaptiveCamera) && static_self_cast<LocalPlayer>()->isPreWalking()) {
-        if (m_lastMapDuration == -1)
-            m_lastMapDuration = ((g_game.mapUpdatedAt() + 9) / 10) * 10;
-
-        // stabilizes camera transition with server response time to keep movement fluid.
-        duration = std::max<int>(duration, m_lastMapDuration);
-    }
 
     return duration;
 }
@@ -1072,6 +1179,7 @@ uint16_t Creature::getCurrentAnimationPhase(const bool mount)
     if (!canAnimate()) return 0;
 
     const auto thingType = mount ? getMountThingType() : getThingType();
+    if (!thingType) return 0;
 
     if (const auto idleAnimator = thingType->getIdleAnimator()) {
         if (m_walkAnimationPhase == 0) return idleAnimator->getPhase();
@@ -1079,8 +1187,14 @@ uint16_t Creature::getCurrentAnimationPhase(const bool mount)
     }
 
     if (thingType->isAnimateAlways()) {
-        const int ticksPerFrame = std::round(1000 / thingType->getAnimationPhases());
-        return (g_clock.millis() % (static_cast<long long>(ticksPerFrame) * thingType->getAnimationPhases())) / ticksPerFrame;
+        const int animationPhases = thingType->getAnimationPhases();
+        if (animationPhases <= 0) return 0;
+
+        const int ticksPerFrame = std::max<int>(1, static_cast<int>(std::round(1000.0 / animationPhases)));
+        const long long animationPeriod = static_cast<long long>(ticksPerFrame) * animationPhases;
+        if (animationPeriod <= 0) return 0;
+
+        return static_cast<uint16_t>((g_clock.millis() % animationPeriod) / ticksPerFrame);
     }
 
     return isDisabledWalkAnimation() ? 0 : m_walkAnimationPhase;
@@ -1093,15 +1207,19 @@ int Creature::getExactSize(int layer, int /*xPattern*/, int yPattern, int zPatte
 
     uint8_t exactSize = 0;
     if (m_outfit.isCreature()) {
-        const int numPatternY = getNumPatternY();
         const int layers = getLayers();
 
         zPattern = m_outfit.hasMount() ? 1 : 0;
 
-        for (yPattern = 0; yPattern < numPatternY; ++yPattern) {
-            if (yPattern > 0 && !(m_outfit.getAddons() & (1 << (yPattern - 1))))
-                continue;
+        if (yPattern > 0) {
+            for (int pattern = 0; pattern < yPattern; ++pattern) {
+                if (pattern > 0 && !(m_outfit.getAddons() & (1 << (yPattern - 1))))
+                    continue;
 
+                for (layer = 0; layer < layers; ++layer)
+                    exactSize = std::max<int>(exactSize, Thing::getExactSize(layer, 0, yPattern, zPattern, 0));
+            }
+        } else {
             for (layer = 0; layer < layers; ++layer)
                 exactSize = std::max<int>(exactSize, Thing::getExactSize(layer, 0, yPattern, zPattern, 0));
         }
@@ -1255,4 +1373,87 @@ std::string Creature::getText()
 bool Creature::canShoot(int distance)
 {
     return getTile() ? getTile()->canShoot(distance) : false;
+}
+
+bool Creature::hasPaperdoll(uint16_t id) {
+    for (const auto& pd : m_paperdolls) {
+        if (pd->m_id == id)
+            return true;
+    }
+
+    return false;
+}
+
+void Creature::attachPaperdoll(const PaperdollPtr& obj) {
+    if (!obj) return;
+
+    obj->m_direction = getDirection();
+
+    uint_fast8_t i = 0;
+    for (const auto& pd : m_paperdolls) {
+        if (obj->m_priority < pd->m_priority)
+            break;
+        ++i;
+    }
+
+    m_paperdolls.insert(m_paperdolls.begin() + i, obj);
+
+    g_dispatcher.addEvent([paperdoll = obj, self = static_self_cast<Thing>()] {
+        paperdoll->callLuaField("onAttach", self->asLuaObject());
+    });
+}
+
+bool Creature::detachPaperdollById(uint16_t id) {
+    const auto it = std::find_if(m_paperdolls.begin(), m_paperdolls.end(),
+                                 [id](const PaperdollPtr& obj) { return obj->getId() == id; });
+
+    if (it == m_paperdolls.end())
+        return false;
+
+    onDetachPaperdoll(*it);
+    m_paperdolls.erase(it);
+
+    return true;
+}
+
+bool Creature::detachPaperdollByPriority(uint8_t priority) {
+    bool finded = false;
+    for (auto it = m_paperdolls.begin(); it != m_paperdolls.end();) {
+        const auto& obj = *it;
+        if (obj->getPriority() == priority) {
+            onDetachPaperdoll(obj);
+            it = m_paperdolls.erase(it);
+            finded = true;
+        } else ++it;
+    }
+
+    return finded;
+}
+
+void Creature::onDetachPaperdoll(const PaperdollPtr& paperdoll) {
+    paperdoll->callLuaField("onDetach", asLuaObject());
+}
+
+void Creature::clearPaperdolls() {
+    for (const auto& e : m_paperdolls)
+        onDetachPaperdoll(e);
+    m_paperdolls.clear();
+}
+
+PaperdollPtr Creature::getPaperdollById(uint16_t id) {
+    const auto it = std::find_if(m_paperdolls.begin(), m_paperdolls.end(),
+                                 [id](const PaperdollPtr& obj) { return obj->getId() == id; });
+
+    if (it == m_paperdolls.end())
+        return nullptr;
+
+    return *it;
+}
+
+void Creature::setPaperdollsDirection(Otc::Direction dir) const
+{
+    for (const auto& paperdoll : m_paperdolls) {
+        if (paperdoll->m_thingType)
+            paperdoll->m_direction = dir;
+    }
 }

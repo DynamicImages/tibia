@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2010-2024 OTClient <https://github.com/edubart/otclient>
+ * Copyright (c) 2010-2026 OTClient <https://github.com/edubart/otclient>
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -22,8 +22,9 @@
 
 #pragma once
 
-#include "texture.h"
 #include <framework/core/declarations.h>
+
+#include "declarations.h"
 
 class TextureManager
 {
@@ -35,8 +36,8 @@ public:
     void clearCache();
     void liveReload();
 
-    void preload(const std::string& fileName, const bool smooth = true) { getTexture(fileName, smooth); }
-    TexturePtr getTexture(const std::string& fileName, bool smooth = true);
+    void preload(const std::string& fileName, const bool smooth = false) { getTexture(fileName, smooth); }
+    TexturePtr getTexture(const std::string& fileName, bool smooth = false);
     const TexturePtr& getEmptyTexture() { return m_emptyTexture; }
     TexturePtr loadTexture(std::stringstream& file);
 
@@ -52,7 +53,7 @@ private:
 
     struct
     {
-        std::unordered_map<size_t, uint16_t> indexMap;
+        std::unordered_map<uint64_t, uint16_t> indexMap;
         std::vector<std::unique_ptr<Matrix3>> objects;
     } m_matrixCache;
 

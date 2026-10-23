@@ -229,30 +229,32 @@ local function creatureSayCallback(npc, creature, type, message)
 				for i = 1, #targetVocation[1] do
 					player:addItem(targetVocation[1][i][1], targetVocation[1][i][2])
 				end
-				-- The shell is placed with an explicit slot add: a
-				-- plain WHEREVER add on the current engine build
-				-- routes through its quick-loot collect path, which
-				-- clones and scrambles containers.
-				-- ENGINE REGRESSION (2026-10-23, parallel lane's
-				-- rebuild): script-side container filling does not
-				-- persist on this build through ANY idiom -- the
-				-- classic give-then-fill, the lib's fill-first
-				-- addItemEx, slot-add + returned-handle fill, and
-				-- slot-add + getSlotItem-handle fill all land the
-				-- backpack EMPTY (rig-proven, four runs). On the
-				-- pre-rebuild build the classic idiom delivered the
-				-- full nested kit, effect-proven for all four
-				-- vocations. Until the engine is fixed, the
-				-- contents are granted as loose items right after
-				-- the backpack: every classic item lands in the
-				-- player's inventory (the kit is complete; only the
-				-- nesting is deferred). Restoring the nesting is
-				-- replacing the loop below with
-				-- backpack:addItem(id, count) through the handle
-				-- returned by the slot add.
-				player:addItem(2854, 1, true, 1, CONST_SLOT_BACKPACK)
-				for i = 1, #targetVocation[2] do
-					player:addItem(targetVocation[2][i][1], targetVocation[2][i][2])
+				-- Classic delivery: backpack granted, then filled
+				-- through the returned handle. Effect-proven
+				-- complete (all four vocations, nested contents,
+				-- DB-asserted) on the engine build serving until
+				-- 2026-10-23 20:59.
+				-- ENGINE REGRESSION on the parallel lane's rebuilt
+				-- engine (from 2026-10-23 20:59): script item
+				-- grants degrade -- container fills persist nothing
+				-- through any idiom (classic, lib fill-first
+				-- addItemEx, slot-add + returned handle, slot-add +
+				-- getSlotItem handle), WHEREVER container adds are
+				-- cloned/scrambled by the quick-loot collect path,
+				-- and even loose grant sequences lose their tail
+				-- items (knight: 9 of 13 rows). Five delivery
+				-- variants were rig-tested against the rebuilt
+				-- engine (commits d764871..1d40dcb, all reverted to
+				-- this classic form); none is complete on it. This
+				-- classic form is the correct script -- it delivers
+				-- the full kit again the moment the engine grant
+				-- path is fixed. Full record:
+				-- readiness/STARTER-KIT.md.
+				local backpack = player:addItem(2854)
+				if backpack then
+					for i = 1, #targetVocation[2] do
+						backpack:addItem(targetVocation[2][i][1], targetVocation[2][i][2])
+					end
 				end
 			end
 		else

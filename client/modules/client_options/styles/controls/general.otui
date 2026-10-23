@@ -5,19 +5,7 @@ UIWidget
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: parent.top
-    height: 22
-
-    OptionCheckBoxMarked
-      id: showPing
-      !text: tr('Show connection ping')
-      !tooltip: tr('Display connection speed to the server (milliseconds)')
-
-  SmallReversedQtPanel
-    anchors.left: parent.left
-    anchors.right: parent.right
-    anchors.top: prev.bottom
     height: 32
-    margin-top: 7
 
     Label
       id: languageLabel
@@ -36,6 +24,18 @@ UIWidget
       anchors.left: prev.right
       mouse-scroll: false
       !tooltip: tr('Change the client language. The interface reloads to apply it.')
+
+  SmallReversedQtPanel
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: prev.bottom
+    margin-top: 7
+    height: 22
+
+    OptionCheckBoxMarked
+      id: showPing
+      !text: tr('Show connection ping')
+      !tooltip: tr('Display connection speed to the server (milliseconds)')
 
   SmallReversedQtPanel
     anchors.left: parent.left

@@ -1,156 +1,162 @@
--- Paradox Tower Quest (Edron paradox tower) -- lever/switch mechanics
--- Registered on actionids 4109-4112 (from the 7.4 Full Global actions.xml).
--- Modern TFS 1.x OO port of the 7.4 scripts:
---   switch/main/paradox_tower_switches.lua (aid 4109, six switches)
---   switch/main/paradox_ghoul_box.lua     (aid 4110, ghoul-box switch)
---   switch/main/paradox_fruit_switch.lua  (aid 4111, fruit switch)
---   switch/main/paradox_chess_switch.lua   (aid 4112, chess switch)
+-- Paradox Tower - switch puzzles (actionids 4109-4112)
 --
--- Item IDs verified against this datapack's data/items/items.xml:
---   lever = 1945/1946, ladder = 1386, crate = 1739, skull = 2229,
---   melon = 2682, banana = 2676, cherry = 2679, red apple = 2674,
---   grapes = 2681, coconut = 2678, white knight = 2628, black knight = 2634.
---
--- All coordinates are verbatim from the 7.4 source scripts (real Edron map
--- positions on tower floors z3-z6).
---
--- MAP NOTE (2026-10-09): our world.otbm is a small custom map
--- (x 722-1285, y 791-1344) -- Edron and the paradox tower do not exist in it.
--- These actions are registered and dormant until the tower is mapped;
--- no coordinates were invented.
+-- Rewritten 2026-10-23 (tier-1 ports). The previous version of this file
+-- was written for the old custom map and carried raw 7.4 item ids
+-- (lever 1945/1946, ladder 1386, crate 1739, chess 2628/2634) that mean
+-- unrelated items in this fork's item space, so every switch answered
+-- "The switch seems to be stuck." This rewrite ports the shelf design -
+-- extracted-7.4's paradox switch set (aids 4109-4112), cross-checked
+-- against realots-7.7's identical puzzle logic - onto the CURRENT
+-- World.otbm, verified tile by tile against a fresh map dump:
+--   4109: six switches in a row at (32476-32481, 31900, 6)
+--   4110: ghoul-box switch at (32481, 31904, 5)
+--   4111: fruit switch at (32479, 31905, 4)
+--   4112: chess switch at (32478, 31904, 3)
+-- Item ids in this fork's space (translated by name): switch 2772 (off)
+-- / 2773 (on), ladder 1948 (the tower's own ladder item), crate 2471,
+-- fruits melon 3593 / banana 3587 / cherry 3590 / red apple 3585 /
+-- grapes 3592 / coconut 3589, chess pieces white knight 3537 /
+-- black knight 3543. The chess pieces stand at (32481, 31903, 3) and
+-- (32481, 31905, 3) on the current map (both shelf scripts name older
+-- tiles). The fruit row at (32476-32481, 31900, 4) is EMPTY on the
+-- current map - the check below is the shelf's, so the fruits must be
+-- placed on the row (pre-placed in the shelf maps) for it to pass.
+-- The quest-room reward chests are NOT handled here: they are generic
+-- AID-2000 chests (uids 1275-1278) served by quests.lua.
 
-local LEVER_OFF = 1945
-local LEVER_ON = 1946
-local LADDER = 1386
-local CRATE = 1739
+local SWITCH_OFF = 2772
+local SWITCH_ON = 2773
+local LADDER = 1948
+local CRATE = 2471
 
--- aid 4109: the six switches must read ON,ON,OFF,OFF,ON,OFF to open the ladder
-local sixSwitches = {
-	{pos = Position(32476, 31900, 6), state = LEVER_ON},
-	{pos = Position(32477, 31900, 6), state = LEVER_ON},
-	{pos = Position(32478, 31900, 6), state = LEVER_OFF},
-	{pos = Position(32479, 31900, 6), state = LEVER_OFF},
-	{pos = Position(32480, 31900, 6), state = LEVER_ON},
-	{pos = Position(32481, 31900, 6), state = LEVER_OFF},
-}
-local sixSwitchesLadder = Position(32479, 31903, 6)
-
-local function sixSwitchesCorrect()
-	for _, switch in ipairs(sixSwitches) do
-		local tile = Tile(switch.pos)
-		if not tile or not tile:getItemById(switch.state) then
-			return false
-		end
-	end
-	return true
+local function flipSwitch(item)
+	item:transform(item:getId() == SWITCH_OFF and SWITCH_ON or SWITCH_OFF)
 end
 
-local function tryCreateLadder(position)
+local function tileHasItem(position, itemId)
 	local tile = Tile(position)
-	if tile and not tile:getItemById(LADDER) then
+	return tile and tile:getItemById(itemId) ~= nil
+end
+
+local function ensureLadder(position)
+	if not tileHasItem(position, LADDER) then
 		Game.createItem(LADDER, 1, position)
 	end
 end
 
--- aid 4111: the six fruits must lie in order: melon, banana, cherry,
--- red apple, grapes, coconut (x 32476-32481, y 31900, z 4)
-local fruits = {
-	{pos = Position(32476, 31900, 4), id = 3593}, -- melon
-	{pos = Position(32477, 31900, 4), id = 3587}, -- banana
-	{pos = Position(32478, 31900, 4), id = 3590}, -- cherry
-	{pos = Position(32479, 31900, 4), id = 3585}, -- red apple
-	{pos = Position(32480, 31900, 4), id = 3592}, -- grapes
-	{pos = Position(32481, 31900, 4), id = 3589}, -- coconut
+local function removeLadder(position)
+	local tile = Tile(position)
+	local ladder = tile and tile:getItemById(LADDER)
+	if ladder then
+		ladder:remove()
+	end
+end
+
+-- 4109: six switches - pattern ON, ON, OFF, OFF, ON, OFF raises the ladder
+local sixSwitches = {
+	Position(32476, 31900, 6),
+	Position(32477, 31900, 6),
+	Position(32478, 31900, 6),
+	Position(32479, 31900, 6),
+	Position(32480, 31900, 6),
+	Position(32481, 31900, 6),
 }
-local fruitLadder = Position(32476, 31904, 4)
+local sixPattern = { true, true, false, false, true, false }
+local sixLadderPosition = Position(32479, 31903, 6)
 
--- aid 4112: white knight token and black knight token must stand on their tiles
-local chessWhites = {pos = Position(32478, 31903, 3), id = 3537} -- white knight
-local chessBlacks = {pos = Position(32479, 31903, 3), id = 3543} -- black knight
-local chessLadder = Position(32479, 31904, 3)
+local sixAction = Action()
+function sixAction.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	flipSwitch(item)
 
-local function toggleLever(item)
-	if item:getId() == LEVER_OFF then
-		item:transform(LEVER_ON)
-	else
-		item:transform(LEVER_OFF)
+	local solved = true
+	for i = 1, #sixSwitches do
+		local tile = Tile(sixSwitches[i])
+		local switch = tile and (tile:getItemById(SWITCH_ON) or tile:getItemById(SWITCH_OFF))
+		if not switch or (switch:getId() == SWITCH_ON) ~= sixPattern[i] then
+			solved = false
+			break
+		end
 	end
-end
 
-local function onSixSwitches(player, item)
-	if sixSwitchesCorrect() then
-		toggleLever(item)
-		tryCreateLadder(sixSwitchesLadder)
+	if solved then
+		ensureLadder(sixLadderPosition)
 	else
-		player:sendCancelMessage("The switch seems to be stuck.")
+		removeLadder(sixLadderPosition)
 	end
 	return true
 end
 
-local function onGhoulBoxSwitch(player, item)
-	if item:getId() == LEVER_OFF then
-		Game.createItem(CRATE, 1, Position(32479, 31901, 5))
-		item:transform(LEVER_ON)
+sixAction:aid(4109)
+sixAction:register()
+
+-- 4110: ghoul-box switch - flipping it on conjures the crate
+local cratePosition = Position(32479, 31901, 5)
+
+local ghoulAction = Action()
+function ghoulAction.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if item:getId() == SWITCH_OFF then
+		flipSwitch(item)
+		if not tileHasItem(cratePosition, CRATE) then
+			Game.createItem(CRATE, 1, cratePosition)
+		end
 	else
-		player:sendCancelMessage("The switch seems to be stuck.")
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The switch seems to be stuck.")
 	end
 	return true
 end
 
-local function onFruitSwitch(player, item)
-	if item:getId() ~= LEVER_OFF then
-		player:sendCancelMessage("The switch seems to be stuck.")
-		return true
-	end
-	for _, fruit in ipairs(fruits) do
-		local tile = Tile(fruit.pos)
-		if not tile or not tile:getItemById(fruit.id) then
-			player:sendCancelMessage("The switch seems to be stuck.")
+ghoulAction:aid(4110)
+ghoulAction:register()
+
+-- 4111: fruit switch - the six fruits in order raise the ladder
+local fruitRow = {
+	{ position = Position(32476, 31900, 4), itemId = 3593 }, -- melon
+	{ position = Position(32477, 31900, 4), itemId = 3587 }, -- banana
+	{ position = Position(32478, 31900, 4), itemId = 3590 }, -- cherry
+	{ position = Position(32479, 31900, 4), itemId = 3585 }, -- red apple
+	{ position = Position(32480, 31900, 4), itemId = 3592 }, -- grapes
+	{ position = Position(32481, 31900, 4), itemId = 3589 }, -- coconut
+}
+local fruitLadderPosition = Position(32476, 31904, 4)
+
+local fruitAction = Action()
+function fruitAction.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	flipSwitch(item)
+
+	for i = 1, #fruitRow do
+		if not tileHasItem(fruitRow[i].position, fruitRow[i].itemId) then
 			return true
 		end
 	end
-	for _, fruit in ipairs(fruits) do
-		Tile(fruit.pos):getItemById(fruit.id):remove()
-	end
-	tryCreateLadder(fruitLadder)
-	item:transform(LEVER_ON)
+
+	ensureLadder(fruitLadderPosition)
+	fruitLadderPosition:sendMagicEffect(CONST_ME_MAGIC_BLUE)
 	return true
 end
 
-local function onChessSwitch(player, item)
-	if item:getId() ~= LEVER_OFF then
-		player:sendCancelMessage("The switch seems to be stuck.")
-		return true
+fruitAction:aid(4111)
+fruitAction:register()
+
+-- 4112: chess switch - both knights on their tiles raise the ladder
+local chessPieces = {
+	{ position = Position(32481, 31903, 3), itemId = 3537 }, -- white knight
+	{ position = Position(32481, 31905, 3), itemId = 3543 }, -- black knight
+}
+local chessLadderPosition = Position(32479, 31904, 3)
+
+local chessAction = Action()
+function chessAction.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	flipSwitch(item)
+
+	for i = 1, #chessPieces do
+		if not tileHasItem(chessPieces[i].position, chessPieces[i].itemId) then
+			return true
+		end
 	end
-	local whiteTile = Tile(chessWhites.pos)
-	local blackTile = Tile(chessBlacks.pos)
-	local white = whiteTile and whiteTile:getItemById(chessWhites.id)
-	local black = blackTile and blackTile:getItemById(chessBlacks.id)
-	if not white or not black then
-		player:sendCancelMessage("The switch seems to be stuck.")
-		return true
-	end
-	white:remove()
-	black:remove()
-	tryCreateLadder(chessLadder)
-	item:transform(LEVER_ON)
+
+	ensureLadder(chessLadderPosition)
 	return true
 end
 
-local action = Action()
-function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
-	local actionId = item:getActionId()
-	if actionId == 4109 then
-		return onSixSwitches(player, item)
-	elseif actionId == 4110 then
-		return onGhoulBoxSwitch(player, item)
-	elseif actionId == 4111 then
-		return onFruitSwitch(player, item)
-	elseif actionId == 4112 then
-		return onChessSwitch(player, item)
-	end
-	return false
-end
-
-action:aid(4109, 4110, 4111, 4112)
-action:register()
+chessAction:aid(4112)
+chessAction:register()

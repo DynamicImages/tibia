@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <npc name="Dermot" script="Dermot.lua" walkinterval="2000" floorchange="0">
 	<health now="100" max="100" />
-	<look type="129" head="57" body="49" legs="19" feet="95" addons="0" />
+	<look type="129" head="76" body="49" legs="19" feet="95" />
+	<spawn x="32165" y="32437" z="7" />
+	<parameters>
+		<parameter key="message_greet" value="Hello, traveller |PLAYERNAME|. How can I help you?" />
+		<parameter key="message_farewell" value="See you again." />
+	</parameters>
 </npc>

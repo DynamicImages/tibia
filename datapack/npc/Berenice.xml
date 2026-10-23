@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <npc name="Berenice" script="Berenice.lua" walkinterval="2000" floorchange="0">
 	<health now="100" max="100" />
 	<look type="140" head="5" body="87" legs="104" feet="106" addons="0" />
@@ -12,7 +12,7 @@
 		<parameter key="message_walkaway" value="How rude!" />
 		<parameter key="message_sendtrade" value="Of course." />
 		<parameter key="module_shop" value="1" />
-		<parameter key="shop_buyable" value="orichalcum pearl,5022,80" />
+		<parameter key="shop_buyable" value="orichalcum pearl,5022,80;Atlas,6108,150" />
 		<parameter key="shop_sellable" value="first verse of the hymn,6087,100;second verse of the hymn,6088,250;third verse of the hymn,6089,400;fourth verse of the hymn,6090,800" />
 	</parameters>
 </npc>

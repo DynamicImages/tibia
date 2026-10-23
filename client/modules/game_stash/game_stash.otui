@@ -1,149 +1,122 @@
-StashWindow < MainWindow
-  id: stashWindow
+SupplyStashWindow < MainWindow
   !text: tr('Supply Stash')
-  size: 700 530
+  size: 604 435
+  visible: false
+  @onEscape: toggle()
 
-  @onEscape: onSupplyStashClose()
-
-  // Main Panel Window
-
-  Panel
-    id: supraPanel
-    width: 164
-    height: 25
+  ComboBox
+    id: categoryFilter
+    size: 190 20
     anchors.top: parent.top
     anchors.left: parent.left
+    text-align: center
 
-  Panel
-    id: mainTabContent
-    anchors.top: prev.bottom
-    anchors.left: parent.left
-    anchors.right: parent.right
+  ComboBox
+    id: traderFilter
+    size: 180 20
+    anchors.verticalCenter: prev.verticalCenter
+    anchors.left: prev.right
+    margin-left: 7
+    text-align: center
+    @onOptionChange: placeholder()
+    @onSetup: |
+      self:addOption("No trader selected")
+
+  Label
+    text: Search:
+    anchors.verticalCenter: prev.verticalCenter
+    anchors.left: prev.right
+    margin-left: 7
+
+  TextEdit
+    id: searchInput
+    anchors.verticalCenter: prev.verticalCenter
+    anchors.left: prev.right
+    margin-left: 10
+    size: 138 20
+    @onTextChange: refreshItemList()
+
+  Label
+    id: freeSlots
     anchors.bottom: parent.bottom
-    padding: 3
-    border-width: 1
-    border-color: #000000
-    margin-bottom: 20
+    anchors.left: parent.left
 
-    VerticalScrollBar
-      id: itemsPanelListScrollBar
-      anchors.top: parent.top
-      anchors.bottom: parent.bottom
-      anchors.right: parent.right
-      step: 28
-      pixels-scroll: true
+  UIWidget
+    id: itemsContainer
+    size: 572 318
+    anchors.top: categoryFilter.bottom
+    anchors.left: parent.left
+    margin-top: 10
+    image-source: /images/ui/panel_flat
+    image-border: 1
 
-    ScrollablePanel
-      id: itemsPanel
-      anchors.left: parent.left
-      anchors.right: prev.left
-      anchors.top: parent.top
-      anchors.bottom: parent.bottom
-      vertical-scrollbar: itemsPanelListScrollBar
+    UIScrollArea
+      id: supplyItems
+      anchors.fill: parent
+      margin: 3
+      vertical-scrollbar: scrollList
       layout:
         type: grid
-        cell-size: 36 36
+        cell-size: 34 34
         flow: true
         auto-spacing: true
 
-  Panel
-    id: findSupply
-    anchors.top: parent.top
-    anchors.horizontalCenter: parent.horizontalCenter
-    width: 164
-    height: 25
-    Label
-      !text: tr('Find') .. ':'
+    VerticalScrollBar
+      id: scrollList
       anchors.top: parent.top
-      anchors.left: parent.left
-      width: 30
-      font: verdana-11px-rounded
-      text-offset: 0 2
-
-    TextEdit
-      id: searchEdit
-      anchors.verticalCenter: prev.verticalCenter
-      anchors.left: prev.right
-      margin-left: 3
-      width: 113
-      @onTextChange: renderItems()
+      anchors.bottom: parent.bottom
+      anchors.right: parent.right
+      step: 14
+      pixels-scroll: true
 
   Button
     id: closeButton
-    !text: tr('Close')
-    anchors.top: mainTabContent.bottom
-    anchors.horizontalCenter: mainTabContent.horizontalCenter
-    margin-top: 5
-    width: 110
-    @onClick: onSupplyStashClose()
-
-StashItemBox < UICheckBox
-  id: itemBox
-  border-width: 1
-  border-color: #000000
-  color: #aaaaaa
-  text-align: center
-
-  Item
-    id: item
-    phantom: true
-    virtual: true
-    text-offset: 0 22
-    text-align: right
-    anchors.top: parent.top
-    anchors.horizontalCenter: parent.horizontalCenter
-    margin: 1
-
-  $checked:
-    border-color: #ffffff
-
-  $hover !checked:
-    border-color: #aaaaaa
-
-  $disabled:
-    image-color: #ffffff88
-    color: #aaaaaa88
-
-StashSelectAmount < MainWindow
-  id: stashSelectAmount
-  !text: tr('Stash Withdraw')
-  size: 196 90
-
-  Item
-    id: item
-    anchors.left: parent.left
-    anchors.top: parent.top
-    margin-top: 2
-    margin-left: -4
-    focusable: false
-    virtual: true
-
-  HorizontalScrollBar
-    id: countScrollBar
-    anchors.left: prev.right
+    size: 64 20
+    anchors.bottom: parent.bottom
     anchors.right: parent.right
-    anchors.top: prev.top
-    margin-left: 10
-    margin-top: -2
-    focusable: false
+    !text: tr('Close')
+    @onClick: toggle()
 
   Button
-    id: buttonCancel
-    !text: tr('Cancel')
-    height: 20
-    anchors.left: countScrollBar.horizontalCenter
-    anchors.right: countScrollBar.right
-    anchors.top: countScrollBar.bottom
-    margin-top: 7
-    focusable: false
+    id: stowAllButton
+    size: 80 20
+    anchors.bottom: parent.bottom
+    anchors.right: closeButton.left
+    margin-right: 8
+    !text: tr('Stow All')
+    @onClick: stowAll()
 
-  Button
-    id: buttonOk
-    !text: tr('Ok')
-    height: 20
-    anchors.right: countScrollBar.horizontalCenter
-    anchors.left: countScrollBar.left
-    anchors.top: countScrollBar.bottom
-    margin-top: 7
-    margin-right: 6
+  HorizontalSeparator
+    id: horizontalSeparator
+    anchors.bottom: closeButton.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-bottom: 12
+
+StashItem < UIItem
+  size: 32 32
+  image-source: /images/ui/item/none
+  
+  UIWidget
+    id: tier
+    size: 10 9
+    image-source: /images/inventory/tiers-strip
+    image-clip: 0 0 10 9
+    image-size: 10 9
+    anchors.top: parent.top
+    anchors.right: parent.right
+    phantom: true
     focusable: false
+    visible: false
+    image-smooth: true
+
+  Label
+    id: itemCountLabel
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    margin-right: 2
+    text-align: right
+    font: verdana-11px-rounded
+    text-auto-resize: true
+
+SupplyStashWindow

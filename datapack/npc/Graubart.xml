@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <npc name="Graubart" script="Graubart.lua" walkinterval="2000" floorchange="0">
 	<health now="100" max="100" />
-	<look type="128" head="25" body="107" legs="57" feet="114" addons="0" />
+	<look type="128" head="98" body="87" legs="12" feet="114" />
+	<spawn x="32489" y="31622" z="7" />
+	<parameters>
+		<parameter key="message_greet" value="Ahoi, young man |PLAYERNAME|. Looking for work on my ship?" />
+		<parameter key="message_farewell" value="Good bye and don't forget me!" />
+	</parameters>
 </npc>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <npc name="Red Lilly" script="Red Lilly.lua" walkinterval="2000" floorchange="0">
 	<health now="100" max="100" />
 	<look type="136" head="96" body="57" legs="28" feet="47" addons="0" />
@@ -14,23 +14,7 @@
 		<parameter key="message_walkaway" value="Good bye sweetie." />
 		<parameter key="message_sendtrade" value="Of course, just browse through my wares. Remember that if you buy vials of oil, there's a deposit of 5 gold on the empty one." />
 		<parameter key="module_shop" value="1" />
-		<parameter key="shop_buyable" value="
-			beach backpack, 5949, 20;
-			beach bag, 5950, 5;
-			fishing rod, 2580, 150;			
-			machete, 2420, 40;
-			pick, 2553, 50;
-			present, 1990, 10;
-			rope, 2120, 50;
-			scroll, 1949, 5;
-			scythe, 2550, 50;
-			shovel, 2554, 50;
-			torch, 2050, 2;
-			valentines card, 6538, 30;
-			watch, 6091, 20;
-			worm, 3976, 1;
-			vial of oil, 2006, 20, 11;" />
-		<parameter key="shop_sellable" value="
-			vial, 2006, 5;" />
+		<parameter key="shop_buyable" value="beach backpack,5949,20;beach bag,5950,4;fishing rod,2580,150;machete,2420,35;pick,2553,50;present,1990,10;rope,2120,50;scroll,1949,5;scythe,2550,50;shovel,2554,50;torch,2050,2;valentines card,6538,30;watch,6091,20;worm,3976,1;vial of oil,2006,20;Bottle,2007,3;Candelabrum,2041,8;Candlestick,2047,2;Closed Trap,2578,280;Crowbar,2416,260;Cup,2013,2;Plate,2035,6;Waterskin,2031,10;Basket,2855,6;Vial,2874,20" />
+		<parameter key="shop_sellable" value="vial,2006,5;Closed Trap,2578,75;Crowbar,2416,50;Fishing Rod,2580,40;Machete,2420,6;Scythe,2550,10;Watch,2036,6;Wooden Hammer,2556,15" />
 	</parameters>
 </npc>

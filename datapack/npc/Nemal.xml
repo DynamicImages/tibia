@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <npc name="Nemal" script="Nemal.lua" walkinterval="2000" floorchange="0">
 	<health now="100" max="100" />
 	<look type="129" head="38" body="116" legs="63" feet="114" addons="0" />
-</npc>
+<parameters><parameter key="message_greet" value="Hello. How are you? Maybe you can help me: Do my shoes have the same colour?" /><parameter key="message_placedinqueue" value="Is there someone else? Step closer!" /><parameter key="message_walkaway" value="Where are you? Are you gone?" /><parameter key="message_farewell" value="Farewell!" /><parameter key="message_idletimeout" value="Farewell!" /><parameter key="message_alreadyfocused" value="can't you see me?" /></parameters></npc>

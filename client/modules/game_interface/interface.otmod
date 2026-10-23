@@ -40,10 +40,10 @@ Module
     - game_unjustifiedpoints
     - game_shaders
     - game_attachedeffects
+    - game_paperdolls
     - game_stash
     - game_healthcircle
-    - game_shop
-    - game_screenshot
+    - game_notifications
     - game_highscore
     - game_blessing
     - game_store
@@ -51,5 +51,6 @@ Module
     - game_cyclopedia
     - game_creatureinformation
     - game_rewardwall
+    - game_forge
   @onLoad: init()
   @onUnload: terminate()

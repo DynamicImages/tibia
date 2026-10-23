@@ -136,6 +136,175 @@ do
 end
 
 do
+	RevNpcTypeCompatData = RevNpcTypeCompatData or setmetatable({}, {__mode = "k"})
+
+	local function getNpcTypeCompatData(npcType)
+		local data = RevNpcTypeCompatData[npcType]
+		if not data then
+			data = {}
+			RevNpcTypeCompatData[npcType] = data
+		end
+		return data
+	end
+
+	function RevNpcTypeCompatGetData(npcType)
+		return getNpcTypeCompatData(npcType)
+	end
+
+	local function getCallbackDebugInfo(callback)
+		if type(callback) ~= "function" or not debug or not debug.getinfo then
+			return nil
+		end
+
+		local ok, info = pcall(debug.getinfo, callback, "Su")
+		if not ok then
+			return nil
+		end
+		return info
+	end
+
+	local function expectsCrystalNpcSignature(callback, minimumParams)
+		local info = getCallbackDebugInfo(callback)
+		if not info then
+			return false
+		end
+
+		if info.nparams then
+			return info.nparams >= minimumParams
+		end
+
+		local source = info.short_src or info.source or ""
+		if source:find("data/npc/lib/revnpcsys/", 1, true) then
+			return false
+		end
+
+		if source:find("data/npc/lua/", 1, true) then
+			return minimumParams <= 2
+		end
+
+		return false
+	end
+
+	local function wrapNpcTypeCallback(key, callback)
+		if type(callback) ~= "function" then
+			return callback
+		end
+
+		if key == "onSay" then
+			local crystalStyle = expectsCrystalNpcSignature(callback, 4)
+			if not crystalStyle then
+				return callback
+			end
+
+			return function(creature, messageType, message)
+				return callback(Npc(), creature, messageType, message)
+			end
+		elseif key == "onAppear" or key == "onDisappear" then
+			local crystalStyle = expectsCrystalNpcSignature(callback, 2)
+			if not crystalStyle then
+				return callback
+			end
+
+			return function(creature)
+				return callback(Npc(), creature)
+			end
+		elseif key == "onMove" then
+			local crystalStyle = expectsCrystalNpcSignature(callback, 4)
+			if not crystalStyle then
+				return callback
+			end
+
+			return function(creature, oldPos, newPos)
+				return callback(Npc(), creature, oldPos, newPos)
+			end
+		elseif key == "onCloseChannel" or key == "onPlayerCloseChannel" or key == "onPlayerEndTrade" then
+			local crystalStyle = expectsCrystalNpcSignature(callback, 2)
+			if not crystalStyle then
+				return callback
+			end
+
+			return function(player)
+				return callback(Npc(), player)
+			end
+		elseif key == "onThink" then
+			local crystalStyle = expectsCrystalNpcSignature(callback, 1)
+			if not crystalStyle then
+				return callback
+			end
+
+			return function(...)
+				return callback(Npc(), ...)
+			end
+		elseif key == "onBuyItem" or key == "onSellItem" or key == "onCheckItem" then
+			local crystalStyle = expectsCrystalNpcSignature(callback, 7)
+			if not crystalStyle then
+				return callback
+			end
+
+			return function(player, itemId, subType, amount, ignore, inBackpacks, totalCost)
+				return callback(Npc(), player, itemId, subType, amount, ignore, inBackpacks, totalCost)
+			end
+		end
+
+		return callback
+	end
+
+	local function NpcTypeNewIndex(self, key, value)
+		local compatData = getNpcTypeCompatData(self)
+		if key == "onSay" then
+			compatData[key] = value
+			self:eventType("say")
+			self:onSay(wrapNpcTypeCallback(key, value))
+			return
+		elseif key == "onDisappear" then
+			compatData[key] = value
+			self:eventType("disappear")
+			self:onDisappear(wrapNpcTypeCallback(key, value))
+			return
+		elseif key == "onAppear" then
+			compatData[key] = value
+			self:eventType("appear")
+			self:onAppear(wrapNpcTypeCallback(key, value))
+			return
+		elseif key == "onMove" then
+			compatData[key] = value
+			self:eventType("move")
+			self:onMove(wrapNpcTypeCallback(key, value))
+			return
+		elseif key == "onCloseChannel" or key == "onPlayerCloseChannel" then
+			compatData.onCloseChannel = value
+			compatData.onPlayerCloseChannel = value
+			self:eventType("closechannel")
+			self:onPlayerCloseChannel(wrapNpcTypeCallback(key, value))
+			return
+		elseif key == "onPlayerEndTrade" then
+			compatData[key] = value
+			self:eventType("endtrade")
+			self:onPlayerEndTrade(wrapNpcTypeCallback(key, value))
+			return
+		elseif key == "onThink" then
+			compatData[key] = value
+			self:eventType("think")
+			self:onThink(wrapNpcTypeCallback(key, value))
+			return
+		elseif key == "onBuyItem" or key == "onSellItem" or key == "onCheckItem" then
+			compatData[key] = value
+			local registerKey = key
+			if key == "onBuyItem" and self.onBuyItem then
+				self:onBuyItem(wrapNpcTypeCallback(registerKey, value))
+			elseif key == "onSellItem" and self.onSellItem then
+				self:onSellItem(wrapNpcTypeCallback(registerKey, value))
+			elseif key == "onCheckItem" and self.onCheckItem then
+				self:onCheckItem(wrapNpcTypeCallback(registerKey, value))
+			end
+			return
+		end
+		compatData[key] = value
+	end
+	rawgetmetatable("NpcType").__newindex = NpcTypeNewIndex
+end
+
+do
 	local function TalkActionNewIndex(self, key, value)
 		if key == "onSay" then
 			self:onSay(value)
@@ -262,6 +431,10 @@ do
 			self:type("save")
 			self:onSave(value)
 			return
+		elseif key == "onPeriodChange" then
+			self:type("periodchange")
+			self:onPeriodChange(value)
+			return
 		end
 		rawset(self, key, value)
 	end
@@ -311,6 +484,13 @@ do
 		elseif key == "onSay" then
 			self:eventType(MONSTERS_EVENT_SAY)
 			self:onSay(value)
+			return
+		elseif key == "onDeath" then
+			self:eventType(MONSTERS_EVENT_DEATH)
+			self:onDeath(value)
+			return
+		elseif key == "onPlayerAttack" then
+			self:onPlayerAttack(value)
 			return
 		end
 		rawset(self, key, value)
@@ -442,6 +622,10 @@ function getCreatureSkullType(cid)
 	local c = Creature(cid)
 	return c and c:getSkull() or false
 end
+function getCreatureEmblemType(cid)
+	local c = Creature(cid)
+	return c and c:getEmblem() or false
+end
 function getCreatureNoMove(cid)
 	local c = Creature(cid)
 	return c and c:isMovementBlocked() or false
@@ -499,6 +683,10 @@ end
 function doCreatureSetSkullType(cid, skull)
 	local c = Creature(cid)
 	return c and c:setSkull(skull) or false
+end
+function doCreatureSetEmblemType(cid, emblem)
+	local c = Creature(cid)
+	return c and c:setEmblem(emblem) or false
 end
 function setCreatureMaxHealth(cid, health)
 	local c = Creature(cid)
@@ -1189,7 +1377,7 @@ end
 function doSummonMonster(cid, name)
 	local player = Player(cid)
 	local position = player:getPosition()
-	local monster = Game.createMonster(name, position)
+	local monster = Game.createMonster(name, position, false, false, CONST_ME_TELEPORT, player:getInstanceId())
 	if monster then
 		player:addSummon(monster)
 		monster:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
@@ -1513,17 +1701,25 @@ function queryTileAddThing(thing, position, ...)
 	return t and t:queryAdd(thing, ...) or false
 end
 
-function doTeleportThing(uid, dest, pushMovement)
+function doTeleportThing(uid, dest, pushMovement, magicEffect)
+	if type(pushMovement) == "number" then
+		magicEffect = pushMovement
+		pushMovement = false
+	end
+	if magicEffect == nil then
+		magicEffect = CONST_ME_TELEPORT
+	end
+
 	if type(uid) == "userdata" then
 		if uid:isCreature() then
-			return uid:teleportTo(dest, pushMovement or false)
+			return uid:teleportTo(dest, pushMovement or false, magicEffect)
 		else
 			return uid:moveTo(dest)
 		end
 	else
 		if uid >= 0x10000000 then
 			local creature = Creature(uid)
-			if creature then return creature:teleportTo(dest, pushMovement or false) end
+			if creature then return creature:teleportTo(dest, pushMovement or false, magicEffect) end
 		else
 			local item = Item(uid)
 			if item then return item:moveTo(dest) end
@@ -1917,3 +2113,35 @@ do
 		end
 	end
 end
+
+---@generic T: table, K, V
+---@param array T The table to search in
+---@param value K The value to search for
+---@return boolean found Whether the value was found
+table.contains = function(array, value)
+	for _, targetColumn in pairs(array) do if targetColumn == value then return true end end
+	return false
+end
+
+---@param str string
+---@param sep string
+---@return table<integer, string>
+string.split = function(str, sep)
+	local res = {}
+	for v in str:gmatch("([^" .. sep .. "]+)") do res[#res + 1] = v end
+	return res
+end
+
+---@param str string
+---@param sep string
+---@return table<integer, string>
+string.splitTrimmed = function(str, sep)
+	local res = {}
+	for v in str:gmatch("([^" .. sep .. "]+)") do res[#res + 1] = v:trim() end
+	return res
+end
+
+---@param str string
+---@return string
+string.trim = function(str) return str:match '^()%s*$' and '' or str:match '^%s*(.*%S)' end
+

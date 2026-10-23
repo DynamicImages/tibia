@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <npc name="Baa'Leal" script="Baa'leal.lua" walkinterval="2000" floorchange="0">
 	<health now="100" max="100" />
 	<look type="51" />
-</npc>
+<parameters><parameter key="message_greet" value="You are still alive, |PLAYERNAME|? Well, what do you want?" /><parameter key="message_placedinqueue" value="Can't you see I am already talking to somebody here, |PLAYERNAME|? You civilians don't understand the concept of discipline at all, do you!" /><parameter key="message_walkaway" value="Hail Malor!" /><parameter key="message_farewell" value="Stand down, soldier!" /><parameter key="message_idletimeout" value="Hail Malor!" /></parameters></npc>

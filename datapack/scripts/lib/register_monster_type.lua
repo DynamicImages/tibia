@@ -5,21 +5,97 @@ setmetatable(registerMonsterType, {
 	end
 })
 
+local function isInteger(n)
+	return (type(n) == "number") and (math.floor(n) == n)
+end
+
+local function validateLevelRange(monsterName, level)
+	if type(level) ~= "table" then
+		print("[Warning] Monster: \"" .. tostring(monsterName) .. "\" invalid level range (expected table)")
+		return nil, nil
+	end
+
+	local minLevel = level.min
+	local maxLevel = level.max
+	if isInteger(minLevel) and isInteger(maxLevel) and minLevel > 0 and maxLevel > 0 and minLevel <= maxLevel then
+		return minLevel, maxLevel
+	end
+
+	print("[Warning] Monster: \"" .. tostring(monsterName) .. "\" invalid level range (min=" ..
+		tostring(minLevel) .. ", max=" .. tostring(maxLevel) .. ")")
+	return nil, nil
+end
+
+local function isBossScriptSource()
+	if not debug or not debug.getinfo then return false end
+
+	local info = debug.getinfo(3, "S")
+	local source = info and info.source
+	if not source then return false end
+
+	source = source:lower():gsub("\\", "/")
+	return source:find("/bosses/", 1, true) ~= nil
+end
+
 MonsterType.register = function(self, mask)
-	return registerMonsterType(self, mask)
+	local result = registerMonsterType(self, mask)
+	if isBossScriptSource() then self:isBoss(true) end
+	local registeredBestiary = CustomBestiary and CustomBestiary.registerMonster and CustomBestiary.registerMonster(self, mask)
+	local registeredBosstiary = CustomBosstiary and CustomBosstiary.registerMonster and CustomBosstiary.registerMonster(self, mask)
+	if registeredBestiary or registeredBosstiary then
+		self:registerEvent("CustomBestiaryKill")
+	end
+	return result
+end
+
+MonsterType.setLevel = function(self, level)
+	local minLevel, maxLevel = validateLevelRange(self:name(), level)
+	if not minLevel then
+		return false
+	end
+
+	self:minLevel(minLevel)
+	self:maxLevel(maxLevel)
+	return true
 end
 
 registerMonsterType.name = function(mtype, mask)
 	if mask.name then mtype:name(mask.name) end
 end
+registerMonsterType.raceId = function(mtype, mask)
+	if mask.raceId then mtype:raceId(mask.raceId) end
+end
+registerMonsterType.Bestiary = function(mtype, mask)
+	if type(mask.Bestiary) == "table" and mask.Bestiary.race then
+		mtype:bestiaryClass(mask.Bestiary.race)
+	end
+end
 registerMonsterType.description = function(mtype, mask)
 	if mask.description then mtype:nameDescription(mask.description) end
+end
+registerMonsterType.faction = function(mtype, mask)
+	if mask.faction then mtype:faction(mask.faction) end
+end
+registerMonsterType.enemyFactions = function(mtype, mask)
+	if mask.enemyFactions then mtype:enemyFactions(mask.enemyFactions) end
 end
 registerMonsterType.experience = function(mtype, mask)
 	if mask.experience then mtype:experience(mask.experience) end
 end
 registerMonsterType.skull = function(mtype, mask)
 	if mask.skull then mtype:skull(mask.skull) end
+end
+registerMonsterType.level = function(mtype, mask)
+	if mask.level then
+		local minLevel, maxLevel = validateLevelRange(mtype:name(), mask.level)
+		if minLevel then
+			mtype:minLevel(minLevel)
+			mtype:maxLevel(maxLevel)
+		end
+	end
+end
+registerMonsterType.emblem = function(mtype, mask)
+	if mask.emblem then mtype:emblem(mask.emblem) end
 end
 registerMonsterType.outfit = function(mtype, mask)
 	if mask.outfit then mtype:outfit(mask.outfit) end
@@ -36,14 +112,18 @@ registerMonsterType.health = function(mtype, mask)
 		mtype:maxHealth(math.max(mask.health, mtype:maxHealth()))
 	end
 end
-registerMonsterType.runHealth = function(mtype, mask)
-	if mask.runHealth then mtype:runHealth(mask.runHealth) end
-end
 registerMonsterType.maxSummons = function(mtype, mask)
-	if mask.maxSummons then mtype:maxSummons(mask.maxSummons) end
+	if mask.maxSummons then
+		mtype:maxSummons(mask.maxSummons)
+	elseif mask.summon and mask.summon.maxSummons then
+		mtype:maxSummons(mask.summon.maxSummons)
+	end
 end
 registerMonsterType.race = function(mtype, mask)
 	if mask.race then mtype:race(mask.race) end
+end
+registerMonsterType.bosstiary = function(mtype, mask)
+	if type(mask.bosstiary) == "table" then mtype:isBoss(true) end
 end
 registerMonsterType.manaCost = function(mtype, mask)
 	if mask.manaCost then mtype:manaCost(mask.manaCost) end
@@ -72,8 +152,10 @@ registerMonsterType.flags = function(mtype, mask)
 		if mask.flags.summonable ~= nil then
 			mtype:isSummonable(mask.flags.summonable)
 		end
-		if mask.flags.ignoreSpawnBlock ~= nil then
-			mtype:isIgnoringSpawnBlock(mask.flags.ignoreSpawnBlock)
+		if mask.flags.isBlockable ~= nil then
+			mtype:isBlockable(mask.flags.isBlockable)
+		elseif mask.flags.ignoreSpawnBlock ~= nil then
+			mtype:isBlockable(not mask.flags.ignoreSpawnBlock)
 		end
 		if mask.flags.illusionable ~= nil then
 			mtype:isIllusionable(mask.flags.illusionable)
@@ -92,8 +174,15 @@ registerMonsterType.flags = function(mtype, mask)
 		if mask.flags.targetDistance then
 			mtype:targetDistance(mask.flags.targetDistance)
 		end
+		if mask.flags.runHealth then
+			mtype:runHealth(mask.flags.runHealth)
+		end
 		if mask.flags.staticAttackChance then
 			mtype:staticAttackChance(mask.flags.staticAttackChance)
+		end
+		local critChance = mask.flags.critChance or mask.flags.criticalChance
+		if critChance ~= nil then
+			mtype:critChance(critChance)
 		end
 		if mask.flags.canWalkOnEnergy ~= nil then
 			mtype:canWalkOnEnergy(mask.flags.canWalkOnEnergy)
@@ -104,8 +193,8 @@ registerMonsterType.flags = function(mtype, mask)
 		if mask.flags.canWalkOnPoison ~= nil then
 			mtype:canWalkOnPoison(mask.flags.canWalkOnPoison)
 		end
-		if mask.flags.rewardboss ~= nil or mask.flags.isrewardboss ~= nil then
-			mtype:isRewardBoss(mask.flags.rewardboss or mask.flags.isrewardboss)
+		if mask.flags.rewardBoss ~= nil or mask.flags.isrewardboss ~= nil then
+			mtype:isRewardBoss(mask.flags.rewardBoss or mask.flags.isrewardboss)
 		end
 	end
 end
@@ -122,6 +211,11 @@ registerMonsterType.changeTarget = function(mtype, mask)
 		end
 	end
 end
+registerMonsterType.strategiesTarget = function(mtype, mask)
+	if mask.strategiesTarget then
+		mtype:strategiesTarget(mask.strategiesTarget)
+	end
+end
 registerMonsterType.voices = function(mtype, mask)
 	if type(mask.voices) == "table" then
 		local interval, chance
@@ -133,9 +227,10 @@ registerMonsterType.voices = function(mtype, mask)
 	end
 end
 registerMonsterType.summons = function(mtype, mask)
-	if type(mask.summons) == "table" then
-		for k, v in pairs(mask.summons) do
-			mtype:addSummon(v.name, v.interval, v.chance, v.effect, v.masterEffect)
+	local summonData = mask.summons or (mask.summon and mask.summon.summons)
+	if type(summonData) == "table" then
+		for k, v in pairs(summonData) do
+			mtype:addSummon(v.name, v.interval, v.chance, v.count, v.effect, v.masterEffect)
 		end
 	end
 end
@@ -149,21 +244,30 @@ registerMonsterType.loot = function(mtype, mask)
 		local lootError = false
 		for _, loot in pairs(mask.loot) do
 			local parent <close> = Loot()
-			if not loot.id or loot.id == "" then
+			if loot.name then
+				if not parent:setIdFromName(loot.name) then lootError = true end
+			elseif loot.id and isInteger(loot.id) and loot.id > 0 then
+				parent:setId(loot.id)
+			else
 				lootError = true
-			elseif not parent:setId(loot.id) then 
-				lootError = true 
+			end
+
+			if loot.subType or loot.charges then
+				parent:setSubType(loot.subType or loot.charges)
+			else
+				local lType = ItemType(loot.name or loot.id)
+				if lType and lType:getCharges() > 1 then
+					parent:setSubType(lType:getCharges())
+				end
 			end
 			if loot.chance then parent:setChance(loot.chance) end
 			if loot.maxCount then parent:setMaxCount(loot.maxCount) end
+			if loot.minCount then parent:setMinCount(loot.minCount) end
 			if loot.aid or loot.actionId then
 				parent:setActionId(loot.aid or loot.actionId)
 			end
 			if loot.unique then
 				parent:setUnique(loot.unique)
-			end
-			if loot.subType or loot.charges then
-				parent:setSubType(loot.subType or loot.charges)
 			end
 			if loot.text or loot.description then
 				parent:setDescription(loot.text or loot.description)
@@ -171,10 +275,21 @@ registerMonsterType.loot = function(mtype, mask)
 			if loot.child then
 				for _, children in pairs(loot.child) do
 					local child <close> = Loot()
-					if not children.id or children.id == "" then
+					if children.name then
+						if not child:setIdFromName(children.name) then lootError = true end
+					elseif children.id and isInteger(children.id) and children.id > 0 then
+						child:setId(children.id)
+					else
 						lootError = true
-					elseif not child:setId(children.id) then 
-						lootError = true 
+					end
+
+					if children.subType or children.charges then
+						child:setSubType(children.subType or children.charges)
+					else
+						local cType = ItemType(children.name or children.id)
+						if cType and cType:getCharges() > 1 then
+							child:setSubType(cType:getCharges())
+						end
 					end
 					if children.chance then child:setChance(children.chance) end
 					if children.maxCount then child:setMaxCount(children.maxCount) end
@@ -183,9 +298,6 @@ registerMonsterType.loot = function(mtype, mask)
 					end
 					if children.unique then
 						child:setUnique(children.unique)
-					end
-					if children.subType or children.charges then
-						child:setSubType(children.subType or children.charges)
 					end
 					if children.text or children.description then
 						child:setDescription(children.text or children.description)
@@ -206,6 +318,24 @@ registerMonsterType.elements = function(mtype, mask)
 		for _, element in pairs(mask.elements) do
 			if element.type and element.percent then
 				mtype:addElement(element.type, element.percent)
+			end
+		end
+	end
+end
+registerMonsterType.reflects = function(mtype, mask)
+	if type(mask.reflects) == "table" then
+		for _, reflect in pairs(mask.reflects) do
+			if reflect.type and reflect.percent then
+				mtype:addReflect(reflect.type, reflect.percent)
+			end
+		end
+	end
+end
+registerMonsterType.heals = function(mtype, mask)
+	if type(mask.heals) == "table" then
+		for _, heal in pairs(mask.heals) do
+			if heal.type and heal.percent then
+				mtype:addHealing(heal.type, heal.percent)
 			end
 		end
 	end
@@ -237,17 +367,24 @@ local function AbilityTableToSpell(ability)
 			if ability.effect then spell:setCombatEffect(ability.effect) end
 		else
 			spell:setType(ability.name)
-			if ability.type then spell:setCombatType(ability.type) end
+			if ability.type then
+				if ability.name == "condition" then
+					spell:setConditionType(ability.type)
+				else
+					spell:setCombatType(ability.type)
+				end
+			end
 			if ability.interval then spell:setInterval(ability.interval) end
 			if ability.chance then spell:setChance(ability.chance) end
 			if ability.range then spell:setRange(ability.range) end
 			if ability.duration then spell:setConditionDuration(ability.duration) end
-			if ability.speed then
-				if type(ability.speed) ~= "table" then
-					spell:setConditionSpeedChange(ability.speed)
-				elseif type(ability.speed) == "table" then
-					if ability.speed.min and ability.speed.max then
-						spell:setConditionSpeedChange(ability.speed.min, ability.speed.max)
+			local speed = ability.speed or ability.speedChange or ability.minChange
+			if speed then
+				if type(speed) ~= "table" then
+					spell:setConditionSpeedChange(speed, ability.maxChange or speed)
+				elseif type(speed) == "table" then
+					if speed.min and speed.max then
+						spell:setConditionSpeedChange(speed.min, speed.max)
 					end
 				end
 			end
@@ -258,8 +395,23 @@ local function AbilityTableToSpell(ability)
 			if ability.ring then spell:setCombatRing(ability.ring) end
 			if ability.minDamage and ability.maxDamage then
 				spell:setCombatValue(ability.minDamage, ability.maxDamage)
+				if ability.name == "condition" then
+					spell:setConditionDamage(ability.minDamage, ability.maxDamage, ability.startDamage or 0)
+				end
+			end
+			if ability.totalDamage and ability.name == "condition" then
+				spell:setConditionDamage(ability.totalDamage, ability.totalDamage, ability.startDamage or 0)
 			end
 			if ability.effect then spell:setCombatEffect(ability.effect) end
+			if ability.outfit and spell.setOutfit then
+				spell:setOutfit(ability.outfit)
+			end
+			if (ability.monster or ability.outfitMonster) and spell.setOutfitMonster then
+				spell:setOutfitMonster(ability.monster or ability.outfitMonster)
+			end
+			if ability.item and spell.setOutfitItem then
+				spell:setOutfitItem(ability.item)
+			end
 			if ability.shootEffect then spell:setCombatShootEffect(ability.shootEffect) end
 			if ability.drunkenness then
 				spell:setConditionDrunkenness(ability.drunkenness)
@@ -274,8 +426,9 @@ local function AbilityTableToSpell(ability)
 				startDamage = ability.condition.startDamage
 			end
 			if ability.condition.minDamage and ability.condition.maxDamage then
-				spell:setConditionDamage(ability.condition.minDamage,
-				                         ability.condition.maxDamage, startDamage)
+				spell:setConditionDamage(ability.condition.minDamage, ability.condition.maxDamage, startDamage)
+			elseif ability.condition.totalDamage then
+				spell:setConditionDamage(ability.condition.totalDamage, ability.condition.totalDamage, startDamage)
 			end
 			if ability.condition.duration then
 				spell:setConditionDuration(ability.condition.duration)
@@ -308,6 +461,7 @@ registerMonsterType.defenses = function(mtype, mask)
 	if type(mask.defenses) == "table" then
 		if mask.defenses.defense then mtype:defense(mask.defenses.defense) end
 		if mask.defenses.armor then mtype:armor(mask.defenses.armor) end
+		if mask.defenses.mitigation then mtype:mitigation(mask.defenses.mitigation) end
 		for _, defense in pairs(mask.defenses) do
 			if type(defense) == "table" then
 				local spell <close> = AbilityTableToSpell(defense)

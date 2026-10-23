@@ -4,8 +4,7 @@
 	<look type="137" head="0" body="100" legs="100" feet="115" addons="0" />
 	<parameters>
 		<parameter key="module_shop" value="1" />
-		<parameter key="shop_sellable" value="
-			bamboo stick, 12401, 30;
+		<parameter key="shop_sellable" value="bamboo stick,11445,30;
 			bundle of cursed straw, 10605, 800;
 			carniphila seeds, 11217, 50;
 			dark mushroom, 2792, 100;
@@ -15,16 +14,14 @@
 			green mushroom, 2796, 100;
 			lump of dirt, 10609, 10;
 			lump of earth, 11222, 130;
-			nettle blossom, 11231, 75;
-			nettle spit, 12432, 25;
+			nettle blossom, 11231, 75;nettle spit,11476,25;
 			orange mushroom, 2790, 150;
 			powder herb, 2803, 10;
 			seeds, 7732, 150;
 			shadow herb, 2804, 20;
 			sling herb, 2802, 10;
 			swamp grass, 10603, 20;
-			troll green, 2805, 25;
-			trollroot, 12471, 50;
+			troll green, 2805, 25;trollroot,11515,50;
 			wood mushroom, 2791, 15;" />
 		<parameter key="shop_buyable" value="
 			brown mushroom,2789,10;

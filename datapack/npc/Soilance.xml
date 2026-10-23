@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <npc name="Soilance" script="Soilance.lua" walkinterval="2000">
 	<health now="100" max="100" />
 	<look type="128" head="79" body="48" legs="57" feet="76" addons="0" />
@@ -11,5 +11,5 @@
 		<parameter key="message_walkaway" value="Goodbye?" />
 		<parameter key="module_shop" value="1" />
 		<parameter key="shop_buyable" value="meat,2666,3;ham,2671,5" />
-	</parameters>
+	<parameter key="shop_sellable" value="Ham,2671,5;Meat,2666,3" /></parameters>
 </npc>

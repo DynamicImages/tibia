@@ -1,5 +1,10 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <npc name="Ursula" script="Ursula.lua" walkinterval="2000" floorchange="0">
 	<health now="100" max="100" />
-	<look type="54" />
+	<look type="54" head="0" body="0" legs="0" feet="0" />
+	<spawn x="33268" y="31849" z="7" />
+	<parameters>
+		<parameter key="message_greet" value="Howdy |PLAYERNAME|." />
+		<parameter key="message_farewell" value="Bye." />
+	<parameter key="module_keywords" value="1" /><parameter key="keywords" value="spells;spell runes" /><parameter key="keyword_reply1" value="I can teach you, antidote, arrow strike, conjure arrow, conjure bolt, conjure power bolt,  conjure explosive arrow, create food, great light, haste, find person, intense healing, invisibility, light, light healing, levitate, magic rope, magic shield, power strike and ultimate healing." /><parameter key="keyword_reply2" value="I can teach you,  desintegrate, heavy magic missile and light magic missile." /></parameters>
 </npc>

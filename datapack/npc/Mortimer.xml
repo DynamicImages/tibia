@@ -1,19 +1,10 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <npc name="Mortimer" script="Mortimer.lua" walkinterval="2000" floorchange="0">
 	<health now="100" max="100" />
 	<look type="133" head="0" body="115" legs="102" feet="95" addons="0" />
 	<parameters>
 		<parameter key="module_shop" value="1" />
-		<parameter key="shop_buyable" value="
-		atlas,6108,150;
-		butterfly conservation kit,4865,250;
-		ectoplasm container,4863,750;
-		botanist s container,4869,500;
-		orichalcum pearl,5022,80;
-		crown backpack,10522,800" />
-		<parameter key="shop_sellable" value="
-		explorer brooch,4873,50;
-		hydra egg,4850,500;
-		old parchment,4842,500" />
-	</parameters>
+		<parameter key="shop_buyable" value="   atlas,6108,150;   butterfly conservation kit,4865,250;   ectoplasm container,4863,750;   botanist s container,4869,500;   orichalcum pearl,5022,80;   crown backpack,10522,800" />
+		<parameter key="shop_sellable" value="explorer brooch,4873,50;hydra egg,4850,500;old parchment,4842,500;Skull of Ratha,2320,250;Giant Smithhammer,3208,250" />
+	<parameter key="message_greet" value="Greetings, what can I do for you?" /><parameter key="message_farewell" value="Good bye." /><parameter key="message_walkaway" value="How rude!" /><parameter key="message_placedinqueue" value="Please wait a moment." /></parameters>
 </npc>

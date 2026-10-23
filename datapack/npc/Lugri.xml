@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <npc name="Lugri" script="Lugri.lua" walkinterval="2000" floorchange="0">
 	<health now="100" max="100" />
-	<look type="145" head="132" body="114" legs="0" feet="38" addons="3" />
+	<look type="9" head="0" body="0" legs="0" feet="0" />
+	<spawn x="32389" y="32118" z="8" />
+	<parameters>
+		<parameter key="message_greet" value="What do you want, |PLAYERNAME|?" />
+		<parameter key="message_farewell" value="May darkness be with you!" />
+	</parameters>
 </npc>

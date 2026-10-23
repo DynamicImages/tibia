@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2010-2024 OTClient <https://github.com/edubart/otclient>
+ * Copyright (c) 2010-2026 OTClient <https://github.com/edubart/otclient>
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -28,6 +28,7 @@ class ApplicationContext
 {
 public:
     ApplicationContext() = default;
+    virtual ~ApplicationContext() = default;
 };
 
 //@bindsingleton g_app
@@ -76,9 +77,9 @@ protected:
     void registerLuaFunctions();
 
     std::string m_charset{ "cp1252" };
-    std::string m_organizationName{ "otbr" };
-    std::string m_appName{ "OTClient - Redemption" };
-    std::string m_appCompactName{ "otclient" };
+    std::string m_organizationName{ "otcFonticak" };
+    std::string m_appName{ "OTClient - Fonticak" };
+    std::string m_appCompactName{ "otcFonticak" };
     std::string m_startupOptions;
 
     std::vector<std::string> m_startupArgs;

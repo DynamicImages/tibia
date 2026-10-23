@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2010-2024 OTClient <https://github.com/edubart/otclient>
+ * Copyright (c) 2010-2026 OTClient <https://github.com/edubart/otclient>
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -21,21 +21,24 @@
  */
 
 #include "game.h"
+
+#include "attachedeffect.h"
 #include "container.h"
-#include "creature.h"
+#include "gameconfig.h"
+#include "item.h"
 #include "localplayer.h"
-#include "luavaluecasts_client.h"
 #include "map.h"
-#include "protocolcodes.h"
 #include "protocolgame.h"
-#include <framework/core/application.h>
-#include <framework/core/eventdispatcher.h>
-
-#include "framework/core/graphicalapplication.h"
+#include "protocolcodes.h"
+#include "thingtype.h"
+#include "thingtypemanager.h"
 #include "tile.h"
-
-#include <framework/net/packet_player.h>
-#include <framework/net/packet_recorder.h>
+#include "framework/core/eventdispatcher.h"
+#include "framework/core/graphicalapplication.h"
+#include "framework/luaengine/luainterface.h"
+#include "framework/net/packet_player.h"
+#include "framework/net/packet_recorder.h"
+#include "luavaluecasts_client.h"
 
 Game g_game;
 
@@ -53,7 +56,6 @@ void Game::terminate()
 void Game::resetGameStates()
 {
     m_online = false;
-    enableBotCall();
     m_dead = false;
     m_serverBeat = 50;
     m_seq = 0;
@@ -61,6 +63,7 @@ void Game::resetGameStates()
     m_mapUpdatedAt = 0;
     m_mapUpdateTimer = { true, Timer{} };
     setCanReportBugs(false);
+    setCanExivaOptions(false);
     m_fightMode = Otc::FightBalanced;
     m_chaseMode = Otc::DontChase;
     m_pvpMode = Otc::WhiteDove;
@@ -82,6 +85,13 @@ void Game::resetGameStates()
         m_pingEvent->cancel();
         m_pingEvent = nullptr;
     }
+
+    if (m_walkEvent) {
+        m_walkEvent->cancel();
+        m_walkEvent = nullptr;
+    }
+
+    m_nextScheduledDir = Otc::InvalidDirection;
 
     if (m_checkConnectionEvent) {
         m_checkConnectionEvent->cancel();
@@ -170,11 +180,6 @@ void Game::processGameStart()
     // synchronize fight modes with the server
     m_protocolGame->sendChangeFightModes(m_fightMode, m_chaseMode, m_safeFight, m_pvpMode);
 
-    // NOTE: the entire map description and local player information is not known yet (bot call is allowed here)
-    enableBotCall();
-    g_lua.callGlobalField("g_game", "onGameStart");
-    disableBotCall();
-
     if (g_game.getFeature(Otc::GameClientPing) || g_game.getFeature(Otc::GameExtendedClientPing)) {
         m_pingEvent = g_dispatcher.scheduleEvent([] { g_game.ping(); }, m_pingDelay);
     }
@@ -188,6 +193,8 @@ void Game::processGameStart()
             m_connectionFailWarned = false;
         }
     }, 1000);
+
+    g_lua.callGlobalField("g_game", "onGameStart");
 }
 
 void Game::processGameEnd()
@@ -248,9 +255,7 @@ void Game::processPlayerModes(const Otc::FightModes fightMode, const Otc::ChaseM
 void Game::processPing()
 {
     g_lua.callGlobalField("g_game", "onPing");
-    enableBotCall();
     m_protocolGame->sendPingBack();
-    disableBotCall();
 }
 
 void Game::processPingBack()
@@ -289,9 +294,7 @@ void Game::processOpenContainer(const uint8_t containerId, const ItemPtr& contai
     container->onAddItems(items);
 
     // we might want to close a container here
-    enableBotCall();
     container->onOpen(previousContainer);
-    disableBotCall();
 
     if (previousContainer)
         previousContainer->onClose();
@@ -382,11 +385,18 @@ void Game::processVipAdd(const uint32_t id, const std::string_view name, const u
     g_lua.callGlobalField("g_game", "onAddVip", id, name, status, description, iconId, notifyLogin, groupID);
 }
 
-void Game::processVipStateChange(const uint32_t id, const uint32_t status)
+void Game::processVipStateChange(const uint32_t id, const uint32_t status, const std::string_view description, const uint32_t iconId, const bool notifyLogin, const std::vector<uint8_t>& groupID)
 {
-    std::get<1>(m_vips[id]) = status;
-    const std::vector<uint8_t>& groupID = std::get<5>(m_vips[id]);
-    g_lua.callGlobalField("g_game", "onVipStateChange", id, status, groupID);
+    auto& vip = m_vips[id];
+    std::get<1>(vip) = status;
+
+    if (!description.empty()) std::get<2>(vip) = description;
+    if (iconId > 0) std::get<3>(vip) = iconId;
+    if (notifyLogin) std::get<4>(vip) = notifyLogin;
+    if (!groupID.empty()) std::get<5>(vip) = groupID;
+
+    const std::vector<uint8_t>& finalGroupID = std::get<5>(vip);
+    g_lua.callGlobalField("g_game", "onVipStateChange", id, status, finalGroupID);
 }
 
 void Game::processVipGroupChange(const std::vector<std::tuple<uint8_t, std::string, bool>>& vipGroups, const uint8_t groupsAmountLeft)
@@ -421,8 +431,13 @@ void Game::processOpenOutfitWindow(const Outfit& currentOutfit, const std::vecto
     const auto& virtualOutfitCreature = std::make_shared<Creature>();
     virtualOutfitCreature->setDirection(Otc::South);
     virtualOutfitCreature->setOutfit(currentOutfit);
-    for (const auto& effect : m_localPlayer->getAttachedEffects())
-        virtualOutfitCreature->attachEffect(effect->clone());
+    for (const auto& effect : m_localPlayer->getAttachedEffects()) {
+        const auto e = effect->clone();
+        if (e) {
+            e->setOpacity(g_client.getOwnSpellEffectAlpha());
+            virtualOutfitCreature->attachEffect(e);
+        }
+    }
 
     // creature virtual mount outfit
     CreaturePtr virtualMountCreature;
@@ -505,11 +520,6 @@ void Game::processModalDialog(const uint32_t id, const std::string_view title, c
 void Game::processItemDetail(const uint32_t itemId, const std::vector<std::tuple<std::string, std::string>>& descriptions)
 {
     g_lua.callGlobalField("g_game", "onParseItemDetail", itemId, descriptions);
-}
-
-void Game::processBestiaryRaces(const std::vector<CyclopediaBestiaryRace>& bestiaryRaces)
-{
-    g_lua.callGlobalField("g_game", "onParseBestiaryRaces", bestiaryRaces);
 }
 
 void Game::processCyclopediaCharacterGeneralStats(const CyclopediaCharacterGeneralStats& stats, const std::vector<std::vector<uint16_t>>& skills,
@@ -643,13 +653,11 @@ void Game::playRecord(const std::string_view& file)
 
 void Game::cancelLogin()
 {
-    enableBotCall();
     // send logout even if the game has not started yet, to make sure that the player doesn't stay logged there
     if (m_protocolGame)
         m_protocolGame->sendLogout();
 
     processDisconnect();
-    disableBotCall();
 }
 
 void Game::forceLogout()
@@ -669,14 +677,90 @@ void Game::safeLogout()
     m_protocolGame->sendLogout();
 }
 
-bool Game::walk(const Otc::Direction direction)
+bool Game::walk(const Otc::Direction direction, const bool isKeyDown /*= false*/)
 {
-    if (!canPerformGameAction() || direction == Otc::InvalidDirection)
+    if (!canPerformGameAction())
         return false;
+
+    // must cancel auto walking, and wait next try
+    if (m_localPlayer->isAutoWalking()) {
+        m_protocolGame->sendStop();
+        m_localPlayer->autoWalk(m_localPlayer->getPosition().translatedToDirection(direction));
+        return false;
+    }
+
+    // check we can walk and add new walk event if false
+    if (!m_localPlayer->canWalk()) {
+        if (m_nextScheduledDir != direction) {
+            const float ticks = std::clamp<float>(m_localPlayer->getStepTicksLeft(), 1, 2000);
+            if (isKeyDown || (m_scheduleLastWalk && ticks < std::min<int>(m_localPlayer->getStepDuration() / 3, 250))) {
+                // must add a new walk event
+                if (m_walkEvent) {
+                    m_walkEvent->cancel();
+                    m_walkEvent = nullptr;
+                }
+
+                m_walkEvent = g_dispatcher.scheduleEvent([this, direction] { walk(direction); }, ticks);
+                m_nextScheduledDir = direction;
+            }
+        }
+        return false;
+    }
+
+    m_nextScheduledDir = Otc::InvalidDirection;
+
+    // if it's going to walk, but there is another scheduled event, cancel it
+    if (m_walkEvent && !m_walkEvent->isExecuted()) {
+        m_walkEvent->cancel();
+        m_walkEvent = nullptr;
+    }
+
+    const auto& toPos = m_localPlayer->getPosition().translatedToDirection(direction);
+
+    // only do prewalks to walkable tiles (like grounds and not walls)
+    const auto& toTile = g_map.getTile(toPos);
+    if (toTile && toTile->isWalkable()) {
+        m_localPlayer->preWalk(direction);
+    } else {
+        // check if can walk to a lower floor
+        const auto& canChangeFloorDown = [&]() -> bool {
+            Position pos = toPos;
+            if (!pos.down())
+                return false;
+
+            const auto& toTile = g_map.getTile(pos);
+            return toTile && toTile->hasElevation(3);
+        };
+
+        // check if can walk to a higher floor
+        const auto& canChangeFloorUp = [&]() -> bool {
+            const auto& fromTile = m_localPlayer->getTile();
+            if (!fromTile || !fromTile->hasElevation(3))
+                return false;
+
+            Position pos = toPos;
+            if (!pos.up())
+                return false;
+
+            const auto& toTile = g_map.getTile(pos);
+            return toTile && toTile->isWalkable();
+        };
+
+        if (!(canChangeFloorDown() || canChangeFloorUp() || !toTile || toTile->isEmpty()))
+            return false;
+
+        m_localPlayer->lockWalk();
+    }
+
+    // must cancel follow before any new walk
+    if (isFollowing())
+        cancelFollow();
 
     g_lua.callGlobalField("g_game", "onWalk", direction);
 
     forceWalk(direction);
+
+    m_lastWalkDir = direction;
 
     return true;
 }
@@ -716,7 +800,7 @@ void Game::forceWalk(const Otc::Direction direction)
     if (!canPerformGameAction())
         return;
 
-    if (m_mapUpdateTimer.first || m_localPlayer->m_preWalks.size() == 1) {
+    if (m_mapUpdateTimer.first || m_localPlayer->isPreWalking()) {
         m_mapUpdateTimer.second.restart();
         m_mapUpdateTimer.first = false;
     }
@@ -1002,6 +1086,13 @@ void Game::cancelAttackAndFollow()
     if (isAttacking())
         setAttackingCreature(nullptr);
 
+    if (m_walkEvent) {
+        m_walkEvent->cancel();
+        m_walkEvent = nullptr;
+    }
+
+    m_nextScheduledDir = Otc::InvalidDirection;
+
     m_localPlayer->stopAutoWalk();
 
     m_protocolGame->sendCancelAttackAndFollow();
@@ -1143,6 +1234,41 @@ void Game::partyShareExperience(const bool active)
         return;
 
     m_protocolGame->sendShareExperience(active);
+}
+
+void Game::sendPartyAnalyzerReset()
+{
+    if (!canPerformGameAction())
+        return;
+
+    m_protocolGame->sendPartyAnalyzerAction(Otc::PartyAnalyzerAction_t::PARTYANALYZERACTION_RESET);
+}
+
+void Game::sendPartyAnalyzerPriceType()
+{
+    if (!canPerformGameAction())
+        return;
+
+    // server just toggles between Market/Leader
+    m_protocolGame->sendPartyAnalyzerAction(Otc::PartyAnalyzerAction_t::PARTYANALYZERACTION_PRICETYPE);
+}
+
+void Game::sendPartyAnalyzerPriceValue()
+{
+    if (!canPerformGameAction())
+        return;
+
+    // For now, send empty items vector - the server will handle getting the prices
+    // This matches what the server code expects for PARTYANALYZERACTION_PRICEVALUE
+    m_protocolGame->sendPartyAnalyzerAction(Otc::PartyAnalyzerAction_t::PARTYANALYZERACTION_PRICEVALUE);
+}
+
+void Game::sendPartyAnalyzerAction(const uint8_t action, const std::vector<std::tuple<uint16_t, uint64_t>>& items)
+{
+    if (!canPerformGameAction())
+        return;
+
+    m_protocolGame->sendPartyAnalyzerAction(action, items);
 }
 
 void Game::requestOutfit()
@@ -1456,6 +1582,21 @@ void Game::equipItem(const ItemPtr& item)
     }
 }
 
+void Game::equipItemId(const uint16_t itemId, const uint8_t tier)
+{
+    if (!canPerformGameAction())
+        return;
+
+    if (g_game.getFeature(Otc::GameThingUpgradeClassification)) {
+        const auto& thing = g_things.getThingType(itemId, ThingCategoryItem);
+        if (thing && thing->getClassification() > 0) {
+            m_protocolGame->sendEquipItemWithTier(itemId, tier);
+            return;
+        }
+    }
+    m_protocolGame->sendEquipItemWithCountOrSubType(itemId, tier);
+}
+
 void Game::mount(const bool mount)
 {
     if (!canPerformGameAction())
@@ -1501,7 +1642,7 @@ void Game::buyStoreOffer(const uint32_t offerId, const uint8_t action, const std
     if (!canPerformGameAction())
         return;
 
-    m_protocolGame->sendBuyStoreOffer(offerId, action, name, type,location);
+    m_protocolGame->sendBuyStoreOffer(offerId, action, name, type, location);
 }
 
 void Game::requestTransactionHistory(const uint32_t page, const uint32_t entriesPerPage)
@@ -1549,7 +1690,7 @@ void Game::sendRequestStoreOfferById(const uint32_t offerId, const uint8_t sortO
     if (!canPerformGameAction())
         return;
 
-    m_protocolGame->sendRequestStoreOfferById(offerId, sortOrder , serviceType);
+    m_protocolGame->sendRequestStoreOfferById(offerId, sortOrder, serviceType);
 }
 
 void Game::sendRequestStoreSearch(const std::string_view searchText, const uint8_t sortOrder, const uint8_t serviceType)
@@ -1592,9 +1733,7 @@ void Game::ping()
     if (m_pingReceived != m_pingSent)
         return;
 
-    enableBotCall();
     m_protocolGame->sendPing();
-    disableBotCall();
     ++m_pingSent;
     m_pingTimer.restart();
 }
@@ -1606,6 +1745,10 @@ void Game::changeMapAwareRange(const uint8_t xrange, const uint8_t yrange)
 
     m_protocolGame->sendChangeMapAwareRange(xrange, yrange);
 }
+
+bool Game::isAttacking() { return !!m_attackingCreature && !m_attackingCreature->isRemoved(); }
+bool Game::isFollowing() { return !!m_followingCreature && !m_followingCreature->isRemoved(); }
+bool Game::isConnectionOk() { return m_protocolGame && m_protocolGame->getElapsedTicksSinceLastRead() < 5000; }
 
 bool Game::canPerformGameAction() const
 {
@@ -1718,19 +1861,21 @@ Otc::OperatingSystem_t Game::getOs()
 
 void Game::leaveMarket()
 {
-    enableBotCall();
+    if (!canPerformGameAction())
+        return;
+
     m_protocolGame->sendMarketLeave();
-    disableBotCall();
 
     g_lua.callGlobalField("g_game", "onMarketLeave");
 }
 
-void Game::browseMarket(const uint8_t browseId, const uint8_t browseType)
+void Game::browseMarket(const uint8_t browseId, const uint16_t browseType, const uint8_t tier)
 {
-    if (!canPerformGameAction())
+    if (!canPerformGameAction()) {
         return;
+    }
 
-    m_protocolGame->sendMarketBrowse(browseId, browseType);
+    m_protocolGame->sendMarketBrowse(browseId, browseType, tier);
 }
 
 void Game::createMarketOffer(const uint8_t type, const uint16_t itemId, const uint8_t itemTier, const uint16_t amount, const uint64_t price, const uint8_t anonymous)
@@ -1773,6 +1918,44 @@ void Game::preyRequest()
     m_protocolGame->sendPreyRequest();
 }
 
+void Game::openPortableForgeRequest()
+{
+    if (!canPerformGameAction())
+        return;
+    m_protocolGame->sendOpenPortableForge();
+}
+
+void Game::forgeRequest(Otc::ForgeAction_t actionType, bool convergence, uint16_t firstItemid, uint8_t firstItemTier, uint16_t secondItemId, bool improveChance, bool tierLoss)
+{
+    if (!canPerformGameAction())
+        return;
+    m_protocolGame->sendForgeRequest(actionType, convergence, firstItemid, firstItemTier, secondItemId, improveChance, tierLoss);
+}
+
+void Game::sendForgeBrowseHistoryRequest(uint16_t page)
+{
+    if (!canPerformGameAction())
+        return;
+    m_protocolGame->sendForgeBrowseHistoryRequest(page);
+}
+
+void Game::sendExivaOptions(
+    const bool allowAll, const bool allowOwnGuild, const bool allowOwnParty,
+    const bool allowVipList, const bool allowPlayerWhitelist, const bool allowGuildWhitelist,
+    const std::vector<std::string>& characterWhiteList,
+    const std::vector<std::string>& removeCharacter,
+    const std::vector<std::string>& guildWhiteList,
+    const std::vector<std::string>& removeGuild)
+{
+    if (!canPerformGameAction() || !canExivaOptions())
+        return;
+
+    m_protocolGame->sendExivaRestrictions(
+        allowAll, allowOwnGuild, allowOwnParty, allowVipList,
+        allowPlayerWhitelist, allowGuildWhitelist,
+        characterWhiteList, removeCharacter, guildWhiteList, removeGuild);
+}
+
 void Game::applyImbuement(const uint8_t slot, const uint32_t imbuementId, const bool protectionCharm)
 {
     if (!canPerformGameAction())
@@ -1805,12 +1988,36 @@ void Game::imbuementDurations(const bool isOpen)
     m_protocolGame->sendImbuementDurations(isOpen);
 }
 
+void Game::openWheelOfDestiny(uint32_t playerId)
+{
+    if (!playerId || !canPerformGameAction())
+        return;
+
+    m_protocolGame->sendOpenWheelOfDestiny(playerId);
+}
+
+void Game::applyWheelOfDestiny(const std::vector<uint16_t>& wheelPointsVec, const std::vector<uint16_t>& activeGemsVec)
+{
+    if (!canPerformGameAction())
+        return;
+
+    m_protocolGame->sendApplyWheelOfDestiny(wheelPointsVec, activeGemsVec);
+}
+
 void Game::stashWithdraw(const uint16_t itemId, const uint32_t count, const uint8_t stackpos)
 {
     if (!canPerformGameAction())
         return;
 
     m_protocolGame->sendStashWithdraw(itemId, count, stackpos);
+}
+
+void Game::stashStowItem(const Position& position, const uint16_t itemId, const uint32_t count, const uint8_t stackpos, const uint8_t action)
+{
+    if (!canPerformGameAction())
+        return;
+
+    m_protocolGame->sendStashStow(position, itemId, count, stackpos, action);
 }
 
 void Game::requestHighscore(const uint8_t action, const uint8_t category, const uint32_t vocation, const std::string_view world, const uint8_t worldType, const uint8_t battlEye, const uint16_t page, const uint8_t totalPages)
@@ -1896,12 +2103,12 @@ void Game::requestBestiary()
     m_protocolGame->sendRequestBestiary();
 }
 
-void Game::requestBestiaryOverview(const std::string_view catName)
+void Game::requestBestiaryOverview(const std::string_view catName, bool search, std::vector<uint16_t> raceIds)
 {
     if (!canPerformGameAction())
         return;
 
-    m_protocolGame->sendRequestBestiaryOverview(catName);
+    m_protocolGame->sendRequestBestiaryOverview(catName, search, raceIds);
 }
 
 void Game::requestBestiarySearch(const uint16_t raceId)
@@ -1998,4 +2205,40 @@ void Game::sendRequestTrackerQuestLog(const std::map<uint16_t, std::string>& que
         return;
 
     m_protocolGame->sendRequestTrackerQuestLog(quests);
+}
+
+void Game::processCyclopediaCharacterOffenceStats(const CyclopediaCharacterOffenceStats& data)
+{
+    g_lua.callGlobalField("g_game", "onCyclopediaCharacterOffenceStats", data);
+}
+
+void Game::processCyclopediaCharacterDefenceStats(const CyclopediaCharacterDefenceStats& data)
+{
+    g_lua.callGlobalField("g_game", "onCyclopediaCharacterDefenceStats", data);
+}
+
+void Game::processCyclopediaCharacterMiscStats(const CyclopediaCharacterMiscStats& data)
+{
+    g_lua.callGlobalField("g_game", "onCyclopediaCharacterMiscStats", data);
+}
+
+void Game::openWheel(uint32_t playerId)
+{
+    if (!canPerformGameAction())
+        return;
+    m_protocolGame->sendOpenWheel(playerId);
+}
+
+void Game::gemAction(const uint8_t actionType, const uint8_t param, const uint8_t pos)
+{
+    if (!canPerformGameAction())
+        return;
+    m_protocolGame->sendWheelGemAction(actionType, param, pos);
+}
+
+void Game::sendApplyWheelPoints(const std::vector<uint16_t>& slotPoints,uint16_t greenGem,uint16_t redGem,uint16_t acquaGem,uint16_t purpleGem)
+{
+    if (!canPerformGameAction())
+        return;
+    m_protocolGame->sendApplyWheelPoints(slotPoints, greenGem, redGem, acquaGem, purpleGem);
 }

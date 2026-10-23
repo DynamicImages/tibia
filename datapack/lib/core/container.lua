@@ -1,11 +1,16 @@
 function Container:isContainer() return true end
 
+function getLootRandom()
+	return math.random(0, MAX_LOOTCHANCE) / configManager.getNumber(configKeys.RATE_LOOT)
+end
+
 function Container:createLootItem(lootItem)
 	if self:getEmptySlots() == 0 then return true end
 
 	local itemCount = 0
 	local randvalue = getLootRandom()
 	local itemType = ItemType(lootItem.itemId)
+	local corpseInstanceId = self:getInstanceId()
 
 	if randvalue < lootItem.chance then
 		if itemType:isStackable() then
@@ -26,6 +31,10 @@ function Container:createLootItem(lootItem)
 
 		local tmpItem = Game.createItem(lootItem.itemId, subType)
 		if not tmpItem then return false end
+		
+		if corpseInstanceId and corpseInstanceId ~= 0 then
+			tmpItem:setInstanceId(corpseInstanceId)
+		end
 
 		local tmpContainer = tmpItem:getContainer()
 		if tmpContainer then
@@ -56,16 +65,63 @@ function Container:createLootItem(lootItem)
 	return true
 end
 
-function Container:getContentDescription()
+local function getLootItemValue(item)
+	local itemType = item and ItemType(item:getId())
+	if not itemType or itemType:getId() == 0 then
+		return 0
+	end
+
+	local value = 0
+	if ItemPriceRegistry and ItemPriceRegistry.getDefaultValue then
+		value = tonumber(ItemPriceRegistry.getDefaultValue(item:getId())) or 0
+	end
+	if value <= 0 and itemType.getDefaultPrice then
+		value = tonumber(itemType:getDefaultPrice()) or 0
+	end
+	if value <= 0 and itemType.getWorth then
+		value = tonumber(itemType:getWorth()) or 0
+	end
+
+	local count = 1
+	if itemType:isStackable() then
+		count = math.max(1, tonumber(item:getCount()) or 1)
+	end
+	return value * count
+end
+
+function Container:getContentDescription(colorizedLootValue)
 	local items = self:getItems()
 	if items and #items > 0 then
 		local loot = {}
 		for _, lootItem in ipairs(items) do
-			loot[#loot + 1] = lootItem:getNameDescription(lootItem:getSubType(), true)
+			local description = lootItem:getNameDescription(lootItem:getSubType(), true)
+			if colorizedLootValue then description = ("{%d:%d|%s}"):format(lootItem:getId(), getLootItemValue(lootItem), description) end
+			loot[#loot + 1] = description
 		end
 
 		return table.concat(loot, ", ")
 	end
 
 	return "nothing"
+end
+
+function Container:getListOfContainerItems(container)
+    if not container:isContainer() then
+        return false
+    end
+    
+    local containers, items = {}, {}
+    table.insert(containers, container)
+    while #containers > 0 do
+        for i = 0, containers[1]:getSize() - 1 do  
+            local item = containers[1]:getItem(i)
+            table.insert(items, item)
+            if item:isContainer() then
+                table.insert(containers, item)
+            end
+        end
+        table.remove(containers, 1)
+    end
+    
+    return items
 end

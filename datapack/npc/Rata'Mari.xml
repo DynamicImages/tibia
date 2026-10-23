@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<npc name="Rata'Mari" script="Rata'mari.lua" walkinterval="2000" floorchange="0">
+<npc name="Rata'mari" script="Rata'mari.lua" walkinterval="2000" floorchange="0">
 	<health now="100" max="100" />
-	<look type="21" />
+	<look type="21" head="0" body="0" legs="0" feet="0" />
+	<spawn x="33036" y="32625" z="7" />
+	<parameters>
+		<parameter key="message_farewell" value="Remember - this conversation never took place!" />
+	</parameters>
 </npc>

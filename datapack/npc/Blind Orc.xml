@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <npc name="Blind Orc" script="Blind Orc.lua" walkinterval="2000" floorchange="0">
 	<health now="100" max="100" />
 	<look type="5" />
-</npc>
+<parameters><parameter key="shop_sellable" value="Bow,2456,400;Hatchet,2388,85;Sabre,2385,25;Short Sword,2406,30;Studded Helmet,2482,60;Sword,2376,85;Brass Shield,3411,65;Leather Armor,3361,25;Studded Armor,3378,90" /><parameter key="message_greet" value="Ikem Charach maruk." /><parameter key="message_farewell" value="Futchi!" /><parameter key="message_walkaway" value="Futchi" /><parameter key="message_idletimeout" value="Futchi" /><parameter key="message_alreadyfocused" value="??" /></parameters></npc>

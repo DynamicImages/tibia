@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <npc name="Dalbrect" script="Dalbrect.lua" walkinterval="2000" floorchange="0">
 	<health now="100" max="100" />
-	<look type="129" head="76" body="97" legs="67" feet="76" addons="0" />
+	<look type="129" head="76" body="97" legs="105" feet="76" />
+	<spawn x="32211" y="31756" z="7" />
+	<parameters>
+		<parameter key="message_greet" value="Sorry my friend, the monks don't allow me to talk to you because of your intrusion in their chambers. Unless you plea to the abbot for absolution I can do nothing for you." />
+		<parameter key="message_farewell" value="Good bye. You are welcome." />
+	</parameters>
 </npc>

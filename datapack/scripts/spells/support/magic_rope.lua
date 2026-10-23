@@ -1,13 +1,10 @@
--- gerado por Spell Converter
--- script original
 local spell = Spell("instant")
 function spell.onCastSpell(creature, variant)
 	local position = creature:getPosition()
 	position:sendMagicEffect(CONST_ME_POFF)
 
 	local tile = Tile(position)
-	if not table.contains(ropeSpots, tile:getGround():getId()) and
-		not tile:getItemById(14435) then
+	if not tile:isRopeSpot() then
 		creature:sendCancelMessage(RETURNVALUE_NOTPOSSIBLE)
 		return false
 	end
@@ -18,7 +15,7 @@ function spell.onCastSpell(creature, variant)
 		return false
 	end
 
-	creature:teleportTo(position, false)
+	creature:teleportTo(position, false, CONST_ME_NONE)
 	position:sendMagicEffect(CONST_ME_TELEPORT)
 	return true
 end
@@ -33,8 +30,8 @@ spell:mana(20)
 spell:isPremium(true)
 spell:isSelfTarget(true)
 spell:cooldown(2 * 1000)
-spell:groupCooldown(2 * 1000)
+spell:groupCooldown(0 * 1000)
 spell:needLearn(false)
 spell:isAggressive(false)
-spell:vocation("sorcerer", "master sorcerer", "druid", "elder druid", "paladin", "royal paladin", "knight", "elite knight")
+spell:vocation("druid", "elder druid", "paladin", "royal paladin", "sorcerer", "master sorcerer", "knight", "elite knight", "monk", "exalted monk")
 spell:register()

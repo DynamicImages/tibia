@@ -117,16 +117,38 @@ function Game.createQuest(name, quest)
 	return quest
 end
 
-function Game.isQuestStorage(key, value, oldValue)
+function Game.isQuestStorage(key, value, oldValue, player)
+	key = tonumber(key)
+	value = tonumber(value)
+	oldValue = tonumber(oldValue) or -1
+
+	if not key or not value then
+		return false
+	end
+
 	for _, quest in pairs(quests) do
-		if quest.storageId == key and quest.storageValue == value then return true end
+		local questStorageId = tonumber(quest.storageId)
+		local questStorageValue = tonumber(quest.storageValue)
+
+		if questStorageId == key and questStorageValue == value and oldValue ~= value then
+			return true, quest.name, player and quest:isCompleted(player) or false
+		end
 	end
 
 	for _, mission in pairs(missions) do
-		if mission.storageId == key and value >= mission.startValue and value <=
-			mission.endValue then
-			return not mission.description or oldValue < mission.startValue or oldValue >
-				       mission.endValue
+		local storageId = tonumber(mission.storageId)
+		local startValue = tonumber(mission.startValue)
+		local endValue = tonumber(mission.endValue)
+
+		if storageId == key and startValue and endValue and value >= startValue and value <= endValue
+			and oldValue ~= value then
+			local completedNow = (mission.ignoreEndValue and value >= endValue and oldValue < endValue)
+				or (not mission.ignoreEndValue and value == endValue and oldValue ~= endValue)
+			local quest = quests[mission.questId]
+			if completedNow and player and quest and quest:isCompleted(player) then
+				return true, quest.name, true
+			end
+			return true
 		end
 	end
 	return false
@@ -141,6 +163,10 @@ function Player:getQuests()
 end
 
 function Player:sendQuestLog()
+	if not self:isUsingOtClient() then
+		return false
+	end
+
 	local msg<close> = NetworkMessage()
 	msg:addByte(0xF0)
 	local quests = self:getQuests()
@@ -157,6 +183,10 @@ function Player:sendQuestLog()
 end
 
 function Player:sendQuestLine(quest)
+	if not self:isUsingOtClient() then
+		return false
+	end
+
 	local msg<close> = NetworkMessage()
 	msg:addByte(0xF1)
 	msg:addU16(quest.id)

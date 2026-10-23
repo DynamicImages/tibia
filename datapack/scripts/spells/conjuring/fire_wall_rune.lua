@@ -1,8 +1,6 @@
--- gerado por Spell Converter
--- script original
 local spell = Spell("instant")
 function spell.onCastSpell(creature, variant)
-	return creature:conjureItem(2260, 2303, 4)
+	return creature:conjureItem(3147, 3190, 4)
 end
 
 

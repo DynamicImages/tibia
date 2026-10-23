@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <npc name="Captain Greyhound" script="Captain Greyhound.lua" walkinterval="2000" floorchange="0">
 	<health now="100" max="100" />
-	<look type="129" head="96" body="113" legs="95" feet="115" addons="0" />
+	<look type="129" head="96" body="113" legs="95" feet="115" />
+	<spawn x="32388" y="31822" z="6" />
+	<parameters>
+		<parameter key="message_greet" value="Welcome on board, Sir |PLAYERNAME|." />
+		<parameter key="message_farewell" value="Good bye. Recommend us, if you were satisfied with our service." />
+	</parameters>
 </npc>

@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <npc name="Emperor Kruzak" script="Emperor Kruzak.lua" walkinterval="2000" floorchange="0">
 	<health now="100" max="100" />
-	<look type="66" head="0" body="0" legs="0" feet="0" addons="0" />
+	<look type="66" head="0" body="0" legs="0" feet="0" />
+	<spawn x="32627" y="31923" z="3" />
+	<parameters>
+		<parameter key="message_greet" value="Hiho, may Fire and Earth bless you, my child." />
+		<parameter key="message_farewell" value="Gone, like swallowed from the earth!" />
+	</parameters>
 </npc>

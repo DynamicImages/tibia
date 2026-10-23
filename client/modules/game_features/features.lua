@@ -4,12 +4,12 @@ controller:registerEvents(g_game, {
         -- g_game.enableFeature(GameKeepUnawareTiles)
         -- g_game.enableFeature(GameNegativeOffset)
         -- g_game.enableFeature(GameWingsAurasEffectsShader)
+        -- g_game.enableFeature(GameCreaturePaperdoll)
         -- g_game.enableFeature(GameAllowCustomBotScripts)
 
         g_game.enableFeature(GameFormatCreatureName)
 
         -- For Walk
-        --g_game.enableFeature(GameLatencyAdaptiveCamera)
         g_game.enableFeature(GameAllowPreWalk)
         g_game.enableFeature(GameMapCache)
         -- g_game.enableFeature(GameSmoothWalkElevation)
@@ -50,14 +50,38 @@ controller:registerEvents(g_game, {
         if version >= 841 then
             g_game.enableFeature(GameChallengeOnLogin)
             g_game.enableFeature(GameMessageSizeCheck)
+            g_game.enableFeature(GameTileAddThingWithStackpos)
         end
 
         if version >= 854 then
             g_game.enableFeature(GameCreatureEmblems)
         end
 
-        if version >= 860 then
+        if(version >= 860) then
             g_game.enableFeature(GameAttackSeq)
+            g_game.enableFeature(GameBot)
+            g_game.enableFeature(GameExtendedOpcode)       
+            g_game.enableFeature(GameSkillsBase)
+            g_game.enableFeature(GamePlayerMounts)
+            g_game.enableFeature(GameMagicEffectU16)
+            g_game.enableFeature(GameDistanceEffectU16)
+            g_game.enableFeature(GameDoubleHealth)
+            g_game.enableFeature(GameDoubleSkills)
+            g_game.enableFeature(GameOfflineTrainingTime)
+            g_game.enableFeature(GameBaseSkillU16)
+            g_game.enableFeature(GameAdditionalSkills)
+            g_game.enableFeature(GameLeechAmount)
+--             g_game.enableFeature(GameIdleAnimations)
+--             g_game.enableFeature(GameEnhancedAnimations)
+            g_game.enableFeature(GameExtendedClientPing)
+--             g_game.enableFeature(GameSpritesU32)
+            g_game.enableFeature(GameDoublePlayerGoodsMoney) 
+            g_game.enableFeature(GameCreatureIcons)
+            g_game.enableFeature(GamePurseSlot)
+            g_game.enableFeature(GamePrey)
+            g_game.enableFeature(GameSpellList)
+            g_game.enableFeature(GameThingUpgradeClassification)
+            g_game.enableFeature(GameItemTierByte)
         end
 
         if version >= 862 then
@@ -96,6 +120,10 @@ controller:registerEvents(g_game, {
 
         if version >= 963 then
             g_game.enableFeature(GameAdditionalVipInfo)
+        end
+
+        if version >= 972 then
+            g_game.enableFeature(GameDoublePlayerGoodsMoney)
         end
 
         if version >= 980 then
@@ -210,6 +238,7 @@ controller:registerEvents(g_game, {
         end
 
         if version >= 1281 then
+            g_game.enableFeature(GameForgeSkillStats)
             g_game.enableFeature(GamePlayerFamiliars)
             g_game.disableFeature(GameEnvironmentEffect)
             g_game.disableFeature(GameItemAnimationPhase)
@@ -252,7 +281,17 @@ controller:registerEvents(g_game, {
         end
 
         if version >= 1332 then
-            g_game.enableFeature(GameForgeConvergence);
+            g_game.enableFeature(GameForgeConvergence)
+        end
+
+        if version >= 1410 then
+            g_game.disableFeature(GameAdditionalSkills)
+            g_game.disableFeature(GameForgeSkillStats)
+            g_game.enableFeature(GameCharacterSkillStats)
+        end
+
+        if version >= 1500 then
+            g_game.enableFeature(GameVocationMonk)
         end
     end
 })

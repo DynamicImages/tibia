@@ -52,7 +52,7 @@ function Keybind.init()
   Keybind.presets = g_settings.getList("controls-presets")
 
   if #Keybind.presets == 0 then
-    Keybind.presets = { "Druid", "Knight", "Paladin", "Sorcerer" }
+    Keybind.presets = { "Druid", "Knight", "Paladin", "Sorcerer", "Monk" }
     Keybind.currentPreset = "Druid"
   else
     Keybind.currentPreset = g_settings.getValue("controls-preset-current")
@@ -929,18 +929,34 @@ function Keybind.bindHotkey(hotkeyId, chatMode)
   end
 
   local keys = Keybind.getHotkeyKeys(hotkeyId, Keybind.currentPreset, chatMode)
-  local gameRootPanel = modules.game_interface.getRootPanel()
   local action = hotkey.action
 
-  hotkey.callback = function() Keybind.hotkeyCallback(hotkeyId, chatMode) end
+  -- Bind on the root widget, not gameRootPanel: key events only reach a
+  -- widget on the keyboard-focus path, so panel-bound hotkeys silently
+  -- died whenever focus sat outside the game panels (top menu clicked, a
+  -- standalone window open/closed, ...). The classic hotkey manager
+  -- already binds at root; its canPerformKeyCombo() guard is applied per
+  -- key here so plain combos stay out of chat typing the same way.
+  hotkey.callbacksByKey = {}
+  local function makeCallback(key)
+    return function()
+      if modules.game_hotkeys and modules.game_hotkeys.canPerformKeyCombo
+          and not modules.game_hotkeys.canPerformKeyCombo(key) then
+        return
+      end
+      Keybind.hotkeyCallback(hotkeyId, chatMode)
+    end
+  end
 
   if keys.primary then
     keys.primary = tostring(keys.primary)
     if keys.primary:len() > 0 then
+      hotkey.callbacksByKey[keys.primary] = makeCallback(keys.primary)
+      hotkey.callback = hotkey.callbacksByKey[keys.primary]
       if action == HOTKEY_ACTION.EQUIP or action == HOTKEY_ACTION.USE or action == HOTKEY_ACTION.TEXT or action == HOTKEY_ACTION.TEXT_AUTO then
-        g_keyboard.bindKeyDown(keys.primary, hotkey.callback, gameRootPanel)
+        g_keyboard.bindKeyDown(keys.primary, hotkey.callback, rootWidget)
       else
-        g_keyboard.bindKeyPress(keys.primary, hotkey.callback, gameRootPanel)
+        g_keyboard.bindKeyPress(keys.primary, hotkey.callback, rootWidget)
       end
     end
   end
@@ -948,10 +964,11 @@ function Keybind.bindHotkey(hotkeyId, chatMode)
   if keys.secondary then
     keys.secondary = tostring(keys.secondary)
     if keys.secondary:len() > 0 then
+      hotkey.callbacksByKey[keys.secondary] = makeCallback(keys.secondary)
       if action == HOTKEY_ACTION.EQUIP or action == HOTKEY_ACTION.USE or action == HOTKEY_ACTION.TEXT or action == HOTKEY_ACTION.TEXT_AUTO then
-        g_keyboard.bindKeyDown(keys.secondary, hotkey.callback, gameRootPanel)
+        g_keyboard.bindKeyDown(keys.secondary, hotkey.callbacksByKey[keys.secondary], rootWidget)
       else
-        g_keyboard.bindKeyPress(keys.secondary, hotkey.callback, gameRootPanel)
+        g_keyboard.bindKeyPress(keys.secondary, hotkey.callbacksByKey[keys.secondary], rootWidget)
       end
     end
   end
@@ -973,16 +990,16 @@ function Keybind.unbindHotkey(hotkeyId, chatMode)
   end
 
   local keys = Keybind.getHotkeyKeys(hotkeyId, Keybind.currentPreset, chatMode)
-  local gameRootPanel = modules.game_interface.getRootPanel()
   local action = hotkey.action
 
   if keys.primary then
     keys.primary = tostring(keys.primary)
     if keys.primary:len() > 0 then
+      local callback = (hotkey.callbacksByKey and hotkey.callbacksByKey[keys.primary]) or hotkey.callback
       if action == HOTKEY_ACTION.EQUIP or action == HOTKEY_ACTION.USE or action == HOTKEY_ACTION.TEXT or action == HOTKEY_ACTION.TEXT_AUTO then
-        g_keyboard.unbindKeyDown(keys.primary, hotkey.callback, gameRootPanel)
+        g_keyboard.unbindKeyDown(keys.primary, callback, rootWidget)
       else
-        g_keyboard.unbindKeyPress(keys.primary, hotkey.callback, gameRootPanel)
+        g_keyboard.unbindKeyPress(keys.primary, callback, rootWidget)
       end
     end
   end
@@ -990,10 +1007,11 @@ function Keybind.unbindHotkey(hotkeyId, chatMode)
   if keys.secondary then
     keys.secondary = tostring(keys.secondary)
     if keys.secondary:len() > 0 then
+      local callback = (hotkey.callbacksByKey and hotkey.callbacksByKey[keys.secondary]) or hotkey.callback
       if action == HOTKEY_ACTION.EQUIP or action == HOTKEY_ACTION.USE or action == HOTKEY_ACTION.TEXT or action == HOTKEY_ACTION.TEXT_AUTO then
-        g_keyboard.unbindKeyDown(keys.secondary, hotkey.callback, gameRootPanel)
+        g_keyboard.unbindKeyDown(keys.secondary, callback, rootWidget)
       else
-        g_keyboard.unbindKeyPress(keys.secondary, hotkey.callback, gameRootPanel)
+        g_keyboard.unbindKeyPress(keys.secondary, callback, rootWidget)
       end
     end
   end

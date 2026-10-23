@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <npc name="Rokyn" script="Rokyn.lua" walkinterval="2000" floorchange="0">
 	<health now="100" max="100" />
-	<look type="160" head="58" body="87" legs="57" feet="114" />
+	<look type="160" head="58" body="87" legs="57" feet="95" />
+	<spawn x="33021" y="32053" z="6" />
+	<parameters>
+		<parameter key="message_greet" value="Hiho, Hiho, |PLAYERNAME|! What can I do for you?" />
+		<parameter key="message_farewell" value="Yeah, bye." />
+	</parameters>
 </npc>

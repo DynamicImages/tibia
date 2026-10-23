@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2010-2024 OTClient <https://github.com/edubart/otclient>
+ * Copyright (c) 2010-2026 OTClient <https://github.com/edubart/otclient>
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -22,8 +22,8 @@
 
 #pragma once
 
+#include "coordsbuffer.h"
 #include "declarations.h"
-#include "painter.h"
 #include "texture.h"
 
 class FrameBuffer
@@ -36,6 +36,7 @@ public:
     void bind();
     void draw();
     void draw(const Rect& dest) { prepare(dest, Rect(0, 0, getSize())); draw(); }
+    void draw(const Rect& dest, uint8_t flipDirection) { prepare(dest, Rect(0, 0, getSize()), Color::alpha, flipDirection); draw(); }
 
     void reset() { m_texture = nullptr; }
     void setSmooth(const bool enabled) { m_smooth = enabled; m_texture = nullptr; }
@@ -43,6 +44,10 @@ public:
     bool resize(const Size& size);
     bool isValid() const { return m_texture != nullptr; }
     bool canDraw() const;
+    bool isAutoClear() const { return m_autoClear; }
+    void setAutoClear(bool v) { m_autoClear = v; }
+    void setAlphaWriting(bool v) { m_useAlphaWriting = v; }
+    void setAutoResetState(bool v) { m_isScene = v; }
 
     TexturePtr getTexture() const { return m_texture; }
     TexturePtr extractTexture();
@@ -66,7 +71,7 @@ private:
 
     void internalBind();
     void internalRelease() const;
-    void prepare(const Rect& dest, const Rect& src, const Color& colorClear = Color::alpha);
+    void prepare(const Rect& dest, const Rect& src, const Color& colorClear = Color::alpha, uint8_t flipDirection = 0);
 
     Size m_oldSize;
 
@@ -82,6 +87,7 @@ private:
     bool m_useAlphaWriting{ true };
     bool m_disableBlend{ false };
     bool m_isScene{ false };
+    bool m_autoClear{ true };
 
     Rect m_dest;
     Rect m_src;

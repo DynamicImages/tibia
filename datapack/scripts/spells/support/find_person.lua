@@ -1,5 +1,3 @@
--- gerado por Spell Converter
--- script original
 local LEVEL_LOWER = 1
 local LEVEL_SAME = 2
 local LEVEL_HIGHER = 3
@@ -102,5 +100,5 @@ spell:needLearn(false)
 spell:isAggressive(false)
 spell:playerNameParam(true)
 spell:hasParams(true)
-spell:vocation("sorcerer", "master sorcerer", "druid", "elder druid", "paladin", "royal paladin", "knight", "elite knight")
+spell:vocation("druid", "elder druid", "paladin", "royal paladin", "sorcerer", "master sorcerer", "knight", "elite knight", "monk", "exalted monk")
 spell:register()

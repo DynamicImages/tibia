@@ -13,6 +13,34 @@ CreatureTypeSummonOwn = 3
 CreatureTypeSummonOther = 4
 CreatureTypeHidden = 5
 
+VocationsServer = {
+    None = 0,
+    Sorcerer = 1,
+    Druid = 2,
+    Paladin = 3,
+    Knight = 4,
+    MasterSorcerer = 5,
+    ElderDruid = 6,
+    RoyalPaladin = 7,
+    EliteKnight = 8,
+    Monk = 9,
+    ExaltedMonk = 10,
+}
+
+VocationsClient = {
+    None = 0,
+    Knight = 1,
+    Paladin = 2,
+    Sorcerer = 3,
+    Druid = 4,
+    Monk = 5,
+
+    EliteKnight = 11,
+    RoyalPaladin = 12,
+    MasterSorcerer = 13,
+    ElderDruid = 14,
+    ExaltedMonk = 15,
+}
 -- @}
 
 function getNextSkullId(skullId)
@@ -121,6 +149,16 @@ function Creature:onIconsChange(icon, category, count)
         local clipX = (icon - 1) * 11
         self:setIconsTexture(imagePath, torect(clipX .. ' 0 11 11'), count)
     end
+    -- Apply fiendish text shader only to monsters and only when the icon matches
+    if type(self.isMonster) ~= 'function' or not self:isMonster() then
+        return
+    end
+    if category == 1 and icon == 5 then
+        self:setNameShader('Text - Gold Outline')
+    elseif self.getNameShader and self:getNameShader() == 'Text - Gold Outline' then
+        -- Reset only if we previously applied the fiendish shader
+        self:setNameShader('Text - Default')
+    end
 end
 
 function Creature:onSkullChange(skullId)
@@ -156,4 +194,29 @@ function Creature:onIconChange(iconId)
     if imagePath then
         self:setIconTexture(imagePath)
     end
+end
+
+function Creature.isDruid(self)
+    local vocation = self:getVocation()
+    return vocation == VocationsClient.Druid or vocation == VocationsClient.ElderDruid
+end
+
+function Creature.isSorcerer(self)
+    local vocation = self:getVocation()
+    return vocation == VocationsClient.Sorcerer or vocation == VocationsClient.MasterSorcerer
+end
+
+function Creature.isPaladin(self)
+    local vocation = self:getVocation()
+    return vocation == VocationsClient.Paladin or vocation == VocationsClient.RoyalPaladin
+end
+
+function Creature.isKnight(self)
+    local vocation = self:getVocation()
+    return vocation == VocationsClient.Knight or vocation == VocationsClient.EliteKnight
+end
+
+function Creature.isMonk(self)
+    local vocation = self:getVocation()
+    return vocation == VocationsClient.Monk  or vocation == VocationsClient.ExaltedMonk
 end

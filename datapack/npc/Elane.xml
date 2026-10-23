@@ -1,9 +1,10 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <npc name="Elane" script="Elane.lua" walkinterval="2000" floorchange="0">
 	<health now="100" max="100" />
-	<look type="137" head="96" body="101" legs="120" feet="120" addons="3" />
+	<look type="137" head="113" body="63" legs="120" feet="119" />
+	<spawn x="32343" y="32239" z="7" />
 	<parameters>
-		<parameter key="module_shop" value="1" />
-		<parameter key="shop_sellable" value="sniper gloves,5875,2000;" />
-	</parameters>
+		<parameter key="message_greet" value="Hi, |PLAYERNAME|! What can I do for you?" />
+		<parameter key="message_farewell" value="Bye." />
+	<parameter key="shop_sellable" value="sniper gloves,5875,2000;" /><parameter key="module_shop" value="1" /></parameters>
 </npc>

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2010-2024 OTClient <https://github.com/edubart/otclient>
+ * Copyright (c) 2010-2026 OTClient <https://github.com/edubart/otclient>
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -21,8 +21,10 @@
  */
 
 #include "cachedtext.h"
-#include "fontmanager.h"
-#include <framework/graphics/drawpoolmanager.h>
+
+#include "bitmapfont.h"
+#include "coordsbuffer.h"
+#include "drawpoolmanager.h"
 
 CachedText::CachedText() : m_align(Fw::AlignCenter), m_coordsBuffer(std::make_shared<CoordsBuffer>()) {}
 
@@ -31,18 +33,36 @@ void CachedText::draw(const Rect& rect, const Color& color)
     if (!m_font)
         return;
 
-    if (m_textScreenCoords != rect) {
-        m_textScreenCoords = rect;
-        m_font->fillTextCoords(m_coordsBuffer, m_text, m_textSize, m_align, rect, m_glyphsPositions);
+    // Hack to fix font rendering in atlas
+    if (m_font->getAtlasRegion() != m_atlasRegion) {
+        m_atlasRegion = m_font->getAtlasRegion();
+        m_textScreenCoords = {};
     }
 
-    g_drawPool.addTexturedCoordsBuffer(m_font->getTexture(), m_coordsBuffer, color);
+    if (m_textScreenCoords != rect) {
+        m_textScreenCoords = rect;
+        m_colorCoordsBuffer.clear();
+        if (m_textColors.empty()) {
+            m_font->fillTextCoords(m_coordsBuffer, m_text, m_textSize, m_align, rect, m_glyphsPositions);
+        } else {
+            m_font->fillTextColorCoords(m_colorCoordsBuffer, m_text, m_textColors, m_textSize, m_align, rect, m_glyphsPositions);
+        }
+    }
+
+    if (m_textColors.empty() || m_colorCoordsBuffer.empty()) {
+        g_drawPool.addTexturedCoordsBuffer(m_font->getTexture(), m_coordsBuffer, color);
+    } else {
+        const auto& texture = m_font->getTexture();
+        for (const auto& [c, coordsBuffer] : m_colorCoordsBuffer) {
+            g_drawPool.addTexturedCoordsBuffer(texture, coordsBuffer, c);
+        }
+    }
 }
 
 void CachedText::update()
 {
     if (m_font) {
-        m_glyphsPositions = m_font->calculateGlyphsPositions(m_text, m_align, &m_textSize);
+        m_font->calculateGlyphsPositions(m_text, m_align, m_glyphsPositions, &m_textSize);
     }
 
     m_textScreenCoords = {};
@@ -53,7 +73,7 @@ void CachedText::wrapText(const int maxWidth)
     if (!m_font)
         return;
 
-    m_text = m_font->wrapText(m_text, maxWidth);
+    m_text = m_font->wrapText(m_text, maxWidth, {}, m_textColors.empty() ? nullptr : &m_textColors);
     update();
 }
 

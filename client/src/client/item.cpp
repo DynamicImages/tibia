@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2010-2024 OTClient <https://github.com/edubart/otclient>
+ * Copyright (c) 2010-2026 OTClient <https://github.com/edubart/otclient>
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -21,18 +21,22 @@
  */
 
 #include "item.h"
-#include "container.h"
+
+#include "animator.h"
 #include "game.h"
-#include "spritemanager.h"
-#include "thing.h"
+#include "gameconfig.h"
+
+#include "thingtype.h"
 #include "thingtypemanager.h"
 #include "tile.h"
+#include "framework/core/clock.h"
+#include "framework/graphics/drawpoolmanager.h"
+#include "framework/graphics/painter.h"
+#include "framework/graphics/shadermanager.h"
 
-#include <framework/core/clock.h>
-#include <framework/core/filestream.h>
-#include <framework/graphics/shadermanager.h>
 #ifdef FRAMEWORK_EDITOR
 #include <framework/core/binarytree.h>
+#include "itemtype.h"
 #endif
 
 ItemPtr Item::create(const int id)
@@ -43,7 +47,7 @@ ItemPtr Item::create(const int id)
     return item;
 }
 
-void Item::draw(const Point& dest, const bool drawThings, const LightViewPtr& lightView)
+void Item::draw(const Point& dest, const bool drawThings, LightView* lightView)
 {
     if (!canDraw(m_color) || isHided())
         return;
@@ -59,7 +63,7 @@ void Item::draw(const Point& dest, const bool drawThings, const LightViewPtr& li
         internalDraw(animationPhase, dest, getHighlightColor(), drawThings, true);
 }
 
-void Item::internalDraw(const int animationPhase, const Point& dest, const Color& color, const bool drawThings, const bool replaceColorShader, const LightViewPtr& lightView)
+void Item::internalDraw(const int animationPhase, const Point& dest, const Color& color, const bool drawThings, const bool replaceColorShader, LightView* lightView)
 {
     if (replaceColorShader)
         g_drawPool.setShaderProgram(g_painter->getReplaceColorShader(), true);
@@ -70,43 +74,29 @@ void Item::internalDraw(const int animationPhase, const Point& dest, const Color
             m_shader->setUniformValue(ShaderManager::ITEM_ID_UNIFORM, static_cast<int>(getId()));
         };*/
 
-        drawAttachedEffect(dest, lightView, false); // On Bottom
+        drawAttachedEffect(dest, dest, lightView, false); // On Bottom
         if (hasShader())
             g_drawPool.setShaderProgram(g_shaders.getShaderById(m_shaderId), true/*, shaderAction*/);
     }
 
-    getThingType()->draw(dest, 0, m_numPatternX, m_numPatternY, m_numPatternZ, animationPhase, color, drawThings, lightView, m_drawConductor);
+    getThingType()->draw(dest, 0, m_numPatternX, m_numPatternY, m_numPatternZ, animationPhase, color, drawThings, lightView);
     g_drawPool.resetShaderProgram();
 
     if (!replaceColorShader) {
-        drawAttachedEffect(dest, lightView, true); // On Top
+        drawAttachedEffect(dest, dest, lightView, true); // On Top
         drawAttachedParticlesEffect(dest);
     }
 }
 
-void Item::drawLight(const Point& dest, const LightViewPtr& lightView) {
+void Item::drawLight(const Point& dest, LightView* lightView) {
     if (!lightView) return;
     getThingType()->draw(dest, 0, m_numPatternX, m_numPatternY, m_numPatternZ, 0, Color::white, false, lightView);
     drawAttachedLightEffect(dest, lightView);
 }
 
-void Item::setConductor()
-{
-    if (isSingleGround()) {
-        m_drawConductor.agroup = true;
-        m_drawConductor.order = FIRST;
-    } else if (isSingleGroundBorder() && !hasElevation()) {
-        m_drawConductor.agroup = true;
-        m_drawConductor.order = SECOND;
-    }
-}
-
-void Item::setPosition(const Position& position, const uint8_t stackPos, const bool hasElevation)
+void Item::setPosition(const Position& position, const uint8_t stackPos)
 {
     Thing::setPosition(position, stackPos);
-
-    if (hasElevation || (m_drawConductor.agroup && stackPos > 0))
-        m_drawConductor.agroup = false;
 }
 
 int Item::getSubType()
@@ -284,7 +274,6 @@ void Item::setId(uint32_t id)
 #endif
 
     m_clientId = id;
-    setConductor();
 
     // Shader example on only items that can be marketed.
     /*
@@ -326,7 +315,6 @@ void Item::setOtbId(uint16_t id)
         id = 0;
 
     m_clientId = id;
-    setConductor();
 }
 
 void Item::unserializeItem(const BinaryTreePtr& in)

@@ -1,5 +1,10 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <npc name="Uso" script="Uso.lua" walkinterval="2000" floorchange="0">
 	<health now="100" max="100" />
-	<look type="69" head="98" body="59" legs="96" feet="115" addons="0" />
+	<look type="160" head="79" body="39" legs="77" feet="115" />
+	<spawn x="32580" y="32756" z="8" />
+	<parameters>
+		<parameter key="message_greet" value="Hiho." />
+		<parameter key="message_farewell" value="So long." />
+	<parameter key="module_keywords" value="1" /><parameter key="keywords" value="spells" /><parameter key="keyword_reply1" value="I can teach you, antidote, berserk, challenge,  find person, great light, haste, light, light healing and magic rope." /></parameters>
 </npc>

@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <npc name="Partos" script="Partos.lua" walkinterval="2000" floorchange="0">
 	<health now="100" max="100" />
-	<look type="128" head="116" body="56" legs="95" feet="121" addons="0" />
+	<look type="128" head="116" body="56" legs="95" feet="122" />
+	<spawn x="32323" y="32280" z="8" />
+	<parameters>
+		<parameter key="message_greet" value="Welcome to my little kingdom, |PLAYERNAME|." />
+		<parameter key="message_farewell" value="I wish I could do that, too." />
+	</parameters>
 </npc>

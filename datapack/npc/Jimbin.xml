@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <npc name="Jimbin" script="Jimbin.lua" walkinterval="2000" floorchange="0">
 	<health now="100" max="100" />
 	<look type="160" head="97" body="127" legs="97" feet="76" />
-</npc>
+<parameters><parameter key="shop_sellable" value="Mug,2012,1" /><parameter key="message_greet" value="Welcome to the Jolly Axeman, have a good time, |PLAYERNAME|!" /><parameter key="message_placedinqueue" value="Gimme a minute, |PLAYERNAME|." /><parameter key="message_walkaway" value="Come back if you enjoyed my tavern, if not ... well, get eaten by a dragon, jawoll." /><parameter key="message_farewell" value="Come back if you enjoyed my tavern, if not ... well, get eaten by a dragon, jawoll." /><parameter key="message_idletimeout" value="Come back if you enjoyed my tavern, if not ... well, get eaten by a dragon, jawoll." /><parameter key="message_decline" value="Maybe later." /><parameter key="message_needmoremoney" value="I am sorry, but you do not have enough copper." /></parameters></npc>

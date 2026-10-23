@@ -1,0 +1,557 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quests>
+	<quest name="The Queen of the Banshees" startstorageid="10073" startstoragevalue="1">
+		<mission name="The Hidden Seal" storageid="10073" startvalue="1" endvalue="1" description="You broke the first seal." />
+		<mission name="The Plague Seal" storageid="10075" startvalue="1" endvalue="1" description="You broke the second seal." />
+		<mission name="The Seal of Demonrage" storageid="10077" startvalue="1" endvalue="1" description="You broke the third seal." />
+		<mission name="The Seal of Sacrifice" storageid="10080" startvalue="1" endvalue="1" description="You broke the fourth seal." />
+		<mission name="The Seal of True Path" storageid="10082" startvalue="1" endvalue="1" description="You broke the fifth seal." />
+		<mission name="The Seal of Logic" storageid="10085" startvalue="1" endvalue="1" description="You broke the sixth seal." />
+		<mission name="The Kiss of the Banshee Queen" storageid="10087" startvalue="1" endvalue="1" description="The Banshee Queen kissed you. This meant your death, and part of your soul always belongs to her now. You broke the last seal." />
+		<mission name="The Final Battle" storageid="10090" startvalue="1" endvalue="1" description="You have braved all dangers of the Banshee Quest and escaped the dungeon alive. The end room is sealed for you from now on." />
+	</quest>
+	<quest name="The Paradox Tower" startstorageid="10103" startstoragevalue="1">
+		<mission name="The Feared Hugo" storageid="10104" startvalue="1" endvalue="4" description="" />
+		<mission name="Favorite colour: Green" storageid="10106" startvalue="1" endvalue="2" description="" />
+		<mission name="The Secret of Mathemagics" storageid="10107" startvalue="1" endvalue="2" description="" />
+	</quest>
+	<quest name="Spike Task" startstorageid="44301" startstoragevalue="1">
+		<mission name="First Task" storageid="44302" startvalue="0" endvalue="100" description="" />
+		<mission name="Second Task" storageid="44303" startvalue="0" endvalue="100" description="" />
+		<mission name="Third Task" storageid="44308" startvalue="0" endvalue="100" description="" />
+	</quest>
+	<quest name="A Father's Burden" startstorageid="42951" startstoragevalue="1">
+		<mission name="The Birthday Presents" storageid="42953" startvalue="1" endvalue="2" description="" />
+		<mission name="The Magic Bow - Sinew" storageid="42954" startvalue="1" endvalue="2" description="" />
+		<mission name="The Magic Bow - Wood" storageid="42955" startvalue="1" endvalue="2" description="" />
+		<mission name="The Magic Robe - Cloth" storageid="42956" startvalue="1" endvalue="2" description="" />
+		<mission name="The Magic Robe - Silk" storageid="42957" startvalue="1" endvalue="2" description="" />
+		<mission name="The Magic Rod - Crystal" storageid="42958" startvalue="1" endvalue="2" description="" />
+		<mission name="The Magic Rod - Root" storageid="42959" startvalue="1" endvalue="2" description="" />
+		<mission name="The Magic Shield - Iron" storageid="42960" startvalue="1" endvalue="2" description="" />
+		<mission name="The Magic Shield - Scale" storageid="42961" startvalue="1" endvalue="2" description="" />
+	</quest>
+	<quest name="Bigfoot's Burden" startstorageid="43851" startstoragevalue="1">
+		<mission name="Looking for Gnomerik" storageid="43851" startvalue="1" endvalue="2" description="The dwarf Xelvar has sent you to meet the gnome Gnomerik. He can recruit you to the Bigfoot Company. Use the teleporter near Xelvar to enter the gnomish base and start looking for Gnomerik." />
+		<mission name="A New Recruit" storageid="43851" startvalue="3" endvalue="4" description="You have found the gnomish recruiter and are ready to become a Bigfoot." />
+		<mission name="Recruitment: A Test in Gnomology" storageid="43851" startvalue="5" endvalue="7" description="" />
+		<mission name="Recruitment: Medical Examination" storageid="43851" startvalue="8" endvalue="9" description="Walk through the g-ray apparatus for your g-raying." />
+		<mission name="Recruitment: Ear Examination" storageid="43851" startvalue="10" endvalue="12" description="" />
+		<mission name="Recruitment: Gnomish Warfare" storageid="43853" startvalue="0" endvalue="5" description="" />
+		<mission name="Recruitment: Gnomish Warfare" storageid="43851" startvalue="15" endvalue="16" description="You are now ready for your endurance test. Talk to Gnomewart about it." />
+		<mission name="Recruitment: Endurance Test" storageid="43851" startvalue="17" endvalue="20" description="" />
+		<mission name="Recruitment: Soul Melody" storageid="43851" startvalue="21" endvalue="23" description="" />
+		<mission name="Recruitment" storageid="43854" startvalue="1" endvalue="2" description="You are now a true member of the Bigfoot company." />
+		<mission name="Gnome Reputation" storageid="43863" startvalue="0" endvalue="999999" description="" />
+		<mission name="Daily Minor: Crystal Keeper" storageid="43866" startvalue="0" endvalue="5" description="" />
+		<mission name="Daily Minor: Raiders of the Lost Spark" storageid="43868" startvalue="0" endvalue="7" description="" />
+		<mission name="Daily Minor Plus: Exterminators" storageid="43871" startvalue="0" endvalue="10" description="" />
+		<mission name="Daily Minor Plus: Mushroom Digger" storageid="43874" startvalue="0" endvalue="3" description="" />
+		<mission name="Daily Major: Matchmaker" storageid="43877" startvalue="0" endvalue="1" description="" />
+		<mission name="Daily Major: The Tinker's Bell" storageid="43881" startvalue="0" endvalue="4" description="" />
+		<mission name="Daily Major Advanced: Spores" storageid="43884" startvalue="0" endvalue="4" description="Gather spores in the correct order. Your spore gathering list will display the next color you have to look for." />
+		<mission name="Daily Major Advanced: Yet Another Grinding" storageid="43887" startvalue="0" endvalue="2" description="Gather a grindstone from the lava area en report back." />
+		<mission name="Gnomish War Hero (Warzone 1)" storageid="43890" startvalue="1" endvalue="2" description="" />
+		<mission name="Gnomish War Hero (Warzone 2)" storageid="43891" startvalue="1" endvalue="2" description="" />
+		<mission name="Gnomish War Hero (Warzone 3)" storageid="43892" startvalue="1" endvalue="2" description="" />
+	</quest>
+	<quest name="Children of the Revolution" startstorageid="42601" startstoragevalue="1">
+		<mission name="Prove Your Worzz!" storageid="42602" startvalue="1" endvalue="2" description="" />
+		<mission name="Mission 1: Corruption" storageid="42603" startvalue="1" endvalue="3" description="" />
+		<mission name="Mission 2: Imperial Zzecret Weaponzz" storageid="42604" startvalue="1" endvalue="5" description="" />
+		<mission name="Mission 3: Zee Killing Fieldzz" storageid="42605" startvalue="1" endvalue="3" description="" />
+		<mission name="Mission 4: Zze Way of Zztonezz" storageid="42606" startvalue="1" endvalue="6" description="" />
+		<mission name="Mission 5: Phantom Army" storageid="42607" startvalue="1" endvalue="3" description="" />
+	</quest>
+	<quest name="Factions" startstorageid="40429" startstoragevalue="1">
+		<mission name="The Marid and the Efreet - Djinn Greeting" storageid="40430" startvalue="1" endvalue="2" description="" />
+		<mission name="The Marid and the Efreet - Marid Faction" storageid="40431" startvalue="1" endvalue="2" description="" />
+		<mission name="The Efreet and the Efreet - Efreet Faction" storageid="40432" startvalue="1" endvalue="2" description="" />
+	</quest>
+	<quest name="Friends and Traders" startstorageid="40822" startstoragevalue="1">
+		<mission name="The Sweaty Cyclops" storageid="40823" startvalue="1" endvalue="2" description="" />
+		<mission name="The Mermaid Marina" storageid="40824" startvalue="1" endvalue="2" description="" />
+		<mission name="The Blessed Stake" storageid="40825" startvalue="1" endvalue="12" description="" />
+	</quest>
+	<quest name="Hot Cuisine" startstorageid="42147" startstoragevalue="1">
+		<mission name="Hot Cuisine" storageid="42149" startvalue="1" endvalue="16" description="" />
+	</quest>
+	<quest name="In Service of Yalahar" startstorageid="41951" startstoragevalue="5">
+		<mission name="Mission 01: Something Rotten" storageid="41952" startvalue="1" endvalue="6" description="" />
+		<mission name="Mission 02: Watching the Watchmen" storageid="41953" startvalue="1" endvalue="8" description="" />
+		<mission name="Mission 03: Death to the Deathbringer" storageid="41954" startvalue="1" endvalue="6" description="" />
+		<mission name="Mission 04: Good to be Kingpin" storageid="41955" startvalue="1" endvalue="6" description="" />
+		<mission name="Mission 05: Food or Fight" storageid="41956" startvalue="1" endvalue="8" description="" />
+		<mission name="Mission 06: Frightening Fuel" storageid="41957" startvalue="1" endvalue="5" description="" />
+		<mission name="Mission 07: A Fishy Mission" storageid="41958" startvalue="1" endvalue="5" description="" />
+		<mission name="Mission 08: Dangerous Machinations" storageid="41959" startvalue="1" endvalue="4" description="" />
+		<mission name="Mission 09: Decision" storageid="41960" startvalue="1" endvalue="2" description="" />
+		<mission name="Mission 10: The Final Battle" storageid="41961" startvalue="1" endvalue="5" description="" />
+	</quest>
+	<quest name="Killing in the Name of..." startstorageid="100157" startstoragevalue="1">
+		<mission name="Paw and Fur - Hunting Elite" storageid="42170" startvalue="0" endvalue="1" description="" />
+		<mission name="Paw and Fur - Rank: Huntsman" storageid="42171" startvalue="0" endvalue="1" description="You have been promoted to the rank of a 'Huntsman' in the 'Paw and Fur - Hunting Elite'." />
+		<mission name="Paw and Fur - Rank: Ranger" storageid="42171" startvalue="2" endvalue="3" description="You have been promoted to the rank of a 'Ranger' in the 'Paw and Fur - Hunting Elite'." />
+		<mission name="Paw and Fur - Rank: Big Game Hunter" storageid="42171" startvalue="4" endvalue="5" description="You have been promoted to the rank of a 'Big Game Hunter' in the 'Paw and Fur - Hunting Elite'." />
+		<mission name="Paw and Fur - Rank: Trophy Hunter" storageid="42171" startvalue="5" endvalue="6" description="You have been promoted to the rank of a 'Trophy Hunter' in the 'Paw and Fur - Hunting Elite'." />
+		<mission name="Paw and Fur - Rank: Elite Hunter" storageid="42171" startvalue="7" endvalue="8" description="You have been promoted to the rank of a 'Elite Hunter' in the 'Paw and Fur - Hunting Elite'." />
+		<mission name="Paw and Fur: Crocodiles" storageid="65001" startvalue="0" endvalue="2" description="" />
+		<mission name="Paw and Fur: Badgers" storageid="65002" startvalue="0" endvalue="2" description="" />
+		<mission name="Paw and Fur: Tarantulas" storageid="65003" startvalue="0" endvalue="2" description="" />
+		<mission name="Paw and Fur: Carniphilas" storageid="65004" startvalue="0" endvalue="2" description="" />
+		<mission name="Paw and Fur: Stone Golems" storageid="65005" startvalue="0" endvalue="2" description="" />
+		<mission name="Paw and Fur: Mammoths" storageid="65006" startvalue="0" endvalue="2" description="" />
+		<mission name="Paw and Fur: Gnarlhounds" storageid="65007" startvalue="0" endvalue="2" description="" />
+		<mission name="Paw and Fur: Terramites" storageid="65008" startvalue="0" endvalue="2" description="" />
+		<mission name="Paw and Fur: Apes" storageid="65009" startvalue="0" endvalue="2" description="" />
+		<mission name="Paw and Fur: Thornback Tortoises" storageid="65010" startvalue="0" endvalue="2" description="" />
+		<mission name="Paw and Fur: Gargoyles" storageid="65011" startvalue="0" endvalue="2" description="" />
+		<mission name="Paw and Fur: Ice Golems" storageid="65012" startvalue="0" endvalue="2" description="" />
+		<mission name="Paw and Fur: Quara Scouts" storageid="65013" startvalue="0" endvalue="2" description="" />
+		<mission name="Paw and Fur: Mutated Rats" storageid="65014" startvalue="0" endvalue="2" description="" />
+		<mission name="Paw and Fur: Ancient Scarabs" storageid="65015" startvalue="0" endvalue="2" description="" />
+		<mission name="Paw and Fur: Wyverns" storageid="65016" startvalue="0" endvalue="2" description="" />
+		<mission name="Paw and Fur: Lancer Beetles" storageid="65017" startvalue="0" endvalue="2" description="" />
+		<mission name="Paw and Fur: Wailing Widows" storageid="65018" startvalue="0" endvalue="2" description="" />
+		<mission name="Paw and Fur: Killer Caimans" storageid="65019" startvalue="0" endvalue="2" description="" />
+		<mission name="Paw and Fur: Bonebeasts" storageid="65020" startvalue="0" endvalue="2" description="" />
+		<mission name="Paw and Fur: Crystal Spiders" storageid="65021" startvalue="0" endvalue="2" description="" />
+		<mission name="Paw and Fur: Mutated Tigers" storageid="65022" startvalue="0" endvalue="2" description="" />
+		<mission name="Paw and Fur: Underwater Quara" storageid="65023" startvalue="0" endvalue="2" description="" />
+		<mission name="Paw and Fur: Giant Spiders" storageid="65024" startvalue="0" endvalue="2" description="" />
+		<mission name="Paw and Fur: Werewolves" storageid="65025" startvalue="0" endvalue="2" description="" />
+		<mission name="Paw and Fur: Nightmares" storageid="65026" startvalue="0" endvalue="2" description="" />
+		<mission name="Paw and Fur: Hellspawns" storageid="65027" startvalue="0" endvalue="2" description="" />
+		<mission name="Paw and Fur: Lizards" storageid="65028" startvalue="0" endvalue="2" description="" />
+		<mission name="Paw and Fur: Stampors" storageid="65029" startvalue="0" endvalue="2" description="" />
+		<mission name="Paw and Fur: Brimstone Bugs" storageid="65030" startvalue="0" endvalue="2" description="" />
+		<mission name="Paw and Fur: Mutated Bats" storageid="65031" startvalue="0" endvalue="2" description="" />
+		<mission name="Paw and Fur: Hydras" storageid="65032" startvalue="0" endvalue="2" description="" />
+		<mission name="Paw and Fur: Serpent Spawns" storageid="65033" startvalue="0" endvalue="2" description="" />
+		<mission name="Paw and Fur: Medusae" storageid="65034" startvalue="0" endvalue="2" description="" />
+		<mission name="Paw and Fur: Behemoths" storageid="65035" startvalue="0" endvalue="2" description="" />
+		<mission name="Paw and Fur: Sea Serpents" storageid="65036" startvalue="0" endvalue="2" description="" />
+		<mission name="Paw and Fur: Hellhounds" storageid="65037" startvalue="0" endvalue="2" description="" />
+		<mission name="Paw and Fur: Ghastly Dragons" storageid="65038" startvalue="0" endvalue="2" description="" />
+		<mission name="Paw and Fur: Drakens" storageid="65039" startvalue="0" endvalue="2" description="" />
+		<mission name="Paw and Fur: Destroyers" storageid="65040" startvalue="0" endvalue="2" description="" />
+		<mission name="Paw and Fur: Undead Dragons" storageid="65041" startvalue="0" endvalue="2" description="" />
+		<mission name="Paw and Fur: Demons" storageid="65042" startvalue="0" endvalue="1" description="" />
+		<mission name="Paw and Fur: The Snapper" storageid="34100" startvalue="1" endvalue="3" description="" />
+		<mission name="Paw and Fur: Hide" storageid="34101" startvalue="1" endvalue="3" description="" />
+		<mission name="Paw and Fur: Deathbine" storageid="34102" startvalue="1" endvalue="3" description="" />
+		<mission name="Paw and Fur: The Bloodtusk" storageid="34103" startvalue="1" endvalue="3" description="" />
+		<mission name="Paw and Fur: Shardhead" storageid="34104" startvalue="1" endvalue="3" description="" />
+		<mission name="Paw and Fur: Esmerelda" storageid="34105" startvalue="1" endvalue="3" description="" />
+		<mission name="Paw and Fur: Fleshcrawler" storageid="34106" startvalue="1" endvalue="3" description="" />
+		<mission name="Paw and Fur: Ribstride" storageid="34107" startvalue="1" endvalue="3" description="" />
+		<mission name="Paw and Fur: Bloodweb" storageid="34108" startvalue="1" endvalue="3" description="" />
+		<mission name="Paw and Fur: Thul" storageid="34109" startvalue="1" endvalue="3" description="" />
+		<mission name="Paw and Fur: The Old Widow" storageid="34110" startvalue="1" endvalue="3" description="" />
+		<mission name="Paw and Fur: Hemming" storageid="34111" startvalue="1" endvalue="3" description="" />
+		<mission name="Paw and Fur: Tormentor" storageid="34112" startvalue="1" endvalue="3" description="" />
+		<mission name="Paw and Fur: Flameborn" storageid="34113" startvalue="1" endvalue="3" description="" />
+		<mission name="Paw and Fur: Fazzrah" storageid="34114" startvalue="1" endvalue="3" description="" />
+		<mission name="Paw and Fur: Tromphonyte" storageid="34115" startvalue="1" endvalue="3" description="" />
+		<mission name="Paw and Fur: Sulphur Scuttler" storageid="34116" startvalue="1" endvalue="3" description="" />
+		<mission name="Paw and Fur: Bruise Payne" storageid="34117" startvalue="1" endvalue="3" description="" />
+		<mission name="Paw and Fur: The Many" storageid="34118" startvalue="1" endvalue="3" description="" />
+		<mission name="Paw and Fur: The Noxious Spawn" storageid="34119" startvalue="1" endvalue="3" description="" />
+		<mission name="Paw and Fur: Gorgo" storageid="34120" startvalue="1" endvalue="3" description="" />
+		<mission name="Paw and Fur: Stonecracker" storageid="34121" startvalue="1" endvalue="3" description="" />
+		<mission name="Paw and Fur: Leviathan" storageid="34122" startvalue="1" endvalue="3" description="" />
+		<mission name="Paw and Fur: Kerberos" storageid="34123" startvalue="1" endvalue="3" description="" />
+		<mission name="Paw and Fur: Ethershreck" storageid="34124" startvalue="1" endvalue="3" description="" />
+		<mission name="Paw and Fur: Paiz the Pauperizer" storageid="34125" startvalue="1" endvalue="3" description="" />
+		<mission name="Paw and Fur: Bretzecutioner" storageid="34126" startvalue="1" endvalue="3" description="" />
+		<mission name="Paw and Fur: Zanakeph" storageid="34127" startvalue="1" endvalue="3" description="" />
+		<mission name="Paw and Fur: Tiquandas Revenge" storageid="42167" startvalue="1" endvalue="3" description="" />
+		<mission name="Paw and Fur: Demodras" storageid="42168" startvalue="1" endvalue="3" description="" />
+		<mission name="The Marid: Green Djinns" storageid="42172" startvalue="0" endvalue="3" description="" />
+		<mission name="The Efreet: Blue Djinns" storageid="42173" startvalue="0" endvalue="3" description="" />
+		<mission name="Meriana Rebels: Pirates" storageid="42174" startvalue="0" endvalue="3" description="" />
+		<mission name="Turmoil of War" storageid="42166" startvalue="0" endvalue="2" description="" />
+		<mission name="Lugri: Necromancers and Priestesses" storageid="42165" startvalue="0" endvalue="4" description="" />
+		<mission name="Edron City: Trolls" storageid="42175" startvalue="0" endvalue="1" description="" />
+		<mission name="Edron City: Goblins" storageid="42176" startvalue="0" endvalue="1" description="" />
+		<mission name="Edron City: Rotworms" storageid="42177" startvalue="0" endvalue="1" description="" />
+		<mission name="Edron City: Cyclops" storageid="42178" startvalue="0" endvalue="1" description="" />
+	</quest>
+	<quest name="Outfit and Addon Quests" startstorageid="50960" startstoragevalue="1">
+		<mission name="Assassin Addon: The Red Death" storageid="40761" startvalue="1" endvalue="2" description="" />
+		<mission name="Citizen Addon: Backpack" storageid="40778" startvalue="1" endvalue="2" description="" />
+		<mission name="Citizen Addon: Feather Hat" storageid="40776" startvalue="1" endvalue="2" description="" />
+		<mission name="Barbarian Outfit Quest" storageid="40764" startvalue="1" endvalue="17" description="" />
+		<mission name="Beggar Outfit: The Newest Fashion" storageid="40766" startvalue="1" endvalue="8" description="" />
+		<mission name="Druid Outfit Quest" storageid="40782" startvalue="1" endvalue="10" description="" />
+		<mission name="Hunter Outfit Quest" storageid="40793" startvalue="1" endvalue="5" description="" />
+		<mission name="Knight Addon: Helmet" storageid="40798" startvalue="1" endvalue="6" description="" />
+		<mission name="Mage &amp;amp; Summoner Outfit Quest (Wand)" storageid="40803" startvalue="1" endvalue="7" description="" />
+		<mission name="Mage &amp;amp; Summoner Outfit Quest (Fluid Belt)" storageid="40804" startvalue="1" endvalue="2" description="" />
+		<mission name="Female Mage and Male Summoner Addon: Headgear" storageid="40805" startvalue="1" endvalue="11" description="" />
+		<mission name="Norseman Outfit Quest" storageid="41306" startvalue="1" endvalue="3" description="" />
+		<mission name="Warrior Addon: Shoulder Spike" storageid="40850" startvalue="1" endvalue="7" description="" />
+		<mission name="Wizard Outfits Quest" storageid="40853" startvalue="1" endvalue="7" description="" />
+		<mission name="Pirate Outfit Quest (Sabre)" storageid="40817" startvalue="1" endvalue="5" description="" />
+		<mission name="Oriental Addon: Hipwear" storageid="40812" startvalue="1" endvalue="2" description="" />
+		<mission name="Oriental Addon: Headgear" storageid="40813" startvalue="1" endvalue="5" description="" />
+		<mission name="Shaman Addon: Staff" storageid="40820" startvalue="1" endvalue="2" description="" />
+		<mission name="Shaman Addon: Mask" storageid="40821" startvalue="1" endvalue="2" description="" />
+	</quest>
+	<quest name="Sam's Old Backpack" startstorageid="40602" startstoragevalue="1">
+		<mission name="Dwarven Armor Quest" storageid="40602" startvalue="1" endvalue="3" description="" />
+	</quest>
+	<quest name="Sea of Light" startstorageid="42616" startstoragevalue="1">
+		<mission name="Mission 1: The Plans" storageid="42617" startvalue="1" endvalue="4" description="" />
+		<mission name="Mission 2: The Collector" storageid="42618" startvalue="1" endvalue="3" description="" />
+		<mission name="Mission 3: The Mirror Crystal" storageid="42619" startvalue="1" endvalue="4" description="" />
+	</quest>
+	<quest name="Secret Service" startstorageid="41440" startstoragevalue="1">
+		<mission name="Mission 1: From Thais with Love" storageid="41441" startvalue="1" endvalue="3" description="" />
+		<mission name="Mission 1: For Your Eyes Only" storageid="41442" startvalue="1" endvalue="4" description="" />
+		<mission name="Mission 1: Borrowed Knowledge" storageid="41443" startvalue="1" endvalue="2" description="" />
+		<mission name="Mission 2: Operation Green Claw" storageid="41444" startvalue="1" endvalue="2" description="" />
+		<mission name="Mission 2: A File Between Friends" storageid="41445" startvalue="1" endvalue="2" description="" />
+		<mission name="Mission 2: Codename:Lumberjack" storageid="41446" startvalue="1" endvalue="2" description="" />
+		<mission name="Mission 3: Treachery in Port Hope" storageid="41447" startvalue="1" endvalue="3" description="" />
+		<mission name="Mission 3: What Men are Made of" storageid="41448" startvalue="1" endvalue="4" description="" />
+		<mission name="Mission 3: Rust in Peace" storageid="41449" startvalue="1" endvalue="3" description="" />
+		<mission name="Mission 4: Objective Hellgate" storageid="41450" startvalue="1" endvalue="2" description="" />
+		<mission name="Mission 4: Pawn Captures Knight" storageid="41451" startvalue="1" endvalue="3" description="" />
+		<mission name="Mission 4: Plot for A Plan" storageid="41452" startvalue="1" endvalue="2" description="" />
+		<mission name="Mission 5: Coldfinger" storageid="41453" startvalue="1" endvalue="3" description="" />
+		<mission name="Mission 5: A Cryptic Mission" storageid="41454" startvalue="1" endvalue="2" description="" />
+		<mission name="Mission 5: No Admittance" storageid="41455" startvalue="1" endvalue="2" description="" />
+		<mission name="Mission 6: The Weakest Spot" storageid="41456" startvalue="1" endvalue="3" description="" />
+		<mission name="Mission 6: A Little Bribe Won't Hurt" storageid="41457" startvalue="1" endvalue="3" description="" />
+		<mission name="Mission 6: News From the Past" storageid="41458" startvalue="1" endvalue="2" description="" />
+		<mission name="Mission 7: Licence to Kill" storageid="41459" startvalue="1" endvalue="2" description="" />
+	</quest>
+	<quest name="The Ancient Tombs" startstorageid="40401" startstoragevalue="1">
+		<mission name="Omruc's Treasure" storageid="40411" startvalue="1" endvalue="2" description="" />
+		<mission name="Thalas' Treasure" storageid="40412" startvalue="1" endvalue="2" description="" />
+		<mission name="Diphtrah's Treasure" storageid="40413" startvalue="1" endvalue="3" description="" />
+		<mission name="Mahrdis' Treasure" storageid="40414" startvalue="1" endvalue="2" description="" />
+		<mission name="Vashresamun's Treasure" storageid="40415" startvalue="1" endvalue="3" description="" />
+		<mission name="Morguthis' Treasure" storageid="40416" startvalue="1" endvalue="2" description="" />
+		<mission name="Rahemos' Treasure" storageid="40417" startvalue="1" endvalue="2" description="" />
+	</quest>
+	<quest name="The Ape City" startstorageid="40612" startstoragevalue="1">
+		<mission name="Hairycles' Missions" storageid="40613" startvalue="1" endvalue="18" description="" />
+	</quest>
+	<quest name="The Beginning" startstorageid="41672" startstoragevalue="1">
+		<mission name="The Cockroach Plague" storageid="41672" startvalue="1" endvalue="11" description="" />
+		<mission name="Collecting Wood" storageid="41674" startvalue="1" endvalue="8" description="" />
+		<mission name="A Hungry Tailor" storageid="41677" startvalue="1" endvalue="8" description="" />
+	</quest>
+	<quest name="The Djinn War - Efreet Faction" startstorageid="40441" startstoragevalue="1">
+		<mission name="Efreet Mission 1: The Supply Thief" storageid="40442" startvalue="1" endvalue="3" description="" />
+		<mission name="Efreet Mission 2: The Tear of Daraman" storageid="40443" startvalue="1" endvalue="3" description="" />
+		<mission name="Efreet Mission 3: The Sleeping Lamp" storageid="40444" startvalue="1" endvalue="3" description="" />
+	</quest>
+	<quest name="The Djinn War - Marid Faction" startstorageid="40434" startstoragevalue="1">
+		<mission name="Marid Mission 1: The Dwarven Kitchen" storageid="40435" startvalue="1" endvalue="2" description="" />
+		<mission name="Marid Mission 2: The Spyreport" storageid="40436" startvalue="1" endvalue="2" description="" />
+		<mission name="Rata'Mari and the Cheese" storageid="40437" startvalue="1" endvalue="2" description="" />
+		<mission name="Marid Mission 3: The Sleeping Lamp" storageid="40438" startvalue="1" endvalue="3" description="" />
+	</quest>
+	<quest name="The Hidden City of Beregar" startstorageid="42003" startstoragevalue="1">
+		<mission name="Going Down" storageid="42006" startvalue="1" endvalue="2" description="" />
+		<mission name="Justice for All" storageid="42007" startvalue="1" endvalue="6" description="" />
+		<mission name="Pythius the Rotten" storageid="42023" startvalue="1" endvalue="1" description="" />
+		<mission name="Sweet as Chocolate Cake" storageid="42009" startvalue="1" endvalue="3" description="" />
+		<mission name="The Good Guard" storageid="42011" startvalue="1" endvalue="2" description="" />
+	</quest>
+	<quest name="The Ice Islands Quest" startstorageid="41276" startstoragevalue="1">
+		<mission name="Befriending the Musher" storageid="41277" startvalue="1" endvalue="3" description="" />
+		<mission name="Nibelor 1: Breaking the Ice" storageid="41278" startvalue="1" endvalue="5" description="" />
+		<mission name="Nibelor 2: Ecological Terrorism" storageid="41279" startvalue="1" endvalue="3" description="" />
+		<mission name="Nibelor 3: Artful Sabotage" storageid="41280" startvalue="1" endvalue="2" description="" />
+		<mission name="Nibelor 4: Berserk Brewery" storageid="41281" startvalue="1" endvalue="6" description="" />
+		<mission name="Nibelor 5: Cure the Dogs" storageid="41282" startvalue="1" endvalue="8" description="" />
+		<mission name="The Secret of Helheim" storageid="41283" startvalue="1" endvalue="3" description="" />
+		<mission name="The Contact" storageid="41284" startvalue="1" endvalue="4" description="" />
+		<mission name="Formorgar Mines 1: The Mission" storageid="41285" startvalue="1" endvalue="2" description="" />
+		<mission name="Formorgar Mines 2: Ghostwhisperer" storageid="41286" startvalue="1" endvalue="2" description="" />
+		<mission name="Formorgar Mines 3: The Secret" storageid="41287" startvalue="1" endvalue="2" description="" />
+		<mission name="Formorgar Mines 4: Retaliation" storageid="41288" startvalue="1" endvalue="6" description="" />
+		<mission name="Barbarian Test 1: Barbarian Booze" storageid="41175" startvalue="1" endvalue="3" description="" />
+		<mission name="Barbarian Test 2: The Bear Hugging" storageid="41176" startvalue="1" endvalue="2" description="" />
+		<mission name="Barbarian Test 3: The Mammoth Pushing" storageid="41177" startvalue="1" endvalue="2" description="" />
+		<mission name="The Honorary Barbarian" storageid="41174" startvalue="8" endvalue="8" description="" />
+	</quest>
+	<quest name="The Inquisition" startstorageid="41691" startstoragevalue="2">
+		<mission name="Mission 1: Interrogation" storageid="41692" startvalue="1" endvalue="7" description="" />
+		<mission name="Mission 2: Eclipse" storageid="41693" startvalue="1" endvalue="3" description="" />
+		<mission name="Mission 3: Vampire Hunt" storageid="41694" startvalue="1" endvalue="6" description="" />
+		<mission name="Mission 4: The Haunted Ruin" storageid="41695" startvalue="1" endvalue="3" description="" />
+		<mission name="Mission 5: Essential Gathering" storageid="41696" startvalue="1" endvalue="3" description="" />
+		<mission name="Mission 6: The Demon Ungreez" storageid="41697" startvalue="1" endvalue="3" description="" />
+		<mission name="Mission 7: The Shadow Nexus" storageid="41698" startvalue="1" endvalue="5" description="" />
+	</quest>
+	<quest name="The Postman Missions" startstorageid="10112" startstoragevalue="1">
+		<mission name="Mission 01 - Check Postal Routes" storageid="10112" startvalue="1" endvalue="6" description="" />
+		<mission name="Mission 02 - Fix Mailbox" storageid="10113" startvalue="1" endvalue="3" description="" />
+		<mission name="Mission 03 - Bill Delivery" storageid="10114" startvalue="1" endvalue="3" description="" />
+		<mission name="Mission 04 - Aggressive Dogs" storageid="10115" startvalue="1" endvalue="2" description="" />
+		<mission name="Mission 05 - Present Delivery" storageid="10116" startvalue="1" endvalue="4" description="" />
+		<mission name="Mission 06 - New Uniforms" storageid="10117" startvalue="1" endvalue="13" description="" />
+		<mission name="Mission 07 - Measurements" storageid="10118" startvalue="1" endvalue="9" description="" />
+		<mission name="Mission 08 - Missing Courier" storageid="10119" startvalue="1" endvalue="3" description="" />
+		<mission name="Mission 09 - Dear Santa" storageid="10120" startvalue="1" endvalue="4" description="" />
+		<mission name="Mission 10 - Mintwallin" storageid="10121" startvalue="1" endvalue="3" description="" />
+		<mission name="Postman Rank" storageid="10122" startvalue="1" endvalue="5" description="" />
+	</quest>
+	<quest name="The Shattered Isles" startstorageid="40827" startstoragevalue="1">
+		<mission name="A Djinn in Love" storageid="40832" startvalue="1" endvalue="5" description="" />
+		<mission name="A Poem for the Mermaid" storageid="40831" startvalue="1" endvalue="3" description="" />
+		<mission name="Access to Goroma" storageid="40834" startvalue="1" endvalue="1" description="After helping Jack Fate to collect the 30 woodpieces, Jack Fate in Liberty Bay will bring you to Goroma." />
+		<mission name="Access to Laguna Island" storageid="40833" startvalue="1" endvalue="1" description="After arranging a date for Marina and Ocelus, you are allowed to use Marina's sea turtles. They will bring you to the idyllic Laguna Islands." />
+		<mission name="Access to Meriana" storageid="40830" startvalue="1" endvalue="1" description="After earning the trust of the governor's daughter Eleonore, Captain Waverider in Liberty Bay will bring you to Meriana if you tell him the secret codeword 'peg leg'." />
+		<mission name="Access to Nargor" storageid="40843" startvalue="1" endvalue="1" description="After convincing the people in Sabrehaven that you are a trustworthy hero, Sebastian will sail you to Nargor." />
+		<mission name="Ray's Mission 1: Fafnar's Fire" storageid="40839" startvalue="1" endvalue="3" description="" />
+		<mission name="Ray's Mission 2: Sabotage" storageid="40840" startvalue="1" endvalue="3" description="" />
+		<mission name="Ray's Mission 3: Spy Mission" storageid="40841" startvalue="1" endvalue="2" description="" />
+		<mission name="Ray's Mission 4: Proof of Death" storageid="40842" startvalue="1" endvalue="5" description="" />
+		<mission name="Reputation in Sabrehaven: Suspicious" storageid="40838" startvalue="2" endvalue="13" description="" />
+		<mission name="Reputation in Sabrehaven: Friendly" storageid="40838" startvalue="14" endvalue="17" description="" />
+		<mission name="Reputation in Sabrehaven: Cordial" storageid="40838" startvalue="18" endvalue="19" description="You have finished eight missions. People in Sabrehaven seem to trust you, but there is still one last mission left." />
+		<mission name="Reputation in Sabrehaven: Loyal" storageid="40838" startvalue="20" endvalue="22" description="" />
+		<mission name="The Counterspell" storageid="40837" startvalue="1" endvalue="4" description="" />
+		<mission name="The Errand" storageid="40829" startvalue="1" endvalue="2" description="" />
+		<mission name="The Governor's Daughter" storageid="40828" startvalue="1" endvalue="3" description="" />
+	</quest>
+	<quest name="The Thieves Guild" startstorageid="41710" startstoragevalue="1">
+		<mission name="Mission 1: Ivory Poaching" storageid="41711" startvalue="1" endvalue="2" description="" />
+		<mission name="Mission 2: Burglary" storageid="41712" startvalue="1" endvalue="3" description="" />
+		<mission name="Mission 3: Invitation" storageid="41713" startvalue="1" endvalue="3" description="" />
+		<mission name="Mission 4: Bridge Robbery" storageid="41714" startvalue="1" endvalue="8" description="" />
+		<mission name="Mission 5: Enforcing Debts" storageid="41715" startvalue="1" endvalue="2" description="" />
+		<mission name="Mission 6: Fishnapping" storageid="41716" startvalue="1" endvalue="4" description="" />
+		<mission name="Mission 7: Blackmail" storageid="41717" startvalue="1" endvalue="2" description="" />
+		<mission name="Mission 8: Message" storageid="41718" startvalue="1" endvalue="3" description="" />
+	</quest>
+	<quest name="The Travelling Trader Quest" startstorageid="41480" startstoragevalue="1">
+		<mission name="Mission 1: Trophy" storageid="41480" startvalue="1" endvalue="2" description="" />
+		<mission name="Mission 2: Delivery" storageid="41481" startvalue="1" endvalue="5" description="" />
+		<mission name="Mission 3: Cheese" storageid="41482" startvalue="1" endvalue="3" description="" />
+		<mission name="Mission 4: Vase" storageid="41483" startvalue="1" endvalue="3" description="" />
+		<mission name="Mission 5: Make a deal" storageid="41484" startvalue="1" endvalue="3" description="" />
+		<mission name="Mission 6: Goldfish" storageid="41485" startvalue="1" endvalue="2" description="" />
+		<mission name="Mission 7: Declare" storageid="41486" startvalue="1" endvalue="1" description="" />
+	</quest>
+	<quest name="The Explorer Society" startstorageid="40629" startstoragevalue="1">
+		<mission name="Joining the Explorers" storageid="40631" startvalue="1" endvalue="5" description="" />
+		<mission name="The Ice Delivery" storageid="40632" startvalue="6" endvalue="8" description="" />
+		<mission name="The Butterfly Hunt" storageid="40633" startvalue="9" endvalue="17" description="" />
+		<mission name="The Plant Collection" storageid="40634" startvalue="18" endvalue="26" description="" />
+		<mission name="The Lizard Urn" storageid="40635" startvalue="27" endvalue="29" description="" />
+		<mission name="The Bonelord Secret" storageid="40636" startvalue="30" endvalue="32" description="" />
+		<mission name="The Orc Powder" storageid="40637" startvalue="33" endvalue="35" description="" />
+		<mission name="The Elven Poetry" storageid="40656" startvalue="36" endvalue="38" description="" />
+		<mission name="The Memory Stone" storageid="40639" startvalue="39" endvalue="41" description="" />
+		<mission name="The Rune Writings" storageid="40640" startvalue="42" endvalue="44" description="" />
+		<mission name="The Ectoplasm" storageid="40641" startvalue="45" endvalue="47" description="" />
+		<mission name="The Spectral Dress" storageid="40642" startvalue="48" endvalue="50" description="" />
+		<mission name="The Spectral Stone" storageid="40643" startvalue="51" endvalue="55" description="" />
+		<mission name="The Astral Portals" storageid="40644" startvalue="56" endvalue="56" description="" />
+		<mission name="The Island of Dragons" storageid="40645" startvalue="57" endvalue="59" description="" />
+		<mission name="The Ice Music" storageid="40646" startvalue="60" endvalue="62" description="" />
+		<mission name="The Undersea Kingdom" storageid="40638" startvalue="1" endvalue="3" description="" />
+	</quest>
+	<quest name="The Ultimate Challenges" startstorageid="41153" startstoragevalue="1">
+		<mission name="Barbarian Arena - Greenhorn Mode" storageid="41153" startvalue="1" endvalue="2" description="" />
+		<mission name="Barbarian Arena - Scrapper Mode" storageid="41154" startvalue="1" endvalue="2" description="" />
+		<mission name="Barbarian Arena - Warlord Mode" storageid="41155" startvalue="1" endvalue="2" description="" />
+	</quest>
+	<quest name="The White Raven Monastery" startstorageid="10134" startstoragevalue="1">
+		<mission name="Access to the Isle of Kings" storageid="10135" startvalue="1" endvalue="2" description="" />
+		<mission name="The Investigation" storageid="10136" startvalue="1" endvalue="2" description="" />
+	</quest>
+	<quest name="Tibia Tales" startstorageid="41472" startstoragevalue="1">
+		<mission name="To Appease the Mighty" storageid="41476" startvalue="0" endvalue="4" description="" />
+		<mission name="Arito's Task" storageid="41475" startvalue="1" endvalue="3" description="" />
+		<mission name="Lion's Rock" storageid="44801" startvalue="1" endvalue="11" description="" />
+		<mission name="Against the Spider Cult" storageid="41474" startvalue="1" endvalue="6" description="" />
+		<mission name="An Interest In Botany" storageid="42964" startvalue="1" endvalue="4" description="" />
+		<mission name="Graves Sanctified - In Progress" storageid="41401" startvalue="1" endvalue="15" description="" />
+		<mission name="Into the Bone Pit" storageid="41477" startvalue="1" endvalue="3" description="" />
+		<mission name="Rest in Hallowed Ground" storageid="41400" startvalue="1" endvalue="5" description="" />
+		<mission name="The Exterminator" storageid="41478" startvalue="1" endvalue="3" description="" />
+		<mission name="The Ultimate Booze" storageid="41473" startvalue="1" endvalue="3" description="" />
+		<mission name="Jack to the Future" storageid="43300" startvalue="1" endvalue="11" description="" />
+		<mission name="The Cursed Crystal" storageid="44813" startvalue="0" endvalue="4" description="" />
+		<mission name="Hidden Threats" storageid="45971" startvalue="1" endvalue="5" description="" />
+		<mission name="Fish for a Serpent" storageid="41690" startvalue="1" endvalue="5" description="" />
+		<mission name="The hunt for the Sea Serpent" storageid="41685" startvalue="1" endvalue="2" description="" />
+	</quest>
+	<quest name="Unnatural Selection" startstorageid="42781" startstoragevalue="1">
+		<mission name="Mission 1: Skulled" storageid="42782" startvalue="1" endvalue="3" description="" />
+		<mission name="Mission 2: All Around the World" storageid="42783" startvalue="1" endvalue="13" description="" />
+		<mission name="Mission 3: Dance Dance Evolution" storageid="42784" startvalue="1" endvalue="3" description="" />
+		<mission name="Mission 4: Bits and Pieces" storageid="42785" startvalue="1" endvalue="2" description="" />
+		<mission name="Mission 5: Ray of Light" storageid="42786" startvalue="1" endvalue="3" description="" />
+		<mission name="Mission 6: Firewater Burn" storageid="42787" startvalue="1" endvalue="3" description="" />
+	</quest>
+	<quest name="What a foolish Quest" startstorageid="41500" startstoragevalue="1">
+		<mission name="What a foolish Quest - Tasks of a Fool" storageid="41501" startvalue="1" endvalue="2" description="" />
+		<mission name="What a foolish Quest - That stinks!" storageid="41502" startvalue="1" endvalue="2" description="" />
+		<mission name="What a foolish Quest - A Piece of Cake" storageid="41503" startvalue="1" endvalue="2" description="" />
+		<mission name="What a foolish Quest - Fool Spirits" storageid="41504" startvalue="1" endvalue="3" description="" />
+		<mission name="What a foolish Quest - Watch out for the foolish" storageid="41505" startvalue="1" endvalue="3" description="" />
+		<mission name="What a foolish Quest - The queen of farts" storageid="41506" startvalue="1" endvalue="5" description="" />
+		<mission name="What a foolish Quest - For your mice only" storageid="41507" startvalue="1" endvalue="2" description="" />
+		<mission name="What a foolish Quest - Smoking is a foolish thing" storageid="41508" startvalue="1" endvalue="5" description="" />
+		<mission name="What a foolish Quest - A fool's bargain" storageid="41509" startvalue="1" endvalue="5" description="" />
+		<mission name="What a foolish Quest - A sweet surprise" storageid="41510" startvalue="1" endvalue="2" description="" />
+		<mission name="What a foolish Quest - The final foolishness" storageid="41511" startvalue="1" endvalue="4" description="" />
+		<mission name="What a foolish Quest - To become a complete fool" storageid="41516" startvalue="4" endvalue="4" description="" />
+	</quest>
+	<quest name="Wrath of the Emperor" startstorageid="43000" startstoragevalue="1">
+		<mission name="Mission 01: Catering the Lions Den" storageid="43001" startvalue="1" endvalue="3" description="" />
+		<mission name="Mission 02: First Contact" storageid="43002" startvalue="1" endvalue="3" description="" />
+		<mission name="Mission 03: The Keeper" storageid="43003" startvalue="1" endvalue="3" description="" />
+		<mission name="Mission 04: Sacrament of the Snake" storageid="43004" startvalue="1" endvalue="3" description="" />
+		<mission name="Mission 05: New in Town" storageid="43005" startvalue="1" endvalue="3" description="" />
+		<mission name="Mission 06: The Office Job" storageid="43006" startvalue="0" endvalue="5" description="" />
+		<mission name="Mission 07: A Noble Cause" storageid="43007" startvalue="0" endvalue="6" description="" />
+		<mission name="Mission 08: Uninvited Guests" storageid="43008" startvalue="1" endvalue="2" description="" />
+		<mission name="Mission 09: The Sleeping Dragon" storageid="43009" startvalue="1" endvalue="2" description="" />
+		<mission name="Mission 10: A Message of Freedom" storageid="43010" startvalue="1" endvalue="6" description="" />
+		<mission name="Mission 11: Payback Time" storageid="43011" startvalue="1" endvalue="2" description="" />
+		<mission name="Mission 12: Just Rewards" storageid="43012" startvalue="0" endvalue="1" description="" />
+	</quest>
+	<quest name="Oramond" startstorageid="44579" startstoragevalue="1">
+		<mission name="To Take Roots" storageid="44581" startvalue="1" endvalue="3000" description="Five Juicy roots from the outskirts of Rathleton may already help feed the poor. Try to find a city official to deliver them to or go to the Rathleton poor house." />
+	</quest>
+	<quest name="Forgotten Knowledge" startstorageid="45500" startstoragevalue="1">
+		<mission name="Circle of the Black Sphinx" storageid="45489" startvalue="0" endvalue="1522018605" description="" />
+		<mission name="Bane of the Cosmic Force" storageid="45490" startvalue="0" endvalue="1522018605" description="" />
+		<mission name="The Desecrated Glade" storageid="45491" startvalue="0" endvalue="1522018605" description="" />
+		<mission name="The Unwary Mage" storageid="45492" startvalue="0" endvalue="1522018605" description="" />
+		<mission name="Dragon in Distress" storageid="45493" startvalue="0" endvalue="1522018605" description="" />
+		<mission name="Time is a Window" storageid="45494" startvalue="0" endvalue="1522018605" description="" />
+		<mission name="Final Fight" storageid="45495" startvalue="0" endvalue="1522018605" description="" />
+	</quest>
+	<quest name="The First Dragon" startstorageid="45453" startstoragevalue="1">
+		<mission name="Power" storageid="45454" startvalue="0" endvalue="200" description="" />
+		<mission name="Treasure" storageid="45455" startvalue="0" endvalue="20" description="Treasure is the favorite of the dragon lords. Find and take Kalyassa's treasures spread across the world." />
+		<mission name="Knowledge" storageid="45457" startvalue="0" endvalue="1" description="You learned that frost dragon's incitement is the thirst for knowledge, perhaps if you bring some to Gelidrazah's you'll meet him." />
+		<mission name="Life" storageid="45456" startvalue="0" endvalue="3" description="Undead dragons aspires for life. No better way to see life as it grows around the world, is there?" />
+	</quest>
+	<quest name="Cults of Tibia" startstorageid="45651" startstoragevalue="1">
+		<mission name="The Strengthtening of the Minotaurs" storageid="45653" startvalue="0" endvalue="50" description="" />
+		<mission name="The Strengthtening of the Minotaurs" storageid="45654" startvalue="1" endvalue="5" description="" />
+		<mission name="Patron of Arts" storageid="45657" startvalue="1" endvalue="15" description="" />
+		<mission name="Barkless" storageid="45666" startvalue="1" endvalue="7" description="" />
+		<mission name="Misguided" storageid="45690" startvalue="1" endvalue="5" description="" />
+		<mission name="The Orc Idol" storageid="45679" startvalue="1" endvalue="3" description="" />
+		<mission name="The Secret of the Sandy Cave" storageid="45682" startvalue="1" endvalue="10" description="" />
+		<mission name="Zathroth Remmants" storageid="45685" startvalue="1" endvalue="3" description="" />
+	</quest>
+	<quest name="Dangerous Depths" startstorageid="45851" startstoragevalue="1">
+		<mission name="Dwarves: Home Improvement" storageid="45853" startvalue="1" endvalue="2" description="" />
+		<mission name="Dwarves: Subterranean Life" storageid="45854" startvalue="1" endvalue="2" description="" />
+		<mission name="Gnomes: Gnomal Warming Measurements" storageid="45877" startvalue="1" endvalue="2" description="" />
+		<mission name="Gnomes: Ordnance" storageid="45876" startvalue="1" endvalue="3" description="" />
+		<mission name="Gnomes: Uncharted Territory" storageid="45878" startvalue="1" endvalue="2" description="" />
+		<mission name="Scouts: Explosive Growth" storageid="45862" startvalue="1" endvalue="2" description="" />
+		<mission name="Scouts: Pesticide" storageid="45861" startvalue="1" endvalue="2" description="" />
+	</quest>
+	<quest name="Adventurers Guild" startstorageid="52148" startstoragevalue="1">
+		<mission name="The Great Dragon Hunt" storageid="45180" startvalue="0" endvalue="2" description="" />
+		<mission name="The Lost Brother" storageid="45183" startvalue="1" endvalue="3" description="" />
+	</quest>
+	<quest name="Dawnport" startstorageid="44752" startstoragevalue="1">
+		<mission name="In the Adventures Outpost" storageid="44753" startvalue="1" endvalue="2" description="You have reached the Outpost, where young heroes are trained in combat and hunting. When you have reached level 8 at least, you can leave for the Mainland. Talk to Inigo if you have questions." />
+		<mission name="The Lost Amulet" storageid="44754" startvalue="1" endvalue="3" description="" />
+		<mission name="The Stolen Log Book" storageid="44755" startvalue="1" endvalue="2" description="" />
+		<mission name="The Rare Herb" storageid="44756" startvalue="1" endvalue="3" description="" />
+		<mission name="The Dorm Key" storageid="44757" startvalue="1" endvalue="5" description="" />
+		<mission name="Task: A Toll on Trolls" storageid="44762" startvalue="0" endvalue="20" description="" />
+		<mission name="Task: The Goblin Slayer" storageid="44764" startvalue="0" endvalue="20" description="" />
+		<mission name="Task: Plus Minos a Few" storageid="44766" startvalue="0" endvalue="20" description="" />
+	</quest>
+	<quest name="The Rookie Guard" startstorageid="43356" startstoragevalue="1">
+		<mission name="Mission 01: A Taste of Things to Come" storageid="43357" startvalue="1" endvalue="1" description="" />
+		<mission name="Mission 02: Defence!" storageid="43358" startvalue="1" endvalue="5" description="" />
+		<mission name="Mission 03: A Rational Request" storageid="43371" startvalue="0" endvalue="5" description="" />
+		<mission name="Mission 04: Home-Brewed" storageid="43360" startvalue="1" endvalue="6" description="" />
+		<mission name="Mission 05: Web of Terror" storageid="43361" startvalue="1" endvalue="6" description="" />
+		<mission name="Mission 06: Run Like a Wolf" storageid="43362" startvalue="1" endvalue="7" description="" />
+		<mission name="Mission 07: Attack!" storageid="43363" startvalue="1" endvalue="2" description="" />
+		<mission name="Mission 08: Less Risk - More Fun" storageid="43364" startvalue="1" endvalue="2" description="" />
+		<mission name="Mission 09: Rock 'n Troll" storageid="43365" startvalue="1" endvalue="10" description="" />
+		<mission name="Mission 10: Tomb Raiding" storageid="43366" startvalue="1" endvalue="3" description="" />
+		<mission name="Mission 11: Sweet Poison" storageid="43367" startvalue="1" endvalue="5" description="" />
+		<mission name="Mission 12: Into The Fortress" storageid="43368" startvalue="1" endvalue="15" description="" />
+	</quest>
+	<quest name="The New Frontier" startstorageid="42701" startstoragevalue="1">
+		<mission name="Mission 01: New Land" storageid="42703" startvalue="1" endvalue="3" description="" />
+		<mission name="Mission 02: From Kazordoon With Love" storageid="42704" startvalue="1" endvalue="4" description="" />
+		<mission name="Mission 03: Strangers in the Night" storageid="42708" startvalue="1" endvalue="3" description="" />
+		<mission name="Mission 04: The Mine Is Mine" storageid="42709" startvalue="1" endvalue="2" description="" />
+		<mission name="Mission 05: Getting Things Busy" storageid="42710" startvalue="1" endvalue="2" description="" />
+		<mission name="Mission 5: Support of Kazordoon's Worm Tamer" storageid="42716" startvalue="1" endvalue="2" description="" />
+		<mission name="Mission 5: Support of the Edron Academy" storageid="42714" startvalue="1" endvalue="2" description="" />
+		<mission name="Mission 5: Support of the Explorer Society" storageid="42713" startvalue="1" endvalue="2" description="" />
+		<mission name="Mission 5: Support of the Inventor Telas" storageid="42715" startvalue="1" endvalue="2" description="" />
+		<mission name="Mission 5: Support of the Thaian King" storageid="42711" startvalue="1" endvalue="2" description="" />
+		<mission name="Mission 5: Support of the Venorean Traders" storageid="42712" startvalue="1" endvalue="2" description="" />
+		<mission name="Mission 06: Days Of Doom" storageid="42717" startvalue="1" endvalue="5" description="" />
+		<mission name="Mission 07: Messengers Of Peace" storageid="42718" startvalue="1" endvalue="2" description="" />
+		<mission name="Mission 08: An Offer You Can't Refuse" storageid="42720" startvalue="1" endvalue="2" description="" />
+		<mission name="Mission 09: Mortal Combat" storageid="42721" startvalue="1" endvalue="3" description="" />
+		<mission name="Mission 10: New Horizons" storageid="42724" startvalue="1" endvalue="2" description="" />
+		<mission name="Tome of Knowledge Counter" storageid="42729" startvalue="1" endvalue="12" description="" />
+	</quest>
+	<quest name="Spirithunters Quest" startstorageid="43317" startstoragevalue="1">
+		<mission name="Method" storageid="43317" startvalue="1" endvalue="2" description="" />
+		<mission name="First Mission" storageid="43317" startvalue="2" endvalue="4" description="" />
+		<mission name="Second Mission" storageid="43317" startvalue="4" endvalue="6" description="" />
+	</quest>
+	<quest name="Threatened Dreams" startstorageid="45751" startstoragevalue="1">
+		<mission name="Troubled Animals" storageid="45752" startvalue="1" endvalue="16" description="" />
+		<mission name="Nightmare Intruders" storageid="45761" startvalue="1" endvalue="8" description="" />
+		<mission name="An Unlikely Couple" storageid="45792" startvalue="1" endvalue="4" description="" />
+	</quest>
+	<quest name="Blood Brothers" startstorageid="41901" startstoragevalue="1">
+		<mission name="Mission 01: Gaining Trust" storageid="41902" startvalue="1" endvalue="4" description="" />
+		<mission name="Mission 02: Bad Eggs" storageid="41904" startvalue="1" endvalue="2" description="" />
+		<mission name="Mission 03: His True Face" storageid="41910" startvalue="1" endvalue="3" description="" />
+		<mission name="Mission 04: The Dark Lands" storageid="41911" startvalue="1" endvalue="1" description="" />
+	</quest>
+	<quest name="Grave Danger" startstorageid="46851" startstoragevalue="1">
+		<mission name="* Grave Danger - The Lich Knights" storageid="46851" startvalue="1" endvalue="2" description="" />
+		<mission name="01 The grave in Edron" storageid="46860" startvalue="1" endvalue="2" description="" />
+		<mission name="02 The grave in the dark cathedral" storageid="46861" startvalue="1" endvalue="2" description="" />
+		<mission name="03 The grave in Ghostlands" storageid="46862" startvalue="1" endvalue="2" description="" />
+		<mission name="04 The grave in Cormaya" storageid="46863" startvalue="1" endvalue="2" description="" />
+		<mission name="05 The grave in the Femor Hills" storageid="46864" startvalue="1" endvalue="2" description="" />
+		<mission name="06 The grave on an isle NE of Ankrahmun" storageid="46865" startvalue="1" endvalue="2" description="" />
+		<mission name="07 The grave in Kilmaresh" storageid="46866" startvalue="1" endvalue="2" description="" />
+		<mission name="08 The grave in Vengoth" storageid="46867" startvalue="1" endvalue="2" description="" />
+		<mission name="09 The grave in Darashia" storageid="46868" startvalue="1" endvalue="2" description="" />
+		<mission name="10 The grave in the old Thais temple" storageid="46869" startvalue="1" endvalue="2" description="" />
+		<mission name="11 The grave at the orclands entrance" storageid="46870" startvalue="1" endvalue="2" description="" />
+		<mission name="12 The grave on the southern ice islands" storageid="46871" startvalue="1" endvalue="2" description="" />
+		<mission name="The Order of the Cobra" storageid="46853" startvalue="1" endvalue="2" description="" />
+	</quest>
+	<quest name="The Outlaw Camp" startstorageid="40079" startstoragevalue="1">
+		<mission name="Outlaw Treasure" storageid="40079" startvalue="1" endvalue="1" description="You made your way through the Outlaw Camp and found the hidden treasure of the bandits." />
+	</quest>
+	<quest name="The Secret Library" startstorageid="46001" startstoragevalue="1">
+		<mission name="High and Dry" storageid="46082" startvalue="1" endvalue="4" description="" />
+		<mission name="Liquid Death" storageid="46048" startvalue="1" endvalue="8" description="" />
+		<mission name="Asuri - The Lament" storageid="46002" startvalue="1" endvalue="7" description="" />
+		<mission name="The Order of the Falcon" storageid="46017" startvalue="1" endvalue="3" description="" />
+		<mission name="The Path of Defiances" storageid="46031" startvalue="1" endvalue="9" description="" />
+		<mission name="Bursting at the Seams" storageid="46061" startvalue="1" endvalue="8" description="" />
+	</quest>
+	<quest name="The Dream Courts" startstorageid="46301" startstoragevalue="1">
+		<mission name="The Dream Courts" storageid="46305" startvalue="1" endvalue="3" description="" />
+		<mission name="Unsafe Release" storageid="46315" startvalue="1" endvalue="3" description="" />
+		<mission name="Haunted House" storageid="46318" startvalue="1" endvalue="6" description="" />
+		<mission name="The Seven Keys" storageid="46333" startvalue="1" endvalue="2" description="" />
+	</quest>
+</quests>

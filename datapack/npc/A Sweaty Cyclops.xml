@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <npc name="A Sweaty Cyclops" script="A Sweaty Cyclops.lua" walkinterval="2000" floorchange="0">
 	<health now="100" max="100" />
-	<look type="22" />
+	<look type="22" head="0" body="0" legs="0" feet="0" />
+	<spawn x="32697" y="31674" z="3" />
+	<parameters>
+		<parameter key="message_greet" value="Hum Humm! Welcume lil' |PLAYERNAME|." />
+		<parameter key="message_farewell" value="Hum Humm." />
+	</parameters>
 </npc>

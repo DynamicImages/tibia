@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <npc name="Clyde" script="Clyde.lua" walkinterval="2000" floorchange="0">
 	<health now="100" max="100" />
 	<look type="128" head="116" body="59" legs="47" feet="114" addons="0" />
@@ -11,5 +11,5 @@
     		<parameter key="message_greet" value="Greetings, dear customer. Have a {drink} and some {food}." />
 		<parameter key="message_farewell" value="Good bye, visit us again." />
 		<parameter key="message_walkaway" value="Good bye." />
-	</parameters>
+	<parameter key="shop_sellable" value="Bread,2689,4;Cookie,2687,2;Ham,2671,8;Meat,2666,5;Mug,2012,1;Tomato,2685,3;Cheese,3607,6" /></parameters>
 </npc>

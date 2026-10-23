@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <npc name="Ferks" script="Ferks.lua" walkinterval="2000" floorchange="0">
 	<health now="100" max="100" />
-	<look type="128" head="59" body="71" legs="119" feet="116" addons="0" />
+	<look type="128" head="78" body="52" legs="118" feet="115" />
+	<spawn x="32634" y="32738" z="6" />
+	<parameters>
+		<parameter key="message_greet" value="A good day to you." />
+		<parameter key="message_farewell" value="Good bye." />
+	</parameters>
 </npc>

@@ -1,7 +1,7 @@
 -- Simple Lever System by Giorox
 local levers = {
 	[2007] = {  -- Behemoth Quest Lever - Edron
-        id = 1772,  -- Big rock
+        id = 1791,  -- Big rock (cid on this map; was sid-space 1772)
         pos = {
             {x=33295, y=31677, z=15, stackpos=1},
             {x=33296, y=31677, z=15, stackpos=1},
@@ -34,14 +34,14 @@ local levers = {
         effect = CONST_ME_POFF
     },
     [5637] = { -- Katana Quest Lever - Rookgaard
-        id = 5109,  -- Open Door
+        id = 5108,  -- Open Door (cid pair on this map: closed 5107 / open 5108)
         pos = {
             {x=32177, y=32148, z=11, stackpos=1}
         },
         action = "transform"
     },
 	[5638] = { -- Bear Room Lever - Rookgaard
-        id = 1772,
+        id = 1791, -- Stone (cid on this map; was sid-space 1772)
         pos =  {
             {x=32145, y=32101, z=11, stackpos=1}
         },
@@ -89,26 +89,30 @@ local levers = {
 }
 
 local transformId = {
-    [1945] = 1946, [1946] = 1945, -- lever
+    [1945] = 1946, [1946] = 1945, -- lever (sid pair, unused on this map)
+    [2772] = 2773, [2773] = 2772, -- lever (cid pair actually stamped on this map)
     [383] = 9024, [9024] = 383, -- open shovel hole becomes cave floor
-    [5108] = 5109, [5109] = 5108, -- open door becomes closed door
+    [5107] = 5108, [5108] = 5107, -- closed door becomes open door (cid pair on this map)
+    [5109] = 5108, -- legacy sid open-door id, kept for safety
     [5770] = 4615, [4615] = 5770, -- shallow water becomes drawbridge
     [369] = 9021, [9021] = 369, -- dirt floor becomes trapdoor
 }
 
-local action = Action()
-function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
-    local questId = item:getUniqueId()
-    if questId == nil then
-        return false
-    end
-
+-- Binding note (2026-10-22 traversal mission): this file originally bound
+-- one Action by AID 2002. On this fork that registration never dispatches
+-- (proven in the rig with a debug print: zero invocations while UID- and
+-- position-bound actions on identical 2772 levers fire fine -- cf. the
+-- Draconia lever scripts). Every lever below is therefore bound by its
+-- own UID, which is what the table keys always were.
+local function leverUse(questId, player, item, fromPosition, target, toPosition, isHotkey)
     local target = levers[questId]
 	if not target then
 		return false
 	end
 
-    if item:getId() ~= 1945 and item:getId() ~= 1946 then
+    -- Levers on this map are cid 2772/2773 (the sid pair 1945/1946 is "mill"
+    -- in cid space and never appears as a lever here). Accept both pairs.
+    if item:getId() ~= 1945 and item:getId() ~= 1946 and item:getId() ~= 2772 and item:getId() ~= 2773 then
         return false
     end
 
@@ -148,5 +152,11 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
     return true
 end
 
-action:aid(2002)
-action:register()
+for questId, _ in pairs(levers) do
+    local leverAction = Action()
+    leverAction.onUse = function(player, item, fromPosition, target, toPosition, isHotkey)
+        return leverUse(questId, player, item, fromPosition, target, toPosition, isHotkey)
+    end
+    leverAction:uid(questId)
+    leverAction:register()
+end

@@ -731,7 +731,7 @@ enum item_t : uint16_t
 
 	ITEM_DEPOT = 3502,
 	ITEM_LOCKER = 3497,
-	ITEM_INBOX = 12902,
+	ITEM_INBOX = 2854, // STOCK860-PATCH: was 12902 (newer-gen item, absent from the 8.60 item set; Item::CreateItem returned nullptr, so no depot locker ever grew an inbox child and Player::getInbox() was always nullptr -- store item delivery and mail delivery both dead). 2854 = stock backpack container.
 	ITEM_MARKET = 12903,
 	ITEM_STORE_INBOX = 1987, // STOCK860-PATCH: was 23396 (newer-gen item, absent from the 8.60 item set; serialized as id 0 and crashed OTC logins). 1987 = stock backpack container.
 	ITEM_DECORATION_KIT = 23398,

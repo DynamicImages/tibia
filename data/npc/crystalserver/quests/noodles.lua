@@ -102,6 +102,18 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
+-- Legacy dialogue (ported from Jiddo 7.7 Noodles; phrase registered before its substring fragments)
+keywordHandler:addKeyword({ "how are you" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Wooooof! <wiggle> <wiggle> <wiggle>" })
+keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Wooooof! <wiggle> <wiggle> <wiggle>" })
+keywordHandler:addKeyword({ "tibianus" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Wooooof! <wiggle> <wiggle> <wiggle>" })
+keywordHandler:addKeyword({ "cat" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "GRRRRRRR! WOOOOOOF! WOOOOOF! WOOOOOF!" })
+keywordHandler:addKeyword({ "queen" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "GRRRRRRR! WOOOOOOF! WOOOOOF! WOOOOOF!" })
+keywordHandler:addKeyword({ "eloise" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "GRRRRRRR! WOOOOOOF! WOOOOOF! WOOOOOF!" })
+keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Meeep! Meeep!" })
+keywordHandler:addKeyword({ "go" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Woof! Woof!" })
+keywordHandler:addKeyword({ "bo" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "<wiggle>" })
+keywordHandler:addKeyword({ "ar" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Woof!" })
+
 npcHandler:setMessage(MESSAGE_GREET, "<sniff> Woof! <sniff>")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Woof! <wiggle>")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Woof! <wiggle>")

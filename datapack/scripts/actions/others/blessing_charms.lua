@@ -1,27 +1,27 @@
 local items = {
 	[10343] = {
 		text = "The Spiritual Shielding protects you.",
-		id = 1,
+		id = 5,
 		effect = CONST_ME_LOSEENERGY
 	},
 	[10342] = {
 		text = "The Embrace of Tibia surrounds you.",
-		id = 2,
+		id = 6,
 		effect = CONST_ME_MAGIC_BLUE
 	},
 	[10344] = {
 		text = "The Fire of the Suns engulfs you.",
-		id = 3,
+		id = 4,
 		effect = CONST_ME_MAGIC_RED
 	},
 	[10345] = {
 		text = "The Wisdom of Solitude inspires you.",
-		id = 4,
+		id = 2,
 		effect = CONST_ME_MAGIC_GREEN
 	},
 	[10341] = {
 		text = "The Spark of the Phoenix emblazes you.",
-		id = 5,
+		id = 3,
 		effect = CONST_ME_FIREATTACK
 	}
 }

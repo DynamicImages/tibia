@@ -41,6 +41,38 @@ npcConfig.shop = { -- Sellable items
 	{ itemName = "shovel", clientId = 3457, buy = 10, sell = 2 },
 	{ itemName = "torch", clientId = 2920, buy = 2 },
 	{ itemName = "worm", clientId = 3492, buy = 1 },
+	-- Merged 2026-10-23 (TibiaLegacy cross-check): the classic layer's full
+	-- equipment trade (the October legacy port) restored into the serving
+	-- shop. Item ids re-keyed BY NAME from classic sids to this datapack's
+	-- client ids; prices are the classic list's, and they agree with the
+	-- nine entries above wherever both lists carry the item.
+	{ itemName = "spear", clientId = 3277, buy = 10, sell = 3 },
+	{ itemName = "rapier", clientId = 3272, buy = 15, sell = 5 },
+	{ itemName = "sabre", clientId = 3273, buy = 25, sell = 12 },
+	{ itemName = "dagger", clientId = 3267, buy = 5, sell = 2 },
+	{ itemName = "sickle", clientId = 3293, buy = 8 },
+	{ itemName = "hand axe", clientId = 3268, buy = 8, sell = 4 },
+	{ itemName = "axe", clientId = 3274, buy = 20, sell = 7 },
+	{ itemName = "short sword", clientId = 3294, buy = 30, sell = 10 },
+	{ itemName = "hatchet", clientId = 3276, sell = 25 },
+	{ itemName = "sword", clientId = 3264, sell = 25 },
+	{ itemName = "mace", clientId = 3286, sell = 30 },
+	{ itemName = "jacket", clientId = 3561, buy = 10 },
+	{ itemName = "coat", clientId = 3562, buy = 8 },
+	{ itemName = "doublet", clientId = 3379, buy = 16, sell = 3 },
+	{ itemName = "leather armor", clientId = 3361, buy = 25, sell = 5 },
+	{ itemName = "leather legs", clientId = 3559, buy = 10 },
+	{ itemName = "leather helmet", clientId = 3355, buy = 12, sell = 3 },
+	{ itemName = "studded helmet", clientId = 3376, buy = 63, sell = 20 },
+	{ itemName = "chain helmet", clientId = 3352, buy = 52, sell = 12 },
+	{ itemName = "chain armor", clientId = 3358, sell = 40 },
+	{ itemName = "brass armor", clientId = 3359, sell = 150 },
+	{ itemName = "leather boots", clientId = 3552, sell = 2 },
+	{ itemName = "wooden shield", clientId = 3412, buy = 15, sell = 3 },
+	{ itemName = "studded shield", clientId = 3426, buy = 50, sell = 16 },
+	{ itemName = "brass shield", clientId = 3411, sell = 25 },
+	{ itemName = "plate shield", clientId = 3410, sell = 40 },
+	{ itemName = "copper shield", clientId = 3430, sell = 50 },
 }
 
 -- On buy npc shop message
@@ -106,6 +138,17 @@ keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, 
 keywordHandler:addKeyword({ "bug" }, StdModule.say, { npcHandler = npcHandler, text = "Bugs plague this isle, but my wares are bug-free, totally bug-free." })
 keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "One day I will return to the continent as a rich, a very rich man!" })
 keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, text = "Thais is a crowded town." })
+-- Ported 2026-10-23 (TibiaLegacy cross-check) from the classic layer: the
+-- merchant dialogue that matches the restored equipment trade above.
+-- ("how are you" is already answered by the multi-fragment node above;
+-- "equipment" is covered by the {"equip"} node's substring match.)
+keywordHandler:addKeyword({ "wares" }, StdModule.say, { npcHandler = npcHandler, text = "I sell weapons, shields, armor, helmets, and equipment. For what do you want to ask?" })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I sell weapons, shields, armor, helmets, and equipment. For what do you want to ask?" })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "What do you need? I sell weapons, armor, helmets, shields, and equipment." })
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "What do you need? I sell weapons, armor, helmets, shields, and equipment." })
+keywordHandler:addKeyword({ "helmet" }, StdModule.say, { npcHandler = npcHandler, text = "I sell leather helmets, studded helmets, and chain helmets. Just tell me what you want to buy." })
+keywordHandler:addKeyword({ "club" }, StdModule.say, { npcHandler = npcHandler, text = "I don't buy this garbage!" })
+keywordHandler:addKeyword({ "dallheim" }, StdModule.say, { npcHandler = npcHandler, text = "Some call him a hero." })
 keywordHandler:addKeyword({ "mainland" }, StdModule.say, { npcHandler = npcHandler, text = "Have you ever wondered what that 'main' is people are talking about? Well, once you've reached level 8, you should talk to the {oracle}. You can choose a {profession} afterwards and explore much more of Tibia." })
 keywordHandler:addKeyword({ "weapon" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, I'm sorry, but I don't deal with weapons. That's {Obi's} or {Lee'Delle's} business. I could offer you a {pick} in exchange for a {small axe} if you should happen to own one." })
 keywordHandler:addKeyword({ "armor" }, StdModule.say, { npcHandler = npcHandler, text = "Armor and shields can be bought at {Dixi's} or at {Lee'Delle's}. Dixi runs that shop near {Obi's}." })
@@ -134,7 +177,7 @@ keywordHandler:addKeyword({ "cipfried" }, StdModule.say, { npcHandler = npcHandl
 keywordHandler:addKeyword({ "zirella" }, StdModule.say, { npcHandler = npcHandler, text = "Poor old woman, her son {Tom} never visits her." })
 keywordHandler:addKeyword({ "santiago" }, StdModule.say, { npcHandler = npcHandler, text = "He dedicated his life to welcome newcomers to this island." })
 keywordHandler:addKeyword({ "loui" }, StdModule.say, { npcHandler = npcHandler, text = "No idea who that is." })
-keywordHandler:addKeyword({ "al", "dee" }, StdModule.say, { npcHandler = npcHandler, text = "Yep, that's me. Smart of you to notice that!" })
+keywordHandler:addKeyword({ "al dee" }, StdModule.say, { npcHandler = npcHandler, text = "Yep, that's me. Smart of you to notice that!" })
 keywordHandler:addKeyword({ "paulie" }, StdModule.say, { npcHandler = npcHandler, text = "He's the local {bank} clerk." })
 keywordHandler:addKeyword({ "hyacinth" }, StdModule.say, { npcHandler = npcHandler, text = "He mostly stays by himself. He's a hermit outside of town - good luck finding him." })
 keywordHandler:addKeyword({ "dixi" }, StdModule.say, { npcHandler = npcHandler, text = "She's {Obi's} granddaughter and deals with {armors} and {shields}. Her shop is south west of town, close to the {temple}." })

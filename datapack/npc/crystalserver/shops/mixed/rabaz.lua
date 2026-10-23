@@ -92,6 +92,8 @@ local itemsTable = {
 	},
 	["others"] = {
 		{ itemName = "spellwand", clientId = 651, sell = 299 },
+		-- Talon sell restored from the classic XML + angelion (both carry it).
+		{ itemName = "talon", clientId = 3034, sell = 320 },
 	},
 	["shields"] = {
 		{ itemName = "spellbook", clientId = 3059, buy = 150 },

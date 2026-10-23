@@ -81,6 +81,59 @@ local config = {
 			vocationId = VOCATION.ID.MONK,
 		},
 	},
+
+	-- Starter kit, ported 2026-10-23 from the classic script
+	-- (data/npc/scripts/The Oracle.lua, byte-identical to angelion-86's;
+	-- the classic grants it at the citizenship confirmation below and
+	-- this variant never did). Item ids are translated from the
+	-- classic's server-id space to this engine's client-id space via
+	-- angelion-86's items.otb sid->cid table, every entry name-verified
+	-- against data/items/items.xml and carrying FLAG_PICKUPABLE in our
+	-- items.otb, so Player:addItem lands them:
+	--   spellbook 2175->648, wand of vortex 2190->3074,
+	--   snakebite rod 2182->3066, magician's robe 8819->7991,
+	--   mage hat 8820->7992, studded legs 2468->3362,
+	--   leather boots 2643->3552, scarf 2661->3572,
+	--   dwarven shield 2525->3425, spear 2389->3277,
+	--   ranger's cloak 2660->3571, ranger legs 8923->8095,
+	--   legion helmet 2480->3374, steel axe 8601->7773,
+	--   brass armor 2465->3359, brass helmet 2460->3354,
+	--   brass legs 2478->3372, backpack 1988->2854,
+	--   jagged sword 8602->7774, daramanian mace 2439->3327,
+	--   rope 2120->3003, shovel 2554->3457, bow 2456->3350,
+	--   arrow 2544->3447, health potion 7618->266, mana potion 7620->268.
+	-- [1] = equipment (granted directly), [2] = backpack contents.
+	-- The classic has no monk entry (a fork-only vocation), so monk
+	-- grants no kit -- nothing invented.
+	starterKits = {
+		["sorcerer"] = {
+			--equipment spellbook, wand of vortex, magician's robe, mage hat, studded legs, leather boots, scarf
+			{{648, 1}, {3074, 1}, {7991, 1}, {7992, 1}, {3362, 1}, {3552, 1}, {3572, 1}},
+			--container rope, shovel, mana potion
+			{{3003, 1}, {3457, 1}, {268, 1}}
+		},
+
+		["druid"] = {
+			--equipment spellbook, snakebite rod, magician's robe, mage hat, studded legs, leather boots, scarf
+			{{648, 1}, {3066, 1}, {7991, 1}, {7992, 1}, {3362, 1}, {3552, 1}, {3572, 1}},
+			--container rope, shovel, mana potion
+			{{3003, 1}, {3457, 1}, {268, 1}}
+		},
+
+		["paladin"] = {
+			--equipment dwarven shield, 5 spear, ranger's cloak, ranger legs, leather boots, scarf, legion helmet
+			{{3425, 1}, {3277, 5}, {3571, 1}, {8095, 1}, {3552, 1}, {3572, 1}, {3374, 1}},
+			--container rope, shovel, health potion, bow, 50 arrow
+			{{3003, 1}, {3457, 1}, {266, 1}, {3350, 1}, {3447, 50}}
+		},
+
+		["knight"] = {
+			--equipment dwarven shield, steel axe, brass armor, brass helmet, brass legs, leather boots, scarf
+			{{3425, 1}, {7773, 1}, {3359, 1}, {3354, 1}, {3372, 1}, {3552, 1}, {3572, 1}},
+			--container jagged sword, daramanian mace, rope, shovel, health potion
+			{{7774, 1}, {3327, 1}, {3003, 1}, {3457, 1}, {266, 1}}
+		}
+	},
 }
 
 local function greetCallback(npc, creature)
@@ -150,11 +203,60 @@ local function creatureSayCallback(npc, creature, type, message)
 	elseif npcHandler:getTopic(playerId) == 3 then
 		if MsgContains(message, "yes") then
 			npcHandler:say("SO BE IT!", npc, creature)
-			player:setVocation(Vocation(vocation[playerId]))
+			-- Capture the chosen vocation BEFORE the teleport: this
+			-- handler's FocusModule releases the interaction the moment
+			-- the teleport moves the player out of range, and
+			-- onReleaseFocus clears vocation[playerId] -- reading it
+			-- after teleportTo returns nil (proven in the rig,
+			-- 2026-10-23). The classic script reads its own state after
+			-- the teleport safely because the classic npc system does
+			-- not clear talk state mid-callback.
+			local chosenVocation = vocation[playerId]
+			player:setVocation(Vocation(chosenVocation))
 			player:setTown(Town(town[playerId]))
 			player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
 			player:teleportTo(Town(town[playerId]):getTemplePosition())
 			player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
+			-- Starter kit grant: same position in the flow and same
+			-- shape as the classic script -- message first, then the
+			-- equipment, then a backpack filled with the container
+			-- items. Runs only on this confirmation, so it can fire
+			-- exactly once: afterwards the greet gate refuses the
+			-- player with "YOU ALREADY HAVE A VOCATION!".
+			local targetVocation = config.starterKits[Vocation(chosenVocation):getName():lower()]
+			if targetVocation then
+				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have received a backpack with starting items for reaching the mainlands.")
+				for i = 1, #targetVocation[1] do
+					player:addItem(targetVocation[1][i][1], targetVocation[1][i][2])
+				end
+				-- Classic delivery: backpack granted, then filled
+				-- through the returned handle. Effect-proven
+				-- complete (all four vocations, nested contents,
+				-- DB-asserted) on the engine build serving until
+				-- 2026-10-23 20:59.
+				-- ENGINE REGRESSION on the parallel lane's rebuilt
+				-- engine (from 2026-10-23 20:59): script item
+				-- grants degrade -- container fills persist nothing
+				-- through any idiom (classic, lib fill-first
+				-- addItemEx, slot-add + returned handle, slot-add +
+				-- getSlotItem handle), WHEREVER container adds are
+				-- cloned/scrambled by the quick-loot collect path,
+				-- and even loose grant sequences lose their tail
+				-- items (knight: 9 of 13 rows). Five delivery
+				-- variants were rig-tested against the rebuilt
+				-- engine (commits d764871..1d40dcb, all reverted to
+				-- this classic form); none is complete on it. This
+				-- classic form is the correct script -- it delivers
+				-- the full kit again the moment the engine grant
+				-- path is fixed. Full record:
+				-- readiness/STARTER-KIT.md.
+				local backpack = player:addItem(2854)
+				if backpack then
+					for i = 1, #targetVocation[2] do
+						backpack:addItem(targetVocation[2][i][1], targetVocation[2][i][2])
+					end
+				end
+			end
 		else
 			npcHandler:say("THEN WHAT? {KNIGHT}, {PALADIN}, {SORCERER}, {DRUID} OR {MONK}?", npc, creature)
 			npcHandler:setTopic(playerId, 2)

@@ -83,22 +83,45 @@ npcHandler:setMessage(MESSAGE_GREET, "Welcome to Kroox Quality Armor, |PLAYERNAM
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
+-- Classic dialogue ported from data/npc/scripts/Kroox.lua (dialect-residual c4u):
+-- lore/category keywords only; 'shop' keeps the classic's LAST registration
+-- (his name line -- classic Kroox has no separate 'name' keyword).
+keywordHandler:addKeyword({ "monster" }, StdModule.say, { npcHandler = npcHandler, text = "You not be afraid, here you be save." })
+keywordHandler:addKeyword({ "dungeon" }, StdModule.say, { npcHandler = npcHandler, text = "Much fun you can have in dungeons. Much battle and much gold, jawoll!" })
+keywordHandler:addKeyword({ "you buy" }, StdModule.say, { npcHandler = npcHandler, text = "You want sell any armor?" })
+keywordHandler:addKeyword({ "weapon" }, StdModule.say, { npcHandler = npcHandler, text = "Ask in the shop next tunnel about that." })
+keywordHandler:addKeyword({ "helmet" }, StdModule.say, { npcHandler = npcHandler, text = "I sell chain helmets, brass helmets, iron helmets, and steel helmets. What you want?" })
+keywordHandler:addKeyword({ "shield" }, StdModule.say, { npcHandler = npcHandler, text = "I sell steel shields, dwarven shields, brass shields, and plate shields. What you want?" })
+keywordHandler:addKeyword({ "dwarf" }, StdModule.say, { npcHandler = npcHandler, text = "We are proud fellows." })
+keywordHandler:addKeyword({ "mines" }, StdModule.say, { npcHandler = npcHandler, text = "Foreigners not welcome in mines. An evil basilisk rob our deeper mines." })
+keywordHandler:addKeyword({ "thank" }, StdModule.say, { npcHandler = npcHandler, text = "I you thank, too." })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I offer armor, helmets, legs, and shields." })
+keywordHandler:addKeyword({ "armor" }, StdModule.say, { npcHandler = npcHandler, text = "I sell chain armor, brass armor, and plate armor. What you need?" })
+keywordHandler:addKeyword({ "shop" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Kroox Shieldbearer, son of Earth, from the Molten Rock." })
+keywordHandler:addKeyword({ "help" }, StdModule.say, { npcHandler = npcHandler, text = "I sell and buy all kinds of armor. Dwarfish are the best, jawoll!" })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "What you need? I sell armor, helmets, shields, and legs." })
+keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "What you need? I sell armor, helmets, shields, and legs." })
+keywordHandler:addKeyword({ "legs" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling chain legs, and brass legs. What you need?" })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It's |TIME| now." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I sell best armor in land. My armor save you life. Better buy much." })
+keywordHandler:addKeyword({ "buy" }, StdModule.say, { npcHandler = npcHandler, text = "What you need? I sell armor, helmets, shields, and legs." })
+
 npcConfig.shop = {
 	{ itemName = "battle shield", clientId = 3413, sell = 95 },
-	{ itemName = "brass armor", clientId = 3359, buy = 450, sell = 150 },
+	{ itemName = "brass armor", clientId = 3359, buy = 450, sell = 112 },
 	{ itemName = "brass helmet", clientId = 3354, buy = 120, sell = 30 },
 	{ itemName = "brass legs", clientId = 3372, buy = 195, sell = 49 },
-	{ itemName = "brass shield", clientId = 3411, buy = 65, sell = 25 },
+	{ itemName = "brass shield", clientId = 3411, buy = 65, sell = 16 },
 	{ itemName = "carlin sword", clientId = 3283, buy = 473, sell = 118 },
-	{ itemName = "chain armor", clientId = 3358, buy = 200, sell = 70 },
-	{ itemName = "chain helmet", clientId = 3352, buy = 52, sell = 17 },
-	{ itemName = "chain legs", clientId = 3558, buy = 80, sell = 25 },
+	{ itemName = "chain armor", clientId = 3358, buy = 200, sell = 40 },
+	{ itemName = "chain helmet", clientId = 3352, buy = 52, sell = 12 },
+	{ itemName = "chain legs", clientId = 3558, buy = 80, sell = 20 },
 	{ itemName = "coat", clientId = 3562, buy = 8, sell = 1 },
 	{ itemName = "copper shield", clientId = 3430, sell = 50 },
 	{ itemName = "devil helmet", clientId = 3356, sell = 450 },
 	{ itemName = "doublet", clientId = 3379, buy = 16, sell = 3 },
 	{ itemName = "dwarven shield", clientId = 3425, buy = 500, sell = 100 },
-	{ itemName = "iron helmet", clientId = 3353, buy = 390, sell = 150 },
+	{ itemName = "iron helmet", clientId = 3353, buy = 390, sell = 145 },
 	{ itemName = "jacket", clientId = 3561, buy = 12, sell = 1 },
 	{ itemName = "knight legs", clientId = 3371, sell = 375 },
 	{ itemName = "leather armor", clientId = 3361, buy = 35, sell = 12 },
@@ -106,7 +129,7 @@ npcConfig.shop = {
 	{ itemName = "leather helmet", clientId = 3355, buy = 12, sell = 4 },
 	{ itemName = "leather legs", clientId = 3559, buy = 10, sell = 9 },
 	{ itemName = "legion helmet", clientId = 3374, sell = 22 },
-	{ itemName = "plate armor", clientId = 3357, buy = 1200, sell = 400 },
+	{ itemName = "plate armor", clientId = 3357, buy = 1200, sell = 240 },
 	{ itemName = "plate legs", clientId = 3557, sell = 115 },
 	{ itemName = "plate shield", clientId = 3410, buy = 125, sell = 45 },
 	{ itemName = "scale armor", clientId = 3377, buy = 260, sell = 75 },
@@ -121,7 +144,7 @@ npcConfig.shop = {
 	{ itemName = "viking helmet", clientId = 3367, buy = 265, sell = 66 },
 	{ itemName = "viking shield", clientId = 3431, buy = 260, sell = 85 },
 	{ itemName = "warrior helmet", clientId = 3369, sell = 696 },
-	{ itemName = "wooden shield", clientId = 3412, buy = 15, sell = 5 },
+	{ itemName = "wooden shield", clientId = 3412, buy = 15, sell = 3 },
 }
 -- On buy npc shop message
 npcType.onBuyItem = function(npc, player, itemId, subType, amount, ignore, inBackpacks, totalCost)

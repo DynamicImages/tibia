@@ -171,7 +171,7 @@ keywordHandler:addKeyword({ "tanner" }, StdModule.say, { npcHandler = npcHandler
 keywordHandler:addKeyword({ "information" }, StdModule.say, { npcHandler = npcHandler, text = "Do I look like a tourist information centre? Go ask someone else." })
 keywordHandler:addKeyword({ "help" }, StdModule.say, { npcHandler = npcHandler, text = "Help? I will give you a few gold coins if you have some fresh dead {animals} for me. Note the word {fresh}." })
 keywordHandler:addKeyword({ "fresh" }, StdModule.say, { npcHandler = npcHandler, text = "Fresh means: shortly after their death." })
-keywordHandler:addKeyword({ "how", "are", "you" }, StdModule.say, { npcHandler = npcHandler, text = "Much to do these days." })
+keywordHandler:addKeyword({ "how are you" }, StdModule.say, { npcHandler = npcHandler, text = "Much to do these days." })
 keywordHandler:addKeyword({ "monster" }, StdModule.say, { npcHandler = npcHandler, text = "Good monsters to start with are rats. They live in the {sewers} under the village of {Rookgaard}." })
 keywordHandler:addKeyword({ "dungeon" }, StdModule.say, { npcHandler = npcHandler, text = "Dungeons can be dangerous without proper {equipment}." })
 keywordHandler:addKeyword({ "equipment" }, StdModule.say, { npcHandler = npcHandler, text = "You need at least a {backpack}, a {rope}, a {shovel}, a {weapon}, an {armor} and a {shield}." })
@@ -197,7 +197,7 @@ keywordHandler:addAliasKeyword({ "buy" })
 keywordHandler:addAliasKeyword({ "offer" })
 
 -- Names
-keywordHandler:addKeyword({ "al", "dee" }, StdModule.say, { npcHandler = npcHandler, text = "He's an apple polisher." })
+keywordHandler:addKeyword({ "al dee" }, StdModule.say, { npcHandler = npcHandler, text = "He's an apple polisher." })
 keywordHandler:addKeyword({ "amber" }, StdModule.say, { npcHandler = npcHandler, text = "Now that's an interesting woman." })
 keywordHandler:addKeyword({ "billy" }, StdModule.say, { npcHandler = npcHandler, text = "He's a better cook than his cousin {Willie}, actually." })
 keywordHandler:addKeyword({ "willie" }, StdModule.say, { npcHandler = npcHandler, text = "I kinda like him. At least he says what he thinks." })

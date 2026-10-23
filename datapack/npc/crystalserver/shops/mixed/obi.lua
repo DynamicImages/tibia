@@ -83,7 +83,7 @@ keywordHandler:addKeyword({ "guard" }, StdModule.say, { npcHandler = npcHandler,
 keywordHandler:addKeyword({ "merchant" }, StdModule.say, { npcHandler = npcHandler, text = "Sadly, not many merchants are as honest as I am." })
 keywordHandler:addKeyword({ "potion" }, StdModule.say, { npcHandler = npcHandler, text = "I wish I could help you with that, but no, I was told to stick to weapons. Go see {Lily}." })
 keywordHandler:addKeyword({ "blueberr" }, StdModule.say, { npcHandler = npcHandler, text = "There are many blueberry bushes in and around this village. Nature's for free." })
-keywordHandler:addKeyword({ "how", "are", "you" }, StdModule.say, { npcHandler = npcHandler, text = "I'm fine. It's a little hot near the crucible, but I enjoy the sound of forging {weapons}." })
+keywordHandler:addKeyword({ "how are you" }, StdModule.say, { npcHandler = npcHandler, text = "I'm fine. It's a little hot near the crucible, but I enjoy the sound of forging {weapons}." })
 keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "Just ask me for a {trade} to see which things I buy from you." })
 
 keywordHandler:addKeyword({ "armor" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, just upstairs. My granddaughter {Dixi} is in charge of selling armors and shields." })
@@ -110,7 +110,7 @@ keywordHandler:addKeyword({ "norma" }, StdModule.say, { npcHandler = npcHandler,
 keywordHandler:addKeyword({ "loui" }, StdModule.say, { npcHandler = npcHandler, text = "I told him there was no danger, but he wouldn't listen to me, no one listens to me." })
 keywordHandler:addKeyword({ "santiago" }, StdModule.say, { npcHandler = npcHandler, text = "I suggested him opening a tourist guide company with me, Obi's and Santiago's, but he didn't approve. I really don't understand why." })
 keywordHandler:addKeyword({ "zirella" }, StdModule.say, { npcHandler = npcHandler, text = "An old woman shouldn't be treated like that, no way, that's bad." })
-keywordHandler:addKeyword({ "al", "dee" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, this guy is so greedy, so greedy. Ripping off poor adventurers like you!" })
+keywordHandler:addKeyword({ "al dee" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, this guy is so greedy, so greedy. Ripping off poor adventurers like you!" })
 keywordHandler:addKeyword({ "amber" }, StdModule.say, { npcHandler = npcHandler, text = "She is beautiful, very, very beautiful. I hope I can impress her somehow." })
 keywordHandler:addKeyword({ "billy" }, StdModule.say, { npcHandler = npcHandler, text = "He's just like his cousin {Willie}." })
 keywordHandler:addKeyword({ "willie" }, StdModule.say, { npcHandler = npcHandler, text = "This guy doesn't understand that he should entrust me with the food business, too. He really should do. Then he had time for his farm." })

@@ -59,6 +59,29 @@ keywordHandler:addKeyword({ "tree" }, StdModule.say, { npcHandler = npcHandler, 
 npcHandler:setMessage(MESSAGE_GREET, "Ashari, |PLAYERNAME|.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Asha Thrazi.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Asha Thrazi.")
+-- Classic dialogue ported from Brasith.lua (dialect-shadow sweep):
+-- the crystal file answered none of these; wording is the classic's own.
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am Brasith Seedsinger." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Sorry, I can't help you." })
+keywordHandler:addKeyword({ "carlin" }, StdModule.say, { npcHandler = npcHandler, text = "The humans of Carlin at least try to live in harmony with nature." })
+keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, text = "I heared only terrible storys about that city." })
+keywordHandler:addKeyword({ "venore" }, StdModule.say, { npcHandler = npcHandler, text = "Their traders seem suspiciously freindly. I don't trust them." })
+keywordHandler:addKeyword({ "roderick" }, StdModule.say, { npcHandler = npcHandler, text = "His house is an impurity in our city in unity with nature." })
+keywordHandler:addKeyword({ "olrik" }, StdModule.say, { npcHandler = npcHandler, text = "This poor humans seems to think he might become one of us by spendig time with us." })
+keywordHandler:addKeyword({ "elf" }, StdModule.say, { npcHandler = npcHandler, text = "Our race lacks unity, which is a very sad thing. And the differences we have will grow and grow until eventually there is no race left." })
+keywordHandler:addKeyword({ "elves" }, StdModule.say, { npcHandler = npcHandler, text = "Our race lacks unity, which is a very sad thing. And the differences we have will grow and grow until eventually there is no race left." })
+keywordHandler:addKeyword({ "dwarf" }, StdModule.say, { npcHandler = npcHandler, text = "They work the earth and claim knowledge about it, but they know only about minerals, not about the life it stands for." })
+keywordHandler:addKeyword({ "abdaisim" }, StdModule.say, { npcHandler = npcHandler, text = "The Abdaisim are true to the ways of our race, maybe even more close than we. But by abandoning the other elves they harm themselves more than they know." })
+keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, text = "He thinks that he is incredibly powerful, but his is only the mindless power of destruction." })
+keywordHandler:addKeyword({ "plant" }, StdModule.say, { npcHandler = npcHandler, text = "Life takes many forms. Plants are a very basic form of life. Its simplicity makes them close to the core of nature." })
+keywordHandler:addKeyword({ "forest" }, StdModule.say, { npcHandler = npcHandler, text = "The beauty of a forest is something easy to be missed by the unobservant." })
+keywordHandler:addKeyword({ "field" }, StdModule.say, { npcHandler = npcHandler, text = "With the growth of a community comes the need to 'use' nature rather then to 'flow' with nature. This is sad but necessary." })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I sell corncobs, cherries, grapes, melons, pumpkins, bananas, strawberries, and carrots." })
+keywordHandler:addKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, text = "I sell corncobs, cherries, grapes, melons, pumpkins, bananas, strawberries, and carrots." })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "I sell corncobs, cherries, grapes, melons, pumpkins, bananas, strawberries, and carrots." })
+keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "I sell corncobs, cherries, grapes, melons, pumpkins, bananas, strawberries, and carrots." })
+keywordHandler:addKeyword({ "food" }, StdModule.say, { npcHandler = npcHandler, text = "I sell corncobs, cherries, grapes, melons, pumpkins, bananas, strawberries, and carrots." })
+
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {

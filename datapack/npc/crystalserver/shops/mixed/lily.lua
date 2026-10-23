@@ -263,7 +263,7 @@ keywordHandler:addKeyword({ "norma" }, StdModule.say, { npcHandler = npcHandler,
 keywordHandler:addKeyword({ "loui" }, StdModule.say, { npcHandler = npcHandler, text = "He used to help me gather blueberries. Then, one day, he suddenly stopped comming here. They say he went a little out of his mind." })
 keywordHandler:addKeyword({ "santiago" }, StdModule.say, { npcHandler = npcHandler, text = "We tried everything to fight that cockroach plague in his cellar, but natural anti-bug potions simply won't help. I guess those roaches need to be fought with stronger weapons." })
 keywordHandler:addKeyword({ "zirella" }, StdModule.say, { npcHandler = npcHandler, text = "That poor old woman. I wish I could help her." })
-keywordHandler:addKeyword({ "al", "dee" }, StdModule.say, { npcHandler = npcHandler, text = "Best tool shop in town, if you ask me." })
+keywordHandler:addKeyword({ "al dee" }, StdModule.say, { npcHandler = npcHandler, text = "Best tool shop in town, if you ask me." })
 keywordHandler:addKeyword({ "amber" }, StdModule.say, { npcHandler = npcHandler, text = "I heard that she's recovering below the academy. She has been on an exciting expedition. I haven't talked to her yet, though." })
 keywordHandler:addKeyword({ "cipfried" }, StdModule.say, { npcHandler = npcHandler, text = "Visiting Cipfried in the {temple} is a good idea if you are injured or poisoned. He can heal you." })
 keywordHandler:addKeyword({ "dixi" }, StdModule.say, { npcHandler = npcHandler, text = "She's {Obi}'s granddaughter and deals with {armors} and {shields}, just upstairs from Obi's shop." })
@@ -295,6 +295,7 @@ npcConfig.shop = {
 	{ itemName = "empty potion flask", clientId = 284, sell = 5 },
 	{ itemName = "empty potion flask", clientId = 285, sell = 5 },
 	{ itemName = "small health potion", clientId = 7876, buy = 20 },
+	{ itemName = "spellbook", clientId = 3059, buy = 150 },
 	{ itemName = "vial", clientId = 2874, sell = 5 },
 }
 -- On buy npc shop message

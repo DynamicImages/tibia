@@ -68,7 +68,18 @@ function CrystalStdModule.say(...)
 	end
 
 	local onlyFocus = (parameters.onlyFocus == nil or parameters.onlyFocus == true)
-	if onlyFocus and not npcHandler:isFocused(cid) then
+	-- Reference-pack semantics (angelion-86 StdModule.say): a node with
+	-- onlyUnfocus=true answers ONLY while the player is not focused and
+	-- is inert while focused. This compat layer previously never read
+	-- onlyUnfocus, so Blind Orc's root {""} catch-all fired on every
+	-- focused message and swallowed his whole conversation (tranche 3,
+	-- readiness ledger/TRANCHE-3.md). For all other calls the guard is
+	-- equivalent to the previous single condition.
+	local focused = npcHandler:isFocused(cid)
+	if parameters.onlyUnfocus and focused then
+		return false
+	end
+	if not parameters.onlyUnfocus and onlyFocus and not focused then
 		return false
 	end
 
@@ -80,6 +91,11 @@ function CrystalStdModule.say(...)
 	local parseInfo = {
 		[TAG_PLAYERNAME] = player:getName(),
 		["|TIME|"] = Game.getFormattedWorldTime(),
+		-- Blessing offer texts carry the price as a tag (orts2 semantics);
+		-- without these entries players saw the raw "|BLESSCOST|" text
+		-- (tranche 6). StdModule.bless resolves the same tags as cost.
+		["|BLESSCOST|"] = getBlessingsCost(player:getLevel()),
+		["|PVPBLESSCOST|"] = getPvpBlessingCost(player:getLevel()),
 	}
 
 	if parameters.cost then

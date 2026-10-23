@@ -146,6 +146,10 @@ npcConfig.shop = {
 	{ itemName = "wimp tooth chain", clientId = 17847, sell = 120 },
 	{ itemName = "wyrm scale", clientId = 9665, sell = 400 },
 	{ itemName = "wyvern talisman", clientId = 9644, sell = 265 },
+	{ itemName = "dragon claw", clientId = 5919, sell = 8000 },
+	{ itemName = "morgaroth's heart", clientId = 5943, sell = 15000 },
+	{ itemName = "nose ring", clientId = 5804, sell = 2000 },
+	{ itemName = "orshabaal's brain", clientId = 5808, sell = 12000 },
 }
 -- On buy npc shop message
 npcType.onBuyItem = function(npc, player, itemId, subType, amount, ignore, inBackpacks, totalCost)

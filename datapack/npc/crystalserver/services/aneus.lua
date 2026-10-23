@@ -130,6 +130,15 @@ end
 npcHandler:setMessage(MESSAGE_GREET, "Greetings adventurer |PLAYERNAME|. What leads you to me?")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye and take care of you!")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+-- Classic dialogue ported from Aneus.lua (dialect-shadow sweep):
+-- the crystal file answered none of these; wording is the classic's own.
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Aneus, the storyteller." })
+keywordHandler:addKeyword({ "bruno" }, StdModule.say, { npcHandler = npcHandler, text = "I don't know much about him. I only know that he is selling fish in the village." })
+keywordHandler:addKeyword({ "marlene" }, StdModule.say, { npcHandler = npcHandler, text = "A lovely woman. But I give you a hint: Better keep away from her. *grin*" })
+keywordHandler:addKeyword({ "graubart" }, StdModule.say, { npcHandler = npcHandler, text = "I don't know much about him. But he sails much and has seen nearly the whole world." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I'm a storyteller." })
+keywordHandler:addKeyword({ "storyteller" }, StdModule.say, { npcHandler = npcHandler, text = "Well, if you wish I can tell you the story about this place here. The story about the Fields of Glory!" })
+
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table

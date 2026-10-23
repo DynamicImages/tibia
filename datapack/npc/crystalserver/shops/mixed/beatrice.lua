@@ -83,6 +83,30 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
+-- Classic dialogue ported from data/npc/scripts/Beatrice.lua
+-- (dialect-shadow sweep): the crystal file answered none of these;
+-- wording is the classic's own. Longer keys before their prefixes
+-- (tibianus before tibia).
+keywordHandler:addKeyword({ "tibianus" }, StdModule.say, { npcHandler = npcHandler, text = "I have seen him once. What a handsome man he is." })
+keywordHandler:addKeyword({ "equipment" }, StdModule.say, { npcHandler = npcHandler, text = "My inventory is large, just have a look at the blackboard." })
+keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "A myth like the screwdriver of Kurik or the endless vial of manafluid." })
+keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, text = "I vaguely remember that name." })
+keywordHandler:addKeyword({ "carlin" }, StdModule.say, { npcHandler = npcHandler, text = "Though they rebelled against our king it's said that the city is very lovely." })
+keywordHandler:addKeyword({ "edron" }, StdModule.say, { npcHandler = npcHandler, text = "It's the best place to live at." })
+keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, text = "We are no longer in need to be supplied from there." })
+keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "I don't like travelling much. I prefer to live in the safety of our city." })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "My inventory is large, just have a look at the blackboard." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am called Beatrice." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "My job is to sell all kind of useful equipment." })
+keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, text = "I have seen him once. What a handsome man he is." })
+keywordHandler:addKeyword({ "army" }, StdModule.say, { npcHandler = npcHandler, text = "I supply them with some basic stuff." })
+keywordHandler:addKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, text = "My inventory is large, just have a look at the blackboard." })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "My inventory is large, just have a look at the blackboard." })
+keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "My inventory is large, just have a look at the blackboard." })
+keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, text = "There are always rumors about the dangers in the far north of Edron." })
+keywordHandler:addKeyword({ "rumo" }, StdModule.say, { npcHandler = npcHandler, text = "There are always rumors about the dangers in the far north of Edron." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It's |TIME| right now." })
+
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:setMessage(MESSAGE_FAREWELL, "See you later, |PLAYERNAME|.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "See you later, |PLAYERNAME|.")
@@ -110,7 +134,7 @@ npcConfig.shop = {
 	{ itemName = "pick", clientId = 3456, buy = 50, sell = 15 },
 	{ itemName = "present", clientId = 2856, buy = 10 },
 	{ itemName = "rope", clientId = 3003, buy = 50, sell = 15 },
-	{ itemName = "scythe", clientId = 3453, buy = 50, sell = 10 },
+	{ itemName = "scythe", clientId = 3453, buy = 50, sell = 12 },
 	{ itemName = "shovel", clientId = 3457, buy = 50, sell = 8 },
 	{ itemName = "sickle", clientId = 3293, sell = 3 },
 	{ itemName = "torch", clientId = 2920, buy = 2 },

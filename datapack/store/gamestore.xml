@@ -75,6 +75,12 @@
 		<offer id="15101" name="Bed (Green)" icon="" price="50" eid="694" itemid="694" type="house" value="0" count="1" description="{house}&amp;#10;{box}&amp;#10;{storeinbox}&amp;#10;{use}&amp;#10;{backtoinbox}"/>
 		<offer id="15102" name="Bed (Blue)" icon="" price="50" eid="706" itemid="706" type="house" value="0" count="1" description="{house}&amp;#10;{box}&amp;#10;{storeinbox}&amp;#10;{use}&amp;#10;{backtoinbox}"/>
 		<offer id="15103" name="Bed (Red)" icon="" price="50" eid="718" itemid="718" type="house" value="0" count="1" description="{house}&amp;#10;{box}&amp;#10;{storeinbox}&amp;#10;{use}&amp;#10;{backtoinbox}"/>
-		<offer id="15104" name="Bed (Yellow)" icon="" price="50" eid="731" itemid="731" type="house" value="0" count="1" description="{house}&amp;#10;{box}&amp;#10;{storeinbox}&amp;#10;{use}&amp;#10;{backtoinbox}"/>
+		<!-- Tranche 7 note: single-blessing offer values below are constrained to 1..5
+     by the CURRENT live binary's StoreCatalog validator. Do NOT rewrite them to
+     canonical blessing slots (2..6) until the store rebuild lane ships the
+     extended validator/deliverBlessing (src/store/store_catalog.cpp,
+     store_service.cpp, slots 1..8) -- the catalog refuses to load otherwise.
+     The offers are dormant (not purchasable) in the meantime. -->
+<offer id="15104" name="Bed (Yellow)" icon="" price="50" eid="731" itemid="731" type="house" value="0" count="1" description="{house}&amp;#10;{box}&amp;#10;{storeinbox}&amp;#10;{use}&amp;#10;{backtoinbox}"/>
 	</category>
 </store>

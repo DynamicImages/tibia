@@ -211,5 +211,31 @@ nodeLevels:addChildKeyword({ "1" }, StdModule.say, { npcHandler = npcHandler, on
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
+-- Shop created: Etzel teaches the full spell list but had no shop,
+-- while the classic XML and angelion agree he is also a potion seller.
+-- Prices are the classic/angelion list; ids resolved by name in this
+-- datapack's items.xml. (Etzel is currently unspawned.)
+npcConfig.shop = {
+	{ itemName = "great spirit potion", clientId = 7642, buy = 190 },
+	{ itemName = "great mana potion", clientId = 238, buy = 120 },
+	{ itemName = "great health potion", clientId = 239, buy = 250 },
+	{ itemName = "strong mana potion", clientId = 237, buy = 80 },
+	{ itemName = "health potion", clientId = 266, buy = 45 },
+	{ itemName = "mana potion", clientId = 268, buy = 50 },
+	{ itemName = "ultimate health potion", clientId = 7643, buy = 310 },
+	{ itemName = "empty potion flask", clientId = 283, sell = 5 },
+	{ itemName = "vial", clientId = 2874, sell = 5 },
+}
+
+npcType.onBuyItem = function(npc, player, itemId, subType, amount, ignore, inBackpacks, totalCost)
+	npc:sellItem(player, itemId, amount, subType, 0, ignore, inBackpacks)
+end
+
+npcType.onSellItem = function(npc, player, itemId, subtype, amount, ignore, name, totalCost)
+	player:sendTextMessage(MESSAGE_INFO_DESCR, string.format("Sold %ix %s for %i gold.", amount, name, totalCost))
+end
+
+npcType.onCheckItem = function(npc, player, clientId, subType) end
+
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

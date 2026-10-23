@@ -117,22 +117,22 @@ keywordHandler:addKeyword({ "heal" }, StdModule.say, { npcHandler = npcHandler, 
 keywordHandler:addKeyword({ "pilgrimage" }, StdModule.say, { npcHandler = npcHandler, text = "Whenever you receive a lethal wound, your vital force is damaged and there is a chance that you lose some of your equipment. With every single of the five {blessings} you have, this damage and chance of loss will be reduced." })
 keywordHandler:addKeyword({ "blessings" }, StdModule.say, { npcHandler = npcHandler, text = "There are five blessings available in five sacred places: the {spiritual} shielding, the spark of the {phoenix}, the {embrace} of Tibia, the fire of the {suns} and the wisdom of {solitude}. Additionally, you can receive the {twist of fate} here." })
 keywordHandler:addKeyword({ "spiritual" }, StdModule.say, { npcHandler = npcHandler, text = "I see you received the spiritual shielding in the whiteflower temple south of Thais." }, function(player)
-	return player:hasBlessing(1)
+	return player:hasBlessing(5)
 end)
 keywordHandler:addAliasKeyword({ "shield" })
 keywordHandler:addKeyword({ "embrace" }, StdModule.say, { npcHandler = npcHandler, text = "I can sense that the druids north of Carlin have provided you with the Embrace of Tibia." }, function(player)
-	return player:hasBlessing(2)
+	return player:hasBlessing(6)
 end)
 keywordHandler:addKeyword({ "suns" }, StdModule.say, { npcHandler = npcHandler, text = "I can see you received the blessing of the two suns in the suntower near Ab'Dendriel." }, function(player)
-	return player:hasBlessing(3)
+	return player:hasBlessing(4)
 end)
 keywordHandler:addAliasKeyword({ "fire" })
 keywordHandler:addKeyword({ "phoenix" }, StdModule.say, { npcHandler = npcHandler, text = "I can sense that the spark of the phoenix already was given to you by the dwarven priests of earth and fire in Kazordoon." }, function(player)
-	return player:hasBlessing(4)
+	return player:hasBlessing(3)
 end)
 keywordHandler:addAliasKeyword({ "spark" })
 keywordHandler:addKeyword({ "solitude" }, StdModule.say, { npcHandler = npcHandler, text = "I can sense you already talked to the hermit Eremo on the isle of Cormaya and received this blessing." }, function(player)
-	return player:hasBlessing(5)
+	return player:hasBlessing(2)
 end)
 keywordHandler:addAliasKeyword({ "wisdom" })
 keywordHandler:addKeyword({ "spiritual" }, StdModule.say, { npcHandler = npcHandler, text = "You can ask for the blessing of spiritual shielding in the whiteflower temple south of Thais." })
@@ -229,38 +229,39 @@ npcConfig.shop = {
 	{ itemName = "power bolt", clientId = 3450, buy = 7 },
 	{ itemName = "prismatic bolt", clientId = 16141, buy = 20 },
 	{ itemName = "quiver", clientId = 35562, buy = 400 },
-	{ itemName = "rapier", clientId = 3272, buy = 15 },
+	{ itemName = "rapier", clientId = 3272, buy = 15 , sell = 5 },
 	{ itemName = "red quiver", clientId = 35849, buy = 400 },
 	{ itemName = "royal spear", clientId = 7378, buy = 15 },
-	{ itemName = "sabre", clientId = 3273, buy = 35 },
-	{ itemName = "scale armor", clientId = 3377, buy = 260 },
+	{ itemName = "sabre", clientId = 3273, buy = 35 , sell = 12 },
+	{ itemName = "scale armor", clientId = 3377, buy = 260 , sell = 75 },
 	{ itemName = "shiver arrow", clientId = 762, buy = 5 },
-	{ itemName = "short sword", clientId = 3294, buy = 26 },
-	{ itemName = "sickle", clientId = 3293, buy = 7 },
+	{ itemName = "short sword", clientId = 3294, buy = 26 , sell = 10 },
+	{ itemName = "sickle", clientId = 3293, buy = 7 , sell = 3 },
 	{ itemName = "sniper arrow", clientId = 7364, buy = 5 },
-	{ itemName = "soldier helmet", clientId = 3375, buy = 110 },
-	{ itemName = "spear", clientId = 3277, buy = 9 },
+	{ itemName = "soldier helmet", clientId = 3375, buy = 110 , sell = 16 },
+	{ itemName = "spear", clientId = 3277, buy = 9 , sell = 3 },
 	{ itemName = "spectral bolt", clientId = 35902, buy = 70 },
-	{ itemName = "spike sword", clientId = 3271, buy = 8000 },
-	{ itemName = "steel helmet", clientId = 3351, buy = 580 },
-	{ itemName = "steel shield", clientId = 3409, buy = 240 },
-	{ itemName = "studded armor", clientId = 3378, buy = 90 },
-	{ itemName = "studded helmet", clientId = 3376, buy = 63 },
-	{ itemName = "studded legs", clientId = 3362, buy = 50 },
-	{ itemName = "studded shield", clientId = 3426, buy = 50 },
-	{ itemName = "sword", clientId = 3264, buy = 85 },
+	{ itemName = "spike sword", clientId = 3271, buy = 8000 , sell = 240 },
+	{ itemName = "steel helmet", clientId = 3351, buy = 580 , sell = 293 },
+	{ itemName = "steel shield", clientId = 3409, buy = 240 , sell = 80 },
+	{ itemName = "studded armor", clientId = 3378, buy = 90 , sell = 25 },
+	{ itemName = "studded helmet", clientId = 3376, buy = 63 , sell = 20 },
+	{ itemName = "studded legs", clientId = 3362, buy = 50 , sell = 15 },
+	{ itemName = "studded shield", clientId = 3426, buy = 50 , sell = 16 },
+	{ itemName = "sword", clientId = 3264, buy = 85 , sell = 25 },
 	{ itemName = "tarsal arrow", clientId = 14251, buy = 6 },
-	{ itemName = "throwing knife", clientId = 3298, buy = 25 },
+	{ itemName = "throwing knife", clientId = 3298, buy = 25 , sell = 2 },
 	{ itemName = "throwing star", clientId = 3287, buy = 42 },
-	{ itemName = "two handed sword", clientId = 3265, buy = 950 },
-	{ itemName = "viking helmet", clientId = 3367, buy = 265 },
-	{ itemName = "viking shield", clientId = 3431, buy = 260 },
+	{ itemName = "two handed sword", clientId = 3265, buy = 950 , sell = 450 },
+	{ itemName = "viking helmet", clientId = 3367, buy = 265 , sell = 66 },
+	{ itemName = "viking shield", clientId = 3431, buy = 260 , sell = 85 },
 	{ itemName = "vortex bolt", clientId = 14252, buy = 6 },
-	{ itemName = "war hammer", clientId = 3279, buy = 10000 },
-	{ itemName = "wooden shield", clientId = 3412, buy = 15 },
+	{ itemName = "war hammer", clientId = 3279, buy = 10000 , sell = 470 },
+	{ itemName = "wooden shield", clientId = 3412, buy = 15 , sell = 5 },
 	{ itemName = "pair of monk fists", clientId = 50181, buy = 270, sell = 90 },
 	{ itemName = "nunchaku", clientId = 50182, buy = 405, sell = 135 },
 	{ itemName = "sai", clientId = 50183, buy = 540, sell = 180 },
+	{ itemName = "small axe", clientId = 3462, sell = 5 },
 }
 -- On buy npc shop message
 npcType.onBuyItem = function(npc, player, itemId, subType, amount, ignore, inBackpacks, totalCost)

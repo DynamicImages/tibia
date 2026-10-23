@@ -101,7 +101,7 @@ keywordHandler:addKeyword({ "merchant" }, StdModule.say, { npcHandler = npcHandl
 keywordHandler:addKeyword({ "blueberr" }, StdModule.say, { npcHandler = npcHandler, text = "There are many blueberry bushes in and around this village. Just use them to your liking!" })
 keywordHandler:addKeyword({ "dungeon" }, StdModule.say, { npcHandler = npcHandler, text = "You need to make sure you have some basic {equipment} before you head into dungeons such as the {sewers}." })
 keywordHandler:addKeyword({ "sewer" }, StdModule.say, { npcHandler = npcHandler, text = "There is a sewer grate which you can use to enter the sewers just left of this building. Eww, this smell!" })
-keywordHandler:addKeyword({ "how", "are", "you" }, StdModule.say, { npcHandler = npcHandler, text = "I'm fine, thank you." })
+keywordHandler:addKeyword({ "how are you" }, StdModule.say, { npcHandler = npcHandler, text = "I'm fine, thank you." })
 
 keywordHandler:addKeyword({ "help" }, StdModule.say, { npcHandler = npcHandler, text = "How can I help you? I can give you general {hints}, information about {citizens} or talk about many other topics. Just ask me!" })
 keywordHandler:addAliasKeyword({ "information" })
@@ -127,7 +127,7 @@ keywordHandler:addKeyword({ "norma" }, StdModule.say, { npcHandler = npcHandler,
 keywordHandler:addKeyword({ "loui" }, StdModule.say, { npcHandler = npcHandler, text = "I never understand what he's talking about." })
 keywordHandler:addKeyword({ "santiago" }, StdModule.say, { npcHandler = npcHandler, text = "I'm glad that he's here. He does a great job!" })
 keywordHandler:addKeyword({ "zirella" }, StdModule.say, { npcHandler = npcHandler, text = "Sometimes, I help Zirella collecting wood. Her old back aches all the time. It's a shame her son Tom doesn't help her." })
-keywordHandler:addKeyword({ "al", "dee" }, StdModule.say, { npcHandler = npcHandler, text = "In Al Dee's shop you will find important general equipment such as {ropes}, {shovels} and torches." })
+keywordHandler:addKeyword({ "al dee" }, StdModule.say, { npcHandler = npcHandler, text = "In Al Dee's shop you will find important general equipment such as {ropes}, {shovels} and torches." })
 keywordHandler:addKeyword({ "amber" }, StdModule.say, { npcHandler = npcHandler, text = "One day, I want to become a brave adventurer like her and leave this town!" })
 keywordHandler:addKeyword({ "billy" }, StdModule.say, { npcHandler = npcHandler, text = "Billy can be kind of scary. He swears a lot and doesn't talk to everybody." })
 keywordHandler:addKeyword({ "willie" }, StdModule.say, { npcHandler = npcHandler, text = "Uncle Willie and {Billy} are farmers, which means they are a good place to sell and buy {food}." })
@@ -168,7 +168,7 @@ npcConfig.shop = {
 	{ itemName = "studded legs", clientId = 3362, sell = 15 },
 	{ itemName = "studded shield", clientId = 3426, buy = 50, sell = 16 },
 	{ itemName = "viking helmet", clientId = 3367, sell = 25 },
-	{ itemName = "wooden shield", clientId = 3412, buy = 15 },
+	{ itemName = "wooden shield", clientId = 3412, buy = 15, sell = 3 },
 }
 -- On buy npc shop message
 npcType.onBuyItem = function(npc, player, itemId, subType, amount, ignore, inBackpacks, totalCost)

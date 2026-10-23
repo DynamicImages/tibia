@@ -50,6 +50,32 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
+-- Classic dialogue ported from data/npc/scripts/Donald McRonald.lua
+-- (dialect-residual sweep): the crystal file answered none of these;
+-- wording is the classic's own. "crops" is registered before "crop"
+-- (substring matching).
+keywordHandler:addKeyword({ "weather" }, StdModule.say, { npcHandler = npcHandler, text = "Weather is good enough to work on the fields." })
+keywordHandler:addKeyword({ "crops" }, StdModule.say, { npcHandler = npcHandler, text = "I take care of our crops" })
+keywordHandler:addKeyword({ "crop" }, StdModule.say, { npcHandler = npcHandler, text = "It is hard to grow but worth the effort." })
+keywordHandler:addKeyword({ "field" }, StdModule.say, { npcHandler = npcHandler, text = "My fields are enchanted by the druids and the wheat grows very quickly." })
+keywordHandler:addKeyword({ "city" }, StdModule.say, { npcHandler = npcHandler, text = "The city is to the north." })
+keywordHandler:addKeyword({ "mill" }, StdModule.say, { npcHandler = npcHandler, text = "I somtimes have to bring the wheat there." })
+keywordHandler:addKeyword({ "spooked" }, StdModule.say, { npcHandler = npcHandler, text = "I dont know." })
+keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, text = "King Tibianus is our king." })
+keywordHandler:addKeyword({ "frodo" }, StdModule.say, { npcHandler = npcHandler, text = "Frodo? He is a friend of mine." })
+keywordHandler:addKeyword({ "oswald" }, StdModule.say, { npcHandler = npcHandler, text = "He ignores us and we ignore him." })
+keywordHandler:addKeyword({ "bloodblade" }, StdModule.say, { npcHandler = npcHandler, text = "A general in the army." })
+keywordHandler:addKeyword({ "elane" }, StdModule.say, { npcHandler = npcHandler, text = "Too noble to care about us." })
+keywordHandler:addKeyword({ "gorn" }, StdModule.say, { npcHandler = npcHandler, text = "Hardly know him." })
+keywordHandler:addKeyword({ "sam" }, StdModule.say, { npcHandler = npcHandler, text = "A blacksmith, eh?" })
+keywordHandler:addKeyword({ "quentin" }, StdModule.say, { npcHandler = npcHandler, text = "A generous person." })
+keywordHandler:addKeyword({ "lynda" }, StdModule.say, { npcHandler = npcHandler, text = "She has a good soul." })
+keywordHandler:addKeyword({ "buy" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you wheat, cheese, carrots, and corncobs." })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you wheat, cheese, carrots, and corncobs." })
+keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you wheat, cheese, carrots, and corncobs." })
+keywordHandler:addKeyword({ "food" }, StdModule.say, { npcHandler = npcHandler, text = "Are you looking for food? I have wheat, cheese, carrots, and corn to sell. If you want to sell bread, talk to my wife, Sherry." })
+keywordHandler:addKeyword({ "bread" }, StdModule.say, { npcHandler = npcHandler, text = "If you want to sell bread, talk to my wife, Sherry." })
+
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {

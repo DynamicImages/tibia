@@ -136,6 +136,31 @@ function Game.getFormattedWorldTime()
 	return string.format("%02d:%02d", hours, minutes)
 end
 
+-- Blessing price curves (reference: orts2 data/global.lua). StdModule.say
+-- substitutes the |BLESSCOST| / |PVPBLESSCOST| tags in offer texts and
+-- StdModule.bless resolves them as the chargeable cost; without these the
+-- raw tag string reached Player:removeTotalMoney and every blessing
+-- purchase errored out (tranche 6, readiness ledger/TRANCHE-6.md).
+function getBlessingsCost(level)
+	if level <= 30 then
+		return 2000
+	elseif level >= 120 then
+		return 20000
+	else
+		return (level - 20) * 200
+	end
+end
+
+function getPvpBlessingCost(level)
+	if level <= 30 then
+		return 2000
+	elseif level >= 270 then
+		return 50000
+	else
+		return (level - 20) * 200
+	end
+end
+
 function Game.checkDuplicateStorageKeys(varName)
 	local keys = _G[varName]
 	local seen = {}

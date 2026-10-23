@@ -101,6 +101,17 @@ end
 -- On check npc shop message (look item)
 npcType.onCheckItem = function(npc, player, clientId, subType) end
 
+-- Classic dialogue ported from Allen.lua (dialect-shadow sweep):
+-- the crystal file lacked his core chair category talk; wording is
+-- the classic's own. (Crystal's name/job/furniture texts stand.)
+keywordHandler:addKeyword({ "chair" }, StdModule.say, { npcHandler = npcHandler, text = "I sell wooden, sofa, red cushioned and green cushioned chairs." })
+keywordHandler:addKeyword({ "equipment" }, StdModule.say, { npcHandler = npcHandler, text = "At this counter you can buy chairs. What do you need?" })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "At this counter you can buy chairs. What do you need?" })
+keywordHandler:addKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, text = "At this counter you can buy chairs. What do you need?" })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "At this counter you can buy chairs. What do you need?" })
+keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "At this counter you can buy chairs. What do you need?" })
+keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, text = "Sorry, no time to chat, let's trade." })
+
 keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Allen Richardson. I'm the owner of this market." })
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I run this market and sell furniture." })
 keywordHandler:addKeyword({ "furniture" }, StdModule.say, { npcHandler = npcHandler, text = "Well, as you can see, we sell furniture. Ask me for a {trade} if you're interested." })

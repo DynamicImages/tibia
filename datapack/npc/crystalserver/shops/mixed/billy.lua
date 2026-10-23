@@ -114,7 +114,7 @@ keywordHandler:addKeyword({ "norma" }, StdModule.say, { npcHandler = npcHandler,
 keywordHandler:addKeyword({ "loui" }, StdModule.say, { npcHandler = npcHandler, text = "Now that's one crazy fellow. I usually hear him scream about some hole." })
 keywordHandler:addKeyword({ "santiago" }, StdModule.say, { npcHandler = npcHandler, text = "He's a fisherman and somehow his hut is always infested with cockroaches." })
 keywordHandler:addKeyword({ "zirella" }, StdModule.say, { npcHandler = npcHandler, text = "That old hag always finds someone to do her work. I have no clue how she is doing that." })
-keywordHandler:addKeyword({ "al", "dee" }, StdModule.say, { npcHandler = npcHandler, text = "Decent guy. He sells general equipment such as {ropes}, {shovels} and so on." })
+keywordHandler:addKeyword({ "al dee" }, StdModule.say, { npcHandler = npcHandler, text = "Decent guy. He sells general equipment such as {ropes}, {shovels} and so on." })
 keywordHandler:addKeyword({ "amber" }, StdModule.say, { npcHandler = npcHandler, text = "She's pretty indeed! I wonder if she likes bearded men." })
 keywordHandler:addKeyword({ "billy" }, StdModule.say, { npcHandler = npcHandler, text = "Gotta love that name." })
 keywordHandler:addKeyword({ "willie" }, StdModule.say, { npcHandler = npcHandler, text = "Don't listen to this old wannabe, I'm the best cook around." })

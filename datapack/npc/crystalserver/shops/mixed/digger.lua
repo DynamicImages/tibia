@@ -50,6 +50,25 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "They call me Digger, that fine with me." })
+keywordHandler:addKeyword({ "frans" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I think the FRANS is bugged." })
+keywordHandler:addKeyword({ "digger" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "So what?" })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am selling some potions." })
+keywordHandler:addKeyword({ "sorcerer" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The way of the magicwielder is the only way to true power." })
+keywordHandler:addKeyword({ "druid" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The way of the magicwielder is the only way to true power." })
+keywordHandler:addKeyword({ "magic" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "This is the magic market. Just have a look around." })
+keywordHandler:addKeyword({ "market" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "This is the magic market. Just have a look around." })
+keywordHandler:addKeyword({ "vladruc" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Better don't cross the master!" })
+keywordHandler:addKeyword({ "urghain" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Better don't cross the master!" })
+keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "An upstart of minor skills and great ambitions." })
+keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Just a knights' legend." })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You may be interested in my life and mana fluids." })
+keywordHandler:addKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You may be interested in my life and mana fluids." })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You may be interested in my life and mana fluids." })
+keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You may be interested in my life and mana fluids." })
+keywordHandler:addKeyword({ "potion" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You may be interested in my life and mana fluids." })
+keywordHandler:addKeyword({ "fluid" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You may be interested in my life and mana fluids." })
+
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {
@@ -65,6 +84,8 @@ npcConfig.shop = {
 	{ itemName = "strong mana potion", clientId = 237, buy = 108 },
 	{ itemName = "ultimate health potion", clientId = 7643, buy = 379 },
 	{ itemName = "vial", clientId = 2874, sell = 5 },
+	{ itemName = "vial of life fluid", clientId = 2874, buy = 60, count = 10 },
+	{ itemName = "vial of mana fluid", clientId = 2874, buy = 55, count = 7 },
 }
 -- On buy npc shop message
 npcType.onBuyItem = function(npc, player, itemId, subType, amount, ignore, inBackpacks, totalCost)

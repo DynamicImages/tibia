@@ -150,6 +150,11 @@ npcConfig.shop = {
 	{ itemName = "yellow headboard", clientId = 32476, buy = 40 },
 	{ itemName = "yellow pillow", clientId = 900, buy = 25 },
 	{ itemName = "yellow tapestry", clientId = 2650, buy = 25 },
+	{ itemName = "blue bed kit", clientId = 834, buy = 80 },
+	{ itemName = "green bed kit", clientId = 831, buy = 80 },
+	{ itemName = "red bed kit", clientId = 833, buy = 80 },
+	{ itemName = "yellow bed kit", clientId = 832, buy = 80 },
+	{ itemName = "goldfish bowl", clientId = 5929, buy = 50 },
 }
 -- On buy npc shop message
 npcType.onBuyItem = function(npc, player, itemId, subType, amount, ignore, inBackpacks, totalCost)

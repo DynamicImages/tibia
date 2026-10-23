@@ -50,6 +50,25 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
+-- Classic dialogue ported from Edoch.lua (dialect-shadow sweep):
+-- the crystal file answered none of these; wording is the classic's own.
+-- Longer keys registered before their prefixes ("sell bow"/"sell crossbow"
+-- before "sell", "ammunition" before "ammo") for substring matching.
+keywordHandler:addKeyword({ "sell bow" }, StdModule.say, { npcHandler = npcHandler, text = "I don't buy used bows." })
+keywordHandler:addKeyword({ "sell crossbow" }, StdModule.say, { npcHandler = npcHandler, text = "I don't buy used crossbows." })
+keywordHandler:addKeyword({ "ammunition" }, StdModule.say, { npcHandler = npcHandler, text = "Do you need arrows for a bow, or bolts for a crossbow?" })
+keywordHandler:addKeyword({ "ammo" }, StdModule.say, { npcHandler = npcHandler, text = "Do you need arrows for a bow, or bolts for a crossbow?" })
+keywordHandler:addKeyword({ "fletcher" }, StdModule.say, { npcHandler = npcHandler, text = "I am nothing but a humble fletcher. I am selling bows, crossbows, and ammunition. Do you need any of these?" })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am nothing but a humble fletcher. I am selling bows, crossbows, and ammunition. Do you need any of these?" })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am Edoch Ibn Ibrach." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "You surely can buy a watch somewhere on this bazaar." })
+keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "The world is vast and dangerous. Better prepare yourself with a bow before you travel out there." })
+keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, text = "I was there once to learn about their ways. Needless to say I was horrified and returned to Darashia as soon as possible." })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling bows, crossbows, and ammunition. Do you need anything?" })
+keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling bows, crossbows, and ammunition. Do you need anything?" })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling bows, crossbows, and ammunition. Do you need anything?" })
+keywordHandler:addKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling bows, crossbows, and ammunition. Do you need anything?" })
+
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {

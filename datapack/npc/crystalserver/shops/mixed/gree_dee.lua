@@ -66,9 +66,9 @@ npcConfig.shop = {
 	{ itemName = "cup", clientId = 2881, buy = 2 },
 	{ itemName = "deed of ownership", clientId = 7866, buy = 1000 },
 	{ itemName = "document", clientId = 2818, buy = 12 },
-	{ itemName = "fishing rod", clientId = 3483, buy = 40, sell = 40 },
+	{ itemName = "fishing rod", clientId = 3483, buy = 150, sell = 40  },
 	{ itemName = "hand auger", clientId = 31334, buy = 25 },
-	{ itemName = "machete", clientId = 3308, buy = 6, sell = 6 },
+	{ itemName = "machete", clientId = 3308, buy = 35, sell = 6  },
 	{ itemName = "net", clientId = 31489, buy = 50 },
 	{ itemName = "parchment", clientId = 2817, buy = 8 },
 	{ itemName = "pick", clientId = 3456, buy = 50, sell = 15 },
@@ -77,7 +77,7 @@ npcConfig.shop = {
 	{ itemName = "rope", clientId = 3003, buy = 50, sell = 15 },
 	{ itemName = "scroll", clientId = 2815, buy = 5 },
 	{ itemName = "scythe", clientId = 3453, buy = 50, sell = 10 },
-	{ itemName = "shovel", clientId = 3457, buy = 10, sell = 8 },
+	{ itemName = "shovel", clientId = 3457, buy = 50, sell = 8  },
 	{ itemName = "torch", clientId = 2920, buy = 2 },
 	{ itemName = "vial", clientId = 2874, sell = 5 },
 	{ itemName = "vial of oil", clientId = 2874, buy = 20, count = 7 },
@@ -86,6 +86,8 @@ npcConfig.shop = {
 	{ itemName = "wooden hammer", clientId = 3459, sell = 15 },
 	{ itemName = "worm", clientId = 3492, buy = 1 },
 	{ itemName = "vial of water", clientId = 2874, buy = 10, count = 1 },
+	{ itemName = "valentine's card", clientId = 6538, buy = 30 },
+	{ itemName = "empty potion flask", clientId = 283, sell = 5 },
 }
 -- On buy npc shop message
 npcType.onBuyItem = function(npc, player, itemId, subType, amount, ignore, inBackpacks, totalCost)

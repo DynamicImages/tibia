@@ -40,7 +40,7 @@ end
 
 local function getBlessingCount(player)
     local blessCount = 0
-    for blessing = 1, 5 do
+    for blessing = 2, 6 do
         if player:hasBlessing(blessing) then
             blessCount = blessCount + 1
         end
@@ -98,7 +98,7 @@ function DropLoot.onDeath(player, corpse, killer, mostDamageKiller, lastHitUnjus
 
     if amulet and amulet:getId() == ITEM_AMULETOFLOSS and not isRedOrBlack then
         local allBlessings = true
-        for i = 1, 5 do
+        for i = 2, 6 do
             if not player:hasBlessing(i) then
                 allBlessings = false
                 break

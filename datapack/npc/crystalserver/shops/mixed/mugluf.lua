@@ -50,6 +50,25 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am known as Mugluf the younger." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I sell meat, ham and salmon." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Time is nothing but another illusion." })
+keywordHandler:addKeyword({ "caliph" }, StdModule.say, { npcHandler = npcHandler, text = "Caliph Kazzan is our worldly leader." })
+keywordHandler:addKeyword({ "kazzan" }, StdModule.say, { npcHandler = npcHandler, text = "Caliph Kazzan is our worldly leader." })
+keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, text = "Who might that be?" })
+keywordHandler:addKeyword({ "noodles" }, StdModule.say, { npcHandler = npcHandler, text = "That must be an important Thaian noble. Regulary Darashian delicacies are sent for him to Thais." })
+keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "O seeker of artifacts, I have no need for other weapons then a fork, a spoon, and a knife." })
+keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, text = "I think we have some kind of trade agreements with them." })
+keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "The world is an illusion, don't get trapped in it." })
+keywordHandler:addKeyword({ "carlin" }, StdModule.say, { npcHandler = npcHandler, text = "This town must be far away, we rarely even hear about it here." })
+keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, text = "People say there is a dark cloud gathering in the west." })
+keywordHandler:addKeyword({ "rumo" }, StdModule.say, { npcHandler = npcHandler, text = "People say there is a dark cloud gathering in the west." })
+keywordHandler:addKeyword({ "desert" }, StdModule.say, { npcHandler = npcHandler, text = "It's a challenge to body and soul. Praised be Daraman to have brought us here to grow on this constant test." })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you meat, ham, and salmon." })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you meat, ham, and salmon." })
+keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you meat, ham, and salmon." })
+keywordHandler:addKeyword({ "food" }, StdModule.say, { npcHandler = npcHandler, text = "Are you looking for food? I have meat, ham, and salmon." })
+
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {

@@ -61,6 +61,30 @@ keywordHandler:addKeyword({ "furniture" }, StdModule.say, { npcHandler = npcHand
 npcHandler:setMessage(MESSAGE_GREET, "Hello |PLAYERNAME|! Do you need some equipment for your house?")
 npcHandler:setMessage(MESSAGE_SENDTRADE, "Have a look. Most furniture comes in handy kits. Just use them in your house to assemble the furniture. Do you want to see only a certain {type} of furniture?")
 
+-- Classic category dialogue ported from data/npc/scripts/Eddy.lua
+-- (the crystal Eddy had only a 'furniture' keyword).
+keywordHandler:addKeyword({ "statue" }, StdModule.say, { npcHandler = npcHandler, text = "I sell knight, goblin and minotaur statues." })
+keywordHandler:addKeyword({ "table" }, StdModule.say, { npcHandler = npcHandler, text = "I sell big, small, small round and square tables." })
+keywordHandler:addKeyword({ "chair" }, StdModule.say, { npcHandler = npcHandler, text = "I sell wooden, sofa, red cushioned and green cushioned chairs." })
+keywordHandler:addKeyword({ "flower" }, StdModule.say, { npcHandler = npcHandler, text = "I sell flower bowls, honey flowers, potted flowers and indoor plants." })
+keywordHandler:addKeyword({ "pillow" }, StdModule.say, { npcHandler = npcHandler, text = "I sell small purple, green, red, blue, orange, turqoise and white pillows. and round blue, red, purple and turqoise pillows. and square blue, red, green and yellow pillows. and also heart pillows." })
+keywordHandler:addKeyword({ "instruments" }, StdModule.say, { npcHandler = npcHandler, text = "I sell harp and piano." })
+keywordHandler:addKeyword({ "pottery" }, StdModule.say, { npcHandler = npcHandler, text = "I sell vase, coal basin, amphora and large amphora." })
+keywordHandler:addKeyword({ "decoration" }, StdModule.say, { npcHandler = npcHandler, text = "I sell coal basin, water pipe, birdcage, globe, pendulum clock, table lamp, rocking horse, globe and cuckoo clock." })
+keywordHandler:addKeyword({ "tapestry" }, StdModule.say, { npcHandler = npcHandler, text = "I sell green, yellow, orange, red, blue and white tapestry." })
+keywordHandler:addKeyword({ "tapestries" }, StdModule.say, { npcHandler = npcHandler, text = "I sell green, yellow, orange, red, blue and white tapestry." })
+keywordHandler:addKeyword({ "container" }, StdModule.say, { npcHandler = npcHandler, text = "I seel wooden drawer, dresser, locker, large trunk, box, chest, crate, barrel and trough." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Eddy. I sell furniture." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "Have you moved to a new home? I'm the specialist for equipping it." })
+keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, text = "You mean my specials, don't you?" })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I sell statues, tables, chairs, flowers, pillows, pottery, instruments, decoration, tapestries and containers." })
+keywordHandler:addKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, text = "I sell statues, tables, chairs, flowers, pillows, pottery, instruments, decoration, tapestries and containers." })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "I sell statues, tables, chairs, flowers, pillows, pottery, instruments, decoration, tapestries and containers." })
+keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "I sell statues, tables, chairs, flowers, pillows, pottery, instruments, decoration, tapestries and containers." })
+keywordHandler:addKeyword({ "equipment" }, StdModule.say, { npcHandler = npcHandler, text = "I sell statues, tables, chairs, flowers, pillows, pottery, instruments, decoration, tapestries and containers." })
+keywordHandler:addKeyword({ "special" }, StdModule.say, { npcHandler = npcHandler, text = "My offers are permanently extraordinary cheap." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It is |TIME|. Do you need a clock for your house?" })
+
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {
@@ -71,7 +95,7 @@ npcConfig.shop = {
 	{ itemName = "birdcage kit", clientId = 2976, buy = 50 },
 	{ itemName = "blue footboard", clientId = 32482, buy = 40 },
 	{ itemName = "blue headboard", clientId = 32473, buy = 40 },
-	{ itemName = "blue pillow", clientId = 2394, buy = 25 },
+	{ itemName = "blue pillow", clientId = 2394, buy = 25 , sell = 25 },
 	{ itemName = "blue tapestry", clientId = 2659, buy = 25 },
 	{ itemName = "bookcase kit", clientId = 6370, buy = 70 },
 	{ itemName = "box", clientId = 2469, buy = 10 },
@@ -86,7 +110,7 @@ npcConfig.shop = {
 	{ itemName = "cuckoo clock", clientId = 2664, buy = 40 },
 	{ itemName = "drawer kit", clientId = 2433, buy = 18 },
 	{ itemName = "dresser kit", clientId = 2441, buy = 25 },
-	{ itemName = "empty goldfish bowl", clientId = 5928, buy = 50 },
+	{ itemName = "empty goldfish bowl", clientId = 5928, buy = 50 , sell = 50 },
 	{ itemName = "flower bowl", clientId = 2983, buy = 6 },
 	{ itemName = "globe kit", clientId = 2998, buy = 50 },
 	{ itemName = "goblin statue kit", clientId = 2030, buy = 50 },
@@ -94,19 +118,19 @@ npcConfig.shop = {
 	{ itemName = "green cushioned chair kit", clientId = 2378, buy = 40 },
 	{ itemName = "green footboard", clientId = 32483, buy = 40 },
 	{ itemName = "green headboard", clientId = 32474, buy = 40 },
-	{ itemName = "green pillow", clientId = 2396, buy = 25 },
-	{ itemName = "green tapestry", clientId = 2647, buy = 25 },
+	{ itemName = "green pillow", clientId = 2396, buy = 25 , sell = 25 },
+	{ itemName = "green tapestry", clientId = 2647, buy = 25 , sell = 25 },
 	{ itemName = "hammock foot section", clientId = 32487, buy = 40 },
 	{ itemName = "hammock head section", clientId = 32478, buy = 40 },
 	{ itemName = "harp kit", clientId = 2963, buy = 50 },
-	{ itemName = "heart pillow", clientId = 2393, buy = 30 },
+	{ itemName = "heart pillow", clientId = 2393, buy = 30 , sell = 30 },
 	{ itemName = "honey flower", clientId = 2984, buy = 5 },
 	{ itemName = "indoor plant kit", clientId = 2982, buy = 8 },
 	{ itemName = "knight statue kit", clientId = 2025, buy = 50 },
 	{ itemName = "large amphora kit", clientId = 2904, buy = 50 },
 	{ itemName = "locker kit", clientId = 2449, buy = 30 },
 	{ itemName = "minotaur statue kit", clientId = 2029, buy = 50 },
-	{ itemName = "orange tapestry", clientId = 2653, buy = 25 },
+	{ itemName = "orange tapestry", clientId = 2653, buy = 25 , sell = 25 },
 	{ itemName = "oven kit", clientId = 6355, buy = 80 },
 	{ itemName = "pendulum clock kit", clientId = 2445, buy = 75 },
 	{ itemName = "piano kit", clientId = 2959, buy = 200 },
@@ -114,29 +138,29 @@ npcConfig.shop = {
 	{ itemName = "picture", clientId = 2640, buy = 50 },
 	{ itemName = "picture", clientId = 2641, buy = 50 },
 	{ itemName = "potted flower", clientId = 2985, buy = 5 },
-	{ itemName = "purple tapestry", clientId = 2644, buy = 25 },
+	{ itemName = "purple tapestry", clientId = 2644, buy = 25 , sell = 25 },
 	{ itemName = "red cushioned chair kit", clientId = 2374, buy = 40 },
 	{ itemName = "red footboard", clientId = 32484, buy = 40 },
 	{ itemName = "red headboard", clientId = 32475, buy = 40 },
-	{ itemName = "red pillow", clientId = 2395, buy = 25 },
-	{ itemName = "red tapestry", clientId = 2656, buy = 25 },
+	{ itemName = "red pillow", clientId = 2395, buy = 25 , sell = 25 },
+	{ itemName = "red tapestry", clientId = 2656, buy = 25 , sell = 25 },
 	{ itemName = "rocking chair kit", clientId = 2382, buy = 25 },
 	{ itemName = "rocking horse kit", clientId = 2998, buy = 30 },
-	{ itemName = "round blue pillow", clientId = 2398, buy = 25 },
-	{ itemName = "round purple pillow", clientId = 2400, buy = 25 },
-	{ itemName = "round red pillow", clientId = 2399, buy = 25 },
+	{ itemName = "round blue pillow", clientId = 2398, buy = 25 , sell = 25 },
+	{ itemName = "round purple pillow", clientId = 2400, buy = 25 , sell = 25 },
+	{ itemName = "round red pillow", clientId = 2399, buy = 25 , sell = 25 },
 	{ itemName = "round table kit", clientId = 2316, buy = 25 },
-	{ itemName = "round turquoise pillow", clientId = 2401, buy = 25 },
+	{ itemName = "round turquoise pillow", clientId = 2401, buy = 25 , sell = 25 },
 	{ itemName = "simple footboard", clientId = 32488, buy = 40 },
 	{ itemName = "simple headboard", clientId = 32479, buy = 40 },
-	{ itemName = "small blue pillow", clientId = 2389, buy = 20 },
-	{ itemName = "small green pillow", clientId = 2387, buy = 20 },
-	{ itemName = "small orange pillow", clientId = 2390, buy = 20 },
-	{ itemName = "small purple pillow", clientId = 2386, buy = 20 },
-	{ itemName = "small red pillow", clientId = 2388, buy = 20 },
+	{ itemName = "small blue pillow", clientId = 2389, buy = 20 , sell = 20 },
+	{ itemName = "small green pillow", clientId = 2387, buy = 20 , sell = 20 },
+	{ itemName = "small orange pillow", clientId = 2390, buy = 20 , sell = 20 },
+	{ itemName = "small purple pillow", clientId = 2386, buy = 20 , sell = 20 },
+	{ itemName = "small red pillow", clientId = 2388, buy = 20 , sell = 20 },
 	{ itemName = "small table kit", clientId = 2319, buy = 20 },
-	{ itemName = "small turquoise pillow", clientId = 2391, buy = 20 },
-	{ itemName = "small white pillow", clientId = 2392, buy = 20 },
+	{ itemName = "small turquoise pillow", clientId = 2391, buy = 20 , sell = 20 },
+	{ itemName = "small white pillow", clientId = 2392, buy = 20 , sell = 20 },
 	{ itemName = "sofa chair kit", clientId = 2366, buy = 55 },
 	{ itemName = "square table kit", clientId = 2315, buy = 25 },
 	{ itemName = "straw mat foot section", clientId = 32489, buy = 40 },
@@ -144,19 +168,19 @@ npcConfig.shop = {
 	{ itemName = "table lamp kit", clientId = 2934, buy = 35 },
 	{ itemName = "telescope kit", clientId = 3485, buy = 70 },
 	{ itemName = "treasure chest", clientId = 2478, buy = 1000 },
-	{ itemName = "trophy stand", clientId = 872, buy = 50 },
+	{ itemName = "trophy stand", clientId = 872, buy = 50 , sell = 50 },
 	{ itemName = "trough kit", clientId = 2524, buy = 7 },
 	{ itemName = "trunk kit", clientId = 2483, buy = 10 },
-	{ itemName = "vase", clientId = 2876, buy = 3 },
+	{ itemName = "vase", clientId = 2876, buy = 3 , sell = 3 },
 	{ itemName = "wall mirror", clientId = 2638, buy = 40 },
 	{ itemName = "water pipe", clientId = 2980, buy = 40 },
 	{ itemName = "weapon rack kit", clientId = 6109, buy = 90 },
-	{ itemName = "white tapestry", clientId = 2667, buy = 25 },
+	{ itemName = "white tapestry", clientId = 2667, buy = 25 , sell = 25 },
 	{ itemName = "wooden chair kit", clientId = 2360, buy = 15 },
 	{ itemName = "yellow footboard", clientId = 32485, buy = 40 },
 	{ itemName = "yellow headboard", clientId = 32476, buy = 40 },
-	{ itemName = "yellow pillow", clientId = 900, buy = 25 },
-	{ itemName = "yellow tapestry", clientId = 2650, buy = 25 },
+	{ itemName = "yellow pillow", clientId = 900, buy = 25 , sell = 25 },
+	{ itemName = "yellow tapestry", clientId = 2650, buy = 25 , sell = 25 },
 }
 -- On buy npc shop message
 npcType.onBuyItem = function(npc, player, itemId, subType, amount, ignore, inBackpacks, totalCost)

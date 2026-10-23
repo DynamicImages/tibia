@@ -54,6 +54,14 @@ local travelNode = keywordHandler:addKeyword({ "help" }, StdModule.say, { npcHan
 travelNode:addChildKeyword({ "yes" }, StdModule.travel, { npcHandler = npcHandler, premium = false, destination = Position(32834, 32275, 9) })
 travelNode:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, reset = true, text = "Then stay here in these ghostly halls." })
 
+-- Classic travel trigger restored (dialect-shadow sweep): the crystal
+-- file renamed it to "help" while its own "passage" answer still offers
+-- a {teleport}; classic and angelion both use "teleport". Same node
+-- shape, same destination; "help" stays as an alias above.
+local teleportNode = keywordHandler:addKeyword({ "teleport" }, StdModule.say, { npcHandler = npcHandler, text = "You will now be travelled out of here. Are you sure that you want to face that teleport?" })
+teleportNode:addChildKeyword({ "yes" }, StdModule.travel, { npcHandler = npcHandler, premium = false, destination = Position(32834, 32275, 9) })
+teleportNode:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, reset = true, text = "Then stay here in these ghostly halls." })
+
 keywordHandler:addKeyword({ "passage" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you a {teleport}." })
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "Dont mind me." })
 

@@ -110,6 +110,10 @@ npcHandler:setMessage(MESSAGE_FAREWELL, "May Daraman be with you on your travels
 npcHandler:setMessage(MESSAGE_WALKAWAY, "May Daraman be with you on your travels.")
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+-- Classic dialogue ported from Muhad.lua (dialect-shadow sweep):
+-- the crystal file answered none of these; wording is the classic's own.
+keywordHandler:addKeyword({ "ankrahmun" }, StdModule.say, { npcHandler = npcHandler, text = 'We will fight that city until we get back what belongs to us.' })
+
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table

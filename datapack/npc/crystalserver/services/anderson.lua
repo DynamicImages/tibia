@@ -80,8 +80,8 @@ local function addTravelKeyword(keyword, cost, destination)
 end
 
 addTravelKeyword("tibia", 0, { x = 32235, y = 31674, z = 7 })
-addTravelKeyword("vega", 20, { x = 32020, y = 31692, z = 7 })
-addTravelKeyword("folda", 20, { x = 32046, y = 31578, z = 7 })
+addTravelKeyword("vega", 10, { x = 32020, y = 31692, z = 7 })
+addTravelKeyword("folda", 10, { x = 32046, y = 31578, z = 7 })
 
 -- Basic
 keywordHandler:addKeyword({ "passage" }, StdModule.say, {
@@ -96,6 +96,23 @@ keywordHandler:addKeyword({ "captain" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = "We are ferrymen. We transport goods and passengers to the Ice Islands.",
 })
+
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "My name is Anderson from the Nordic Tibia Ferries." })
+keywordHandler:addKeyword({ "anderson" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The four of us are the captains of the Nordic Tibia Ferries." })
+keywordHandler:addKeyword({ "svenson" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The four of us are the captains of the Nordic Tibia Ferries." })
+keywordHandler:addKeyword({ "carlson" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The four of us are the captains of the Nordic Tibia Ferries." })
+keywordHandler:addKeyword({ "nielson" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The four of us are the captains of the Nordic Tibia Ferries." })
+keywordHandler:addKeyword({ "ship" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Our ferries are strong enough to stand the high waves of the Nordic Ocean." })
+keywordHandler:addKeyword({ "ferry" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Our ferries are strong enough to stand the high waves of the Nordic Ocean." })
+keywordHandler:addKeyword({ "ferries" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Our ferries are strong enough to stand the high waves of the Nordic Ocean." })
+keywordHandler:addKeyword({ "water" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Our ferries are strong enough to stand the high waves of the Nordic Ocean." })
+keywordHandler:addKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "We can transport everything you want." })
+keywordHandler:addKeyword({ "passanger" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "We would like to welcome you on board our ferries." })
+keywordHandler:addKeyword({ "trip" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Where do you want to go today? We serve the routes to Senja, Folda, and Vega, and back to Tibia." })
+keywordHandler:addKeyword({ "round" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The fee for the trip back to Tibia is included." })
+keywordHandler:addKeyword({ "island" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "We serve the routes to Senja, Folda, and Vega, and back to Tibia." })
+keywordHandler:addKeyword({ "route" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "We serve the routes to Senja, Folda, and Vega, and back to Tibia." })
+keywordHandler:addKeyword({ "senja" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "This island is Senja." })
 
 npcHandler:setMessage(MESSAGE_GREET, "Ahoi, young man |PLAYERNAME| and welcome to the Nordic Tibia Ferries. If you need a {passage}, let me know.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye. You are welcome.")

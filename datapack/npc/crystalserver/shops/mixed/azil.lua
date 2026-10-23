@@ -50,6 +50,26 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
+-- Classic dialogue ported from Azil.lua (dialect-shadow sweep):
+-- the crystal file answered none of these; wording is the classic's own.
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I sell various kinds of masterly crafted armor. The wares I offer are as numerous as the sand of the desert." })
+keywordHandler:addKeyword({ "shop" }, StdModule.say, { npcHandler = npcHandler, text = "I sell various kinds of masterly crafted armor. The wares I offer are as numerous as the sand of the desert." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Azil Ibn Izal." })
+keywordHandler:addKeyword({ "help" }, StdModule.say, { npcHandler = npcHandler, text = "I sell and buy armor, helmets, and shields." })
+keywordHandler:addKeyword({ "drefia" }, StdModule.say, { npcHandler = npcHandler, text = "O brave one! Before you go there, please make sure that you buy the best armor you can afford." })
+keywordHandler:addKeyword({ "thank" }, StdModule.say, { npcHandler = npcHandler, text = "You are welcome, o richest of the wealthiest." })
+keywordHandler:addKeyword({ "buy" }, StdModule.say, { npcHandler = npcHandler, text = "So, what do you need? I sell armor, helmets, shields, and trousers." })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "So, what do you need? I sell armor, helmets, shields, and trousers." })
+keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "So, what do you need? I sell armor, helmets, shields, and trousers." })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "My offers are armor, helmets, trousers, and shields." })
+keywordHandler:addKeyword({ "weapon" }, StdModule.say, { npcHandler = npcHandler, text = "You see me sad, but you have to ask another tradesman for that." })
+keywordHandler:addKeyword({ "helmet" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling leather helmets, chain helmets, brass helmets, and viking helmets. What do you want?" })
+keywordHandler:addKeyword({ "armor" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling leather armor, chain armor, and brass armor. What do you need?" })
+keywordHandler:addKeyword({ "shield" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling wooden shields, brass shields, and plate shields. What do you want?" })
+keywordHandler:addKeyword({ "trousers" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling chain legs and brass legs. What do you need?" })
+keywordHandler:addKeyword({ "leg" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling chain legs and brass legs. What do you need?" })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It's |TIME| right now, o honoured one." })
+
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {

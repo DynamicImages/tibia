@@ -48,7 +48,10 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	end
 
 	for _, reward in ipairs(rewards) do
-		bag:addItem(reward.id, reward.count)
+		local rewardItem = Game.createItem(reward.id, reward.count)
+		if rewardItem then
+			bag:addItemEx(rewardItem)
+		end
 	end
 
 	player:setStorageValue(storage, 1)

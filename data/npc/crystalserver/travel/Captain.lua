@@ -57,12 +57,11 @@ local function addTravelKeyword(keyword, cost, destination, premium)
     travelKeyword:addChildKeyword({"no"}, StdModule.say, {npcHandler = npcHandler, text = "We would like to serve you some time.", reset = true})
 end
 
-addTravelKeyword("classiccity", 100, Position(1014, 926, 6), true)
-addTravelKeyword("timberport", 120, Position(733, 973, 6), true)
-addTravelKeyword("sandstone", 160, Position(1022, 1084, 6), true)
-addTravelKeyword("ice", 150, Position(1167, 902, 7), true)
-
-keywordHandler:addKeyword({"trip", "travel", "sail", "passage", "destination"}, StdModule.say, {npcHandler = npcHandler, text = "Where do you want to go? To Classiccity, Timberport, Sandstone or Ice?"})
+-- All four authored destinations of this generic template type
+-- (Classiccity, Timberport, Sandstone, Ice) sit on a foreign custom map
+-- that does not exist in this world; the offers were removed 2026-10-23
+-- (fares charged, rides silently failed). See readiness/VOID-DESTINATIONS.md.
+-- No bare "Captain" spawn exists; the type is kept for its dialogue.
 keywordHandler:addKeyword({"captain"}, StdModule.say, {npcHandler = npcHandler, text = "I am the captain of this sailing-ship."})
 
 npcHandler:setMessage(MESSAGE_GREET, "Welcome on board, |PLAYERNAME|.")

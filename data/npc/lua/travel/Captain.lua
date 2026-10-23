@@ -13,12 +13,8 @@ handler:setFarewellResponse({"Farewell, |PLAYERNAME|."})
 local greet = handler:keyword(handler.greetWords)
 greet:setGreetResponse({"Welcome on board, |PLAYERNAME|."})
 greet:keyword("captain"):respond("I am the captain of this sailing-ship.")
-greet:keyword("trip"):respond("Where do you want to go? To Classic City, Timberport, Sandstone or Ice?")
 
-local destinations = {
-    classiccity  = { position = Position(1014, 926, 6), money = 100, premium = true },
-    timberport   = { position = Position(733, 973, 6), money = 120, premium = true },
-    sandstone    = { position = Position(1022, 1084, 6), money = 160, premium = true },
-    ice          = { position = Position(1159, 902, 6), money = 150, premium = true }
-}
-handler:travelTo(destinations)
+-- Destinations removed 2026-10-23: Classic City / Timberport / Sandstone /
+-- Ice are on a foreign custom map absent from this world (same strip as the
+-- live crystalserver twin). See readiness/VOID-DESTINATIONS.md.
+-- This tree is the disabled "tfs" NPC dialect (config npcSystem = "crystal").

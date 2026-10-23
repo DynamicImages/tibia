@@ -26,7 +26,6 @@ npcConfig.flags = {
 npcConfig.voices = {
 	interval = 15000,
 	chance = 50,
-	{ text = "Passages to Nostalgia" },
 }
 
 local keywordHandler = KeywordHandler:new()
@@ -67,16 +66,15 @@ local function addTravelKeyword(keyword, cost, destination, action, condition)
 	travelKeyword:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, text = "We would like to serve you some time.", reset = true })
 end
 
-addTravelKeyword("nostalgia", 180, Position(33494, 31059, 7))
 
 -- Kick
 --keywordHandler:addKeyword({'kick'}, StdModule.kick, {npcHandler = npcHandler, destination = {Position(32320, 32219, 6), Position(32321, 32210, 6)}})
 
 -- Basic
 keywordHandler:addKeyword({ "passenger" }, StdModule.say, { npcHandler = npcHandler, text = "We would like to welcome you on board." })
-keywordHandler:addKeyword({ "passage" }, StdModule.say, { npcHandler = npcHandler, text = "Where do you want to go? To {Nostalgia}, {Horror Village}" })
-keywordHandler:addKeyword({ "sail" }, StdModule.say, { npcHandler = npcHandler, text = "Where do you want to go? To {Nostalgia}, {Horror Village}" })
-keywordHandler:addKeyword({ "go" }, StdModule.say, { npcHandler = npcHandler, text = "Where do you want to go? To {Nostalgia}, {Horror Village}" })
+keywordHandler:addKeyword({ "passage" }, StdModule.say, { npcHandler = npcHandler, text = "Where do you want to go? To {Horror Village}" })
+keywordHandler:addKeyword({ "sail" }, StdModule.say, { npcHandler = npcHandler, text = "Where do you want to go? To {Horror Village}" })
+keywordHandler:addKeyword({ "go" }, StdModule.say, { npcHandler = npcHandler, text = "Where do you want to go? To {Horror Village}" })
 keywordHandler:addKeyword({ "Nostalgia" }, StdModule.say, { npcHandler = npcHandler, text = "This is Nostalgia. Where do you want to go?" })
 keywordHandler:addKeyword({ "Horror Village" }, StdModule.say, { npcHandler = npcHandler, text = "This is Horror Village. Where do you want to go?" })
 

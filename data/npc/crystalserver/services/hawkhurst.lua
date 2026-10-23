@@ -57,9 +57,9 @@ npcType.onCloseChannel = function(npc, creature)
 end
 
 -- Travel
-local travelKeyword = keywordHandler:addKeyword({ "passage" }, StdModule.say, { npcHandler = npcHandler, text = "Ye' want a passage to the blasted isle, right? {Yes} or {no}?" })
-travelKeyword:addChildKeyword({ "yes" }, StdModule.travel, { npcHandler = npcHandler, premium = false, cost = 400, text = "All Hand Hoy!", destination = Position(33710, 32602, 6) })
-travelKeyword:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, text = "We would like to serve you some time.", reset = true })
+-- The passage to the blasted isle (Ingol) was removed 2026-10-23: its
+-- landing tile (33710, 32602, 6) does not exist in this world, so the
+-- 400 gp ride charged and silently failed. See readiness/VOID-DESTINATIONS.md.
 
 npcHandler:setMessage(MESSAGE_GREET, "Ahoy, matey! Lookin' for a {passage}, eh.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")

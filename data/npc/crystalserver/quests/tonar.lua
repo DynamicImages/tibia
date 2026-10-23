@@ -97,7 +97,9 @@ local function addTravelKeyword(keyword, text, cost, destination, action, condit
 end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-addTravelKeyword("passage", "A passage to Oskayaat? Shall we cast off?", 0, Position(33070, 32916, 7))
+-- The Oskayaat passage was removed 2026-10-23: its landing tile
+-- (33070, 32916, 7) does not exist in this world, so the ride silently
+-- failed. See readiness/VOID-DESTINATIONS.md.
 
 npcHandler:setMessage(MESSAGE_GREET, "Welcome, Sir.")
 

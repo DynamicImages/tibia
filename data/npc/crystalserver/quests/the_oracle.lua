@@ -237,31 +237,34 @@ local function creatureSayCallback(npc, creature, type, message)
 				-- -- the order is unobservable and the end state is
 				-- exactly the classic's.
 				--
-				-- The shell is placed with an EXPLICIT slot add. A
-				-- plain WHEREVER add on the current engine build
-				-- routes through its quick-loot collect path, which
-				-- clones and scrambles containers (rig-proven
-				-- 2026-10-23: a WHEREVER container grant produced
-				-- two backpacks in random slots with the contents
-				-- split/lost; a fill-first addItemEx hit the same
-				-- path). The slot add returns the live instance, so
-				-- the classic's fill-through-the-handle works.
+				-- Container delivery on the current engine build
+				-- (rig-proven 2026-10-23, three failed idioms):
+				-- a plain WHEREVER add routes through the build's
+				-- quick-loot collect path, which clones and
+				-- scrambles containers (two backpacks in random
+				-- slots, contents split/lost); a fill-first
+				-- addItemEx hits the same path; and filling through
+				-- the handle RETURNED by any add silently loses the
+				-- contents (the saved instance is a different one).
+				-- What works: place the shell with an explicit slot
+				-- add, then fetch the LIVE container back with
+				-- getSlotItem and fill that handle.
 				-- If the backpack slot is already taken (the
 				-- FirstItems login backpack), the contents go into
 				-- that backpack and the extra backpack is granted
 				-- as a plain item -- the player still receives
 				-- every classic item.
-				local backpack = player:addItem(2854, 1, true, 1, CONST_SLOT_BACKPACK)
-				local fillTarget = backpack
-				if not fillTarget then
-					fillTarget = player:getSlotItem(CONST_SLOT_BACKPACK)
+				local hadBackpack = player:getSlotItem(CONST_SLOT_BACKPACK) ~= nil
+				if not hadBackpack then
+					player:addItem(2854, 1, true, 1, CONST_SLOT_BACKPACK)
 				end
+				local fillTarget = player:getSlotItem(CONST_SLOT_BACKPACK)
 				if fillTarget then
 					for i = 1, #targetVocation[2] do
 						fillTarget:addItem(targetVocation[2][i][1], targetVocation[2][i][2])
 					end
 				end
-				if not backpack then
+				if hadBackpack then
 					player:addItem(2854)
 				end
 				for i = 1, #targetVocation[1] do

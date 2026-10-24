@@ -91,7 +91,7 @@ function refresh()
     end
 end
 
-function onTaskData(data)
+function onTaskData(protocol, opcode, data)
     state = data
     updateUI()
 end

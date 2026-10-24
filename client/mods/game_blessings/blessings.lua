@@ -19,7 +19,7 @@
 --         ... all 8 slots, in display order ...
 --       }
 --     }
---   Payload stays under ~250 bytes; no chunking concerns either way.
+--   Payload is ~380 bytes in practice; no chunking concerns either way.
 local OPCODE_BLESSINGS = 138
 
 local window = nil
@@ -92,7 +92,7 @@ function refresh()
     end
 end
 
-function onBlessingsData(data)
+function onBlessingsData(protocol, opcode, data)
     state = data
     updateUI()
 end

@@ -139,6 +139,7 @@ keywordHandler:addKeyword({ "graubart" }, StdModule.say, { npcHandler = npcHandl
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I'm a storyteller." })
 keywordHandler:addKeyword({ "storyteller" }, StdModule.say, { npcHandler = npcHandler, text = "Well, if you wish I can tell you the story about this place here. The story about the Fields of Glory!" })
 
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye and take care!")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table

@@ -238,4 +238,34 @@ end
 npcType.onCheckItem = function(npc, player, clientId, subType) end
 
 -- npcType registering the npcConfig table
+
+npcConfig.voices = {
+	interval = 15000,
+	chance = 50,
+	{ text = "Take care of you, young one." },
+	{ text = "Training young sorcerers." },
+}
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "arcane" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Great power brings great responsibility, young one." })
+keywordHandler:addKeyword({ "attack spells" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "In this category I have '{Energy Beam}', '{Energy Wave}', '{Fire Wave}' and '{Great Energy Beam}'." })
+keywordHandler:addKeyword({ "blank rune" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Sorry, I don't sell these anymore. <cough> I'm old and have to focus on more important things. Please ask my brother Sigurd next door. <cough>" })
+keywordHandler:addKeyword({ "flask" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Sorry, I only sell spells to Sorcerers." })
+keywordHandler:addKeyword({ "fluid" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Sorry, I don't sell these anymore. <cough> I'm old and have to focus on more important things. Please ask my brother Sigurd next door. <cough>" })
+keywordHandler:addKeyword({ "healing spells" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "In this category I have '{Cure Poison}', '{Intense Healing}', '{Light Healing}' and '{Ultimate Healing}'." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am der dwarfish mastermage. I am keeper of the secrets of magic." })
+keywordHandler:addKeyword({ "life fluid" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Sorry, I don't sell these anymore. <cough> I'm old and have to focus on more important things. Please ask my brother Sigurd next door. <cough>" })
+keywordHandler:addKeyword({ "mana fluid" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Sorry, I don't sell these anymore. <cough> I'm old and have to focus on more important things. Please ask my brother Sigurd next door. <cough>" })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "My name is Etzel Fireworker, <cough> son of fire, of the Molten Rocks." })
+keywordHandler:addKeyword({ "power" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Great power brings great responsibility, young one." })
+keywordHandler:addKeyword({ "responsibility" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Great power brings great responsibility, young one." })
+keywordHandler:addKeyword({ "rod" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Sorry, I don't sell these anymore. <cough> I'm old and have to focus on more important things. Please ask my brother Sigurd next door. <cough>" })
+keywordHandler:addKeyword({ "rune" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Sorry, I don't sell these anymore. <cough> I'm old and have to focus on more important things. Please ask my brother Sigurd next door. <cough>" })
+keywordHandler:addKeyword({ "sorcerer" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Sorcery is not for the lazy or the impatient." })
+keywordHandler:addKeyword({ "spellbook" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Sorry, I don't sell these anymore. <cough> I'm old and have to focus on more important things. Please ask my brother Sigurd next door. <cough>" })
+keywordHandler:addKeyword({ "support spells" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "In this category I have '{Creature Illusion}', '{Destroy Field}', '{Energy Field}', '{Energy Wall}', '{Explosion}', '{Find Person}', '{Fire Bomb}', '{Fire Field}', '{Fire Wall}', '{Great Fireball}', '{Great Light}', '{Heavy Magic Missile}', '{Invisible}', '{Light}', '{Light Magic Missile}', '{Magic Shield}', '{Poison Field}', '{Poison Wall}', '{Stalagmite}', '{Sudden Death}' and '{Summon Creature}'." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "It's precisely |TIME| now." })
+keywordHandler:addKeyword({ "vial" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Sorry, I only sell spells to Sorcerers." })
+keywordHandler:addKeyword({ "vocation" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Being sorcerer is belonging to a vocation of great arcane power and responsibility." })
+keywordHandler:addKeyword({ "wisdom" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Wisdom is not aquired cheeply." })
 npcType:register(npcConfig)

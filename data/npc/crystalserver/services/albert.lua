@@ -57,6 +57,9 @@ end
 local function greetCallback(npc, creature)
 	local player = Player(creature)
 	if player:getHealth() < 40 then
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "I have only news about weather, taxes, and harvests. I heared nothing that might interest a traveller like you." })
 		npcHandler:setMessage(MESSAGE_GREET, "You are looking really bad, Let me heal your wounds.")
 		player:addHealth(40 - player:getHealth())
 		player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
@@ -93,6 +96,7 @@ keywordHandler:addKeyword({ "daniel" }, StdModule.say, { npcHandler = npcHandler
 keywordHandler:addKeyword({ "kaine" }, StdModule.say, { npcHandler = npcHandler, text = "Another victim of his own ambitions. I mourn for his soul." })
 keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Now, it is |TIME|." })
 
+npcHandler:setMessage(MESSAGE_WALKAWAY, "If you are heavily wounded or poisoned, feel free to return for a healing.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table

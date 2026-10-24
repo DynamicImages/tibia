@@ -23,6 +23,12 @@ npcConfig.flags = {
 	floorchange = false,
 }
 
+npcConfig.voices = {
+	interval = 15000,
+	chance = 50,
+	{ text = "Silky smooth pillows and tapestries! No home is perfect without them!" },
+}
+
 local keywordHandler = KeywordHandler:new()
 local npcHandler = NpcHandler:new(keywordHandler)
 
@@ -61,7 +67,25 @@ keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, 
 keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I sell pillows and tapestries." })
 keywordHandler:addKeyword({ "furniture" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I sell pillows and tapestries." })
 keywordHandler:addKeyword({ "equipment" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I sell pillows and tapestries." })
+keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I sell pillows and tapestries." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I sell pillows and tapestries." })
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I sell pillows and tapestries." })
 
+-- Real-Tibia time answer (leak velvet.npc), gendered like the original.
+local function timeCallback(cid, message, keywords, parameters, node)
+	local player = Player(cid)
+	if not player or not parameters.npcHandler:isFocused(cid) then
+		return false
+	end
+	local suffix = player:getSex() == PLAYERSEX_FEMALE and "my lady" or "sire"
+	parameters.npcHandler:say("It's " .. Game.getFormattedWorldTime() .. ", " .. suffix .. ".", cid)
+	return true
+end
+keywordHandler:addKeyword({ "time" }, timeCallback, { npcHandler = npcHandler, onlyFocus = true })
+
+npcHandler:setMessage(MESSAGE_GREET, "Welcome to our pillow and tapestry shop, |PLAYERNAME|!")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, |PLAYERNAME|.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {
@@ -86,7 +110,7 @@ npcConfig.shop = {
 	{ itemName = "small turquoise pillow", clientId = 2391, buy = 20 },
 	{ itemName = "small white pillow", clientId = 2392, buy = 20 },
 	{ itemName = "white tapestry", clientId = 2667, buy = 25 },
-	{ itemName = "yellow pillow", clientId = 900, buy = 25 },
+	{ itemName = "yellow pillow", clientId = 2397, buy = 25 },
 	{ itemName = "yellow tapestry", clientId = 2650, buy = 25 },
 }
 -- On buy npc shop message

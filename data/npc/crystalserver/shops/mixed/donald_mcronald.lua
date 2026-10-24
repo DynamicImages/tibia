@@ -26,6 +26,50 @@ npcConfig.flags = {
 local keywordHandler = KeywordHandler:new()
 local npcHandler = NpcHandler:new(keywordHandler)
 
+-- Vocation helpers for the leak's vocation-variant lines (don.npc).
+-- getBase() folds promoted vocations onto their base (6->2, 5->1, 8->4),
+-- the same idiom keywordhandler.lua's addSpellKeyword uses.
+local function isDruid(player)
+	return player:getVocation():getBase():getId() == 2
+end
+local function isSorcerer(player)
+	return player:getVocation():getBase():getId() == 1
+end
+local function isKnight(player)
+	return player:getVocation():getBase():getId() == 4
+end
+
+-- Dead-spider trade (leak don.npc topic 2 + classic Donald McRonald.lua):
+-- the shop window already buys dead spiders at 2 gp each; this is the
+-- dialogue form of the same trade (remove all fresh dead spiders, 2 gp
+-- each). Handled here, not as a keyword, because the "yes" step needs
+-- topic state. The default callback only fires when no keyword matches.
+local function creatureSayCallback(npc, creature, type, message)
+	local player = Player(creature)
+	local playerId = player:getId()
+
+	if not npcHandler:checkInteraction(npc, creature) then
+		return false
+	end
+
+	if MsgContains(message, "spider") then
+		npcHandler:say("I will give you 2 gold for every spider you bring me. But not a rotten spider that was already dead for some time. Do you have any with you?", npc, creature)
+		npcHandler:setTopic(playerId, 2)
+	elseif MsgContains(message, "yes") and npcHandler:getTopic(playerId) == 2 then
+		local count = player:getItemCount(3988)
+		if count >= 1 then
+			if player:removeItem(3988, count) then
+				player:addMoney(count * 2)
+				npcHandler:say("Here you are.", npc, creature)
+			end
+		else
+			npcHandler:say("You have no spider that died recently.", npc, creature)
+		end
+		npcHandler:setTopic(playerId, 0)
+	end
+	return true
+end
+
 npcType.onThink = function(npc, interval)
 	npcHandler:onThink(npc, interval)
 end
@@ -76,6 +120,39 @@ keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, 
 keywordHandler:addKeyword({ "food" }, StdModule.say, { npcHandler = npcHandler, text = "Are you looking for food? I have wheat, cheese, carrots, and corn to sell. If you want to sell bread, talk to my wife, Sherry." })
 keywordHandler:addKeyword({ "bread" }, StdModule.say, { npcHandler = npcHandler, text = "If you want to sell bread, talk to my wife, Sherry." })
 
+-- Leak additions (don.npc): the serving file had none of these. Each
+-- vocation-variant line is registered BEFORE its generic line: a failed
+-- condition falls through to the next sibling node, so druids/sorcerers/
+-- knights hear their variant and everyone else hears the generic line.
+-- Note the classic layer's copy-paste bug is NOT ported: classic answers
+-- "time" with the name line and leaves "name" unanswered; the leak keeps
+-- name and time distinct, and the leak wins.
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "My wife and I run this farm as good as we can." }, isDruid)
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I run a farm, what else?!" })
+keywordHandler:addKeyword({ "wife" }, StdModule.say, { npcHandler = npcHandler, text = "Sherry is my beloved wife." }, isDruid)
+keywordHandler:addKeyword({ "wife" }, StdModule.say, { npcHandler = npcHandler, text = "Sherry is my wife." })
+keywordHandler:addKeyword({ "donald" }, StdModule.say, { npcHandler = npcHandler, text = "I was named Donald, like my grandfather." }, isDruid)
+keywordHandler:addKeyword({ "donald" }, StdModule.say, { npcHandler = npcHandler, text = "I am Donald." })
+keywordHandler:addKeyword({ "farm" }, StdModule.say, { npcHandler = npcHandler, text = "It's a hard but rewarding task to run this farm." }, isDruid)
+keywordHandler:addKeyword({ "farm" }, StdModule.say, { npcHandler = npcHandler, text = "It is my farm, yes." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Donald McRonald, noble druid." }, isDruid)
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "Donald McRonald." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Unfortunately I can't help you with that, noble druid." }, isDruid)
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Who cares?" })
+keywordHandler:addKeyword({ "muriel" }, StdModule.say, { npcHandler = npcHandler, text = "I dont trust sorcerers like you." }, isSorcerer)
+keywordHandler:addKeyword({ "muriel" }, StdModule.say, { npcHandler = npcHandler, text = "I dont trust sorcerers." })
+keywordHandler:addKeyword({ "gregor" }, StdModule.say, { npcHandler = npcHandler, text = "Knights like you always feel superior to us farmers." }, isKnight)
+keywordHandler:addKeyword({ "gregor" }, StdModule.say, { npcHandler = npcHandler, text = "Knights always feel superior to us farmers." })
+keywordHandler:addKeyword({ "marvik" }, StdModule.say, { npcHandler = npcHandler, text = "Druids like you are a great help for us, they know much about nature." }, isDruid)
+keywordHandler:addKeyword({ "marvik" }, StdModule.say, { npcHandler = npcHandler, text = "Druids are a great help for us, they know much about nature." })
+
+-- Greet/farewell from the leak (don.npc) and angelion-86 Donald
+-- McRonald.xml (identical greet); the serving file set none.
+npcHandler:setMessage(MESSAGE_GREET, "Hmmm, well, hello |PLAYERNAME|.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Yes, bye!")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Yes, bye!")
+
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {

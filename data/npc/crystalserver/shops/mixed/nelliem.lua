@@ -23,6 +23,13 @@ npcConfig.flags = {
 	floorchange = false,
 }
 
+-- Wave 5 Pack B: angelion XML voice (fandom sound agrees verbatim).
+npcConfig.voices = {
+	interval = 15000,
+	chance = 50,
+	{ text = "The right tools are the secret of a green thumb." },
+}
+
 local keywordHandler = KeywordHandler:new()
 local npcHandler = NpcHandler:new(keywordHandler)
 
@@ -49,6 +56,25 @@ end
 npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
+
+-- Wave 5 Pack B: the serving file had no dialogue at all. Keywords from
+-- the classic layer (leak nelliem.npc corroborates job/crunor/name/time/
+-- equipment); greet from angelion XML (leak greet + trade pointer),
+-- farewell verbatim from the leak.
+local equipmentText = "I sell shovels, picks, scythes, machetes, ropes, pitchforks, rakes, hoes, brooms, fishing rods, worms and brandnew crowbars from Kazordoon."
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "To keep my thumbs green and to sell our garden equipment, as you can see on that shelves." })
+keywordHandler:addKeyword({ "crunor" }, StdModule.say, { npcHandler = npcHandler, text = "May he bless all plants." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am Nelliem." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It's a good time to sow some seeds." })
+keywordHandler:addKeyword({ "equipment" }, StdModule.say, { npcHandler = npcHandler, text = equipmentText })
+keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = equipmentText })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = equipmentText })
+keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = equipmentText })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = equipmentText })
+
+npcHandler:setMessage(MESSAGE_GREET, "Greetings, |PLAYERNAME|, traveller from afar... if you need gardening tools, just ask me for a {trade}.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Go...! Learn the secret to green thumbs and may Crunor be good to you...")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Go...! Learn the secret to green thumbs and may Crunor be good to you...")
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 

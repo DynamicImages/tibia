@@ -134,6 +134,84 @@ keywordHandler:addKeyword({ "urgith" }, StdModule.say, { npcHandler = npcHandler
 keywordHandler:addKeyword({ "archdemons" }, StdModule.say, { npcHandler = npcHandler, text = "The demons are followers of Zathroth. The cruelest are known as the ruthless seven." })
 keywordHandler:addKeyword({ "ruthless seven" }, StdModule.say, { npcHandler = npcHandler, text = "I don't want to talk about that subject!" })
 
+-- Wave 5 Pack B additions from leak tibra.npc (classic/legacy corroborate).
+-- Donation + confession copy the fork-idiom trees already live in lynda.lua
+-- (same leak source family, same 15-gold donation); the marriage ceremony
+-- is a SOFT-FAIL (see below) and Tibra does NOT sell blessings here.
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "Sorry, worldly matters are of no concern to me." })
+keywordHandler:addKeyword({ "how are you" }, StdModule.say, { npcHandler = npcHandler, text = "Thank you, I'm fine, the gods give me hope and comfort." })
+keywordHandler:addKeyword({ "citizen" }, StdModule.say, { npcHandler = npcHandler, text = "The things we priests know about the citizens are confidential." })
+keywordHandler:addKeyword({ "fight" }, StdModule.say, { npcHandler = npcHandler, text = "It is MY mission to teach, it is YOUR mission to fight!" })
+keywordHandler:addAliasKeyword({ "slay" })
+keywordHandler:addKeyword({ "god" }, StdModule.say, { npcHandler = npcHandler, text = "The gods of good guard us and guide us, the gods of evil want to destroy us and steal our souls!" })
+keywordHandler:addKeyword({ "tibiasula" }, StdModule.say, { npcHandler = npcHandler, text = "Tibiasula lost her life, but out of her essence the world was created." })
+keywordHandler:addKeyword({ "graveyard" }, StdModule.say, { npcHandler = npcHandler, text = "There's something strange in its neighbourhood. But whom we gonna call for help if not the gods?" })
+keywordHandler:addKeyword({ "mausoleum" }, StdModule.say, { npcHandler = npcHandler, text = "There's something strange in its neighbourhood. But whom we gonna call for help if not the gods?" })
+keywordHandler:addKeyword({ "pilgrimage" }, StdModule.say, { npcHandler = npcHandler, text = "Whenever you receive a lethal wound, your vital force is damaged and there is a chance that you lose some of your equipment. With every single of the five {blessings} you have, this damage and chance of loss will be reduced." })
+-- Lore only: Tibra is not a Tranche-7 blessing seller, so no bless child here.
+keywordHandler:addKeyword({ "twist of fate" }, StdModule.say, { npcHandler = npcHandler, text = "The twist of fate will not reduce the death penalty like the other blessings, but instead prevent you from losing your other blessings as well as the amulet of loss, should you wear one." })
+
+-- "help" mirrors the "heal" branches above (leak help = leak heal).
+keywordHandler:addKeyword({ "help" }, StdModule.say, { npcHandler = npcHandler, text = "You are burning. Let me quench those flames." }, function(player)
+	return player:getCondition(CONDITION_FIRE) ~= nil
+end, function(player)
+	player:removeCondition(CONDITION_FIRE)
+	player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
+end)
+keywordHandler:addKeyword({ "help" }, StdModule.say, { npcHandler = npcHandler, text = "You are poisoned. Let me soothe your pain." }, function(player)
+	return player:getCondition(CONDITION_POISON) ~= nil
+end, function(player)
+	player:removeCondition(CONDITION_POISON)
+	player:getPosition():sendMagicEffect(CONST_ME_MAGIC_RED)
+end)
+keywordHandler:addKeyword({ "help" }, StdModule.say, { npcHandler = npcHandler, text = "You are electrified, my child. Let me help you to stop trembling." }, function(player)
+	return player:getCondition(CONDITION_ENERGY) ~= nil
+end, function(player)
+	player:removeCondition(CONDITION_ENERGY)
+	player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
+end)
+keywordHandler:addKeyword({ "help" }, StdModule.say, { npcHandler = npcHandler, text = "You are hurt, my child. I will heal your wounds." }, function(player)
+	return player:getHealth() < 40
+end, function(player)
+	local health = player:getHealth()
+	if health < 40 then
+		player:addHealth(40 - health)
+	end
+	player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
+end)
+keywordHandler:addKeyword({ "help" }, StdModule.say, { npcHandler = npcHandler, text = "You aren't looking that bad. Sorry, I can't help you. But if you are looking for additional protection you should go on the {pilgrimage} of ashes or get the protection of the {twist of fate} here." })
+
+-- Donation (leak tibra.npc Topic=1, price 15 gold).
+local function addDonationKeyword(word)
+	local node = keywordHandler:addKeyword({ word }, StdModule.say, { npcHandler = npcHandler, text = "Do you want to make a donation?" })
+	node:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "May the gods bless you!", reset = true }, function(player)
+		return player:getMoney() >= 15
+	end, function(player)
+		player:removeMoney(15)
+	end)
+	node:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "Don't be ashamed, but you lack the gold.", reset = true })
+	node:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "As you wish.", reset = true })
+end
+addDonationKeyword("donation")
+addDonationKeyword("gold")
+addDonationKeyword("money")
+
+-- Confession (leak tibra.npc Topic=3/4; leak's "chilid" typo fixed).
+local sinNode = keywordHandler:addKeyword({ "sin" }, StdModule.say, { npcHandler = npcHandler, text = "Do you wish to confess your sins, my child?" })
+keywordHandler:addAliasKeyword({ "sins" })
+local sinYesNode = sinNode:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "So tell me, what shadows your soul, my child." })
+sinYesNode:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "Meditate on that and pray for your soul.", reset = true })
+sinNode:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "As you wish.", reset = true })
+
+-- Marriage ceremony: SOFT-FAIL. The leak's full rite needs both partners
+-- present for sex-specific vows and a soul-binding step this file cannot
+-- perform; the opening dialogue is ported and the rite itself is referred
+-- to Lynda, whose marriage system is live in this datapack.
+local marriageNode = keywordHandler:addKeyword({ "marriage ceremony" }, StdModule.say, { npcHandler = npcHandler, text = "So you want me to initiate a marriage ceremony?" })
+keywordHandler:addAliasKeyword({ "marriage" })
+marriageNode:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "The binding rite itself is kept by Lynda — speak to her when you are both prepared and ready, my child.", reset = true })
+marriageNode:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "Perhaps another time, marriage isn't a step one should consider without love in the heart.", reset = true })
+
 npcHandler:setMessage(MESSAGE_GREET, "Welcome in the name of the gods, pilgrim |PLAYERNAME|!")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, |PLAYERNAME|. May the gods be with you to guard and guide you, my child!")
 

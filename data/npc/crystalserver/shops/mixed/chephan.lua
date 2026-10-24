@@ -23,6 +23,13 @@ npcConfig.flags = {
 	floorchange = false,
 }
 
+-- Voice from angelion-86 Chephan.xml <voices> (also the fandom sound line).
+npcConfig.voices = {
+	interval = 15000,
+	chance = 50,
+	{ text = "Cooking utensils and kitchen equipment! For pros and starters!" },
+}
+
 local keywordHandler = KeywordHandler:new()
 local npcHandler = NpcHandler:new(keywordHandler)
 
@@ -72,6 +79,18 @@ keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler,
 keywordHandler:addKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, text = "That would be: Buckets, bottles, mugs, cups, jugs, plates, baking trays, pots, pans, forks, spoons, knifes, wooden spoons, cleavers, spatulas, and rolling pins." })
 keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "That would be: Buckets, bottles, mugs, cups, jugs, plates, baking trays, pots, pans, forks, spoons, knifes, wooden spoons, cleavers, spatulas, and rolling pins." })
 keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "That would be: Buckets, bottles, mugs, cups, jugs, plates, baking trays, pots, pans, forks, spoons, knifes, wooden spoons, cleavers, spatulas, and rolling pins." })
+-- Leak additions (chephan.npc): "news" carries the family-recipes line
+-- (the serving "new" keyword already had the same text); "goods" is the
+-- leak's alias for the offer list.
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "My recipies are family secrets, sorry." })
+keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = "That would be: Buckets, bottles, mugs, cups, jugs, plates, baking trays, pots, pans, forks, spoons, knifes, wooden spoons, cleavers, spatulas, and rolling pins." })
+
+-- Greet/farewell from the leak (chephan.npc ADDRESS/VANISH lines); the
+-- serving file set none. Angelion's greet variant ("cooking utensils ...
+-- Welcome!") was noted but the leak wording wins per source priority.
+npcHandler:setMessage(MESSAGE_GREET, "Ah, looking for some cooking gear today, |PLAYERNAME|?")
+npcHandler:setMessage(MESSAGE_FAREWELL, "So long, |PLAYERNAME|.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "So long, |PLAYERNAME|.")
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 

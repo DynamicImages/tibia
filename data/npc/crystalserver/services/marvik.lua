@@ -50,6 +50,18 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
+-- Leak greet (Albert pattern): druids get the returning-pupil line,
+-- everyone else the cave welcome. The file previously set no greet at all.
+local function greetCallback(npc, creature)
+	local player = Player(creature)
+	if table.contains({ 2, 6 }, player:getVocation():getId()) then
+		npcHandler:setMessage(MESSAGE_GREET, "Nice to see you again, |PLAYERNAME|!")
+	else
+		npcHandler:setMessage(MESSAGE_GREET, "Welcome to my cave, |PLAYERNAME|. How may I help you?")
+	end
+	return true
+end
+
 keywordHandler:addKeyword({ "spells" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = "I can teach you {attack} spells, {healing} spells, {support} spells and spells for {runes}. What kind of spell do you wish to learn? I can also tell you which spells are available at your {level}.",
@@ -217,6 +229,59 @@ nodeLevels:addChildKeyword({ "13" }, StdModule.say, { npcHandler = npcHandler, o
 nodeLevels:addChildKeyword({ "10" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 10 I have {Cure Poison} for 150 gold." })
 nodeLevels:addChildKeyword({ "8" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 8 I have {Apprentice's Strike} for free, {Find Person} for 80 gold, {Light} for free and {Light Healing} for free." })
 nodeLevels:addChildKeyword({ "1" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 1 I have {Chill Out} for free, {Magic Patch} for free and {Mud Attack} for free." })
+
+-- Flavour dialogue from the leak (tibia-leak-npc/npc/marvik.npc) plus the
+-- s2ward transcript's extra lines (eclesius, kingsday). The teach tree
+-- above is NOT touched: it is already the complete 8.6 set (verified
+-- against leak + classic) -- see the report for the two apparent gaps
+-- that are not gaps. Deliberately NOT added: the singular "spell"
+-- refusal (the teach intro lives on "spells"; a blanket refusal line
+-- would shadow druids) and the leak's first-rod gift (snakebite rod
+-- 3066, once, QuestValue 333 -- no equivalent storage exists in this
+-- datapack, so an ungated grant would be repeatable).
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am Marvik. Probably you heard from me." })
+keywordHandler:addKeyword({ "marvik" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Marvik is my name, so what?" })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am the chief druid. I am responsible for all members." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Eh, I haven't seen daylight for a long time. So, don't ask me, what time it is." })
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Why are you so concerned with news, if you haven't even understood the old things you know?" })
+keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Kings come and go." })
+keywordHandler:addKeyword({ "tibianus" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Kings come and go." })
+keywordHandler:addKeyword({ "army" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I don't care about armies." })
+keywordHandler:addKeyword({ "general" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I don't care about armies." })
+keywordHandler:addKeyword({ "magic" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Everyone who joins the Druids has the opportunity to learn many magic spells." })
+keywordHandler:addKeyword({ "power" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Everyone who joins the Druids has the opportunity to learn many magic spells." })
+keywordHandler:addKeyword({ "druid" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am a druid. Druids concentrate their magic on defence, healing, and nature." })
+keywordHandler:addKeyword({ "sorcerer" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Sorcerers are very aggressive. They use their power for fighting and killing." })
+keywordHandler:addKeyword({ "member" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Our members use their magic power to protect their life and the life of other creatures." })
+keywordHandler:addKeyword({ "crunor" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Crunor, the eternal tree, is more than nature. Even more as the sum of each part of nature." })
+keywordHandler:addKeyword({ "crunor's caress" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "It was a small order of druids in the past. Their followers wanted the druids to become more involved with daily affairs of men." })
+keywordHandler:addKeyword({ "crunors caress" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "It was a small order of druids in the past. Their followers wanted the druids to become more involved with daily affairs of men." })
+keywordHandler:addKeyword({ "vocation" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Your vocation is your profession. There are four vocations in Tibia: Druids, paladins, knights, and sorcerers." })
+keywordHandler:addKeyword({ "spellbook" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "In a spellbook, your spells are listed. There you will find the pronunciation of each spell. If you want to buy one, visit Muriel, the sorcerer." })
+keywordHandler:addKeyword({ "eclesius" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "A confused magician living outside of the city walls. I never talked to him." })
+keywordHandler:addKeyword({ "baxter" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I don't know him." })
+keywordHandler:addKeyword({ "bozo" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I don't like his kind of humour." })
+keywordHandler:addKeyword({ "mcronald" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The McRonalds are true believers." })
+keywordHandler:addKeyword({ "sherry" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The McRonalds are true believers." })
+keywordHandler:addKeyword({ "donald" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The McRonalds are true believers." })
+keywordHandler:addKeyword({ "elane" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Paladins are quite proud of their magic but lack the understandig of the powers they wield." })
+keywordHandler:addKeyword({ "frodo" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "A little more seriousity would suite him well." })
+keywordHandler:addKeyword({ "gorn" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "A shopkeeper." })
+keywordHandler:addKeyword({ "gregor" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Warriors are the main recipients of our healing powers." })
+keywordHandler:addKeyword({ "harkath bloodblade" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I understand, he's a warrior of some kind." })
+keywordHandler:addKeyword({ "harkath" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I understand, he's a warrior of some kind." })
+keywordHandler:addKeyword({ "lynda" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Though she focuses not only on Crunor, she is an enlightened person." })
+keywordHandler:addKeyword({ "muriel" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "So much power and so little philosophy ... a dangerous combination indeed." })
+keywordHandler:addKeyword({ "oswald" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "He saws the seeds of evil through spreading rumours." })
+keywordHandler:addKeyword({ "quentin" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "He is a great healer." })
+keywordHandler:addKeyword({ "sam" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "An armourer." })
+keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "A misguided follower of evil." })
+keywordHandler:addKeyword({ "lugri" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "A misguided soul who lost the path in the darkness." })
+keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Even in my visions, I couldn't get any enlightenment about the whereabouts of this weapon of legend." })
+keywordHandler:addKeyword({ "kingsday" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Don't get distracted from your real tasks." })
+
+npcHandler:setMessage(MESSAGE_FAREWELL, "Farewell.")
+npcHandler:setCallback(CALLBACK_GREET, greetCallback)
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 

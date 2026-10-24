@@ -58,9 +58,16 @@ local function onReleaseFocus(npc, creature)
 	ClearTerebanMessages(npc, creature)
 end
 
+
+npcConfig.voices = {
+	interval = 15000,
+	chance = 50,
+	{ text = "Sigh." },
+}
 npcHandler:setMessage(MESSAGE_GREET, "Greetings, friend. Good you are showing up.")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:setCallback(CALLBACK_REMOVE_INTERACTION, onReleaseFocus)
+npcHandler:setMessage(MESSAGE_FAREWELL, "Farewell.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table

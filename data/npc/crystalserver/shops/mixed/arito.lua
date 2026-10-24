@@ -52,6 +52,17 @@ end
 
 local function greetCallback(npc, player)
 	if player:getStorageValue(Storage.Quest.U8_1.TibiaTales.AritosTask) == 2 then
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "akh" }, StdModule.say, { npcHandler = npcHandler, text = "The Akh is our body, both in death and in life." })
+keywordHandler:addKeyword({ "akh'rah uthun" }, StdModule.say, { npcHandler = npcHandler, text = "The Akh'rah Uthun is what constitutes our self." })
+keywordHandler:addKeyword({ "ascension" }, StdModule.say, { npcHandler = npcHandler, text = "For us mortals ascension is but a distant dream." })
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you bread, cheese, ham or meat." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you bread, cheese, ham or meat." })
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "I've heard some blasphemous adventurers have excavated one of the ancient burial sites in the desert." })
+keywordHandler:addKeyword({ "rumors" }, StdModule.say, { npcHandler = npcHandler, text = "I've heard some blasphemous adventurers have excavated one of the ancient burial sites in the desert." })
+keywordHandler:addKeyword({ "undead" }, StdModule.say, { npcHandler = npcHandler, text = "Undeath is a blessing." })
+keywordHandler:addKeyword({ "undeath" }, StdModule.say, { npcHandler = npcHandler, text = "Undeath is a blessing." })
 		npcHandler:setMessage(MESSAGE_GREET, "Thank god you are back!! Did you find....err...what we were talking about??")
 	else
 		npcHandler:setMessage(MESSAGE_GREET, "Be mourned, pilgrim in flesh. Be mourned in my tavern.")

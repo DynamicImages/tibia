@@ -69,6 +69,9 @@ keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, 
 keywordHandler:addKeyword({ "potion" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You may be interested in my life and mana fluids." })
 keywordHandler:addKeyword({ "fluid" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You may be interested in my life and mana fluids." })
 
+npcHandler:setMessage(MESSAGE_GREET, "Oh, |PLAYERNAME| is that you? You look inconveniently healthy.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Bye.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Bye.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {
@@ -98,4 +101,17 @@ end
 -- On check npc shop message (look item)
 npcType.onCheckItem = function(npc, player, clientId, subType) end
 
+
+npcConfig.voices = {
+	interval = 15000,
+	chance = 50,
+	{ text = "Selling potions for humans and poison for undead creatures." },
+}
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You may be interested in my life and mana fluids." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You may be interested in my life and mana fluids." })
+keywordHandler:addKeyword({ "flask" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You may be interested in my life and mana fluids." })
+keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You may be interested in my life and mana fluids." })
+keywordHandler:addKeyword({ "vial" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You may be interested in my life and mana fluids." })
 npcType:register(npcConfig)

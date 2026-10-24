@@ -55,6 +55,12 @@ local function greetCallback(npc, creature)
 	local playerId = player:getId()
 
 	if player:getStorageValue(Storage.Quest.U7_8.MageAndSummonerOutfits.AddonWand) < 1 then
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "cathedral" }, StdModule.say, { npcHandler = npcHandler, text = "The cathedral was meant to be a centre of piety and believe. A prayer to the gods that had become solid. ..." })
+keywordHandler:addKeyword({ "cult" }, StdModule.say, { npcHandler = npcHandler, text = "The cult is secretly looking for the unsatisfied, disgrunteled and poor. Its members promise such sad individuals wealth, revenge and a cause. ..." })
+keywordHandler:addKeyword({ "humble path" }, StdModule.say, { npcHandler = npcHandler, text = "There are no records about the foundation of this order, and it is unknown where its 'monks' come from. Yet, travellers told us that they are living near the remains of the dark cathedral." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am a priestess and I travelled here to learn about that order of the humble path I heard about. ..." })
 		npcHandler:setMessage(MESSAGE_GREET, "The gods must be praised that I am finally saved. I do not have many worldly possessions, but please accept a small reward, do you?")
 	elseif player:getStorageValue(Storage.Quest.U7_8.MageAndSummonerOutfits.AddonWand) >= 1 then
 		npcHandler:setMessage(MESSAGE_GREET, "Thanks for saving my life! Should I teleport you out of the Dark Cathedral?")

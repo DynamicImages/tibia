@@ -113,6 +113,11 @@ keywordHandler:addKeyword({ "trip" }, StdModule.say, { npcHandler = npcHandler, 
 -- ("It's 3:42 pm right now."); the classic uses the |TIME| substitution.
 keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It's |TIME| right now. The next flight is scheduled soon." })
 
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "derfia" }, StdModule.say, { npcHandler = npcHandler, text = "So you heared about haunted Drefia? Many adventures travel there to test their skills against the undead: vampires, mummies, and ghosts." })
+keywordHandler:addKeyword({ "flying carpet" }, StdModule.say, { npcHandler = npcHandler, text = "You can buy flying carpets only in Darashia." })
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "I heard too many news to recall them all." })
 npcHandler:setMessage(MESSAGE_GREET, "Daraman's blessings, traveller |PLAYERNAME|.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Daraman's blessings")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Daraman's blessings")

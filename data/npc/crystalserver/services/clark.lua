@@ -76,7 +76,17 @@ keywordHandler:addKeyword({ "lizard" }, StdModule.say, { npcHandler = npcHandler
 keywordHandler:addKeyword({ "dworc" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "They fear our power and hide in some caves." })
 keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "It is |TIME| right now." })
 
+npcHandler:setMessage(MESSAGE_GREET, "Hello.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Goodbye.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Goodbye.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "apes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Rest assured, we will handle that problem." })
+keywordHandler:addKeyword({ "dwarfs" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Dwarves are impressive fighters. The Venorans talked about hiring some of them as mercenaries to help us out." })
+keywordHandler:addKeyword({ "dworcs" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "They fear our power and hide in some caves." })
+keywordHandler:addKeyword({ "elfs" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "My guess is that those elves are secretly allied with Carlin. I would not trust an elf if I would meet one." })
+keywordHandler:addKeyword({ "guards" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The guards of Port Hope are led by Lord Seamus, a nobleman from Thais." })
 npcType:register(npcConfig)

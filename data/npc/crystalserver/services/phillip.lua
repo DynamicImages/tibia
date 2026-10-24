@@ -76,6 +76,12 @@ keywordHandler:addKeyword({ "lugri" }, StdModule.say, { npcHandler = npcHandler,
 keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, text = "He is a follower of evil. His powers were boosted by a sinister force and he is beyond human restrictions now." })
 keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "This weapon is said to be very powerful and unique. It was hidden in ancient times and now is thought to be lost." })
 
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, text = "I don't like rumours." })
+keywordHandler:addKeyword({ "rumo" }, StdModule.say, { npcHandler = npcHandler, text = "I don't like rumours." })
+keywordHandler:addKeyword({ "thank" }, StdModule.say, { npcHandler = npcHandler, text = "You don't have to thank me, it's only my duty." })
+keywordHandler:addKeyword({ "tod" }, StdModule.say, { npcHandler = npcHandler, text = "Tod will come and save us all. He will bring freedom and beer to the men of Carlin." })
 npcHandler:setMessage(MESSAGE_GREET, "Hello, mighty adventurer |PLAYERNAME|. Can I teach you something you don't know?")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Go and be careful. Remember what you have learned!")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Did the bell ring?")

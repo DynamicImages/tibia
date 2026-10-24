@@ -114,6 +114,12 @@ keywordHandler:addKeyword({ "go" }, StdModule.say, { npcHandler = npcHandler, on
 keywordHandler:addKeyword({ "bo" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "<wiggle>" })
 keywordHandler:addKeyword({ "ar" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Woof!" })
 
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "an" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Grrrr!" })
+keywordHandler:addKeyword({ "cat queen eloise" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "GRRRRRRR! WOOOOOOF! WOOOOOF! WOOOOOF!" })
+keywordHandler:addKeyword({ "how are you king tibianus" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Wooooof! <wiggle> <wiggle> <wiggle>" })
+keywordHandler:addKeyword({ "th" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "<sniff>" })
 npcHandler:setMessage(MESSAGE_GREET, "<sniff> Woof! <sniff>")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Woof! <wiggle>")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Woof! <wiggle>")

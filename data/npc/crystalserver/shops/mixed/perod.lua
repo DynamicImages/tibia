@@ -118,6 +118,14 @@ keywordHandler:addKeyword({ "book" }, StdModule.say, { npcHandler = npcHandler, 
 keywordHandler:addKeyword({ "ammunition" }, StdModule.say, { npcHandler = npcHandler, text = "Do you need arrows for a bow, or bolts for a crossbow?" })
 keywordHandler:addKeyword({ "ammo" }, StdModule.say, { npcHandler = npcHandler, text = "Do you need arrows for a bow, or bolts for a crossbow?" })
 
+-- Leak-only dialogue (perod.npc) + his greet, which the serving file lacked.
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am Perod, how could you forget that, |PLAYERNAME|? We fought back-to-back in those troll caves on Rookgard a long time ago." })
+keywordHandler:addKeyword({ "jungle" }, StdModule.say, { npcHandler = npcHandler, text = "The jungle is full of adventures and secrets that wait to be explored. Some years ago I would have surely enjoyed that. ..." })
+keywordHandler:addKeyword({ "apes" }, StdModule.say, { npcHandler = npcHandler, text = "Their occasional raids give me a chance to train my fighting skills." })
+keywordHandler:addKeyword({ "dworcs" }, StdModule.say, { npcHandler = npcHandler, text = "It's the jungle variant of the orcs. I guess no matter where you go, there is always some orc waiting behind some bush, ready to thrust his blade in your body." })
+keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = "I offer fishing rods, sixpacks of worms, shovels, picks, scythes, bags, ropes, backpacks, plates, jugs, mugs, cups, bottles, buckets, scrolls, documents, parchments, footballs, watches, books, torches, machetes, presents and ammunition." })
+
+npcHandler:setMessage(MESSAGE_GREET, "Greetings, dear |PLAYERNAME|. What do you need?")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, |PLAYERNAME|.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye, |PLAYERNAME|.")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

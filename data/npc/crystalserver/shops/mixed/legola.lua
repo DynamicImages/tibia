@@ -109,6 +109,7 @@ end, function(player)
 	player:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
 end)
 
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Bye.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {
@@ -214,4 +215,23 @@ end
 -- On check npc shop message (look item)
 npcType.onCheckItem = function(npc, player, clientId, subType) end
 
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "advantage" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The guild will help paladins to improve their skills. Besides we offer spells for our members." })
+keywordHandler:addKeyword({ "ghostlands" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Many tried to break that curse, but the evil there is so deep and overwhelmig there seems to be no hope." })
+keywordHandler:addKeyword({ "healing spells" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "In this category I have '{Cure Poison}', '{Divine Healing}', '{Intense Healing}' and '{Light Healing}'." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am the local leader of the paladins' guild. I am trainer and teacher to our members." })
+keywordHandler:addKeyword({ "magician" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Paladins learn to use most runes and can cast some usefull spells." })
+keywordHandler:addKeyword({ "member" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Paladins profit from their chosen vocation. It has many advantages to be a paladin." })
+keywordHandler:addKeyword({ "missile" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Paladins are missile fighters, unequaled in Tibia!" })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "My name is Legola. I am the head of the local paladins' guild." })
+keywordHandler:addKeyword({ "paladin" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Paladins are great warriors and able magicians. Besides we are deadly missile fighters. Many people in Tibia want to join us." })
+keywordHandler:addKeyword({ "profit" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The guild will help paladins to improve their skills. Besides we offer spells for our members." })
+keywordHandler:addKeyword({ "skill" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Paladins are great warriors and able magicians. Besides we are deadly missile fighters. Many people in Tibia want to join us." })
+keywordHandler:addKeyword({ "spellbook" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "In a spellbook, your spells are listed. There you will find the pronunciation of each spell. If you want to buy one, visit the magicians' shop in the south of Carlin." })
+keywordHandler:addKeyword({ "support spells" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "In this category I have '{Conjure Arrow}', '{Conjure Bolt}', '{Conjure Explosive Arrow}', '{Conjure Piercing Bolt}', '{Conjure Poisoned Arrow}', '{Conjure Sniper Arrow}', '{Destroy Field}', '{Find Person}', '{Great Light}' and '{Light}'." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "It is |TIME|." })
+keywordHandler:addKeyword({ "vocation" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Your vocation is your profession. There are four vocations in Tibia: Paladins, knights, sorcerers, and druids." })
+keywordHandler:addKeyword({ "warrior" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Of course, we aren't as strong as knights, but no druid or sorcerer will ever defeat a paladin with a sword." })
+keywordHandler:addKeyword({ "woman" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "All guild leaders in Carlin are chosen for their wisdom, and so all are women." })
 npcType:register(npcConfig)

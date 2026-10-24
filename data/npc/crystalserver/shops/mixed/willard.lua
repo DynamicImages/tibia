@@ -104,6 +104,9 @@ keywordHandler:addKeyword({ "carlin" }, StdModule.say, { npcHandler = npcHandler
 keywordHandler:addKeyword({ "edron" }, StdModule.say, { npcHandler = npcHandler, text = "Edron is a fine city to live in." })
 keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, text = "Rumors are too sinister things that a true warrior would care for them." })
 keywordHandler:addKeyword({ "rumo" }, StdModule.say, { npcHandler = npcHandler, text = "Rumors are too sinister things that a true warrior would care for them." })
+-- Full forms from the leak (willard.npc): "news" / "rumors".
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "Rumors are too sinister things that a true warrior would care for them." })
+keywordHandler:addKeyword({ "rumors" }, StdModule.say, { npcHandler = npcHandler, text = "Rumors are too sinister things that a true warrior would care for them." })
 keywordHandler:addKeyword({ "buy" }, StdModule.say, { npcHandler = npcHandler, text = "What do you need? I sell weapons, armors, helmets, and shields." })
 keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "What do you need? I sell weapons, armors, helmets, and shields." })
 keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "What do you need? I sell weapons, armors, helmets, and shields." })

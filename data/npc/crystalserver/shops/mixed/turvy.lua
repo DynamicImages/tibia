@@ -91,6 +91,7 @@ keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler,
 keywordHandler:addKeyword({ "carlin" }, StdModule.say, { npcHandler = npcHandler, text = "Those women really know how to run things - look at how well the trade is going there!" })
 keywordHandler:addKeyword({ "kazordoon" }, StdModule.say, { npcHandler = npcHandler, text = "You need to shrink before you go there - they say the dwarves aren't too keen on sharing their mountain with us Tibians." })
 keywordHandler:addKeyword({ "dwarf" }, StdModule.say, { npcHandler = npcHandler, text = "I don't know much about them - there are some civilised dwarves, of course, but I can never tell whether they are male or female." })
+keywordHandler:addKeyword({ "dwarves" }, StdModule.say, { npcHandler = npcHandler, text = "I don't know much about them - there are some civilised dwarves, of course, but I can never tell whether they are male or female." })
 keywordHandler:addKeyword({ "Ab'dendriel" }, StdModule.say, { npcHandler = npcHandler, text = "Aah... a beautiful leafy city. Shame about the elves." })
 keywordHandler:addKeyword({ "elves" }, StdModule.say, { npcHandler = npcHandler, text = "Elves are good with a bow and arrow, or so I am told. Shame that they are no good at peace-making." })
 keywordHandler:addKeyword({ "chester" }, StdModule.say, { npcHandler = npcHandler, text = "I have never heard any rumours concerning him, isn't that odd?" })

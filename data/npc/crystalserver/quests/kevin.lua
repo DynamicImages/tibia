@@ -302,8 +302,43 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
+-- Lore dialogue (leak kevin.npc) + generic postman set (leak gen-post.ndb),
+-- same shape as the Dove port: 'mail' keyword with a 'yes' child, no catch-all child.
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Kevin. Kevin Postner, that is." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am the head of the Tibian Postmaster's Guild." })
+keywordHandler:addKeyword({ "guild" }, StdModule.say, { npcHandler = npcHandler, text = "We are a powerful organisation that is vital part of Tibian society. It's a honour and a privilege to be a member." })
+keywordHandler:addKeyword({ "postmaster" }, StdModule.say, { npcHandler = npcHandler, text = "We are a powerful organisation that is vital part of Tibian society. It's a honour and a privilege to be a member." })
+keywordHandler:addKeyword({ "postmasters guild" }, StdModule.say, { npcHandler = npcHandler, text = "We are a powerful organisation that is vital part of Tibian society. It's a honour and a privilege to be a member." })
+keywordHandler:addKeyword({ "academy" }, StdModule.say, { npcHandler = npcHandler, text = "Ah, yes! One day I will found a postofficers academy. Perhaps with the help of our most able members. But rhats a task for another day." })
+keywordHandler:addKeyword({ "wally" }, StdModule.say, { npcHandler = npcHandler, text = "Wally is my right hand, so to say. He is the head to our guilds office branch." })
+keywordHandler:addKeyword({ "branch" }, StdModule.say, { npcHandler = npcHandler, text = "Well, thers the depot branch, the office brance, the delivery branch and some officers for special operations." })
+
+local mailNode = keywordHandler:addKeyword({ "mail" }, StdModule.say, { npcHandler = npcHandler, text = "Our mail system is unique! And everyone can use it. Do you want to know more about it?" })
+mailNode:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "The Tibia Mail System enables you to send and receive letters and parcels. You can buy them here if you want." })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I'm selling letters and parcels." })
+
+npcHandler:setMessage(MESSAGE_GREET, "Greetings |PLAYERNAME|, what brings you here?")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "How rude!")
+
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+
+npcConfig.shop = {
+	{ itemName = "label", clientId = 3507, buy = 1 },
+	{ itemName = "letter", clientId = 3505, buy = 8 },
+	{ itemName = "parcel", clientId = 3503, buy = 15 },
+}
+-- On buy npc shop message
+npcType.onBuyItem = function(npc, player, itemId, subType, amount, ignore, inBackpacks, totalCost)
+	npc:sellItem(player, itemId, amount, subType, 0, ignore, inBackpacks)
+end
+-- On sell npc shop message
+npcType.onSellItem = function(npc, player, itemId, subtype, amount, ignore, name, totalCost)
+	player:sendTextMessage(MESSAGE_INFO_DESCR, string.format("Sold %ix %s for %i gold.", amount, name, totalCost))
+end
+-- On check npc shop message (look item)
+npcType.onCheckItem = function(npc, player, clientId, subType) end
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

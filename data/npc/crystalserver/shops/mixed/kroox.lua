@@ -22,6 +22,12 @@ npcConfig.flags = {
 	floorchange = false,
 }
 
+npcConfig.voices = {
+	interval = 15000,
+	chance = 50,
+	{ text = "By the sons of fire! Best weapons in town!" },
+}
+
 local keywordHandler = KeywordHandler:new()
 local npcHandler = NpcHandler:new(keywordHandler)
 
@@ -80,6 +86,9 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setMessage(MESSAGE_GREET, "Welcome to Kroox Quality Armor, |PLAYERNAME|! Wanna take a look, ask me for a trade.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye. Come back soon.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye. Come back soon.")
+npcHandler:setMessage(MESSAGE_SENDTRADE, "You look, you like, you buy!")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
@@ -105,6 +114,10 @@ keywordHandler:addKeyword({ "legs" }, StdModule.say, { npcHandler = npcHandler, 
 keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It's |TIME| now." })
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I sell best armor in land. My armor save you life. Better buy much." })
 keywordHandler:addKeyword({ "buy" }, StdModule.say, { npcHandler = npcHandler, text = "What you need? I sell armor, helmets, shields, and legs." })
+-- Leak-only dialogue (kroox.npc): 'name' was folded into 'shop' by the classic port.
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Kroox Shieldbearer, son of Earth, from the Molten Rock." })
+keywordHandler:addKeyword({ "trousers" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling chain legs, and brass legs. What you need?" })
+keywordHandler:addKeyword({ "thanks" }, StdModule.say, { npcHandler = npcHandler, text = "I you thank, too." })
 
 npcConfig.shop = {
 	{ itemName = "battle shield", clientId = 3413, sell = 95 },

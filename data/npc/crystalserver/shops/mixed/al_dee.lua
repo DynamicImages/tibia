@@ -206,6 +206,9 @@ pickKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler,
 pickKeyword:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "Well, then don't.", reset = true })
 keywordHandler:addAliasKeyword({ "small", "axe" })
 
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "equipment" }, StdModule.say, { npcHandler = npcHandler, text = "I sell torches, bags, scrolls, shovels, picks, backpacks, sickles, scythes, ropes, fishing rods and sixpacks of worms. Just tell me what you want to buy." })
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Bye, bye.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Bye, bye |PLAYERNAME|.")
 npcHandler:setMessage(MESSAGE_SENDTRADE, "Take a look in the trade window to your left.")
@@ -214,6 +217,7 @@ npcHandler:setMessage(MESSAGE_GREET, {
 	"You can also ask me about each {citizen} of the isle.",
 })
 
+npcHandler:setMessage(MESSAGE_GREET, "Hello, hello, |PLAYERNAME|! Please come in, look, and buy!")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcType:register(npcConfig)

@@ -91,6 +91,7 @@ keywordHandler:addKeyword({ "vault" }, StdModule.say, { npcHandler = npcHandler,
 keywordHandler:addKeyword({ "stuff" }, StdModule.say, { npcHandler = npcHandler, text = "Ahm. I don't know what it is. Sorry." })
 keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "I buy nearly everything. Just ask." })
 
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Bye")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {

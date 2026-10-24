@@ -5376,7 +5376,12 @@ void ProtocolGame::sendOutfitWindow()
 	msg.addByte(0xC8);
 
 	const bool monkVocationEnabled = ConfigManager::getBoolean(ConfigManager::MONK_VOCATION_ENABLED);
-	const bool supportsOutfitStoreMode = (isAstraClient || isFonticakClient) && getVersion() == 860;
+	// Fonticak deliberately excluded from the store-mode format: its client
+	// parser reads the familiar U16 written below as the outfit count, so the
+	// outfit window list renders empty. Fonticak sessions get the plain OTCv8
+	// writer instead (no familiar bytes, no per-outfit mode/offerId bytes).
+	// The store catalog carries no outfit offers, so the picker loses nothing.
+	const bool supportsOutfitStoreMode = isAstraClient && getVersion() == 860;
 	auto isHiddenOutfit = [monkVocationEnabled](const Outfit* outfit) {
 		return outfit && !monkVocationEnabled && outfit->name == "Monk";
 	};
@@ -5406,7 +5411,7 @@ void ProtocolGame::sendOutfitWindow()
 	}
 
 	AddOutfit(msg, currentOutfit);
-	if (isAstraClient || isFonticakClient) {
+	if (isAstraClient) {
 		const auto familiar = Familiar::getFamiliarInfo(player.get());
 		if (!familiar || currentOutfit.lookFamiliar != familiar->lookType) {
 			currentOutfit.lookFamiliar = 0;
@@ -5489,7 +5494,7 @@ void ProtocolGame::sendOutfitWindow()
 		}
 	}
 
-	if (isAstraClient || isFonticakClient) {
+	if (isAstraClient) {
 		const auto familiar = Familiar::getFamiliarInfo(player.get());
 		msg.add<uint16_t>(familiar ? 1 : 0);
 		if (familiar) {

@@ -23,6 +23,14 @@ npcConfig.flags = {
 	floorchange = false,
 }
 
+npcConfig.voices = {
+	interval = 15000,
+	chance = 50,
+	{ text = "If you need help with letters or parcels, just ask me. I can explain everything." },
+	{ text = "Hey, send a letter to your friend now and then. Keep in touch, you know." },
+	{ text = "Welcome to the post office!" },
+}
+
 local keywordHandler = KeywordHandler:new()
 local npcHandler = NpcHandler:new(keywordHandler)
 
@@ -66,6 +74,12 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("...", npc, creature)
 			npcHandler:setTopic(playerId, 0)
 		end
+	elseif MsgContains(message, "grapes") then
+		-- Leak/legacy: "grapes" on its own re-asks and arms the same topic.
+		if player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission07) >= 1 and player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.MeasurementsDove) ~= 1 then
+			npcHandler:say("Do you happen to have some grapes with you?", npc, creature)
+			npcHandler:setTopic(playerId, 1)
+		end
 	elseif MsgContains(message, "yes") then
 		if npcHandler:getTopic(playerId) == 1 then
 			if player:removeItem(3592, 1) then
@@ -106,6 +120,13 @@ keywordHandler:addKeyword({ "swampelves" }, StdModule.say, { npcHandler = npcHan
 keywordHandler:addKeyword({ "amazon" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "These women are renegades from Carlin, and one of their hidden villages or hideouts might be in the swamp." })
 keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Now it's |TIME|." })
 
+-- Generic postman dialogue (leak gen-post.ndb), shared by every post office NPC.
+local mailNode = keywordHandler:addKeyword({ "mail" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Our mail system is unique! And everyone can use it. Do you want to know more about it?" })
+mailNode:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The Tibia Mail System enables you to send and receive letters and parcels. You can buy them here if you want." })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I'm selling letters and parcels." })
+
+npcHandler:setMessage(MESSAGE_GREET, "Be greeted, noble |PLAYERNAME|.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Come back soon, noble |PLAYERNAME|.")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 

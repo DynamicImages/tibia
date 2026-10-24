@@ -95,6 +95,40 @@ keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, 
 keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "I have shovels, picks, scythes, bags, ropes, backpacks, plates, scrolls, watches, some lightsources, and other stuff." })
 keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I have shovels, picks, scythes, bags, ropes, backpacks, plates, scrolls, watches, some lightsources, and other stuff." })
 keywordHandler:addKeyword({ "stuff" }, StdModule.say, { npcHandler = npcHandler, text = "Water hoses, pitchforks, presents, buckets, bottles, and the like." })
+-- Full-phrase forms from the leaked bashira.npc; the fragment keys above
+-- ("dwar", "human", "good") stay untouched.
+keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = "I sell shovels, picks, scythes, bags, ropes, backpacks, plates, cups, scrolls, parchments, documents, watches, various sources of light, fishing rods and worms." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "I have shovels, picks, scythes, bags, ropes, backpacks, plates, scrolls, watches, some lightsources, and other stuff." })
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "I have shovels, picks, scythes, bags, ropes, backpacks, plates, scrolls, watches, some lightsources, and other stuff." })
+keywordHandler:addKeyword({ "dwarfs" }, StdModule.say, { npcHandler = npcHandler, text = "They have some talent in mining and smithing." })
+keywordHandler:addKeyword({ "humans" }, StdModule.say, { npcHandler = npcHandler, text = "They have nothing to give us." })
+
+-- Vial deposit (leak bashira.npc Topic=4; classic Bashira.lua callback).
+-- Item ids verified by name in items.xml: vial 2874, empty potion flask
+-- 283/284/285, all at 5 gold. The leak's success line carries the total
+-- ("Here you are ... %P gold."); StdModule.say has no amount placeholder,
+-- so the static form is used.
+local function addDepositKeyword(word)
+	local node = keywordHandler:addKeyword({ word }, StdModule.say, { npcHandler = npcHandler, text = "I will pay you 5 gold for every empty vial. Ok?" })
+	node:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "Here you are.", reset = true }, function(player)
+		return player:getItemCount(2874) + player:getItemCount(283) + player:getItemCount(284) + player:getItemCount(285) > 0
+	end, function(player)
+		local count = player:getItemCount(2874) + player:getItemCount(283) + player:getItemCount(284) + player:getItemCount(285)
+		player:removeItem(2874, player:getItemCount(2874))
+		player:removeItem(283, player:getItemCount(283))
+		player:removeItem(284, player:getItemCount(284))
+		player:removeItem(285, player:getItemCount(285))
+		player:addMoney(count * 5)
+	end)
+	node:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "You don't have any empty vials.", reset = true })
+	node:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "Hmm, but please keep Tibia litter free.", reset = true })
+end
+addDepositKeyword("deposit")
+addDepositKeyword("vial")
+addDepositKeyword("flask")
+
+npcHandler:setMessage(MESSAGE_ALREADYFOCUSED, "Wait one moment, |PLAYERNAME|.")
+npcHandler:setMessage(MESSAGE_IDLETIMEOUT, "Asha Thrazi.")
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 npcConfig.shop = {

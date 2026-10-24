@@ -96,6 +96,7 @@ npcConfig.shop = {
 	{ itemName = "lasting exercise sword", clientId = 35285, buy = 10000000, count = 14400 },
 	{ itemName = "lasting exercise wraps", clientId = 50295, buy = 10000000, subType = 14400 },
 	{ itemName = "longsword", clientId = 3285, buy = 160, sell = 51 },
+	{ itemName = "machete", clientId = 3308, buy = 35 },
 	{ itemName = "mace", clientId = 3286, buy = 90, sell = 30 },
 	{ itemName = "morning star", clientId = 3282, buy = 430, sell = 100 },
 	{ itemName = "orcish axe", clientId = 3316, sell = 350 },
@@ -104,6 +105,7 @@ npcConfig.shop = {
 	{ itemName = "short sword", clientId = 3294, buy = 26, sell = 10 },
 	{ itemName = "sickle", clientId = 3293, buy = 7, sell = 3 },
 	{ itemName = "spike sword", clientId = 3271, buy = 8000, sell = 240 },
+	{ itemName = "spear", clientId = 3277, buy = 10, sell = 3 },
 	{ itemName = "sword", clientId = 3264, buy = 85, sell = 25 },
 	{ itemName = "throwing knife", clientId = 3298, buy = 25, sell = 2 },
 	{ itemName = "two handed sword", clientId = 3265, buy = 950, sell = 450 },
@@ -126,6 +128,22 @@ keywordHandler:addKeyword({ "amazons" }, StdModule.say, { npcHandler = npcHandle
 keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, text = "Make sure to buy some extra weapons before facing that one." })
 keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "I heard the amazons are after it." })
 keywordHandler:addKeyword({ "swamps" }, StdModule.say, { npcHandler = npcHandler, text = "Don't go exploring without weapons. Especially you'll need a machete." })
+-- Leak/classic dialogue the serving file missed (romella.npc).
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am Romella, and I will be serving you today." })
+keywordHandler:addKeyword({ "shop" }, StdModule.say, { npcHandler = npcHandler, text = "I am Romella, and I will be serving you today." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It is |TIME|." })
+keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, text = "The only royal thing we feel here is the royal tax." })
+keywordHandler:addKeyword({ "tibianus" }, StdModule.say, { npcHandler = npcHandler, text = "The only royal thing we feel here is the royal tax." })
+keywordHandler:addKeyword({ "amazon" }, StdModule.say, { npcHandler = npcHandler, text = "I wonder how they finance themselves. I bet they are secretly trading in some strange stuff." })
+keywordHandler:addKeyword({ "help" }, StdModule.say, { npcHandler = npcHandler, text = "The weapons we sell are all help you need." })
+keywordHandler:addKeyword({ "monster" }, StdModule.say, { npcHandler = npcHandler, text = "Just buy enough weapons and you don't have to fear them." })
+keywordHandler:addKeyword({ "swamp" }, StdModule.say, { npcHandler = npcHandler, text = "Don't go exploring without weapons. Especially you'll need a machete." })
+keywordHandler:addKeyword({ "thank" }, StdModule.say, { npcHandler = npcHandler, text = "You are welcome." })
+keywordHandler:addKeyword({ "thanks" }, StdModule.say, { npcHandler = npcHandler, text = "You are welcome." })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I sell several weapons." })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "I sell several weapons." })
+keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "I sell several weapons." })
+keywordHandler:addKeyword({ "weapon" }, StdModule.say, { npcHandler = npcHandler, text = "I have hand axes, axes, spears, maces, battle hammers, swords, rapiers, daggers, sabres, and machetes. What's your choice?" })
 npcHandler:setMessage(MESSAGE_GREET, "I welcome thee, |PLAYERNAME|! I suppose you are looking for a trade in fine weapons!")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Goodbye and please bring more gold next time <chuckles>. I mean, it would be nice to see you again.")
 -- On buy npc shop message

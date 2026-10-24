@@ -126,6 +126,15 @@ keywordHandler:addKeyword({ "tom" }, StdModule.say, { npcHandler = npcHandler, t
 keywordHandler:addKeyword({ "dallheim" }, StdModule.say, { npcHandler = npcHandler, text = "He is a great warrior and our protector." })
 keywordHandler:addAliasKeyword({ "zerbrus" })
 
+-- Ported from leak leedelle.npc + legacy/classic Lee'Delle.lua (FULL BEHAVIOUR Wave 2):
+-- dialogue only. The proven football sale and honey-flower exchange below are untouched,
+-- as is her shop. Leak talk-trade trees not ported (8.6 uses the shop window).
+keywordHandler:addKeyword({ "bug" }, StdModule.say, { npcHandler = npcHandler, text = "There are several bugs in the wildernes." })
+keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, text = "Thais is the capital of the thaian empire." })
+keywordHandler:addKeyword({ "pick" }, StdModule.say, { npcHandler = npcHandler, text = "Sorry I fear the only picks left on this isle are in the posession of Al Dee." })
+keywordHandler:addKeyword({ "sell club" }, StdModule.say, { npcHandler = npcHandler, text = "I don't buy this garbage!" })
+keywordHandler:addKeyword({ "reward" }, StdModule.say, { npcHandler = npcHandler, text = "I really love flowers. My favourites are {honey flowers}. Sadly, they are very rare on this isle. If you can find one for me, I'll give you a little reward." })
+
 -- Football
 local footballKeyword = keywordHandler:addKeyword({ "football" }, StdModule.say, { npcHandler = npcHandler, text = "Do you want to buy a football for 111 gold?" })
 footballKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "Here you go.", reset = true }, function(player)

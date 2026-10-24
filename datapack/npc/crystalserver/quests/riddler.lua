@@ -171,6 +171,10 @@ keywordHandler:addKeyword({ "treasure" }, StdModule.say, { npcHandler = npcHandl
 keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am known as the riddler. That is all you need to know." })
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am the guardian of the paradox tower." })
 keywordHandler:addKeyword({ "key" }, StdModule.say, { npcHandler = npcHandler, text = "The key of this tower! You will never find it! A malicious plant spirit is guarding it!." })
+-- Leak-only dialogue (riddler.npc): quiz mechanics above are the proven port and stay untouched.
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It is the age of the talon." })
+keywordHandler:addKeyword({ "guard" }, StdModule.say, { npcHandler = npcHandler, text = "I am guarding the treasures of the tower. Only those who pass the {test} of the three sigils may pass." })
+keywordHandler:addKeyword({ "sigil" }, StdModule.say, { npcHandler = npcHandler, text = "Death awaits those who fail the test of the three seals! Do you really want me to test you?" })
 keywordHandler:addAliasKeyword({ "door" })
 
 npcHandler:setMessage(MESSAGE_GREET, "|PLAYERNAME| HEHEHEHE! Another fool visits the {tower}! Excellent!")

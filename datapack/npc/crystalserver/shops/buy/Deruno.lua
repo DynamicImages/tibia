@@ -45,7 +45,8 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
-keywordHandler:addKeyword({ "offer", "wares" }, StdModule.say, { npcHandler = npcHandler, text = "Ask me for {trade} and I'll show you my offers." })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "Ask me for {trade} and I'll show you my offers." })
+keywordHandler:addKeyword({ "wares" }, StdModule.say, { npcHandler = npcHandler, text = "Ask me for {trade} and I'll show you my offers." })
 
 npcHandler:setMessage(MESSAGE_GREET, "Hello |PLAYERNAME|. Say {trade} to see my offers.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Farewell, |PLAYERNAME|!")

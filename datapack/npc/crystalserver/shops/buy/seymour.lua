@@ -80,7 +80,7 @@ keywordHandler:addAliasKeyword({ "farewell" })
 -- (single argument), so the original canary-style `function(player, data)` with
 -- data[1] can never work here (data is always nil). The count is parsed from the
 -- spoken message instead.
-local ratsKeyword = keywordHandler:addKeyword({ "%d+", "dead", "rat" }, function(cid, message, keywords, parameters, node)
+local function ratsCallback(cid, message, keywords, parameters, node)
 	local player = Player(cid)
 	if not player then
 		return false
@@ -97,7 +97,12 @@ local ratsKeyword = keywordHandler:addKeyword({ "%d+", "dead", "rat" }, function
 		npcHandler:say("Have you brought a dead rat to me to pick up your reward?", cid)
 	end
 	return true
-end, { npcHandler = npcHandler })
+end
+local ratsKeyword = keywordHandler:addKeyword({ "%d+", "dead", "rat" }, ratsCallback, { npcHandler = npcHandler })
+-- Companion node for the no-count form ("dead rat"): with all-fragments-in-order
+-- matching, the counted node above can no longer fire without a number, but the
+-- callback explicitly supports it (count defaults to 1).
+local ratsKeywordNoCount = keywordHandler:addKeyword({ "dead", "rat" }, ratsCallback, { npcHandler = npcHandler })
 ratsKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "Thank you! Here is your reward.", reset = true }, function(player)
 	local count = npcHandler.rats[player.uid] or 1
 	return player:getItemCount(3994) >= count
@@ -118,6 +123,10 @@ ratsKeyword:addChildKeyword({ "yes" }, function(cid, message, keywords, paramete
 	return true
 end, { npcHandler = npcHandler })
 ratsKeyword:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "Go and find some rats to kill!", reset = true })
+-- Share the same child nodes (yes / fallback) with the no-count companion node.
+for i = 1, #ratsKeyword.children do
+	ratsKeywordNoCount:addChildKeywordNode(ratsKeyword.children[i])
+end
 
 -- Quest
 local boxKeyword = keywordHandler:addKeyword({ "box" }, StdModule.say, { npcHandler = npcHandler, text = "Do you have a suitable present box for me?" })

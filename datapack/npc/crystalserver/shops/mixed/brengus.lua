@@ -23,6 +23,12 @@ npcConfig.flags = {
 	floorchange = false,
 }
 
+npcConfig.voices = {
+	interval = 15000,
+	chance = 50,
+	{ text = "Best weapons and armors in town!" },
+}
+
 local keywordHandler = KeywordHandler:new()
 local npcHandler = NpcHandler:new(keywordHandler)
 
@@ -81,6 +87,15 @@ keywordHandler:addKeyword({ "shield" }, StdModule.say, { npcHandler = npcHandler
 keywordHandler:addKeyword({ "trousers" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling chain legs. Do you want to buy some?" })
 keywordHandler:addKeyword({ "legs" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling chain legs. Do you want to buy some?" })
 keywordHandler:addKeyword({ "tusk" }, StdModule.say, { npcHandler = npcHandler, text = "Sorry, I'm not interested in tusks, but you might want to offer them to Zaidal - as far as I know he uses them for making tables and chairs." })
+-- Leak-only dialogue (brengus.npc): "edron" carried the island text the classic
+-- port folded into "carlin"; plurals were *-aliases in the leak.
+keywordHandler:addKeyword({ "edron" }, StdModule.say, { npcHandler = npcHandler, text = "A rich and lovely island. Sadly those knights kept our tradesmen out of business for some unknown reason. I am convinced after seeing our success with this colony here, the king will allow Venore to become more present over there too." })
+keywordHandler:addKeyword({ "apes" }, StdModule.say, { npcHandler = npcHandler, text = "They are neither skilled in a craft nor do they know about the concept of trade. They constantly raid our colony to steal items." })
+keywordHandler:addKeyword({ "dworcs" }, StdModule.say, { npcHandler = npcHandler, text = "They should be driven into the sea." })
+
+npcHandler:setMessage(MESSAGE_GREET, "Be greeted, |PLAYERNAME|. If you want to buy or sell weapons and armors, ask me for a {trade}.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, |PLAYERNAME|.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye, |PLAYERNAME|.")
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
@@ -175,7 +190,11 @@ npcConfig.shop = {
 	{ itemName = "quiver", clientId = 35562, buy = 400 },
 	{ itemName = "rapier", clientId = 3272, buy = 15, sell = 5 },
 	{ itemName = "red quiver", clientId = 35849, buy = 400 },
+	{ itemName = "ripper lance", clientId = 3346, sell = 500 },
 	{ itemName = "royal spear", clientId = 7378, buy = 15 },
+	{ itemName = "salamander shield", clientId = 3445, sell = 280 },
+	{ itemName = "sentinel shield", clientId = 3444, sell = 120 },
+	{ itemName = "templar scytheblade", clientId = 3345, sell = 200 },
 	{ itemName = "sabre", clientId = 3273, buy = 35 },
 	{ itemName = "scale armor", clientId = 3377, buy = 260 },
 	{ itemName = "shiver arrow", clientId = 762, buy = 5 },

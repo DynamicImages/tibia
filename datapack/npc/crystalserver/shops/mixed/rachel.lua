@@ -129,6 +129,48 @@ keywordHandler:addKeyword({ "magic" }, StdModule.say, {
 	text = "Okay, then just browse through all of my wares.",
 })
 
+-- Ported from classic/legacy Rachel.lua + leak rachel.npc (FULL BEHAVIOUR Wave 2):
+-- lore and rune-category dialogue. Shop structure (itemsTable -> npcConfig.shop) untouched.
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am the head alchemist of Carlin. I keep the secret recipies of our ancestors. Besides, I am selling mana and life fluids, spellbooks, wands, rods and runes." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am the illusterous Rachel, of course." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Time is of no meaning to us sorcerers." })
+keywordHandler:addKeyword({ "wisdom" }, StdModule.say, { npcHandler = npcHandler, text = "Wisdom arises from patience." })
+keywordHandler:addKeyword({ "patience" }, StdModule.say, { npcHandler = npcHandler, text = "You have to free yourself from unpatience to learn the deeper secrets of magic." })
+keywordHandler:addKeyword({ "ancestor" }, StdModule.say, { npcHandler = npcHandler, text = "We are a guild of old traditions and even older secrets." })
+keywordHandler:addKeyword({ "sorcerer" }, StdModule.say, { npcHandler = npcHandler, text = "Spells are the minor parts that make a sorcerer. To be one is a state of mind, not of a full spellbook." })
+keywordHandler:addKeyword({ "power" }, StdModule.say, { npcHandler = npcHandler, text = "Power is important, but it is just the way, not the ultimate goal." })
+keywordHandler:addKeyword({ "goal" }, StdModule.say, { npcHandler = npcHandler, text = "This secrect will be taught you by life, not by me." })
+keywordHandler:addKeyword({ "vocation" }, StdModule.say, { npcHandler = npcHandler, text = "Your vocation is your profession. There are four vocations in Tibia: Sorcerers, paladins, knights, and druids." })
+keywordHandler:addKeyword({ "spell" }, StdModule.say, { npcHandler = npcHandler, text = "I am too busy to teach you, ask in your guild about that." })
+keywordHandler:addKeyword({ "spells" }, StdModule.say, { npcHandler = npcHandler, text = "I am too busy to teach you, ask in your guild about that." })
+-- NOTE: no bare {"rune"} keyword -- substring matching would shadow her "runes" shop
+-- category; the rune line is answered in creatureSayCallback after the category branch.
+keywordHandler:addKeyword({ "spell rune" }, StdModule.say, { npcHandler = npcHandler, text = "I sell missile runes, explosive runes, field runes, wall runes, bomb runes, healing runes, convince creature runes and chameleon runes." })
+keywordHandler:addKeyword({ "missile rune" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you light magic missile runes, heavy magic missile runes and sudden death runes." })
+keywordHandler:addKeyword({ "explosive runes" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you fireball runes, great fireball runes and explosion runes." })
+keywordHandler:addKeyword({ "field runes" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you fire field runes, energy field runes, poison field runes and destroy field runes." })
+keywordHandler:addKeyword({ "wall rune" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you fire wall runes, energy wall runes and poison wall runes." })
+keywordHandler:addKeyword({ "bomb runes" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you firebomb runes." })
+keywordHandler:addKeyword({ "healing runes" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you antidote runes, intense healing runes and ultimate healing runes." })
+keywordHandler:addKeyword({ "wand of inferno" }, StdModule.say, { npcHandler = npcHandler, text = "Sorry, this wand contains magic far too powerful and we are afraid to store it here. I heard they have a few of these at the Edron academy though" })
+keywordHandler:addKeyword({ "tempest rod" }, StdModule.say, { npcHandler = npcHandler, text = "Sorry, this rod contains magic far too powerful and we are afraid to store it here. I heard they have a few of these at the Edron academy though." })
+
+-- Sorcerer greet (classic/legacy greetCallback + leak): brother/sister for sorcerers.
+local function greetCallback(npc, creature)
+	local player = Player(creature)
+	if player and player:getVocation():getBaseId() == VOCATION.BASE_ID.SORCERER then
+		if player:getSex() == PLAYERSEX_FEMALE then
+			npcHandler:setMessage(MESSAGE_GREET, "Welcome back, sister |PLAYERNAME|!")
+		else
+			npcHandler:setMessage(MESSAGE_GREET, "Welcome back, brother |PLAYERNAME|!")
+		end
+	else
+		npcHandler:setMessage(MESSAGE_GREET, "Welcome |PLAYERNAME|! Whats your need?")
+	end
+	return true
+end
+npcHandler:setCallback(CALLBACK_GREET, greetCallback)
+
 local items = {
 	[VOCATION.BASE_ID.SORCERER] = 3074,
 	[VOCATION.BASE_ID.DRUID] = 3066,
@@ -160,15 +202,52 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:addItem(itemId, 1)
 			npcHandler:say("Here you are young adept, take care yourself.", npc, creature)
 			player:setStorageValue(Storage.FirstMageWeapon, 1)
+			npcHandler:setTopic(playerId, 0)
+		elseif npcHandler:getTopic(playerId) == 2 then
+			npcHandler:say("The names of the rods are 'Snakebite Rod', 'Moonlight Rod', 'Volcanic Rod', 'Quagmire Rod', and 'Tempest Rod'. Which one would you like to buy?", npc, creature)
+		elseif npcHandler:getTopic(playerId) == 3 then
+			npcHandler:say("The names of the wands are 'Wand of Vortex', 'Wand of Dragonbreath', 'Wand of Plague', 'Wand of Cosmic Energy' and 'Wand of Inferno'. Which one would you like to buy?", npc, creature)
+		elseif npcHandler:getTopic(playerId) == 4 then
+			-- Vial/flask deposit (leak Topic=5): 5 gold each, same prices as her shop sell entries.
+			-- Item ids verified by name in data/items/items.xml: vial 2874, empty potion flask 283/284/285.
+			local count = player:getItemCount(2874) + player:getItemCount(283) + player:getItemCount(284) + player:getItemCount(285)
+			if count > 0 then
+				player:removeItem(2874, player:getItemCount(2874))
+				player:removeItem(283, player:getItemCount(283))
+				player:removeItem(284, player:getItemCount(284))
+				player:removeItem(285, player:getItemCount(285))
+				player:addMoney(count * 5)
+				npcHandler:say(string.format("Here you are ... %d gold.", count * 5), npc, creature)
+			else
+				npcHandler:say("You don't have any empty vials!", npc, creature)
+			end
+			npcHandler:setTopic(playerId, 0)
 		end
-		npcHandler:setTopic(playerId, 0)
 	elseif MsgContains(message, "no") and npcHandler:getTopic(playerId) == 1 then
 		npcHandler:say("Ok then.", npc, creature)
+		npcHandler:setTopic(playerId, 0)
+	elseif MsgContains(message, "no") and npcHandler:getTopic(playerId) == 4 then
+		npcHandler:say("Hmm, but please keep Tibia litter free.", npc, creature)
+		npcHandler:setTopic(playerId, 0)
+	elseif MsgContains(message, "no") and (npcHandler:getTopic(playerId) == 2 or npcHandler:getTopic(playerId) == 3) then
+		npcHandler:say("Hmm, maybe next time.", npc, creature)
 		npcHandler:setTopic(playerId, 0)
 	elseif categoryTable then
 		local remainingCategories = npc:getRemainingShopCategories(message:lower(), itemsTable)
 		npcHandler:say("Of course, just browse through my wares. You can also look at " .. remainingCategories .. ".", npc, player)
 		npc:openShopWindowTable(player, categoryTable)
+	elseif MsgContains(message, "rune") then
+		npcHandler:say("I sell blank runes and spell runes.", npc, creature)
+	elseif MsgContains(message, "deposit") or MsgContains(message, "vial") or MsgContains(message, "flask") then
+		-- Leak/classic vial deposit dialogue (mechanic under topic 4 above).
+		npcHandler:say("I will pay you 5 gold for every empty vial. Ok?", npc, creature)
+		npcHandler:setTopic(playerId, 4)
+	elseif MsgContains(message, "rod") then
+		npcHandler:say("Rods can be wielded by druids only and have a certain level requirement. There are five different rods, would you like to hear about them?", npc, creature)
+		npcHandler:setTopic(playerId, 2)
+	elseif MsgContains(message, "wand") then
+		npcHandler:say("Wands can be wielded by sorcerers only and have a certain level requirement. There are five different wands, would you like to hear about them?", npc, creature)
+		npcHandler:setTopic(playerId, 3)
 	end
 	return true
 end
@@ -176,7 +255,7 @@ end
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:setMessage(MESSAGE_GREET, "Welcome |PLAYERNAME|! Whats your need?")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, |PLAYERNAME|.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye, |PLAYERNAME|.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "These impatient young brats!")
 npcHandler:setMessage(MESSAGE_SENDTRADE, "Of course, just browse through my wares. Or do you want to look only at " .. GetFormattedShopCategoryNames(itemsTable) .. ".")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 

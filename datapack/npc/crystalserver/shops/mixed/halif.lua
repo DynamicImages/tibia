@@ -50,6 +50,31 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
+-- Ported from leak halif.npc + legacy/classic Halif.lua and Halif.xml (FULL BEHAVIOUR
+-- Wave 2): the serving file had a shop but no dialogue at all. Leak talk-trade trees
+-- not ported (8.6 uses the shop window); every leak buy/sell item is covered by the
+-- serving shop (sell rope is 15 there vs 8 in the leak -- serving price kept).
+npcHandler:setMessage(MESSAGE_GREET, "Greetings |PLAYERNAME|, you child of wealth and generousity. What wise decision to buy my wares.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, may Daraman bless your travels.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye, may Daraman bless your travels.")
+npcHandler:setMessage(MESSAGE_IDLETIMEOUT, "Good bye, may Daraman bless your travels.")
+npcHandler:setMessage(MESSAGE_ALREADYFOCUSED, "Sorry |PLAYERNAME|, please could you wait a moment until I finish this deal.")
+npcHandler:setMessage(MESSAGE_DECLINE, "Maybe next time.")
+npcHandler:setMessage(MESSAGE_NEEDMONEY, "My twelve starving children don't allow me to sell it for less, o grandmaster of haggling.")
+
+local equipmentText = "I sell shovels, picks, scythes, bags, ropes, backpacks, plates, cups, scrolls, documents, parchments, watches, fishing rods and worms. Of course, I sell lightsources, too."
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, I guess your cleverness already made the profession of the humble equipment tradesman obvious to you." })
+keywordHandler:addKeyword({ "light" }, StdModule.say, { npcHandler = npcHandler, text = "I sell torches, candlesticks, candelabras, and oil, o seeker of enlightment." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am Halif Ibn Onor, known as Halif the honest." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "I would love to tell you the time, but I can not make the watchmaker's kids starve as a gazelle in the heart of the desert." })
+keywordHandler:addKeyword({ "food" }, StdModule.say, { npcHandler = npcHandler, text = "I am deeply sorry but you have to look for that elsewhere." })
+keywordHandler:addKeyword({ "equipment" }, StdModule.say, { npcHandler = npcHandler, text = equipmentText })
+keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = equipmentText })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = equipmentText })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = equipmentText })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = equipmentText })
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = equipmentText })
+
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {

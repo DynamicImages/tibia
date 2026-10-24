@@ -102,6 +102,26 @@ keywordHandler:addKeyword({ "shield" }, StdModule.say, { npcHandler = npcHandler
 keywordHandler:addKeyword({ "trousers" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling chain legs. Do you want to buy any?" })
 keywordHandler:addKeyword({ "legs" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling chain legs. Do you want to buy any?" })
 
+-- Ported from leak memech.npc (FULL BEHAVIOUR Wave 2): phrases the classic port missed,
+-- plus the magic plate armor special sale (leak Topic=3/4; legacy also lists it sellable
+-- at 6400). Item id verified by name in data/items/items.xml: magic plate armor = 3366.
+keywordHandler:addKeyword({ "false gods" }, StdModule.say, { npcHandler = npcHandler, text = "Well, the temple teaches us that the false gods want to steal our Rah." })
+keywordHandler:addKeyword({ "undead" }, StdModule.say, { npcHandler = npcHandler, text = "Undeath must be great. No need to eat, to sleep or to do other things like that, you know." })
+keywordHandler:addKeyword({ "undeath" }, StdModule.say, { npcHandler = npcHandler, text = "Undeath must be great. No need to eat, to sleep or to do other things like that, you know." })
+keywordHandler:addKeyword({ "akh'rah uthun" }, StdModule.say, { npcHandler = npcHandler, text = "Thats religious stuff, and I don't know much about it. It's about the union and the separation of Akh, Rah and Uthun." })
+
+local mpaKeyword = keywordHandler:addKeyword({ "sell magic plate armor" }, StdModule.say, { npcHandler = npcHandler, text = "WOW! Do you really want to sell me a MAGIC plate armor?" })
+local mpaOfferKeyword = mpaKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, unbelievable! I would pay 6400 gold for this wonderful piece of armor. Are you still interested?" })
+mpaOfferKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "Finally it is mine! Here is your money. Can I be of any further help?", reset = true }, function(player)
+	return player:getItemCount(3366) > 0
+end, function(player)
+	player:removeItem(3366, 1)
+	player:addMoney(6400)
+end)
+mpaOfferKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "Argl! You do not have one! Trying to tease me? Get lost or I call the guards!", reset = true })
+mpaOfferKeyword:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "Maybe my offer is too low? Unfortunately I can not bring up more money, I am just a smith.", reset = true })
+mpaKeyword:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "Hmmm, what a pity! I have been looking for such an armor since a long time.", reset = true })
+
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {
@@ -158,6 +178,7 @@ npcConfig.shop = {
 	{ itemName = "leather legs", clientId = 3559, buy = 10, sell = 9 },
 	{ itemName = "legion helmet", clientId = 3374, sell = 22 },
 	{ itemName = "longsword", clientId = 3285, buy = 160, sell = 51 },
+	{ itemName = "magic plate armor", clientId = 3366, sell = 6400 },
 	{ itemName = "mace", clientId = 3286, buy = 90, sell = 30 },
 	{ itemName = "morning star", clientId = 3282, buy = 430, sell = 100 },
 	{ itemName = "orcish axe", clientId = 3316, sell = 350 },
@@ -179,14 +200,14 @@ npcConfig.shop = {
 	{ itemName = "studded helmet", clientId = 3376, buy = 63 },
 	{ itemName = "studded legs", clientId = 3362, buy = 50 },
 	{ itemName = "studded shield", clientId = 3426, buy = 50 },
-	{ itemName = "sword", clientId = 3264, buy = 85 },
+	{ itemName = "sword", clientId = 3264, buy = 85, sell = 25 },
 	{ itemName = "throwing knife", clientId = 3298, buy = 25 },
 	{ itemName = "throwing star", clientId = 3287, buy = 42 },
-	{ itemName = "two handed sword", clientId = 3265, buy = 950 },
+	{ itemName = "two handed sword", clientId = 3265, buy = 950, sell = 450 },
 	{ itemName = "viking helmet", clientId = 3367, buy = 265 },
 	{ itemName = "viking shield", clientId = 3431, buy = 260 },
 	{ itemName = "war hammer", clientId = 3279, buy = 10000 },
-	{ itemName = "wooden shield", clientId = 3412, buy = 15 },
+	{ itemName = "wooden shield", clientId = 3412, buy = 15, sell = 5 },
 	{ itemName = "pair of monk fists", clientId = 50181, buy = 270, sell = 90 },
 	{ itemName = "nunchaku", clientId = 50182, buy = 405, sell = 135 },
 	{ itemName = "sai", clientId = 50183, buy = 540, sell = 180 },

@@ -101,7 +101,9 @@ keywordHandler:addKeyword({ "fae" }, StdModule.say, { npcHandler = npcHandler, t
 keywordHandler:addKeyword({ "elves" }, StdModule.say, { npcHandler = npcHandler, text = "They are inhabiting {Ab'Dendriel} and live in close touch with nature." })
 keywordHandler:addKeyword({ "ab'dendriel" }, StdModule.say, { npcHandler = npcHandler, text = "It's a place full of life, huge trees, lush plants and various animals." })
 keywordHandler:addKeyword({ "kazordoon" }, StdModule.say, { npcHandler = npcHandler, text = "It seems to be the place nearby where all those dwarves are living." })
-keywordHandler:addKeyword({ "thais", "carlin", "venore" }, StdModule.say, { npcHandler = npcHandler, text = "It's a place full of stone buildings and people." })
+keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, text = "It's a place full of stone buildings and people." })
+keywordHandler:addKeyword({ "carlin" }, StdModule.say, { npcHandler = npcHandler, text = "It's a place full of stone buildings and people." })
+keywordHandler:addKeyword({ "venore" }, StdModule.say, { npcHandler = npcHandler, text = "It's a place full of stone buildings and people." })
 keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "This is the world we are living in - a quite annoying place at times." })
 keywordHandler:addKeyword({ "problem" }, StdModule.say, { npcHandler = npcHandler, text = "The ground is far too cold for my liking. But I guess you can't help me with that." })
 

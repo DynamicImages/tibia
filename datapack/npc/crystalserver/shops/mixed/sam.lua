@@ -162,6 +162,14 @@ keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHand
 keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "It is rumoured to be a weapon beyond mortal craftsmanship." })
 keywordHandler:addKeyword({ "mcronald" }, StdModule.say, { npcHandler = npcHandler, text = "The McRonalds are the local farmers, aren't they?" })
 keywordHandler:addKeyword({ "weapons" }, StdModule.say, { npcHandler = npcHandler, text = "I have hand axes, axes, spears, maces, battle hammers, swords, rapiers, daggers, and sabres. What's your choice?" })
+-- Leak-only dialogue (sam.npc): singular forms and names the classic port
+-- registered only as plurals/misspellings ("lurgi", "tibanus").
+keywordHandler:addKeyword({ "weapon" }, StdModule.say, { npcHandler = npcHandler, text = "I have hand axes, axes, spears, maces, battle hammers, swords, rapiers, daggers, and sabres. What's your choice?" })
+keywordHandler:addKeyword({ "helmet" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling leather helmets and chain helmets. What do you want?" })
+keywordHandler:addKeyword({ "trousers" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling chain legs. Do you want to buy any?" })
+keywordHandler:addKeyword({ "shop" }, StdModule.say, { npcHandler = npcHandler, text = "I am the blacksmith. If you need weapons or armor - just ask me." })
+keywordHandler:addKeyword({ "tibianus" }, StdModule.say, { npcHandler = npcHandler, text = "The king supports Tibia's economy a lot." })
+keywordHandler:addKeyword({ "lugri" }, StdModule.say, { npcHandler = npcHandler, text = "I just know some rumours that he is a follower of evil." })
 keywordHandler:addKeyword({ "helmets" }, StdModule.say, { npcHandler = npcHandler, text = 'I am selling leather helmets and chain helmets. What do you want?' })
 keywordHandler:addKeyword({ "tibanus" }, StdModule.say, { npcHandler = npcHandler, text = "The king supports Tibia's economy a lot." })
 keywordHandler:addKeyword({ "quentin" }, StdModule.say, { npcHandler = npcHandler, text = "He is a monk of some kind!" })
@@ -269,6 +277,7 @@ npcConfig.shop = {
 	{ itemName = "small axe", clientId = 3462, sell = 5 },
 	{ itemName = "soldier helmet", clientId = 3375, buy = 110, sell = 16 },
 	{ itemName = "spike sword", clientId = 3271, buy = 8000, sell = 240 },
+	{ itemName = "spear", clientId = 3277, buy = 10, sell = 3 },
 	{ itemName = "steel helmet", clientId = 3351, buy = 580, sell = 293 },
 	{ itemName = "steel shield", clientId = 3409, buy = 240, sell = 80 },
 	{ itemName = "studded armor", clientId = 3378, buy = 90, sell = 25 },

@@ -144,6 +144,15 @@ keywordHandler:addKeyword({ "premium" }, StdModule.say, { npcHandler = npcHandle
 keywordHandler:addKeyword({ "drink" }, StdModule.say, { npcHandler = npcHandler, text = "I serve the best drinks in town! What's it gonna be, lemonade? Wine? Milk? Beer? Just ask me for a {trade}!" })
 keywordHandler:addKeyword({ "temple" }, StdModule.say, { npcHandler = npcHandler, text = "The temple is a good place to visit if you're in urgent need for healing." })
 
+-- Ported from leak norma.npc / classic Norma.lua (FULL BEHAVIOUR Wave 2): only the
+-- merchant-era lines that do not conflict with her proven barkeeper role. The old
+-- merchant category/shop talk (wares/weapon/armor lists, talk-trade trees, premium-only
+-- greet) is deliberately NOT ported: she is out of that business in 8.6 (her own job
+-- line and redirect keywords above say so), and her bar shop already covers the
+-- angelion XML wares (bread/cheese/egg/mugs by fluid subtype/party cake).
+keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, text = "Thais is a crowded town." })
+keywordHandler:addKeyword({ "bug" }, StdModule.say, { npcHandler = npcHandler, text = "Bugs plague this isle, but my wares are bugfree, totally bugfree." })
+
 keywordHandler:addKeyword({ "help" }, StdModule.say, { npcHandler = npcHandler, text = "Well, the only help I could give you are some general {hints}. And a delicious {drink} along with it." })
 keywordHandler:addAliasKeyword({ "information" })
 

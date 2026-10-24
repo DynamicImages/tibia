@@ -98,6 +98,34 @@ keywordHandler:addKeyword({ "trousers" }, StdModule.say, { npcHandler = npcHandl
 keywordHandler:addKeyword({ "legs" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling chain legs. Do you want to buy any?" })
 keywordHandler:addKeyword({ "spellbook" }, StdModule.say, { npcHandler = npcHandler, text = "I have none here." })
 
+-- Spell teaching restored from classic Shanar.lua (FULLBEHAVIOUR teacher
+-- audit: Shanar was the only classic teacher with no serving teaching at
+-- all). Her six field/wall spells, classic prices, vocations {1,2,5,6};
+-- crystal node/learnSpell form mirrored from Hjaern. The engine enforces
+-- level/vocation/maglevel via player:canLearnSpell.
+local shanarSpells = {
+	{ key = "poison field", name = "poison field", price = 300 },
+	{ key = "fire field", name = "fire field", price = 500 },
+	{ key = "energy field", name = "energy field", price = 700 },
+	{ key = "poison wall", name = "poison wall", price = 1600 },
+	{ key = "fire wall", name = "fire wall", price = 2000 },
+	{ key = "energy wall", name = "energy wall", price = 2500 },
+}
+for _, s in ipairs(shanarSpells) do
+	local node = keywordHandler:addKeyword({ s.key }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Do you want to learn the spell '" .. s.name .. "' for " .. s.price .. " gold?" })
+	node:addChildKeyword({ "yes" }, StdModule.learnSpell, { npcHandler = npcHandler, premium = false, spellName = s.name, vocation = { 1, 2, 5, 6 }, price = s.price })
+	node:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, text = "Maybe next time.", reset = true })
+end
+
+-- Healer (classic Shanar: heal keyword when badly hurt, to 40 hp; Albert idiom).
+keywordHandler:addKeyword({ "heal" }, StdModule.say, { npcHandler = npcHandler, text = "You are looking really bad. Let me heal your wounds." }, function(player)
+	return player:getHealth() < 40
+end, function(player)
+	player:addHealth(40 - player:getHealth())
+	player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
+end)
+keywordHandler:addKeyword({ "heal" }, StdModule.say, { npcHandler = npcHandler, text = "You aren't looking that bad. Sorry, I can't help you." })
+
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {

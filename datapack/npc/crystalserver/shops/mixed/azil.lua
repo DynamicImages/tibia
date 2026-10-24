@@ -69,6 +69,23 @@ keywordHandler:addKeyword({ "shield" }, StdModule.say, { npcHandler = npcHandler
 keywordHandler:addKeyword({ "trousers" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling chain legs and brass legs. What do you need?" })
 keywordHandler:addKeyword({ "leg" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling chain legs and brass legs. What do you need?" })
 keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It's |TIME| right now, o honoured one." })
+-- Full-phrase forms from the leaked azil.npc; the keys above stay untouched.
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "So, what do you need? I sell armor, helmets, shields, and trousers." })
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "So, what do you need? I sell armor, helmets, shields, and trousers." })
+keywordHandler:addKeyword({ "thanks" }, StdModule.say, { npcHandler = npcHandler, text = "You are welcome, o richest of the wealthiest." })
+keywordHandler:addKeyword({ "thank you" }, StdModule.say, { npcHandler = npcHandler, text = "You are welcome, o richest of the wealthiest." })
+keywordHandler:addKeyword({ "legs" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling chain legs and brass legs. What do you need?" })
+
+-- Greet/farewell/busy lines: leaked azil.npc, corroborated word-for-word by
+-- the classic Azil.xml parameters. The leak's trade-decline purse line is
+-- the need-money message.
+npcHandler:setMessage(MESSAGE_GREET, "Be greeted |PLAYERNAME|! See the armors: harder than the scales of a dragon, lighter than a feather.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye. Come back soon.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye, honoured customer. It was a pleasure to talk to you.")
+npcHandler:setMessage(MESSAGE_IDLETIMEOUT, "Good bye. Come back soon.")
+npcHandler:setMessage(MESSAGE_ALREADYFOCUSED, "One moment please, o honoured customer.")
+npcHandler:setMessage(MESSAGE_DECLINE, "Maybe we can trade another day.")
+npcHandler:setMessage(MESSAGE_NEEDMONEY, "Sorry, but your purse is as empty as the eye socket of a ghoul.")
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 

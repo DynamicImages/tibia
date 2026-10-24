@@ -44,20 +44,27 @@ if not KeywordHandler then
 			       self.callback(cid, message, self.keywords, self.parameters, self))
 	end
 
-	-- Returns true if message contains any of the patterns/strings found in keywords.
+	-- Returns true if message contains all patterns/strings found in keywords, in order.
+	-- Semantics mirrored from angelion-86 (data/npc/lib/npcsystem/keywordhandler.lua):
+	-- every fragment must be found, and each fragment must start no earlier than the
+	-- previous one. (Previously this returned true on ANY single fragment substring,
+	-- which let e.g. {"al", "dee"} shadow unrelated words like "balance".)
 	function KeywordNode:checkMessage(message)
 		if self.keywords.callback then
 			return self.keywords.callback(self.keywords, message)
 		end
 
+		local last = 0
 		for _, v in ipairs(self.keywords) do
 			if type(v) == 'string' then
-				if string.find(message, v) then
-					return true
+				local a, b = string.find(message, v)
+				if not a or not b or a < last then
+					return false
 				end
+				last = a
 			end
 		end
-		return false
+		return true
 	end
 
 	-- Returns the parent of this node or nil if no such node exists.

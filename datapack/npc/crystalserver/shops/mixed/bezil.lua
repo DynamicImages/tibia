@@ -22,6 +22,12 @@ npcConfig.flags = {
 	floorchange = false,
 }
 
+npcConfig.voices = {
+	interval = 120000,
+	chance = 50,
+	{ text = "General equipment and all sorts of goods. Visit my store!" },
+}
+
 local keywordHandler = KeywordHandler:new()
 local npcHandler = NpcHandler:new(keywordHandler)
 
@@ -64,6 +70,39 @@ keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, 
 keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, things like crowbars, water hoses, presents, buckets, bottles, and the like." })
 keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "I think it's about |TIME|. If you'd bought a watch you'd know for sure." })
 
+-- Ported from leak bezil.npc + classic Bezil.lua/.xml (FULL BEHAVIOUR Wave 2):
+-- greet/farewell, goods/do-you-sell lines and the vial deposit (leak Topic=4).
+-- Item ids verified by name in data/items/items.xml: vial 2874, empty potion flask 283/284/285.
+npcHandler:setMessage(MESSAGE_GREET, "Hiho, Bezil at your service, |PLAYERNAME|. We sell {equipment} of all kinds.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, |PLAYERNAME|.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye, |PLAYERNAME|.")
+npcHandler:setMessage(MESSAGE_IDLETIMEOUT, "Good bye.")
+npcHandler:setMessage(MESSAGE_ALREADYFOCUSED, "Hey, I am busy. I'll be with you in a minute, |PLAYERNAME|.")
+npcHandler:setMessage(MESSAGE_NEEDMONEY, "Nice joke, pauper!")
+
+keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = "Let me see ... we have shovels, picks, scythes, bags, ropes, backpacks, scrolls, watches, some lightsources, fishing rods, worms and other stuff." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, things like crowbars, water hoses, presents, buckets, bottles, and the like." })
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, things like crowbars, water hoses, presents, buckets, bottles, and the like." })
+
+local function addDepositKeyword(word)
+	local node = keywordHandler:addKeyword({ word }, StdModule.say, { npcHandler = npcHandler, text = "I will give you 5 gold for every empty vial. Ok?" })
+	node:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "Here you are.", reset = true }, function(player)
+		return player:getItemCount(2874) + player:getItemCount(283) + player:getItemCount(284) + player:getItemCount(285) > 0
+	end, function(player)
+		local count = player:getItemCount(2874) + player:getItemCount(283) + player:getItemCount(284) + player:getItemCount(285)
+		player:removeItem(2874, player:getItemCount(2874))
+		player:removeItem(283, player:getItemCount(283))
+		player:removeItem(284, player:getItemCount(284))
+		player:removeItem(285, player:getItemCount(285))
+		player:addMoney(count * 5)
+	end)
+	node:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "You don't have any empty vials.", reset = true })
+	node:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "Hmm, but please keep our town litter free.", reset = true })
+end
+addDepositKeyword("deposit")
+addDepositKeyword("vial")
+addDepositKeyword("flask")
+
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {
@@ -90,6 +129,9 @@ npcConfig.shop = {
 	{ itemName = "scythe", clientId = 3453, buy = 50, sell = 10 },
 	{ itemName = "shovel", clientId = 3457, buy = 10, sell = 8 },
 	{ itemName = "torch", clientId = 2920, buy = 2 },
+	{ itemName = "empty potion flask", clientId = 283, sell = 5 },
+	{ itemName = "empty potion flask", clientId = 284, sell = 5 },
+	{ itemName = "empty potion flask", clientId = 285, sell = 5 },
 	{ itemName = "vial", clientId = 2874, sell = 5 },
 	{ itemName = "vial of oil", clientId = 2874, buy = 20, count = 7 },
 	{ itemName = "watch", clientId = 2906, buy = 20, sell = 6 },

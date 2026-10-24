@@ -141,6 +141,11 @@ end)
 panKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "Hey! You don't have one!", reset = true })
 panKeyword:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "Then go and look for one!", reset = true })
 
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "buy" }, StdModule.say, { npcHandler = npcHandler, text = "I buy food of most kind. Since I am a great cook I need much of it." })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you bread, cheese, ham, or meat." })
+keywordHandler:addKeyword({ "spell" }, StdModule.say, { npcHandler = npcHandler, text = "I can spell but know no spell." })
 npcHandler:setMessage(MESSAGE_WALKAWAY, "HOW RUDE!")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Bye.")
 npcHandler:setMessage(MESSAGE_SENDTRADE, "Sure.")

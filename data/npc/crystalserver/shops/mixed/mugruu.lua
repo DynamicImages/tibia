@@ -90,4 +90,12 @@ end
 -- On check npc shop message (look item)
 npcType.onCheckItem = function(npc, player, clientId, subType) end
 
+
+npcConfig.voices = {
+	interval = 15000,
+	chance = 50,
+	{ text = "Come! Look!" },
+	{ text = "Buying nice things!" },
+	{ text = "Mugruu buys glittering stones and other pretty things." },
+}
 npcType:register(npcConfig)

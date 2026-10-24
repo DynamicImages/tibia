@@ -194,6 +194,21 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
+
+npcConfig.voices = {
+	interval = 15000,
+	chance = 50,
+	{ text = "Beware of the undead approaching this temple!" },
+}
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "dark omen" }, StdModule.say, { npcHandler = npcHandler, text = "They dreamed of doom, destruction, talked to dead, tormented souls, and gained unwanted insight into the schemes of darkness." })
+keywordHandler:addKeyword({ "necromant nectar" }, StdModule.say, { npcHandler = npcHandler, text = "It is rumoured to open the entrance to the pits of inferno, also called the nightmare pits. Even if I knew about this secret I wouldn't tell you." })
+keywordHandler:addKeyword({ "nightmare knights" }, StdModule.say, { npcHandler = npcHandler, text = "This ancient order was created by a circle of wise humans who were called 'the dreamers'. The order became extinct a long time ago." })
+keywordHandler:addKeyword({ "plains havok" }, StdModule.say, { npcHandler = npcHandler, text = "Before the battles raged across them, they were called the fair plains." })
+keywordHandler:addKeyword({ "plan dark" }, StdModule.say, { npcHandler = npcHandler, text = "Using this knowledge they formed an order to thwart these plans, and because they battled their nightmares as brave as knights, they named their order accordingly." })
+keywordHandler:addKeyword({ "schemes" }, StdModule.say, { npcHandler = npcHandler, text = "They figured out how to interpret their dark dreams and so could foresee the plans of the dark gods and their minions." })
+keywordHandler:addKeyword({ "schemes darkness" }, StdModule.say, { npcHandler = npcHandler, text = "They figured out how to interpret their dark dreams and so could foresee the plans of the dark gods and their minions." })
 npcHandler:setMessage(MESSAGE_GREET, "Welcome |PLAYERNAME|! Only rarely I can welcome {visitors} these days.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Take care, it's dangerous out there.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good Bye, |PLAYERNAME|")

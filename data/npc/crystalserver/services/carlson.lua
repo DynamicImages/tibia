@@ -83,6 +83,8 @@ keywordHandler:addKeyword({ "island" }, StdModule.say, { npcHandler = npcHandler
 keywordHandler:addKeyword({ "route" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "We serve the routes to Senja, Folda, and Vega, and back to Tibia." })
 keywordHandler:addKeyword({ "vega" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "This island is Vega." })
 
+npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye. You are welcome.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye. You are welcome.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table

@@ -6639,7 +6639,7 @@ void ProtocolGame::sendFeatures(bool advertiseAstraItemState)
 	std::unordered_map<GameFeature, bool> features;
 	features[GameFeature::ExtendedOpcode] = true;
 	features[GameFeature::SkillsBase] = true;
-	features[GameFeature::PlayerMounts] = false; // 8.6 has no mounts; the client refuses them at login too
+	features[GameFeature::PlayerMounts] = true; // MUST stay advertised: AddOutfit() writes lookMount bytes unconditionally for OTC clients, and feature-gated clients only read them when this is on — false desyncs every creature packet ("invalid thing id", black tiles). Mounts themselves stay refused client-side by the current client build.
 	features[GameFeature::MagicEffectU16] = true;
 	features[GameFeature::OfflineTrainingTime] = true;
 	features[GameFeature::DoubleSkills] = true;

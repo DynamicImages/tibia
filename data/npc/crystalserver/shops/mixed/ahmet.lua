@@ -179,6 +179,24 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
+
+npcConfig.voices = {
+	interval = 15000,
+	chance = 50,
+	{ text = "Have a look at the largest sortiment of general goods in town." },
+}
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "I sell shovels, picks, scythes, bags, ropes, backpacks, plates, cups, scrolls, documents, parchments, lightsources and watches. Of course, I sell fishing rods and six-packs of worms, too." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "I sell shovels, picks, scythes, bags, ropes, backpacks, plates, cups, scrolls, documents, parchments, lightsources and watches. Of course, I sell fishing rods and six-packs of worms, too." })
+keywordHandler:addKeyword({ "dwarfes" }, StdModule.say, { npcHandler = npcHandler, text = "We rarely see a traveler of the small folk here." })
+keywordHandler:addKeyword({ "elfes" }, StdModule.say, { npcHandler = npcHandler, text = "Elves are a rare sight in our lands." })
+keywordHandler:addKeyword({ "false gods" }, StdModule.say, { npcHandler = npcHandler, text = "The great traitors are trying to doom us." })
+keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = "I sell shovels, picks, scythes, bags, ropes, backpacks, plates, cups, scrolls, documents, parchments, lightsources and watches. Of course, I sell fishing rods and six-packs of worms, too." })
+keywordHandler:addKeyword({ "undead" }, StdModule.say, { npcHandler = npcHandler, text = "Undeath is the path to ascension which the chosen may follow." })
+keywordHandler:addKeyword({ "undeath" }, StdModule.say, { npcHandler = npcHandler, text = "Undeath is the path to ascension which the chosen may follow." })
+keywordHandler:addKeyword({ "worm" }, StdModule.say, { npcHandler = npcHandler, text = "I sell worms only in sixpacks for 5 gold each, how many sixpacks of worms do you want to buy?" })
+keywordHandler:addKeyword({ "worms" }, StdModule.say, { npcHandler = npcHandler, text = "I sell worms only in sixpacks for 5 gold each, how many sixpacks of worms do you want to buy?" })
 npcHandler:setMessage(MESSAGE_GREET, "Be mourned pilgrim in flesh. I'm selling general goods. Just ask me for a {trade}.")
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

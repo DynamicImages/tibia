@@ -45,4 +45,6 @@ for i = 1, #worldChanges do
 	end
 end
 
+npcHandler:setMessage(MESSAGE_GREET, "Greetings, |PLAYERNAME|.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Farewell.")
 npcType:register(npcConfig)

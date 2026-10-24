@@ -69,6 +69,8 @@ end
 npcHandler:setMessage(MESSAGE_WALKAWAY, "")
 keywordHandler:addGreetKeyword({ "sniffler" }, { npcHandler = npcHandler, text = "<sniff>" })
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+npcHandler:setMessage(MESSAGE_GREET, "Wuff")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Sniff")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table

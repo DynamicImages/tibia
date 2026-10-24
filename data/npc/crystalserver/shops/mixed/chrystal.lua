@@ -96,6 +96,19 @@ keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, 
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
+
+npcConfig.voices = {
+	interval = 15000,
+	chance = 50,
+	{ text = "Don't forget to include a label in your parcel!" },
+	{ text = "Welcome to the post office!" },
+	{ text = "If you need help with letters or parcels, just ask me. I can explain everything." },
+}
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "My name is Chrystal." })
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Sorry, that's postal secret." })
+keywordHandler:addKeyword({ "rumors" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Sorry, that's postal secret." })
 npcHandler:setMessage(MESSAGE_GREET, "At your service |PLAYERNAME| and welcome to the post office.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Who is next?")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Who is next?")

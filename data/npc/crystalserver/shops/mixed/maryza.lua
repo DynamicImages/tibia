@@ -107,6 +107,21 @@ keywordHandler:addCustomGreetKeyword({ "hi maryza" }, greetCallback, { npcHandle
 keywordHandler:addCustomGreetKeyword({ "hello maryza" }, greetCallback, { npcHandler = npcHandler })
 keywordHandler:addCustomGreetKeyword({ "hiho maryza" }, greetCallback, { npcHandler = npcHandler })
 
+
+npcConfig.voices = {
+	interval = 15000,
+	chance = 50,
+	{ text = "Sit down, have a drink and enjoy the day!" },
+}
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "buy" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you some food if ye like." })
+keywordHandler:addKeyword({ "cookbook" }, StdModule.say, { npcHandler = npcHandler, text = "I sell normal and brown bread, meat, ham, cookies, rolls, and cheese made of mushrooms." })
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you some food if ye like." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you some food if ye like." })
+keywordHandler:addKeyword({ "hello jimbin" }, StdModule.say, { npcHandler = npcHandler, text = "Yeah, bye" })
+keywordHandler:addKeyword({ "hi jimbin" }, StdModule.say, { npcHandler = npcHandler, text = "Yeah, bye" })
+keywordHandler:addKeyword({ "rumors" }, StdModule.say, { npcHandler = npcHandler, text = "The boys of the Savage Axe at the bridge are running wild in these days." })
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye!")
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

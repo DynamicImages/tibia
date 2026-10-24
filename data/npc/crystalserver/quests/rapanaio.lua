@@ -48,7 +48,15 @@ end
 keywordHandler:addKeyword({ "mission" }, StdModule.say, { npcHandler = npcHandler, text = "Now that we have arrived you should waste no time and fight your way to the lair of evil and destroy its master before its too late!" })
 keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "Me humble name is Rapanaio. Good old goblin name meaning honest, generous and nice person, I swear!" })
 
+npcHandler:setMessage(MESSAGE_GREET, "Greetings, |PLAYERNAME|.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Farewell.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table
+
+npcConfig.voices = {
+	interval = 15000,
+	chance = 50,
+	{ text = "Watch your back!" },
+}
 npcType:register(npcConfig)

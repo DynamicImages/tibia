@@ -81,6 +81,19 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
+
+npcConfig.voices = {
+	interval = 15000,
+	chance = 50,
+	{ text = "You moving to new home? Me specialist for equipping it." },
+	{ text = "Beds, chairs, tables, statues and everything you could imagine for decorating your home!" },
+}
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "Me selling statues, tables, chairs, flowers, pillows, pottery, instruments, decoration, tapestries and containers." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "Me selling statues, tables, chairs, flowers, pillows, pottery, instruments, decoration, tapestries and containers." })
+keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = "Me selling statues, tables, chairs, flowers, pillows, pottery, instruments, decoration, tapestries and containers." })
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "You meaning my specials, eh?" })
 npcHandler:setMessage(MESSAGE_GREET, "Hiho Storm Killer! Welcome to Kazordoon furniture store.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Well, bye then.")
 
@@ -112,6 +125,7 @@ keywordHandler:addKeyword({ "furniture" }, StdModule.say, { npcHandler = npcHand
 keywordHandler:addKeyword({ "equipment" }, StdModule.say, { npcHandler = npcHandler, text = "Me selling statues, tables, chairs, flowers, pillows, pottery, instruments, decoration, tapestries and containers." })
 keywordHandler:addKeyword({ "special" }, StdModule.say, { npcHandler = npcHandler, text = "My offers permanently extraordinary cheap." })
 
+npcHandler:setMessage(MESSAGE_FAREWELL, "Guut bye.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {

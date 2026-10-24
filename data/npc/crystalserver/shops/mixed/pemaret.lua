@@ -102,6 +102,12 @@ keywordHandler:addKeyword({ "fish" }, StdModule.say, { npcHandler = npcHandler, 
 keywordHandler:addKeyword({ "cormaya" }, StdModule.say, { npcHandler = npcHandler, text = "It's a lovely and peaceful isle. Did you already visit the nice sandy beach?" })
 keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Pemaret, the fisherman." })
 
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "beach" }, StdModule.say, { npcHandler = npcHandler, text = "There is a nice sandy beach in the west of Cormaya." })
+keywordHandler:addKeyword({ "isle" }, StdModule.say, { npcHandler = npcHandler, text = "It's a lovely and peaceful isle. Did you already visit the nice sandy beach?" })
+keywordHandler:addKeyword({ "sea" }, StdModule.say, { npcHandler = npcHandler, text = "I love to sail on the seas of Tibia." })
+keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "I love to sail on the seas of Tibia." })
 npcHandler:setMessage(MESSAGE_GREET, "Greetings, young man. Looking for a passage or some fish, |PLAYERNAME|?")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, |PLAYERNAME|.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye.")

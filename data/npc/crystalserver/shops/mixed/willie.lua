@@ -51,6 +51,7 @@ npcConfig.voices = {
 	{ text = "Buying and selling food!" },
 	{ text = "Make sure you know what you want before you bug me." },
 	{ text = "You, over there! Stop sniffing around my farm! Either trade with me or leave!" },
+	{ text = "Ah, what the heck." },
 }
 
 local keywordHandler = KeywordHandler:new()
@@ -281,6 +282,14 @@ bananaKeyword:addChildKeyword({ "" }, StdModule.say, {
 	reset = true,
 })
 
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "buy" }, StdModule.say, { npcHandler = npcHandler, text = "I buy food of any kind. Since I am a great cook I need much of it." })
+keywordHandler:addKeyword({ "fish" }, StdModule.say, { npcHandler = npcHandler, text = "Go away with this stinking &*#@@!" })
+keywordHandler:addKeyword({ "food" }, StdModule.say, { npcHandler = npcHandler, text = "Are you looking for food? I have bread, cheese, ham, and meat." })
+keywordHandler:addKeyword({ "help" }, StdModule.say, { npcHandler = npcHandler, text = "Help yourself, I have not stolen my time." })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "I sell food of many kinds." })
+keywordHandler:addKeyword({ "sell fish" }, StdModule.say, { npcHandler = npcHandler, text = "Go away with this stinking &*#@@!" })
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Yeah go away!")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Yeah, bye |PLAYERNAME|.")
 npcHandler:setMessage(MESSAGE_SENDTRADE, "Ya take a good look.")

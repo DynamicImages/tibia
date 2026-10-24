@@ -1,0 +1,117 @@
+name: Build Windows Client (OTClient)
+
+# Windows desktop build of the client/ tree (OTClient - Fonticak lineage).
+# Manual dispatch only: the downloadable tester artifact. Produces
+# otclient-win32: the static Release exe plus the full Lua/data tree,
+# deliberately WITHOUT data/things (DAT/SPR) -- testers supply their own
+# stock 8.6 Tibia.dat/Tibia.spr into data/things/860/, as the
+# README-FIRST.txt in the artifact explains. Adapted from the client
+# tree's own build-windows-solution.yml (matrix Debug/MSBuild) to the
+# monorepo layout (client/ nested) and the client's windows-release
+# preset (Ninja, x64-windows-static, RelWithDebInfo).
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  LUKKA_RUN_VCPKG_SHA: "${{ vars.LUKKA_RUN_VCPKG_SHA != '' && vars.LUKKA_RUN_VCPKG_SHA || 'b3dd708d38df5c856fe1c18dc0d59ab771f93921' }}"
+  CMAKE_BUILD_PARALLEL_LEVEL: 2
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 360
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Get vcpkg baseline
+        id: vcpkg-step
+        shell: pwsh
+        run: |
+          $json = Get-Content client/vcpkg.json -Raw | ConvertFrom-Json
+          echo "vcpkgGitCommitId=$($json.'builtin-baseline')" >> $env:GITHUB_OUTPUT
+
+      - name: Cache vcpkg artifacts
+        uses: actions/cache@v4
+        with:
+          path: |
+            ${{ github.workspace }}\vcpkg\installed
+            ${{ github.workspace }}\vcpkg\buildtrees
+            ${{ github.workspace }}\vcpkg\downloads
+          key: vcpkg-x64-windows-static-${{ steps.vcpkg-step.outputs.vcpkgGitCommitId }}
+          restore-keys: |
+            vcpkg-x64-windows-static-
+
+      - name: Install vcpkg
+        uses: lukka/run-vcpkg@${{ env.LUKKA_RUN_VCPKG_SHA }}
+        with:
+          vcpkgGitCommitId: ${{ steps.vcpkg-step.outputs.vcpkgGitCommitId }}
+
+      - name: Validate vcpkg baseline
+        shell: pwsh
+        run: |
+          $SHAS = "${{ steps.vcpkg-step.outputs.vcpkgGitCommitId }}"
+          if ([string]::IsNullOrEmpty($SHAS)) {
+            echo "::error title=Missing vcpkg baseline::Provide a full 40-char vcpkgGitCommitId."
+            exit 1
+          }
+          if ($SHAS -notmatch '^[0-9a-f]{40}$') {
+            echo "::error title=Invalid vcpkg baseline::vcpkgGitCommitId must be a full 40-char commit SHA."
+            exit 1
+          }
+
+      - name: Configure (windows-release preset)
+        shell: pwsh
+        working-directory: client
+        run: cmake --preset windows-release -DOPTIONS_ENABLE_SCCACHE=OFF
+
+      - name: Build
+        shell: pwsh
+        working-directory: client
+        run: cmake --build build/windows-release
+
+      - name: Prepare artifact
+        shell: pwsh
+        run: |
+          $out = "$env:GITHUB_WORKSPACE\artifacts"
+          New-Item -ItemType Directory -Force -Path $out | Out-Null
+          $exe = Get-ChildItem -Recurse -Path client/build/windows-release -Filter "otclient.exe" | Select-Object -First 1
+          if (-not $exe) {
+            Write-Error "otclient.exe not found under client/build/windows-release"
+            exit 1
+          }
+          Copy-Item $exe.FullName -Destination $out
+          Copy-Item client/init.lua -Destination $out
+          if (Test-Path client/cacert.pem) { Copy-Item client/cacert.pem -Destination $out }
+          Copy-Item client/modules -Destination $out/modules -Recurse
+          Copy-Item client/mods -Destination $out/mods -Recurse
+          Copy-Item client/data -Destination $out/data -Recurse
+          # DAT/SPR are NOT bundled: testers supply their own stock 8.6 files.
+          Remove-Item $out/data/things -Recurse -Force -ErrorAction SilentlyContinue
+          @"
+          OTClient - Fonticak (Windows build)
+          ===================================
+          1. Copy your own stock Tibia 8.6 Tibia.dat and Tibia.spr into
+             data/things/860/ (create the folder if needed).
+          2. Run otclient.exe. The login server is already configured in
+             init.lua (Services.status points at the live website).
+          3. Do NOT use extended/custom SPR files: this server runs the
+             stock 8.6 DAT/SPR.
+          "@ | Out-File -FilePath $out/README-FIRST.txt -Encoding utf8
+
+      - name: Upload Windows client
+        uses: actions/upload-artifact@v4
+        with:
+          name: otclient-win32
+          path: artifacts
+          if-no-files-found: error

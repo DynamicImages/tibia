@@ -104,6 +104,16 @@ keywordHandler:addFarewellKeyword({ "asgha thrazi" }, { npcHandler = npcHandler,
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "I sell lyres, lutes, drums, and simple fanfares." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "I sell lyres, lutes, drums, and simple fanfares." })
+keywordHandler:addKeyword({ "dwarf" }, StdModule.say, { npcHandler = npcHandler, text = "They could at least use their picks and hammers with more rythm." })
+keywordHandler:addKeyword({ "elathriel" }, StdModule.say, { npcHandler = npcHandler, text = "He is a kuridai and the local Az'irel. Something like the head of the human townsguards." })
+keywordHandler:addKeyword({ "elves" }, StdModule.say, { npcHandler = npcHandler, text = "We are the most graceful of all races. We feel the music of the universe in our hearts and souls." })
+keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = "I sell lyres, lutes, drums, and simple fanfares." })
+keywordHandler:addKeyword({ "hellsgate" }, StdModule.say, { npcHandler = npcHandler, text = "For the worst of crimes the criminals are cast into hellgate. Its said noone can return from there. Since it is not forbidden to enter hellgate you might convince Elathriel to grant you entrance." })
+keywordHandler:addKeyword({ "instrument" }, StdModule.say, { npcHandler = npcHandler, text = "I sell lyres, lutes, drums, and simple fanfares." })
 npcHandler:setMessage(MESSAGE_GREET, "Ashari |PLAYERNAME|.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Asha Thrazi, |PLAYERNAME|!")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Asha Thrazi, |PLAYERNAME|!")

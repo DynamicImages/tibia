@@ -81,6 +81,18 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
+
+npcConfig.voices = {
+	interval = 15000,
+	chance = 50,
+	{ text = "Come have a drink in the Hard Rock Racing Track." },
+}
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you food and drinks. Get anything else somewhere else and don't bother me." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you food and drinks. Get anything else somewhere else and don't bother me." })
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "The swampelves, down at Shadowthorn, are up to some trouble again." })
+keywordHandler:addKeyword({ "rumors" }, StdModule.say, { npcHandler = npcHandler, text = "The swampelves, down at Shadowthorn, are up to some trouble again." })
 npcHandler:setMessage(MESSAGE_GREET, "Welcome to the Hard Rock Racing Track, |PLAYERNAME|.")
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
@@ -109,6 +121,8 @@ keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, 
 keywordHandler:addKeyword({ "food" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you food and drinks. Get anything else somewhere else and don't bother me." })
 keywordHandler:addKeyword({ "drink" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you beer, wine, lemonade, and water." })
 
+npcHandler:setMessage(MESSAGE_FAREWELL, "You'll be back.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "You'll be back.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {

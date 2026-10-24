@@ -97,8 +97,17 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "aneus" }, StdModule.say, { npcHandler = npcHandler, text = "A very nice person. He has a great story to tell with big fights and much magic. Just ask him for his story. ..." })
+keywordHandler:addKeyword({ "maybe" }, StdModule.say, { npcHandler = npcHandler, text = "Yes, maybe one day. *sigh*" })
+keywordHandler:addKeyword({ "rumour" }, StdModule.say, { npcHandler = npcHandler, text = "Well, I heard about evil beings living in a dungeon below us. So once I tried to find them and went down the hole far to the southwest. ..." })
+keywordHandler:addKeyword({ "seamonster" }, StdModule.say, { npcHandler = npcHandler, text = "Only some days ago I was at the docks late in the night and was looking for my husband's ship when suddenly a known noise appeared near the docks. ..." })
+keywordHandler:addKeyword({ "thank" }, StdModule.say, { npcHandler = npcHandler, text = "My pleasure, I always enjoy sharing interesting stories." })
+keywordHandler:addKeyword({ "yes maybe" }, StdModule.say, { npcHandler = npcHandler, text = "Yes, maybe one day. *sigh*" })
 npcHandler:setMessage(MESSAGE_GREET, "Ahhh, welcome |PLAYERNAME|! Say, have you already heard the latest news about the {seamonster}, {Aneus}, or the {rumours} in this area?")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye and come again for another small talk! *waves*")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye and come again for some other rumours! *waves with her hand at you*")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table

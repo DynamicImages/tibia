@@ -61,6 +61,7 @@ keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, 
 keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Here you can buy lyres, lutes, drums, and simple fanfares. I also have a piano and a harp." })
 keywordHandler:addKeyword({ "instrument" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Here you can buy lyres, lutes, drums, and simple fanfares. I also have a piano and a harp." })
 
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {
@@ -82,4 +83,15 @@ end
 -- On check npc shop message (look item)
 npcType.onCheckItem = function(npc, player, clientId, subType) end
 
+
+npcConfig.voices = {
+	interval = 15000,
+	chance = 50,
+	{ text = "A customer? That's music in my ears!" },
+}
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Here you can buy lyres, lutes, drums, and simple fanfares. I also have a piano and a harp." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Here you can buy lyres, lutes, drums, and simple fanfares. I also have a piano and a harp." })
+keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Here you can buy lyres, lutes, drums, and simple fanfares. I also have a piano and a harp." })
 npcType:register(npcConfig)

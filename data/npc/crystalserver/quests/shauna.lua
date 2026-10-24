@@ -140,6 +140,10 @@ keywordHandler:addKeyword({ "rebellion" }, StdModule.say, { npcHandler = npcHand
 keywordHandler:addKeyword({ "alcohol" }, StdModule.say, { npcHandler = npcHandler, text = "For obvious reasons it's forbidden in our city." })
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "enem" }, StdModule.say, { npcHandler = npcHandler, text = "If you have a crime to report and clues, then do it, but dont waste my time." })
+keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, text = "No news are good news." })
 npcHandler:setMessage(MESSAGE_GREET, "Howdy, |PLAYERNAME|!")
 npcHandler:setMessage(MESSAGE_FAREWELL, "LONG LIVE THE QUEEN!")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "LONG LIVE THE QUEEN!")

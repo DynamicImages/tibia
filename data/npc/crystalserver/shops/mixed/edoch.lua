@@ -69,6 +69,7 @@ keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, 
 keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling bows, crossbows, and ammunition. Do you need anything?" })
 keywordHandler:addKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling bows, crossbows, and ammunition. Do you need anything?" })
 
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Daraman's blessings, traveller.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {
@@ -110,4 +111,13 @@ end
 -- On check npc shop message (look item)
 npcType.onCheckItem = function(npc, player, clientId, subType) end
 
+
+npcConfig.voices = {
+	interval = 15000,
+	chance = 50,
+	{ text = "Have you run out of ammunition? Come to my store." },
+}
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling bows, crossbows, and ammunition. Do you need anything?" })
 npcType:register(npcConfig)

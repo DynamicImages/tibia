@@ -50,6 +50,9 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
+npcHandler:setMessage(MESSAGE_GREET, "Greetings, |PLAYERNAME|. Perhaps you are interested in buying some food?")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Well, bye..")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Goodbye?")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {
@@ -67,4 +70,10 @@ end
 -- On check npc shop message (look item)
 npcType.onCheckItem = function(npc, player, clientId, subType) end
 
+
+npcConfig.voices = {
+	interval = 15000,
+	chance = 50,
+	{ text = "Come have a drink in the Hard Rock Racing Track." },
+}
 npcType:register(npcConfig)

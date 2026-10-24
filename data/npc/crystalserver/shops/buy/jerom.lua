@@ -29,6 +29,7 @@ npcConfig.voices = {
 	{ text = "My house! Uahahahaha <sniffs>." },
 	{ text = "Dear gods! My precious house, DESTROYED!!" },
 	{ text = "Oh no!! What am I supposed to do now?!?" },
+	{ text = "My house! Uahahahaha ." },
 }
 
 local keywordHandler = KeywordHandler:new()

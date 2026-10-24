@@ -61,6 +61,8 @@ keywordHandler:addKeyword({ "vashresamun" }, StdModule.say, { npcHandler = npcHa
 keywordHandler:addKeyword({ "tomb" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Her tomb is sealed and can only be entered by a certain melody." })
 keywordHandler:addKeyword({ "melody" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Vashresamun erased the memory of the tune from my mind, I only remember its name: the secret of the rose garden." })
 
+npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table

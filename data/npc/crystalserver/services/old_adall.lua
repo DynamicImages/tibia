@@ -99,6 +99,8 @@ keywordHandler:addKeyword({ "destination" }, StdModule.say, { npcHandler = npcHa
 keywordHandler:addKeyword({ "sail" }, StdModule.say, { npcHandler = npcHandler, text = "I can bring you either to the east end of Port Hope or to the west end of the town, where would you like to go?" })
 keywordHandler:addKeyword({ "go" }, StdModule.say, { npcHandler = npcHandler, text = "I can bring you either to the east end of Port Hope or to the west end of the town, where would you like to go?" })
 
+npcHandler:setMessage(MESSAGE_FAREWELL, "Bye.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Bye.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table

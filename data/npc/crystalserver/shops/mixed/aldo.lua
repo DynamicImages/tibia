@@ -143,6 +143,19 @@ keywordHandler:addKeyword({ "headgear" }, StdModule.say, { npcHandler = npcHandl
 keywordHandler:addKeyword({ "shoes" }, StdModule.say, { npcHandler = npcHandler, text = "<sigh> We sell leather boots and sandals." })
 keywordHandler:addKeyword({ "trouser" }, StdModule.say, { npcHandler = npcHandler, text = "We offer leather legs and studded legs." })
 
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Yeah, get lost.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
+
+npcConfig.voices = {
+	interval = 15000,
+	chance = 50,
+	{ text = "Grmbl." },
+}
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "I am damned to sell headgear, trousers, and shoes for the rest of my life." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "I am damned to sell headgear, trousers, and shoes for the rest of my life." })
+keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = "I am damned to sell headgear, trousers, and shoes for the rest of my life." })
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "Hey, I am a man. Look for some women to share gossip." })
 npcType:register(npcConfig)

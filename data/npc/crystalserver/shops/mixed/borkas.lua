@@ -63,6 +63,8 @@ keywordHandler:addKeyword({ "furniture" }, StdModule.say, { npcHandler = npcHand
 keywordHandler:addKeyword({ "equipment" }, StdModule.say, { npcHandler = npcHandler, text = "I'm selling containers here." })
 keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Time is |TIME| now." })
 
+npcHandler:setMessage(MESSAGE_GREET, "Hey |PLAYERNAME|, what'cha want?")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Yeah, sod off...")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {
@@ -94,4 +96,18 @@ end
 -- On check npc shop message (look item)
 npcType.onCheckItem = function(npc, player, clientId, subType) end
 
+
+npcConfig.voices = {
+	interval = 15000,
+	chance = 50,
+	{ text = "Get your furniture here. Or don't. Whatever." },
+	{ text = "Welcome to the house of fashion, Iron Sparrow!" },
+}
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "I'm selling containers here." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "I'm selling containers here." })
+keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = "I'm selling containers here." })
+keywordHandler:addKeyword({ "thank you" }, StdModule.say, { npcHandler = npcHandler, text = "No prob." })
+keywordHandler:addKeyword({ "thanks" }, StdModule.say, { npcHandler = npcHandler, text = "No prob." })
 npcType:register(npcConfig)

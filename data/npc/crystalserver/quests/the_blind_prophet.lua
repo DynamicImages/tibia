@@ -66,6 +66,11 @@ keywordHandler:addKeyword({ "port hope" }, StdModule.say, { npcHandler = npcHand
 
 local function greetCallback(npc, creature)
 	local playerId = creature:getId()
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "forbidden" }, StdModule.say, { npcHandler = npcHandler, text = "Me guard the forbidden land behind the great palisade. If any want to enter, he must ask me for transport." })
+keywordHandler:addKeyword({ "hair" }, StdModule.say, { npcHandler = npcHandler, text = "Me visions show hair in the far north west of forbidden land. Near coast look for signs of Bongs presence." })
+keywordHandler:addKeyword({ "lizard" }, StdModule.say, { npcHandler = npcHandler, text = "The lizards evil and vengeful are. Ape people on guard must be." })
 	npcHandler:setMessage(MESSAGE_GREET, "Be greeted, friend of the apes.")
 	return true
 end
@@ -102,6 +107,8 @@ end
 
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table

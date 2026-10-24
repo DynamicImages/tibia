@@ -78,6 +78,11 @@ local promoteKeyword = keywordHandler:addKeyword({ "promot" }, StdModule.say, { 
 promoteKeyword:addChildKeyword({ "yes" }, StdModule.promotePlayer, { npcHandler = npcHandler, level = 20, cost = 20000 })
 promoteKeyword:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "Ok, whatever.", reset = true })
 
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "daraman" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Some lunatic who was driven mad by the heat of the desert and dehydration." })
+keywordHandler:addKeyword({ "undead" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Undeath is only for the choosen." })
+keywordHandler:addKeyword({ "undeath" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Undeath is only for the choosen." })
 npcHandler:setMessage(MESSAGE_GREET, "Be mourned, pilgrim in flesh. Are you looking for a promotion?")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, |PLAYERNAME|!")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye, |PLAYERNAME|!")

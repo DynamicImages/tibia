@@ -70,6 +70,9 @@ keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler,
 keywordHandler:addKeyword({ "buy" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you bread, cheese, ham, or meat." })
 keywordHandler:addKeyword({ "food" }, StdModule.say, { npcHandler = npcHandler, text = "Are you looking for food? I have bread, cheese, ham, and meat." })
 
+npcHandler:setMessage(MESSAGE_GREET, "Hi there, |PLAYERNAME|.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Bye.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Bye.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {
@@ -89,4 +92,13 @@ end
 -- On check npc shop message (look item)
 npcType.onCheckItem = function(npc, player, clientId, subType) end
 
+
+npcConfig.voices = {
+	interval = 15000,
+	chance = 50,
+	{ text = "Are you hungry? I offer bread, cheese, ham and meat. Perfect for a little snack." },
+}
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, now that you mention it: I have much left to do, please excuse me." })
 npcType:register(npcConfig)

@@ -28,6 +28,7 @@ npcConfig.voices = {
 	chance = 50,
 	{ text = "People of Thais, bring honour to your king by fighting in the orc war!" },
 	{ text = "The orcs are preparing for war!!!" },
+	{ text = "Volunteer for the orc war!" },
 }
 
 local keywordHandler = KeywordHandler:new()
@@ -57,6 +58,18 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "ass" }, StdModule.say, { npcHandler = npcHandler, text = "Take this!" })
+keywordHandler:addKeyword({ "asshole" }, StdModule.say, { npcHandler = npcHandler, text = "Take this!" })
+keywordHandler:addKeyword({ "fag" }, StdModule.say, { npcHandler = npcHandler, text = "Take this!" })
+keywordHandler:addKeyword({ "fuck" }, StdModule.say, { npcHandler = npcHandler, text = "Take this!" })
+keywordHandler:addKeyword({ "idiot" }, StdModule.say, { npcHandler = npcHandler, text = "Take this!" })
+keywordHandler:addKeyword({ "lunatic" }, StdModule.say, { npcHandler = npcHandler, text = "Take this!" })
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "It is rumoured that Ferumbras is planning a new attack on town." })
+keywordHandler:addKeyword({ "shit" }, StdModule.say, { npcHandler = npcHandler, text = "Take this!" })
+keywordHandler:addKeyword({ "stupid" }, StdModule.say, { npcHandler = npcHandler, text = "Take this!" })
+keywordHandler:addKeyword({ "tyrant" }, StdModule.say, { npcHandler = npcHandler, text = "Take this!" })
 npcHandler:setMessage(MESSAGE_GREET, "LONG LIVE KING TIBIANUS!")
 npcHandler:setMessage(MESSAGE_FAREWELL, "LONG LIVE THE KING!")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "LONG LIVE THE KING!")

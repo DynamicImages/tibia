@@ -143,12 +143,19 @@ keywordHandler:addKeyword({ "tom" }, StdModule.say, { npcHandler = npcHandler, t
 keywordHandler:addKeyword({ "dallheim" }, StdModule.say, { npcHandler = npcHandler, text = "He's one of our reliable guardsmen. Without them, many {monsters} would roam the village of {Rookgaard}!" })
 keywordHandler:addAliasKeyword({ "zerbrus" })
 
+-- Ported from leak dixi.npc + legacy/classic Dixi.lua (FULL BEHAVIOUR Wave 2):
+-- lines the modern file dropped. Leak talk-trade trees not ported (8.6 uses shop window).
+keywordHandler:addKeyword({ "pick" }, StdModule.say, { npcHandler = npcHandler, text = "I am sorry, an agent of Al Dee bought all our picks. Now he has a monopoly on them." })
+keywordHandler:addKeyword({ "club" }, StdModule.say, { npcHandler = npcHandler, text = "I'm sorry, we don't buy this." })
+keywordHandler:addKeyword({ "bolt" }, StdModule.say, { npcHandler = npcHandler, text = "I'm sorry, I don't have any in stock now." })
+
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Um yeah, good day.")
 npcHandler:setMessage(MESSAGE_SENDTRADE, "Here, take a look and choose something nice for you!")
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {
+	{ itemName = "brass armor", clientId = 3359, sell = 150 },
 	{ itemName = "brass helmet", clientId = 3354, sell = 22 },
 	{ itemName = "brass shield", clientId = 3411, sell = 25 },
 	{ itemName = "chain armor", clientId = 3358, sell = 40 },

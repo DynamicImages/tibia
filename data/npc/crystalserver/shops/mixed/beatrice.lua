@@ -106,10 +106,22 @@ keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, 
 keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, text = "There are always rumors about the dangers in the far north of Edron." })
 keywordHandler:addKeyword({ "rumo" }, StdModule.say, { npcHandler = npcHandler, text = "There are always rumors about the dangers in the far north of Edron." })
 keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It's |TIME| right now." })
+-- Full-phrase forms from the leaked beatrice.npc (goods / do you sell /
+-- do you have / news / rumors); the fragment keys above stay untouched.
+keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = "My inventory is large, just have a look at the blackboard." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "My inventory is large, just have a look at the blackboard." })
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "My inventory is large, just have a look at the blackboard." })
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "There are always rumors about the dangers in the far north of Edron." })
+keywordHandler:addKeyword({ "rumors" }, StdModule.say, { npcHandler = npcHandler, text = "There are always rumors about the dangers in the far north of Edron." })
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+npcHandler:setMessage(MESSAGE_GREET, "Hello, hiho, and ashari |PLAYERNAME|.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "See you later, |PLAYERNAME|.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "See you later, |PLAYERNAME|.")
+npcHandler:setMessage(MESSAGE_IDLETIMEOUT, "See you later.")
+npcHandler:setMessage(MESSAGE_ALREADYFOCUSED, "You're next, |PLAYERNAME|.")
+npcHandler:setMessage(MESSAGE_DECLINE, "Maybe next time.")
+npcHandler:setMessage(MESSAGE_NEEDMONEY, "Come back, when you have enough money.")
 npcHandler:setMessage(MESSAGE_SENDTRADE, "Of course, just browse through my wares.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 

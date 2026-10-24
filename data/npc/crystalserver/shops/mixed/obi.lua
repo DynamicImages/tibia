@@ -126,6 +126,15 @@ keywordHandler:addKeyword({ "tom" }, StdModule.say, { npcHandler = npcHandler, t
 keywordHandler:addKeyword({ "dallheim" }, StdModule.say, { npcHandler = npcHandler, text = "What a hero, what a hero." })
 keywordHandler:addAliasKeyword({ "zerbrus" })
 
+-- Ported from leak obi.npc + legacy Obi.lua (FULL BEHAVIOUR Wave 2): lore lines the
+-- modern (classic/angelion) file dropped. The leak's combined-shop talk-trade trees
+-- (armor/helmets/shields/equipment) are NOT ported: in 8.6 Obi sells weapons only and
+-- Dixi upstairs sells armor -- his serving redirect keywords already say so.
+keywordHandler:addKeyword({ "bug" }, StdModule.say, { npcHandler = npcHandler, text = "Bugs plague this isle, but my wares are bugfree, totally bugfree." })
+keywordHandler:addKeyword({ "pick" }, StdModule.say, { npcHandler = npcHandler, text = "I am sorry, we are out of pick axes. I heard that old greedy Al Dee has some but he will charge a fortune." })
+keywordHandler:addKeyword({ "sell club" }, StdModule.say, { npcHandler = npcHandler, text = "I don't buy this garbage!" })
+keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "One day I will return to the continent as a rich, a very rich man!" })
+
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Um yeah, good day.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Farewell, I hope you were satisfied with our service.")
 npcHandler:setMessage(MESSAGE_SENDTRADE, "Of course, just browse through my wares.")

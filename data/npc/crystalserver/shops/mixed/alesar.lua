@@ -201,6 +201,100 @@ local function onTradeRequest(npc, creature)
 	return true
 end
 
+-- Lore dialogue ported from leak alesar.npc (FULL BEHAVIOUR Wave 3, djinn family):
+-- the serving file answered only the Efreet mission; wording is the leak's own.
+-- The leak's per-item trade topic trees are NOT ported: 8.6 trades through the
+-- shop window (coverage checked against npcConfig.shop above, full match).
+-- The lamp-exchange / M3-gated content exists in no source and is NOT invented.
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "My name is none of your business." })
+keywordHandler:addKeyword({ "alesar" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "That is my name. So what!" })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "What does it look like, fool? I'm a smith! But I won't sell you anything until Malor orders me otherwise." })
+keywordHandler:addKeyword({ "permission" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I won't sell you anything, human. Malor doesn't want me to trade with strangers." })
+keywordHandler:addKeyword({ "daraman" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Don't you dare mention Daraman in my presence, human. I am through with his insidious lies and through with your accursed race!" })
+local harounKeyword = keywordHandler:addKeyword({ "haroun" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Haroun? What? You know ... where do you know that name from? Did he send you?" })
+harounKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "Treacherous liar! You would not be here if you had really talked to him. Get out of my sight or I will test my latest sabre on you!", reset = true })
+harounKeyword:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "<sighs> Of course not. How could you ... Well, at least you are honest, human. I appreciate that.", reset = true })
+keywordHandler:addKeyword({ "human" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = {
+	"I used to have illusions about you humans. I thought humans were good, noble creatures. ...",
+	"I thought djinns and humans shared a destiny, and that we could live side by side peacefully. ...",
+	"But now I have learnt my lesson. I have had the privilege to look deep into the human mind, much deeper than most of my brothers. ...",
+	"And guess what! I did not like what I see. You are nothing but a race of cruel, perfidious bloodsuckers who hide their wickedness behind a thin layer of civilisation and so-called humanity. ...",
+	"Your race is a blemish on the face of Tibia. The sooner it is gone the better!",
+} })
+keywordHandler:addKeyword({ "djinn" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "One day we will teach your race a lesson it will never forget." })
+keywordHandler:addKeyword({ "efreet" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = {
+	"The efreet are those djinn who never fell for Daraman's insidious propaganda. I wish I would have been as smart from the start. ...",
+	"But errors can be corrected!",
+} })
+keywordHandler:addKeyword({ "marid" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = {
+	"Those among my brothers and sisters who still do not see the truth call themselves the Marid. I used to be one of them, but I left them when the truth dawned upon me. ...",
+	"Now I follow Malor, although I would never fight against my kind.",
+} })
+keywordHandler:addKeyword({ "gabel" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = {
+	"Gabel is a kind-hearted, honest djinn. I would hate to see him die just because he believes in Daraman's lies. ...",
+	"After all, I believed them myself. ",
+} })
+keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "We need a strong king to unite us in our struggle against the humans." })
+keywordHandler:addKeyword({ "malor" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = {
+	"Malor is overambitious and unnecessarily cruel, but he is the only djinn who could unite our race, so I follow him. ...",
+	"The truth is I despise him, but that is of no importance as long as you humans will be exterminated.",
+} })
+keywordHandler:addKeyword({ "mal'ouquah" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = {
+	"I do not like this place. But then it does not really matter where I am. I have a forge and I don't see any humans. That's all I need. ...",
+	"Of course, now you are here. Doesn't help me to feel myself at home here.",
+} })
+keywordHandler:addKeyword({ "ashta'daramai" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I used to live in Ashta'daramai. That was before I realised the extent of my blindness." }, function(player)
+	return player:getStorageValue(Storage.Quest.U7_4.DjinnWar.EfreetFaction.Mission02) < 1
+end)
+keywordHandler:addKeyword({ "ashta'daramai" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = {
+	"Ashta'daramai is Gabel's fortress which lies to the north. ...",
+	"Of course you cannot enter it through the front door. ...",
+	"But from my time there, I know that there is also an unguarded back door in the north of the fortress.",
+} }, function(player)
+	return player:getStorageValue(Storage.Quest.U7_4.DjinnWar.EfreetFaction.Mission02) >= 1
+end)
+keywordHandler:addKeyword({ "zathroth" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = {
+	"Legend has it that Zathroth was trying to make us beings of unalloyed evil, but he found us to be impure, so he abandoned us and started over. ...",
+	"It is not flattering to think we are nothing but examples of bad workmanship, but I see it from a different perspective: Since our god left us on our own it is up to ourselves to forge our destiny. ...",
+	"One day Zathroth will look at us in amazement.",
+} })
+keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "One day we djinn will rid this world of evil." })
+keywordHandler:addKeyword({ "darashia" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I don't care about human cities. If I had my way, they would all be burnt to down today." })
+keywordHandler:addKeyword({ "edron" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I don't care about human cities. If I had my way, they would all be burnt to down today." })
+keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I don't care about human cities. If I had my way, they would all be burnt to down today." })
+keywordHandler:addKeyword({ "venore" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I don't care about human cities. If I had my way, they would all be burnt to down today." })
+keywordHandler:addKeyword({ "kazordoon" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I don't care about human cities. If I had my way, they would all be burnt to down today." })
+keywordHandler:addKeyword({ "carlin" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I don't care about human cities. If I had my way, they would all be burnt to down today." })
+keywordHandler:addKeyword({ "ab'dendriel" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I don't care about human cities. If I had my way, they would all be burnt to down today." })
+keywordHandler:addKeyword({ "ankrahmun" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I don't care about human cities. If I had my way, they would all be burnt to down today." })
+keywordHandler:addKeyword({ "pharaoh" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The pharaoh in Ankrahmun is a dangerous fool. Just your typical human, in other words." })
+keywordHandler:addKeyword({ "palace" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "So?" })
+keywordHandler:addKeyword({ "ascension" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "What are you talking about? More human pseudo-philosophical flapdoodle?" })
+keywordHandler:addKeyword({ "rah" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "What are you talking about? More human pseudo-philosophical flapdoodle?" })
+keywordHandler:addKeyword({ "uthun" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "What are you talking about? More human pseudo-philosophical flapdoodle?" })
+keywordHandler:addKeyword({ "akh" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "What are you talking about? More human pseudo-philosophical flapdoodle?" })
+keywordHandler:addKeyword({ "scarab" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I like them. They are peaceful, but if they are provoked they fight ferociously. And they are know to eat humans!" })
+keywordHandler:addKeyword({ "kha'zeel" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "These mountains are our refuge from those pesky humans. Too bad there are always some who come up here anyway. You, for example." })
+keywordHandler:addKeyword({ "kha'labal" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The desert Kha'labal was once a beautiful land, but it was devastated in the course of the war. Damn humans! This is all your fault!" })
+keywordHandler:addKeyword({ "melchior" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I remember him. He was a greedy, double-dealing hyena. As far as I know his bleached bones are now lying somewhere in the Kha'labal." })
+keywordHandler:addKeyword({ "djema" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Djema? Well - I suppose she is the only human I still like. But she has been brought up by djinns. Who knows - perhaps humans can learn." })
+keywordHandler:addKeyword({ "baa'leal" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Baa'leal is Malor's lieutenant. Unflinchingly loyal, but not quite as clever as he thinks he is." })
+keywordHandler:addKeyword({ "bo'ques" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I miss Bo'ques' cooking, but not his pompous airs and graces." })
+keywordHandler:addKeyword({ "fa'hradin" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Fa'hradin, that old cynic is way too smart to believe in Daraman's lies. He should reconsider his loyalties." })
+keywordHandler:addKeyword({ "wares" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I sell and buy weapons, armors, helmets, legs, and shields." })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I sell and buy weapons, armors, helmets, legs, and shields." })
+keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I sell and buy weapons, armors, helmets, legs, and shields." })
+keywordHandler:addKeyword({ "smith" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I sell and buy weapons, armors, helmets, legs, and shields." })
+keywordHandler:addKeyword({ "equipment" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I sell and buy weapons, armors, helmets, legs, and shields." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I sell and buy weapons, armors, helmets, legs, and shields." })
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I sell and buy weapons, armors, helmets, legs, and shields." })
+keywordHandler:addKeyword({ "weapon" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "At this time I'm only selling ice rapiers and serpent swords. But I would buy scimitars, giant swords, serpent swords, poison daggers, knight axes, dragon hammers and skull staffs from you." })
+keywordHandler:addKeyword({ "shield" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am selling only ancient shields. But I buy tower shields, black shields, ancient shields and vampire shields." })
+keywordHandler:addKeyword({ "armor" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am buying and selling dark armors. But I would also buy a knight armor from you." })
+keywordHandler:addKeyword({ "helmet" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am buying and selling dark helmets. Furthermore I'm buying warrior helmets, strange helmets and mystic turbans." })
+keywordHandler:addKeyword({ "trousers" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "At this time I'm only buying knight legs." })
+keywordHandler:addKeyword({ "legs" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "At this time I'm only buying knight legs." })
+
 keywordHandler:addCustomGreetKeyword({ "djanni'hah" }, greetCallback, { npcHandler = npcHandler })
 
 npcHandler:setMessage(MESSAGE_FAREWELL, "Finally.")

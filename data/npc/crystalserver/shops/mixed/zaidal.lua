@@ -106,4 +106,21 @@ end
 -- On check npc shop message (look item)
 npcType.onCheckItem = function(npc, player, clientId, subType) end
 
+
+npcConfig.voices = {
+	interval = 15000,
+	chance = 50,
+	{ text = "Handmade furniture only available in the jungle. Don't miss it!" },
+}
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "apes" }, StdModule.say, { npcHandler = npcHandler, text = "They live in the depth of the jungle, and their only visits here are annoying raids to steal and plunder." })
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "I sell tables, chairs and drawers, all handmade with the material that the jungle has to offer." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "I sell tables, chairs and drawers, all handmade with the material that the jungle has to offer." })
+keywordHandler:addKeyword({ "dwarfes" }, StdModule.say, { npcHandler = npcHandler, text = "The dwarves of Kazordoon are experts in mining resources like gems and ore." })
+keywordHandler:addKeyword({ "dwarvs" }, StdModule.say, { npcHandler = npcHandler, text = "The dwarves of Kazordoon are experts in mining resources like gems and ore." })
+keywordHandler:addKeyword({ "dworcs" }, StdModule.say, { npcHandler = npcHandler, text = "If we could get rid of them, a whole new area which is rich in bamboo would be ours." })
+keywordHandler:addKeyword({ "elfs" }, StdModule.say, { npcHandler = npcHandler, text = "Those elves are a bit complicated when it comes to trees and environmental matters. They must learn that you have to crush an egg to bake a cake." })
+keywordHandler:addKeyword({ "elves" }, StdModule.say, { npcHandler = npcHandler, text = "Those elves are a bit complicated when it comes to trees and environmental matters. They must learn that you have to crush an egg to bake a cake." })
+keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = "I sell tables, chairs and drawers, all handmade with the material that the jungle has to offer." })
 npcType:register(npcConfig)

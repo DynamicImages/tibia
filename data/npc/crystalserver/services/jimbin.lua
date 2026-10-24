@@ -54,6 +54,16 @@ end
 -- greeting, no shop, no keywords. Shop in the crystal fluid form used
 -- by the other taverns (mug 2880; count = fluid subtype); the classic
 -- also buys back empty mugs for 1 (classic XML shop_sellable).
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "cookbook" }, StdModule.say, { npcHandler = npcHandler, text = "The cookbook? It belongs to maryza. I think she has a few copies for sale." })
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you beer ... or water if you are sick." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you beer ... or water if you are sick." })
+keywordHandler:addKeyword({ "hello maryza" }, StdModule.say, { npcHandler = npcHandler, text = "Come back if you enjoyed my tavern, if not ... well, get eaten by a dragon, jawoll." })
+keywordHandler:addKeyword({ "hi maryza" }, StdModule.say, { npcHandler = npcHandler, text = "Come back if you enjoyed my tavern, if not ... well, get eaten by a dragon, jawoll." })
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "Oh well, many hidden places of ancient times appear seemingly out of nowhere in these times." })
+keywordHandler:addKeyword({ "rumor" }, StdModule.say, { npcHandler = npcHandler, text = "Oh well, many hidden places of ancient times appear seemingly out of nowhere in these times." })
+keywordHandler:addKeyword({ "rumour" }, StdModule.say, { npcHandler = npcHandler, text = "Oh well, many hidden places of ancient times appear seemingly out of nowhere in these times." })
 npcHandler:setMessage(MESSAGE_GREET, "Welcome to the Jolly Axeman, have a good time, |PLAYERNAME|!")
 keywordHandler:addGreetKeyword({ "hi jimbin" }, { npcHandler = npcHandler, text = "Welcome to the Jolly Axeman, have a good time, |PLAYERNAME|!" })
 keywordHandler:addGreetKeyword({ "hello jimbin" }, { npcHandler = npcHandler, text = "Welcome to the Jolly Axeman, have a good time, |PLAYERNAME|!" })

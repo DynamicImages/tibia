@@ -102,7 +102,17 @@ keywordHandler:addKeyword({ "destination" }, StdModule.say, { npcHandler = npcHa
 keywordHandler:addKeyword({ "sail" }, StdModule.say, { npcHandler = npcHandler, text = "I can bring you either to the centre of Port Hope or to the west end of the town, where would you like to go?" })
 keywordHandler:addKeyword({ "go" }, StdModule.say, { npcHandler = npcHandler, text = "I can bring you either to the centre of Port Hope or to the west end of the town, where would you like to go?" })
 
+npcHandler:setMessage(MESSAGE_FAREWELL, "Bye.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Bye.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "apes" }, StdModule.say, { npcHandler = npcHandler, text = "If only the guards could stop their constant attacks." })
+keywordHandler:addKeyword({ "dwarfs" }, StdModule.say, { npcHandler = npcHandler, text = "There are some dwarves living here." })
+keywordHandler:addKeyword({ "dworcs" }, StdModule.say, { npcHandler = npcHandler, text = "Those little greenskins are more dangerous than a cobra." })
+keywordHandler:addKeyword({ "elfs" }, StdModule.say, { npcHandler = npcHandler, text = "I only heard of them, but I never saw one. It's said that they have funny ears." })
+keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "What's that?" })
+keywordHandler:addKeyword({ "lizard" }, StdModule.say, { npcHandler = npcHandler, text = "I have only heard about them. I hope they won't come here." })
 npcType:register(npcConfig)

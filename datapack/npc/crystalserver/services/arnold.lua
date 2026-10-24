@@ -52,7 +52,7 @@ end
 
 local condition = Condition(CONDITION_FIRE)
 condition:setParameter(CONDITION_PARAM_DELAYED, 1)
-condition:addDamage(10, 1000, -10)
+condition:addDamage(10, 3000, -10)
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -62,10 +62,11 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
-	if table.contains({ "fuck", "idiot", "asshole", "ass", "fag", "stupid", "tyrant", "shit", "lunatic" }, message) then
+	if table.contains({ "fuck", "idiot", "asshole", "ass", "fag", "stupid", "tyrant", "shit", "lunatic", "retard", "sucker", "shut up", "ugly", "smell", "blow", "cock", "dick", "pussy", "vagina", "bitch", "nigger" }, message) then
 		npcHandler:say("Take this!", npc, creature)
 		local player = Player(creature)
-		player:getPosition():sendMagicEffect(CONST_ME_EXPLOSIONAREA)
+		npc:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
+		player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
 		player:addCondition(condition)
 		npcHandler:removeInteraction(npc, creature)
 		npcHandler:resetNpc(creature)

@@ -121,6 +121,11 @@ keywordHandler:addKeyword({ "brodrosch" }, StdModule.say, { npcHandler = npcHand
 keywordHandler:addKeyword({ "elves" }, StdModule.say, { npcHandler = npcHandler, text = "Have one elf onboard a ship, and you are doomed." })
 keywordHandler:addKeyword({ "elf" }, StdModule.say, { npcHandler = npcHandler, text = "Have one elf onboard a ship, and you are doomed." })
 
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "dwarf" }, StdModule.say, { npcHandler = npcHandler, text = "We are an old and proud race, although we posess the best inventions." })
+keywordHandler:addKeyword({ "fare thee well" }, StdModule.say, { npcHandler = npcHandler, text = "Thou art truly in possession of fine manners. Blessings upon you!" })
+keywordHandler:addKeyword({ "ice islands" }, StdModule.say, { npcHandler = npcHandler, text = "How do you expect me to go there? Fly? Hm, wait... no, sorry." })
 npcHandler:setMessage(MESSAGE_GREET, "Welcome, |PLAYERNAME|! Lovely steamboat, ain't it? I can even offer you a {passage} if you like.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Until next time.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Until next time.")

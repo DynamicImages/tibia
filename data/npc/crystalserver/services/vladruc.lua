@@ -80,7 +80,16 @@ keywordHandler:addKeyword({ "necroman" }, StdModule.say, { npcHandler = npcHandl
 keywordHandler:addKeyword({ "coffin" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The final restingplace for all of us, isn't it?" })
 keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "It is |TIME|." })
 
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Go safely, and leave something of the happiness you bring!")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "books" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "These companions have been good friends and teachers to me." })
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am a reclusive person and learn little of the local gossip of the peasants." })
+keywordHandler:addKeyword({ "spells" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I know a spell or two. You might want to buy some spells downstairs in the market." })
+keywordHandler:addKeyword({ "thank you" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "That's nothing worth to be mentioned." })
+keywordHandler:addKeyword({ "thanks" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "That's nothing worth to be mentioned." })
+keywordHandler:addKeyword({ "undead" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "It is not dead, which can eternal lie, and in strange aeons, even death may die." })
 npcType:register(npcConfig)

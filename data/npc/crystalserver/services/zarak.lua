@@ -179,7 +179,14 @@ nodeLevels:addChildKeyword({ "9" }, StdModule.say, { npcHandler = npcHandler, on
 nodeLevels:addChildKeyword({ "8" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 8 I have {Find Person} for 80 gold, {Light} for free and {Wound Cleansing} for free." })
 nodeLevels:addChildKeyword({ "1" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 1 I have {Bruise Bane} for free and {Lesser Front Sweep} for free." })
 
+npcHandler:setMessage(MESSAGE_GREET, "Greetings, |PLAYERNAME|.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Farewell.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "attack spells" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "In this category I have '{Berserk}', '{Fierce Berserk}', '{Groundshaker}' and '{Whirlwind Throw}'." })
+keywordHandler:addKeyword({ "healing spells" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "In this category I have '{Cure Poison}'." })
+keywordHandler:addKeyword({ "support spells" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "In this category I have '{Charge}', '{Find Person}', '{Great Light}', '{Haste}', '{Levitate}', '{Light}', '{Magic Rope}' and '{Summon Skullfrost}'." })
 npcType:register(npcConfig)

@@ -731,7 +731,7 @@ enum item_t : uint16_t
 
 	ITEM_DEPOT = 3502,
 	ITEM_LOCKER = 3497,
-	ITEM_INBOX = 2854, // STOCK860-PATCH: was 12902 (newer-gen item, absent from the 8.60 item set; Item::CreateItem returned nullptr, so no depot locker ever grew an inbox child and Player::getInbox() was always nullptr -- store item delivery and mail delivery both dead). 2854 = stock backpack container.
+	ITEM_INBOX = 2854, // STOCK860-PATCH: was 12902 (newer-gen item, absent from the 8.60 item set; Item::CreateItem returned nullptr, so no depot locker ever grew an inbox child and Player::getInbox() was always nullptr -- store item delivery and mail delivery both dead). 2854 is the ordinary backpack's id, shared deliberately: the Inbox CLASS is minted only by Player::getDepotLocker, never by id in Item::CreateItem -- minting by id reclassifies every backpack in the game, and Inbox::queryAdd then silently destroys all Lua container fills (grant bisect: readiness/GRANT-BISECT-2026-10-23.md).
 	ITEM_MARKET = 12903,
 	ITEM_STORE_INBOX = 1987, // STOCK860-PATCH: was 23396 (newer-gen item, absent from the 8.60 item set; serialized as id 0 and crashed OTC logins). 1987 = stock backpack container.
 	ITEM_DECORATION_KIT = 23398,

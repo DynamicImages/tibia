@@ -2537,10 +2537,12 @@ DepotLocker* Player::getDepotLocker(uint32_t depotId)
 	}
 
 	if (!hasInbox) {
-		auto inbox = Item::CreateItem(ITEM_INBOX);
-		if (inbox) {
-			it->second->internalAddThing(inbox.get());
-		}
+		// Construct the Inbox explicitly: Item::CreateItem(ITEM_INBOX) must
+		// NOT mint the Inbox class by id (the id is the ordinary backpack's;
+		// see the note in Item::CreateItem). The depot locker child is the
+		// one place an Inbox object may exist.
+		auto inbox = std::make_shared<Inbox>(ITEM_INBOX);
+		it->second->internalAddThing(inbox.get());
 	}
 
 	DepotChest* chest = getDepotChest(depotId, true);

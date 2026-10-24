@@ -141,9 +141,14 @@ std::shared_ptr<Item> Item::CreateItem(const uint16_t type, uint16_t count /*= 0
 		return std::make_shared<RewardChest>(type);
 	} else if (it.id >= ITEM_DEPOT_BOX_1 && it.id <= ITEM_DEPOT_BOX_17) {
 		return std::make_shared<DepotBox>(type);
-	} else if (it.id == ITEM_INBOX) {
-		return std::make_shared<Inbox>(type);
 	} else if (it.isContainer()) {
+		// NOTE: ITEM_INBOX deliberately has no branch here. The depot inbox
+		// shares its item id with the ordinary backpack (2854, see const.h),
+		// so minting the Inbox class by id would reclassify every backpack in
+		// the game -- and Inbox::queryAdd refuses all non-FLAG_NOLIMIT adds,
+		// silently destroying every Lua container fill (NPC grants, chest
+		// rewards). The Inbox object is constructed explicitly, only in
+		// depot context, by Player::getDepotLocker.
 		return assignUID(std::make_shared<Container>(type));
 	} else if (it.isTeleport()) {
 		return std::make_shared<Teleport>(type);

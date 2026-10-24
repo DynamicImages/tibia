@@ -56,6 +56,11 @@ keywordHandler:addKeyword({ "human" }, StdModule.say, { npcHandler = npcHandler,
 keywordHandler:addKeyword({ "plants" }, StdModule.say, { npcHandler = npcHandler, text = "Life takes many forms. Plants are a very basic form of life. Its simplicity makes them close to the core of nature." })
 keywordHandler:addKeyword({ "tree" }, StdModule.say, { npcHandler = npcHandler, text = "Life takes many forms. Plants are a very basic form of life. Its simplicity makes them close to the core of nature." })
 
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "I sell corncobs, cherries, grapes, melons, pumpkins, bananas, strawberries, and carrots." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "I sell corncobs, cherries, grapes, melons, pumpkins, bananas, strawberries, and carrots." })
+keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = "I sell corncobs, cherries, grapes, melons, pumpkins, bananas, strawberries, and carrots." })
 npcHandler:setMessage(MESSAGE_GREET, "Ashari, |PLAYERNAME|.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Asha Thrazi.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Asha Thrazi.")

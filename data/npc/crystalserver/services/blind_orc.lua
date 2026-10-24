@@ -99,10 +99,17 @@ addBuyableKeyword("burka", 3294, 1, 30, "Maruk goshak ta?")
 -- Hatchet
 addBuyableKeyword("hakhak", 3276, 1, 85, "Maruk goshak ta?")
 
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "ikem" }, StdModule.say, { npcHandler = npcHandler, text = "Ikem pashak porak, bata, dora. Ba goshak maruk?" })
+keywordHandler:addKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, text = "huh?" })
+keywordHandler:addKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "huh?" })
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Futchi.")
 
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
 
+npcHandler:setMessage(MESSAGE_GREET, "Ikem Charach maruk.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Futchi!")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table

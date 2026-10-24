@@ -219,7 +219,40 @@ end
 
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, |PLAYERNAME|.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye, |PLAYERNAME|.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table
+
+npcConfig.voices = {
+	interval = 15000,
+	chance = 50,
+	{ text = "Ahh! A vision! I have a vision for a new outfit! Assistant, some paper, fast!" },
+}
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "army" }, StdModule.say, { npcHandler = npcHandler, text = "I think they should not wear that ugly armor in town. I will see to assure that will be changed soon." })
+keywordHandler:addKeyword({ "captain catwalk" }, StdModule.say, { npcHandler = npcHandler, text = "He's a supermodel! No one knows his secret identity!" })
+keywordHandler:addKeyword({ "carlin" }, StdModule.say, { npcHandler = npcHandler, text = "Women should know better than to hide in ugly armor. Like all followers of ugliness they will be punished one day." })
+keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "I don't care for such fairytales." })
+keywordHandler:addKeyword({ "fashion hero" }, StdModule.say, { npcHandler = npcHandler, text = "One day Captain Catwalk will punish all crimes to fashion and bring all ugly people to justice." })
+keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, text = "The ferumbras-bad-ass-fashion is incredibly outdated since years." })
+keywordHandler:addKeyword({ "gambling" }, StdModule.say, { npcHandler = npcHandler, text = "I too love to gamble now and then in the Hard Rock tavern." })
+keywordHandler:addKeyword({ "hugo" }, StdModule.say, { npcHandler = npcHandler, text = "Well it's not my real name. I took it because people think it's scaring and manly. I hate people doubting my manhood for being a tailor, you know." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am tailor and designer extraordinaire." })
+keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, text = "He does not care much about us, we don't care much about him. I consider that a fair deal." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am known as Hugo Chief." })
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "My newest models are top secret, sorry." })
+keywordHandler:addKeyword({ "privilege" }, StdModule.say, { npcHandler = npcHandler, text = "The city was granted a few privileges by the king. I can't even tell which. They don't affect me that much." })
+keywordHandler:addKeyword({ "punished" }, StdModule.say, { npcHandler = npcHandler, text = "A world filled with ugly dressed people needs the skills of a fashion-hero." })
+keywordHandler:addKeyword({ "real name" }, StdModule.say, { npcHandler = npcHandler, text = "Uhm, well it's Oscar Savage, but who can become famous, especially as an artist, with a name like that I ask you?" })
+keywordHandler:addKeyword({ "supermodel" }, StdModule.say, { npcHandler = npcHandler, text = "A model with incredible superpowers. Do you think they call them supermodels for nothing?" })
+keywordHandler:addKeyword({ "tax" }, StdModule.say, { npcHandler = npcHandler, text = "I don't care about such mundane things like 'taxes'." })
+keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, text = "Thais is kind of a fashion hell. If there was an award for the most ugly citizens, it would go to Thais." })
+keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "A world filled with ugly dressed people needs the skills of a fashion-hero." })
+keywordHandler:addKeyword({ "tibianus" }, StdModule.say, { npcHandler = npcHandler, text = "He does not care much about us, we don't care much about him. I consider that a fair deal." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Sorry, a watch would ruin my stylish outfit." })
+keywordHandler:addKeyword({ "uglyness" }, StdModule.say, { npcHandler = npcHandler, text = "A world filled with ugly dressed people needs the skills of a fashion-hero." })
+keywordHandler:addKeyword({ "warehouse" }, StdModule.say, { npcHandler = npcHandler, text = "I would call it a 'wearhouse'." })
 npcType:register(npcConfig)

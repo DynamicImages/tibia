@@ -218,6 +218,34 @@ keywordHandler:addKeyword({ "pits of inferno" }, StdModule.say, { npcHandler = n
 keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "... Time?... Not important... anymore." })
 keywordHandler:addKeyword({ "vladruc" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "... Maaaaassssterrrrr" })
 
+
+npcConfig.voices = {
+	interval = 15000,
+	chance = 50,
+	{ text = "Spelllsssssss..." },
+}
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "attack spells" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "In this category I have '{Energy Beam}', '{Energy Wave}', '{Fire Wave}' and '{Great Energy Beam}'." })
+keywordHandler:addKeyword({ "druid" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "... Ask Smiley..." })
+keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "... un...important" })
+keywordHandler:addKeyword({ "flaming" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "... we conquered them... held them so long... long ago..." })
+keywordHandler:addKeyword({ "flaming pit" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "... we conquered them... held them so long... long ago..." })
+keywordHandler:addKeyword({ "healing spells" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "In this category I have '{Cure Poison}', '{Intense Healing}', '{Light Healing}' and '{Ultimate Healing}'." })
+keywordHandler:addKeyword({ "inferno" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "... we conquered them... held them so long... long ago..." })
+keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "..." })
+keywordHandler:addKeyword({ "market" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "... You buy?" })
+keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "... they build a new city... Carlin shall be its name..." })
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "... they build a new city... Carlin shall be its name..." })
+keywordHandler:addKeyword({ "nightmare pit" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "... we conquered them... held them so long... long ago..." })
+keywordHandler:addKeyword({ "pits inferno" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "... we conquered them... held them so long... long ago..." })
+keywordHandler:addKeyword({ "power" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "... You... buy spells?" })
+keywordHandler:addKeyword({ "rune" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "... Runes... mighty stones... other counter..." })
+keywordHandler:addKeyword({ "sorcerer" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "... You... buy spells?" })
+keywordHandler:addKeyword({ "spellbook" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "... You buy book... store spells... other counter..." })
+keywordHandler:addKeyword({ "support spells" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "In this category I have '{Creature Illusion}', '{Destroy Field}', '{Energy Field}', '{Energy Wall}', '{Explosion}', '{Find Person}', '{Fire Bomb}', '{Fire Field}', '{Fire Wall}', '{Great Fireball}', '{Great Light}', '{Heavy Magic Missile}', '{Invisible}', '{Light}', '{Light Magic Missile}', '{Magic Shield}', '{Poison Field}', '{Poison Wall}', '{Stalagmite}', '{Sudden Death}' and '{Summon Creature}'." })
+keywordHandler:addKeyword({ "tibianus" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "..." })
+keywordHandler:addKeyword({ "urghain" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "... Maaaaassssterrrrr" })
 npcHandler:setMessage(MESSAGE_GREET, "Spelllsssssss")
 npcHandler:setMessage(MESSAGE_FAREWELL, "... Good... Bye")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "... Good... Bye")

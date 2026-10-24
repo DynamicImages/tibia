@@ -52,6 +52,7 @@ end
 
 npcHandler:setMessage(MESSAGE_GREET, "So you have come, |PLAYERNAME|. I hoped you would not...")
 
+npcHandler:setMessage(MESSAGE_FAREWELL, "Bye.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table

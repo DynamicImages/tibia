@@ -262,6 +262,23 @@ keywordHandler:addFarewellKeyword({ "asgha thrazi" }, {
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "abdaisim" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Even more undecided then the deraisim." })
+keywordHandler:addKeyword({ "asha thrazi" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Asha Thrazi, stranger." })
+keywordHandler:addKeyword({ "crunor" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I have no use for the treething. I worship Mortiur, the ravager, of course." })
+keywordHandler:addKeyword({ "dwarf" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "We might use the shelter earth and hills provide us, but their obsession for metal is a waste of time." })
+keywordHandler:addKeyword({ "human" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "They are useful ... and better stay useful." })
+keywordHandler:addKeyword({ "humans" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "They are useful ... and better stay useful." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am the leader of the Kuridai and the Az'irel of Ab'dendriel. Humans would call it sheriff, executioner, or avenger." })
+keywordHandler:addKeyword({ "mortiur" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The celestial paladin of revenge. He was one of the greatest elven wariors of all times." })
+keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "News are confidential and not your business." })
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "News are confidential and not your business." })
+keywordHandler:addKeyword({ "olrik" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "This human is too unimportant to be even mentioned." })
+keywordHandler:addKeyword({ "roderick" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "He is tolerated here as the spokesman of the thaian king." })
+keywordHandler:addKeyword({ "spell" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I teach the spells 'Light Magic Missile', 'Heavy Magic Missile', 'Fireball', 'Great Fireball', 'Fire Bomb', and 'Explosion'." })
+keywordHandler:addKeyword({ "spellbook" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I don't sell such stuff." })
+keywordHandler:addKeyword({ "troll" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Like all inferior races they can be at least used for something good. The other castes are just jealous about our use of them." })
 npcHandler:setMessage(MESSAGE_GREET, "Be greeted |PLAYERNAME|. What is your {business} near the {hellgate}?")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Asha Thrazi, stranger!")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Asha Thrazi, stranger!")

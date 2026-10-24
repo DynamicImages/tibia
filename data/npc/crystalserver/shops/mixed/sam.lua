@@ -277,6 +277,7 @@ npcConfig.shop = {
 	{ itemName = "small axe", clientId = 3462, sell = 5 },
 	{ itemName = "soldier helmet", clientId = 3375, buy = 110, sell = 16 },
 	{ itemName = "spike sword", clientId = 3271, buy = 8000, sell = 240 },
+	{ itemName = "spear", clientId = 3277, buy = 10, sell = 3 },
 	{ itemName = "steel helmet", clientId = 3351, buy = 580, sell = 293 },
 	{ itemName = "steel shield", clientId = 3409, buy = 240, sell = 80 },
 	{ itemName = "studded armor", clientId = 3378, buy = 90, sell = 25 },

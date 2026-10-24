@@ -82,6 +82,7 @@ keywordHandler:addKeyword({ "sell crossbow" }, StdModule.say, { npcHandler = npc
 keywordHandler:addKeyword({ "sell bow" }, StdModule.say, { npcHandler = npcHandler, text = "I don't buy used bows." })
 keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling bows, crossbows, and ammunition. Do you need anything?" })
 
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Goodbye, and may the gods be with you.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {
@@ -105,4 +106,17 @@ end
 -- On check npc shop message (look item)
 npcType.onCheckItem = function(npc, player, clientId, subType) end
 
+
+npcConfig.voices = {
+	interval = 15000,
+	chance = 50,
+	{ text = "Selling bows, crossbows and ammunition!" },
+}
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "amazons" }, StdModule.say, { npcHandler = npcHandler, text = "They are a band or tribe of strange women that have nothing in common with civilized men like me." })
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling bows, crossbows, and ammunition. Do you need anything?" })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling bows, crossbows, and ammunition. Do you need anything?" })
+keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling bows, crossbows, and ammunition. Do you need anything?" })
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "Some people say Ferumbras isn't really dead. Crazy kids!" })
 npcType:register(npcConfig)

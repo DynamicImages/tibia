@@ -218,6 +218,10 @@ keywordHandler:addKeyword({ "banshee" }, StdModule.say, {
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "It is my curse to be the eternal guardian of this ancient place." })
+keywordHandler:addKeyword({ "seal" }, StdModule.say, { npcHandler = npcHandler, text = "I am the guardian of the {seventh} and final seal. The seal to open the last door before ... but perhaps it is better you see it with your own eyes." })
 npcHandler:setMessage(MESSAGE_GREET, "Be greeted, dear visitor. Come and {stay} ... a while.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "We will meet again, |PLAYERNAME|.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Yes, flee from death. But know it shall be always one step behind you.")

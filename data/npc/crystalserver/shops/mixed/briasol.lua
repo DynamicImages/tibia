@@ -127,6 +127,9 @@ keywordHandler:addKeyword({ "pearl" }, StdModule.say, { npcHandler = npcHandler,
 keywordHandler:addKeyword({ "jewel" }, StdModule.say, { npcHandler = npcHandler, text = "You can purchase our fine dwarfish wares like wedding rings, golden amulets, and ruby necklaces." })
 keywordHandler:addKeyword({ "talon" }, StdModule.say, { npcHandler = npcHandler, text = "We don't trade with them." })
 
+npcHandler:setMessage(MESSAGE_GREET, "Ashari |PLAYERNAME|.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Asha Thrazi.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Asha Thrazi.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {
@@ -210,4 +213,13 @@ end
 -- On check npc shop message (look item)
 npcType.onCheckItem = function(npc, player, clientId, subType) end
 
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "asha thrazi" }, StdModule.say, { npcHandler = npcHandler, text = "Asha Thrazi." })
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "I can sell gems, pearls, and jewels." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "I can sell gems, pearls, and jewels." })
+keywordHandler:addKeyword({ "dwarfs" }, StdModule.say, { npcHandler = npcHandler, text = "They live that long and make not much out of it." })
+keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = "I can sell gems, pearls, and jewels." })
+keywordHandler:addKeyword({ "humans" }, StdModule.say, { npcHandler = npcHandler, text = "I mourn them. As soon as you get to know one he's dead." })
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "I know nothing of importance." })
 npcType:register(npcConfig)

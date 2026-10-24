@@ -72,7 +72,17 @@ end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
+npcHandler:setMessage(MESSAGE_GREET, "Greetings, |PLAYERNAME|.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Farewell.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table
+
+npcConfig.voices = {
+	interval = 15000,
+	chance = 50,
+	{ text = "Hrrrrrmmm." },
+	{ text = "Whatever." },
+	{ text = "Huh?" },
+}
 npcType:register(npcConfig)

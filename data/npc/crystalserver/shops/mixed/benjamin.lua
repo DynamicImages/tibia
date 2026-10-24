@@ -122,11 +122,14 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
 npcHandler:setMessage(MESSAGE_GREET, "Hello. How may I help you |PLAYERNAME|? Ask me for a {trade} if you want to buy something. I can also explain the {mail} system.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "It was a pleasure to help you.")
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
+npcHandler:setMessage(MESSAGE_WALKAWAY, "It was a pleasure to help you |PLAYERNAME|.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {

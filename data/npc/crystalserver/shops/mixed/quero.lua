@@ -72,12 +72,16 @@ end
 -- On check npc shop message (look item)
 npcType.onCheckItem = function(npc, player, clientId, subType) end
 
-keywordHandler:addKeyword({ "instrument", "buy", "sell", "offer" }, StdModule.say, { npcHandler = npcHandler, text = "You can buy a lyre, lute, drum, and simple fanfare. If you'd like to see my offers, ask me for a trade." })
+keywordHandler:addKeyword({ "instrument" }, StdModule.say, { npcHandler = npcHandler, text = "You can buy a lyre, lute, drum, and simple fanfare. If you'd like to see my offers, ask me for a trade." })
+keywordHandler:addKeyword({ "buy" }, StdModule.say, { npcHandler = npcHandler, text = "You can buy a lyre, lute, drum, and simple fanfare. If you'd like to see my offers, ask me for a trade." })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "You can buy a lyre, lute, drum, and simple fanfare. If you'd like to see my offers, ask me for a trade." })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "You can buy a lyre, lute, drum, and simple fanfare. If you'd like to see my offers, ask me for a trade." })
 keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Quero." })
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I make instruments and sometimes I'm wandering through the lands of Tibia as a {bard}." })
 keywordHandler:addKeyword({ "bard" }, StdModule.say, { npcHandler = npcHandler, text = "Selling instruments isn't enough to live on and I love {music}. That's why I wander through the lands from time to time." })
 keywordHandler:addKeyword({ "music" }, StdModule.say, { npcHandler = npcHandler, text = "I love the music of the {elves}." })
-keywordHandler:addKeyword({ "elves", "elf" }, StdModule.say, { npcHandler = npcHandler, text = "They live in the northeast of Tibia." })
+keywordHandler:addKeyword({ "elves" }, StdModule.say, { npcHandler = npcHandler, text = "They live in the northeast of Tibia." })
+keywordHandler:addKeyword({ "elf" }, StdModule.say, { npcHandler = npcHandler, text = "They live in the northeast of Tibia." })
 keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Sorry, I don't know what time it is." })
 
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye.")

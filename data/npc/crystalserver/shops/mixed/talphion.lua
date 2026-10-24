@@ -126,6 +126,7 @@ keywordHandler:addKeyword({ "technical details" }, StdModule.say, { npcHandler =
 keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = 'ONE DAY I WILL CREATE A CLOCK FOR THE COLOSSUS' })
 keywordHandler:addKeyword({ "colossus" }, StdModule.say, { npcHandler = npcHandler, text = 'NICE PIECE OF WORK. WOULD BE MORE FUN IF IT COULD MOVE AROUND... WE HAVE PLANS...' })
 
+npcHandler:setMessage(MESSAGE_FAREWELL, "HEY! CAREFUL WHERE YOU STEP!")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {
@@ -143,4 +144,15 @@ end
 -- On check npc shop message (look item)
 npcType.onCheckItem = function(npc, player, clientId, subType) end
 
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "flame" }, StdModule.say, { npcHandler = npcHandler, text = "NICE RESOURCE FOR OUR MACHINES, BUT NO NEED TO MAKE A BIG DEAL ABOUT IT, JAWOLL!" })
+keywordHandler:addKeyword({ "general" }, StdModule.say, { npcHandler = npcHandler, text = "STUPID IDIOT, WITH SOME MORE RESOURCES I COULD BUILD FOR HIM WARMACHINES BEYOND HIS WILDEST DREAMS! <insane laughter>" })
+keywordHandler:addKeyword({ "geomancer" }, StdModule.say, { npcHandler = npcHandler, text = "OLD FOOLS, TO MUCH CONCERNED ABOUT TRADITION." })
+keywordHandler:addKeyword({ "kruzak" }, StdModule.say, { npcHandler = npcHandler, text = "AT LEAST HES SMART ENOUGH TO LEAVE US ALONE, SO THERES HOPE FOR HIM." })
+keywordHandler:addKeyword({ "minotaurs" }, StdModule.say, { npcHandler = npcHandler, text = "LET THEM COME, I AM WORKING ON A LITTLE SURPRISE FOR THEM! <chukles madly>" })
+keywordHandler:addKeyword({ "money" }, StdModule.say, { npcHandler = npcHandler, text = "DONATIONS ARE ALWAYS WELCOME!" })
+keywordHandler:addKeyword({ "nezil" }, StdModule.say, { npcHandler = npcHandler, text = "BEZIL AND NEZIL ARE RUNNING A SHOP." })
+keywordHandler:addKeyword({ "task" }, StdModule.say, { npcHandler = npcHandler, text = "BRING ME THE SCREWDRIVER OF KURIK AND I WILL REWARD YOU WITH A STEAMPOWERED SPIKESWORD!" })
+keywordHandler:addKeyword({ "what do" }, StdModule.say, { npcHandler = npcHandler, text = "BRING ME THE SCREWDRIVER OF KURIK AND I WILL REWARD YOU WITH A STEAMPOWERED SPIKESWORD!" })
 npcType:register(npcConfig)

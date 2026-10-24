@@ -56,6 +56,16 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you meat, ham, salmon, fish, fruits and vegetables." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you meat, ham, salmon, fish, fruits and vegetables." })
+keywordHandler:addKeyword({ "dwarfes" }, StdModule.say, { npcHandler = npcHandler, text = "Dwarves are not really fond of the endless sands of the desert. I must say I can't blame them for it." })
+keywordHandler:addKeyword({ "elfes" }, StdModule.say, { npcHandler = npcHandler, text = "Elves don't like this land too much so we have little contact with them." })
+keywordHandler:addKeyword({ "false gods" }, StdModule.say, { npcHandler = npcHandler, text = "As far as I understand the gods worshipped by other nations are nothing but imposters." })
+keywordHandler:addKeyword({ "fruit" }, StdModule.say, { npcHandler = npcHandler, text = "I have oranges, bananas, grapes, pumpkins and melons. What do you want?" })
+keywordHandler:addKeyword({ "undead" }, StdModule.say, { npcHandler = npcHandler, text = "Those who follow the pharaoh might become undead one day." })
+keywordHandler:addKeyword({ "undeath" }, StdModule.say, { npcHandler = npcHandler, text = "Those who follow the pharaoh might become undead one day." })
 npcHandler:setMessage(MESSAGE_GREET, "Be mourned pilgrim in flesh. Talking of flesh, maybe you'd enjoy some {food}?")
 npcHandler:setMessage(MESSAGE_FAREWELL, "May enlightenment be your path.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "May enlightenment be your path.")

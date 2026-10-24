@@ -198,19 +198,23 @@ addDonationKeyword("money")
 
 -- Confession (leak tibra.npc Topic=3/4; leak's "chilid" typo fixed).
 local sinNode = keywordHandler:addKeyword({ "sin" }, StdModule.say, { npcHandler = npcHandler, text = "Do you wish to confess your sins, my child?" })
-keywordHandler:addAliasKeyword({ "sins" })
 local sinYesNode = sinNode:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "So tell me, what shadows your soul, my child." })
 sinYesNode:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "Meditate on that and pray for your soul.", reset = true })
 sinNode:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "As you wish.", reset = true })
+-- Alias AFTER the children: addAliasKeyword snapshots the node's children at
+-- call time, so an alias added before the children would answer the opener
+-- but never the yes/no follow-ups (coordinator fix, same defect as Kasmir).
+keywordHandler:addAliasKeyword({ "sins" })
 
 -- Marriage ceremony: SOFT-FAIL. The leak's full rite needs both partners
 -- present for sex-specific vows and a soul-binding step this file cannot
 -- perform; the opening dialogue is ported and the rite itself is referred
 -- to Lynda, whose marriage system is live in this datapack.
 local marriageNode = keywordHandler:addKeyword({ "marriage ceremony" }, StdModule.say, { npcHandler = npcHandler, text = "So you want me to initiate a marriage ceremony?" })
-keywordHandler:addAliasKeyword({ "marriage" })
 marriageNode:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "The binding rite itself is kept by Lynda — speak to her when you are both prepared and ready, my child.", reset = true })
 marriageNode:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "Perhaps another time, marriage isn't a step one should consider without love in the heart.", reset = true })
+-- Alias AFTER the children (see the sin-node note above).
+keywordHandler:addAliasKeyword({ "marriage" })
 
 npcHandler:setMessage(MESSAGE_GREET, "Welcome in the name of the gods, pilgrim |PLAYERNAME|!")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, |PLAYERNAME|. May the gods be with you to guard and guide you, my child!")

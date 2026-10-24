@@ -52,6 +52,8 @@ keywordHandler:addFarewellKeyword({ "asgha thrazi" }, { npcHandler = npcHandler,
 
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye!")
 
+npcHandler:setMessage(MESSAGE_GREET, "Hello |PLAYERNAME|.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Farewell then..")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table

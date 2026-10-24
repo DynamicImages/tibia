@@ -83,6 +83,14 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "At this booth we sell containers, decoration, illumination, paperware, footballs, and watches." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "At this booth we sell containers, decoration, illumination, paperware, footballs, and watches." })
+keywordHandler:addKeyword({ "flask" }, StdModule.say, { npcHandler = npcHandler, text = "You will have to visit that spooky magic market for that stuff." })
+keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = "At this booth we sell containers, decoration, illumination, paperware, footballs, and watches." })
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "I heard the merchants will petition the king to lower the taxes." })
+keywordHandler:addKeyword({ "vial" }, StdModule.say, { npcHandler = npcHandler, text = "You will have to visit that spooky magic market for that stuff." })
 npcHandler:setMessage(MESSAGE_GREET, "Oh, please come in, |PLAYERNAME|. What can I do for you? If you need adventure equipment, ask me for a {trade}.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, |PLAYERNAME|.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye, |PLAYERNAME|.")

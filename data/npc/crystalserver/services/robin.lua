@@ -81,7 +81,13 @@ keywordHandler:addKeyword({ "lugri" }, StdModule.say, { npcHandler = npcHandler,
 keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I don't like swords in general." })
 keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "News? In the woods I learn nothing of importance to the world." })
 
+npcHandler:setMessage(MESSAGE_GREET, "Ah, a visitor. Greetings |PLAYERNAME|!")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Farewell.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Farewell.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "News? In the woods I learn nothing of importance to the world." })
 npcType:register(npcConfig)

@@ -75,7 +75,15 @@ keywordHandler:addKeyword({ "sorcerer" }, StdModule.say, { npcHandler = npcHandl
 keywordHandler:addKeyword({ "tibianus" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Our beloved ruler seeks friendship and peace with the elves of Ab'Dendriel." })
 keywordHandler:addKeyword({ "olrik" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "He is my servant and responsible for the mail. I wish he would not spent so much time with elven ladies and work harder." })
 
+npcHandler:setMessage(MESSAGE_GREET, "Salutations |PLAYERNAME|.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Farewell.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Farewell.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "dwarfs" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The dwarfs are verry dilligent and crafty people. Our contracts with kazordoon asure the best for both of our races." })
+keywordHandler:addKeyword({ "humans" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Though there are differences to other races, I am sure we can live in peace and harmony with them." })
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "We don't hear much at this place." })
 npcType:register(npcConfig)

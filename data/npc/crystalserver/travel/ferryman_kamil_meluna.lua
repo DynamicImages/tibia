@@ -54,7 +54,17 @@ local travelNode = keywordHandler:addKeyword({ "fibula" }, StdModule.say, { npcH
 travelNode:addChildKeyword({ "yes" }, StdModule.travel, { npcHandler = npcHandler, premium = false, level = 0, cost = 0, destination = Position(32153, 32457, 7) })
 travelNode:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, reset = true, text = "You shouldn't miss the experience." })
 
+npcHandler:setMessage(MESSAGE_GREET, "Hello |PLAYERNAME|. If you're a newly wed I'll transport you and your spouse back to {Fibula} free of charge.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "May the Goddess of Love watch over you.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "May the Goddess of Love watch over you.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table
+
+npcConfig.voices = {
+	interval = 15000,
+	chance = 50,
+	{ text = "Leaving for Fibula Island soon!" },
+	{ text = "Passage for newly weds only." },
+}
 npcType:register(npcConfig)

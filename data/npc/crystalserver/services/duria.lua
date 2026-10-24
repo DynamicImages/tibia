@@ -95,6 +95,14 @@ keywordHandler:addKeyword({ "heroes" }, StdModule.say, { npcHandler = npcHandler
 keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Was there once. Can't handle the crime over there." })
 keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Dunno." })
 
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "healing spells" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "In this category I have '{Cure Poison}'." })
+keywordHandler:addKeyword({ "hero" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Heroes are rare in this days, jawoll." })
+keywordHandler:addKeyword({ "knight" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Knights are proud of being dwarfs, jawoll." })
+keywordHandler:addKeyword({ "spellbook" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Sellingno spellbooks here. Do I look like a sorc?" })
+keywordHandler:addKeyword({ "support spells" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "In this category I have '{Find Person}', '{Great Light}' and '{Light}'." })
+keywordHandler:addKeyword({ "vocation" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Vocation, vocation, wouldratherlike a vacation." })
 npcHandler:setMessage(MESSAGE_GREET, "Hiho, fellow knight |PLAYERNAME|!")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Goodbye.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Becarefulloutthere, jawoll")

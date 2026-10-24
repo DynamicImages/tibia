@@ -139,6 +139,14 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "asha thrazi" }, StdModule.say, { npcHandler = npcHandler, text = "Asha Thrazi." })
+keywordHandler:addKeyword({ "dwarfs" }, StdModule.say, { npcHandler = npcHandler, text = "Not worth to bother about." })
+keywordHandler:addKeyword({ "flask" }, StdModule.say, { npcHandler = npcHandler, text = "I sell blank runes and spell runes." })
+keywordHandler:addKeyword({ "humans" }, StdModule.say, { npcHandler = npcHandler, text = "Cursed with a short livespan and not worth to be remembered." })
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "News are secrets and you are not worthy of my secrets." })
+keywordHandler:addKeyword({ "vial" }, StdModule.say, { npcHandler = npcHandler, text = "I sell blank runes and spell runes." })
 npcHandler:setMessage(MESSAGE_GREET, "Greetings, |PLAYERNAME|.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Goodbye, |PLAYERNAME|.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Goodbye, |PLAYERNAME|.")

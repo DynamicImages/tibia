@@ -11,11 +11,24 @@
 --
 -- Deliberately NOT copied from angelion: its "AlchemistFormula = 0" set once all
 -- three are dead contradicts serving Yalahari's mission-3 completion branch,
--- which requires AlchemistFormula == 1.
+-- which requires AlchemistFormula == 1 (yalahari.lua: Questline == 21 and
+-- AlchemistFormula == 1, dialogue "So you have killed the plague carriers").
 --
--- NOT closed by this file (Wave B gaps, flagged separately): no serving code sets
--- Questline 21 or AlchemistFormula to anything, so Yalahari's mission-3 branch
--- stays unreachable; and no "research papers" retrieval action exists in ours.
+-- AUTHORED setter (Wave B, decision TIER2-WAVEB-DECISIONS-2026-10-24.md §6): when
+-- a kill credit makes all three of 41966/41967/41968 equal 1 for a player AND
+-- that player's AlchemistFormula (41969) is not already 1, set AlchemistFormula
+-- = 1. This is the DELIBERATE INVERSE of angelion's = 0: the serving gate is
+-- the newer, serving-side truth, and the trio-completion moment is the only
+-- dialogue-anchored candidate for the writer (no serving or angelion code ever
+-- sets it to 1). Questline 21 IS set in serving code (Palimuth, Questline == 20
+-- branch, sets 21 + DoorToBog + Mission03 = 5) and the papers step IS implemented
+-- at the NPC side (Yalahari takes item 8818 "alchemists' formulas", sold by Black
+-- Bert for 8000; no papers chest is invented). The 6001xx vs 419xx table question
+-- stays an OPEN FLAG per the decision: mechanism.lua reads 600493, which nothing
+-- writes — this file does NOT add mirroring writes and does NOT touch the 6001xx
+-- table. No live migration concern: trio credits were never live before this
+-- file (Wave A committed but undeployed), so no player can already hold all
+-- three credits with Formula unset.
 
 local diseasedTrio = {
 	["diseased bill"] = Storage.Quest.U8_4.InServiceOfYalahar.DiseasedBill,
@@ -27,6 +40,12 @@ local function creditPlayer(player, creature, killStorage)
 	if player:getStorageValue(killStorage) < 1 then
 		player:setStorageValue(killStorage, 1)
 		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You slayed " .. creature:getName() .. ".")
+		if player:getStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.DiseasedBill) == 1
+			and player:getStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.DiseasedDan) == 1
+			and player:getStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.DiseasedFred) == 1
+			and player:getStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.AlchemistFormula) ~= 1 then
+			player:setStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.AlchemistFormula, 1)
+		end
 	end
 end
 

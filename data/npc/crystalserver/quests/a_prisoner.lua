@@ -163,6 +163,9 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "riddle" }, StdModule.say, { npcHandler = npcHandler, text = "Great riddle, isn't it? If you can tell me the correct answer, I will give you something. Hehehe!" })
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Wait! Don't leave! I want to tell you about my surreal numbers.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye! Don't forget about the secrets of mathemagics.")
 npcHandler:setMessage(MESSAGE_GREET, "Huh? What? I can see! Wow! A non-mino. Did they {capture} you as well?")

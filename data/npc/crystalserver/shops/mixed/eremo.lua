@@ -215,6 +215,21 @@ keywordHandler:addKeyword({ "name" }, StdModule.say, {
 	text = "I am Eremo, an old man who has seen many things.",
 })
 
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "adventure" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I explored dungeons, I walked through deserts, I sailed on the seas and climbed up on many a mountain." })
+keywordHandler:addKeyword({ "amulet of life" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I've collected quite a few protection amulets, and some amulets of loss as well. Also, I'm interested in buying broken amulets." })
+keywordHandler:addKeyword({ "back" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am sorry but this spell is only for royal paladins." })
+keywordHandler:addKeyword({ "edron" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am sorry but this spell is only for royal paladins." })
+keywordHandler:addKeyword({ "garden" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I have retired from my adventures to this place." })
+keywordHandler:addKeyword({ "island" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I have retired from my adventures to this place." })
+keywordHandler:addKeyword({ "isle" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I have retired from my adventures to this place." })
+keywordHandler:addKeyword({ "magic" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I teach some spells, provide one of the five blessings, and sell some amulets." })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I teach some spells, provide one of the five blessings, and sell some amulets." })
+keywordHandler:addKeyword({ "pemaret" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am sorry but this spell is only for royal paladins." })
+keywordHandler:addKeyword({ "support spells" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "In this category I have '{Challenge}', '{Conjure Power Bolt}', '{Enchant Staff}' and '{Wild Growth}'." })
+keywordHandler:addKeyword({ "thing" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I explored dungeons, I walked through deserts, I sailed on the seas and climbed up on many a mountain." })
+keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "A great world full of magic and wonder." })
 npcHandler:setMessage(MESSAGE_GREET, "Welcome to my little garden, adventurer |PLAYERNAME|!")
 npcHandler:setMessage(MESSAGE_FAREWELL, "It was a pleasure to help you, |PLAYERNAME|.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "It was a pleasure to help you, |PLAYERNAME|.")

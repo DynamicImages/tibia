@@ -122,6 +122,16 @@ keywordHandler:addKeyword({ "equipment" }, StdModule.say, { npcHandler = npcHand
 keywordHandler:addKeyword({ "fight" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You should fight like fire, fearless and without mercy." })
 
 
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "big old" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "This mountain is said to be the oldest in the world. It is the place where fire and earth meet and separate at the same time." })
+keywordHandler:addKeyword({ "fire devil" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "They mock the great flame by their existence. BLAST THEM ALL! Jawoll!" })
+keywordHandler:addKeyword({ "humans" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "They took the place dwarves once held in the world. They don't see that they are destined to fall just like we did." })
+keywordHandler:addKeyword({ "minotaurs" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Another pawn the gods do not care for any longer. A discarded toy like all of the elder races." })
+keywordHandler:addKeyword({ "orcs" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The arch enemy. We could have destroyed them long ago, but this would have meant doing a favour to the gods which betrayed us." })
+keywordHandler:addKeyword({ "shepherd" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The ways of the gods are imprehensible to mortals. On the other hand, the elements are raw forces and can be understood and tamed." })
+keywordHandler:addKeyword({ "task" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Ask around. There's a lot to do, jawoll." })
+keywordHandler:addKeyword({ "what do" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Ask around. There's a lot to do, jawoll." })
 npcHandler:setMessage(MESSAGE_GREET, "Be greeted |PLAYERNAME|! I can smell the scent of a phoenix on you!")
 npcHandler:setMessage(MESSAGE_FAREWELL, "May the fire in your heart never die, |PLAYERNAME|!")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "May the fire in your heart never die.")

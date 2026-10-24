@@ -81,6 +81,9 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+npcHandler:setMessage(MESSAGE_GREET, "At last! The audience arrives!")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Thank you! Thank you! Sorry, no autographs today!")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Alas! The crowds are gone and curtains fall! Was it but a dream?")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {

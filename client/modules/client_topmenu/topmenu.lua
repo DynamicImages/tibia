@@ -174,14 +174,18 @@ function show()
     topMenu:show()
     topMenu:raise()
     topMenu:focus()
-    modules.game_interface.getRootPanel():addAnchor(AnchorTop, 'topMenu', AnchorBottom)
+    if modules.game_interface.currentViewMode == 2 then
+        modules.game_interface.getRootPanel():addAnchor(AnchorTop, 'topMenu', AnchorBottom)
+    end
 end
 
 function online()
     showGameButtons()
 
     addEvent(function()
-        -- Top menu stays visible in game (player count) in every view mode.
+        if modules.game_interface.currentViewMode ~= 2 and g_game.isOnline() then
+            hide()
+        end
         local showPing = modules.client_options.getOption('showPing')
         local pingFeatureAvailable = g_game.getFeature(GameClientPing) or g_game.getFeature(GameExtendedClientPing)
         
@@ -487,13 +491,17 @@ function extendedView(extendedView)
         modules.game_interface.getRootPanel():addAnchor(AnchorTop, 'topMenu', AnchorBottom)
         pingLabel:setVisible(false)
         fpsLabel:setVisible(false)
+        topMenu.topLeftOnlinePlayers:hide()
         topMenu.topLeftDiscord:setWidth(0)
         topMenu.topLeftYoutube:setWidth(0)
         topMenu.topLeftDiscord:hide()
         topMenu.topLeftYoutube:hide()
     else
+        if g_game.isOnline() then
+            topMenu:hide()
+        end
         topMenu:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
-        modules.game_interface.getRootPanel():addAnchor(AnchorTop, 'topMenu', AnchorBottom)
+        modules.game_interface.getRootPanel():addAnchor(AnchorTop, 'parent', AnchorTop)
         topMenu:setWidth(1020)
         topMenu.topLeftDiscord:setWidth(110)
         topMenu.topLeftYoutube:setWidth(100)

@@ -1,0 +1,443 @@
+{
+ "batch": 6,
+ "items": [
+  {
+   "key": "the ruthless herald",
+   "display": "The Ruthless Herald",
+   "census_class": "unique",
+   "census_looktype": 237,
+   "comments_injected": 0,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: corpse: no fork mapping for \"dead diabolic imp\" (source id 6364, candidates []); keeping\nWARNING: corpse: id 6364 via unmapped\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: canWalkOn* = false is the converter default when the old XML has no walk flags; live demon walks on all three - review per monster\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-6/fixed/the_ruthless_herald.lua",
+   "name": "The Ruthless Herald",
+   "looktype": 237,
+   "looktypeex": null,
+   "corpse": {
+    "source": 6364,
+    "fixed": 6364,
+    "fork_name": "slain diabolic imp",
+    "is_container": true,
+    "changed": false
+   },
+   "loot_ids": [],
+   "loot_validation": {
+    "mismatches": [],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 0,
+    "fixed_count": 0
+   },
+   "collision": null,
+   "corpse_broken": false,
+   "status": "converted_ok"
+  },
+  {
+   "key": "thief",
+   "display": "Thief",
+   "census_class": "unique",
+   "census_looktype": 134,
+   "comments_injected": 0,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: corpse: id 6081 via majority_usage\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: canWalkOn* = false is the converter default when the old XML has no walk flags; live demon walks on all three - review per monster\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-6/fixed/thief.lua",
+   "name": "Thief",
+   "looktype": 134,
+   "looktypeex": null,
+   "corpse": {
+    "source": 3058,
+    "fixed": 6081,
+    "fork_name": "dead human",
+    "is_container": true,
+    "changed": true
+   },
+   "loot_ids": [],
+   "loot_validation": {
+    "mismatches": [],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 0,
+    "fixed_count": 0
+   },
+   "collision": null,
+   "corpse_broken": false,
+   "status": "converted_ok"
+  },
+  {
+   "key": "tibia bug",
+   "display": "Tibia Bug",
+   "census_class": "rename",
+   "census_looktype": 45,
+   "comments_injected": 3,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: loot: no fork item named \"Surprise Bag (Blue)\"; keeping\nWARNING: loot: no fork item named \"Surprise Bag (Red)\"; keeping\nWARNING: loot: resolved 1 name-only ids to fork ids\nWARNING: corpse: id 5990 via kept_valid\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: canWalkOn* = false is the converter default when the old XML has no walk flags; live demon walks on all three - review per monster\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-6/fixed/tibia_bug.lua",
+   "name": "Tibia Bug",
+   "looktype": 45,
+   "looktypeex": null,
+   "corpse": {
+    "source": 5990,
+    "fixed": 5990,
+    "fork_name": "dead bug",
+    "is_container": true,
+    "changed": false
+   },
+   "loot_ids": [
+    3031,
+    6570,
+    6571
+   ],
+   "loot_validation": {
+    "mismatches": [
+     {
+      "pos": 1,
+      "source_name": "Surprise Bag (Blue)",
+      "source_id": "6570",
+      "fixed_id": 6570,
+      "expected_fork_ids": "no fork item named 'Surprise Bag (Blue)'"
+     },
+     {
+      "pos": 2,
+      "source_name": "Surprise Bag (Red)",
+      "source_id": "6571",
+      "fixed_id": 6571,
+      "expected_fork_ids": "no fork item named 'Surprise Bag (Red)'"
+     }
+    ],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 3,
+    "fixed_count": 3
+   },
+   "collision": null,
+   "corpse_broken": false,
+   "status": "loot_mismatch"
+  },
+  {
+   "key": "tzumrah the dazzler",
+   "display": "Tzumrah The Dazzler",
+   "census_class": "unique",
+   "census_looktype": 193,
+   "comments_injected": 2,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: loot: remapped 2 ids to fork ids (see above for kept/ambiguous)\nWARNING: corpse: no fork mapping for \"slain enlightened cultist\" (source id 20391, candidates []); keeping\nWARNING: corpse: id 20391 via unmapped\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: canWalkOn* = false is the converter default when the old XML has no walk flags; live demon walks on all three - review per monster\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-6/fixed/tzumrah_the_dazzler.lua",
+   "name": "Tzumrah The Dazzler",
+   "looktype": 193,
+   "looktypeex": null,
+   "corpse": {
+    "source": 20391,
+    "fixed": 20391,
+    "fork_name": null,
+    "is_container": false,
+    "changed": false
+   },
+   "loot_ids": [
+    3031,
+    11455
+   ],
+   "loot_validation": {
+    "mismatches": [],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 2,
+    "fixed_count": 2
+   },
+   "collision": null,
+   "corpse_broken": true,
+   "status": "corpse_broken"
+  },
+  {
+   "key": "undead jester",
+   "display": "Undead Jester",
+   "census_class": "unique",
+   "census_looktype": 273,
+   "comments_injected": 17,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: loot: ambiguous fork name \"Part of a Jester Doll\" (ids [8781, 8782, 8783, 8784]); keeping\nWARNING: loot: resolved 13 name-only ids to fork ids\nWARNING: corpse: id 6081 via majority_usage\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: canWalkOn* = false is the converter default when the old XML has no walk flags; live demon walks on all three - review per monster\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-6/fixed/undead_jester.lua",
+   "name": "Undead Jester",
+   "looktype": 273,
+   "looktypeex": null,
+   "corpse": {
+    "source": 3058,
+    "fixed": 6081,
+    "fork_name": "dead human",
+    "is_container": true,
+    "changed": true
+   },
+   "loot_ids": [
+    901,
+    3578,
+    5909,
+    5910,
+    5911,
+    5912,
+    5913,
+    5914,
+    7158,
+    7159,
+    8779,
+    8780,
+    8853,
+    9696,
+    9697,
+    9698,
+    9699
+   ],
+   "loot_validation": {
+    "mismatches": [
+     {
+      "pos": 2,
+      "source_name": "Part of a Jester Doll",
+      "source_id": "9696",
+      "fixed_id": 9696,
+      "expected_fork_ids": [
+       8781,
+       8782,
+       8783,
+       8784
+      ]
+     },
+     {
+      "pos": 3,
+      "source_name": "Part of a Jester Doll",
+      "source_id": "9697",
+      "fixed_id": 9697,
+      "expected_fork_ids": [
+       8781,
+       8782,
+       8783,
+       8784
+      ]
+     },
+     {
+      "pos": 4,
+      "source_name": "Part of a Jester Doll",
+      "source_id": "9698",
+      "fixed_id": 9698,
+      "expected_fork_ids": [
+       8781,
+       8782,
+       8783,
+       8784
+      ]
+     },
+     {
+      "pos": 5,
+      "source_name": "Part of a Jester Doll",
+      "source_id": "9699",
+      "fixed_id": 9699,
+      "expected_fork_ids": [
+       8781,
+       8782,
+       8783,
+       8784
+      ]
+     }
+    ],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 17,
+    "fixed_count": 17
+   },
+   "collision": null,
+   "corpse_broken": false,
+   "status": "loot_mismatch"
+  },
+  {
+   "key": "weak eclipse knight",
+   "display": "Weak Eclipse Knight",
+   "census_class": "quest_variant",
+   "census_looktype": 234,
+   "comments_injected": 8,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: loot: resolved 8 name-only ids to fork ids\nWARNING: corpse: no fork mapping for \"dead torturer\" (source id 6328, candidates []); keeping\nWARNING: corpse: id 6328 via unmapped\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-6/fixed/weak_eclipse_knight.lua",
+   "name": "Weak Eclipse Knight",
+   "looktype": 234,
+   "looktypeex": null,
+   "corpse": {
+    "source": 6328,
+    "fixed": 6328,
+    "fork_name": "slain dark torturer",
+    "is_container": true,
+    "changed": false
+   },
+   "loot_ids": [
+    3028,
+    3030,
+    3031,
+    3032,
+    3035,
+    9058,
+    9615
+   ],
+   "loot_validation": {
+    "mismatches": [],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 8,
+    "fixed_count": 8
+   },
+   "collision": null,
+   "corpse_broken": false,
+   "status": "converted_ok"
+  },
+  {
+   "key": "weak gloombringer",
+   "display": "Weak Gloombringer",
+   "census_class": "quest_variant",
+   "census_looktype": 12,
+   "comments_injected": 8,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: loot: resolved 8 name-only ids to fork ids\nWARNING: corpse: id 6068 via kept_valid\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-6/fixed/weak_gloombringer.lua",
+   "name": "Weak Gloombringer",
+   "looktype": 12,
+   "looktypeex": null,
+   "corpse": {
+    "source": 6068,
+    "fixed": 6068,
+    "fork_name": "demon dust",
+    "is_container": true,
+    "changed": false
+   },
+   "loot_ids": [
+    3028,
+    3030,
+    3031,
+    3032,
+    3035,
+    9058,
+    9615
+   ],
+   "loot_validation": {
+    "mismatches": [],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 8,
+    "fixed_count": 8
+   },
+   "collision": null,
+   "corpse_broken": false,
+   "status": "converted_ok"
+  },
+  {
+   "key": "weak harbinger of darkness",
+   "display": "Weak Harbinger of Darkness",
+   "census_class": "quest_variant",
+   "census_looktype": 244,
+   "comments_injected": 8,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: loot: resolved 8 name-only ids to fork ids\nWARNING: corpse: id 6336 via kept_valid\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-6/fixed/weak_harbinger_of_darkness.lua",
+   "name": "Weak Harbinger of Darkness",
+   "looktype": 244,
+   "looktypeex": null,
+   "corpse": {
+    "source": 6336,
+    "fixed": 6336,
+    "fork_name": "dead juggernaut",
+    "is_container": true,
+    "changed": false
+   },
+   "loot_ids": [
+    3028,
+    3030,
+    3031,
+    3032,
+    3035,
+    9058,
+    9615
+   ],
+   "loot_validation": {
+    "mismatches": [],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 8,
+    "fixed_count": 8
+   },
+   "collision": null,
+   "corpse_broken": false,
+   "status": "converted_ok"
+  },
+  {
+   "key": "weak spawn of despair",
+   "display": "Weak Spawn of Despair",
+   "census_class": "quest_variant",
+   "census_looktype": 322,
+   "comments_injected": 8,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: loot: resolved 8 name-only ids to fork ids\nWARNING: corpse: id 9009 via majority_usage\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-6/fixed/weak_spawn_of_despair.lua",
+   "name": "Weak Spawn of Despair",
+   "looktype": 322,
+   "looktypeex": null,
+   "corpse": {
+    "source": 9923,
+    "fixed": 9009,
+    "fork_name": "dead hellspawn",
+    "is_container": true,
+    "changed": true
+   },
+   "loot_ids": [
+    3028,
+    3030,
+    3031,
+    3032,
+    3035,
+    9058,
+    9615
+   ],
+   "loot_validation": {
+    "mismatches": [],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 8,
+    "fixed_count": 8
+   },
+   "collision": null,
+   "corpse_broken": false,
+   "status": "converted_ok"
+  },
+  {
+   "key": "world bug",
+   "display": "World Bug",
+   "census_class": "rename",
+   "census_looktype": 45,
+   "comments_injected": 1,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: loot: no fork item named \"surprise bag (blue)\"; keeping\nWARNING: loot: no fork item named \"surprise bag (red)\"; keeping\nWARNING: loot: resolved 1 name-only ids to fork ids\nWARNING: corpse: id 5990 via kept_valid\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: canWalkOn* = false is the converter default when the old XML has no walk flags; live demon walks on all three - review per monster\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-6/fixed/world_bug.lua",
+   "name": "World Bug",
+   "looktype": 45,
+   "looktypeex": null,
+   "corpse": {
+    "source": 5990,
+    "fixed": 5990,
+    "fork_name": "dead bug",
+    "is_container": true,
+    "changed": false
+   },
+   "loot_ids": [
+    3031,
+    6570,
+    6571
+   ],
+   "loot_validation": {
+    "mismatches": [],
+    "unverifiable": [
+     {
+      "pos": 1,
+      "source_id": "6570",
+      "fixed_id": 6570,
+      "reason": "id-only source entry; kept id, name unknown"
+     },
+     {
+      "pos": 2,
+      "source_id": "6571",
+      "fixed_id": 6571,
+      "reason": "id-only source entry; kept id, name unknown"
+     }
+    ],
+    "count_ok": true,
+    "src_count": 3,
+    "fixed_count": 3
+   },
+   "collision": null,
+   "corpse_broken": false,
+   "status": "loot_unverified"
+  }
+ ]
+}

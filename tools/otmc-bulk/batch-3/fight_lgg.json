@@ -1,0 +1,25 @@
+{
+ "killer": "K2",
+ "loot": {
+  "0": {
+   "name": "dead lizard zaogun",
+   "capacity": 10,
+   "items": [
+    5881,
+    7643,
+    3031
+   ]
+  }
+ },
+ "containers": {
+  "0": {
+   "name": "dead lizard zaogun",
+   "capacity": 10,
+   "items": [
+    5881,
+    7643,
+    3031
+   ]
+  }
+ }
+}

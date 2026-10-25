@@ -1,0 +1,812 @@
+[
+ {
+  "key": "amarie",
+  "display": "Amarie",
+  "batch": 1,
+  "sources": [
+   "angelion-86",
+   "orts2"
+  ],
+  "census_looktype": 159,
+  "census_path": "angelion-86/data/monster/Elves/amarie.xml",
+  "census_class": "unique",
+  "source_path": "angelion-86/data/monster/Elves/amarie.xml"
+ },
+ {
+  "key": "armenius",
+  "display": "Armenius",
+  "batch": 1,
+  "sources": [
+   "angelion-86",
+   "orts2"
+  ],
+  "census_looktype": 79,
+  "census_path": "angelion-86/data/monster/Vampires/armenius.xml",
+  "census_class": "unique",
+  "source_path": "angelion-86/data/monster/Vampires/armenius.xml"
+ },
+ {
+  "key": "arthei",
+  "display": "Arthei",
+  "batch": 1,
+  "sources": [
+   "angelion-86"
+  ],
+  "census_looktype": 287,
+  "census_path": "angelion-86/data/monster/Vampires/arthei.xml",
+  "census_class": "quest_variant",
+  "source_path": "angelion-86/data/monster/Vampires/arthei.xml"
+ },
+ {
+  "key": "arthom the hunter",
+  "display": "Arthom The Hunter",
+  "batch": 1,
+  "sources": [
+   "orts2"
+  ],
+  "census_looktype": 129,
+  "census_path": "research-inputs/orts2/data/monster/monsters/arthom_the_hunter.xml",
+  "census_class": "unique",
+  "source_path": "research-inputs/orts2/data/monster/monsters/arthom_the_hunter.xml"
+ },
+ {
+  "key": "beholder",
+  "display": "Beholder",
+  "batch": 1,
+  "sources": [
+   "angelion-86",
+   "avesta",
+   "extracted-74",
+   "otserv-archive",
+   "realots-77",
+   "tfs12-74"
+  ],
+  "census_looktype": 17,
+  "census_path": "angelion-86/data/monster/Beholders/beholder.xml",
+  "census_class": "rename",
+  "source_path": "angelion-86/data/monster/Beholders/beholder.xml"
+ },
+ {
+  "key": "bone beast",
+  "display": "bone beast",
+  "batch": 1,
+  "sources": [
+   "avesta"
+  ],
+  "census_looktype": 101,
+  "census_path": "research-inputs/Avesta/data/monster/bone beast.xml",
+  "census_class": "rename",
+  "source_path": "research-inputs/Avesta/data/monster/bone beast.xml"
+ },
+ {
+  "key": "condensed sin",
+  "display": "Condensed Sin",
+  "batch": 1,
+  "sources": [
+   "canary-global",
+   "orts2"
+  ],
+  "census_looktype": 315,
+  "census_path": "research-inputs/orts2/data/monster/monsters/condensed_sin.xml",
+  "census_class": "rename",
+  "source_path": "research-inputs/orts2/data/monster/monsters/condensed_sin.xml"
+ },
+ {
+  "key": "death reaper",
+  "display": "Death Reaper",
+  "batch": 1,
+  "sources": [
+   "orts2"
+  ],
+  "census_looktype": 300,
+  "census_path": "research-inputs/orts2/data/monster/monsters/death_reaper.xml",
+  "census_class": "unique",
+  "source_path": "research-inputs/orts2/data/monster/monsters/death_reaper.xml"
+ },
+ {
+  "key": "elder beholder",
+  "display": "Elder Beholder",
+  "batch": 1,
+  "sources": [
+   "angelion-86",
+   "avesta",
+   "extracted-74",
+   "otserv-archive",
+   "realots-77",
+   "tfs12-74"
+  ],
+  "census_looktype": 108,
+  "census_path": "angelion-86/data/monster/Beholders/elder_beholder.xml",
+  "census_class": "rename",
+  "source_path": "angelion-86/data/monster/Beholders/elder_beholder.xml"
+ },
+ {
+  "key": "example",
+  "display": "example",
+  "batch": 1,
+  "sources": [
+   "angelion-86",
+   "orts2"
+  ],
+  "census_looktype": 37,
+  "census_path": "angelion-86/data/monster/lua/#example.lua",
+  "census_class": "rename",
+  "blocked_reason": "lua template only (angelion lua/#example.lua); no XML twin on shelf"
+ },
+ {
+  "key": "flamecaller zazrak",
+  "display": "Flamecaller Zazrak",
+  "batch": 1,
+  "sources": [
+   "angelion-86"
+  ],
+  "census_looktype": 339,
+  "census_path": "angelion-86/data/monster/Lizards/flamecaller_zazrak.xml",
+  "census_class": "unique",
+  "source_path": "angelion-86/data/monster/Lizards/flamecaller_zazrak.xml"
+ },
+ {
+  "key": "gamemaster",
+  "display": "Gamemaster",
+  "batch": 2,
+  "sources": [
+   "extracted-74",
+   "tfs12-74"
+  ],
+  "census_looktype": 75,
+  "census_path": "research-inputs/TFS 1.2 7.4/data/monster/gamemaster.xml",
+  "census_class": "rename",
+  "source_path": "research-inputs/TFS 1.2 7.4/data/monster/gamemaster.xml"
+ },
+ {
+  "key": "ghost of a planegazer",
+  "display": "Ghost Of A Planegazer",
+  "batch": 2,
+  "sources": [
+   "orts2"
+  ],
+  "census_looktype": 319,
+  "census_path": "research-inputs/orts2/data/monster/monsters/ghost_of_a_planegazer.xml",
+  "census_class": "unique",
+  "source_path": "research-inputs/orts2/data/monster/monsters/ghost_of_a_planegazer.xml"
+ },
+ {
+  "key": "ghostly apparition",
+  "display": "Ghostly Apparition",
+  "batch": 2,
+  "sources": [
+   "angelion-86"
+  ],
+  "census_looktype": 319,
+  "census_path": "angelion-86/data/monster/Ghosts/ghostly_apparition.xml",
+  "census_class": "unique",
+  "source_path": "angelion-86/data/monster/Ghosts/ghostly_apparition.xml"
+ },
+ {
+  "key": "gloombringer",
+  "display": "Gloombringer",
+  "batch": 2,
+  "sources": [
+   "angelion-86"
+  ],
+  "census_looktype": 12,
+  "census_path": "angelion-86/data/monster/Event Creatures/gloombringer.xml",
+  "census_class": "unique",
+  "source_path": "angelion-86/data/monster/Event Creatures/gloombringer.xml"
+ },
+ {
+  "key": "grodrik",
+  "display": "Grodrik",
+  "batch": 2,
+  "sources": [
+   "angelion-86",
+   "orts2"
+  ],
+  "census_looktype": 160,
+  "census_path": "angelion-86/data/monster/Dwarves/grodrik.xml",
+  "census_class": "unique",
+  "source_path": "angelion-86/data/monster/Dwarves/grodrik.xml"
+ },
+ {
+  "key": "harbinger of darkness",
+  "display": "Harbinger of Darkness",
+  "batch": 2,
+  "sources": [
+   "angelion-86"
+  ],
+  "census_looktype": 244,
+  "census_path": "angelion-86/data/monster/Event Creatures/harbinger_of_darkness.xml",
+  "census_class": "unique",
+  "source_path": "angelion-86/data/monster/Event Creatures/harbinger_of_darkness.xml"
+ },
+ {
+  "key": "hatebreeder",
+  "display": "Hatebreeder",
+  "batch": 2,
+  "sources": [
+   "angelion-86"
+  ],
+  "census_looktype": 351,
+  "census_path": "angelion-86/data/monster/Dragons/hatebreeder.xml",
+  "census_class": "unique",
+  "source_path": "angelion-86/data/monster/Dragons/hatebreeder.xml"
+ },
+ {
+  "key": "house spider",
+  "display": "House Spider",
+  "batch": 2,
+  "sources": [
+   "extracted-74"
+  ],
+  "census_looktype": 30,
+  "census_path": "research-inputs/extracted-7.4/7.4 Full Global tibiaservers.net/data/monster/house spider.xml",
+  "census_class": "quest_variant",
+  "source_path": "research-inputs/extracted-7.4/7.4 Full Global tibiaservers.net/data/monster/house spider.xml"
+ },
+ {
+  "key": "human",
+  "display": "Human",
+  "batch": 2,
+  "sources": [
+   "extracted-74"
+  ],
+  "census_looktype": 1,
+  "census_path": "research-inputs/extracted-7.4/7.4 Full Global tibiaservers.net/data/monster/Human.xml",
+  "census_class": "rename",
+  "source_path": "research-inputs/extracted-7.4/7.4 Full Global tibiaservers.net/data/monster/Human.xml"
+ },
+ {
+  "key": "illusion",
+  "display": "illusion",
+  "batch": 2,
+  "sources": [
+   "tfs12-74"
+  ],
+  "census_looktype": 107,
+  "census_path": "research-inputs/TFS 1.2 7.4/data/monster/illusion.xml",
+  "census_class": "rename",
+  "source_path": "research-inputs/TFS 1.2 7.4/data/monster/illusion.xml"
+ },
+ {
+  "key": "immune azerus",
+  "display": "Immune Azerus",
+  "batch": 2,
+  "sources": [
+   "orts2"
+  ],
+  "census_looktype": 309,
+  "census_path": "research-inputs/orts2/data/monster/lua/orts/immune_azerus.lua",
+  "census_class": "quest_variant",
+  "blocked_reason": "lua only (orts lua/orts/immune_azerus.lua); no XML twin on shelf"
+ },
+ {
+  "key": "kitty",
+  "display": "Kitty",
+  "batch": 3,
+  "sources": [
+   "angelion-86",
+   "orts2"
+  ],
+  "census_looktype": 125,
+  "census_path": "angelion-86/data/monster/Felines/kitty.xml",
+  "census_class": "quest_variant",
+  "source_path": "angelion-86/data/monster/Felines/kitty.xml"
+ },
+ {
+  "key": "lizard gate guardian",
+  "display": "Lizard Gate Guardian",
+  "batch": 3,
+  "sources": [
+   "angelion-86",
+   "orts2"
+  ],
+  "census_looktype": 343,
+  "census_path": "angelion-86/data/monster/Lizards/lizard_gate_guardian.xml",
+  "census_class": "unique",
+  "source_path": "angelion-86/data/monster/Lizards/lizard_gate_guardian.xml"
+ },
+ {
+  "key": "lonely deer",
+  "display": "Lonely Deer",
+  "batch": 3,
+  "sources": [
+   "orts2"
+  ],
+  "census_looktype": 31,
+  "census_path": "research-inputs/orts2/data/monster/monsters/lonely_deer.xml",
+  "census_class": "quest_variant",
+  "source_path": "research-inputs/orts2/data/monster/monsters/lonely_deer.xml"
+ },
+ {
+  "key": "lonely polar bear",
+  "display": "Lonely Polar Bear",
+  "batch": 3,
+  "sources": [
+   "orts2"
+  ],
+  "census_looktype": 42,
+  "census_path": "research-inputs/orts2/data/monster/monsters/lonely_polar_bear.xml",
+  "census_class": "quest_variant",
+  "source_path": "research-inputs/orts2/data/monster/monsters/lonely_polar_bear.xml"
+ },
+ {
+  "key": "lonely rotworm",
+  "display": "Lonely Rotworm",
+  "batch": 3,
+  "sources": [
+   "orts2"
+  ],
+  "census_looktype": 26,
+  "census_path": "research-inputs/orts2/data/monster/monsters/lonely_rotworm.xml",
+  "census_class": "quest_variant",
+  "source_path": "research-inputs/orts2/data/monster/monsters/lonely_rotworm.xml"
+ },
+ {
+  "key": "lonely scorpion",
+  "display": "Lonely Scorpion",
+  "batch": 3,
+  "sources": [
+   "orts2"
+  ],
+  "census_looktype": 43,
+  "census_path": "research-inputs/orts2/data/monster/monsters/lonely_scorpion.xml",
+  "census_class": "quest_variant",
+  "source_path": "research-inputs/orts2/data/monster/monsters/lonely_scorpion.xml"
+ },
+ {
+  "key": "lonely snake",
+  "display": "Lonely Snake",
+  "batch": 3,
+  "sources": [
+   "orts2"
+  ],
+  "census_looktype": 28,
+  "census_path": "research-inputs/orts2/data/monster/monsters/lonely_snake.xml",
+  "census_class": "quest_variant",
+  "source_path": "research-inputs/orts2/data/monster/monsters/lonely_snake.xml"
+ },
+ {
+  "key": "lonely souleater",
+  "display": "Lonely Souleater",
+  "batch": 3,
+  "sources": [
+   "orts2"
+  ],
+  "census_looktype": 355,
+  "census_path": "research-inputs/orts2/data/monster/monsters/lonely_souleater.xml",
+  "census_class": "quest_variant",
+  "source_path": "research-inputs/orts2/data/monster/monsters/lonely_souleater.xml"
+ },
+ {
+  "key": "mad sheep",
+  "display": "Mad Sheep",
+  "batch": 3,
+  "sources": [
+   "angelion-86",
+   "orts2"
+  ],
+  "census_looktype": 14,
+  "census_path": "angelion-86/data/monster/Ungulates/mad_sheep.xml",
+  "census_class": "quest_variant",
+  "source_path": "angelion-86/data/monster/Ungulates/mad_sheep.xml"
+ },
+ {
+  "key": "mahatheb",
+  "display": "Mahatheb",
+  "batch": 3,
+  "sources": [
+   "orts2"
+  ],
+  "census_looktype": 65,
+  "census_path": "research-inputs/orts2/data/monster/monsters/mahatheb.xml",
+  "census_class": "unique",
+  "source_path": "research-inputs/orts2/data/monster/monsters/mahatheb.xml"
+ },
+ {
+  "key": "mr gulos",
+  "display": "Mr Gulos",
+  "batch": 3,
+  "sources": [
+   "avesta"
+  ],
+  "census_looktype": 49,
+  "census_path": "research-inputs/Avesta/data/monster/mr gulos.xml",
+  "census_class": "unique",
+  "source_path": "research-inputs/Avesta/data/monster/mr gulos.xml"
+ },
+ {
+  "key": "museum stone golem",
+  "display": "Museum Stone Golem",
+  "batch": 4,
+  "sources": [
+   "orts2"
+  ],
+  "census_looktype": 67,
+  "census_path": "research-inputs/orts2/data/monster/monsters/museum_stone_golem.xml",
+  "census_class": "unique",
+  "source_path": "research-inputs/orts2/data/monster/monsters/museum_stone_golem.xml"
+ },
+ {
+  "key": "nightslayer",
+  "display": "Nightslayer",
+  "batch": 4,
+  "sources": [
+   "angelion-86"
+  ],
+  "census_looktype": 152,
+  "census_path": "angelion-86/data/monster/Event Creatures/nightslayer.xml",
+  "census_class": "unique",
+  "source_path": "angelion-86/data/monster/Event Creatures/nightslayer.xml"
+ },
+ {
+  "key": "nutterfly",
+  "display": "Nutterfly",
+  "batch": 4,
+  "sources": [
+   "otserv-archive"
+  ],
+  "census_looktype": 227,
+  "census_path": "research-inputs/otserv-archive/data/monster/Insects/blue butterfly.xml",
+  "census_class": "unique",
+  "source_path": "research-inputs/otserv-archive/data/monster/Insects/blue butterfly.xml"
+ },
+ {
+  "key": "old cockroach",
+  "display": "Old Cockroach",
+  "batch": 4,
+  "sources": [
+   "extracted-74"
+  ],
+  "census_looktype": 229,
+  "census_path": "research-inputs/extracted-7.4/7.4 Full Global tibiaservers.net/data/monster/old cockroach.xml",
+  "census_class": "unique",
+  "source_path": "research-inputs/extracted-7.4/7.4 Full Global tibiaservers.net/data/monster/old cockroach.xml"
+ },
+ {
+  "key": "oodok witchmaster",
+  "display": "Oodok Witchmaster",
+  "batch": 4,
+  "sources": [
+   "orts2"
+  ],
+  "census_looktype": 214,
+  "census_path": "research-inputs/orts2/data/monster/monsters/oodok_witchmaster.xml",
+  "census_class": "unique",
+  "source_path": "research-inputs/orts2/data/monster/monsters/oodok_witchmaster.xml"
+ },
+ {
+  "key": "overcharged energy element",
+  "display": "Overcharged Energy Element",
+  "batch": 4,
+  "sources": [
+   "angelion-86",
+   "orts2"
+  ],
+  "census_looktype": 290,
+  "census_path": "angelion-86/data/monster/Electro-Elementals/overcharged_energy_element.xml",
+  "census_class": "rename",
+  "source_path": "angelion-86/data/monster/Electro-Elementals/overcharged_energy_element.xml"
+ },
+ {
+  "key": "pink butterfly",
+  "display": "Pink Butterfly",
+  "batch": 4,
+  "sources": [
+   "canary-global"
+  ],
+  "census_looktype": 213,
+  "census_path": "canary-src/data-otservbr-global/monster/quests/the_explorer_society/pink_butterfly.lua",
+  "census_class": "rename",
+  "source_path": "research-inputs/otserv-archive/data/monster/Insects/pink butterfly.xml",
+  "source_note": "census path is canary lua; substituted otserv-archive XML twin"
+ },
+ {
+  "key": "poisonthrower",
+  "display": "Poisonthrower",
+  "batch": 4,
+  "sources": [
+   "avesta",
+   "otserv-archive"
+  ],
+  "census_looktype": null,
+  "census_path": "research-inputs/otserv-archive/data/monster/Traps/poisonthrower.xml",
+  "census_class": "unique",
+  "source_path": "research-inputs/otserv-archive/data/monster/Traps/poisonthrower.xml"
+ },
+ {
+  "key": "purple butterfly",
+  "display": "purple butterfly",
+  "batch": 4,
+  "sources": [
+   "canary-global",
+   "tfs12-74"
+  ],
+  "census_looktype": 213,
+  "census_path": "research-inputs/TFS 1.2 7.4/data/monster/butterflypurple.xml",
+  "census_class": "rename",
+  "source_path": "research-inputs/TFS 1.2 7.4/data/monster/butterflypurple.xml"
+ },
+ {
+  "key": "raid orc",
+  "display": "raid orc",
+  "batch": 4,
+  "sources": [
+   "tfs12-74"
+  ],
+  "census_looktype": null,
+  "census_path": "research-inputs/TFS 1.2 7.4/data/monster/monsters.xml",
+  "census_class": "unique",
+  "source_path": "research-inputs/TFS 1.2 7.4/data/monster/raids/orc.xml",
+  "source_note": "census path is the tfs12 registry file; real file is raids/orc.xml"
+ },
+ {
+  "key": "regenerating mass",
+  "display": "Regenerating Mass",
+  "batch": 4,
+  "sources": [
+   "canary-global"
+  ],
+  "census_looktype": 238,
+  "census_path": "canary-src/data-otservbr-global/monster/quests/grave_danger/regenerating_mass.lua",
+  "census_class": "unique",
+  "blocked_reason": "lua only (canary + crystalserver lua); no XML twin on shelf"
+ },
+ {
+  "key": "servant golem",
+  "display": "Servant Golem",
+  "batch": 5,
+  "sources": [
+   "angelion-86"
+  ],
+  "census_looktype": 304,
+  "census_path": "angelion-86/data/monster/Machines/servant_golem.xml",
+  "census_class": "unique",
+  "source_path": "angelion-86/data/monster/Machines/servant_golem.xml"
+ },
+ {
+  "key": "shadow of boreth",
+  "display": "Shadow of Boreth",
+  "batch": 5,
+  "sources": [
+   "angelion-86"
+  ],
+  "census_looktype": 287,
+  "census_path": "angelion-86/data/monster/Vampires/shadow_of_boreth.xml",
+  "census_class": "quest_variant",
+  "source_path": "angelion-86/data/monster/Vampires/shadow_of_boreth.xml"
+ },
+ {
+  "key": "shadow of lersatio",
+  "display": "Shadow of Lersatio",
+  "batch": 5,
+  "sources": [
+   "angelion-86"
+  ],
+  "census_looktype": 287,
+  "census_path": "angelion-86/data/monster/Vampires/shadow_of_lersatio.xml",
+  "census_class": "quest_variant",
+  "source_path": "angelion-86/data/monster/Vampires/shadow_of_lersatio.xml"
+ },
+ {
+  "key": "shadow of marziel",
+  "display": "Shadow of Marziel",
+  "batch": 5,
+  "sources": [
+   "angelion-86"
+  ],
+  "census_looktype": 287,
+  "census_path": "angelion-86/data/monster/Vampires/shadow_of_marziel.xml",
+  "census_class": "quest_variant",
+  "source_path": "angelion-86/data/monster/Vampires/shadow_of_marziel.xml"
+ },
+ {
+  "key": "slime2",
+  "display": "slime2",
+  "batch": 5,
+  "sources": [
+   "avesta",
+   "extracted-74"
+  ],
+  "census_looktype": 19,
+  "census_path": "research-inputs/Avesta/data/monster/slime summon.xml",
+  "census_class": "rename",
+  "source_path": "research-inputs/Avesta/data/monster/slime summon.xml"
+ },
+ {
+  "key": "somewhat beatable dragon",
+  "display": "Somewhat Beatable Dragon",
+  "batch": 5,
+  "sources": [
+   "orts2"
+  ],
+  "census_looktype": 39,
+  "census_path": "research-inputs/orts2/data/monster/monsters/somewhat_beatable_dragon.xml",
+  "census_class": "quest_variant",
+  "source_path": "research-inputs/orts2/data/monster/monsters/somewhat_beatable_dragon.xml"
+ },
+ {
+  "key": "spawn of despair",
+  "display": "Spawn of Despair",
+  "batch": 5,
+  "sources": [
+   "angelion-86"
+  ],
+  "census_looktype": 322,
+  "census_path": "angelion-86/data/monster/Event Creatures/spawn_of_despair.xml",
+  "census_class": "unique",
+  "source_path": "angelion-86/data/monster/Event Creatures/spawn_of_despair.xml"
+ },
+ {
+  "key": "spirit of light",
+  "display": "Spirit of Light",
+  "batch": 5,
+  "sources": [
+   "angelion-86"
+  ],
+  "census_looktype": 294,
+  "census_path": "angelion-86/data/monster/Event Creatures/spirit_of_light.xml",
+  "census_class": "unique",
+  "source_path": "angelion-86/data/monster/Event Creatures/spirit_of_light.xml"
+ },
+ {
+  "key": "the black knight",
+  "display": "The Black Knight",
+  "batch": 5,
+  "sources": [
+   "extracted-74"
+  ],
+  "census_looktype": 131,
+  "census_path": "research-inputs/extracted-7.4/7.4 Full Global tibiaservers.net/data/monster/the black knight.xml",
+  "census_class": "rename",
+  "source_path": "research-inputs/extracted-7.4/7.4 Full Global tibiaservers.net/data/monster/the black knight.xml"
+ },
+ {
+  "key": "the old orc",
+  "display": "The Old Orc",
+  "batch": 5,
+  "sources": [
+   "extracted-74"
+  ],
+  "census_looktype": 7,
+  "census_path": "research-inputs/extracted-7.4/7.4 Full Global tibiaservers.net/data/monster/the old orc.xml",
+  "census_class": "unique",
+  "source_path": "research-inputs/extracted-7.4/7.4 Full Global tibiaservers.net/data/monster/the old orc.xml"
+ },
+ {
+  "key": "the old whopper",
+  "display": "The Old Whopper",
+  "batch": 5,
+  "sources": [
+   "angelion-86",
+   "orts2"
+  ],
+  "census_looktype": 277,
+  "census_path": "angelion-86/data/monster/Giants/the_old_whopper.xml",
+  "census_class": "unique",
+  "source_path": "angelion-86/data/monster/Giants/the_old_whopper.xml"
+ },
+ {
+  "key": "the ruthless herald",
+  "display": "The Ruthless Herald",
+  "batch": 6,
+  "sources": [
+   "angelion-86",
+   "orts2"
+  ],
+  "census_looktype": 237,
+  "census_path": "angelion-86/data/monster/Deprecated Creatures/the_ruthless_herald.xml",
+  "census_class": "unique",
+  "source_path": "angelion-86/data/monster/Deprecated Creatures/the_ruthless_herald.xml"
+ },
+ {
+  "key": "thief",
+  "display": "Thief",
+  "batch": 6,
+  "sources": [
+   "angelion-86",
+   "orts2"
+  ],
+  "census_looktype": 134,
+  "census_path": "angelion-86/data/monster/Outlaws/thief.xml",
+  "census_class": "unique",
+  "source_path": "angelion-86/data/monster/Outlaws/thief.xml"
+ },
+ {
+  "key": "tibia bug",
+  "display": "Tibia Bug",
+  "batch": 6,
+  "sources": [
+   "angelion-86",
+   "otserv-archive"
+  ],
+  "census_looktype": 45,
+  "census_path": "angelion-86/data/monster/Deprecated Creatures/tibia_bug.xml",
+  "census_class": "rename",
+  "source_path": "angelion-86/data/monster/Deprecated Creatures/tibia_bug.xml"
+ },
+ {
+  "key": "tzumrah the dazzler",
+  "display": "Tzumrah The Dazzler",
+  "batch": 6,
+  "sources": [
+   "orts2"
+  ],
+  "census_looktype": 193,
+  "census_path": "research-inputs/orts2/data/monster/monsters/tzumrah_the_dazzler.xml",
+  "census_class": "unique",
+  "source_path": "research-inputs/orts2/data/monster/monsters/tzumrah_the_dazzler.xml"
+ },
+ {
+  "key": "undead jester",
+  "display": "Undead Jester",
+  "batch": 6,
+  "sources": [
+   "angelion-86",
+   "orts2"
+  ],
+  "census_looktype": 273,
+  "census_path": "angelion-86/data/monster/Event Creatures/undead_jester.xml",
+  "census_class": "unique",
+  "source_path": "angelion-86/data/monster/Event Creatures/undead_jester.xml"
+ },
+ {
+  "key": "weak eclipse knight",
+  "display": "Weak Eclipse Knight",
+  "batch": 6,
+  "sources": [
+   "angelion-86"
+  ],
+  "census_looktype": 234,
+  "census_path": "angelion-86/data/monster/Event Creatures/weak_eclipse_knight.xml",
+  "census_class": "quest_variant",
+  "source_path": "angelion-86/data/monster/Event Creatures/weak_eclipse_knight.xml"
+ },
+ {
+  "key": "weak gloombringer",
+  "display": "Weak Gloombringer",
+  "batch": 6,
+  "sources": [
+   "angelion-86"
+  ],
+  "census_looktype": 12,
+  "census_path": "angelion-86/data/monster/Event Creatures/weak_gloombringer.xml",
+  "census_class": "quest_variant",
+  "source_path": "angelion-86/data/monster/Event Creatures/weak_gloombringer.xml"
+ },
+ {
+  "key": "weak harbinger of darkness",
+  "display": "Weak Harbinger of Darkness",
+  "batch": 6,
+  "sources": [
+   "angelion-86"
+  ],
+  "census_looktype": 244,
+  "census_path": "angelion-86/data/monster/Event Creatures/weak_harbinger_of_darkness.xml",
+  "census_class": "quest_variant",
+  "source_path": "angelion-86/data/monster/Event Creatures/weak_harbinger_of_darkness.xml"
+ },
+ {
+  "key": "weak spawn of despair",
+  "display": "Weak Spawn of Despair",
+  "batch": 6,
+  "sources": [
+   "angelion-86"
+  ],
+  "census_looktype": 322,
+  "census_path": "angelion-86/data/monster/Event Creatures/weak_spawn_of_despair.xml",
+  "census_class": "quest_variant",
+  "source_path": "angelion-86/data/monster/Event Creatures/weak_spawn_of_despair.xml"
+ },
+ {
+  "key": "world bug",
+  "display": "World Bug",
+  "batch": 6,
+  "sources": [
+   "orts2"
+  ],
+  "census_looktype": 45,
+  "census_path": "research-inputs/orts2/data/monster/monsters/world_bug.xml",
+  "census_class": "rename",
+  "source_path": "research-inputs/orts2/data/monster/monsters/world_bug.xml"
+ }
+]

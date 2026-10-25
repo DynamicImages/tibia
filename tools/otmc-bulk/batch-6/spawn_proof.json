@@ -1,0 +1,162 @@
+{
+ "The Ruthless Herald": {
+  "summon_name": "The Ruthless Herald",
+  "file_looktype": 237,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787060,
+   "pos": [
+    32097,
+    32205,
+    8
+   ],
+   "looktype": 237,
+   "looktypeex": 0
+  },
+  "texts": []
+ },
+ "Thief": {
+  "summon_name": "Thief",
+  "file_looktype": 134,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787061,
+   "pos": [
+    32097,
+    32204,
+    8
+   ],
+   "looktype": 134,
+   "looktypeex": 0
+  },
+  "texts": []
+ },
+ "Tibia Bug": {
+  "summon_name": "Tibia Bug",
+  "file_looktype": 45,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787062,
+   "pos": [
+    32096,
+    32204,
+    8
+   ],
+   "looktype": 45,
+   "looktypeex": 0
+  },
+  "texts": []
+ },
+ "Tzumrah The Dazzler": {
+  "summon_name": "Tzumrah The Dazzler",
+  "file_looktype": 193,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787063,
+   "pos": [
+    32096,
+    32206,
+    8
+   ],
+   "looktype": 193,
+   "looktypeex": 0
+  },
+  "texts": []
+ },
+ "Undead Jester": {
+  "summon_name": "Undead Jester",
+  "file_looktype": 273,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787064,
+   "pos": [
+    32097,
+    32206,
+    8
+   ],
+   "looktype": 273,
+   "looktypeex": 0
+  },
+  "texts": []
+ },
+ "Weak Eclipse Knight": {
+  "summon_name": "Weak Eclipse Knight",
+  "file_looktype": 234,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787074,
+   "pos": [
+    32097,
+    32204,
+    8
+   ],
+   "looktype": 234,
+   "looktypeex": 0
+  },
+  "texts": []
+ },
+ "Weak Gloombringer": {
+  "summon_name": "Weak Gloombringer",
+  "file_looktype": 12,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787075,
+   "pos": [
+    32096,
+    32206,
+    8
+   ],
+   "looktype": 12,
+   "looktypeex": 0
+  },
+  "texts": []
+ },
+ "Weak Harbinger of Darkness": {
+  "summon_name": "Weak Harbinger of Darkness",
+  "file_looktype": 244,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787151,
+   "pos": [
+    32096,
+    32204,
+    8
+   ],
+   "looktype": 244,
+   "looktypeex": 0
+  },
+  "texts": []
+ },
+ "Weak Spawn of Despair": {
+  "summon_name": "Weak Spawn of Despair",
+  "file_looktype": 322,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787076,
+   "pos": [
+    32096,
+    32204,
+    8
+   ],
+   "looktype": 322,
+   "looktypeex": 0
+  },
+  "texts": []
+ },
+ "World Bug": {
+  "summon_name": "World Bug",
+  "file_looktype": 45,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787152,
+   "pos": [
+    32096,
+    32204,
+    8
+   ],
+   "looktype": 45,
+   "looktypeex": 0
+  },
+  "texts": []
+ }
+}

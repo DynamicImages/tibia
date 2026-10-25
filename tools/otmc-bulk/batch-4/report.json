@@ -1,0 +1,368 @@
+{
+ "batch": 4,
+ "items": [
+  {
+   "key": "museum stone golem",
+   "display": "Museum Stone Golem",
+   "census_class": "unique",
+   "census_looktype": 67,
+   "comments_injected": 4,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: loot: ambiguous fork name \"power ring\" (ids [3050, 3087]); keeping\nWARNING: loot: remapped 2 ids to fork ids (see above for kept/ambiguous)\nWARNING: corpse: no fork mapping for \"split stone golem\" (source id 6005, candidates []); keeping\nWARNING: corpse: id 6005 via unmapped\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: canWalkOn* = false is the converter default when the old XML has no walk flags; live demon walks on all three - review per monster\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-4/fixed/museum_stone_golem.lua",
+   "name": "Museum Stone Golem",
+   "looktype": 67,
+   "looktypeex": null,
+   "corpse": {
+    "source": 6005,
+    "fixed": 6005,
+    "fork_name": "dead stone golem",
+    "is_container": true,
+    "changed": false
+   },
+   "loot_ids": [
+    1781,
+    2166,
+    3031,
+    5880
+   ],
+   "loot_validation": {
+    "mismatches": [
+     {
+      "pos": 2,
+      "source_name": "power ring",
+      "source_id": "2166",
+      "fixed_id": 2166,
+      "expected_fork_ids": [
+       3050,
+       3087
+      ]
+     }
+    ],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 4,
+    "fixed_count": 4
+   },
+   "collision": null,
+   "corpse_broken": false,
+   "status": "loot_mismatch"
+  },
+  {
+   "key": "nightslayer",
+   "display": "Nightslayer",
+   "census_class": "unique",
+   "census_looktype": 152,
+   "comments_injected": 1,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: loot: resolved 1 name-only ids to fork ids\nWARNING: corpse: id 6081 via majority_usage\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: canWalkOn* = false is the converter default when the old XML has no walk flags; live demon walks on all three - review per monster\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-4/fixed/nightslayer.lua",
+   "name": "Nightslayer",
+   "looktype": 152,
+   "looktypeex": null,
+   "corpse": {
+    "source": 3058,
+    "fixed": 6081,
+    "fork_name": "dead human",
+    "is_container": true,
+    "changed": true
+   },
+   "loot_ids": [
+    9615
+   ],
+   "loot_validation": {
+    "mismatches": [],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 1,
+    "fixed_count": 1
+   },
+   "collision": null,
+   "corpse_broken": false,
+   "status": "converted_ok"
+  },
+  {
+   "key": "nutterfly",
+   "display": "Nutterfly",
+   "census_class": "unique",
+   "census_looktype": 227,
+   "comments_injected": 0,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: corpse: id 4378 via single_candidate\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: canWalkOn* = false is the converter default when the old XML has no walk flags; live demon walks on all three - review per monster\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-4/fixed/blue_butterfly.lua",
+   "name": "Nutterfly",
+   "looktype": 227,
+   "looktypeex": null,
+   "corpse": {
+    "source": 4313,
+    "fixed": 4378,
+    "fork_name": "dead butterfly",
+    "is_container": false,
+    "changed": true
+   },
+   "loot_ids": [],
+   "loot_validation": {
+    "mismatches": [],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 0,
+    "fixed_count": 0
+   },
+   "collision": null,
+   "corpse_broken": true,
+   "status": "corpse_broken"
+  },
+  {
+   "key": "old cockroach",
+   "display": "Old Cockroach",
+   "census_class": "unique",
+   "census_looktype": 229,
+   "comments_injected": 0,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: corpse: id 7763 via single_candidate\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: canWalkOn* = false is the converter default when the old XML has no walk flags; live demon walks on all three - review per monster\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-4/fixed/old_cockroach.lua",
+   "name": "Old Cockroach",
+   "looktype": 229,
+   "looktypeex": null,
+   "corpse": {
+    "source": 4296,
+    "fixed": 7763,
+    "fork_name": "dead cockroach",
+    "is_container": true,
+    "changed": true
+   },
+   "loot_ids": [],
+   "loot_validation": {
+    "mismatches": [],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 0,
+    "fixed_count": 0
+   },
+   "collision": null,
+   "corpse_broken": false,
+   "status": "converted_ok"
+  },
+  {
+   "key": "oodok witchmaster",
+   "display": "Oodok Witchmaster",
+   "census_class": "unique",
+   "census_looktype": 214,
+   "comments_injected": 14,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: loot: remapped 12 ids to fork ids (see above for kept/ambiguous)\nWARNING: corpse: id 6055 via kept_valid\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: canWalkOn* = false is the converter default when the old XML has no walk flags; live demon walks on all three - review per monster\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-4/fixed/oodok_witchmaster.lua",
+   "name": "Oodok Witchmaster",
+   "looktype": 214,
+   "looktypeex": null,
+   "corpse": {
+    "source": 6055,
+    "fixed": 6055,
+    "fork_name": "dead dworc",
+    "is_container": true,
+    "changed": false
+   },
+   "loot_ids": [
+    266,
+    268,
+    3027,
+    3031,
+    3035,
+    3058,
+    3065,
+    3115,
+    3116,
+    3299,
+    3361,
+    3403,
+    5910,
+    7440
+   ],
+   "loot_validation": {
+    "mismatches": [],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 14,
+    "fixed_count": 14
+   },
+   "collision": null,
+   "corpse_broken": false,
+   "status": "converted_ok"
+  },
+  {
+   "key": "overcharged energy element",
+   "display": "Overcharged Energy Element",
+   "census_class": "rename",
+   "census_looktype": 290,
+   "comments_injected": 7,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: loot: resolved 7 name-only ids to fork ids\nWARNING: corpse: id 8138 via equivalent_monster\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: canWalkOn* = false is the converter default when the old XML has no walk flags; live demon walks on all three - review per monster\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-4/fixed/overcharged_energy_element.lua",
+   "name": "Overcharged Energy Element",
+   "looktype": 290,
+   "looktypeex": null,
+   "corpse": {
+    "source": 8966,
+    "fixed": 8138,
+    "fork_name": "remains of an elemental",
+    "is_container": true,
+    "changed": true
+   },
+   "loot_ids": [
+    239,
+    945,
+    3031,
+    3033,
+    3098,
+    7439
+   ],
+   "loot_validation": {
+    "mismatches": [],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 7,
+    "fixed_count": 7
+   },
+   "collision": null,
+   "corpse_broken": false,
+   "status": "converted_ok"
+  },
+  {
+   "key": "pink butterfly",
+   "display": "Pink Butterfly",
+   "census_class": "rename",
+   "census_looktype": 213,
+   "source_note": "census path is canary lua; substituted otserv-archive XML twin",
+   "comments_injected": 0,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: corpse: id 4992 via equivalent_monster\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: canWalkOn* = false is the converter default when the old XML has no walk flags; live demon walks on all three - review per monster\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-4/fixed/pink_butterfly.lua",
+   "name": "Butterfly",
+   "looktype": 213,
+   "looktypeex": null,
+   "corpse": {
+    "source": 4313,
+    "fixed": 4992,
+    "fork_name": "exotic butterfly",
+    "is_container": false,
+    "changed": true
+   },
+   "loot_ids": [],
+   "loot_validation": {
+    "mismatches": [],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 0,
+    "fixed_count": 0
+   },
+   "collision": "exact",
+   "corpse_broken": true,
+   "status": "corpse_broken"
+  },
+  {
+   "key": "poisonthrower",
+   "display": "Poisonthrower",
+   "census_class": "unique",
+   "census_looktype": null,
+   "comments_injected": 0,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: loot: remapped 1 ids to fork ids (see above for kept/ambiguous)\nWARNING: corpse: id 0 via no_corpse_by_design\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: canWalkOn* = false is the converter default when the old XML has no walk flags; live demon walks on all three - review per monster\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-4/fixed/poisonthrower.lua",
+   "name": "Poisonthrower",
+   "looktype": null,
+   "looktypeex": 1560,
+   "corpse": {
+    "source": null,
+    "fixed": 0,
+    "fork_name": null,
+    "is_container": false,
+    "changed": false
+   },
+   "loot_ids": [
+    3031
+   ],
+   "loot_validation": {
+    "mismatches": [],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 1,
+    "fixed_count": 1
+   },
+   "collision": "exact",
+   "corpse_broken": false,
+   "status": "converted_collision"
+  },
+  {
+   "key": "purple butterfly",
+   "display": "purple butterfly",
+   "census_class": "rename",
+   "census_looktype": 213,
+   "comments_injected": 0,
+   "declaration_normalized": true,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: corpse: id 4992 via equivalent_monster\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: canWalkOn* = false is the converter default when the old XML has no walk flags; live demon walks on all three - review per monster\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-4/fixed/butterflypurple.lua",
+   "name": "purple butterfly",
+   "looktype": 213,
+   "looktypeex": null,
+   "corpse": {
+    "source": 4992,
+    "fixed": 4992,
+    "fork_name": "exotic butterfly",
+    "is_container": false,
+    "changed": false
+   },
+   "loot_ids": [],
+   "loot_validation": {
+    "mismatches": [],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 0,
+    "fixed_count": 0
+   },
+   "collision": null,
+   "corpse_broken": true,
+   "status": "corpse_broken"
+  },
+  {
+   "key": "raid orc",
+   "display": "raid orc",
+   "census_class": "unique",
+   "census_looktype": null,
+   "source_note": "census path is the tfs12 registry file; real file is raids/orc.xml",
+   "comments_injected": 0,
+   "declaration_normalized": true,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: loot: no fork item named \"an old backpack\"; keeping\nWARNING: corpse: id 4001 via kept_valid\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: canWalkOn* = false is the converter default when the old XML has no walk flags; live demon walks on all three - review per monster\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-4/fixed/orc.lua",
+   "name": "orc",
+   "looktype": 5,
+   "looktypeex": null,
+   "corpse": {
+    "source": 4001,
+    "fixed": 4001,
+    "fork_name": "dead orc",
+    "is_container": true,
+    "changed": false
+   },
+   "loot_ids": [
+    3031,
+    3244,
+    3273,
+    3274,
+    3376,
+    3378,
+    3426,
+    3577
+   ],
+   "loot_validation": {
+    "mismatches": [],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 8,
+    "fixed_count": 8
+   },
+   "collision": "case_only_vs_Orc",
+   "corpse_broken": false,
+   "status": "converted_collision"
+  },
+  {
+   "key": "regenerating mass",
+   "display": "Regenerating Mass",
+   "census_class": "unique",
+   "census_looktype": 238,
+   "status": "blocked_format",
+   "detail": "lua only (canary + crystalserver lua); no XML twin on shelf"
+  }
+ ]
+}

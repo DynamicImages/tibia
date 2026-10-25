@@ -1,0 +1,346 @@
+{
+ "batch": 3,
+ "items": [
+  {
+   "key": "kitty",
+   "display": "Kitty",
+   "census_class": "quest_variant",
+   "census_looktype": 125,
+   "comments_injected": 0,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: corpse: id 6051 via kept_valid\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: canWalkOn* = false is the converter default when the old XML has no walk flags; live demon walks on all three - review per monster\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-3/fixed/kitty.lua",
+   "name": "Kitty",
+   "looktype": 125,
+   "looktypeex": null,
+   "corpse": {
+    "source": 6051,
+    "fixed": 6051,
+    "fork_name": "dead tiger",
+    "is_container": true,
+    "changed": false
+   },
+   "loot_ids": [],
+   "loot_validation": {
+    "mismatches": [],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 0,
+    "fixed_count": 0
+   },
+   "collision": null,
+   "corpse_broken": false,
+   "status": "converted_ok"
+  },
+  {
+   "key": "lizard gate guardian",
+   "display": "Lizard Gate Guardian",
+   "census_class": "unique",
+   "census_looktype": 343,
+   "comments_injected": 8,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: loot: resolved 8 name-only ids to fork ids\nWARNING: corpse: id 10367 via majority_usage\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: canWalkOn* = false is the converter default when the old XML has no walk flags; live demon walks on all three - review per monster\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-3/fixed/lizard_gate_guardian.lua",
+   "name": "Lizard Gate Guardian",
+   "looktype": 343,
+   "looktypeex": null,
+   "corpse": {
+    "source": 11284,
+    "fixed": 10367,
+    "fork_name": "dead lizard zaogun",
+    "is_container": true,
+    "changed": true
+   },
+   "loot_ids": [
+    3031,
+    3035,
+    5876,
+    5881,
+    7643,
+    10384,
+    10386,
+    10387
+   ],
+   "loot_validation": {
+    "mismatches": [],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 8,
+    "fixed_count": 8
+   },
+   "collision": null,
+   "corpse_broken": false,
+   "status": "converted_ok"
+  },
+  {
+   "key": "lonely deer",
+   "display": "Lonely Deer",
+   "census_class": "quest_variant",
+   "census_looktype": 31,
+   "comments_injected": 0,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: corpse: id 5970 via kept_valid\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: canWalkOn* = false is the converter default when the old XML has no walk flags; live demon walks on all three - review per monster\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-3/fixed/lonely_deer.lua",
+   "name": "Lonely Deer",
+   "looktype": 31,
+   "looktypeex": null,
+   "corpse": {
+    "source": 5970,
+    "fixed": 5970,
+    "fork_name": "dead deer",
+    "is_container": true,
+    "changed": false
+   },
+   "loot_ids": [],
+   "loot_validation": {
+    "mismatches": [],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 0,
+    "fixed_count": 0
+   },
+   "collision": null,
+   "corpse_broken": false,
+   "status": "converted_ok"
+  },
+  {
+   "key": "lonely polar bear",
+   "display": "Lonely Polar Bear",
+   "census_class": "quest_variant",
+   "census_looktype": 42,
+   "comments_injected": 0,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: corpse: id 5987 via kept_valid\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: canWalkOn* = false is the converter default when the old XML has no walk flags; live demon walks on all three - review per monster\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-3/fixed/lonely_polar_bear.lua",
+   "name": "Lonely Polar Bear",
+   "looktype": 42,
+   "looktypeex": null,
+   "corpse": {
+    "source": 5987,
+    "fixed": 5987,
+    "fork_name": "dead bear",
+    "is_container": true,
+    "changed": false
+   },
+   "loot_ids": [],
+   "loot_validation": {
+    "mismatches": [],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 0,
+    "fixed_count": 0
+   },
+   "collision": null,
+   "corpse_broken": false,
+   "status": "converted_ok"
+  },
+  {
+   "key": "lonely rotworm",
+   "display": "Lonely Rotworm",
+   "census_class": "quest_variant",
+   "census_looktype": 26,
+   "comments_injected": 0,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: corpse: id 5967 via kept_valid\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: canWalkOn* = false is the converter default when the old XML has no walk flags; live demon walks on all three - review per monster\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-3/fixed/lonely_rotworm.lua",
+   "name": "Lonely Rotworm",
+   "looktype": 26,
+   "looktypeex": null,
+   "corpse": {
+    "source": 5967,
+    "fixed": 5967,
+    "fork_name": "dead rotworm",
+    "is_container": true,
+    "changed": false
+   },
+   "loot_ids": [],
+   "loot_validation": {
+    "mismatches": [],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 0,
+    "fixed_count": 0
+   },
+   "collision": null,
+   "corpse_broken": false,
+   "status": "converted_ok"
+  },
+  {
+   "key": "lonely scorpion",
+   "display": "Lonely Scorpion",
+   "census_class": "quest_variant",
+   "census_looktype": 43,
+   "comments_injected": 0,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: corpse: id 5988 via kept_valid\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: canWalkOn* = false is the converter default when the old XML has no walk flags; live demon walks on all three - review per monster\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-3/fixed/lonely_scorpion.lua",
+   "name": "Lonely Scorpion",
+   "looktype": 43,
+   "looktypeex": null,
+   "corpse": {
+    "source": 5988,
+    "fixed": 5988,
+    "fork_name": "dead scorpion",
+    "is_container": true,
+    "changed": false
+   },
+   "loot_ids": [],
+   "loot_validation": {
+    "mismatches": [],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 0,
+    "fixed_count": 0
+   },
+   "collision": null,
+   "corpse_broken": false,
+   "status": "converted_ok"
+  },
+  {
+   "key": "lonely snake",
+   "display": "Lonely Snake",
+   "census_class": "quest_variant",
+   "census_looktype": 28,
+   "comments_injected": 0,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: corpse: id 3998 via majority_usage\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: canWalkOn* = false is the converter default when the old XML has no walk flags; live demon walks on all three - review per monster\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-3/fixed/lonely_snake.lua",
+   "name": "Lonely Snake",
+   "looktype": 28,
+   "looktypeex": null,
+   "corpse": {
+    "source": 2817,
+    "fixed": 3998,
+    "fork_name": "dead snake",
+    "is_container": false,
+    "changed": true
+   },
+   "loot_ids": [],
+   "loot_validation": {
+    "mismatches": [],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 0,
+    "fixed_count": 0
+   },
+   "collision": null,
+   "corpse_broken": true,
+   "status": "corpse_broken"
+  },
+  {
+   "key": "lonely souleater",
+   "display": "Lonely Souleater",
+   "census_class": "quest_variant",
+   "census_looktype": 355,
+   "comments_injected": 0,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: corpse: id 11675 via equivalent_monster\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: canWalkOn* = false is the converter default when the old XML has no walk flags; live demon walks on all three - review per monster\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-3/fixed/lonely_souleater.lua",
+   "name": "Lonely Souleater",
+   "looktype": 355,
+   "looktypeex": null,
+   "corpse": {
+    "source": 12631,
+    "fixed": 11675,
+    "fork_name": "dead souleater",
+    "is_container": true,
+    "changed": true
+   },
+   "loot_ids": [],
+   "loot_validation": {
+    "mismatches": [],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 0,
+    "fixed_count": 0
+   },
+   "collision": null,
+   "corpse_broken": false,
+   "status": "converted_ok"
+  },
+  {
+   "key": "mad sheep",
+   "display": "Mad Sheep",
+   "census_class": "quest_variant",
+   "census_looktype": 14,
+   "comments_injected": 0,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: corpse: id 5991 via kept_valid\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: canWalkOn* = false is the converter default when the old XML has no walk flags; live demon walks on all three - review per monster\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-3/fixed/mad_sheep.lua",
+   "name": "Mad Sheep",
+   "looktype": 14,
+   "looktypeex": null,
+   "corpse": {
+    "source": 5991,
+    "fixed": 5991,
+    "fork_name": "dead sheep",
+    "is_container": true,
+    "changed": false
+   },
+   "loot_ids": [],
+   "loot_validation": {
+    "mismatches": [],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 0,
+    "fixed_count": 0
+   },
+   "collision": null,
+   "corpse_broken": false,
+   "status": "converted_ok"
+  },
+  {
+   "key": "mahatheb",
+   "display": "Mahatheb",
+   "census_class": "unique",
+   "census_looktype": 65,
+   "comments_injected": 1,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: loot: remapped 1 ids to fork ids (see above for kept/ambiguous)\nWARNING: corpse: id 6004 via equivalent_monster\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: canWalkOn* = false is the converter default when the old XML has no walk flags; live demon walks on all three - review per monster\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-3/fixed/mahatheb.lua",
+   "name": "Mahatheb",
+   "looktype": 65,
+   "looktypeex": null,
+   "corpse": {
+    "source": 6004,
+    "fixed": 6004,
+    "fork_name": "slain mummy",
+    "is_container": true,
+    "changed": false
+   },
+   "loot_ids": [
+    3031
+   ],
+   "loot_validation": {
+    "mismatches": [],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 1,
+    "fixed_count": 1
+   },
+   "collision": "exact",
+   "corpse_broken": false,
+   "status": "converted_collision"
+  },
+  {
+   "key": "mr gulos",
+   "display": "Mr Gulos",
+   "census_class": "unique",
+   "census_looktype": 49,
+   "comments_injected": 0,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: corpse: id 3143 via single_candidate\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: canWalkOn* = false is the converter default when the old XML has no walk flags; live demon walks on all three - review per monster\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-3/fixed/mr_gulos.lua",
+   "name": "Mr Gulos",
+   "looktype": 49,
+   "looktypeex": null,
+   "corpse": {
+    "source": 2258,
+    "fixed": 3143,
+    "fork_name": "golden trash",
+    "is_container": false,
+    "changed": true
+   },
+   "loot_ids": [],
+   "loot_validation": {
+    "mismatches": [],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 0,
+    "fixed_count": 0
+   },
+   "collision": null,
+   "corpse_broken": true,
+   "status": "corpse_broken"
+  }
+ ]
+}

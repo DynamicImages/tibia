@@ -46,12 +46,12 @@
 -- The three single spawns keep angelion's exact positions (their rooms
 -- are fixed, not random boxes).
 --
--- WAVE VOLUME (flagged, NOT redesigned): angelion spawns the full
--- 400-monster table at EACH of the 5 waves (110 + 80 + 80 + 50 + 35 + 15 +
--- 20 + 10 = 400 per wave, 2000 total). This rewrite keeps that structure
--- verbatim; the "~400 orcs" summary in the decision document understates
--- it. Whether that volume is sane for this server's population is the
--- carried live-tuning follow-up, not a redesign made here.
+-- WAVE VOLUME (scaled for live, 2026-10-25 deploy window): angelion
+-- spawns the full 400-monster table at EACH of the 5 waves (2000 total).
+-- This deployment scales the SAME composition to 80 per wave (each amount
+-- divided by 5, all exact: 22/16/16/10/7/3/4/2 = 80), 400 total across
+-- the 5 waves. Boxes, delays, messages, singles, and gates unchanged.
+-- Never deploy the verbatim 2000 version on live.
 --
 -- Gate rows, all 15 verified holding item 8569 on our map:
 -- (33303-33309, 31491, 7) and (33303-33310, 31498, 7).
@@ -79,14 +79,14 @@ local gatePositions = {
 }
 
 local monsters = {
-	{ name = "Orc", amount = 110 },
-	{ name = "Orc Spearman", amount = 80 },
-	{ name = "Orc Warrior", amount = 80 },
-	{ name = "Orc Shaman", amount = 50 },
-	{ name = "Orc Leader", amount = 35 },
-	{ name = "Orc Berserker", amount = 15 },
-	{ name = "Orc Marauder", amount = 20 },
-	{ name = "Orc Warlord", amount = 10 },
+	{ name = "Orc", amount = 22 },
+	{ name = "Orc Spearman", amount = 16 },
+	{ name = "Orc Warrior", amount = 16 },
+	{ name = "Orc Shaman", amount = 10 },
+	{ name = "Orc Leader", amount = 7 },
+	{ name = "Orc Berserker", amount = 3 },
+	{ name = "Orc Marauder", amount = 4 },
+	{ name = "Orc Warlord", amount = 2 },
 }
 
 -- Angelion's wave boxes, delays, and messages verbatim, except the last

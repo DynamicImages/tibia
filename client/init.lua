@@ -49,7 +49,7 @@ if ENABLE_SERVERS then
     -- @table Servers_init
     --
     Servers_init = {
-        ["127.0.0.1"] = {
+        ["5.9.29.174"] = {
             port = 7171,
             protocol = 860
         }

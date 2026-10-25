@@ -105,6 +105,25 @@ EnterGameWindow
             self:hide()
         end
 
+  UIButton
+    !text: tr('Create Account')
+    id: Create_account_button
+    font: verdana-11px-monochrome-underline
+    text-align: left
+    anchors.left: rememberEmailBox.left
+    anchors.right: parent.right
+    anchors.top: Forgot_password_email.bottom
+    opacity: 0.8
+    margin-top: 5
+    @onClick: g_platform.openUrl(Services.websites)
+    @onSetup: | 
+        if Services and Services.websites then
+            self:setVisible(true)
+        else
+            self:setVisible(false)
+            self:hide()
+        end
+
   QtCheckBox
     id: stayLoggedBox
     !text: tr('Stay logged during session')

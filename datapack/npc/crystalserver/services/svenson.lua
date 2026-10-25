@@ -111,6 +111,8 @@ keywordHandler:addKeyword({ "route" }, StdModule.say, { npcHandler = npcHandler,
 keywordHandler:addKeyword({ "folda" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "This island is Folda." })
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye. You are welcome.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye. You are welcome.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table

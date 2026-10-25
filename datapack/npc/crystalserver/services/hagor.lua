@@ -110,6 +110,9 @@ keywordHandler:addKeyword({ "library" }, StdModule.say, { npcHandler = npcHandle
 keywordHandler:addKeyword({ "roll" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Oh, yes, I love them!" })
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+npcHandler:setMessage(MESSAGE_GREET, "Greetings, adventurer |PLAYERNAME|. What leads you to me?")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table

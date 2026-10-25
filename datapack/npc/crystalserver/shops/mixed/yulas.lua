@@ -63,6 +63,7 @@ keywordHandler:addKeyword({ "furniture" }, StdModule.say, { npcHandler = npcHand
 keywordHandler:addKeyword({ "equipment" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "We sell furniture and equipment. At this counter you can buy tables." })
 keywordHandler:addKeyword({ "table" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I sell big tables, round tables, small tables and square tables, which would you like to buy?" })
 
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {
@@ -83,4 +84,16 @@ end
 -- On check npc shop message (look item)
 npcType.onCheckItem = function(npc, player, clientId, subType) end
 
+
+npcConfig.voices = {
+	interval = 15000,
+	chance = 50,
+	{ text = "Every home needs at least one table. Come get yours here." },
+}
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "We sell furniture and equipment. At this counter you can buy tables." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "We sell furniture and equipment. At this counter you can buy tables." })
+keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "We sell furniture and equipment. At this counter you can buy tables." })
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Sorry, we are not allowed to chat." })
 npcType:register(npcConfig)

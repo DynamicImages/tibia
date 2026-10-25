@@ -178,6 +178,16 @@ npcHandler:setMessage(
 	"Hello, dear |PLAYERNAME|. How can I help you? \z
 	If you need magical equipment such as {runes} or {wands}, just ask me for a {trade}."
 )
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "I'm selling life and mana fluids, runes, wands, rods and spellbooks." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "I'm selling life and mana fluids, runes, wands, rods and spellbooks." })
+keywordHandler:addKeyword({ "flask" }, StdModule.say, { npcHandler = npcHandler, text = "I sell blank runes and spell runes." })
+keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = "I'm selling life and mana fluids, runes, wands, rods and spellbooks." })
+keywordHandler:addKeyword({ "gossip" }, StdModule.say, { npcHandler = npcHandler, text = "He wanted to be the court jester but got upset when people laughed at him" })
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "He wanted to be the court jester but got upset when people laughed at him" })
+keywordHandler:addKeyword({ "thank you" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, such a sweetie ... and so polite. I thought politeness was out of fashion, these days." })
+keywordHandler:addKeyword({ "vial" }, StdModule.say, { npcHandler = npcHandler, text = "I sell blank runes and spell runes." })
 npcHandler:setMessage(MESSAGE_SENDTRADE, "Of course, just browse through my wares. Or do you want to look only at " .. GetFormattedShopCategoryNames(itemsTable) .. ".")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, |PLAYERNAME|. Do come again!")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye, |PLAYERNAME|. Do come again!")

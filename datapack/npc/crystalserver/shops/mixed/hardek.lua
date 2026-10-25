@@ -65,6 +65,10 @@ keywordHandler:addKeyword({ "help" }, StdModule.say, { npcHandler = npcHandler, 
 keywordHandler:addKeyword({ "thank" }, StdModule.say, { npcHandler = npcHandler, text = "You are welcome." })
 keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It is |TIME|." })
 
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "thank you" }, StdModule.say, { npcHandler = npcHandler, text = "You are welcome." })
+keywordHandler:addKeyword({ "thanks" }, StdModule.say, { npcHandler = npcHandler, text = "You are welcome." })
 npcHandler:setMessage(MESSAGE_GREET, "Hello |PLAYERNAME|! Do you need my services?")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye. Visit me whenever you want to sell something.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye. Visit me whenever you want to sell something.")

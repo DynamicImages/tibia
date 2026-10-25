@@ -72,6 +72,8 @@ keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, 
 keywordHandler:addKeyword({ "clothes" }, StdModule.say, { npcHandler = npcHandler, text = "I have wonderful jackets, coats, lovely doublets, even warlike leather armor, and impressive studded armor." })
 keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Now it's |TIME|. Did you notice this is a xelor watch I am wearing?" })
 
+npcHandler:setMessage(MESSAGE_FAREWELL, "Bye, bye.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Bye, bye.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {
@@ -93,4 +95,18 @@ end
 -- On check npc shop message (look item)
 npcType.onCheckItem = function(npc, player, clientId, subType) end
 
+
+npcConfig.voices = {
+	interval = 15000,
+	chance = 50,
+	{ text = "Wonderful and stylish clothes! Come and buy!" },
+}
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "I sell very stylish clothes indeed." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "I sell very stylish clothes indeed." })
+keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = "I sell very stylish clothes indeed." })
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "I heared the colour of the next season will be orange." })
+keywordHandler:addKeyword({ "rumor" }, StdModule.say, { npcHandler = npcHandler, text = "I heared the colour of the next season will be orange." })
+keywordHandler:addKeyword({ "rumour" }, StdModule.say, { npcHandler = npcHandler, text = "I heared the colour of the next season will be orange." })
 npcType:register(npcConfig)

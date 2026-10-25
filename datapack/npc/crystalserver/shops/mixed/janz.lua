@@ -50,6 +50,9 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
+npcHandler:setMessage(MESSAGE_GREET, "HAIL to the Warlord of the arena! |PLAYERNAME|, Hero of Svargrond!")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Farewell, Warlord of the arena, |PLAYERNAME|, Hero of Svargrond!")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Farewell, Warlord of the arena, |PLAYERNAME|, Hero of Svargrond!")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {
@@ -166,4 +169,10 @@ end
 -- On check npc shop message (look item)
 npcType.onCheckItem = function(npc, player, clientId, subType) end
 
+
+npcConfig.voices = {
+	interval = 15000,
+	chance = 50,
+	{ text = "Moved into a new house? I got the perfect furniture for you." },
+}
 npcType:register(npcConfig)

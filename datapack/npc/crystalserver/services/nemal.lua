@@ -136,6 +136,8 @@ keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler,
 keywordHandler:addKeyword({ "blind" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Yes, I seem to be blind. But I am not sure - maybe the dungeons are too dark!" })
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+npcHandler:setMessage(MESSAGE_GREET, "Hello. How are you? Maybe you can help me: Do my shoes have the same colour?")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Where are you? Are you gone?")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table

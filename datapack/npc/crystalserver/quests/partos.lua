@@ -108,6 +108,13 @@ keywordHandler:addKeyword({ "waterpipe" }, StdModule.say, { npcHandler = npcHand
 keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Excalibug? No way that I tell you something about it!" })
 
 
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "ankrahmun" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Yes, I've lived in Ankrahmun for quite some time. Ahh, good old times! ..." })
+keywordHandler:addKeyword({ "crime" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Bah, I did nothing serious. I just had a little fun. In Ankrahmun nobody would have cared about these kind of things..." })
+keywordHandler:addKeyword({ "criminal" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Bah, I did nothing serious. I just had a little fun. In Ankrahmun nobody would have cared about these kind of things..." })
+keywordHandler:addKeyword({ "gods" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The gods seldom show up down here, so don't ask me." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Guess it! I give you a hint: I am not in this cell to clean it up! ..." })
 npcHandler:setMessage(MESSAGE_GREET, "Welcome to my little kingdom, |PLAYERNAME|.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, visit me again. I will be here, promised.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye, visit me again. I will be here, promised.")

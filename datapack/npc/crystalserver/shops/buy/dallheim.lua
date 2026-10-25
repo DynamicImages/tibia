@@ -222,6 +222,10 @@ end, function(player)
 end)
 keywordHandler:addKeyword({ "heal" }, StdModule.say, { npcHandler = npcHandler, text = "You aren't looking really bad. Eat some food to regain strength." })
 
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "weapon" }, StdModule.say, { npcHandler = npcHandler, text = "With my spikesword I slice even a cyclops in pieces." })
+keywordHandler:addKeyword({ "willie" }, StdModule.say, { npcHandler = npcHandler, text = "A fine cook and farmer he is." })
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Hm.")
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)

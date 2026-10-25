@@ -95,4 +95,10 @@ end
 -- On check npc shop message (look item)
 npcType.onCheckItem = function(npc, player, clientId, subType) end
 
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you meat, salmons, fruits, cookies, rolls, eggs, and cheese." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you meat, salmons, fruits, cookies, rolls, eggs, and cheese." })
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "I heard the corn prices in Thais are going to be increased." })
+keywordHandler:addKeyword({ "rumors" }, StdModule.say, { npcHandler = npcHandler, text = "I heard the corn prices in Thais are going to be increased." })
 npcType:register(npcConfig)

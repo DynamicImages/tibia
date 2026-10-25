@@ -88,7 +88,14 @@ keywordHandler:addKeyword({ "power" }, StdModule.say, { npcHandler = npcHandler,
 keywordHandler:addKeyword({ "rune" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I have no need for runes anymore. Runes are tools for beginners." })
 keywordHandler:addKeyword({ "spell" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "My spells are my personal secret." })
 
+npcHandler:setMessage(MESSAGE_FAREWELL, "Farewell.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Farewell.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I don't care about mundane gossip." })
+keywordHandler:addKeyword({ "nightmare pit" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Some dumb holes for adventurers seeking trouble." })
+keywordHandler:addKeyword({ "pits inferno" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Some dumb holes for adventurers seeking trouble." })
 npcType:register(npcConfig)

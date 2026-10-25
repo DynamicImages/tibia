@@ -93,7 +93,14 @@ keywordHandler:addKeyword({ "harkath bloodblade" }, StdModule.say, { npcHandler 
 keywordHandler:addKeyword({ "hugo" }, StdModule.say, { npcHandler = npcHandler, text = "I think some time ago a stranger from Fibula with that name stayed here for some nights." })
 keywordHandler:addKeyword({ "lugri" }, StdModule.say, { npcHandler = npcHandler, text = "I overheard some conversations about his evilness. That's enough to hope, that I never ever meet him." })
 keywordHandler:addKeyword({ "lungelen" }, StdModule.say, { npcHandler = npcHandler, text = "A sorceress, you can find her in their guild sitting befor a book - always!" })
-keywordHandler:addKeyword({ "lynda" }, StdModule.say, { npcHandler = npcHandler, text = "Just between you and me: What a babe!" })
+-- Leak/classic gender variant (frodo.npc; classic Frodo.lua): the serving
+-- line was the male line for everyone. Male-condition node first (a failed
+-- condition falls through to the next sibling), female line second.
+-- getSex() with PLAYERSEX_MALE is the proven in-tree idiom (bozo.lua).
+keywordHandler:addKeyword({ "lynda" }, StdModule.say, { npcHandler = npcHandler, text = "Just between you and me: What a babe!" }, function(player)
+	return player:getSex() == PLAYERSEX_MALE
+end)
+keywordHandler:addKeyword({ "lynda" }, StdModule.say, { npcHandler = npcHandler, text = "A very noble lady." })
 keywordHandler:addKeyword({ "marvik" }, StdModule.say, { npcHandler = npcHandler, text = "Marvik seldom leaves his guildhall at all." })
 keywordHandler:addKeyword({ "mcronald" }, StdModule.say, { npcHandler = npcHandler, text = "The McRonalds are a nice couple. Donald is a dear friend of mine." })
 keywordHandler:addAliasKeyword({ "sherry" })
@@ -109,6 +116,7 @@ keywordHandler:addKeyword({ "sam" }, StdModule.say, { npcHandler = npcHandler, t
 keywordHandler:addKeyword({ "lurgi" }, StdModule.say, { npcHandler = npcHandler, text = "I overheared some conversations about his evilness. That's enough to hope, that I never ever meet him." })
 keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, text = "Some travelers from Edron told about a great treasure guarded by cruel demons in the dungeons there." })
 keywordHandler:addKeyword({ "rumor" }, StdModule.say, { npcHandler = npcHandler, text = "Some travelers from Edron told about a great treasure guarded by cruel demons in the dungeons there." })
+keywordHandler:addKeyword({ "rumors" }, StdModule.say, { npcHandler = npcHandler, text = "Some travelers from Edron told about a great treasure guarded by cruel demons in the dungeons there." })
 keywordHandler:addKeyword({ "buy" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you bread, cheese, ham, or meat." })
 keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you bread, cheese, ham, or meat." })
 keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you bread, cheese, ham, or meat." })
@@ -122,6 +130,60 @@ npcHandler:setMessage(MESSAGE_GREET, "Welcome to Frodo's Hut. You heard about th
 npcHandler:setMessage(MESSAGE_FAREWELL, "Please come back from time to time.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Please come back from time to time.")
 
+-- Hengis Wulfson rhyme chain (leak frodo.npc topics 2-9; the classic
+-- Frodo.lua chain is the same story). Handled here, not as keywords,
+-- because every step after the first needs topic state; the default
+-- callback only fires when no keyword matches, and none of these trigger
+-- words ("hengis wulfson", "cyclops", "rhyme", "recitate", "proceed",
+-- "died"/"killed"/"dead"/"death"/"slain") is a serving keyword, so no
+-- existing behaviour is shadowed. Two deliberate deviations from classic:
+-- (1) leak semantics for the verse step (topic 6 + "yes") — classic's
+-- chain is buggy there (topic 6 + "yes" falls into its catch-all and
+-- resets, so the verse is unreachable except via a topic-2 "yes"
+-- shortcut); (2) classic's catch-all "Maybe next time." is NOT ported —
+-- it would answer every unmatched word; a stray word mid-chain simply
+-- leaves the topic untouched, and "hengis wulfson" restarts the chain.
+local function creatureSayCallback(npc, creature, type, message)
+	local player = Player(creature)
+	local playerId = player:getId()
+
+	if not npcHandler:checkInteraction(npc, creature) then
+		return false
+	end
+
+	local topic = npcHandler:getTopic(playerId)
+	if MsgContains(message, "hengis wulfson") then
+		npcHandler:say("He is a great bard. He often graced my hut with his presence, songs, and rhymes. I wonder what happened to him lately.", npc, creature)
+		npcHandler:setTopic(playerId, 2)
+	elseif topic == 2 and (MsgContains(message, "killed") or MsgContains(message, "died") or MsgContains(message, "dead") or MsgContains(message, "death") or MsgContains(message, "slain")) then
+		npcHandler:say("Oh, by the gods! What do you say happened to him?", npc, creature)
+		npcHandler:setTopic(playerId, 3)
+	elseif topic == 3 and MsgContains(message, "cyclops") then
+		npcHandler:say("That's horrible! I am in grief. I will never hear his songs again. I will even miss that strange rhyme he was obsessed with.", npc, creature)
+		npcHandler:setTopic(playerId, 4)
+	elseif topic == 4 and MsgContains(message, "rhyme") then
+		npcHandler:say("He recitated it that often that I learned it by heart myself. I would recitate it, but I am not skilled in that kind of things.", npc, creature)
+		npcHandler:setTopic(playerId, 5)
+	elseif topic == 5 and MsgContains(message, "recitate") then
+		npcHandler:say("Uhm. If you insist, but I am so awful. I will stop now and then and wait, so you can tell if I should proceed, ok?", npc, creature)
+		npcHandler:setTopic(playerId, 6)
+	elseif topic == 6 and MsgContains(message, "yes") then
+		npcHandler:say("Well ok, but don't blame me. Chhrrr... chhrrrr,... it goes like this... chhrrr: and when the dead feast at midnight...", npc, creature)
+		npcHandler:setTopic(playerId, 7)
+	elseif topic == 7 and MsgContains(message, "proceed") then
+		npcHandler:say("... the ancient enemy will no longer guard the place of his unlucky heir and the living will walk the paths of the old way...", npc, creature)
+		npcHandler:setTopic(playerId, 8)
+	elseif topic == 8 and MsgContains(message, "proceed") then
+		npcHandler:say("... Death awaits the greedy and the brave alike and many will be mourned until the long lost treasure is unearthed.", npc, creature)
+		npcHandler:setTopic(playerId, 9)
+	elseif topic == 9 and MsgContains(message, "proceed") then
+		npcHandler:say("That's all. He recitated it when he was in one of his melancholy moods.", npc, creature)
+		npcHandler:setTopic(playerId, 0)
+	end
+	return true
+end
+
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {

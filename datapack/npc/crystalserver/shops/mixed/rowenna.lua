@@ -123,6 +123,10 @@ npcConfig.shop = {
 	{ itemName = "sabre", clientId = 3273, buy = 35 },
 	{ itemName = "short sword", clientId = 3294, buy = 26 },
 	{ itemName = "sickle", clientId = 3293, buy = 7 },
+	-- Wave 5 Pack B: the only classic/leak shop item missing here. Her
+	-- "light" line already promises spears; classic + leak agree buy 10,
+	-- leak sell 1; clientId 3277 is the cid-space spear (Wave 4c Romella).
+	{ itemName = "spear", clientId = 3277, buy = 10, sell = 1 },
 	{ itemName = "spike sword", clientId = 3271, buy = 8000 },
 	{ itemName = "sword", clientId = 3264, buy = 85, sell = 25 },
 	{ itemName = "throwing knife", clientId = 3298, buy = 25 },

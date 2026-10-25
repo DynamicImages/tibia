@@ -133,14 +133,19 @@ keywordHandler:addAliasKeyword({ "zerbrus" })
 -- Health Potion Quest
 local panKeyword = keywordHandler:addKeyword({ "pan" }, StdModule.say, { npcHandler = npcHandler, text = "Have you found a pan for me?" })
 panKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "A pan! At last! Take this in case you eat something my cousin has cooked.", reset = true }, function(player)
-	return player:getItemCount(2563) > 0
+	return player:getItemCount(3466) > 0
 end, function(player)
-	player:removeItem(2563, 1)
-	player:addItem(8704, 1)
+	player:removeItem(3466, 1)
+	player:addItem(7876, 1)
 end)
 panKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "Hey! You don't have one!", reset = true })
 panKeyword:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "Then go and look for one!", reset = true })
 
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "buy" }, StdModule.say, { npcHandler = npcHandler, text = "I buy food of most kind. Since I am a great cook I need much of it." })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you bread, cheese, ham, or meat." })
+keywordHandler:addKeyword({ "spell" }, StdModule.say, { npcHandler = npcHandler, text = "I can spell but know no spell." })
 npcHandler:setMessage(MESSAGE_WALKAWAY, "HOW RUDE!")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Bye.")
 npcHandler:setMessage(MESSAGE_SENDTRADE, "Sure.")

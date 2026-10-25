@@ -214,6 +214,50 @@ keywordHandler:addKeyword({ "archdemons" }, StdModule.say, { npcHandler = npcHan
 keywordHandler:addKeyword({ "ruthless seven" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "They are soulless and therefore without true power in the end." })
 keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Now, it is |TIME|." })
 
+-- Donation, confession, and marriage: the legacy Kasmir.lua topic machine,
+-- rewritten in crystal idiom on the live Tibra patterns. The legacy heal
+-- callback is NOT ported (the serving heal keyword nodes above already cover
+-- fire/poison/energy cures and the HP<40 heal); the legacy standalone "fire"
+-- line is NOT ported (it would collide with the serving "suns" alias "fire").
+-- Donation (legacy Topic=1, 15 gold, carried money only — Tibra's fork idiom).
+local function addDonationKeyword(word)
+	local node = keywordHandler:addKeyword({ word }, StdModule.say, { npcHandler = npcHandler, text = "Do you want to make a donation?" })
+	node:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "May Daraman guide your quest for ascension.", reset = true }, function(player)
+		return player:getMoney() >= 15
+	end, function(player)
+		player:removeMoney(15)
+	end)
+	node:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "Dont be ashamed, but you lack the gold.", reset = true })
+	node:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "As you wish.", reset = true })
+end
+addDonationKeyword("donation")
+addDonationKeyword("gold")
+addDonationKeyword("money")
+
+-- Confession (legacy Topic=3/4; the "whish" typo is fixed, Tibra precedent).
+local sinNode = keywordHandler:addKeyword({ "sin" }, StdModule.say, { npcHandler = npcHandler, text = "Do you wish to confess your sins?" })
+local sinYesNode = sinNode:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "So what does trouble your soul, pilgrim?" })
+sinYesNode:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "Meditate on that and try harder to improve soul.", reset = true })
+sinNode:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "As you wish.", reset = true })
+-- Alias AFTER the children: addAliasKeyword snapshots the node's children at
+-- call time, so an alias added before the children would answer the opener
+-- but never the yes/no follow-ups.
+keywordHandler:addAliasKeyword({ "sins" })
+
+-- Marriage ceremony: SOFT-FAIL. The legacy rite needs both partners present
+-- for sex-specific vows plus a soul-binding step this file cannot perform;
+-- the opening dialogue is ported and the rite itself is referred to Lynda,
+-- whose marriage system is live in this datapack (Tibra precedent). The full
+-- Topic 5-9 rite and the "my heart belongs to" partner step are NOT ported —
+-- a second, storageless marriage system would be invented content.
+local marriageNode = keywordHandler:addKeyword({ "marriage ceremony" }, StdModule.say, { npcHandler = npcHandler, text = "You want me to initiate a marriage ceremony?" })
+marriageNode:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "The binding rite itself is kept by Lynda — speak to her when you are both prepared and ready, my child.", reset = true })
+marriageNode:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "Perhaps another time. Marriage isn't a step one should consider without love in the heart.", reset = true })
+-- Aliases AFTER the children (see the sin-node note above): each alias
+-- snapshots the children present at call time, so these must come last.
+keywordHandler:addAliasKeyword({ "marriage" })
+keywordHandler:addAliasKeyword({ "ceremony" })
+
 npcHandler:setMessage(MESSAGE_GREET, "Welcome, young |PLAYERNAME|! If you are heavily wounded or poisoned, I can {heal} you for free.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Remember: If you are heavily wounded or poisoned, I can heal you for free.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "May the gods bless you, |PLAYERNAME|!")

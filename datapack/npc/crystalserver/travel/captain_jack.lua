@@ -57,6 +57,9 @@ travelNode:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, r
 keywordHandler:addKeyword({ "passage" }, StdModule.say, { npcHandler = npcHandler, text = "I can travel you to {Tibia}." })
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I can travel you to {Tibia}." })
 
+npcHandler:setMessage(MESSAGE_GREET, "Ahoy, matey. You are lucky to catch me here. I was preparing to set sail.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye. You are welcome.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye. You are welcome.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table

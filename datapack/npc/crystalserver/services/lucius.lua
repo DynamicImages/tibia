@@ -58,6 +58,16 @@ end
 -- this datapack's crystal-quest series (45250 = Crystal5), and no
 -- Lightbringer basin actions exist here. Lucius is currently unspawned
 -- in world-spawn.xml; the behaviour is correct if he is placed.
+
+npcConfig.voices = {
+	interval = 15000,
+	chance = 50,
+	{ text = "Bring some light to the world in these dark days!" },
+	{ text = "It's the time of the year where we all need some light." },
+	{ text = "Argh... curse those silly dwarves!" },
+	{ text = "I think I've seen your face before." },
+	{ text = "Welcome, welcome! Come closer!" },
+}
 npcHandler:setMessage(MESSAGE_GREET, "Want to go back to {Temple} of Light for 50 gold? Just ask me.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye then.")

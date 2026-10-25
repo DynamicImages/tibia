@@ -56,6 +56,14 @@ local function greetCallback(npc, creature)
 	local playerId = player:getId()
 
 	if player:getStorageValue(Storage.MarkwinGreeting) < 1 then
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "books" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am one of the minotaurs that are able to write. So I wrote most of the history of my beloved city Mintwallin in some books." })
+keywordHandler:addKeyword({ "city" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The former glorious city lies in the dirt. It is my home. I founded it about 180 years ago, when we found this lovely place." })
+keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am the real king!" })
+keywordHandler:addKeyword({ "minos" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "My fellows all are minotaurs. It is my folk. I am the king of all minos." })
+keywordHandler:addKeyword({ "sun" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I would like to see the light of the sun again, but you will probably kill me. Go away!" })
+keywordHandler:addKeyword({ "surface" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I would like to see the light of the sun again, but you will probably kill me. Go away!" })
 		npcHandler:setMessage(MESSAGE_GREET, "Intruder! Guards, take him down!")
 		player:setStorageValue(Storage.MarkwinGreeting, 1)
 		local position
@@ -158,6 +166,7 @@ keywordHandler:addKeyword({ "riddle" }, StdModule.say, { npcHandler = npcHandler
 keywordHandler:addKeyword({ "karl" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The man who explored this part of the map first. Strange guy. He likes to be announced as hunter. I don't like him. He is a human." })
 keywordHandler:addKeyword({ "milk" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "No! I won't tell you the powers of our milk!" })
 
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Yes! Leave me alone. Vanish to dust.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table

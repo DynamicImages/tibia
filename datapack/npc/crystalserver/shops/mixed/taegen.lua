@@ -29,6 +29,8 @@ npcConfig.voices = {
 	{ text = "Id like to take a walk with Aurita." },
 	{ text = "I miss Aurita golden hair.*sigh*" },
 	{ text = "Pas in boldly tyll thow com to an hall the feyrist undir sky ... *sings*" },
+	{ text = "I'd like to take a walk with Aurita." },
+	{ text = "I miss Aurita's golden hair. *sigh*" },
 }
 
 local keywordHandler = KeywordHandler:new()

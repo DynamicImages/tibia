@@ -72,6 +72,7 @@ keywordHandler:addKeyword({ "dworc" }, StdModule.say, { npcHandler = npcHandler,
 keywordHandler:addKeyword({ "jungle" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The jungle is a dangerous place. Many got lost there and never returned." })
 keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Now it's |TIME|." })
 
+npcHandler:setMessage(MESSAGE_WALKAWAY, "I hope to see you back soon.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {
@@ -90,4 +91,19 @@ end
 -- On check npc shop message (look item)
 npcType.onCheckItem = function(npc, player, clientId, subType) end
 
+
+npcConfig.voices = {
+	interval = 15000,
+	chance = 50,
+	{ text = "If you need help with letters or parcels, just ask me. I can explain everything." },
+	{ text = "Stay in touch with your friends. Send a letter, let them know you care and such!" },
+	{ text = "Welcome to the post office!" },
+	{ text = "No, no, no, there IS no parcel bug, I'm telling you!" },
+}
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "apes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "They are a pest. A quite dangerous pest as far as I can tell." })
+keywordHandler:addKeyword({ "dworcs" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Those bloodthirsty headhunters live in the south. I heard only horrible stories about them and I believe they are not exaggerated." })
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "There are so many news that I cannot retell them all. Talk to the colonists and keep your ears open." })
+keywordHandler:addKeyword({ "postmasters guild" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The guild is far away, but the mail keeps us close to each other somehow." })
 npcType:register(npcConfig)

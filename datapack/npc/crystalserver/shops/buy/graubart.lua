@@ -66,9 +66,13 @@ keywordHandler:addKeyword({ "food" }, StdModule.say, { npcHandler = npcHandler, 
 keywordHandler:addKeyword({ "magic runes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Sorry, sold out." })
 keywordHandler:addKeyword({ "aneus" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Hmm, I don't know him very well. But he has a very nice story to tell." })
 
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "weapons" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Sorry, sold out." })
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye and don't forget me!")
 npcHandler:setMessage(MESSAGE_GREET, "Ahoi, young man |PLAYERNAME|. Looking for work on my ship?")
 
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye and don't forget me!")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table

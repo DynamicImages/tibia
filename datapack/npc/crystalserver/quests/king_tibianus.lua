@@ -445,7 +445,38 @@ keywordHandler:addGreetKeyword({ "salutations king" }, {
 	npcHandler = npcHandler,
 	text = "I greet thee, my loyal subject |PLAYERNAME|.",
 })
+keywordHandler:addGreetKeyword({ "hi king" }, {
+	npcHandler = npcHandler,
+	text = "I greet thee, my loyal subject |PLAYERNAME|.",
+})
+keywordHandler:addGreetKeyword({ "hello king" }, {
+	npcHandler = npcHandler,
+	text = "I greet thee, my loyal subject |PLAYERNAME|.",
+})
+keywordHandler:addGreetKeyword({ "hail the king" }, {
+	npcHandler = npcHandler,
+	text = "I greet thee, my loyal subject |PLAYERNAME|.",
+})
 
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "adventurer" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "It's a time for heroes, that's for sure!" })
+keywordHandler:addKeyword({ "bloodblade" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Harkath Bloodblade is the general of our glorious army." })
+keywordHandler:addKeyword({ "city" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Our beloved city has some fine shops, guildhouses, and a modern system of sewers." })
+keywordHandler:addKeyword({ "collector" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "He has been lazy lately. I bet you have not payed any taxes at all." })
+keywordHandler:addKeyword({ "craftsmen" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Ask around about them." })
+keywordHandler:addKeyword({ "elane" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The paladins are great protectors for Thais." })
+keywordHandler:addKeyword({ "enem" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Our enemies are numerous. The evil minotaurs, Ferumbras, and the renegade city of Carlin to the north are just some of them." })
+keywordHandler:addKeyword({ "gregor" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The brave knights are necessary for human survival in Thais." })
+keywordHandler:addKeyword({ "hero" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "It's a time for heroes, that's for sure!" })
+keywordHandler:addKeyword({ "land" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Soon the whole land will be ruled by me once again!" })
+keywordHandler:addKeyword({ "marvik" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "We need the druidic healing powers to fight evil." })
+keywordHandler:addKeyword({ "mission" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I will call for heroes as soon as the need arises again and then reward them appropriately." })
+keywordHandler:addKeyword({ "money" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "To pay your taxes, visit the royal tax collector." })
+keywordHandler:addKeyword({ "muriel" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The magic of the sorcerers is a powerful tool to smite our enemies." })
+keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The latest news are usually brought to our magnificent town by brave adventurers. They spread tales of their journeys at Frodo's tavern." })
+keywordHandler:addKeyword({ "north" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "They dare to reject my reign over the whole continent!" })
+keywordHandler:addKeyword({ "tax" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "To pay your taxes, visit the royal tax collector." })
 npcHandler:setMessage(MESSAGE_WALKAWAY, "How rude!")
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

@@ -72,6 +72,8 @@ keywordHandler:addKeyword({ "banor" }, StdModule.say, { npcHandler = npcHandler,
 keywordHandler:addKeyword({ "privilege" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Venore's privileges are hard earned." })
 keywordHandler:addKeyword({ "gambling" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I trust only in skill, not luck." })
 
+npcHandler:setMessage(MESSAGE_FAREWELL, "You are dismissed.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "HEY! I did not dismiss you!")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table

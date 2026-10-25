@@ -173,6 +173,14 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
+
+npcConfig.voices = {
+	interval = 15000,
+	chance = 50,
+	{ text = "Annoying nightmarish creatures!" },
+	{ text = "Our siblings are tainted. Bewail them!" },
+	{ text = "This is the homestead of every pleasant dream." },
+}
 npcHandler:setMessage(MESSAGE_GREET, "Nature's blessings! Welcome to the land of dreams.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "May your path always be even.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "May your path always be even.")

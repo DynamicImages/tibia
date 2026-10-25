@@ -63,6 +63,8 @@ keywordHandler:addKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, 
 keywordHandler:addKeyword({ "ammo" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Do you need arrows for a bow or bolts for a crossbow?" })
 keywordHandler:addKeyword({ "ammunition" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Do you need arrows for a bow or bolts for a crossbow?" })
 
+npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {
@@ -86,4 +88,15 @@ end
 -- On check npc shop message (look item)
 npcType.onCheckItem = function(npc, player, clientId, subType) end
 
+
+npcConfig.voices = {
+	interval = 15000,
+	chance = 50,
+	{ text = "Everything a paladin needs! Come visit my shop!" },
+}
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am selling bows, crossbows, and ammunition. Do you need anything?" })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am selling bows, crossbows, and ammunition. Do you need anything?" })
+keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am selling bows, crossbows, and ammunition. Do you need anything?" })
 npcType:register(npcConfig)

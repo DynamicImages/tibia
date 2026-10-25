@@ -83,6 +83,22 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
+-- Dialogue ported from the classic layer / leak sarina.npc (Wave 5 Pack B).
+-- The football trade stays in creatureSayCallback below; these are the
+-- lore/shop-pointer lines the serving file never answered.
+local equipmentText = "I sell shovels, picks, scythes, fishing rods, worms, bags, ropes, backpacks, plates, cups, scrolls, documents, parchments, footballs, and watches. I also sell means of illumination."
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling equipment of all kinds. Do you need anything?" })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am Sarina. I am selling everything the adventurer needs." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It is exactly |TIME|. Maybe you want to buy a watch?" })
+keywordHandler:addKeyword({ "food" }, StdModule.say, { npcHandler = npcHandler, text = "Sorry, I don't sell food." })
+keywordHandler:addKeyword({ "ghostlands" }, StdModule.say, { npcHandler = npcHandler, text = "Since the druids sealed that placed with their magic, rarely anyone was there. Perhaps whatever haunted that place is long gone, who knows." })
+keywordHandler:addKeyword({ "equipment" }, StdModule.say, { npcHandler = npcHandler, text = equipmentText })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = equipmentText })
+keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = equipmentText })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = equipmentText })
+keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = equipmentText })
+keywordHandler:addKeyword({ "illumination" }, StdModule.say, { npcHandler = npcHandler, text = "I sell torches, candlesticks, candelabra, and oil." })
+
 npcHandler:setMessage(MESSAGE_GREET, "Oh, please come in, |PLAYERNAME|. What can I do for you? If you need adventure equipment, ask me for a {trade}.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, |PLAYERNAME|.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye, |PLAYERNAME|.")

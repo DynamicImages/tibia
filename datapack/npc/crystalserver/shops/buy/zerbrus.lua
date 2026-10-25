@@ -207,6 +207,10 @@ end, function(player)
 end)
 keywordHandler:addKeyword({ "heal" }, StdModule.say, { npcHandler = npcHandler, text = "You aren't looking really bad. Eat some food to regain strength." })
 
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "Ask the shopowners for their wares." })
+keywordHandler:addKeyword({ "weapon" }, StdModule.say, { npcHandler = npcHandler, text = "My weapon is property of the royal army. Find your own one." })
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Hm.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 

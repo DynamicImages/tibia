@@ -56,6 +56,10 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
+local poison = Condition(CONDITION_POISON)
+poison:setParameter(CONDITION_PARAM_DELAYED, 1)
+poison:addDamage(2, 3000, -10)
+
 local function greetCallback(npc, creature)
 	local playerId = creature:getId()
 	local player = Player(creature)
@@ -79,6 +83,30 @@ local function creatureSayCallback(npc, creature, type, message)
 
 	if not npcHandler:checkInteraction(npc, creature) then
 		return false
+	end
+
+	-- The rebellion errand (ported from the legacy script): Gamel recruits runners for Lugri.
+	if MsgContains(message, "rebellion") then
+		npcHandler:say("Uhm... who sent you?", npc, creature)
+		npcHandler:setTopic(playerId, 3)
+	elseif npcHandler:getTopic(playerId) == 3 and MsgContains(message, "berfasmur") then
+		npcHandler:say("So, you are a new recruit in the ranks of the rebellion! To proof your worthyness, go and get us a magic crystal.", npc, creature)
+		npcHandler:setTopic(playerId, 0)
+	elseif MsgContains(message, "magic") and MsgContains(message, "crystal") then
+		npcHandler:say("Did you bring me a magic crystal?", npc, creature)
+		npcHandler:setTopic(playerId, 4)
+	elseif npcHandler:getTopic(playerId) == 4 and MsgContains(message, "yes") then
+		if player:getItemCount(2177) >= 1 then
+			npcHandler:say("Brilliant! Bring it to the priest Lugri so that he can cast a deathcurse on the king. The password is 'death to noodles'.", npc, creature)
+		else
+			npcHandler:say("Idiot! You don't have the crystal!", npc, creature)
+			npc:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
+			player:getPosition():sendMagicEffect(CONST_ME_YELLOW_RINGS)
+			player:addCondition(poison)
+		end
+	elseif MsgContains(message, "berfasmur") then
+		npcHandler:say("Never heard that name!", npc, creature)
+		npcHandler:setTopic(playerId, 0)
 	end
 
 	if MsgContains(message, "letter") then

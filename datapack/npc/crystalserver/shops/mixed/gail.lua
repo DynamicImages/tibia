@@ -55,6 +55,22 @@ local function greetCallback(npc, creature)
 	local playerId = player:getId()
 
 	if player:getStorageValue(Storage.Kilmaresh.First.Access) < 1 then
+
+npcConfig.voices = {
+	interval = 15000,
+	chance = 50,
+	{ text = "I have gems and beautiful jewellery for you!" },
+}
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "apes" }, StdModule.say, { npcHandler = npcHandler, text = "Those animals are one of the worst things we have to face here." })
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you various gems, pearls or some wonderful jewels." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you various gems, pearls or some wonderful jewels." })
+keywordHandler:addKeyword({ "dwarfs" }, StdModule.say, { npcHandler = npcHandler, text = "Dwarven craftsmen are some of the best in their fields. Sadly they charge quite a lot for their work and it's hard to make some profit with dwarven wares." })
+keywordHandler:addKeyword({ "dworcs" }, StdModule.say, { npcHandler = npcHandler, text = "Luckily, this horrible ugly things stay in their own territory but who knows for how long? We should never show them any sign of weakness." })
+keywordHandler:addKeyword({ "elfs" }, StdModule.say, { npcHandler = npcHandler, text = "Elves are bad customers. We did not manage to break into their market yet." })
+keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you various gems, pearls or some wonderful jewels." })
+keywordHandler:addKeyword({ "jewel" }, StdModule.say, { npcHandler = npcHandler, text = "Currently you can purchase wedding rings, golden amulets, and ruby necklaces." })
 		npcHandler:setMessage(MESSAGE_GREET, "How could I help you?") -- It needs to be revised, it's not the same as the global
 		npcHandler:setTopic(playerId, 1)
 	elseif (player:getStorageValue(Storage.Kilmaresh.First.JamesfrancisTask) >= 0 and player:getStorageValue(Storage.Kilmaresh.First.JamesfrancisTask) <= 50) and player:getStorageValue(Storage.Kilmaresh.First.Mission) < 3 then
@@ -125,6 +141,7 @@ keywordHandler:addKeyword({ "pearl" }, StdModule.say, { npcHandler = npcHandler,
 keywordHandler:addKeyword({ "jewl" }, StdModule.say, { npcHandler = npcHandler, text = "Currently you can purchase wedding rings, golden amulets, and ruby necklaces." })
 keywordHandler:addKeyword({ "talon" }, StdModule.say, { npcHandler = npcHandler, text = "I don't trade or work with these magic gems. It's better you ask a mage about this." })
 
+npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {

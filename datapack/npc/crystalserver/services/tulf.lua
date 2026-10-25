@@ -60,7 +60,11 @@ keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, 
 keywordHandler:addKeyword({ "shop" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am the captain of the emperor's personal bodyguards." })
 keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "It's |TIME| right now." })
 keywordHandler:addKeyword({ "trouble" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The mines are raided again and again by the bandits of the Horned Fox." })
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Yeah, bye.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "dwarfs" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "If you go to a dwarfs' city, do as the dwarfs do." })
 npcType:register(npcConfig)

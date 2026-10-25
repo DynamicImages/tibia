@@ -97,6 +97,12 @@ keywordHandler:addKeyword({ "fibula" }, StdModule.say, { npcHandler = npcHandler
 keywordHandler:addKeyword({ "dungeon" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, my god. In the dungeon of Fibula are a lot of monsters. That's why we have sealed it with a solid door." })
 keywordHandler:addKeyword({ "monsters" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, my god. In the dungeon of Fibula are a lot of monsters. That's why we have sealed it with a solid door." })
 
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "dermot" }, StdModule.say, { npcHandler = npcHandler, text = "I am the magistrate of this isle." })
+keywordHandler:addKeyword({ "door" }, StdModule.say, { npcHandler = npcHandler, text = "The entrance is near here." })
+keywordHandler:addKeyword({ "dungeon sewer monster" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, my god. In the dungeon of Fibula are a lot of monsters. That's why we have sealed it with a solid door." })
+keywordHandler:addKeyword({ "monster" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, my god. In the dungeon of Fibula are a lot of monsters. That's why we have sealed it with a solid door." })
 npcHandler:setMessage(MESSAGE_GREET, "Hello, traveller |PLAYERNAME|. How can I help you?")
 npcHandler:setMessage(MESSAGE_FAREWELL, "See you again.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "See you again.")

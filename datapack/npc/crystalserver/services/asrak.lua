@@ -144,9 +144,40 @@ nodeLevels:addChildKeyword({ "20" }, StdModule.say, { npcHandler = npcHandler, o
 nodeLevels:addChildKeyword({ "25" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 25 I have {Conjure Explosive Arrow} for 1000 gold and {Find Fiend} for 1000 gold." })
 nodeLevels:addChildKeyword({ "35" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 35 I have {Divine Healing} for 3000 gold." })
 
+
+npcConfig.voices = {
+	interval = 15000,
+	chance = 50,
+	{ text = "Mooh! Tah!" },
+}
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am not a merchant, but a warrior." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am not a merchant, but a warrior." })
+keywordHandler:addKeyword({ "gladiator" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Those wannabe fighters are weak and most of them are unable to comprehend a higher concept like the Mooh'Tah." })
+keywordHandler:addKeyword({ "god" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "By them we were imbued with the rage that almost costed our existence. By them we were used as pawns in wars that were not ours." })
+keywordHandler:addKeyword({ "guidance" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Like all true minotaurean blademasters I am a warrior-philosopher of the Mooh'Tah." })
+keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am not a merchant, but a warrior." })
+keywordHandler:addKeyword({ "healing spells" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "In this category I have '{Cure Poison}', '{Divine Healing}', '{Intense Healing}' and '{Light Healing}'." })
+keywordHandler:addKeyword({ "monster" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Inferior creatures of rage, driven by their primitive urges. Only worthy to be noticed to test one's skills." })
+keywordHandler:addKeyword({ "mooh'tah master" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Mooh'Tah masters are the epitome of the minotaurean warrior-philosophers. Full in control, free of rage, focused in perfect harmony with their actions." })
+keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Focus on your own life, not on that of others." })
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Focus on your own life, not on that of others." })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I offer you the teachings of knighthood and the way of the paladin." })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am not a merchant, but a warrior." })
+keywordHandler:addKeyword({ "shop" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am the overseer of the pits and the trainer of the gladiators." })
+keywordHandler:addKeyword({ "support spells" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "In this category I have '{Conjure Arrow}', '{Conjure Bolt}', '{Conjure Explosive Arrow}', '{Conjure Piercing Bolt}', '{Conjure Poisoned Arrow}', '{Conjure Sniper Arrow}', '{Destroy Field}', '{Find Person}', '{Great Light}' and '{Light}'." })
+keywordHandler:addKeyword({ "thank" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I hope you learned something." })
+keywordHandler:addKeyword({ "thank you" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I hope you learned something." })
+keywordHandler:addKeyword({ "thanks" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I hope you learned something." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "It is |TIME|." })
+keywordHandler:addKeyword({ "trainer" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Those wannabe fighters are weak and most of them are unable to comprehend a higher concept like the Mooh'Tah." })
+keywordHandler:addKeyword({ "training" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I offer you the teachings of knighthood and the way of the paladin." })
+keywordHandler:addKeyword({ "warrior-philosopher" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Mooh'Tah masters are the epitome of the minotaurean warrior-philosophers. Full in control, free of rage, focused in perfect harmony with their actions." })
 npcHandler:setMessage(MESSAGE_GREET, "I welcome you, |PLAYERNAME|! If you need paladin or knight spells, you've come to the right place.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "May your path be as straight as an arrow.")
 
+npcHandler:setMessage(MESSAGE_WALKAWAY, "May your path be as straight as an arrow.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table

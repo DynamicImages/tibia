@@ -27,6 +27,9 @@ npcConfig.voices = {
 	interval = 15000,
 	chance = 50,
 	{ text = "Don't forget to deposit your money here in the Global Bank before you head out for adventure.", yell = false },
+	-- Second authentic voice from the fandom sound list (the serving line
+	-- above is kept first).
+	{ text = "Entrust us with your money and we will keep it safe in the bank.", yell = false },
 }
 
 local keywordHandler = KeywordHandler:new()
@@ -85,14 +88,22 @@ keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler,
 keywordHandler:addKeyword({ "kazordoon" }, StdModule.say, { npcHandler = npcHandler, text = "Dwarves are disciplined people, which I appreciate." })
 keywordHandler:addKeyword({ "dwarf" }, StdModule.say, { npcHandler = npcHandler, text = "Dwarves are disciplined people, which I appreciate." })
 keywordHandler:addKeyword({ "dwarves" }, StdModule.say, { npcHandler = npcHandler, text = "Dwarves are disciplined people, which I appreciate." })
+-- Leak additions (ferks.npc): "dwarfs" is the leak's alias for the same
+-- line; the Ab'Dendriel/elf lines were entirely missing from serving.
+keywordHandler:addKeyword({ "dwarfs" }, StdModule.say, { npcHandler = npcHandler, text = "Dwarves are disciplined people, which I appreciate." })
+keywordHandler:addKeyword({ "ab'dendriel" }, StdModule.say, { npcHandler = npcHandler, text = "Those elves are erratic and unreliable. They need to be taught some manners." })
+keywordHandler:addKeyword({ "elves" }, StdModule.say, { npcHandler = npcHandler, text = "Those elves are erratic and unreliable. They need to be taught some manners." })
+keywordHandler:addKeyword({ "elfs" }, StdModule.say, { npcHandler = npcHandler, text = "Those elves are erratic and unreliable. They need to be taught some manners." })
 keywordHandler:addKeyword({ "darama" }, StdModule.say, { npcHandler = npcHandler, text = "This wilderness and the dry desert need to be colonised by civilised people like us. We bring the light of order and prosperity to this continent." })
 keywordHandler:addKeyword({ "darashia" }, StdModule.say, { npcHandler = npcHandler, text = "This town has little that we are interested in." })
 keywordHandler:addKeyword({ "ankrahmun" }, StdModule.say, { npcHandler = npcHandler, text = "I have to admit that I somehow admire the strong guidance of this pharao. Most fail to acknowledge that his subjects are in need of such a strict leadership." })
 keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, text = "A servant of chaos. I wonder why all the Thaian military power can't stop him for good." })
 keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "A fictitious weapon is of no use at all." })
 keywordHandler:addKeyword({ "ape" }, StdModule.say, { npcHandler = npcHandler, text = "They mindlessly attack our settlement to steal tools and everything else they get into their hairy hands." })
+keywordHandler:addKeyword({ "apes" }, StdModule.say, { npcHandler = npcHandler, text = "They mindlessly attack our settlement to steal tools and everything else they get into their hairy hands." })
 keywordHandler:addKeyword({ "lizard" }, StdModule.say, { npcHandler = npcHandler, text = "They live so far away in the jungle that we know only little of them. Perhaps this primitive race can be used in some way." })
 keywordHandler:addKeyword({ "dworc" }, StdModule.say, { npcHandler = npcHandler, text = "Evil little bastards they are." })
+keywordHandler:addKeyword({ "dworcs" }, StdModule.say, { npcHandler = npcHandler, text = "Evil little bastards they are." })
 keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It is exactly |TIME| right now." })
 
 npcHandler:setMessage(MESSAGE_GREET, "Yes? What may I do for you, |PLAYERNAME|? Bank business, perhaps?")

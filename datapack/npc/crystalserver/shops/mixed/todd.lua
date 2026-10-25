@@ -80,6 +80,10 @@ keywordHandler:addKeyword({ "eclesius" }, StdModule.say, { npcHandler = npcHandl
 keywordHandler:addKeyword({ "karl" }, StdModule.say, { npcHandler = npcHandler, text = "Uhm, never heard about him... and you can't prove otherwise." })
 keywordHandler:addKeyword({ "william" }, StdModule.say, { npcHandler = npcHandler, text = "Thats a common name, perhaps I met a William, not sure about that." })
 
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "how are you" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, this headache, one of the beers frodo served me must have been foul." })
+keywordHandler:addKeyword({ "smuggler" }, StdModule.say, { npcHandler = npcHandler, text = "I am a honest person and don't like to be insulted!" })
 npcHandler:setMessage(MESSAGE_GREET, "Uhm oh hello |PLAYERNAME|... not so loud please... my {head}... What ... do you {want}?")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Yes, goodbye |PLAYERNAME|, just leave me alone.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Silence at last.")

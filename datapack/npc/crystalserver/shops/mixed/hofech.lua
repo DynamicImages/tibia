@@ -190,7 +190,15 @@ keywordHandler:addKeyword({ "special" }, StdModule.say, { npcHandler = npcHandle
 keywordHandler:addKeyword({ "carpet" }, StdModule.say, { npcHandler = npcHandler, text = "No no, I don't sell any carpets." })
 keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It's |TIME| my friend." })
 
+npcHandler:setMessage(MESSAGE_GREET, "Welcome |PLAYERNAME|! Have a look at my wares, my friend.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Daraman's blessings.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Daraman's blessings.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "I sell statues, tables, chairs, flowers, pillows, pottery, instruments, decoration, tapestries and containers." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "I sell statues, tables, chairs, flowers, pillows, pottery, instruments, decoration, tapestries and containers." })
+keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = "I sell statues, tables, chairs, flowers, pillows, pottery, instruments, decoration, tapestries and containers." })
 npcType:register(npcConfig)

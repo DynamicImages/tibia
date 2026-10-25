@@ -69,6 +69,9 @@ keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, 
 keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you meat, ham, and salmon." })
 keywordHandler:addKeyword({ "food" }, StdModule.say, { npcHandler = npcHandler, text = "Are you looking for food? I have meat, ham, and salmon." })
 
+npcHandler:setMessage(MESSAGE_GREET, "Greetings |PLAYERNAME|, seeker of delicacies.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "May Daraman's wisdom enlighten your soul.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "May Daraman's wisdom enlighten your soul.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {
@@ -88,4 +91,10 @@ end
 -- On check npc shop message (look item)
 npcType.onCheckItem = function(npc, player, clientId, subType) end
 
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you meat, ham, and salmon." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you meat, ham, and salmon." })
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "People say there is a dark cloud gathering in the west." })
+keywordHandler:addKeyword({ "rumour" }, StdModule.say, { npcHandler = npcHandler, text = "People say there is a dark cloud gathering in the west." })
 npcType:register(npcConfig)

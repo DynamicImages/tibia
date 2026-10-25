@@ -85,7 +85,22 @@ keywordHandler:addKeyword({ "fa'hradin lamp" }, StdModule.say, { npcHandler = np
 keywordHandler:addKeyword({ "fa'hradin" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Uncle Fad is a weird guy. He is incredibly intelligent, but he is also totally inept in worldly matters. Sometimes I feel he is not quite at home in this world." })
 keywordHandler:addKeyword({ "book" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The books around here are not exactly what I would call a riveting read. Most of them are technical documents written by uncle Fad at some point or other. Now and then he turns up and brings new files. Not that anybody would ever re" })
 
+npcHandler:setMessage(MESSAGE_GREET, "Wow! A human? Here? Hey? Where do you come from, |PLAYERNAME|? Oh, I'm so excited!")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Please don't go!")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "ab'dendriel" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I have read all about the northern cities. It is almost as if I had been there myself." })
+keywordHandler:addKeyword({ "akh" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Hm. No - doesn't ring a bell." })
+keywordHandler:addKeyword({ "carlin" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I have read all about the northern cities. It is almost as if I had been there myself." })
+keywordHandler:addKeyword({ "dad" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Gabel is my father. He runs this place. Of course, he is not my real daddy. But he adopted me, you know. Or rather, all the Marid adopted me." })
+keywordHandler:addKeyword({ "dark fortress" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "One night I went there. I wanted to see it for myself. Don't tell daddy, though. He would freak out if he heard I was there." })
+keywordHandler:addKeyword({ "father" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Gabel is my father. He runs this place. Of course, he is not my real daddy. But he adopted me, you know. Or rather, all the Marid adopted me." })
+keywordHandler:addKeyword({ "gabel" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Gabel is my father. He runs this place. Of course, he is not my real daddy. But he adopted me, you know. Or rather, all the Marid adopted me." })
+keywordHandler:addKeyword({ "kazordoon" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I have read all about the northern cities. It is almost as if I had been there myself." })
+keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I have read all about the northern cities. It is almost as if I had been there myself." })
+keywordHandler:addKeyword({ "uthun" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Hm. No - doesn't ring a bell." })
+keywordHandler:addKeyword({ "venore" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I have read all about the northern cities. It is almost as if I had been there myself." })
 npcType:register(npcConfig)

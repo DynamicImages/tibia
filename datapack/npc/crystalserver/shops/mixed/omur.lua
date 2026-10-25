@@ -70,6 +70,9 @@ keywordHandler:addKeyword({ "food" }, StdModule.say, { npcHandler = npcHandler, 
 keywordHandler:addKeyword({ "fruit" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I have oranges, bananas, grapes, and melons. What do you want?" })
 keywordHandler:addKeyword({ "vegetable" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I have carrots, pumpkins and tomatoes. What do you want?" })
 
+npcHandler:setMessage(MESSAGE_GREET, "Welcome at the humble booth of Omur, |PLAYERNAME|.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "May your soul flourish like dunegrass after a rainfall.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "May your soul flourish like dunegrass after a rainfall.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {
@@ -93,4 +96,10 @@ end
 -- On check npc shop message (look item)
 npcType.onCheckItem = function(npc, player, clientId, subType) end
 
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I can offer you fruits and vegetables." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I can offer you fruits and vegetables." })
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Sometimes the desertwind carries the crys and mourning of the tortured souls from Drefia far into the desert." })
+keywordHandler:addKeyword({ "rumour" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Sometimes the desertwind carries the crys and mourning of the tortured souls from Drefia far into the desert." })
 npcType:register(npcConfig)

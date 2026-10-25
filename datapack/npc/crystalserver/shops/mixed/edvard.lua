@@ -58,6 +58,13 @@ end
 
 keywordHandler:addKeyword({ "furniture" }, StdModule.say, { npcHandler = npcHandler, text = "Well, as you can see, I sell furniture. Ask me for a {trade} if you're interested to see my wares." })
 
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "I sell statues, tables, chairs, flowers, pillows, pottery, instruments, decoration, tapestries and containers." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "I sell statues, tables, chairs, flowers, pillows, pottery, instruments, decoration, tapestries and containers." })
+keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = "I sell statues, tables, chairs, flowers, pillows, pottery, instruments, decoration, tapestries and containers." })
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "You mean my specials, don't you?" })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I sell statues, tables, chairs, flowers, pillows, pottery, instruments, decoration, tapestries and containers." })
 npcHandler:setMessage(MESSAGE_GREET, "Welcome to Edron Furniture Store, |PLAYERNAME|.")
 npcHandler:setMessage(MESSAGE_SENDTRADE, "Have a look. Most furniture comes in handy kits. Just use them in your house to assemble the furniture. Do you want to see only a certain {type} of furniture?")
 -- Classic dialogue ported from Edvard.lua (dialect-shadow sweep):
@@ -84,6 +91,8 @@ keywordHandler:addKeyword({ "equipment" }, StdModule.say, { npcHandler = npcHand
 keywordHandler:addKeyword({ "special" }, StdModule.say, { npcHandler = npcHandler, text = "My offers are permanently extraordinary cheap." })
 keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It is |TIME|. Do you need a clock for your house?" })
 
+npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {

@@ -60,6 +60,7 @@ npcType.onCloseChannel = function(npc, creature)
 end
 
 -- Basic keywords
+
 keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Lee'Delle." })
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I'm a merchant. If you like to see my offers, just ask me for a {trade}." })
 keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It's about |TIME|." })
@@ -156,6 +157,15 @@ end, function(player)
 end)
 keywordHandler:addKeyword({ "honey", "flower" }, StdModule.say, { npcHandler = npcHandler, text = "Honey flowers are my favourites <sighs>." })
 
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "What do you need? I sell weapons, armor, helmets, shields, and equipment." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "What do you need? I sell weapons, armor, helmets, shields, and equipment." })
+keywordHandler:addKeyword({ "helmet" }, StdModule.say, { npcHandler = npcHandler, text = "I sell leather helmets, studded helmets, and chain helmets. Just tell me what you want to buy." })
+keywordHandler:addKeyword({ "shield" }, StdModule.say, { npcHandler = npcHandler, text = "I sell wooden shields and studded shields. Just tell me what you want to buy." })
+keywordHandler:addKeyword({ "stuff" }, StdModule.say, { npcHandler = npcHandler, text = "I sell equipment of all kinds. Just ask me about the type of wares you are interested in." })
+keywordHandler:addKeyword({ "wares" }, StdModule.say, { npcHandler = npcHandler, text = "I sell weapons, shields, armor, helmets, and equipment. For what do you want to ask?" })
+keywordHandler:addKeyword({ "mission" }, StdModule.say, { npcHandler = npcHandler, text = "I really love flowers. Sadly my favourites, honey flowers are very rare on this isle. If you can find me one, I'll give you a little reward." })
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Bye, bye.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Bye, bye, |PLAYERNAME|.")
 npcHandler:setMessage(MESSAGE_SENDTRADE, "Sure, take a look, honey.")
@@ -209,6 +219,7 @@ npcConfig.shop = {
 	{ itemName = "waterball", clientId = 893, buy = 200 },
 	{ itemName = "wooden shield", clientId = 3412, buy = 13, sell = 3 },
 	{ itemName = "worm", clientId = 3492, buy = 1 },
+	{ itemName = "Studded Club", clientId = 3336, buy = 2 },
 }
 -- On buy npc shop message
 npcType.onBuyItem = function(npc, player, itemId, subType, amount, ignore, inBackpacks, totalCost)

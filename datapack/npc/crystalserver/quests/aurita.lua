@@ -111,6 +111,14 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
+
+npcConfig.voices = {
+	interval = 15000,
+	chance = 50,
+	{ text = "Sometimes it would be nice to have legs." },
+	{ text = "Oh, Taegen ... *sigh*" },
+	{ text = "I'd like to take a walk on the beach." },
+}
 npcHandler:setMessage(MESSAGE_GREET, "Greetings, traveller!")
 npcHandler:setMessage(MESSAGE_FAREWELL, "May your path always be even.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "May your path always be even.")

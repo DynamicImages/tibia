@@ -141,6 +141,13 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "I'm selling life and mana fluids, runes, wands, rods and spellbooks." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "I'm selling life and mana fluids, runes, wands, rods and spellbooks." })
+keywordHandler:addKeyword({ "flask" }, StdModule.say, { npcHandler = npcHandler, text = "I sell blank runes and spell runes." })
+keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = "I'm selling life and mana fluids, runes, wands, rods and spellbooks." })
+keywordHandler:addKeyword({ "vial" }, StdModule.say, { npcHandler = npcHandler, text = "I sell blank runes and spell runes." })
 npcHandler:setMessage(MESSAGE_GREET, "Welcome to the magic store, |PLAYERNAME|! Ask me for a trade if you need something.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye. Come back soon.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye. Come back soon.")

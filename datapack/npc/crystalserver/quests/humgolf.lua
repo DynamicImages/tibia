@@ -144,8 +144,25 @@ keywordHandler:addKeyword({ "god" }, StdModule.say, { npcHandler = npcHandler, t
 keywordHandler:addKeyword({ "007" }, StdModule.say, { npcHandler = npcHandler, text = "I am not allowed to sell worms to people without a formular 007 licence to drill or a 0815 artist licence." })
 keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, text = "Who needs news if the old things are still good enough?" })
 
+
+npcConfig.voices = {
+	interval = 15000,
+	chance = 50,
+	{ text = "Come, come my little babies... food for you!" },
+}
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "buy rotworm" }, StdModule.say, { npcHandler = npcHandler, text = "Do you want to buy a rotworm?" })
+keywordHandler:addKeyword({ "humans" }, StdModule.say, { npcHandler = npcHandler, text = "They are not cute and not intelligent." })
+keywordHandler:addKeyword({ "minotaurs" }, StdModule.say, { npcHandler = npcHandler, text = "They are stupid and ugly." })
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "Who needs news if the old things are still good enough?" })
+keywordHandler:addKeyword({ "orcs" }, StdModule.say, { npcHandler = npcHandler, text = "They are even more stupid and ugly than minotaurs." })
+keywordHandler:addKeyword({ "sell fish" }, StdModule.say, { npcHandler = npcHandler, text = "Go away with that waterthing!" })
+keywordHandler:addKeyword({ "stone golem" }, StdModule.say, { npcHandler = npcHandler, text = "Too hard to be gnawed away by even the finest worm." })
+keywordHandler:addKeyword({ "what do" }, StdModule.say, { npcHandler = npcHandler, text = "What by the worm are you talking about?" })
 npcHandler:setMessage(MESSAGE_GREET, "|PLAYERNAME|, good day .. or night, whatever.")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Bye.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {

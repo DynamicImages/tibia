@@ -97,4 +97,18 @@ end
 -- On check npc shop message (look item)
 npcType.onCheckItem = function(npc, player, clientId, subType) end
 
+
+npcConfig.voices = {
+	interval = 15000,
+	chance = 50,
+	{ text = "Enjoy a good drink in the Hard Rock Tavern!" },
+	{ text = "Enjoy a good drink in the Hard Rock Tavern!." },
+}
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "I sell food and drinks for the hungry and thirsty." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "I sell food and drinks for the hungry and thirsty." })
+keywordHandler:addKeyword({ "rumors" }, StdModule.say, { npcHandler = npcHandler, text = "I bet you want to hear about those swampelves from Shadowthorn." })
+keywordHandler:addKeyword({ "tavern" }, StdModule.say, { npcHandler = npcHandler, text = "I am responsible for the Hard Rock Pits Tavern." })
+keywordHandler:addKeyword({ "tibianus" }, StdModule.say, { npcHandler = npcHandler, text = "Down here everyone is king as far as where his weapons reach." })
 npcType:register(npcConfig)

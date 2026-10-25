@@ -60,6 +60,13 @@ end
 -- with a voice line but no shop and no keywords, so his wares were
 -- unbuyable. Item ids are this datapack's (vase 2876, amphora 2893 --
 -- the same ids/prices the crystal furniture shops use).
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "death" }, StdModule.say, { npcHandler = npcHandler, text = "What else does it mean than the loss of your weak physical shell? And isn't the true power in the universe rather mental than physical?" })
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "I am offering vases and amphoras, the perfect vessel for dusty remains of whatever sort." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "I am offering vases and amphoras, the perfect vessel for dusty remains of whatever sort." })
+keywordHandler:addKeyword({ "thank you" }, StdModule.say, { npcHandler = npcHandler, text = "'Thank you' ... Words I rarely here these days. Tell me when I might be of service again, |PLAYERNAME|." })
+keywordHandler:addKeyword({ "thanks" }, StdModule.say, { npcHandler = npcHandler, text = "'Thank you' ... Words I rarely here these days. Tell me when I might be of service again, |PLAYERNAME|." })
 npcHandler:setMessage(MESSAGE_GREET, "Welcome, |PLAYERNAME|, wanderer between the worlds.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "See you again, |PLAYERNAME| ... sooner or later, more or less alive.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "See you again ... sooner or later, more or less alive.")

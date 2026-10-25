@@ -68,7 +68,11 @@ keywordHandler:addKeyword({ "privilege" }, StdModule.say, { npcHandler = npcHand
 keywordHandler:addKeyword({ "gambling" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I don't care much about it, though others profit greatly." })
 keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "It's |TIME| right now." })
 
+npcHandler:setMessage(MESSAGE_GREET, "Salutation, |PLAYERNAME|!")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Even bad news can be good news, if you play your cards well." })
 npcType:register(npcConfig)

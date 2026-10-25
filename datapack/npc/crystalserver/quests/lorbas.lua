@@ -28,6 +28,16 @@ local npcHandler = NpcHandler:new(keywordHandler)
 
 npcType.onThink = function(npc, interval)
 	npcHandler:onThink(npc, interval)
+	-- Ported from the legacy script: every other think, banish strong monsters lurking nearby.
+	if math.random(1, 2) == 1 then
+		local spectators = Game.getSpectators(npc:getPosition(), false, false, 5, 5, 5, 5)
+		for _, spectator in ipairs(spectators) do
+			if spectator:isMonster() and spectator:getMaxHealth() >= 401 then
+				spectator:remove()
+				npc:say("Get lost your beast!", TALKTYPE_MONSTER_SAY)
+			end
+		end
+	end
 end
 
 npcType.onAppear = function(npc, creature)
@@ -137,9 +147,16 @@ keywordHandler:addKeyword({ "ankrahmun" }, StdModule.say, { npcHandler = npcHand
 keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "He will discover where his path will lead him to. But no matter how ruthless he is, even he stays away from the ruins of the cathedral." })
 keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "It is rumoured to be hidden somewhere beneath Edron." })
 
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "day doom" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "On the day of doom, our dream of building the greatest and most opulent cathedral was shattered." })
+keywordHandler:addKeyword({ "dwarfs" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The dwarves are far from being humble. At least this ancient folk knows that there is nothing to gain in the cathedral's ruins and their treasure hunters stay away from there." })
+keywordHandler:addKeyword({ "elfs" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "They will have to learn on their own." })
+keywordHandler:addKeyword({ "gods" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am not worthy to speak about the gods." })
 npcHandler:setMessage(MESSAGE_GREET, "Be greeted, dear traveller.")
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Accept my sincere good wishes.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table

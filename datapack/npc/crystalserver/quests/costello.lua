@@ -64,6 +64,10 @@ local function creatureSayCallback(npc, creature, type, message)
 		if player:getStorageValue(Storage.Quest.U7_24.TheWhiteRavenMonastery.Diary) == 1 then
 			npcHandler:say("Do you want me to inspect a diary?", npc, creature)
 			npcHandler:setTopic(playerId, 2)
+		elseif player:getStorageValue(Storage.Quest.U7_24.TheWhiteRavenMonastery.Diary) == 2 then
+			-- Legacy post-completion line (diary QuestValue(219)>0): the serving
+			-- callback previously answered nothing once the diary was handed in.
+			npcHandler:say("Thank you again for handing me that diary.", npc, creature)
 		end
 	elseif MsgContains(message, "holy water") then
 		local cStorage = player:getStorageValue(Storage.Quest.U8_1.RestInHallowedGround.Questline)
@@ -76,6 +80,27 @@ local function creatureSayCallback(npc, creature, type, message)
 	elseif MsgContains(message, "amanda") and npcHandler:getTopic(playerId) == 0 then
 		if player:getStorageValue(Storage.Quest.U8_1.RestInHallowedGround.Questline) == 1 then
 			npcHandler:say("Ahh, Amanda from Edron sent you! I hope she's doing well. So why did she send you here?", npc, creature)
+		end
+	elseif MsgContains(message, "heal") then
+		-- Legacy heal$ variants, rewritten in fork idiom. Order is legacy order
+		-- (burning, poison, low HP, refusal). The QV220 "spawn of evil" refusal
+		-- is NOT ported: that flag is read nowhere else in legacy and has no
+		-- serving equivalent, so no gate is approximated. Effects follow the
+		-- serving priest pattern (Tibra/Kasmir: fire green, poison red, heal green).
+		if player:getCondition(CONDITION_FIRE) then
+			npcHandler:say("You are burning. I will help you.", npc, creature)
+			player:removeCondition(CONDITION_FIRE)
+			player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
+		elseif player:getCondition(CONDITION_POISON) then
+			npcHandler:say("You are poisoned. I will help you.", npc, creature)
+			player:removeCondition(CONDITION_POISON)
+			player:getPosition():sendMagicEffect(CONST_ME_MAGIC_RED)
+		elseif player:getHealth() < 40 then
+			npcHandler:say("You are looking really bad. Let me heal your wounds.", npc, creature)
+			player:addHealth(40 - player:getHealth())
+			player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
+		else
+			npcHandler:say("You aren't looking that bad. Sorry, I can't help you.", npc, creature)
 		end
 	elseif MsgContains(message, "yes") then
 		if npcHandler:getTopic(playerId) == 1 then

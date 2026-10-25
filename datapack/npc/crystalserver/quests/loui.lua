@@ -102,6 +102,13 @@ keywordHandler:addKeyword({ "tom" }, StdModule.say, { npcHandler = npcHandler, t
 keywordHandler:addKeyword({ "dallheim" }, StdModule.say, { npcHandler = npcHandler, text = "I tried to warn him about these monsters but he just laughed at me!! It's an outrage!" })
 keywordHandler:addAliasKeyword({ "zerbrus" })
 
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "gold" }, StdModule.say, { npcHandler = npcHandler, text = "I am pennyless and poor as it is fit for a humble monk like me." })
+keywordHandler:addKeyword({ "herb" }, StdModule.say, { npcHandler = npcHandler, text = "I was looking for some herbs as I foolishly entered this unholy hole." })
+keywordHandler:addKeyword({ "money" }, StdModule.say, { npcHandler = npcHandler, text = "I am pennyless and poor as it is fit for a humble monk like me." })
+keywordHandler:addKeyword({ "rook" }, StdModule.say, { npcHandler = npcHandler, text = "This is the place where everything starts." })
+keywordHandler:addKeyword({ "task" }, StdModule.say, { npcHandler = npcHandler, text = "I have no quests but to stay away from that hole and I'd recomend you to do the same." })
 npcHandler:setMessage(MESSAGE_WALKAWAY, "STAY AWAY FROM THAT HOLE!")
 npcHandler:setMessage(MESSAGE_FAREWELL, "May the gods protect you! And stay away from that hole!")
 npcHandler:setMessage(MESSAGE_GREET, "BEWARE! Beware of that {hole}!")

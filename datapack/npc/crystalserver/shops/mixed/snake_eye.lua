@@ -112,6 +112,9 @@ keywordHandler:addKeyword({ "buy" }, StdModule.say, { npcHandler = npcHandler, t
 keywordHandler:addKeyword({ "eat" }, StdModule.say, { npcHandler = npcHandler, text = "Ok, I have fish, meat, and bread. What do you want?" })
 keywordHandler:addKeyword({ "key" }, StdModule.say, { npcHandler = npcHandler, text = "Hmmm. A key. You should ask H.L. about it." })
 
+npcHandler:setMessage(MESSAGE_GREET, "Hi |PLAYERNAME|. Come in and have a drink.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Bye.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Bye")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {

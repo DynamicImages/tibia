@@ -50,6 +50,7 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Aww, I don't even deserve a farewell?")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {
@@ -82,4 +83,27 @@ end
 -- On check npc shop message (look item)
 npcType.onCheckItem = function(npc, player, clientId, subType) end
 
+
+npcConfig.voices = {
+	interval = 15000,
+	chance = 50,
+	{ text = "Ah, salut! Come 'ere and 'ave some of my delicious fruits!" },
+}
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "au revoir" }, StdModule.say, { npcHandler = npcHandler, text = "Bon appétit, and come back soon for your daily dose of vitamins!" })
+keywordHandler:addKeyword({ "buy" }, StdModule.say, { npcHandler = npcHandler, text = "What's your favorite flavour today? I offer all sorts of exotic fruits." })
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "What's your favorite flavour today? I offer all sorts of exotic fruits." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "What's your favorite flavour today? I offer all sorts of exotic fruits." })
+keywordHandler:addKeyword({ "fruits" }, StdModule.say, { npcHandler = npcHandler, text = "I offer you bananas, melons, pumpkins, white mushrooms, oranges, strawberries, and blueberries." })
+keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "What's your favorite flavour today? I offer all sorts of exotic fruits." })
+keywordHandler:addKeyword({ "help" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, for sure will my fruits 'elp you driving off all these nasty diseases and strengthen your immune system!" })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "Alors, guess what my job might be, standing 'ere in the middle of all these juicy exotic fruits?" })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "What's your favorite flavour today? I offer all sorts of exotic fruits." })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "What's your favorite flavour today? I offer all sorts of exotic fruits." })
+keywordHandler:addKeyword({ "shop" }, StdModule.say, { npcHandler = npcHandler, text = "Alors, guess what my job might be, standing 'ere in the middle of all these juicy exotic fruits?" })
+keywordHandler:addKeyword({ "thank" }, StdModule.say, { npcHandler = npcHandler, text = "You're welcome, enjoy." })
+keywordHandler:addKeyword({ "thank you" }, StdModule.say, { npcHandler = npcHandler, text = "You're welcome, enjoy." })
+keywordHandler:addKeyword({ "thanks" }, StdModule.say, { npcHandler = npcHandler, text = "You're welcome, enjoy." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Time is |TIME| now." })
 npcType:register(npcConfig)

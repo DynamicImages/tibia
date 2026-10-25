@@ -61,6 +61,21 @@ local function greetCallback(npc, creature)
 	local lowHealth = health < 65
 	local poisoned = player:getCondition(CONDITION_POISON)
 	if lowHealth or poisoned then
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "do" }, StdModule.say, { npcHandler = npcHandler, text = "First you should try to get some gold and buy better equipment." })
+keywordHandler:addKeyword({ "eat" }, StdModule.say, { npcHandler = npcHandler, text = "If you want to heal your wounds you should eat something. Willie sells excellent meals. But if you are very weak, come to me and ask me to heal you." })
+keywordHandler:addKeyword({ "equipment" }, StdModule.say, { npcHandler = npcHandler, text = "First you need some armor and perhaps a better weapon or a shield. A real adventurer needs a rope, a shovel, and a fishing pole, too." })
+keywordHandler:addKeyword({ "fight" }, StdModule.say, { npcHandler = npcHandler, text = "Take a weapon in your hand, activate your combat mode, and select a target. After a fight you should eat something to heal your wounds." })
+keywordHandler:addKeyword({ "gold" }, StdModule.say, { npcHandler = npcHandler, text = "You have to slay monsters and take their gold. Or sell food at Willie's farm." })
+keywordHandler:addKeyword({ "hint" }, StdModule.say, { npcHandler = npcHandler, text = "First you should try to get some gold and buy better equipment." })
+keywordHandler:addKeyword({ "life" }, StdModule.say, { npcHandler = npcHandler, text = "The gods decorated Tibia with various forms of life. Plants, the citizens, and even the monsters." })
+keywordHandler:addKeyword({ "plant" }, StdModule.say, { npcHandler = npcHandler, text = "Just walk around. You will see grass, trees, and bushes." })
+keywordHandler:addKeyword({ "rook" }, StdModule.say, { npcHandler = npcHandler, text = "The gods have chosen this isle as the point of arrival for the newborn souls." })
+keywordHandler:addKeyword({ "slay" }, StdModule.say, { npcHandler = npcHandler, text = "Take a weapon in your hand, activate your combat mode, and select a target. After a fight you should eat something to heal your wounds." })
+keywordHandler:addKeyword({ "task" }, StdModule.say, { npcHandler = npcHandler, text = "First you should try to get some gold and buy better equipment." })
+keywordHandler:addKeyword({ "what" }, StdModule.say, { npcHandler = npcHandler, text = "First you should try to get some gold and buy better equipment." })
+keywordHandler:addKeyword({ "what do" }, StdModule.say, { npcHandler = npcHandler, text = "First you should try to get some gold and buy better equipment." })
 		npcHandler:setMessage(MESSAGE_GREET, "Hello, |PLAYERNAME|! You are looking really bad. Let me heal your wounds. It's my job after all.")
 		if lowHealth then
 			player:addHealth(65 - health)

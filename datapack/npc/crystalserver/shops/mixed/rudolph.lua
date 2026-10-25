@@ -50,6 +50,13 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, I have wonderful clothes and shoes." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, I have wonderful clothes and shoes." })
+keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, I have wonderful clothes and shoes." })
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, we tailors learn much, but don't talk about it. It's the tailors' code of honor, you know." })
+keywordHandler:addKeyword({ "rumors" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, we tailors learn much, but don't talk about it. It's the tailors' code of honor, you know." })
 npcHandler:setMessage(MESSAGE_GREET, "Oh, a customer. Hello |PLAYERNAME|. If you'd like to see my wonderful self-tailored clothes, ask me for a {trade}.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Oh, good bye.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Oh, good bye.")

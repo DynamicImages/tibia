@@ -200,9 +200,62 @@ keywordHandler:addKeyword({ "man" }, StdModule.say, { npcHandler = npcHandler, t
 keywordHandler:addKeyword({ "power wand" }, StdModule.say, { npcHandler = npcHandler, text = "The power of the wand can only be used by witches." })
 keywordHandler:addKeyword({ "wand" }, StdModule.say, { npcHandler = npcHandler, text = "I use a wooden wand. Why are you asking?" })
 
+-- Ported from the legacy script: her greeting depends on the visitor's vocation (and a druid's wand).
+local function greetCallback(npc, creature)
+	local player = Player(creature)
+	local vocation = player:getVocation():getId()
+	if vocation == 2 or vocation == 6 then
+		if player:getItemCount(2182) >= 1 or player:getItemCount(2186) >= 1 or player:getItemCount(2185) >= 1 or player:getItemCount(2181) >= 1 or player:getItemCount(2183) >= 1 then
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "aureus" }, StdModule.say, { npcHandler = npcHandler, text = "Aureus is a good friend who spends much time in this area!" })
+keywordHandler:addKeyword({ "broom fly" }, StdModule.say, { npcHandler = npcHandler, text = "Haha, no... where did you get that idea? I use it to sweep my platform." })
+keywordHandler:addKeyword({ "creature" }, StdModule.say, { npcHandler = npcHandler, text = "Many creatures live in, around, and beneath the swamp. Be careful!" })
+keywordHandler:addKeyword({ "dwarves" }, StdModule.say, { npcHandler = npcHandler, text = "The little bearded fellows have a town somewhere in the northwest." })
+keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, text = "Haha, that's a stupid name. Who's that?" })
+keywordHandler:addKeyword({ "fly" }, StdModule.say, { npcHandler = npcHandler, text = "Haha, no... where did you get that idea? I use it to sweep my platform." })
+keywordHandler:addKeyword({ "havoc" }, StdModule.say, { npcHandler = npcHandler, text = "Many tales exist about some so-called Plains of Havoc. It seems to be a dangerous place." })
+keywordHandler:addKeyword({ "i live" }, StdModule.say, { npcHandler = npcHandler, text = "That's nice." })
+keywordHandler:addKeyword({ "little" }, StdModule.say, { npcHandler = npcHandler, text = "The little bearded fellows have a town somewhere in the northwest." })
+keywordHandler:addKeyword({ "little fellows" }, StdModule.say, { npcHandler = npcHandler, text = "The little bearded fellows have a town somewhere in the northwest." })
+keywordHandler:addKeyword({ "live" }, StdModule.say, { npcHandler = npcHandler, text = "That's nice." })
+keywordHandler:addKeyword({ "men" }, StdModule.say, { npcHandler = npcHandler, text = "There are only female witches." })
+keywordHandler:addKeyword({ "my name" }, StdModule.say, { npcHandler = npcHandler, text = "Nice to meet you." })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I'm currently not selling anything." })
+keywordHandler:addKeyword({ "ogg" }, StdModule.say, { npcHandler = npcHandler, text = "I think I've heard that name before..." })
+keywordHandler:addKeyword({ "plains" }, StdModule.say, { npcHandler = npcHandler, text = "Many tales exist about some so-called Plains of Havoc. It seems to be a dangerous place." })
+keywordHandler:addKeyword({ "platin" }, StdModule.say, { npcHandler = npcHandler, text = "Money means nothing to me." })
+keywordHandler:addKeyword({ "power" }, StdModule.say, { npcHandler = npcHandler, text = "The power of the wand can only be used by witches." })
+keywordHandler:addKeyword({ "recipe" }, StdModule.say, { npcHandler = npcHandler, text = "The recipe of the potions is one of the witches' secrets!" })
+keywordHandler:addKeyword({ "ride" }, StdModule.say, { npcHandler = npcHandler, text = "Haha, no... where did you get that idea? I use it to sweep my platform." })
+keywordHandler:addKeyword({ "ride broom" }, StdModule.say, { npcHandler = npcHandler, text = "Haha, no... where did you get that idea? I use it to sweep my platform." })
+keywordHandler:addKeyword({ "secret" }, StdModule.say, { npcHandler = npcHandler, text = "The recipe of the potions is one of the witches' secrets!" })
+keywordHandler:addKeyword({ "see you" }, StdModule.say, { npcHandler = npcHandler, text = "Good luck on your journeys." })
+keywordHandler:addKeyword({ "spell" }, StdModule.say, { npcHandler = npcHandler, text = "The magic of the witches is one of our secrets!" })
+keywordHandler:addKeyword({ "spellwand" }, StdModule.say, { npcHandler = npcHandler, text = "I use a wooden spellwand. Why are you asking?" })
+keywordHandler:addKeyword({ "use wand" }, StdModule.say, { npcHandler = npcHandler, text = "The power of the wand can only be used by witches." })
+keywordHandler:addKeyword({ "weatherwax" }, StdModule.say, { npcHandler = npcHandler, text = "I think I've heard that name before..." })
+keywordHandler:addKeyword({ "what" }, StdModule.say, { npcHandler = npcHandler, text = "The power of the wand can only be used by witches." })
+keywordHandler:addKeyword({ "what do wand" }, StdModule.say, { npcHandler = npcHandler, text = "The power of the wand can only be used by witches." })
+keywordHandler:addKeyword({ "witches" }, StdModule.say, { npcHandler = npcHandler, text = "Some sisters of mine are having a meeting nearby. Don't disturb them, or they will get angry and attack you." })
+			npcHandler:setMessage(MESSAGE_GREET, "Welcome back, " .. player:getName() .. ". Hey, nice wand you have there!")
+		else
+			npcHandler:setMessage(MESSAGE_GREET, "Welcome to my hut, " .. player:getName() .. "! It's always nice to see a druid here.")
+		end
+	elseif vocation == 1 or vocation == 5 then
+		npcHandler:setMessage(MESSAGE_GREET, "What do you want, " .. player:getName() .. "?")
+	else
+		npcHandler:setMessage(MESSAGE_GREET, "Good day, " .. player:getName() .. ".")
+	end
+	return true
+end
+
+npcHandler:setCallback(CALLBACK_GREET, greetCallback)
+
 npcHandler:setMessage(MESSAGE_GREET, "What? A mundane talking to me? Amusing.")
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Farewell.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table

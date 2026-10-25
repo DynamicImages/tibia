@@ -63,6 +63,9 @@ keywordHandler:addKeyword({ "jewel" }, StdModule.say, { npcHandler = npcHandler,
 keywordHandler:addKeyword({ "talon" }, StdModule.say, { npcHandler = npcHandler, text = "I am suspicious of these magic gems. Better you ask some mages about this." })
 keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It's |TIME|." })
 
+npcHandler:setMessage(MESSAGE_GREET, "Hiho, |PLAYERNAME|. Come in and look. But don't touch the exhibits, jawoll!")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {
@@ -146,4 +149,16 @@ end
 -- On check npc shop message (look item)
 npcType.onCheckItem = function(npc, player, clientId, subType) end
 
+
+npcConfig.voices = {
+	interval = 15000,
+	chance = 50,
+	{ text = "Gems and precious jewels! Also a nice investment for your money." },
+	{ text = "Interested in some gems? You can enchant them if you are a druid." },
+}
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "I can sell you glittering gems, precious pearls or some ... uhm ... jolly jewels." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "I can sell you glittering gems, precious pearls or some ... uhm ... jolly jewels." })
+keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = "I can sell you glittering gems, precious pearls or some ... uhm ... jolly jewels." })
 npcType:register(npcConfig)

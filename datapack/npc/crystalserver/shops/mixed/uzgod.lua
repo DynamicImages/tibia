@@ -22,6 +22,13 @@ npcConfig.flags = {
 	floorchange = false,
 }
 
+-- Voice from angelion-86 Uzgod.xml <voices> (also the fandom sound line).
+npcConfig.voices = {
+	interval = 15000,
+	chance = 50,
+	{ text = "By the sons of fire! Best weapons in town!" },
+}
+
 local keywordHandler = KeywordHandler:new()
 local npcHandler = NpcHandler:new(keywordHandler)
 
@@ -72,6 +79,14 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("You don't have these items.", npc, creature)
 			npcHandler:setTopic(playerId, 0)
 		end
+	end
+
+	-- Excalibug joke (leak uzgod.npc topic 3): asked as a question here so
+	-- the yes/no answers below can close it. Topic 16 is unused elsewhere
+	-- in this file (forge flow uses 1-9, obsidian uses 15).
+	if MsgContains(message, "excalibug") then
+		npcHandler:say("You want sell me excalibug for 1000 platinum coins and an enchanted armor?", npc, creature)
+		npcHandler:setTopic(playerId, 16)
 	end
 
 	if MsgContains(message, "pickaxe") then
@@ -127,6 +142,9 @@ local function creatureSayCallback(npc, creature, type, message)
 					npcHandler:setTopic(playerId, 0)
 				end
 			end
+		elseif npcHandler:getTopic(playerId) == 16 then
+			npcHandler:say("Stop make fun of old dwarf, you not having it!", npc, creature)
+			npcHandler:setTopic(playerId, 0)
 		end
 	elseif MsgContains(message, "no") then
 		if npcHandler:getTopic(playerId) == 6 then
@@ -138,6 +156,9 @@ local function creatureSayCallback(npc, creature, type, message)
 		elseif npcHandler:getTopic(playerId) == 8 then
 			npcHandler:say("Cheap but good quality? Impossible. Unless... you bring material. Three iron ores, 250 gold. Okay?", npc, creature)
 			npcHandler:setTopic(playerId, 9)
+		elseif npcHandler:getTopic(playerId) == 16 then
+			npcHandler:say("Me wouldn't sell it, too.", npc, creature)
+			npcHandler:setTopic(playerId, 0)
 		end
 	end
 	return true
@@ -160,6 +181,9 @@ keywordHandler:addKeyword({ "helmet" }, StdModule.say, { npcHandler = npcHandler
 keywordHandler:addKeyword({ "shield" }, StdModule.say, { npcHandler = npcHandler, text = "Me just sell weapons." })
 keywordHandler:addKeyword({ "mines" }, StdModule.say, { npcHandler = npcHandler, text = "Me hacking and smashing rocks as me was little dwarf, jawoll." })
 keywordHandler:addKeyword({ "thank" }, StdModule.say, { npcHandler = npcHandler, text = "Me enjoy doing that." })
+-- Leak uzgod.npc also answers "thanks" and "thank you" with this line;
+-- "thank" already substring-matches "thank you", so only "thanks" is new.
+keywordHandler:addKeyword({ "thanks" }, StdModule.say, { npcHandler = npcHandler, text = "Me enjoy doing that." })
 keywordHandler:addKeyword({ "light" }, StdModule.say, { npcHandler = npcHandler, text = "Me having clubs, daggers, spears, axes, swords, maces, rapiers, and sabres. What is your choice?" })
 keywordHandler:addKeyword({ "heavy" }, StdModule.say, { npcHandler = npcHandler, text = "Me having the best two handed swords in tibia. I also sell battle hammers. What is your choice?" })
 keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "Me offer you light an' heavy weapons." })
@@ -173,11 +197,21 @@ keywordHandler:addKeyword({ "legs" }, StdModule.say, { npcHandler = npcHandler, 
 keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Time is |TIME| now." })
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "Me a blacksmith is, an' weapons me sell. You want buy weapons?" })
 
+-- Shop corrections (all three 8.6-era sources agree against the serving
+-- values; the modern fandom prices are what the serving values match, and
+-- PORT-RULES says the 8.6 source governs on conflict): spear buy 9->10,
+-- dagger sell 2->1, battle axe sell 80->75, battle hammer sell 120->50
+-- (leak uzgod.npc + classic Uzgod.lua + angelion-86 Uzgod.xml shop lists).
+-- Sell entries the leak/classic/angelion all list but serving lacked are
+-- added (mace 23, spear 1, rapier 3, sabre 5, sword 15, morning star 100,
+-- two handed sword 190, war hammer 470, spike sword 225); orcish axe
+-- sell 350 is angelion-only (name verified in data/items/items.xml,
+-- id 3316). The club price is UNCHANGED at buy 5 (canonical).
 npcConfig.shop = {
 	{ itemName = "arrow", clientId = 3447, buy = 3 },
 	{ itemName = "axe", clientId = 3274, buy = 20, sell = 7 },
-	{ itemName = "battle axe", clientId = 3266, buy = 235, sell = 80 },
-	{ itemName = "battle hammer", clientId = 3305, buy = 350, sell = 120 },
+	{ itemName = "battle axe", clientId = 3266, buy = 235, sell = 75 },
+	{ itemName = "battle hammer", clientId = 3305, buy = 350, sell = 50 },
 	{ itemName = "blue quiver", clientId = 35848, buy = 400 },
 	{ itemName = "bolt", clientId = 3446, buy = 4 },
 	{ itemName = "bone club", clientId = 3337, sell = 5 },
@@ -187,7 +221,7 @@ npcConfig.shop = {
 	{ itemName = "club", clientId = 3270, buy = 5, sell = 1 },
 	{ itemName = "crossbow", clientId = 3349, buy = 500 },
 	{ itemName = "crowbar", clientId = 3304, buy = 260, sell = 50 },
-	{ itemName = "dagger", clientId = 3267, buy = 5, sell = 2 },
+	{ itemName = "dagger", clientId = 3267, buy = 5, sell = 1 },
 	{ itemName = "double axe", clientId = 3275, sell = 260 },
 	{ itemName = "durable exercise axe", clientId = 35280, buy = 1250000, count = 1800 },
 	{ itemName = "durable exercise bow", clientId = 35282, buy = 1250000, count = 1800 },
@@ -213,20 +247,21 @@ npcConfig.shop = {
 	{ itemName = "lasting exercise sword", clientId = 35285, buy = 10000000, count = 14400 },
 	{ itemName = "lasting exercise wraps", clientId = 50295, buy = 10000000, subType = 14400 },
 	{ itemName = "longsword", clientId = 3285, buy = 160, sell = 51 },
-	{ itemName = "mace", clientId = 3286, buy = 90 },
-	{ itemName = "morning star", clientId = 3282, buy = 430 },
+	{ itemName = "mace", clientId = 3286, buy = 90, sell = 23 },
+	{ itemName = "morning star", clientId = 3282, buy = 430, sell = 100 },
 	{ itemName = "quiver", clientId = 35562, buy = 400 },
-	{ itemName = "rapier", clientId = 3272, buy = 15 },
+	{ itemName = "rapier", clientId = 3272, buy = 15, sell = 3 },
+	{ itemName = "orcish axe", clientId = 3316, sell = 350 },
 	{ itemName = "red quiver", clientId = 35849, buy = 400 },
-	{ itemName = "sabre", clientId = 3273, buy = 35 },
+	{ itemName = "sabre", clientId = 3273, buy = 35, sell = 5 },
 	{ itemName = "short sword", clientId = 3294, buy = 26 },
 	{ itemName = "sickle", clientId = 3293, buy = 7 },
-	{ itemName = "spear", clientId = 3277, buy = 9 },
-	{ itemName = "spike sword", clientId = 3271, buy = 8000 },
-	{ itemName = "sword", clientId = 3264, buy = 85 },
+	{ itemName = "spear", clientId = 3277, buy = 10, sell = 1 },
+	{ itemName = "spike sword", clientId = 3271, buy = 8000, sell = 225 },
+	{ itemName = "sword", clientId = 3264, buy = 85, sell = 15 },
 	{ itemName = "throwing knife", clientId = 3298, buy = 25 },
-	{ itemName = "two handed sword", clientId = 3265, buy = 950 },
-	{ itemName = "war hammer", clientId = 3279, buy = 10000 },
+	{ itemName = "two handed sword", clientId = 3265, buy = 950, sell = 190 },
+	{ itemName = "war hammer", clientId = 3279, buy = 10000, sell = 470 },
 	{ itemName = "pair of monk fists", clientId = 50181, buy = 270, sell = 90 },
 	{ itemName = "nunchaku", clientId = 50182, buy = 405, sell = 135 },
 	{ itemName = "sai", clientId = 50183, buy = 540, sell = 180 },

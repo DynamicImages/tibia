@@ -108,6 +108,9 @@ end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
+npcHandler:setMessage(MESSAGE_GREET, "Greetings, what can I do for you? If you're interested in the {explorer society}, just ask me.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "How rude!")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {
@@ -129,4 +132,11 @@ end
 -- On check npc shop message (look item)
 npcType.onCheckItem = function(npc, player, clientId, subType) end
 
+
+npcConfig.voices = {
+	interval = 15000,
+	chance = 50,
+	{ text = "Hiring courageous explorers for a mission!" },
+	{ text = "Need orichalcum pearls or an atlas? Get those here." },
+}
 npcType:register(npcConfig)

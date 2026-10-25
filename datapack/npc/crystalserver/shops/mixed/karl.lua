@@ -88,6 +88,16 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you beer. For wine and realy hard stuff we have to wait for Todd." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you beer. For wine and realy hard stuff we have to wait for Todd." })
+keywordHandler:addKeyword({ "hard stuff" }, StdModule.say, { npcHandler = npcHandler, text = "Todd took all the money we could gather to buy us the best stuff on the whole continent." })
+keywordHandler:addKeyword({ "laws" }, StdModule.say, { npcHandler = npcHandler, text = "Those crazy women forbid us alcohol in the city! Imagine that!" })
+keywordHandler:addKeyword({ "needs" }, StdModule.say, { npcHandler = npcHandler, text = "Those crazy women forbid us alcohol in the city! Imagine that!" })
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "Some travelers from Edron told about a great treasure guarded by cruel demons in the dungeons there." })
+keywordHandler:addKeyword({ "offers" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you beer. For wine and realy hard stuff we have to wait for Todd." })
+keywordHandler:addKeyword({ "rumors" }, StdModule.say, { npcHandler = npcHandler, text = "Some travelers from Edron told about a great treasure guarded by cruel demons in the dungeons there." })
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Please come back, but don't tell others.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Please come back, but don't tell others.")
 npcHandler:setMessage(MESSAGE_GREET, "Pshhhht! Not that loud ... but welcome.")

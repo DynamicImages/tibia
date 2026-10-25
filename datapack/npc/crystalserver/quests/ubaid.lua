@@ -202,6 +202,25 @@ keywordHandler:addKeyword({ "fa'hradin" }, StdModule.say, { npcHandler = npcHand
 keywordHandler:addKeyword({ "lamp" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am not taking a nap! I am on duty!" })
 
 
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "ankrahmun" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I know that damn city well. A long time ago we laid siege to it. ..." })
+keywordHandler:addKeyword({ "ashta'daramai" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The Marids' hideout, isn't it? I have never been there, but I am sure one day I will. That will be the day Ashta'daramai falls into our hands!" })
+keywordHandler:addKeyword({ "baa'leal" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "General Baa'leal is our commander-in-chief of all his minions. He is as tough as an ancient scarab's buttocks and as sly a sand weasel." })
+keywordHandler:addKeyword({ "djinn" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "We are a race of rulers and dominators! Or at least we, the Efreet, are!" })
+keywordHandler:addKeyword({ "door" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Only the mighty Efreet, the true djinn of Tibia, may enter Mal'ouquah! ..." })
+keywordHandler:addKeyword({ "efreet" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The Efreet are the true djinn! Those namby-pamby milksops who call themselves the Marid and still follow Gabel, no longer deserve the honour to call themselves djinn." })
+keywordHandler:addKeyword({ "enter" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Only the mighty Efreet, the true djinn of Tibia, may enter Mal'ouquah! ..." })
+keywordHandler:addKeyword({ "follow" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Only the mighty Efreet, the true djinn of Tibia, may enter Mal'ouquah! ..." })
+keywordHandler:addKeyword({ "gabel" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I used to serve under Gabel, but he is no longer my king. If that wacky wimp should ever come here to Mal'ouquah I will personally... you know... turn him away. Yes!" })
+keywordHandler:addKeyword({ "gate" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Only the mighty Efreet, the true djinn of Tibia, may enter Mal'ouquah! ..." })
+keywordHandler:addKeyword({ "join" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Only the mighty Efreet, the true djinn of Tibia, may enter Mal'ouquah! ..." })
+keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Well, Malor is not officially king of all djinn yet, but now our beloved leader is back that is a mere formality." })
+keywordHandler:addKeyword({ "mal'ouquah" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "This place is our home, and as long as I'm here no meddler will trespass!" })
+keywordHandler:addKeyword({ "malor" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Well, Malor is not officially king of all djinn yet, but now our beloved leader is back that is a mere formality." })
+keywordHandler:addKeyword({ "marid" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Marid? When? Where? How many? RED ALERT! ..." })
+keywordHandler:addKeyword({ "pass" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Only the mighty Efreet, the true djinn of Tibia, may enter Mal'ouquah! ..." })
+keywordHandler:addKeyword({ "war" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I don't know why I am stuck here! I should be at the front, killing Marid and humans. Well, perhaps I will kill you..." })
 npcHandler:setMessage(MESSAGE_FAREWELL, "Farewell human!")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Farewell human!")
 

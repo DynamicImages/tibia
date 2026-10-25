@@ -50,6 +50,8 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
+npcHandler:setMessage(MESSAGE_GREET, "Welcome! I'm in charge of selling weapons and armor. Are you here for a trade?")
+npcHandler:setMessage(MESSAGE_FAREWELL, "See you later!")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {
@@ -152,4 +154,13 @@ end
 -- On check npc shop message (look item)
 npcType.onCheckItem = function(npc, player, clientId, subType) end
 
+
+npcConfig.voices = {
+	interval = 15000,
+	chance = 50,
+	{ text = "WEAPONS! ARMOR! HIGHEST QUALITY, JAWOLL!" },
+	{ text = "Buy an armor, your enemies might be close!" },
+	{ text = "Buy a weapon before your enemy does!" },
+	{ text = "Morpel clean the shop, Morpel wash your hand .. stupid cyclops, jawoll!" },
+}
 npcType:register(npcConfig)

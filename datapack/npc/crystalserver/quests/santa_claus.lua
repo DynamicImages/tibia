@@ -128,6 +128,8 @@ end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
+npcHandler:setMessage(MESSAGE_GREET, "Merry Christmas, little |PLAYERNAME|.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, little |PLAYERNAME|!")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table

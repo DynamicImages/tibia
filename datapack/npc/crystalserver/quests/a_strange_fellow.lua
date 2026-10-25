@@ -86,9 +86,13 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("Hey! Don't touch that hat! Leave it alone!!! Don't do this!!!!", npc, creature)
 			npcHandler:setTopic(playerId, 5)
 		elseif npcHandler:getTopic(playerId) == 5 then
-			for i = 1, 5 do
-				Game.createMonster("Rabbit", npc:getPosition())
-			end
+			-- Ported from the legacy script: the rabbits burst out around the player.
+			local playerPos = player:getPosition()
+			Game.createMonster("Rabbit", Position(playerPos.x + 1, playerPos.y - 1, playerPos.z))
+			Game.createMonster("Rabbit", Position(playerPos.x - 1, playerPos.y - 1, playerPos.z))
+			Game.createMonster("Rabbit", Position(playerPos.x + 1, playerPos.y + 1, playerPos.z))
+			Game.createMonster("Rabbit", Position(playerPos.x - 1, playerPos.y + 1, playerPos.z))
+			player:setStorageValue(229, 2)
 			npcHandler:say("Noooooo! Argh, ok, ok, I guess I can't deny it anymore, I am David Brassacres, the magnificent, so what do you want?", npc, creature)
 			npcHandler:setTopic(playerId, 6)
 		end
@@ -98,7 +102,13 @@ end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
+npcHandler:setMessage(MESSAGE_GREET, "Uh? What do you want?!")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Still I am better in vanishing!")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "That's only my business, not yours." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is not of your concern." })
 npcType:register(npcConfig)

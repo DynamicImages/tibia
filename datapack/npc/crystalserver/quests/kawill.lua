@@ -112,6 +112,48 @@ keywordHandler:addKeyword({ "fight" }, StdModule.say, { npcHandler = npcHandler,
 keywordHandler:addKeyword({ "what" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "There's nothing I need, better ask others." })
 
 
+-- Ported from the legacy script: he heals the badly wounded, on greeting and on 'heal'.
+local function greetCallback(npc, creature)
+	local player = Player(creature)
+	if player:getHealth() <= 39 then
+
+-- npc-converter additions (add-only merge; per-line provenance in report.md)
+keywordHandler:addKeyword({ "big old" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The mountain we live in is called the big old one. It's the mountain of mountains, and it isand like a friend and protector to our race." })
+keywordHandler:addKeyword({ "fire suns" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You can get the blessing of the two suns in the suntower near Ab'Dendriel." })
+keywordHandler:addKeyword({ "humans" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "We are allied with this young race, though they seldom have the wisdom to listen to us." })
+keywordHandler:addKeyword({ "minotaurs" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "They lost their way long ago. Now they are lost and doomed. It should be a warning to all of us." })
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "There will be nothing new, but every pain and every pleasure will return to you, and all in the same order. The eternal hour glass of existence will be turned again and again, and you will be turned with it, little speck of dust." })
+keywordHandler:addKeyword({ "orcs" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Stupid beasts. Their savagery is only rivalled by their smell." })
+keywordHandler:addKeyword({ "what do" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "There's nothing I need, better ask others." })
+		npcHandler:setMessage(MESSAGE_GREET, "You are looking really bad, " .. player:getName() .. ". Let me heal your wounds.")
+		player:addHealth(40 - player:getHealth())
+		player:getPosition():sendMagicEffect(CONST_ME_ENERGYHIT)
+	else
+		npcHandler:setMessage(MESSAGE_GREET, "Welcome " .. player:getName() .. "! May earth protect you!")
+	end
+	return true
+end
+
+local function creatureSayCallback(npc, creature, type, message)
+	local player = Player(creature)
+	if not npcHandler:checkInteraction(npc, creature) then
+		return false
+	end
+	if MsgContains(message, "heal") then
+		if player:getHealth() <= 64 then
+			npcHandler:say("You are looking really bad. Let me heal your wounds.", npc, creature)
+			player:addHealth(65 - player:getHealth())
+			player:getPosition():sendMagicEffect(CONST_ME_ENERGYHIT)
+		else
+			npcHandler:say("You aren't looking really bad. Sorry, I can't help you.", npc, creature)
+		end
+	end
+	return true
+end
+
+npcHandler:setCallback(CALLBACK_GREET, greetCallback)
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+
 npcHandler:setMessage(MESSAGE_GREET, "Welcome |PLAYERNAME|! May earth protect you!")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Earth under your feet, |PLAYERNAME|!")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Earth under your feet, pilgrim. What brings you here?")

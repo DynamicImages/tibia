@@ -1,0 +1,44 @@
+{# RevScript Spells — Twig template for MyAAC.
+   Used only when MyAAC's Twig loader resolves this plugin template;
+   pages/spells.php falls back to plain HTML if it cannot. #}
+<h2>Spells</h2>
+{% if error %}
+<p class="error">{{ error }}</p>
+{% else %}
+<p>{{ spells|length }} of {{ total }} spells shown.
+Fields a spell file does not define are shown as &mdash;.</p>
+<form method="get" action="">
+  <input type="text" name="q" value="{{ q }}" placeholder="Search name or words">
+  <select name="type">
+    <option value="" {% if type == '' %}selected{% endif %}>All types</option>
+    <option value="instant" {% if type == 'instant' %}selected{% endif %}>Instant</option>
+    <option value="rune" {% if type == 'rune' %}selected{% endif %}>Rune</option>
+  </select>
+  <select name="vocation">
+    <option value="">All vocations</option>
+    {% for v in vocations %}
+    <option value="{{ v }}" {% if vocation == v %}selected{% endif %}>{{ v }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit">Filter</button>
+</form>
+<table class="spells">
+  <thead><tr>
+    <th>Name</th><th>Words</th><th>Type</th><th>Level</th>
+    <th>Mana</th><th>Soul</th><th>Vocations</th>
+  </tr></thead>
+  <tbody>
+  {% for s in spells %}
+  <tr>
+    <td>{{ s.name|default('') }}</td>
+    <td>{{ s.words|default('') }}</td>
+    <td>{{ s.type|default('') }}</td>
+    <td>{{ s.level is defined ? s.level : '&mdash;' }}</td>
+    <td>{{ s.mana is defined ? s.mana : '&mdash;' }}</td>
+    <td>{{ s.soul is defined ? s.soul : '&mdash;' }}</td>
+    <td>{{ s.vocation|default([])|join(', ') }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}

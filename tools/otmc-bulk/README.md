@@ -37,6 +37,12 @@ Beast, Mad Sheep); the rest were catalog completeness.
   `tools/otmc-src/bin/Release/otmc` to re-run), batch `in/` and `raw/`
   intermediates, `*.pcap` diagnostic captures, and the unreferenced
   `existing_names_a/b.txt` splits.
+- Dependencies to run the harness from this tree: the fight/proof
+  scripts import `GameClient` from `tools/trial-demon-proof/`
+  (committed alongside, stdlib-only) and `twin_db.py` imports pymysql
+  (pip package, not committed — `pip install pymysql`). The scripts
+  hardcode this VM's absolute tool paths; adjust `sys.path` entries to
+  the checkout location when running elsewhere.
 - Known gap: batch-1 has `report.json` but no `SUMMARY.md`,
   `spawn_proof.json`, or fight evidence files (its proof was reported in
   chat); batches 2–6 have the full set. `report.json` is authoritative

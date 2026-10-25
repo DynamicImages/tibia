@@ -174,18 +174,14 @@ function show()
     topMenu:show()
     topMenu:raise()
     topMenu:focus()
-    if modules.game_interface.currentViewMode == 2 then
-        modules.game_interface.getRootPanel():addAnchor(AnchorTop, 'topMenu', AnchorBottom)
-    end
+    modules.game_interface.getRootPanel():addAnchor(AnchorTop, 'topMenu', AnchorBottom)
 end
 
 function online()
     showGameButtons()
 
     addEvent(function()
-        if modules.game_interface.currentViewMode ~= 2 and g_game.isOnline() then
-            hide()
-        end
+        -- Top menu stays visible in game (player count) in every view mode.
         local showPing = modules.client_options.getOption('showPing')
         local pingFeatureAvailable = g_game.getFeature(GameClientPing) or g_game.getFeature(GameExtendedClientPing)
         

@@ -312,12 +312,12 @@ function EnterGame.refreshStatusPanels()
 end
 
 function EnterGame.hidePanels()
-    -- Bottom menu (boosted creature, watermark) is login-screen only: hide it
-    -- in game. Top menu (player count) stays visible so the count shows in game.
+    -- Top menu and bottom menu are entry-screen only: hidden in game.
     -- Refresh keeps running in game so both values are fresh on logout.
     if g_modules.getModule("client_bottommenu"):isLoaded()  then
         modules.client_bottommenu.hide()
     end
+    modules.client_topmenu.hide()
     if not EnterGame.statusRefreshRunning then
         EnterGame.statusRefreshRunning = true
         EnterGame.refreshStatusPanels()

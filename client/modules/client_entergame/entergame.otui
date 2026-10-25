@@ -61,7 +61,7 @@ EnterGameWindow
 
   QtCheckBox
     id: rememberEmailBox
-    !text: tr('Remember password')
+    !text: tr('Remember Password')
     !tooltip: tr('Remember account and password when starts client')
     anchors.left: passwordLabel.left
     anchors.right: parent.right
@@ -94,25 +94,6 @@ EnterGameWindow
     anchors.left: rememberEmailBox.left
     anchors.right: parent.right
     anchors.top: rememberEmailBox.bottom
-    opacity: 0.8
-    margin-top: 5
-    @onClick: g_platform.openUrl(Services.websites)
-    @onSetup: | 
-        if Services and Services.websites then
-            self:setVisible(true)
-        else
-            self:setVisible(false)
-            self:hide()
-        end
-
-  UIButton
-    !text: tr('Create Account')
-    id: Create_account_button
-    font: verdana-11px-monochrome-underline
-    text-align: left
-    anchors.left: rememberEmailBox.left
-    anchors.right: parent.right
-    anchors.top: Forgot_password_email.bottom
     opacity: 0.8
     margin-top: 5
     @onClick: g_platform.openUrl(Services.websites)
@@ -232,17 +213,15 @@ EnterGameWindow
 
   QtButton
     id: btnCreateNewAccount
-    !text: tr('Create New Account')
+    !text: tr('Create Account')
     anchors.left: parent.left
     anchors.top: prev.bottom
     margin-top: -17
     size: 109 20
-    @onClick: |
-      self:disable()
-      createWidgetAccount()
+    @onClick: g_platform.openUrl(Services.websites)
 
     @onSetup: | 
-      if Services and Servers_init and table.size(Servers_init) == 1 and Services.createAccount then
+      if Services and Services.websites then
         self:setVisible(true)
       else
         self:setVisible(false)

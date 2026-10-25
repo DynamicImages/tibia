@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mini Client v5 — Centred outfit picker</title>
+<style>
+@font-face{font-family:Tibia UI;src:url(data:font/woff2;base64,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)format("woff2");font-display:block}
+@font-face{font-family:'Martel';src:url('__TLG_MARTEL__')}
+@font-face{font-family:'Tibia Small';src:url('__TLG_SMALL__') format('woff2')}
+@font-face{font-family:'Tibia Icons';src:url('__TLG_ICONS__') format('woff2')}
+@font-face{font-family:'Tibia Game';src:url('__TLG_GAME__') format('woff2')}
+@font-face{font-family:'Tibia Name';src:url('__TLG_NAME__') format('woff2')}
+*{box-sizing:border-box}
+body{background:#191919;color:silver;word-spacing:-2px;font:16px/10px Tibia UI,Verdana,sans-serif;margin:0;padding:12px}
+h1{text-align:center;color:#bebebe;text-shadow:0 0 5px #323232,0 0 30px #c8c8c8;font:26pt Martel;margin:4px 0 2px}
+.sub{text-align:center;color:#8f8f8f;margin-bottom:14px;font:16px/10px Tibia UI,Verdana,sans-serif}
+.miniwindow{box-sizing:border-box;color:silver;word-spacing:-2px;text-align:left;background:url('__TLG_TBG__');border:4px solid;border-top-width:17px;border-image:url('__TLG_WINDOW__') 17 4 4 repeat;position:relative;overflow:visible;padding:18px 10px 10px;margin-bottom:14px;font:16px/10px Tibia UI,Verdana,sans-serif}
+.mw-head{position:absolute;top:-12px;left:0;width:100%;display:flex;align-items:center;gap:6px;padding:0 10px;color:#8f8f8f;font:16px/10px Tibia UI,Verdana,sans-serif}
+.mw-head b{flex:1;text-align:center;font-weight:normal}
+.mw-head img{width:12px;height:12px}
+.mw-icon{background:transparent;border:0;color:#9d9d9d;font-family:Verdana,sans-serif;font-size:11px;padding:0 3px;cursor:pointer;line-height:1}
+.layout{display:flex;gap:12px;align-items:flex-start}
+.main{flex:1;min-width:0}
+.side{width:248px;flex:none}
+#viewport{position:relative;height:360px;background:#1e1e1e;border:1px solid #000;overflow:hidden;
+background-image:linear-gradient(#2a2a2a 1px,transparent 1px),linear-gradient(90deg,#2a2a2a 1px,transparent 1px);background-size:32px 32px}
+#player{position:absolute;width:64px;height:64px;image-rendering:pixelated;left:208px;top:148px;transition:left .12s,top .12s}
+#playerName{position:absolute;left:208px;top:132px;color:#ffe9a8;font-family:Martel;font-size:14px;text-shadow:1px 1px 0 #000}
+.bar-row{display:flex;gap:8px;align-items:center;margin-top:8px}
+.bar{position:relative;width:188px;height:11px;overflow:hidden;background:#111;border:1px solid #000}
+.bar img{position:absolute;left:0;top:0;height:11px;width:94px;max-width:none}
+.bar .border{position:absolute;inset:0;width:100%;height:100%}
+.sidebtns{display:flex;flex-wrap:wrap;gap:4px}
+.sidebtn{width:20px;height:20px;overflow:hidden;padding:0;border:0;background:#1e1e1e;cursor:pointer;position:relative}
+.sidebtn img{width:40px;height:20px;max-width:none;image-rendering:pixelated}
+.sidebtn.on img{margin-left:-20px}
+.sidebtn:hover{outline:1px solid #e8c878}
+.skill-row{display:flex;align-items:center;gap:6px;padding:2px 0}
+.skill-row .n{flex:1}
+.skill-row .v{text-align:right}
+.skill-row .xp{color:#1bd625}
+.pbar{height:5px;background:#111;border:1px solid #000;margin:2px 0 4px}
+.pbar i{display:block;height:100%;background:#2a8a2a}
+.skill-row img{width:9px;height:9px;image-rendering:pixelated}
+input,textarea{box-sizing:border-box;-webkit-appearance:none;appearance:none;color:silver;caret-color:silver;background:#363636;border:1px solid #747474;border-color:#2b2b2b #747474 #747474 #2b2b2b;border-radius:0;outline:none;height:20px;padding:4px 3px;font:16px/10px Tibia UI,Verdana,sans-serif;width:100%}
+textarea{height:auto}
+button.tbtn{box-sizing:border-box;letter-spacing:-1px;color:silver;white-space:nowrap;background:url('__TLG_TBG__');border:1px solid #00000073;border-color:#ffffff3d #00000073 #00000073 #ffffff3d;grid-template-columns:1fr auto;place-items:center;height:20px;padding:2px 6px 0;font:8px/16px Tibia Small,Arial,sans-serif;display:inline-grid;cursor:pointer}
+button.tbtn:active{border-color:#00000073 #ffffff3d #ffffff3d #00000073;padding:3px 5px 0 7px}
+.actionbar{display:flex;gap:4px;flex-wrap:wrap}
+.slot{width:32px;height:33px;background-image:__IMG_ui_containerslot__;background-size:32px 33px;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer}
+.slot img{width:16px;height:16px;image-rendering:pixelated}
+.slot span{position:absolute;left:2px;top:1px;font-size:9px;color:#fff;text-shadow:1px 1px 0 #000}
+#consoleLog{height:110px;overflow:auto;background:#111;border:1px solid #000;padding:6px;margin-bottom:6px}
+#consoleLog div{margin-bottom:2px}
+.tiles{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.tiles img{width:64px;height:64px;image-rendering:pixelated;cursor:pointer;background:#1e1e1e;border:1px solid #000}
+.tiles img.sel{outline:2px solid #e8c878}
+#chat{border:1px solid #000;background:#111;padding:8px;min-height:90px}
+#chat .npc{color:#ffe9a8}
+#chat .you{color:#9fd8ff}
+.colormap{background-image:url('__TLG_COLORMAP__');width:248px;height:92px;position:relative;cursor:pointer}
+.colormap .colormap_border{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAAXNSR0IArs4c6QAAAAZiS0dEAP8A/wD/oL2nkwAAAAlwSFlzAAALEwAACxMBAJqcGAAAAAd0SU1FB9oEGhAFCjTROvkAAACgSURBVCjPlZDLDYMwEAXH67Vci6ERaNG1gUQZGFg7hwgU5ZDA3N/XpZSameG9B8DMqLUSY6SUgogAIOLpuoSKCNu2YWZ8sq7rZQAwDCMhKFprBWCaJ8cPcp/bsiwID2itId9VfmFmyFnpdkKM8ZmglHJboKrI+fPtDU9ecs6hIp5hGMl9bn83ANp1iRCUeZ7Z9/3d0ws0OI4D59zlXs14Adb6TpMdYn3GAAAAAElFTkSuQmCC);width:12px;height:12px;position:absolute}
+.tibia-checkbox{display:flex;align-items:center;gap:6px;color:#afafaf;word-spacing:-2px;padding:0 5px;cursor:pointer}
+.tibia-checkbox input{appearance:none;-webkit-appearance:none;width:12px;height:12px;background:#363636;border:1px solid #262626;border-color:#262626 #737373 #737373 #262626;margin:0;padding:0}
+.tibia-checkbox input:checked{background-image:url('__TLG_CHECKBOX__');background-repeat:no-repeat;background-position:center}
+.partbtn.is-selected{border-color:#00000073 #ffffff3d #ffffff3d #00000073;padding:3px 5px 0 7px}
+#outfitPreview{image-rendering:pixelated}
+#cHead,#cBody,#cLegs,#cFeet{width:48px;flex:none}
+.picker-centre{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.picker-row{display:flex;gap:8px;flex-wrap:nowrap;justify-content:center;align-items:center}
+.colour-row{display:flex;gap:14px;flex-wrap:nowrap;justify-content:center;align-items:center}
+.colour-row label{display:flex;gap:5px;align-items:center;white-space:nowrap}
+
+.miniwindow.minimised > *:not(.mw-head){display:none}
+.skills-menu{display:none;border:1px solid #000;background:#111;padding:6px;margin-bottom:8px}
+.skills-menu.open{display:block}
+.skills-menu label{display:flex;gap:6px;align-items:center;padding:2px 0;cursor:pointer}
+.skills-menu label input{width:auto;height:auto}
+
+
+@media (max-width:1023px){.layout{flex-direction:column}.main{order:-1}.side{width:100%}}
+</style></head><body>
+<h1>Mini Client v5</h1>
+<div class="sub">Outfit picker centred + spaced: large preview, one-row colours, centred controls. v1–v4 untouched.</div>
+<div class="miniwindow" id="panelsBar"><div class="mw-head"><b>Panels</b></div><div id="panelToggles" style="display:flex;gap:4px;flex-wrap:wrap"></div><div style="color:#909090;margin-top:6px">Close any window with its × — reopen it here, or with its side-panel button.</div></div>
+<div class="layout">
+<div class="main">
+<div class="miniwindow" id="gameWindow"><div class="mw-head"><b>Game</b></div>
+<div id="viewport"><div id="playerName">Billy</div><img id="player" src="https://sleqqus.com/tlg/outfit/v1/1501/128:78:69:58:76.png" alt="player"></div>
+<div class="bar-row"><span>HP</span><div class="bar"><img src="__IMG_healthmana_hitpoints_bar_filled__" id="hpFill"><img class="border" src="__IMG_healthmana_hitpoints_manapoints_bar_border__"></div><span id="hpText">100 / 100</span></div>
+<div class="bar-row"><span>MP</span><div class="bar"><img src="__IMG_healthmana_mana_bar_filled__" id="mpFill"><img class="border" src="__IMG_healthmana_hitpoints_manapoints_bar_border__"></div><span id="mpText">80 / 80</span></div>
+<div style="margin-top:8px;display:flex;gap:4px;flex-wrap:wrap;align-items:center"><button class="tbtn" onclick="move(0,-32,0)">Up</button><button class="tbtn" onclick="move(0,32,2)">Down</button><button class="tbtn" onclick="move(-32,0,3)">Left</button><button class="tbtn" onclick="move(32,0,1)">Right</button><button class="tbtn" onclick="rotateChar()">Rotate</button><button class="tbtn" onclick="walkStep()">Walk</button><button class="tbtn" onclick="say('hi')">Say hi</button><button class="tbtn" onclick="log('You attack the training dummy.')">Attack</button></div>
+<div style="margin-top:6px"><span id="posText">Pos: 208, 148</span> <span id="dirText">Facing: South</span> <span style="color:#909090">(WASD / arrows turn + move, like TLG)</span></div>
+</div>
+<div class="miniwindow" id="actionWindow"><div class="mw-head"><b>Action Bar</b></div><div class="actionbar" id="actionbar"></div></div>
+<div class="miniwindow" id="consoleWindow"><div class="mw-head"><b>Console</b></div><div id="consoleLog"></div><input id="consoleIn" placeholder="Type a message, or /outfit 129, /npc, /heal" onkeydown="if(event.key==='Enter'){consoleSend()}"></div>
+</div>
+<div class="side">
+<div class="miniwindow" id="sideWindow"><div class="mw-head"><b>Side Panel</b></div><div class="sidebtns" id="sidebtns"></div><div id="panelNote" style="margin-top:8px;color:#909090">Click a button. Skills is live below; others log to the console for now — plug each module in here.</div></div>
+<div class="miniwindow" id="skillsPanel"><div class="mw-head"><img src="__IMG_topbuttons_skills__" style="width:12px;height:12px"><b>Skills</b><button class="mw-icon" onclick="document.getElementById('skillsMenu').classList.toggle('open')">≡</button><button class="mw-icon" onclick="toggleMinimise('skillsPanel')">–</button><button class="mw-icon" onclick="closeWindow('skillsPanel')">×</button></div><div class="skills-menu" id="skillsMenu">
+<div><button class="tbtn" onclick="log('Experience counter reset.')">Reset Experience Counter</button></div>
+<label><input type="checkbox" checked onchange="toggleSkill('level',this.checked)"> Level</label>
+<label><input type="checkbox" checked onchange="toggleSkill('stamina',this.checked)"> Stamina</label>
+<label><input type="checkbox" checked onchange="toggleSkill('offline',this.checked)"> Offline Training</label>
+<label><input type="checkbox" checked onchange="toggleSkill('magic',this.checked)"> Magic</label>
+<label><input type="checkbox" checked onchange="toggleSkill('fist',this.checked)"> Fist</label>
+<label><input type="checkbox" checked onchange="toggleSkill('club',this.checked)"> Club</label>
+<label><input type="checkbox" checked onchange="toggleSkill('sword',this.checked)"> Sword</label>
+<label><input type="checkbox" checked onchange="toggleSkill('axe',this.checked)"> Axe</label>
+<label><input type="checkbox" checked onchange="toggleSkill('distance',this.checked)"> Distance</label>
+<label><input type="checkbox" checked onchange="toggleSkill('shielding',this.checked)"> Shielding</label>
+<label><input type="checkbox" checked onchange="toggleSkill('fishing',this.checked)"> Fishing</label>
+</div>
+<div class="skill-row" id="skill-level"><span class="n">Level</span><span class="v" id="levelVal">100</span></div><div class="pbar"><i style="width:62%"></i></div>
+<div class="skill-row"><span class="n xp">XP</span><span class="v xp" id="xpVal">15,694,800</span></div>
+<div class="skill-row"><span class="n">Hit Points</span><span class="v" id="hpVal">100</span></div>
+<div class="skill-row"><span class="n">Mana</span><span class="v" id="mpVal">80</span></div>
+<div class="skill-row"><span class="n">Soul Points</span><span class="v">100</span></div>
+<div class="skill-row"><span class="n">Capacity</span><span class="v">1200</span></div>
+<div class="skill-row"><span class="n">Speed</span><span class="v">220</span></div><div class="skill-row" id="skill-stamina"><span class="n">Stamina</span><span class="v">42:00</span></div><div class="pbar"><i style="width:85%"></i></div><div class="skill-row" id="skill-offline"><span class="n">Offline Training</span><span class="v">100%</span></div><div class="pbar"><i style="width:100%"></i></div>
+<hr style="border-color:#444">
+<div id="combatSkills"></div>
+</div>
+<div class="miniwindow" id="inventoryWindow"><div class="mw-head"><b>Inventory</b></div><div style="display:flex;gap:4px;flex-wrap:wrap" id="inv"></div></div>
+</div>
+</div>
+<div class="miniwindow" id="outfitWindow"><div class="mw-head"><b>Outfit Picker</b></div>
+<div class="picker-centre">
+<div><img id="outfitPreview" src="https://sleqqus.com/tlg/outfit/v1/1501/128:78:69:58:76.png" style="width:256px;height:256px;background:#1e1e1e;border:1px solid #000"><div id="outfitLabel">Citizen — 128</div></div>
+<div class="picker-row"><button class="tbtn" onclick="setSize(128)">x1</button><button class="tbtn" onclick="setSize(256)">x2</button><button class="tbtn" onclick="setSize(384)">x3</button></div>
+<div class="picker-row"><button class="tbtn partbtn is-selected" data-part="head" onclick="setPart('head',this)">Head</button><button class="tbtn partbtn" data-part="body" onclick="setPart('body',this)">Body</button><button class="tbtn partbtn" data-part="legs" onclick="setPart('legs',this)">Legs</button><button class="tbtn partbtn" data-part="feet" onclick="setPart('feet',this)">Feet</button></div>
+<div class="colour-row"><label>Head <input id="cHead" value="78" size="4" onchange="syncMarker();updatePlayer()"></label><label>Body <input id="cBody" value="69" size="4" onchange="syncMarker();updatePlayer()"></label><label>Legs <input id="cLegs" value="58" size="4" onchange="syncMarker();updatePlayer()"></label><label>Feet <input id="cFeet" value="76" size="4" onchange="syncMarker();updatePlayer()"></label></div>
+<div class="colormap" id="colormap" tabindex="0" onclick="pickColor(event)" onkeydown="colormapKeys(event)"><div class="colormap_border" id="colormapMarker"></div></div>
+<div class="picker-row" style="gap:24px"><label class="tibia-checkbox"><input type="checkbox" id="addon1" onchange="updateAddons()"> <span>Addon 1</span></label><label class="tibia-checkbox"><input type="checkbox" id="addon2" onchange="updateAddons()"> <span>Addon 2</span></label></div>
+<div style="width:100%;max-width:480px;margin:0 auto"><label>Direct</label><input id="directOut" readonly></div>
+</div>
+<div style="margin-top:14px">
+<div class="picker-row" style="margin-bottom:6px"><button class="tbtn partbtn is-selected" id="sexMale" onclick="setSex('male')">Male</button><button class="tbtn partbtn" id="sexFemale" onclick="setSex('female')">Female</button><input id="tileSearch" placeholder="Search outfits..." style="flex:1;min-width:120px;max-width:300px" oninput="renderTiles()"></div>
+<div class="tiles" id="outfitTiles"></div>
+<div style="margin-top:12px;text-align:center"><b>Mounts</b> <button class="tbtn" onclick="setMount(0,'')">No mount</button></div>
+<div class="tiles" id="mountTiles" style="margin-top:6px"></div>
+</div>
+</div>
+<div class="miniwindow" id="npcWindow"><div class="mw-head"><b>NPC Dialog Editor</b></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><div style="flex:1;min-width:240px">
+<label>NPC name</label><input id="npcName" value="Billy">
+<label>Greeting</label><input id="npcGreet" value="Hello, traveller! Ask me about job, trade, or pan.">
+<label>Topics (topic|reply, one per line)</label><textarea id="npcTopics" rows="4">job|I always need help around the farm. Bring me a pan and I'll reward you.
+trade|Take a look at my goods, friend.
+pan|A sturdy pan! Bring me one and I'll pay you well.
+bye|Safe travels, friend.</textarea>
+<button class="tbtn" onclick="npcSay('hi')">Preview: say hi</button>
+<button class="tbtn" onclick="exportNpc()">Export Lua</button>
+</div><div style="flex:1;min-width:240px"><div id="chat"></div><div style="margin-top:6px;display:flex;gap:4px"><input id="chatIn" placeholder="job, trade, pan, bye"><button class="tbtn" onclick="npcChat()">Say</button></div><pre id="npcOut" style="white-space:pre-wrap;color:#909090"></pre></div></div>
+</div>
+<script>
+const LISTS=__LISTS_JSON__;
+const COMBAT=[['Magic','__IMG_icons_icon_magic__','magic'],['Fist','__IMG_icons_icon_fist__','fist'],['Club','__IMG_icons_icon_club__','club'],['Sword','__IMG_icons_icon_sword__','sword'],['Axe','__IMG_icons_icon_axe__','axe'],['Distance','__IMG_icons_icon_distance__','distance'],['Shielding','__IMG_icons_icon_shielding__','shielding'],['Fishing','__IMG_icons_icon_fishing__','fishing']];
+const BUTTONS=[['Options','__IMG_options_button_options__'],['Skills','__IMG_options_button_skills__'],['Spells','__IMG_options_button_spells__'],['Quest Log','__IMG_options_button_questlog__'],['Battle','__IMG_options_button_battlelist__'],['VIP','__IMG_options_button_vip__'],['Control','__IMG_options_button_control__'],['Prey','__IMG_options_button_preydialog__'],['Bosstiary','__IMG_options_ButtonBosstiary__'],['Logout','__IMG_options_button_logout__']];
+let look=128,lookName='Citizen',px=208,py=148,dir=2,sex='male',part='head',addons=0,mount=0,mountName='';
+const DIRS=['North','East','South','West'];
+function colors(){return [parseInt(document.getElementById('cHead').value)||0,parseInt(document.getElementById('cBody').value)||0,parseInt(document.getElementById('cLegs').value)||0,parseInt(document.getElementById('cFeet').value)||0]}
+function outfitUrl(id){const c=colors();let p=[id,c[0],c[1],c[2],c[3],addons,dir,0,mount];const dflt=[0,0,0,0,0,0,2,0,0];while(p.length>5&&p[p.length-1]===dflt[p.length-1])p.pop();return 'https://sleqqus.com/tlg/outfit/v1/1501/'+p.join(':')+'.png'}
+function setDir(d){dir=d;updatePlayer();document.getElementById('dirText').textContent='Facing: '+DIRS[d]}
+function rotateChar(){setDir((dir+1)%4);log('Rotate — now facing '+DIRS[dir])}
+function walkStep(){const step={0:[0,-32],1:[32,0],2:[0,32],3:[-32,0]}[dir];move(step[0],step[1],dir)}
+function updatePlayer(){document.getElementById('player').src=outfitUrl(look);document.getElementById('outfitPreview').src=outfitUrl(look);document.getElementById('outfitLabel').textContent=lookName+' — '+look+(mountName?' on '+mountName:'');document.getElementById('directOut').value=outfitUrl(look)}
+function setPart(p,el){part=p;document.querySelectorAll('[data-part]').forEach(b=>b.classList.toggle('is-selected',b.dataset.part===p));syncMarker()}
+function colorForPart(){const map={head:'cHead',body:'cBody',legs:'cLegs',feet:'cFeet'};return parseInt(document.getElementById(map[part]).value)||0}
+function syncMarker(){const c=colorForPart();const col=c%19,row=Math.floor(c/19);const m=document.getElementById('colormapMarker');if(m){m.style.left=(col*13+1)+'px';m.style.top=(row*13+1)+'px'}}
+function pickColor(e){const r=document.getElementById('colormap').getBoundingClientRect();const col=Math.max(0,Math.min(18,Math.floor((e.clientX-r.left)/13)));const row=Math.max(0,Math.min(6,Math.floor((e.clientY-r.top)/13)));const v=Math.min(row*19+col,132);const map={head:'cHead',body:'cBody',legs:'cLegs',feet:'cFeet'};document.getElementById(map[part]).value=v;syncMarker();updatePlayer()}
+function colormapKeys(e){let v=colorForPart();if(e.key==='ArrowRight')v=Math.min(132,v+1);else if(e.key==='ArrowLeft')v=Math.max(0,v-1);else if(e.key==='ArrowDown')v=Math.min(132,v+19);else if(e.key==='ArrowUp')v=Math.max(0,v-19);else return;const map={head:'cHead',body:'cBody',legs:'cLegs',feet:'cFeet'};document.getElementById(map[part]).value=v;syncMarker();updatePlayer();e.preventDefault()}
+function updateAddons(){addons=(document.getElementById('addon1').checked?1:0)+(document.getElementById('addon2').checked?2:0);updatePlayer()}
+function setSize(s){const p=document.getElementById('outfitPreview');p.style.width=s+'px';p.style.height=s+'px'}
+function setSex(s){sex=s;document.getElementById('sexMale').classList.toggle('is-selected',s==='male');document.getElementById('sexFemale').classList.toggle('is-selected',s==='female');const list=LISTS['1501'][s];if(list&&list.length){look=list[0][0];lookName=list[0][1]}renderTiles();updatePlayer()}
+function renderTiles(){const q=(document.getElementById('tileSearch').value||'').toLowerCase();const list=(LISTS['1501'][sex]||[]).filter(o=>!q||o[1].toLowerCase().includes(q)||String(o[0]).includes(q));document.getElementById('outfitTiles').innerHTML=list.map(o=>`<img src="https://sleqqus.com/tlg/outfit/v1/1501/${o[0]}:78:69:58:76.png" data-id="${o[0]}" title="${o[1]} ${o[0]}" class="${o[0]===look?'sel':''}" onclick="setOutfit(${o[0]},'${o[1].replace(/'/g,'')}')">`).join('');document.getElementById('mountTiles').innerHTML=(LISTS['1501'].mount||[]).map(o=>`<img src="https://sleqqus.com/tlg/outfit/v1/1501/${o[0]}:78:69:58:76.png" data-id="${o[0]}" title="${o[1]} ${o[0]}" class="${o[0]===mount?'sel':''}" onclick="setMount(${o[0]},'${o[1].replace(/'/g,'')}')">`).join('')}
+function setMount(id,name){mount=id;mountName=name;renderTiles();updatePlayer();log(name?('Mounted '+name+' ('+id+')'):'Mount removed')}
+function log(t){const d=document.createElement('div');d.textContent=t;document.getElementById('consoleLog').appendChild(d);document.getElementById('consoleLog').scrollTop=9999}
+function say(t){log('Billy says: '+t)}
+function move(dx,dy,d){if(d!==undefined)setDir(d);px=Math.max(0,Math.min(416,px+dx));py=Math.max(0,Math.min(296,py+dy));const p=document.getElementById('player');p.style.left=px+'px';p.style.top=py+'px';document.getElementById('playerName').style.left=px+'px';document.getElementById('playerName').style.top=(py-16)+'px';document.getElementById('posText').textContent='Pos: '+px+', '+py}
+function setOutfit(id,name){look=id;lookName=name;renderTiles();updatePlayer();log('Outfit changed to '+name+' ('+id+')')}
+let skillState={level:100,xp:15694800};function updateSkills(){document.getElementById('levelVal').textContent=skillState.level;document.getElementById('xpVal').textContent=skillState.xp.toLocaleString('en-US');document.getElementById('hpVal').textContent=100;document.getElementById('mpVal').textContent=80;log('Skills: Level '+skillState.level+', XP '+skillState.xp)}
+function consoleSend(){const v=document.getElementById('consoleIn').value.trim();document.getElementById('consoleIn').value='';if(!v)return;if(v.startsWith('/outfit ')){const id=+v.split(' ')[1];const f=(LISTS['1501'][sex]||[]).find(o=>o[0]===id);if(f)setOutfit(id,f[1]);else log('Unknown outfit '+id);return}if(v.startsWith('/level ')){skillState.level=+v.split(' ')[1];updateSkills();return}
+if(v.startsWith('/xp ')){skillState.xp=+v.split(' ')[1];updateSkills();return}
+if(v.startsWith('/mount ')){const id=+v.split(' ')[1];const f=(LISTS['1501'].mount||[]).find(o=>o[0]===id);if(f)setMount(id,f[1]);else log('Unknown mount '+id);return}
+if(v==='/npc'){document.getElementById('npcName').scrollIntoView();npcSay('hi');return}if(v==='/heal'){log('You feel healed.');return}log('You say: '+v)}
+function npcTopics(){const m={};document.getElementById('npcTopics').value.split('\n').forEach(l=>{const p=l.split('|');if(p.length>=2)m[p[0].trim().toLowerCase()]=p.slice(1).join('|').trim()});return m}
+function npcSay(word){const t=npcTopics();const r=t[word.toLowerCase()]||document.getElementById('npcGreet').value;const c=document.getElementById('chat');c.innerHTML+='<div><span class="you">You say: '+word+'</span></div><div><span class="npc">'+document.getElementById('npcName').value+' says: '+r+'</span></div>'}
+function npcChat(){const v=document.getElementById('chatIn').value.trim();document.getElementById('chatIn').value='';if(v)npcSay(v)}
+function exportNpc(){const t=npcTopics();let lua='-- NPC: '+document.getElementById('npcName').value+'\nlocal npc = {}\nnpc.greeting = "'+document.getElementById('npcGreet').value+'"\n';for(const k in t)lua+='npc.topics["'+k+'"] = "'+t[k]+'"\n';document.getElementById('npcOut').textContent=lua}
+document.getElementById('combatSkills').innerHTML=COMBAT.map(c=>`<div id="skill-${c[2]}"><div class="skill-row"><img src="${c[1]}"><span class="n">${c[0]}</span><span class="v">10</span></div><div class="pbar"><i style="width:40%"></i></div></div>`).join('');
+function sideButton(name,el){el.classList.toggle('on');if(name==='Skills'){const w=document.getElementById('skillsPanel');setWindowVisible('skillsPanel',w.style.display==='none');return}log(name+' button — panel stub, plug module here.')}
+document.getElementById('sidebtns').innerHTML=BUTTONS.map(b=>`<button class="sidebtn" title="${b[0]}" onclick="sideButton('${b[0]}',this)"><img src="${b[1]}"></button>`).join('');
+document.getElementById('actionbar').innerHTML=COMBAT.map((c,i)=>`<div class="slot" onclick="log('Cast: ${c[0]}')"><span>F${i+1}</span><img src="${c[1]}"></div>`).join('')+Array.from({length:8},(_,i)=>`<div class="slot" onclick="log('Empty action slot ${i+5}')"><span>F${i+5}</span></div>`).join('');
+document.getElementById('inv').innerHTML=Array.from({length:10},()=>`<div class="slot"></div>`).join('');
+renderTiles();syncMarker();updatePlayer();
+document.addEventListener('keydown',e=>{const k={KeyW:[0,-32,0],KeyD:[32,0,1],KeyS:[0,32,2],KeyA:[-32,0,3],ArrowUp:[0,-32,0],ArrowRight:[32,0,1],ArrowDown:[0,32,2],ArrowLeft:[-32,0,3]}[e.code];if(k&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='TEXTAREA'){e.preventDefault();move(k[0],k[1],k[2])}});
+
+function setWindowVisible(id,visible){const w=document.getElementById(id);if(!w)return;w.style.display=visible?'':'none';const t=document.querySelector(`[data-panel-toggle="${id}"]`);if(t)t.classList.toggle('is-selected',visible)}
+function closeWindow(id){setWindowVisible(id,false);log(document.querySelector('#'+id+' .mw-head b').textContent+' closed — reopen it from Panels.')}
+function toggleMinimise(id){document.getElementById(id).classList.toggle('minimised')}
+function toggleSkill(key,show){const el=document.getElementById('skill-'+key);if(el)el.style.display=show?'':'none'}
+const PANELS=[['gameWindow','Game'],['actionWindow','Action Bar'],['consoleWindow','Console'],['sideWindow','Side Panel'],['skillsPanel','Skills'],['inventoryWindow','Inventory'],['outfitWindow','Outfit Picker'],['npcWindow','NPC Dialog']];
+document.getElementById('panelToggles').innerHTML=PANELS.map(p=>`<button class="tbtn is-selected" data-panel-toggle="${p[0]}" onclick="setWindowVisible('${p[0]}',document.getElementById('${p[0]}').style.display==='none')">${p[1]}</button>`).join('');
+document.querySelectorAll('.miniwindow').forEach(w=>{if(!w.id||w.id==='panelsBar'||w.id==='skillsPanel')return;const h=w.querySelector('.mw-head');if(!h)return;const min=document.createElement('button');min.className='mw-icon';min.textContent='–';min.onclick=()=>toggleMinimise(w.id);const clo=document.createElement('button');clo.className='mw-icon';clo.textContent='×';clo.onclick=()=>closeWindow(w.id);h.appendChild(min);h.appendChild(clo)});
+log('Welcome to Mini Client v5. Try /outfit 129, /npc, or click an outfit tile.');
+npcSay('hi');
+</script></body></html>

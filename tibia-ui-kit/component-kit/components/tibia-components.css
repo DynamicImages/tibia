@@ -1,0 +1,58 @@
+/* Tibia UI Design System — shared tokens + components.
+   Lanes: TRUE-TIBIA = TLG / tool.html / OTClient chrome (use for new tools).
+          KIT = earlier kit rebuilds (v1-v6, v7-tlg) — useful later, NOT true Tibia feel.
+   Assets are shared, not copied per component: this file lives in
+   component-kit/components/, so ../tlg-assets/ and ../recolor-assets/
+   resolve to tibia-ui-kit/tlg-assets/ and tibia-ui-kit/recolor-assets/.
+   Tibia UI font is a data URI in tool.html / mini-client templates — copy
+   that @font-face block if you need it outside the kit folder. */
+/* --- Backgrounds: v7-recolor, page only, NOT panels --- */
+.bg-recolor-page{background:#191919 url('../recolor-assets/background-dark.95edca67.png') repeat;color:#dfdfdf}
+.panel-recolor{background:#232323 url('../recolor-assets/background-regular.b0337118.png') repeat;border:1px solid #000;outline:1px solid #555}
+/* --- TRUE-TIBIA: TLG window --- */
+.tibia-window{box-sizing:border-box;color:silver;word-spacing:-2px;text-align:left;background:url('../tlg-assets/tbg-DrKcn9CQ.png');border:4px solid;border-top-width:17px;border-image:url('../tlg-assets/tibia-window-piZweI8p.png') 17 4 4 repeat;position:relative;overflow:visible;padding:18px 10px 10px;font:16px/10px 'Tibia UI',Verdana,sans-serif}
+.tibia-window__header{position:absolute;top:-12px;left:0;width:100%;text-align:center;color:#8f8f8f;font:16px/10px 'Tibia UI',Verdana,sans-serif}
+/* --- TRUE-TIBIA: TLG button, widths micro 38 / small 43 / medium 54 / default 58 / big 64 / huge 72 --- */
+.tibia-button{box-sizing:border-box;letter-spacing:-1px;color:silver;white-space:nowrap;background:url('../tlg-assets/tbg-DrKcn9CQ.png');border:1px solid #00000073;border-color:#ffffff3d #00000073 #00000073 #ffffff3d;grid-template-columns:1fr auto;place-items:center;height:20px;padding:2px 6px 0;font:8px/16px 'Tibia Small',Arial,sans-serif;display:inline-grid;cursor:pointer}
+.tibia-button:active,.tibia-button.is-selected{border-color:#00000073 #ffffff3d #ffffff3d #00000073;padding:3px 5px 0 7px}
+.tibia-button.micro{width:38px}.tibia-button.small{width:43px}.tibia-button.medium{width:54px}.tibia-button.default{width:58px}.tibia-button.big{width:64px}.tibia-button.huge{width:72px}
+/* --- TRUE-TIBIA: input / pill select --- */
+.tibia-input{box-sizing:border-box;appearance:none;color:silver;caret-color:silver;background:#363636;border:1px solid #747474;border-color:#2b2b2b #747474 #747474 #2b2b2b;border-radius:0;outline:none;height:20px;padding:4px 3px;font:16px/10px 'Tibia UI',Verdana,sans-serif}
+.tibia-select{box-sizing:border-box;color:silver;background:#363636;border:1px solid #747474;border-color:#2b2b2b #747474 #747474 #2b2b2b;height:20px;padding:2px 6px;font:16px/10px 'Tibia UI',Verdana,sans-serif}
+/* --- TRUE-TIBIA: checkbox 12x12 --- */
+.tibia-checkbox{display:flex;align-items:center;gap:6px;color:#afafaf;word-spacing:-2px;padding:0 5px;cursor:pointer}
+.tibia-checkbox input{appearance:none;width:12px;height:12px;background:#363636;border:1px solid #262626;border-color:#262626 #737373 #737373 #262626;margin:0;padding:0}
+.tibia-checkbox input:checked{background-image:url('../tlg-assets/checkbox_check-BO1ozZ95.png');background-repeat:no-repeat;background-position:center}
+/* --- TRUE-TIBIA: colour picker, 19 cols x 7 rows = 133 colours, marker left=col*13+1, top=row*13+1 --- */
+.colormap{background-image:url('../tlg-assets/color_map-RJcvcitd.png');width:248px;height:92px;position:relative;cursor:pointer}
+.colormap_border{width:12px;height:12px;position:absolute;background-repeat:no-repeat}
+/* --- TRUE-TIBIA: outfit tiles --- */
+.tiles{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.tiles img{width:64px;height:64px;image-rendering:pixelated;cursor:pointer;background:#1e1e1e;border:1px solid #000}
+.tiles img.sel{outline:2px solid #e8c878}
+/* TLG list picker: 64x64 left, name, ID below */
+.tile-list{overflow-y:auto;flex:1;padding:2px}
+.tile{display:grid;grid-template-rows:auto auto;grid-template-columns:64px 1fr;gap:6px 12px;width:100%;padding:4px;margin-bottom:2px;cursor:pointer}
+.tile-image{grid-row:1/3;width:64px;height:64px;margin-top:-10px;pointer-events:none}
+.tile-name{font:16px/10px 'Tibia UI',Verdana,sans-serif;color:silver;align-self:end}
+.tile-id{font:8px/10px 'Tibia Small',Arial,sans-serif;color:#707070;align-self:start}
+/* --- OTCLIENT: side-panel button, 40x20 file, 20x20 clip, pressed = right half --- */
+.sidebtn{width:20px;height:20px;overflow:hidden;padding:0;border:0;background:#1e1e1e;cursor:pointer}
+.sidebtn img{width:40px;height:20px;max-width:none;image-rendering:pixelated}
+.sidebtn.on img{margin-left:-20px}
+/* --- OTCLIENT / TRUE-TIBIA: value/count on the right --- */
+.value-right{display:flex;align-items:center;gap:6px;padding:2px 0}
+.value-right .label{flex:1}
+.value-right .value{text-align:right}
+.value-right .xp{color:#1bd625}
+.pbar{height:5px;background:#111;border:1px solid #000;margin:2px 0 4px}
+.pbar i{display:block;height:100%;background:#2a8a2a}
+/* --- OTCLIENT: MiniWindow header icons (transparent, not buttons) --- */
+.mw-icon{background:transparent;border:0;color:#9d9d9d;font-family:Verdana,sans-serif;font-size:11px;padding:0 3px;cursor:pointer;line-height:1}
+/* --- KIT lane (not true Tibia feel, kept for later reuse) --- */
+.kit-window{background:#232323;border:1px solid #000;outline:1px solid #555;box-shadow:0 10px 30px rgba(0,0,0,.6);padding:12px}
+.kit-btn{font:11px Verdana;color:#dfdfdf;background:linear-gradient(#4a4a4a,#2f2f2f 50%,#262626);border:1px solid #000;outline:1px solid #5a5a5a;padding:4px 12px;cursor:pointer}
+.kit-btn:hover{filter:brightness(1.25)}
+.kit-inp{background:#363636;border:1px solid #000;outline:1px solid #3a3a3a;color:#c0c0c0;font:11px Verdana;padding:4px 6px}
+/* --- Scrollbar, tile-list style --- */
+.scroll::-webkit-scrollbar{width:10px}.scroll::-webkit-scrollbar-thumb{background:#5a5a5a}.scroll::-webkit-scrollbar-track{background:#2b2b2b}

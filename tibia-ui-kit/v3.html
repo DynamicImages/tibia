@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tibia UI Kit v3 — Eighth Dawn / OTClient style</title>
+<style>
+:root{
+  --text:#dfdfdf; --text2:#c0c0c0; --text-dim:#909090; --text-dark:#8f8f8f;
+  --panel:#232323; --panel2:#2b2b2b; --panel-flat:#1e1e1e; --input-bg:#363636;
+  --list-bg:#484848; --sel:#808080; --gold:#d8b25c; --gold2:#e8c878;
+  --red:#f75f5f; --green:#4caf50; --blue:#4a90d9; --border:#000; --border-light:#5a5a5a; --border-mid:#3a3a3a;
+  --hp:#d32f2f; --mp:#2b6cb0; --xp:#7fb069;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#111 url('') repeat;color:var(--text);font-family:Verdana,Geneva,sans-serif;font-size:11px;line-height:1.45}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(1200px 500px at 50% -10%,rgba(216,178,92,.12),transparent 60%),linear-gradient(#171717,#0e0e0e);z-index:-1}
+a{color:var(--gold2)}
+h1{font-size:22px;margin:0 0 4px;letter-spacing:.3px;color:#fff}
+h1 span{color:var(--gold)}
+h2{font-size:14px;margin:28px 0 10px;color:var(--gold2);border-bottom:1px solid #3a3a3a;padding-bottom:6px}
+h3{font-size:11px;margin:14px 0 8px;color:#fff;text-transform:uppercase;letter-spacing:.6px}
+p{color:var(--text2);max-width:900px}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 18px 60px}
+.topbar{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.badge{display:inline-block;border:1px solid #5a4d2a;background:#2a2415;color:var(--gold2);padding:3px 8px;font-size:10px;letter-spacing:.5px}
+.note{border:1px solid #3a3a3a;background:#1c1c1c;padding:10px 12px;color:var(--text2)}
+.note b{color:#fff}
+/* ---- OTClient windows ---- */
+.tb-window{background:linear-gradient(#2e2e2e,#232323);border:1px solid #000;outline:1px solid #555;box-shadow:0 0 0 1px #1a1a1a,0 10px 30px rgba(0,0,0,.6);padding:36px 16px 16px;position:relative;min-width:200px}
+.tb-window:before{content:attr(data-title);position:absolute;top:0;left:0;right:0;height:27px;display:flex;align-items:center;padding:0 12px;font-family:Verdana,sans-serif;font-size:11px;color:var(--text);background:linear-gradient(#3d3d3d,#262626);border-bottom:1px solid #000;text-shadow:1px 1px 0 #000}
+.tb-window:after{content:"✕";position:absolute;top:5px;right:8px;width:16px;height:16px;display:grid;place-items:center;background:#3a3a3a;border:1px solid #000;color:#ddd;font-size:10px;cursor:pointer}
+.tb-window.popup{padding-top:17px}
+.tb-window.popup:before{height:17px;font-weight:bold;color:var(--text-dim);font-size:11px}
+.tb-mini{background:#232323;border:1px solid #000;outline:1px solid #444}
+.tb-mini-h{background:linear-gradient(#3d3d3d,#262626);border-bottom:1px solid #000;padding:5px 8px;font-weight:bold;color:var(--text);display:flex;justify-content:space-between}
+.tb-panel{background:var(--panel-flat);border:1px solid #000;outline:1px solid #2e2e2e;padding:10px}
+.tb-panel-light{background:#2e2e2e;border:1px solid #000;padding:10px}
+.tb-flat{background-image:linear-gradient(#262626,#1e1e1e);border:1px solid #000;box-shadow:inset 0 0 0 1px #3a3a3a;padding:10px}
+hr.tb{border:0;border-top:1px solid #000;border-bottom:1px solid #3a3a3a;margin:12px 0}
+/* ---- Buttons: OTClient Button 43x20, QtButton, TabButton ---- */
+.tb-btn{font-family:Verdana,sans-serif;font-size:11px;color:var(--text);background:linear-gradient(#4a4a4a,#2f2f2f 50%,#262626);border:1px solid #000;outline:1px solid #5a5a5a;box-shadow:inset 0 1px 0 rgba(255,255,255,.18);padding:4px 14px;min-width:43px;min-height:20px;cursor:pointer;text-shadow:1px 1px 0 #000}
+.tb-btn:hover{filter:brightness(1.25)}
+.tb-btn:active{transform:translate(1px,1px);filter:brightness(.9)}
+.tb-btn:disabled{color:#dfdfdf88;opacity:.8;cursor:default}
+.tb-btn.gold{background:linear-gradient(#6b5a22,#4a3d15);color:#ffe9a8}
+.tb-btn.red{background:linear-gradient(#6b2a2a,#3d1a1a)}
+.tb-btn.small{padding:2px 8px;min-height:18px}
+.tb-tabs{display:flex;gap:2px}
+.tb-tab{background:linear-gradient(#3a3a3a,#242424);border:1px solid #000;border-bottom:0;color:var(--text);padding:5px 12px 6px;cursor:pointer;font-size:11px}
+.tb-tab.on{background:#2b2b2b;color:#fff;box-shadow:inset 0 2px 0 var(--gold)}
+.tb-tab:hover{filter:brightness(1.2)}
+/* ---- Forms ---- */
+.tb-input{background:var(--input-bg);border:1px solid #000;outline:1px solid #3a3a3a;color:var(--text2);font:11px Verdana,sans-serif;padding:4px 6px;width:100%}
+.tb-input:focus{outline:1px solid var(--gold)}
+.tb-input::selection{background:var(--sel);color:#fff}
+select.tb-input{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#ccc 50%),linear-gradient(135deg,#ccc 50%,transparent 50%);background-position:calc(100% - 14px) 50%,calc(100% - 9px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:22px}
+label.tb-check{display:flex;gap:7px;align-items:center;cursor:pointer;color:var(--text2);margin:5px 0}
+label.tb-check input{accent-color:#888;width:13px;height:13px}
+.tb-range{width:100%;accent-color:var(--gold)}
+.tb-progress{height:12px;background:#111;border:1px solid #000;outline:1px solid #3a3a3a;position:relative;overflow:hidden}
+.tb-progress>i{display:block;height:100%}
+.tb-scroll{max-height:130px;overflow:auto;padding-right:6px}
+.tb-scroll::-webkit-scrollbar{width:12px}
+.tb-scroll::-webkit-scrollbar-track{background:#1a1a1a;border:1px solid #000}
+.tb-scroll::-webkit-scrollbar-thumb{background:linear-gradient(#555,#333);border:1px solid #000}
+/* ---- Game HUD ---- */
+.slot{width:32px;height:32px;background:#1a1a1a;border:1px solid #000;outline:1px solid #3a3a3a;display:grid;place-items:center;font-size:16px;position:relative}
+.slot.sel{outline:2px solid var(--gold)}
+.slot small{position:absolute;right:2px;bottom:0;font-size:9px;color:#fff;text-shadow:1px 1px 0 #000}
+.grid{display:grid;gap:10px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:800px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.bar{height:14px;background:#111;border:1px solid #000;position:relative;overflow:hidden}
+.bar>i{display:block;height:100%}
+.bar span{position:absolute;inset:0;display:grid;place-items:center;font-size:10px;color:#fff;text-shadow:1px 1px 0 #000}
+.chip{display:inline-block;border:1px solid #000;outline:1px solid #3a3a3a;background:#2b2b2b;padding:3px 8px;margin:2px;cursor:pointer}
+.chip.sel{outline:2px solid var(--gold);background:#3d3518;color:#ffe9a8}
+.swatch{width:22px;height:22px;border:1px solid #000;outline:1px solid #555;cursor:pointer;display:inline-block;margin:2px}
+.swatch.sel{outline:2px solid #fff}
+canvas.pixel{image-rendering:pixelated;background:#0d0d0d;border:1px solid #000;outline:1px solid #3a3a3a}
+canvas.big{image-rendering:pixelated}
+.modal-back{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;place-items:center;z-index:50}
+.modal-back.open{display:grid}
+.tooltip{position:relative}
+.tooltip:hover:after{content:attr(data-tip);position:absolute;left:50%;bottom:120%;transform:translateX(-50%);background:#1e1e1c;border:1px solid var(--gold);color:#ffe9a8;padding:5px 8px;white-space:nowrap;z-index:20;font-size:11px}
+.kbd{border:1px solid #555;border-bottom-width:2px;background:#222;padding:1px 5px;font-size:10px}
+code{background:#111;border:1px solid #333;padding:2px 5px;color:#ffe9a8;word-break:break-all}
+pre{background:#111;border:1px solid #333;padding:10px;overflow:auto;color:#ddd;font-size:11px}
+.toc{position:sticky;top:0;background:#141414;border-bottom:1px solid #333;padding:8px 18px;z-index:10;display:flex;gap:14px;flex-wrap:wrap}
+.toc a{color:var(--text2);text-decoration:none}.toc a:hover{color:var(--gold2)}
+.game-mock{display:grid;grid-template-columns:1fr 220px;gap:0;border:1px solid #000;outline:1px solid #555;background:#000}
+.game-view{min-height:300px;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:32px 32px;background-color:#0f1a12;position:relative;display:grid;place-items:center}
+.game-side{background:#232323;border-left:1px solid #000}
+</style></head>
+<body>
+<nav class="toc"><b style="color:var(--gold)">TIBIA UI KIT</b><a href="#windows">Windows</a><a href="#buttons">Buttons &amp; Forms</a><a href="#hud">Game HUD</a><a href="#tlg">LookType Generator</a><a href="#recolor">Recolor Tool</a><a href="#login">Login &amp; Dialogs</a><a href="#tokens">Tokens</a></nav>
+<div class="wrap">
+<div class="topbar"><div><div class="badge">V3 • EIGHTH DAWN • OTCLIENT 8.6 STYLE • HTML / CSS / JS — NO SPRITE RIPS</div>
+<h1>Tibia UI Kit <span>in HTML</span></h1>
+<p>True to the Tibia client look, rebuilt in clean HTML/CSS/JS. Windows, buttons, panels, inventory, console, health bars, plus two working tools in the style of the sites you flagged — a LookType/outfit generator and a sprite recolor tool. Everything below is live: click tabs, pick colours, recolor, copy code.</p></div>
+<div><button class="tb-btn gold" onclick="document.getElementById('tlg').scrollIntoView({behavior:'smooth'})">▶ Try the Outfit Tool</button>
+<button class="tb-btn" onclick="document.getElementById('recolor').scrollIntoView({behavior:'smooth'})">🎨 Try Recolor</button></div></div>
+<div class="note"><b>What this is — and isn't.</b> I inspected sleqqus.com/tlg and bestiaryarena.com/recolor, and your own OTClient in <code>monorepo/client</code>. I did <b>not</b> copy their JS/CSS or CipSoft sprites into this file. The layout, chrome and interactions are rebuilt from scratch, and the pixel characters are original code-drawn placeholders. That keeps it safe to ship for Eighth Dawn: swap the placeholder sprites for your own art later, keep the chrome. Tibia graphics remain © CipSoft; TLG itself is a fan tool, not affiliated with CipSoft.</div>
+
+<h2 id="windows">Windows, panels &amp; tabs</h2>
+<div class="grid g3">
+<div class="tb-window" data-title="Select Outfit"><p style="margin-top:0">Classic OTClient <b>Window</b>: 27px title bar, dark frame, light inner edge. Title sits in the frame, content padded 16px.</p><button class="tb-btn">OK</button> <button class="tb-btn">Cancel</button></div>
+<div class="tb-window popup" data-title="Popup"><p style="margin-top:0">NewWindow / popup style: 17px title bar, grey #909090 title, tighter padding. Used for dialogs and confirmations.</p><button class="tb-btn small">Yes</button> <button class="tb-btn small">No</button></div>
+<div><div class="tb-mini"><div class="tb-mini-h"><span>Minimap</span><span>— □ ✕</span></div><div style="padding:10px">MiniWindow: header bar + body, used for minimap, battle, VIP, containers. Draggable in the real client, static here.</div></div>
+<div class="tb-panel" style="margin-top:10px">FlatPanel / inset panel. Dark, 1px black + inner edge. Good for lists and previews.</div></div>
+</div>
+<div style="margin-top:14px"><div class="tb-tabs" id="tabs"><button class="tb-tab on" onclick="tab(this,'t1')">Default</button><button class="tb-tab" onclick="tab(this,'t2')">Say</button><button class="tb-tab" onclick="tab(this,'t3')">Server Log</button></div>
+<div class="tb-panel" id="t1">Console tab content. Chat, loot and system messages live here in the real client.</div>
+<div class="tb-panel" id="t2" style="display:none">Say channel — talk to players around you.</div>
+<div class="tb-panel" id="t3" style="display:none">Server Log — login, warnings, and system lines.</div></div>
+
+<h2 id="buttons">Buttons &amp; forms</h2>
+<div class="grid g2">
+<div class="tb-panel"><h3>Buttons</h3>
+<p><button class="tb-btn">Button</button> <button class="tb-btn gold">Premium</button> <button class="tb-btn red">Delete</button> <button class="tb-btn" disabled>Disabled</button> <button class="tb-btn small">Small</button></p>
+<p><button class="tb-btn tooltip" data-tip="Rotate [W A S D]">Rotate ↻</button> <button class="tb-btn tooltip" data-tip="Walk animation [Space]">Walk ▶</button> <span class="kbd">Ctrl</span> + <span class="kbd">C</span> copies the outfit code.</p>
+<hr class="tb"><h3>Progress &amp; bars</h3>
+<div class="tb-progress" style="margin:6px 0"><i style="width:62%;background:linear-gradient(#7fb069,#4a7a3a)"></i></div>
+<div class="tb-progress"><i style="width:35%;background:linear-gradient(#e8c878,#8a6a1a)"></i></div>
+</div>
+<div class="tb-panel"><h3>Inputs, selects, checkboxes</h3>
+<input class="tb-input" placeholder="Acc Name:" style="margin-bottom:8px"><input class="tb-input" type="password" value="password" style="margin-bottom:8px">
+<select class="tb-input" style="margin-bottom:8px"><option>Direct</option><option>XML</option><option>Lua</option><option>SQL</option><option>Outfit URL</option></select>
+<label class="tb-check"><input type="checkbox" checked> Addon 1</label><label class="tb-check"><input type="checkbox"> Addon 2</label><label class="tb-check"><input type="checkbox" checked> Remember password</label>
+<p>Volume <input class="tb-range" type="range" value="70"></p>
+<h3>Scrollable list</h3><div class="tb-scroll tb-panel" style="padding:6px"><div>Citizen — 128</div><div>Hunter — 129</div><div>Mage — 130</div><div>Knight — 131</div><div>Nobleman — 132</div><div>Summoner — 133</div><div>Warrior — 134</div><div>Barbarian — 143</div><div>Druid — 144</div><div>Wizard — 145</div></div>
+</div></div>
+
+<h2 id="hud">Game HUD — as it actually looks in game now</h2>
+<p>Top bar shows players online in game. The bottom menu with boosted creature and the Eighth Dawn watermark is login-screen only — it hides on game entry (corrected 2026-10-25). No Manage Account button: it was removed because it only duplicated Create Account.</p>
+<div class="game-mock">
+<div><div style="display:flex;justify-content:space-between;background:#232323;border-bottom:1px solid #000;padding:6px 10px"><span>🛡️ <b>Eighth Dawn</b> &nbsp;|&nbsp; <span id="pcount">1 players online</span></span><span>⚙ Options &nbsp; ✕ Logout</span></div>
+<div class="game-view"><div style="text-align:center"><div style="font-size:42px">🧙</div><div>Game view — map, creatures, effects</div><div style="color:var(--text-dim)">32×32 tile grid, character centred</div>
+<div style="margin-top:14px;display:flex;gap:8px;justify-content:center"><span class="slot sel">⚔️</span><span class="slot">🧪</span><span class="slot">🛡️</span><span class="slot">💍</span></div></div>
+<div style="position:absolute;left:10px;bottom:10px;right:10px;display:flex;gap:10px"><div style="flex:1"><div class="bar"><i style="width:82%;background:var(--hp)"></i><span>82 / 100 HP</span></div><div class="bar" style="margin-top:4px"><i style="width:64%;background:var(--mp)"></i><span>64 / 100 MP</span></div></div></div></div>
+<div style="background:#1c1c1c;border-top:1px solid #000;padding:8px"><div class="tb-tabs"><button class="tb-tab on">Default</button><button class="tb-tab">NPCs</button></div><div style="padding:8px;color:var(--text2)">Welcome to Eighth Dawn! &nbsp;<span style="color:#7fb069">Loot: 12 gold coins.</span></div><div style="display:flex;gap:6px"><input class="tb-input" placeholder="Say something…"><button class="tb-btn">Say</button></div></div></div>
+<div class="game-side">
+<div class="tb-mini-h"><span>Inventory</span><span>✕</span></div><div style="padding:8px;display:grid;grid-template-columns:repeat(4,32px);gap:4px"><span class="slot">🪖</span><span class="slot">🛡️</span><span class="slot">⚔️</span><span class="slot">👢</span><span class="slot">🧥</span><span class="slot">💍</span><span class="slot">📜</span><span class="slot"></span><span class="slot">🍖<small>3</small></span><span class="slot">🧪<small>10</small></span><span class="slot"></span><span class="slot"></span></div>
+<div class="tb-mini-h" style="border-top:1px solid #000"><span>Battle</span><span>✕</span></div><div style="padding:8px;color:var(--text2)">Rat — 45 HP<br>Demon Skeleton — 120 HP</div>
+<div class="tb-mini-h" style="border-top:1px solid #000"><span>VIP List</span><span>✕</span></div><div style="padding:8px;color:var(--text2)">🟢 Friend One<br>⚪ Friend Two</div>
+<div class="tb-mini-h" style="border-top:1px solid #000"><span>Skills</span><span>✕</span></div><div style="padding:8px">Level 8<br>Magic 12 &nbsp;|&nbsp; Sword 24</div>
+</div></div>
+<p style="color:var(--text-dim)">Action bar, hotkeys, cooldowns and the bottom menu watermark (“Eighth Dawn”) sit on the same chrome in the real client. Slots above are placeholders — swap the emoji for your own 32×32 item art.</p>
+
+<h2 id="tlg">LookType Generator — TLG layout, rebuilt</h2>
+<p>Three windows like TLG: outfit tiles left, preview centre, mounts right. Body parts are Head / Primary / Secondary / Detail (TLG's names for head / body / legs / feet). Pick a part, then a colour — the canvas character recolours live. Output format matches TLG's URL pattern: <code>looktype:head:body:legs:feet:addons:mount</code>.</p>
+<div class="grid" style="grid-template-columns:220px 1fr 200px">
+<div class="tb-window" data-title="Outfits"><input class="tb-input" id="outfitSearch" placeholder="Search…" oninput="filterOutfits(this.value)" style="margin-bottom:8px"><div class="tb-scroll" id="outfitList" style="max-height:320px"></div></div>
+<div class="tb-window" data-title="Select Outfit">
+<div style="display:flex;gap:16px;flex-wrap:wrap">
+<div style="text-align:center"><div class="tb-panel" style="padding:8px"><canvas id="outfitCanvas" class="pixel" width="64" height="80" style="width:192px;height:240px"></canvas></div>
+<div style="margin-top:8px"><button class="tb-btn small" onclick="rotateOutfit()">Rotate ↻</button> <button class="tb-btn small" onclick="walkToggle(this)">Walk ▶</button> <button class="tb-btn small" onclick="zoomOutfit()">Zoom ×2</button></div>
+<div id="outfitName" class="tb-panel" style="margin-top:8px;font-weight:bold">Citizen</div><label class="tb-check"><input type="checkbox" id="liveSprite" onchange="drawOutfit()"> Live TLG sprite (hotlinked PNG, needs net)</label><img id="liveImg" style="display:none;image-rendering:pixelated;width:128px;height:128px;border:1px solid #000;margin-top:6px" alt=""></div>
+<div style="flex:1;min-width:220px">
+<h3>Body part to colour [1–4]</h3><div id="parts"></div>
+<h3>Colour — pick a colour [arrow keys]</h3><div id="swatches"></div>
+<label class="tb-check"><input type="checkbox" id="addon1" onchange="drawOutfit()"> Addon 1</label>
+<label class="tb-check"><input type="checkbox" id="addon2" onchange="drawOutfit()"> Addon 2</label>
+<p><button class="tb-btn small" onclick="sexToggle(this)">♂ Male</button> <span style="color:var(--text-dim)">Female changes the silhouette slightly in the real TLG; here it swaps the hair row.</span></p>
+<hr class="tb"><h3>Output</h3>
+<div style="display:flex;gap:6px"><button class="tb-btn small" onclick="copyCode()">⧉ Copy</button><select class="tb-input" id="fmt" onchange="updateCode()" style="width:150px"><option>Direct</option><option>Image</option><option>Tibia</option><option>XML</option><option>SQL</option><option>Lua</option><option>Script</option></select> <select class="tb-input" id="verSel" onchange="setVersion(this.value)" style="width:90px"><option value="1501">15.01</option><option value="1098">10.98</option><option value="980">9.80</option><option value="860">8.60</option><option value="760">7.60</option><option value="740">7.40</option><option value="710">7.10</option></select></div>
+<input class="tb-input" id="outCode" readonly style="margin-top:8px"><pre id="outExport" style="display:none"></pre>
+<p style="color:var(--text-dim)">TLG share URL shape: <code>sleqqus.com/tlg/?1501/128:78:69:58:76:0:0</code> — version 1501, then the code above. Your 8.6 kit uses the same code shape; only the version number differs.</p>
+</div></div></div>
+<div class="tb-window" data-title="Mounts"><label class="tb-check"><input type="checkbox" id="useMount" onchange="drawOutfit()"> Use mount</label><div class="tb-scroll" id="mountList" style="max-height:300px"></div></div>
+</div>
+
+<div class="tb-window" data-title="Gallery" style="margin-top:12px"><p style="margin-top:0;color:var(--text2)">Shared outfits from TLG's gallery strip (live PNGs, hotlinked). Click one to load it into the editor.</p><div id="galleryStrip" style="display:flex;gap:10px;overflow-x:auto;padding:6px"></div></div>
+<h2 id="recolor">Recolor Tool — Bestiary Arena layout, rebuilt</h2>
+<p>Canvas pixel art, grouped by colour. <span class="kbd">Ctrl</span>+click a pixel = select its whole group. Hold <span class="kbd">Shift</span> over the canvas = show the original. “Ignore neutral” keeps black outlines and eyes untouched, like the original tool. Layout matches the live tool: preview flexible, palette panel 300px.</p>
+<div class="grid" style="grid-template-columns:1fr 300px">
+<div class="tb-window" data-title="Image preview">
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px"><button class="tb-btn small" onclick="recolorReset()">New</button><button class="tb-btn small" onclick="saveRecolor()">Save PNG</button><label class="tb-check" style="margin:0"><input type="checkbox" id="grpSel"> Group selection (Control)</label><label class="tb-check" style="margin:0"><input type="checkbox" id="showOrig"> Original image (Shift)</label></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><div><canvas id="reCanvas" class="pixel" width="28" height="20" style="width:336px;height:240px;cursor:crosshair"></canvas><div id="reHint" style="color:var(--text-dim);margin-top:6px">Click a colour group below, then a target colour. Ctrl+click the canvas also selects a group.</div></div>
+<div><canvas id="reOrig" class="pixel" width="28" height="20" style="width:140px;height:100px"></canvas><div style="color:var(--text-dim)">Original</div></div></div>
+</div>
+<div class="tb-window" data-title="Color palette editor">
+<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="tb-btn small" onclick="exportPalette()">Export</button><label class="tb-btn small" style="cursor:pointer">Import <input type="file" accept=".json" hidden onchange="importPalette(this.files[0])"></label><label class="tb-check" style="margin:0"><input type="checkbox" id="lockPal"> Lock</label><label class="tb-check" style="margin:0"><input type="checkbox" id="ignoreNeutral" checked onchange="drawRecolor()"> Ignore neutral</label></div>
+<p>Color group count <select class="tb-input" id="grpCount" style="width:70px" onchange="drawRecolor()"><option>3</option><option>4</option><option selected>5</option></select> &nbsp; Filter color <input class="tb-input" id="filterCol" placeholder="#rrggbb" style="width:110px" oninput="drawRecolor()"></p>
+<div id="groups"></div><pre id="palOut" style="display:none"></pre>
+</div></div>
+
+<h2 id="login">Login &amp; dialogs</h2>
+<div class="grid g2">
+<div class="tb-window" data-title="Enter Game" style="max-width:320px"><label style="color:var(--text2)">Acc Name:</label><input class="tb-input" style="margin:4px 0 10px"><label style="color:var(--text2)">Password:</label><input class="tb-input" type="password" value="password" style="margin:4px 0 10px"><label class="tb-check"><input type="checkbox" checked> Remember password</label><p><a href="#" onclick="return false" style="color:var(--text2)">Forgot password and/or email</a></p><div style="text-align:right"><button class="tb-btn" onclick="openModal()">Enter Game</button> <button class="tb-btn">Create Account</button></div></div>
+<div><div class="tb-window popup" data-title="Confirm"><p>Are you sure you want to logout?</p><div style="text-align:right"><button class="tb-btn small">Yes</button> <button class="tb-btn small">No</button></div></div>
+<p style="margin-top:12px">Context menu, tooltips and modal dialogs use the same frame. Hover the Rotate button above for a TLG-style tooltip. Click Enter Game for a modal.</p>
+<button class="tb-btn" onclick="openModal()">Open modal dialog</button></div></div>
+
+<h2 id="tokens">Design tokens — the source of truth</h2>
+<div class="grid g3">
+<div class="tb-panel"><h3>TLG (extracted)</h3><p>Window: <code>tibia-window</code> border-image 17/4/4, header #8f8f8f centred at top:-12px, body text silver #c0c0c0, font “Tibia UI”, Verdana fallback, 16px/10px.<br>Button: 20px high, Tibia Small 8px/16px, light top-left / dark bottom-right border, pressed = inverted + 1px shift.<br>Input: #363636 bg, #747474 border, silver text.<br>Tile list scrollbar: #5a5a5a on #2b2b2b.</p></div>
+<div class="tb-panel"><h3>OTClient (your repo)</h3><p>Button 43×20, #dfdfdf. Window #dfdfdf, border 6 / top 27. NewWindow #909090, border 4 / top 17. Label #dfdfdf, TextEdit #c0c0c0, selection #808080, TextQtEdit bg #363636. Fonts: verdana-11px-antialised, Verdana Bold-11px, cipsoftFont for buttons.</p></div>
+<div class="tb-panel"><h3>Bestiary Recolor (extracted)</h3><p>Next.js, canvas-based, frame PNGs (1-frame, 4-frame, background-dark/regular/darker), tibia-outlined fonts. Palette editor groups source colours, remaps each group to a target colour, neutral ignored by default.</p></div></div>
+<p style="color:var(--text-dim)">Full extraction notes (URLs, class names, API patterns — no copied code) are in <code>extracted/EXTRACTION-NOTES.md</code> next to this file. CipSoft's Tibia graphics are not included; the pixel characters here are original placeholders. Swap them for your own art before shipping.</p>
+</div>
+<div class="modal-back" id="modal" onclick="if(event.target===this)closeModal()"><div class="tb-window" data-title="Enter Game"><p>Logged in as <b>Eighth Dawn</b> player. This is a kit demo — no real login happens here.</p><div style="text-align:right"><button class="tb-btn" onclick="closeModal()">OK</button></div></div></div>
+<script>
+function tab(b,id){document.querySelectorAll('#tabs .tb-tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');['t1','t2','t3'].forEach(x=>document.getElementById(x).style.display=x===id?'block':'none')}
+function openModal(){document.getElementById('modal').classList.add('open')}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+/* ---------- v3 TLG logic — own implementation, catalog data from TLG's public outfit-lists ---------- */
+const TLG_DATA = {"1501": {"female": [[136, "Citizen"], [137, "Hunter"], [138, "Mage"], [139, "Knight"], [140, "Noblewoman"], [141, "Summoner"], [142, "Warrior"], [147, "Barbarian"], [148, "Druid"], [149, "Wizard"], [150, "Oriental"], [155, "Pirate"], [156, "Assassin"], [157, "Beggar"], [158, "Shaman"], [252, "Norsewoman"], [269, "Nightmare"], [270, "Jester"], [279, "Brotherhood"], [288, "Demon Hunter"], [324, "Yalaharian"], [329, "Newly Wed"], [336, "Warmaster"], [366, "Wayfarer"], [431, "Afflicted"], [433, "Elementalist"], [464, "Deepling"], [466, "Insectoid"], [471, "Entrepreneur"], [513, "Crystal Warlord"], [514, "Soil Guardian"], [542, "Demon"], [575, "Cave Explorer"], [578, "Dream Warden"], [618, "Glooth Engineer"], [620, "Jersey"], [632, "Champion"], [635, "Conjurer"], [636, "Beastmaster"], [664, "Chaos Acolyte"], [666, "Death Herald"], [683, "Ranger"], [694, "Ceremonial Garb"], [696, "Puppeteer"], [698, "Spirit Caller"], [724, "Evoker"], [732, "Seaweaver"], [745, "Recruiter"], [749, "Sea Dog"], [759, "Royal Pumpkin"], [845, "Rift Warrior"], [852, "Winter Warden"], [874, "Philosopher"], [885, "Arena Champion"], [900, "Lupine Warden"], [909, "Grove Keeper"], [929, "Festive"], [956, "Pharaoh"], [958, "Trophy Hunter"], [963, "Retro Warrior"], [965, "Retro Summoner"], [967, "Retro Noblewoman"], [969, "Retro Mage"], [971, "Retro Knight"], [973, "Retro Hunter"], [975, "Retro Citizen"], [1020, "Herbalist"], [1024, "Sun Priest"], [1043, "Makeshift Warrior"], [1050, "Siege Master"], [1057, "Mercenary"], [1070, "Battle Mage"], [1095, "Discoverer"], [1103, "Sinister Archer"], [1128, "Pumpkin Mummy"], [1147, "Dream Warrior"], [1162, "Percht Raider"], [1174, "Owl Keeper"], [1187, "Guidon Bearer"], [1203, "Void Master"], [1205, "Veteran Paladin"], [1207, "Lion of War"], [1211, "Golden"], [1244, "Hand of the Inquisition"], [1246, "Breezy Garb"], [1252, "Orcsoberfest Garb"], [1271, "Poltergeist"], [1280, "Herder"], [1283, "Falconer"], [1289, "Dragon Slayer"], [1293, "Trailblazer"], [1323, "Revenant"], [1332, "Jouster"], [1339, "Moth Cape"], [1372, "Rascoohan"], [1383, "Merry Garb"], [1385, "Rune Master"], [1387, "Citizen of Issavi"], [1416, "Forest Warden"], [1437, "Royal Bounacean Advisor"], [1445, "Dragon Knight"], [1450, "Arbalester"], [1456, "Royal Costume"], [1461, "Formal Dress"], [1490, "Ghost Blade"], [1501, "Nordic Chieftain"], [1569, "Fire-Fighter"], [1576, "Fencer"], [1582, "Shadowlotus Disciple"], [1598, "Ancient Aucar"], [1613, "Frost Tracer"], [1619, "Armoured Archer"], [1663, "Decaying Defender"], [1676, "Darklight Evoker"], [1681, "Flamefury Mage"], [1714, "Doom Knight"], [1723, "Draccoon Herald"], [1726, "Celestial Avenger"], [1746, "Blade Dancer"], [1775, "Rootwalker"], [1777, "Beekeeper"], [1808, "Fiend Slayer"], [1832, "Winged Druid"], [1825, "Monk"], [1838, "Martial Artist"]], "male": [[128, "Citizen"], [129, "Hunter"], [130, "Mage"], [131, "Knight"], [132, "Nobleman"], [133, "Summoner"], [134, "Warrior"], [143, "Barbarian"], [144, "Druid"], [145, "Wizard"], [146, "Oriental"], [151, "Pirate"], [152, "Assassin"], [153, "Beggar"], [154, "Shaman"], [251, "Norseman"], [268, "Nightmare"], [273, "Jester"], [278, "Brotherhood"], [289, "Demon Hunter"], [325, "Yalaharian"], [328, "Newly Wed"], [335, "Warmaster"], [367, "Wayfarer"], [430, "Afflicted"], [432, "Elementalist"], [463, "Deepling"], [465, "Insectoid"], [472, "Entrepreneur"], [512, "Crystal Warlord"], [516, "Soil Guardian"], [541, "Demon"], [574, "Cave Explorer"], [577, "Dream Warden"], [610, "Glooth Engineer"], [619, "Jersey"], [633, "Champion"], [634, "Conjurer"], [637, "Beastmaster"], [665, "Chaos Acolyte"], [667, "Death Herald"], [684, "Ranger"], [695, "Ceremonial Garb"], [697, "Puppeteer"], [699, "Spirit Caller"], [725, "Evoker"], [733, "Seaweaver"], [746, "Recruiter"], [750, "Sea Dog"], [760, "Royal Pumpkin"], [846, "Rift Warrior"], [853, "Winter Warden"], [873, "Philosopher"], [884, "Arena Champion"], [899, "Lupine Warden"], [908, "Grove Keeper"], [931, "Festive"], [955, "Pharaoh"], [957, "Trophy Hunter"], [962, "Retro Warrior"], [964, "Retro Summoner"], [966, "Retro Nobleman"], [968, "Retro Mage"], [970, "Retro Knight"], [972, "Retro Hunter"], [974, "Retro Citizen"], [1021, "Herbalist"], [1023, "Sun Priest"], [1042, "Makeshift Warrior"], [1051, "Siege Master"], [1056, "Mercenary"], [1069, "Battle Mage"], [1094, "Discoverer"], [1102, "Sinister Archer"], [1127, "Pumpkin Mummy"], [1146, "Dream Warrior"], [1161, "Percht Raider"], [1173, "Owl Keeper"], [1186, "Guidon Bearer"], [1202, "Void Master"], [1204, "Veteran Paladin"], [1206, "Lion of War"], [1210, "Golden"], [1243, "Hand of the Inquisition"], [1245, "Breezy Garb"], [1251, "Orcsoberfest Garb"], [1270, "Poltergeist"], [1279, "Herder"], [1282, "Falconer"], [1288, "Dragon Slayer"], [1292, "Trailblazer"], [1322, "Revenant"], [1331, "Jouster"], [1338, "Moth Cape"], [1371, "Rascoohan"], [1382, "Merry Garb"], [1384, "Rune Master"], [1386, "Citizen of Issavi"], [1415, "Forest Warden"], [1436, "Royal Bounacean Advisor"], [1444, "Dragon Knight"], [1449, "Arbalester"], [1457, "Royal Costume"], [1460, "Formal Dress"], [1489, "Ghost Blade"], [1500, "Nordic Chieftain"], [1568, "Fire-Fighter"], [1575, "Fencer"], [1581, "Shadowlotus Disciple"], [1597, "Ancient Aucar"], [1612, "Frost Tracer"], [1618, "Armoured Archer"], [1662, "Decaying Defender"], [1675, "Darklight Evoker"], [1680, "Flamefury Mage"], [1713, "Doom Knight"], [1722, "Draccoon Herald"], [1725, "Celestial Avenger"], [1745, "Blade Dancer"], [1774, "Rootwalker"], [1776, "Beekeeper"], [1809, "Fiend Slayer"], [1831, "Winged Druid"], [1824, "Monk"], [1837, "Martial Artist"]], "other": [[12, "Archdemon"], [159, "Elf"], [160, "Dwarf"], [194, "Cult"], [226, "Frog"], [253, "Headsplitter"], [254, "Skullhunter"], [255, "Bloodwalker"], [264, "Brutetamer"], [386, "Cipmember"], [493, "Gnomevil"], [532, "Corym Charlatan"], [533, "Corym Skirmisher"], [534, "Corym Vanguard"]], "mount": [[368, "Widow Queen"], [369, "Racing Bird"], [370, "War Bear"], [371, "Black Sheep"], [372, "Midnight Panther"], [373, "Draptor"], [374, "Titanica"], [375, "Tin Lizzard"], [376, "Blazebringer"], [377, "Rapid Boar"], [378, "Stampor"], [379, "Undead Cavebear"], [387, "Donkey"], [388, "Tiger Slug"], [389, "Uniwheel"], [390, "Crystal Wolf"], [392, "War Horse"], [401, "Kingly Deer"], [402, "Tamed Panda"], [405, "Dromedary"], [406, "Scorpion King"], [421, "Rented Horse"], [426, "Armoured War Horse"], [427, "Shadow Draptor"], [437, "Rented Horse"], [438, "Rented Horse"], [447, "Lady Bug"], [450, "Manta Ray"], [502, "Ironblight"], [503, "Magma Crawler"], [506, "Dragonling"], [515, "Gnarlhound"], [521, "Crimson Ray"], [522, "Steelbeak"], [526, "Water Buffalo"], [546, "Tombstinger"], [547, "Platesaurian"], [548, "Ursagrodon"], [559, "The Hellgrip"], [571, "Noble Lion"], [572, "Desert King"], [580, "Shock Head"], [606, "Walker"], [621, "Azudocus"], [622, "Carpacosaurus"], [624, "Death Crawler"], [626, "Flamesteed"], [627, "Jade Lion"], [628, "Jade Pincer"], [629, "Nethersteed"], [630, "Tempest"], [631, "Winter King"], [644, "Doombringer"], [647, "Woodland Prince"], [648, "Hailstorm Fury"], [649, "Siegebreaker"], [650, "Poisonbane"], [651, "Blackpelt"], [669, "Golden Dragonfly"], [670, "Steel Bee"], [671, "Copper Fly"], [672, "Tundra Rambler"], [673, "Highland Yak"], [674, "Glacier Vagabond"], [688, "Flying Divan"], [689, "Magic Carpet"], [690, "Floating Kashmir"], [691, "Ringtail Waccoon"], [692, "Night Waccoon"], [693, "Emerald Waccoon"], [682, "Glooth Glider"], [685, "Shadow Hart"], [686, "Black Stag"], [687, "Emperor Deer"], [726, "Flitterkatzen"], [727, "Venompaw"], [728, "Batcat"], [734, "Sea Devil"], [735, "Coralripper"], [736, "Plumfish"], [738, "Gorongra"], [739, "Noctungra"], [740, "Silverneck"], [761, "Slagsnare"], [762, "Nightstinger"], [763, "Razorcreep"], [848, "Rift Runner"], [849, "Nightdweller"], [850, "Frostflare"], [851, "Cinderhoof"], [868, "Mouldpincer"], [869, "Bloodcurl"], [870, "Leafscuttler"], [883, "Sparkion"], [886, "Swamp Snapper"], [887, "Mould Shell"], [888, "Reed Lurker"], [889, "Neon Sparkid"], [890, "Vortexion"], [901, "Ivory Fang"], [902, "Shadow Claw"], [903, "Snow Pelt"], [905, "Jackalope"], [906, "Dreadhare"], [907, "Wolpertinger"], [937, "Stone Rhino"], [950, "Gold Sphinx"], [951, "Emerald Sphinx"], [952, "Shadow Sphinx"], [959, "Jungle Saurian"], [960, "Ember Saurian"], [961, "Lagoon Saurian"], [1017, "Blazing Unicorn"], [1018, "Arctic Unicorn"], [1019, "Prismatic Unicorn"], [1025, "Cranium Spider"], [1026, "Cave Tarantula"], [1027, "Gloom Widow"], [1049, "Mole"], [1052, "Marsh Toad"], [1053, "Sanguine Frog"], [1054, "Toxic Toad"], [1091, "Ebony Tiger"], [1092, "Feral Tiger"], [1093, "Jungle Tiger"], [1101, "Fleeting Knowledge"], [1104, "Tawny Owl"], [1105, "Snowy Owl"], [1106, "Boreal Owl"], [1150, "Lacewing Moth"], [1151, "Hibernal Moth"], [1163, "Cold Percht Sleigh"], [1164, "Bright Percht Sleigh"], [1165, "Dark Percht Sleigh"], [1167, "Festive Snowman"], [1168, "Muffled Snowman"], [1169, "Caped Snowman"], [1179, "Rabbit Rickshaw"], [1180, "Bunny Dray"], [1181, "Cony Cart"], [1183, "River Crocovile"], [1184, "Swamp Crocovile"], [1185, "Nightmarish Crocovile"], [1191, "Gryphon"], [1208, "Jousting Eagle"], [1209, "Cerberus Champion"], [1229, "Cold Percht Sleigh Variant"], [1230, "Bright Percht Sleigh Variant"], [1231, "Dark Percht Sleigh Variant"], [1232, "Cold Percht Sleigh Final"], [1233, "Bright Percht Sleigh Final"], [1234, "Dark Percht Sleigh Final"], [1247, "Battle Badger"], [1248, "Ether Badger"], [1249, "Zaoan Badger"], [1257, "Blue Rolling Barrel"], [1258, "Red Rolling Barrel"], [1259, "Green Rolling Barrel"], [1264, "Floating Sage"], [1265, "Floating Scholar"], [1266, "Floating Augur"], [1269, "Haze"], [1281, "Antelope"], [1284, "Snow Strider"], [1285, "Dusk Pryer"], [1286, "Dawn Strayer"], [1321, "Phantasmal Jade"], [1324, "Savanna Ostrich"], [1325, "Coral Rhea"], [1326, "Eventide Nandu"], [1333, "Voracious Hyaena"], [1334, "Cunning Hyaena"], [1335, "Scruffy Hyaena"], [1336, "White Lion"], [1363, "Krakoloss"], [1379, "Merry Mammoth"], [1380, "Holiday Mammoth"], [1381, "Festive Mammoth"], [1389, "Void Watcher"], [1390, "Rune Watcher"], [1391, "Rift Watcher"], [1417, "Phant"], [1430, "Shellodon"], [1431, "Singeing Steed"], [1439, "Hyacinth"], [1440, "Peony"], [1441, "Dandelion"], [1446, "Rustwurm"], [1447, "Bogwurm"], [1448, "Gloomwurm"], [1453, "Emerald Raven"], [1454, "Mystic Raven"], [1455, "Radiant Raven"], [1459, "Gloothomotive"], [1491, "Topaz Shrine"], [1492, "Jade Shrine"], [1493, "Obsidian Shrine"], [1526, "Poppy ibex"], [1527, "Mint ibex"], [1528, "Cinnamon ibex"], [1536, "Giant Beaver"], [1577, "Noxious Ripptor"], [1578, "Parade Horse"], [1579, "Jousting Horse"], [1580, "Tourney Horse"], [1599, "Mutated Abomination"], [1608, "Tangerine Flecked Koi"], [1609, "Brass Speckled Koi"], [1610, "Ink Spotted Koi"], [1615, "Frostbringer"], [1616, "Winterstride"], [1617, "Icebreacher"], [1672, "Boisterous Bull"], [1673, "Surly Steer"], [1674, "Obstinate Ox"], [1677, "Darkfire Devourer"], [1682, "Spirit of Purity"], [1632, "Foxmouse"], [1685, "Doom Skull"], [1686, "Magma Skull"], [1687, "Corpsefire Skull"], [1721, "Mystic Jaguar"], [1724, "Gorgon Hydra"], [1727, "Dawnbringer Pegasus"], [1728, "Wrathfire Pegasus"], [1729, "Skybreaker Pegasus"], [1730, "Pegasus"], [1742, "Glacier Wyrm"], [1743, "Bog Tyrant"], [1744, "Crimson Fang"], [1778, "Bumblebee"], [1810, "Primal Demonosaur"], [1833, "Night Locust"], [1834, "Leaf Locust"], [1835, "Pearl Locust"]]}, "1098": {"female": [[136, "Citizen"], [137, "Hunter"], [138, "Mage"], [139, "Knight"], [140, "Noblewoman"], [141, "Summoner"], [142, "Warrior"], [147, "Barbarian"], [148, "Druid"], [149, "Wizard"], [150, "Oriental"], [155, "Pirate"], [156, "Assassin"], [157, "Beggar"], [158, "Shaman"], [252, "Norsewoman"], [269, "Nightmare"], [270, "Jester"], [279, "Brotherhood"], [288, "Demon Hunter"], [324, "Yalaharian"], [329, "Newly Wed"], [336, "Warmaster"], [366, "Wayfarer"], [431, "Afflicted"], [433, "Elementalist"], [464, "Deepling"], [466, "Insectoid"], [471, "Entrepreneur"], [513, "Crystal Warlord"], [514, "Soil Guardian"], [542, "Demon"], [575, "Cave Explorer"], [578, "Dream Warden"], [618, "Glooth Engineer"], [620, "Jersey"], [632, "Champion"], [635, "Conjurer"], [636, "Beastmaster"], [664, "Chaos Acolyte"], [666, "Death Herald"], [683, "Ranger"], [694, "Ceremonial Garb"], [696, "Puppeteer"], [698, "Spirit Caller"], [724, "Evoker"], [732, "Seaweaver"], [745, "Recruiter"], [749, "Sea Dog"], [759, "Royal Pumpkin"], [845, "Rift Warrior"], [852, "Winter Warden"], [874, "Philosopher"], [885, "Arena Champion"], [900, "Lupine Warden"]], "male": [[128, "Citizen"], [129, "Hunter"], [130, "Mage"], [131, "Knight"], [132, "Nobleman"], [133, "Summoner"], [134, "Warrior"], [143, "Barbarian"], [144, "Druid"], [145, "Wizard"], [146, "Oriental"], [151, "Pirate"], [152, "Assassin"], [153, "Beggar"], [154, "Shaman"], [251, "Norseman"], [268, "Nightmare"], [273, "Jester"], [278, "Brotherhood"], [289, "Demon Hunter"], [325, "Yalaharian"], [328, "Newly Wed"], [335, "Warmaster"], [367, "Wayfarer"], [430, "Afflicted"], [432, "Elementalist"], [463, "Deepling"], [465, "Insectoid"], [472, "Entrepreneur"], [512, "Crystal Warlord"], [516, "Soil Guardian"], [541, "Demon"], [574, "Cave Explorer"], [577, "Dream Warden"], [610, "Glooth Engineer"], [619, "Jersey"], [633, "Champion"], [634, "Conjurer"], [637, "Beastmaster"], [665, "Chaos Acolyte"], [667, "Death Herald"], [684, "Ranger"], [695, "Ceremonial Garb"], [697, "Puppeteer"], [699, "Spirit Caller"], [725, "Evoker"], [733, "Seaweaver"], [746, "Recruiter"], [750, "Sea Dog"], [760, "Royal Pumpkin"], [846, "Rift Warrior"], [853, "Winter Warden"], [873, "Philosopher"], [884, "Arena Champion"], [899, "Lupine Warden"]], "other": [[12, "Archdemon"], [159, "Elf"], [160, "Dwarf"], [194, "Cult"], [226, "Frog"], [253, "Headsplitter"], [254, "Skullhunter"], [255, "Bloodwalker"], [264, "Brutetamer"], [386, "Cipmember"], [493, "Gnomevil"], [532, "Corym Charlatan"], [533, "Corym Skirmisher"], [534, "Corym Vanguard"]], "mount": [[368, "Widow Queen"], [369, "Racing Bird"], [370, "War Bear"], [371, "Black Sheep"], [372, "Midnight Panther"], [373, "Draptor"], [374, "Titanica"], [375, "Tin Lizzard"], [376, "Blazebringer"], [377, "Rapid Boar"], [378, "Stampor"], [379, "Undead Cavebear"], [387, "Donkey"], [388, "Tiger Slug"], [389, "Uniwheel"], [390, "Crystal Wolf"], [392, "War Horse"], [401, "Kingly Deer"], [402, "Tamed Panda"], [405, "Dromedary"], [406, "Scorpion King"], [421, "Rented Horse"], [426, "Armoured War Horse"], [427, "Shadow Draptor"], [437, "Rented Horse"], [438, "Rented Horse"], [447, "Lady Bug"], [450, "Manta Ray"], [502, "Ironblight"], [503, "Magma Crawler"], [506, "Dragonling"], [515, "Gnarlhound"], [521, "Crimson Ray"], [522, "Steelbeak"], [526, "Water Buffalo"], [546, "Tombstinger"], [547, "Platesaurian"], [548, "Ursagrodon"], [559, "The Hellgrip"], [571, "Noble Lion"], [572, "Desert King"], [580, "Shock Head"], [606, "Walker"], [621, "Azudocus"], [622, "Carpacosaurus"], [624, "Death Crawler"], [626, "Flamesteed"], [627, "Jade Lion"], [628, "Jade Pincer"], [629, "Nethersteed"], [630, "Tempest"], [631, "Winter King"], [644, "Doombringer"], [647, "Woodland Prince"], [648, "Hailstorm Fury"], [649, "Siegebreaker"], [650, "Poisonbane"], [651, "Blackpelt"], [669, "Golden Dragonfly"], [670, "Steel Bee"], [671, "Copper Fly"], [672, "Tundra Rambler"], [673, "Highland Yak"], [674, "Glacier Vagabond"], [688, "Flying Divan"], [689, "Magic Carpet"], [690, "Floating Kashmir"], [691, "Ringtail Waccoon"], [692, "Night Waccoon"], [693, "Emerald Waccoon"], [682, "Glooth Glider"], [685, "Shadow Hart"], [686, "Black Stag"], [687, "Emperor Deer"], [726, "Flitterkatzen"], [727, "Venompaw"], [728, "Batcat"], [734, "Sea Devil"], [735, "Coralripper"], [736, "Plumfish"], [738, "Gorongra"], [739, "Noctungra"], [740, "Silverneck"], [761, "Slagsnare"], [762, "Nightstinger"], [763, "Razorcreep"], [848, "Rift Runner"], [849, "Nightdweller"], [850, "Frostflare"], [851, "Cinderhoof"], [868, "Mouldpincer"], [869, "Bloodcurl"], [870, "Leafscuttler"], [883, "Sparkion"], [886, "Swamp Snapper"], [887, "Mould Shell"], [888, "Reed Lurker"], [889, "Neon Sparkid"], [890, "Vortexion"], [901, "Ivory Fang"], [902, "Shadow Claw"], [903, "Snow Pelt"]]}, "980": {"female": [[136, "Citizen"], [137, "Hunter"], [138, "Mage"], [139, "Knight"], [140, "Noblewoman"], [141, "Summoner"], [142, "Warrior"], [147, "Barbarian"], [148, "Druid"], [149, "Wizard"], [150, "Oriental"], [155, "Pirate"], [156, "Assassin"], [157, "Beggar"], [158, "Shaman"], [252, "Norsewoman"], [269, "Nightmare"], [270, "Jester"], [279, "Brotherhood"], [288, "Demon Hunter"], [324, "Yalaharian"], [329, "Newly Wed"], [336, "Warmaster"], [366, "Wayfarer"], [431, "Afflicted"], [433, "Elementalist"], [464, "Deepling"], [466, "Insectoid"], [471, "Entrepreneur"], [513, "Crystal Warlord"], [514, "Soil Guardian"], [542, "Demon"]], "male": [[128, "Citizen"], [129, "Hunter"], [130, "Mage"], [131, "Knight"], [132, "Nobleman"], [133, "Summoner"], [134, "Warrior"], [143, "Barbarian"], [144, "Druid"], [145, "Wizard"], [146, "Oriental"], [151, "Pirate"], [152, "Assassin"], [153, "Beggar"], [154, "Shaman"], [251, "Norseman"], [268, "Nightmare"], [273, "Jester"], [278, "Brotherhood"], [289, "Demon Hunter"], [325, "Yalaharian"], [328, "Newly Wed"], [335, "Warmaster"], [367, "Wayfarer"], [430, "Afflicted"], [432, "Elementalist"], [463, "Deepling"], [465, "Insectoid"], [472, "Entrepreneur"], [512, "Crystal Warlord"], [516, "Soil Guardian"], [541, "Demon"]], "other": [[12, "Archdemon"], [159, "Elf"], [160, "Dwarf"], [194, "Cult"], [226, "Frog"], [253, "Headsplitter"], [254, "Skullhunter"], [255, "Bloodwalker"], [264, "Brutetamer"], [386, "Cipmember"], [493, "Gnomevil"], [532, "Corym Charlatan"], [533, "Corym Skirmisher"], [534, "Corym Vanguard"]], "mount": [[368, "Widow Queen"], [369, "Racing Bird"], [370, "War Bear"], [371, "Black Sheep"], [372, "Midnight Panther"], [373, "Draptor"], [374, "Titanica"], [375, "Tin Lizzard"], [376, "Blazebringer"], [377, "Rapid Boar"], [378, "Stampor"], [379, "Undead Cavebear"], [387, "Donkey"], [388, "Tiger Slug"], [389, "Uniwheel"], [390, "Crystal Wolf"], [392, "War Horse"], [401, "Kingly Deer"], [402, "Tamed Panda"], [405, "Dromedary"], [406, "Scorpion King"], [421, "Rented Horse"], [426, "Armoured War Horse"], [427, "Shadow Draptor"], [437, "Rented Horse"], [438, "Rented Horse"], [447, "Lady Bug"], [450, "Manta Ray"], [502, "Ironblight"], [503, "Magma Crawler"], [506, "Dragonling"], [515, "Gnarlhound"], [521, "Crimson Ray"], [522, "Steelbeak"], [526, "Water Buffalo"]]}, "860": {"female": [[136, "Citizen"], [137, "Hunter"], [138, "Mage"], [139, "Knight"], [140, "Noblewoman"], [141, "Summoner"], [142, "Warrior"], [147, "Barbarian"], [148, "Druid"], [149, "Wizard"], [150, "Oriental"], [155, "Pirate"], [156, "Assassin"], [157, "Beggar"], [158, "Shaman"], [252, "Norsewoman"], [269, "Nightmare"], [270, "Jester"], [279, "Brotherhood"], [288, "Demon Hunter"], [324, "Yalaharian"], [329, "Newly Wed"], [336, "Warmaster"], [366, "Wayfarer"]], "male": [[128, "Citizen"], [129, "Hunter"], [130, "Mage"], [131, "Knight"], [132, "Nobleman"], [133, "Summoner"], [134, "Warrior"], [143, "Barbarian"], [144, "Druid"], [145, "Wizard"], [146, "Oriental"], [151, "Pirate"], [152, "Assassin"], [153, "Beggar"], [154, "Shaman"], [251, "Norseman"], [268, "Nightmare"], [273, "Jester"], [278, "Brotherhood"], [289, "Demon Hunter"], [325, "Yalaharian"], [328, "Newly Wed"], [335, "Warmaster"], [367, "Wayfarer"]], "other": [[12, "Archdemon"], [159, "Elf"], [160, "Dwarf"], [194, "Cult"], [226, "Frog"], [253, "Headsplitter"], [254, "Skullhunter"], [255, "Bloodwalker"], [264, "Brutetamer"]], "mount": []}, "760": {"female": [[136, "Citizen"], [137, "Hunter"], [138, "Mage"], [139, "Knight"], [140, "Noblewoman"], [141, "Summoner"], [142, "Warrior"]], "male": [[128, "Citizen"], [129, "Hunter"], [130, "Mage"], [131, "Knight"], [132, "Nobleman"], [133, "Summoner"], [134, "Warrior"]], "other": [[160, "Dwarf"]], "mount": []}, "740": {"female": [[136, "Citizen"], [137, "Hunter"], [138, "Mage"], [139, "Knight"], [140, "Noblewoman"], [141, "Summoner"], [142, "Warrior"]], "male": [[128, "Citizen"], [129, "Hunter"], [130, "Mage"], [131, "Knight"], [132, "Nobleman"], [133, "Summoner"], [134, "Warrior"]], "other": [[160, "Dwarf"]], "mount": []}, "710": {"female": [[136, "Citizen"], [137, "Hunter"], [138, "Mage"], [139, "Knight"]], "male": [[128, "Citizen"], [129, "Hunter"], [130, "Mage"], [131, "Knight"]], "other": [[160, "Dwarf"]], "mount": []}};
+let ver='1501', sex='male';
+let cur={look:128,name:'Citizen',part:'head',colors:{head:'#e8c878',body:'#c04040',legs:'#404040',feet:'#202020'},mount:0,walk:false,female:false};
+const PARTS=[['head','Head'],['body','Primary'],['legs','Secondary'],['feet','Detail']];
+const PALETTE=['#ffffff','#f5e6c8','#e8c878','#d8a030','#c04040','#804040','#404040','#202020','#4a90d9','#2b6cb0','#4caf50','#2e7d32','#9c27b0','#ff9800','#00bcd4','#f5f5f5','#c0c0c0','#808080','#5a3a1a','#8b4513'];
+const MAP=["................","....KKKKKK......","...KHHHHHHK.....","...KHEHHHEHK....","....KHHHHK......","...KBBBBBBBK....","..KBBKBBBKBBK...","..KBBKBBBKBBK...","....KBBBBK......","....KLLLLK......","....KLLKLLK.....","....KLLKLLK.....","....KFFKFFK.....","....KFFKFFK.....","................","................"];
+function curList(){const d=TLG_DATA[ver]||TLG_DATA['1501'];return d}
+function setVersion(v){ver=v;const d=curList();const first=d[sex][0];setOutfit(first[0],first[1]);renderOutfits();renderMounts();
+ document.getElementById('useMount').disabled=(d.mount.length===0);document.getElementById('useMount').checked=false;cur.mount=0;drawOutfit()}
+function setSex(s){sex=s;cur.female=(s==='female');const d=curList();const found=d[sex].find(o=>o[1]===cur.name);if(found)setOutfit(found[0],found[1]);else{const f=d[sex][0];setOutfit(f[0],f[1])}renderOutfits()}
+function drawOutfit(){const c=document.getElementById('outfitCanvas'),x=c.getContext('2d'),S=4;x.clearRect(0,0,c.width,c.height);
+ const col={H:cur.colors.head,B:cur.colors.body,L:cur.colors.legs,F:cur.colors.feet,K:'#111',E:'#111'};
+ MAP.forEach((row,y)=>{[...row].forEach((ch,px)=>{if(ch==='.')return;x.fillStyle=col[ch]||'#111';const ox=cur.walk&&y>=10?((px%2)?1:-1):0;x.fillRect(px*S+ox,y*S,S,S)})});
+ if(document.getElementById('addon1').checked){x.fillStyle=cur.colors.body;x.fillRect(0,20,8,8);x.fillRect(56,20,8,8)}
+ if(document.getElementById('addon2').checked){x.fillStyle=cur.colors.head;x.fillRect(24,0,16,4)}
+ if(document.getElementById('useMount').checked&&cur.mount){x.fillStyle='#5a3a1a';x.fillRect(8,60,48,8);x.fillStyle='#202020';x.fillRect(8,68,8,4);x.fillRect(48,68,8,4)}
+ const mname=curList().mount.find(m=>m[0]==cur.mount);
+ document.getElementById('outfitName').textContent=cur.name+(cur.useMount.checked&&cur.mount&&mname?' + '+mname[1]:'');
+ const live=document.getElementById('liveImg'),chk=document.getElementById('liveSprite');
+ if(chk.checked){live.style.display='block';live.src=tlgPngUrl()}else live.style.display='none';
+ updateCode()}
+function tlgCode(){const add=(document.getElementById('addon1').checked?1:0)+(document.getElementById('addon2').checked?2:0);const m=document.getElementById('useMount').checked?cur.mount:0;
+ const idx=c=>Math.max(0,PALETTE.indexOf(c));return {add,m,head:idx(cur.colors.head),body:idx(cur.colors.body),legs:idx(cur.colors.legs),feet:idx(cur.colors.feet),code:`${cur.look}:${idx(cur.colors.head)}:${idx(cur.colors.body)}:${idx(cur.colors.legs)}:${idx(cur.colors.feet)}:${add}:${m}`} }
+function tlgPngUrl(){const t=tlgCode();return `https://sleqqus.com/tlg/outfit/v1/${ver}/${t.code}.png`}
+function renderOutfits(){const d=curList();let html=`<div style="color:var(--text-dim);margin-bottom:6px">${d[sex].length} outfits (${sex}) + ${d.other.length} monsters</div>`;
+ html+=d[sex].map(o=>`<label class="tb-check"><input type="radio" name="out" ${o[0]==cur.look?'checked':''} onchange="setOutfit(${o[0]},'${o[1].replace(/'/g,"")}')"> ${o[1]} — ${o[0]}</label>`).join('');
+ html+=`<div style="color:var(--text-dim);margin:8px 0 4px">Monsters</div>`+d.other.map(o=>`<label class="tb-check"><input type="radio" name="out" ${o[0]==cur.look?'checked':''} onchange="setOutfit(${o[0]},'${o[1].replace(/'/g,"")}')"> ${o[1]} — ${o[0]}</label>`).join('');
+ document.getElementById('outfitList').innerHTML=html}
+function setOutfit(id,n){cur.look=id;cur.name=n;drawOutfit()}
+function filterOutfits(q){document.querySelectorAll('#outfitList label').forEach(l=>l.style.display=l.textContent.toLowerCase().includes(q.toLowerCase())?'flex':'none')}
+function renderMounts(){const d=curList();document.getElementById('mountList').innerHTML=d.mount.length?d.mount.map(m=>`<label class="tb-check"><input type="radio" name="mnt" ${m[0]==cur.mount?'checked':''} onchange="cur.mount=${m[0]};drawOutfit()"> ${m[1]} — ${m[0]}</label>`).join(''):'<div style="color:var(--text-dim)">No mounts in this version (8.60 and earlier).</div>'}
+function renderParts(){document.getElementById('parts').innerHTML=PARTS.map(p=>`<button class="tb-btn small ${cur.part==p[0]?'gold':''}" onclick="cur.part='${p[0]}';renderParts()">${p[1]}</button> `).join('')}
+function renderSw(){document.getElementById('swatches').innerHTML=PALETTE.map(c=>`<span class="swatch ${cur.colors[cur.part]==c?'sel':''}" style="background:${c}" title="${c}" onclick="cur.colors[cur.part]='${c}';renderSw();drawOutfit()"></span>`).join('')}
+function rotateOutfit(){drawOutfit()}
+function walkToggle(b){cur.walk=!cur.walk;b.textContent=cur.walk?'Walk ■':'Walk ▶';drawOutfit()}
+function zoomOutfit(){const c=document.getElementById('outfitCanvas');c.style.width=(c.style.width==='384px'?'192px':'384px');c.style.height=(c.style.height==='480px'?'240px':'480px')}
+function sexToggle(b){setSex(sex==='male'?'female':'male');b.textContent=sex==='female'?'♀ Female':'♂ Male'}
+function updateCode(){const t=tlgCode();const fmt=document.getElementById('fmt').value;const ex=document.getElementById('outExport');const out=document.getElementById('outCode');
+ if(fmt==='Direct'){out.value=`https://sleqqus.com/tlg/?${ver}/${t.code}`;ex.style.display='none'}
+ else if(fmt==='Image'){out.value=tlgPngUrl();ex.style.display='none'}
+ else if(fmt==='Tibia'){out.value=`${cur.look},${t.head},${t.body},${t.legs},${t.feet}`;ex.style.display='none'}
+ else if(fmt==='XML'){out.value=t.code;ex.style.display='block';ex.textContent=`<outfit looktype="${cur.look}" head="${t.head}" body="${t.body}" legs="${t.legs}" feet="${t.feet}" addons="${t.add}" mount="${t.m}" />`}
+ else if(fmt==='Lua'){out.value=t.code;ex.style.display='block';ex.textContent=`{lookType=${cur.look}, lookHead=${t.head}, lookBody=${t.body}, lookLegs=${t.legs}, lookFeet=${t.feet}, lookAddons=${t.add}, lookMount=${t.m}}`}
+ else if(fmt==='SQL'){out.value=t.code;ex.style.display='block';ex.textContent=`INSERT INTO outfits (looktype, head, body, legs, feet, addons, mount) VALUES (${cur.look}, ${t.head}, ${t.body}, ${t.legs}, ${t.feet}, ${t.add}, ${t.m});`}
+ else{out.value=t.code;ex.style.display='block';ex.textContent=`-- ${cur.name} outfit\nplayer:setOutfit({lookType=${cur.look}, lookHead=${t.head}, lookBody=${t.body}, lookLegs=${t.legs}, lookFeet=${t.feet}, lookAddons=${t.add}, lookMount=${t.m}})`}}
+function copyCode(){const el=document.getElementById('outCode');el.select();document.execCommand('copy')}
+const GALLERY=[['retro','760/134:94:95:113:95'],['soulrider','1501/128:114:127:114:0'],['icerider','1501/130:78:114:132:94:3'],['knight','1501/131:78:69:58:76'],['mage','1501/130:114:85:85:114:3']];
+function renderGallery(){document.getElementById('galleryStrip').innerHTML=GALLERY.map(g=>`<div style="text-align:center;cursor:pointer;flex:none" onclick="loadGallery('${g[1]}')"><img src="https://sleqqus.com/tlg/outfit/v1/${g[1]}.png" style="image-rendering:pixelated;width:64px;height:64px;background:#111;border:1px solid #000" onerror="this.style.display='none'"><div>${g[0]}</div></div>`).join('')}
+function loadGallery(code){const p=code.split(':');const id=+p[0];const d=curList();const all=[...d.male,...d.female,...d.other];const f=all.find(o=>o[0]==id);setOutfit(id,f?f[1]:'Gallery');if(p.length>4){document.getElementById('addon1').checked=(+p[5]&1)!==0;document.getElementById('addon2').checked=(+p[5]&2)!==0}drawOutfit()}
+renderOutfits();renderMounts();renderParts();renderSw();renderGallery();drawOutfit();
+/* ---------- v3 Recolor logic — own implementation, 5 groups + ignored strip + picker ---------- */
+const RMAP=[
+"............................",
+".........111111.............",
+"........11111111............",
+".......1112221111...........",
+".......1122222211...........",
+".......1111111111...........",
+"........NN11NN..............",
+".........1111...............",
+"....444..1111..444...........",
+"...44444.1111.44444..........",
+"...4444441111444444..........",
+"....44444444444444...........",
+".....333333333333............",
+"......3333333333.............",
+".......333..333..............",
+".......55....55..............",
+".......55....55..............",
+"............................",
+"............................",
+"............................"];
+const RORIG={'1':'#4caf50','2':'#c8e6a0','3':'#2e7d32','4':'#e8c878','5':'#804040','N':'#111111'};
+const RNAME={1:'Body',2:'Belly',3:'Wing',4:'Horn / detail',5:'Tail'};
+let R={target:{1:'#c04040',2:'#f5e6c8',3:'#2e7d32',4:'#e8c878',5:'#804040'},sel:1,ignored:['#000000','#333333','#1F1F1F','#BFBFBF','#949494','#2E2E2E','#636363','#FFFFFF','#666666','#808080']};
+function grpCount(){return parseInt(document.getElementById('grpCount').value,10)}
+function drawRecolor(){for(const [id,orig] of [['reCanvas',false],['reOrig',true]]){const c=document.getElementById(id),x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);
+ RMAP.forEach((row,y)=>{[...row].forEach((ch,px)=>{if(ch==='.')return;let col=RORIG[ch]||'#111';
+  if(!orig&&ch!=='N'&&'12345'.includes(ch)&&+ch<=grpCount()){const t=R.target[ch];if(t){const f=document.getElementById('filterCol').value;if(!f||t.toLowerCase().includes(f.toLowerCase()))col=t}}
+  x.fillStyle=col;x.fillRect(px,y,1,1)})})}
+ renderGroups()}
+function renderGroups(){const n=grpCount();let html=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">`;
+ for(let g=1;g<=n;g++){const full=(g===5&&n===5);html+=`<div class="tb-panel" draggable="true" ondragstart="event.dataTransfer.setData('text/plain','${g}')" ondragover="event.preventDefault()" ondrop="moveSwatch(event,${g})" style="${full?'grid-column:1 / -1':''}"><b>Group ${g} — ${RNAME[g]}</b><div style="margin:6px 0">Target: <input type="color" value="${R.target[g]}" onchange="R.target[${g}]=this.value;drawRecolor()" ${document.getElementById('lockPal')?.checked?'disabled':''}> <button class="tb-btn small" onclick="openPicker(${g})">Picker</button> <span class="chip ${R.sel==g?'sel':''}" onclick="R.sel=${g};renderGroups()">Select</span></div><div><span class="swatch" style="background:${RORIG[g]}" draggable="true" ondragstart="event.dataTransfer.setData('text/plain','src:${g}')"></span> source ${RORIG[g]} → ${R.target[g]}</div><div id="picker${g}" style="display:none;margin-top:8px">Hue <input type="range" min="0" max="360" value="0" oninput="pickerHue(${g},this.value)"> Hex <input class="tb-input" style="width:90px" value="${R.target[g]}" onchange="R.target[${g}]=this.value;drawRecolor()"> Alpha <input type="range" min="0" max="100" value="100"></div></div>`}
+ html+=`</div><div class="tb-panel" style="margin-top:8px"><b>Ignored colors</b> (neutral / grayscale, untouched when Ignore neutral is on)<div style="margin-top:6px">${R.ignored.map(c=>`<span class="swatch" style="background:${c}" title="${c}"></span>`).join('')}</div></div>`;
+ document.getElementById('groups').innerHTML=html}
+function moveSwatch(e,g){e.preventDefault();const d=e.dataTransfer.getData('text/plain');if(d.startsWith('src:')){R.sel=g;renderGroups()}}
+function openPicker(g){const el=document.getElementById('picker'+g);el.style.display=el.style.display==='none'?'block':'none'}
+function pickerHue(g,h){const c=R.target[g];const m=c.match(/^#(..)(..)(..)$/);if(!m)return;const r=parseInt(m[1],16)/255,gg=parseInt(m[2],16)/255,b=parseInt(m[3],16)/255;const mx=Math.max(r,gg,b),mn=Math.min(r,gg,b),l=(mx+mn)/2;const s=mx===mn?0:(l<.5?(mx-mn)/(mx+mn):(mx-mn)/(2-mx-mn));const q=l<.5?l*(1+s):l+s-l*s,p=2*l-q;const hk=h/360;const conv=t=>{if(t<0)t+=1;if(t>1)t-=1;if(t<1/6)return p+(q-p)*6*t;if(t<1/2)return q;if(t<2/3)return p+(q-p)*(2/3-t)*6;return p};const to=v=>Math.round(conv(hk+v)*255).toString(16).padStart(2,'0');R.target[g]='#'+to(1/3)+to(0)+to(-1/3);drawRecolor()}
+function recolorReset(){R.target={1:'#c04040',2:'#f5e6c8',3:'#2e7d32',4:'#e8c878',5:'#804040'};drawRecolor()}
+function saveRecolor(){const a=document.createElement('a');a.download='recolor.png';a.href=document.getElementById('reCanvas').toDataURL();a.click()}
+function exportPalette(){const el=document.getElementById('palOut');el.style.display='block';el.textContent=JSON.stringify({groups:R.target,ignoreNeutral:document.getElementById('ignoreNeutral').checked,ignored:R.ignored},null,2)}
+function importPalette(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(j.groups)R.target=j.groups;drawRecolor()}catch(e){alert('Not a palette JSON file')}};r.readAsText(f)}
+document.getElementById('reCanvas').addEventListener('click',e=>{if(e.ctrlKey||document.getElementById('grpSel').checked){const r=e.target.getBoundingClientRect(),px=Math.floor((e.clientX-r.left)/r.width*28),py=Math.floor((e.clientY-r.top)/r.height*20);const ch=(RMAP[py]||'')[px];if('12345'.includes(ch)){R.sel=+ch;renderGroups();document.getElementById('reHint').textContent='Selected Group '+ch+' — '+RNAME[ch]+'. Pick a target colour on the right.'}}});
+document.addEventListener('keydown',e=>{if(e.shiftKey)document.getElementById('showOrig').checked=true});
+document.addEventListener('keyup',e=>{if(!e.shiftKey)document.getElementById('showOrig').checked=false});
+drawRecolor();
+</script></body></html>

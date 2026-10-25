@@ -1,0 +1,11 @@
+{
+  "default": "https://sleqqus.com/tlg/outfit/v1/1501/128:78:69:58:76.png",
+  "menu": "[{\"tag\":\"BUTTON\",\"cls\":\"tibia-select tlg-button-default\",\"text\":\"Direct\"},{\"tag\":\"BUTTON\",\"cls\":\"tibia-dropdown__option\",\"text\":\"Image\"},{\"tag\":\"BUTTON\",\"cls\":\"tibia-dropdown__option is-active\",\"text\":\"Direct\"},{\"tag\":\"BUTTON\",\"cls\":\"tibia-dropdown__option\",\"text\":\"Tibia\"},{\"tag\":\"BUTTON\",\"cls\":\"tibia-dropdown__option\",\"text\":\"XML\"},{\"tag\":\"BUTTON\",\"cls\":\"tibia-dropdown__option\",\"text\":\"SQL\"},{\"tag\":\"BUTTON\",\"cls\":\"tibia-dropdown__option\",\"text\":\"Lua\"},{\"tag\":\"BUTTON\",\"cls\":\"tibia-dropdown__option\",\"text\":\"Script\"}]",
+  "Image": "https://sleqqus.com/tlg/outfit/v1/1501/128:78:69:58:76.png",
+  "Tibia": "pGVtb3VudKJlY29sb3KkZmRldGFpbABkaGVhZABkbGVncwBldG9yc28AYmlkAGRuYW1lYGZvdXRmaXSkZWNvbG9ypGZkZXRhaWwYTGRoZWFkGE5kbGVncxg6ZXRvcnNvGEVqZmlyc3RBZGRPbvRiaWQYgGtzZWNvbmRBZGRPbvRmc3VtbW9uoWJpZAA=",
+  "XML": "pGVtb3VudKJlY29sb3KkZmRldGFpbABkaGVhZABkbGVncwBldG9yc28AYmlkAGRuYW1lYGZvdXRmaXSkZWNvbG9ypGZkZXRhaWwYTGRoZWFkGE5kbGVncxg6ZXRvcnNvGEVqZmlyc3RBZGRPbvRiaWQYgGtzZWNvbmRBZGRPbvRmc3VtbW9uoWJpZAA=",
+  "SQL": "pGVtb3VudKJlY29sb3KkZmRldGFpbABkaGVhZABkbGVncwBldG9yc28AYmlkAGRuYW1lYGZvdXRmaXSkZWNvbG9ypGZkZXRhaWwYTGRoZWFkGE5kbGVncxg6ZXRvcnNvGEVqZmlyc3RBZGRPbvRiaWQYgGtzZWNvbmRBZGRPbvRmc3VtbW9uoWJpZAA=",
+  "Lua": "pGVtb3VudKJlY29sb3KkZmRldGFpbABkaGVhZABkbGVncwBldG9yc28AYmlkAGRuYW1lYGZvdXRmaXSkZWNvbG9ypGZkZXRhaWwYTGRoZWFkGE5kbGVncxg6ZXRvcnNvGEVqZmlyc3RBZGRPbvRiaWQYgGtzZWNvbmRBZGRPbvRmc3VtbW9uoWJpZAA=",
+  "Script": "pGVtb3VudKJlY29sb3KkZmRldGFpbABkaGVhZABkbGVncwBldG9yc28AYmlkAGRuYW1lYGZvdXRmaXSkZWNvbG9ypGZkZXRhaWwYTGRoZWFkGE5kbGVncxg6ZXRvcnNvGEVqZmlyc3RBZGRPbvRiaWQYgGtzZWNvbmRBZGRPbvRmc3VtbW9uoWJpZAA=",
+  "Direct": "pGVtb3VudKJlY29sb3KkZmRldGFpbABkaGVhZABkbGVncwBldG9yc28AYmlkAGRuYW1lYGZvdXRmaXSkZWNvbG9ypGZkZXRhaWwYTGRoZWFkGE5kbGVncxg6ZXRvcnNvGEVqZmlyc3RBZGRPbvRiaWQYgGtzZWNvbmRBZGRPbvRmc3VtbW9uoWJpZAA="
+}

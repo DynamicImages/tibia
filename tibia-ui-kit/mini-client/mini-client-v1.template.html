@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mini Client v1 — OTClient in the browser</title>
+<style>
+*{box-sizing:border-box}
+body{background:#191919;color:#c0c0c0;font-family:Verdana,sans-serif;font-size:11px;margin:0;padding:12px}
+h1{text-align:center;color:#bebebe;font-size:20px;margin:4px 0 2px}
+.sub{text-align:center;color:#8f8f8f;margin-bottom:14px}
+.miniwindow{background:#232323;border:1px solid #000;outline:1px solid #555;box-shadow:0 10px 30px rgba(0,0,0,.6);padding:8px;margin-bottom:12px}
+.mw-head{display:flex;align-items:center;gap:6px;color:#9d9d9d;font-size:11px;margin-bottom:8px}
+.mw-head b{font-weight:normal}
+.mw-head .sp{flex:1}
+.mw-head button{background:#1e1e1e;color:#c0c0c0;border:1px solid #000;padding:1px 6px;cursor:pointer}
+.layout{display:flex;gap:12px;align-items:flex-start}
+.main{flex:1;min-width:0}
+.side{width:248px;flex:none}
+#viewport{position:relative;height:360px;background:#1e1e1e;border:1px solid #000;overflow:hidden;
+background-image:linear-gradient(#2a2a2a 1px,transparent 1px),linear-gradient(90deg,#2a2a2a 1px,transparent 1px);background-size:32px 32px}
+#player{position:absolute;width:64px;height:64px;image-rendering:pixelated;left:208px;top:148px;transition:left .12s,top .12s}
+#playerName{position:absolute;left:208px;top:132px;color:#ffe9a8;font-size:11px;text-shadow:1px 1px 0 #000}
+.bar-row{display:flex;gap:8px;align-items:center;margin-top:8px}
+.bar{position:relative;width:188px;height:11px;overflow:hidden;background:#111;border:1px solid #000}
+.bar img{position:absolute;left:0;top:0;height:11px;width:94px;max-width:none}
+.bar .border{position:absolute;inset:0;width:100%;height:100%}
+.sidebtns{display:flex;flex-wrap:wrap;gap:4px}
+.sidebtn{width:20px;height:20px;overflow:hidden;padding:0;border:0;background:#1e1e1e;cursor:pointer;position:relative}
+.sidebtn img{width:40px;height:20px;max-width:none;image-rendering:pixelated}
+.sidebtn.on img{margin-left:-20px}
+.sidebtn:hover{outline:1px solid #e8c878}
+.skill-row{display:flex;align-items:center;gap:6px;padding:2px 0}
+.skill-row .n{flex:1}
+.skill-row .v{text-align:right}
+.skill-row .xp{color:#1bd625}
+.pbar{height:5px;background:#111;border:1px solid #000;margin:2px 0 4px}
+.pbar i{display:block;height:100%;background:#2a8a2a}
+.skill-row img{width:9px;height:9px;image-rendering:pixelated}
+input,textarea{background:#363636;border:1px solid #747474;color:silver;padding:4px;font-family:Verdana,sans-serif;font-size:11px;width:100%}
+button.tbtn{background:#1e1e1e;color:#c0c0c0;border:1px solid #000;padding:4px 10px;cursor:pointer}
+.actionbar{display:flex;gap:4px;flex-wrap:wrap}
+.slot{width:32px;height:33px;background-image:__IMG_ui_containerslot__;background-size:32px 33px;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer}
+.slot img{width:16px;height:16px;image-rendering:pixelated}
+.slot span{position:absolute;left:2px;top:1px;font-size:9px;color:#fff;text-shadow:1px 1px 0 #000}
+#consoleLog{height:110px;overflow:auto;background:#111;border:1px solid #000;padding:6px;margin-bottom:6px}
+#consoleLog div{margin-bottom:2px}
+.tiles{display:flex;flex-wrap:wrap;gap:4px}
+.tiles img{width:64px;height:64px;image-rendering:pixelated;cursor:pointer;background:#1e1e1e;border:1px solid #000}
+.tiles img.sel{outline:2px solid #e8c878}
+#chat{border:1px solid #000;background:#111;padding:8px;min-height:90px}
+#chat .npc{color:#ffe9a8}
+#chat .you{color:#9fd8ff}
+@media (max-width:1023px){.layout{flex-direction:column}.main{order:-1}.side{width:100%}}
+</style></head><body>
+<h1>Mini Client v1</h1>
+<div class="sub">OTClient layout in the browser — framework layer only, no game data bundled. v6 / component-kit untouched.</div>
+<div class="layout">
+<div class="main">
+<div class="miniwindow"><div class="mw-head"><b>Game</b><span class="sp"></span><button onclick="move(0,-32)">↑</button><button onclick="move(0,32)">↓</button><button onclick="move(-32,0)">←</button><button onclick="move(32,0)">→</button></div>
+<div id="viewport"><div id="playerName">Billy</div><img id="player" src="https://sleqqus.com/tlg/outfit/v1/1501/128:78:69:58:76.png" alt="player"></div>
+<div class="bar-row"><span>HP</span><div class="bar"><img src="__IMG_healthmana_hitpoints_bar_filled__" id="hpFill"><img class="border" src="__IMG_healthmana_hitpoints_manapoints_bar_border__"></div><span id="hpText">100 / 100</span></div>
+<div class="bar-row"><span>MP</span><div class="bar"><img src="__IMG_healthmana_mana_bar_filled__" id="mpFill"><img class="border" src="__IMG_healthmana_hitpoints_manapoints_bar_border__"></div><span id="mpText">80 / 80</span></div>
+<div style="margin-top:8px"><button class="tbtn" onclick="say('hi')">Say hi</button> <button class="tbtn" onclick="log('You attack the training dummy.')">Attack</button> <span id="posText">Pos: 208, 148</span></div>
+</div>
+<div class="miniwindow"><div class="mw-head"><b>Action Bar</b></div><div class="actionbar" id="actionbar"></div></div>
+<div class="miniwindow"><div class="mw-head"><b>Console</b></div><div id="consoleLog"></div><input id="consoleIn" placeholder="Type a message, or /outfit 129, /npc, /heal" onkeydown="if(event.key==='Enter'){consoleSend()}"></div>
+</div>
+<div class="side">
+<div class="miniwindow"><div class="mw-head"><b>Side Panel</b></div><div class="sidebtns" id="sidebtns"></div><div id="panelNote" style="margin-top:8px;color:#909090">Click a button. Skills is live below; others log to the console for now — plug each module in here.</div></div>
+<div class="miniwindow" id="skillsPanel"><div class="mw-head"><img src="__IMG_topbuttons_skills__" style="width:12px;height:12px"><b>Skills</b><span class="sp"></span><button>≡</button><button>–</button><button>×</button></div>
+<div class="skill-row"><span class="n">Level</span><input id="levelIn" value="100" style="width:70px;text-align:right" onchange="updateSkills()"></div><div class="pbar"><i style="width:62%"></i></div>
+<div class="skill-row"><span class="n xp">XP</span><input id="xpIn" value="15694800" style="width:110px;text-align:right" onchange="updateSkills()"></div>
+<div class="skill-row"><span class="n">Hit Points</span><span class="v" id="hpVal">100</span></div>
+<div class="skill-row"><span class="n">Mana</span><span class="v" id="mpVal">80</span></div>
+<div class="skill-row"><span class="n">Soul Points</span><span class="v">100</span></div>
+<div class="skill-row"><span class="n">Capacity</span><span class="v">1200</span></div>
+<div class="skill-row"><span class="n">Speed</span><span class="v">220</span></div>
+<hr style="border-color:#444">
+<div id="combatSkills"></div>
+</div>
+<div class="miniwindow"><div class="mw-head"><b>Inventory</b></div><div style="display:flex;gap:4px;flex-wrap:wrap" id="inv"></div></div>
+</div>
+</div>
+<div class="miniwindow"><div class="mw-head"><b>Outfit Picker</b><span class="sp"></span><span id="outfitLabel">Citizen — 128</span></div><div class="tiles" id="tiles"></div></div>
+<div class="miniwindow"><div class="mw-head"><b>NPC Dialog Editor</b></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><div style="flex:1;min-width:240px">
+<label>NPC name</label><input id="npcName" value="Billy">
+<label>Greeting</label><input id="npcGreet" value="Hello, traveller! Ask me about job, trade, or pan.">
+<label>Topics (topic|reply, one per line)</label><textarea id="npcTopics" rows="4">job|I always need help around the farm. Bring me a pan and I'll reward you.
+trade|Take a look at my goods, friend.
+pan|A sturdy pan! Bring me one and I'll pay you well.
+bye|Safe travels, friend.</textarea>
+<button class="tbtn" onclick="npcSay('hi')">Preview: say hi</button>
+<button class="tbtn" onclick="exportNpc()">Export Lua</button>
+</div><div style="flex:1;min-width:240px"><div id="chat"></div><div style="margin-top:6px;display:flex;gap:4px"><input id="chatIn" placeholder="job, trade, pan, bye"><button class="tbtn" onclick="npcChat()">Say</button></div><pre id="npcOut" style="white-space:pre-wrap;color:#909090"></pre></div></div>
+</div>
+<script>
+const OUTFITS=[[128,'Citizen'],[129,'Hunter'],[130,'Mage'],[131,'Knight'],[132,'Nobleman'],[133,'Summoner'],[134,'Warrior'],[143,'Barbarian'],[144,'Druid'],[145,'Wizard'],[146,'Oriental'],[151,'Pirate'],[152,'Assassin'],[153,'Beggar'],[154,'Shaman'],[251,'Norseman'],[268,'Nightmare'],[273,'Jester'],[278,'Brotherhood'],[289,'Demon Hunter'],[325,'Yalaharian'],[328,'Newly Wed'],[335,'Warmaster'],[367,'Wayfarer']];
+const COMBAT=[['Magic','__IMG_icons_icon_magic__'],['Sword','__IMG_icons_icon_sword__'],['Shielding','__IMG_icons_icon_shielding__'],['Fishing','__IMG_icons_icon_fishing__']];
+const BUTTONS=[['Options','__IMG_options_button_options__'],['Skills','__IMG_options_button_skills__'],['Spells','__IMG_options_button_spells__'],['Quest Log','__IMG_options_button_questlog__'],['Battle','__IMG_options_button_battlelist__'],['VIP','__IMG_options_button_vip__'],['Control','__IMG_options_button_control__'],['Prey','__IMG_options_button_preydialog__'],['Bosstiary','__IMG_options_ButtonBosstiary__'],['Logout','__IMG_options_button_logout__']];
+let look=128,lookName='Citizen',px=208,py=148;
+function log(t){const d=document.createElement('div');d.textContent=t;document.getElementById('consoleLog').appendChild(d);document.getElementById('consoleLog').scrollTop=9999}
+function say(t){log('Billy says: '+t)}
+function move(dx,dy){px=Math.max(0,Math.min(416,px+dx));py=Math.max(0,Math.min(296,py+dy));const p=document.getElementById('player');p.style.left=px+'px';p.style.top=py+'px';document.getElementById('playerName').style.left=px+'px';document.getElementById('playerName').style.top=(py-16)+'px';document.getElementById('posText').textContent='Pos: '+px+', '+py}
+function setOutfit(id,name){look=id;lookName=name;document.getElementById('player').src='https://sleqqus.com/tlg/outfit/v1/1501/'+id+':78:69:58:76.png';document.getElementById('outfitLabel').textContent=name+' — '+id;document.querySelectorAll('#tiles img').forEach(i=>i.classList.toggle('sel',+i.dataset.id===id));log('Outfit changed to '+name+' ('+id+')')}
+function updateSkills(){document.getElementById('hpVal').textContent=100;document.getElementById('mpVal').textContent=80;log('Skills updated: Level '+document.getElementById('levelIn').value+', XP '+document.getElementById('xpIn').value)}
+function consoleSend(){const v=document.getElementById('consoleIn').value.trim();document.getElementById('consoleIn').value='';if(!v)return;if(v.startsWith('/outfit ')){const id=+v.split(' ')[1];const f=OUTFITS.find(o=>o[0]===id);if(f)setOutfit(id,f[1]);else log('Unknown outfit '+id);return}if(v==='/npc'){document.getElementById('npcName').scrollIntoView();npcSay('hi');return}if(v==='/heal'){log('You feel healed.');return}log('You say: '+v)}
+function npcTopics(){const m={};document.getElementById('npcTopics').value.split('\n').forEach(l=>{const p=l.split('|');if(p.length>=2)m[p[0].trim().toLowerCase()]=p.slice(1).join('|').trim()});return m}
+function npcSay(word){const t=npcTopics();const r=t[word.toLowerCase()]||document.getElementById('npcGreet').value;const c=document.getElementById('chat');c.innerHTML+='<div><span class="you">You say: '+word+'</span></div><div><span class="npc">'+document.getElementById('npcName').value+' says: '+r+'</span></div>'}
+function npcChat(){const v=document.getElementById('chatIn').value.trim();document.getElementById('chatIn').value='';if(v)npcSay(v)}
+function exportNpc(){const t=npcTopics();let lua='-- NPC: '+document.getElementById('npcName').value+'\nlocal npc = {}\nnpc.greeting = "'+document.getElementById('npcGreet').value+'"\n';for(const k in t)lua+='npc.topics["'+k+'"] = "'+t[k]+'"\n';document.getElementById('npcOut').textContent=lua}
+document.getElementById('tiles').innerHTML=OUTFITS.map(o=>`<img src="https://sleqqus.com/tlg/outfit/v1/1501/${o[0]}:78:69:58:76.png" data-id="${o[0]}" title="${o[1]} ${o[0]}" onclick="setOutfit(${o[0]},'${o[1]}')">`).join('');
+document.getElementById('combatSkills').innerHTML=COMBAT.map(c=>`<div class="skill-row"><img src="${c[1]}"><span class="n">${c[0]}</span><span class="v">10</span></div><div class="pbar"><i style="width:40%"></i></div>`).join('');
+document.getElementById('sidebtns').innerHTML=BUTTONS.map(b=>`<button class="sidebtn" title="${b[0]}" onclick="this.classList.toggle('on');log('${b[0]} button — panel stub, plug module here.')"><img src="${b[1]}"></button>`).join('');
+document.getElementById('actionbar').innerHTML=COMBAT.map((c,i)=>`<div class="slot" onclick="log('Cast: ${c[0]}')"><span>F${i+1}</span><img src="${c[1]}"></div>`).join('')+Array.from({length:8},(_,i)=>`<div class="slot" onclick="log('Empty action slot ${i+5}')"><span>F${i+5}</span></div>`).join('');
+document.getElementById('inv').innerHTML=Array.from({length:10},()=>`<div class="slot"></div>`).join('');
+document.querySelector('#tiles img').classList.add('sel');
+log('Welcome to Mini Client v1. Try /outfit 129, /npc, or click an outfit tile.');
+npcSay('hi');
+</script></body></html>

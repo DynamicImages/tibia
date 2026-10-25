@@ -1,0 +1,5 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="tibia-components.css"><style>body{margin:0;padding:16px;background:#191919}</style></head><body>
+<div class="tibia-window"><div class="tibia-window__header">Gender</div>
+<button class="tibia-button default is-selected" onclick="this.classList.add('is-selected');document.getElementById('f').classList.remove('is-selected')">Male</button>
+<button class="tibia-button default" id="f" onclick="this.classList.add('is-selected');document.querySelector('.tibia-button').classList.remove('is-selected')">Female</button>
+<p style="color:#909090">TLG sex buttons: tibia-button labels, pressed = is-selected. In tool2 they carry Tibia Icons ti-male / ti-female (U+E0FE / U+E0FF).</p></div></body></html>

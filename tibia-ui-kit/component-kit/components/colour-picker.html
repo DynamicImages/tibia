@@ -1,0 +1,10 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="tibia-components.css"><style>body{margin:0;padding:16px;background:#191919}</style></head><body>
+<div class="tibia-window"><div class="tibia-window__header">Colour Picker</div>
+<div style="display:flex;gap:6px;margin-bottom:8px"><button class="tibia-button" data-part="head" onclick="setP('head',this)">Head</button><button class="tibia-button" data-part="body" onclick="setP('body',this)">Body</button><button class="tibia-button" data-part="legs" onclick="setP('legs',this)">Legs</button><button class="tibia-button" data-part="feet" onclick="setP('feet',this)">Feet</button></div>
+<p>Head <input class="tibia-input" id="cHead" value="78" size="4"> Body <input class="tibia-input" id="cBody" value="69" size="4"> Legs <input class="tibia-input" id="cLegs" value="58" size="4"> Feet <input class="tibia-input" id="cFeet" value="76" size="4"></p>
+<div class="colormap" id="cm" onclick="pick(event)"><div class="colormap_border" id="mk" style="left:27px;top:53px"></div></div>
+<script>let part='head';const map={head:'cHead',body:'cBody',legs:'cLegs',feet:'cFeet'};
+function setP(p,el){part=p;document.querySelectorAll('[data-part]').forEach(b=>b.classList.remove('is-selected'));el.classList.add('is-selected');sync()}
+function sync(){const c=+document.getElementById(map[part]).value||0;document.getElementById('mk').style.left=(c%19*13+1)+'px';document.getElementById('mk').style.top=(Math.floor(c/19)*13+1)+'px'}
+function pick(e){const r=document.getElementById('cm').getBoundingClientRect();const col=Math.max(0,Math.min(18,Math.floor((e.clientX-r.left)/13)));const row=Math.max(0,Math.min(6,Math.floor((e.clientY-r.top)/13)));document.getElementById(map[part]).value=Math.min(row*19+col,132);sync()}</script>
+<p style="color:#909090">19 cols x 7 rows = 133 colours (0-132). Marker: left=col*13+1, top=row*13+1. Head 78 = 27px/53px. Border marker PNG is a data URI in tool2 v6 — copy it from there if you need the exact border.</p></div></body></html>

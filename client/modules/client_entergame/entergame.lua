@@ -293,11 +293,33 @@ function EnterGame.init()
     end
 end
 
+-- Status panels (player count, boosted creature) are fetched once at client
+-- startup, before login, and only if client_bottommenu is already loaded --
+-- so they can arrive stale (predating the player) or never arrive at all.
+-- Re-fetch on game entry (bottommenu is definitely loaded then) and keep
+-- refreshing while online so the count stays live.
+EnterGame.statusRefreshRunning = false
+function EnterGame.refreshStatusPanels()
+    if not g_game.isOnline() then
+        EnterGame.statusRefreshRunning = false
+        return
+    end
+    if Services and Services.status then
+        EnterGame.postCacheInfo()
+        EnterGame.postShowCreatureBoost()
+    end
+    scheduleEvent(EnterGame.refreshStatusPanels, 60000)
+end
+
 function EnterGame.hidePanels()
     if g_modules.getModule("client_bottommenu"):isLoaded()  then
         modules.client_bottommenu.hide()
     end
     modules.client_topmenu.hide()
+    if not EnterGame.statusRefreshRunning then
+        EnterGame.statusRefreshRunning = true
+        EnterGame.refreshStatusPanels()
+    end
 end
 
 function EnterGame.showPanels()

@@ -32,6 +32,10 @@ npcConfig.voices = {
 	{ text = "Good bye." },
 }
 
+npcConfig.shop = {
+	{ itemName = "Letter", clientId = 3505, buy = 8 },
+}
+
 local keywordHandler = KeywordHandler:new()
 local npcHandler = NpcHandler:new(keywordHandler)
 

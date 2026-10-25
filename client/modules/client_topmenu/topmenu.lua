@@ -491,17 +491,13 @@ function extendedView(extendedView)
         modules.game_interface.getRootPanel():addAnchor(AnchorTop, 'topMenu', AnchorBottom)
         pingLabel:setVisible(false)
         fpsLabel:setVisible(false)
-        topMenu.topLeftOnlinePlayers:hide()
         topMenu.topLeftDiscord:setWidth(0)
         topMenu.topLeftYoutube:setWidth(0)
         topMenu.topLeftDiscord:hide()
         topMenu.topLeftYoutube:hide()
     else
-        if g_game.isOnline() then
-            topMenu:hide()
-        end
         topMenu:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
-        modules.game_interface.getRootPanel():addAnchor(AnchorTop, 'parent', AnchorTop)
+        modules.game_interface.getRootPanel():addAnchor(AnchorTop, 'topMenu', AnchorBottom)
         topMenu:setWidth(1020)
         topMenu.topLeftDiscord:setWidth(110)
         topMenu.topLeftYoutube:setWidth(100)

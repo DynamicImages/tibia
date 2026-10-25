@@ -109,6 +109,8 @@ end, function(player)
 	player:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
 end)
 
+npcHandler:setMessage(MESSAGE_GREET, "Welcome to the Paladins, |PLAYERNAME|! What is your business here?")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Bye.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 

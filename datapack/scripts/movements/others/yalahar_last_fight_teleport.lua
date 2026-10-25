@@ -62,10 +62,12 @@ end
 
 local portalByUid = MoveEvent()
 portalByUid.onStepIn = onPortalStepIn
+portalByUid:type("stepin")
 portalByUid:uid(7809, 7810)
 portalByUid:register()
 
 local portalByAid = MoveEvent()
 portalByAid.onStepIn = onPortalStepIn
+portalByAid:type("stepin")
 portalByAid:aid(7809, 7810)
 portalByAid:register()

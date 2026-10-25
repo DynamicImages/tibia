@@ -23,6 +23,10 @@ npcConfig.flags = {
 	floorchange = false,
 }
 
+npcConfig.shop = {
+	{ itemName = "Flask of Cough Syrup", clientId = 4828, buy = 50 },
+}
+
 local keywordHandler = KeywordHandler:new()
 local npcHandler = NpcHandler:new(keywordHandler)
 

@@ -52,17 +52,6 @@ end
 
 local function greetCallback(npc, player)
 	if player:getStorageValue(Storage.Quest.U8_1.TibiaTales.AritosTask) == 2 then
-
--- npc-converter additions (add-only merge; per-line provenance in report.md)
-keywordHandler:addKeyword({ "akh" }, StdModule.say, { npcHandler = npcHandler, text = "The Akh is our body, both in death and in life." })
-keywordHandler:addKeyword({ "akh'rah uthun" }, StdModule.say, { npcHandler = npcHandler, text = "The Akh'rah Uthun is what constitutes our self." })
-keywordHandler:addKeyword({ "ascension" }, StdModule.say, { npcHandler = npcHandler, text = "For us mortals ascension is but a distant dream." })
-keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you bread, cheese, ham or meat." })
-keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you bread, cheese, ham or meat." })
-keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "I've heard some blasphemous adventurers have excavated one of the ancient burial sites in the desert." })
-keywordHandler:addKeyword({ "rumors" }, StdModule.say, { npcHandler = npcHandler, text = "I've heard some blasphemous adventurers have excavated one of the ancient burial sites in the desert." })
-keywordHandler:addKeyword({ "undead" }, StdModule.say, { npcHandler = npcHandler, text = "Undeath is a blessing." })
-keywordHandler:addKeyword({ "undeath" }, StdModule.say, { npcHandler = npcHandler, text = "Undeath is a blessing." })
 		npcHandler:setMessage(MESSAGE_GREET, "Thank god you are back!! Did you find....err...what we were talking about??")
 	else
 		npcHandler:setMessage(MESSAGE_GREET, "Be mourned, pilgrim in flesh. Be mourned in my tavern.")
@@ -131,6 +120,28 @@ npcHandler:setMessage(MESSAGE_SENDTRADE, "Sure, browse through my offers.")
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
+
+-- npc-converter additions MOVED to top level 2026-10-25 (were inside
+-- greetCallback's AritosTask == 2 branch, so they only registered when
+-- a player greeted at that storage -- never for normal players, prover).
+-- Texts byte-identical to the moved lines. ORDER MATTERS: the matcher is
+-- substring + first-registered-wins, so "akh'rah uthun" MUST precede
+-- "akh", and the whole block MUST precede the classic block below
+-- ("uthun"/"rah"/"have"/"new"/"rumor"/"undea" would otherwise swallow
+-- these phrases; the shared-substring pairs carry identical texts, so
+-- the only behaviour change is the long phrase finally winning).
+-- Proven second layer this also fixes: at storage == 2, "akh'rah uthun"
+-- used to answer the original "uthun" line (boot registration beat the
+-- greet-time node); now the top-level long phrase wins outright.
+keywordHandler:addKeyword({ "akh'rah uthun" }, StdModule.say, { npcHandler = npcHandler, text = "The Akh'rah Uthun is what constitutes our self." })
+keywordHandler:addKeyword({ "akh" }, StdModule.say, { npcHandler = npcHandler, text = "The Akh is our body, both in death and in life." })
+keywordHandler:addKeyword({ "ascension" }, StdModule.say, { npcHandler = npcHandler, text = "For us mortals ascension is but a distant dream." })
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you bread, cheese, ham or meat." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you bread, cheese, ham or meat." })
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "I've heard some blasphemous adventurers have excavated one of the ancient burial sites in the desert." })
+keywordHandler:addKeyword({ "rumors" }, StdModule.say, { npcHandler = npcHandler, text = "I've heard some blasphemous adventurers have excavated one of the ancient burial sites in the desert." })
+keywordHandler:addKeyword({ "undead" }, StdModule.say, { npcHandler = npcHandler, text = "Undeath is a blessing." })
+keywordHandler:addKeyword({ "undeath" }, StdModule.say, { npcHandler = npcHandler, text = "Undeath is a blessing." })
 
 -- Classic dialogue ported from Arito.lua (dialect-residual c1a):
 -- the crystal file answered none of these; wording is the classic's own.

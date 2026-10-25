@@ -101,12 +101,13 @@ keywordHandler:addKeyword({ "money" }, StdModule.say, { npcHandler = npcHandler,
 keywordHandler:addAliasKeyword({ "gold" })
 
 keywordHandler:addKeyword({ "magic" }, StdModule.say, { npcHandler = npcHandler, text = "I can spell but I don't know any spells." })
-keywordHandler:addAliasKeyword({ "spell" })
+-- No "spell" alias here: it would shadow the leak-correct converter "spell"
+-- node below (first-registered-wins in processNodeMessage).
 
 keywordHandler:addKeyword({ "food" }, StdModule.say, { npcHandler = npcHandler, text = "Just ask me for a {trade} to see my offers." })
-keywordHandler:addAliasKeyword({ "buy" })
+-- No "buy"/"offer" aliases here: they would shadow the leak-correct
+-- converter nodes below (first-registered-wins). "stuff" still aliases food.
 keywordHandler:addAliasKeyword({ "stuff" })
-keywordHandler:addAliasKeyword({ "offer" })
 
 -- Names
 keywordHandler:addKeyword({ "obi" }, StdModule.say, { npcHandler = npcHandler, text = "I like him, we usually have a drink or two once a week and share stories about {Willie}." })
@@ -150,6 +151,29 @@ npcHandler:setMessage(MESSAGE_WALKAWAY, "HOW RUDE!")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Bye.")
 npcHandler:setMessage(MESSAGE_SENDTRADE, "Sure.")
 npcHandler:setMessage(MESSAGE_GREET, "Howdy |PLAYERNAME|. I'm a farmer and cook, maybe I can interest you in a {trade} with food? You can also ask me for general {hints} about the game.")
+
+-- Farewell split (leak billy.npc: "bye" -> "Bye.", "farewell" -> "Farewell.").
+-- The framework routes BOTH words through the single MESSAGE_FAREWELL slot
+-- (FocusModule farewell keywords), so no message change can split them.
+-- A MESSAGE_DEFAULT callback cannot intercept either: farewell words are
+-- ordinary keywords, processed before MESSAGE_DEFAULT ever runs. The
+-- working intercept is a keyword node registered BEFORE FocusModule:init
+-- (addModule below) with the framework's own whole-word matcher, so it
+-- wins first-registered-wins for "farewell" only. "bye" still falls
+-- through to the FocusModule node and MESSAGE_FAREWELL ("Bye.").
+-- Unfocused "farewell" returns false and falls through exactly as today
+-- (FocusModule's node also returns false unfocused -> silence).
+-- Walkaway delivery is untouched (separate fork-level investigation).
+local function onFarewellSplit(cid, message, keywords, parameters)
+	if npcHandler:isFocused(cid) then
+		npcHandler:resetNpc(cid)
+		npcHandler:say("Farewell.", cid, true)
+		npcHandler:releaseFocus(cid)
+		return true
+	end
+	return false
+end
+keywordHandler:addKeyword({ "farewell", callback = FocusModule.messageMatcher }, onFarewellSplit, { npcHandler = npcHandler })
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 

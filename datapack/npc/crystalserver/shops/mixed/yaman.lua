@@ -73,7 +73,7 @@ local function greetCallback(npc, creature, message)
 		end
 	end
 
-	npcHandler:say("Be greeted, human |PLAYERNAME|. How can a humble djinn be of service?", npc, creature)
+	npcHandler:say("Well, if it isn't a human. Greetings, |PLAYERNAME|!", npc, creature)
 	npcHandler:setInteraction(npc, creature)
 
 	return true

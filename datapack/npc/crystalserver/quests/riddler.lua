@@ -59,7 +59,18 @@ local function creatureSayCallback(npc, creature, type, message)
 		TheFearedHugo = PlayerStorageKeys.paradoxTowerFearedHugo,
 		FavoriteColour = PlayerStorageKeys.paradoxTowerFavoriteColour,
 		Mathemagics = PlayerStorageKeys.paradoxTowerMathemagics,
+		-- Registered in storages.lua. Never leak QuestValue numbers
+		-- (leak QV(1)/QV(2)) here.
+		MathemagicsAnswer = PlayerStorageKeys.paradoxTowerMathemagicsAnswer,
+		FavoriteColourIndex = PlayerStorageKeys.paradoxTowerFavoriteColourIndex,
 	}
+	-- Leak colour order (riddler.npc Topic=10 -> QuestValue(2)): red=1,
+	-- blue=2, black=3, white=4, orange=5, green=6, yellow=7, brown=8,
+	-- violet=9, pink=10, silver=11, gold=12, grey=13.
+	local paradoxColours = { "red", "blue", "black", "white", "orange", "green", "yellow", "brown", "violet", "pink", "silver", "gold", "grey" }
+	-- Leak mathemagics answers (prisoner.npc Topic=9, Amount 1-4):
+	-- 1->49, 2->94, 3->13, 4->1. Same table as a_prisoner.lua.
+	local mathemagicsAnswers = { "49", "94", "13", "1" }
 	if MsgContains(message, "test") then
 		npcHandler:say("Death awaits those who fail the test of the three seals! Do you really want me to test you?", npc, creature)
 		npcHandler:setTopic(playerId, 1)
@@ -111,17 +122,36 @@ local function creatureSayCallback(npc, creature, type, message)
 	elseif MsgContains(message, "yes") and npcHandler:getTopic(playerId) == 10 then
 		npcHandler:say("GOOD! So I will get you at last. Answer this: What is your favourite colour?", npc, creature)
 		npcHandler:setTopic(playerId, 11)
-	elseif MsgContains(message, "green") and npcHandler:getTopic(playerId) == 11 then
-		if player:getStorageValue(storage.FavoriteColour) < 1 then
-			player:setStorageValue(storage.FavoriteColour, 1)
+	elseif npcHandler:getTopic(playerId) == 11 then
+		-- Leak (riddler.npc Topic=10): ANY of the 13 colours is accepted and
+		-- recorded; the prisoner later gates on this recorded colour.
+		-- The FavoriteColour mission flag is kept as before (1 = told).
+		local toldColour = nil
+		for index, colour in ipairs(paradoxColours) do
+			if MsgContains(message, colour) then
+				toldColour = index
+				break
+			end
 		end
-		npcHandler:say(
-			"UHM UH OH ... How could you guess that? Are you mad??? All right. \z
-			Penultimate question: What is the opposite?",
-			npc,
-			creature
-		)
-		npcHandler:setTopic(playerId, 12)
+		if toldColour then
+			if player:getStorageValue(storage.FavoriteColour) < 1 then
+				player:setStorageValue(storage.FavoriteColour, 1)
+			end
+			player:setStorageValue(storage.FavoriteColourIndex, toldColour)
+			npcHandler:say(
+				"UHM UH OH ... How could you guess that? Are you mad??? All right. \z
+				Penultimate question: What is the opposite?",
+				npc,
+				creature
+			)
+			npcHandler:setTopic(playerId, 12)
+		else
+			-- No colour word: same outcome as before (the old chain fell
+			-- through to the WRONG! catch-all below).
+			npcHandler:say("WRONG!", npc, creature)
+			player:teleportTo({ x = 32725, y = 31589, z = 12 })
+			player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
+		end
 	elseif MsgContains(message, "none") and npcHandler:getTopic(playerId) == 12 then
 		npcHandler:say(
 			"NO! NO! NO! That can't be true. You're not only mad, you are a complete idiot! \z
@@ -130,26 +160,32 @@ local function creatureSayCallback(npc, creature, type, message)
 			creature
 		)
 		npcHandler:setTopic(playerId, 13)
-	elseif MsgContains(message, "1") then
-		if npcHandler:getTopic(playerId) == 13 then
-			if player:getStorageValue(storage.Mathemagics) >= 1 then
-				-- Complete mission mathemagics
-				if player:getStorageValue(storage.Mathemagics) == 1 then
-					player:setStorageValue(storage.Mathemagics, 2)
-				end
-				-- Complete mission favorite colour
-				if player:getStorageValue(storage.FavoriteColour) == 1 then
-					player:setStorageValue(storage.FavoriteColour, 2)
-				end
-
-				player:teleportTo({ x = 32478, y = 31905, z = 1 })
-				player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
-				npcHandler:say("DAMN YOUUUUUUUUUUUUUUUUUUUUUU!", npc, creature)
-			else
-				npcHandler:say("WRONG!", npc, creature)
-				player:teleportTo({ x = 32725, y = 31589, z = 12 })
-				player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
+	elseif npcHandler:getTopic(playerId) == 13 then
+		-- Leak (riddler.npc Topic=12): the answer is EXACTLY the number the
+		-- prisoner taught this player ("49$"/"94$"/"13$"/"1$" anchored), and
+		-- the leak's own header warns the Riddler must ask for a WHOLE word
+		-- or cheating follows. The old MsgContains(message, "1") substring
+		-- gate accepted "13"/"10"/"anything-with-1" and rejected "49"/"94".
+		local roll = player:getStorageValue(storage.MathemagicsAnswer)
+		local answer = mathemagicsAnswers[roll]
+		local normalized = message:lower():match("^%s*(.-)%s*$")
+		if answer and normalized == answer and player:getStorageValue(storage.Mathemagics) >= 1 then
+			-- Complete mission mathemagics
+			if player:getStorageValue(storage.Mathemagics) == 1 then
+				player:setStorageValue(storage.Mathemagics, 2)
 			end
+			-- Complete mission favorite colour
+			if player:getStorageValue(storage.FavoriteColour) == 1 then
+				player:setStorageValue(storage.FavoriteColour, 2)
+			end
+
+			player:teleportTo({ x = 32478, y = 31905, z = 1 })
+			player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
+			npcHandler:say("DAMN YOUUUUUUUUUUUUUUUUUUUUUU!", npc, creature)
+		else
+			npcHandler:say("WRONG!", npc, creature)
+			player:teleportTo({ x = 32725, y = 31589, z = 12 })
+			player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
 		end
 	elseif npcHandler:getTopic(playerId) == 5 then
 		npcHandler:say("WRONG! Next time get your own answers. To hell with thee, cheater Sischfried!", npc, creature)

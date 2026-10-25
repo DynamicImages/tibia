@@ -24,8 +24,20 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 		return true
 	end
 
-	player:addItem(3397, 1) -- dwarven armor
+	-- canDropOnMap = false: with the default (true) a low-capacity player
+	-- would have the armor dropped at their feet while storage + "found"
+	-- still fired, so the bare return check alone would be a no-op for
+	-- exactly the low-cap case. With false, a failed add returns nil.
+	local armor = player:addItem(3397, 1, false) -- dwarven armor
+	if not armor then
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have no room for the dwarven armor.")
+		return true
+	end
 	player:setStorageValue(2503, 1)
+	-- Complete the quest log: Sam's Old Backpack (quests.xml) runs
+	-- 40602 1 (Sam) -> 2 (Kroox) -> 3 (loot). Set only on successful
+	-- loot, never on repeat-empty / low-cap / failed-add paths.
+	player:setStorageValue(40602, 3)
 	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have found a dwarven armor.")
 	return true
 end

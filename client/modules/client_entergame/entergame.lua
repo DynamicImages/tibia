@@ -312,10 +312,8 @@ function EnterGame.refreshStatusPanels()
 end
 
 function EnterGame.hidePanels()
-    if g_modules.getModule("client_bottommenu"):isLoaded()  then
-        modules.client_bottommenu.hide()
-    end
-    modules.client_topmenu.hide()
+    -- Top menu (player count) and bottom menu (boosted creature) stay visible
+    -- in game so the count and boosted creature show while playing.
     if not EnterGame.statusRefreshRunning then
         EnterGame.statusRefreshRunning = true
         EnterGame.refreshStatusPanels()

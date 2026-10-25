@@ -71,14 +71,12 @@ local itemsTable = {
 		{ itemName = "wand of dragonbreath", clientId = 3075, buy = 1000 },
 		{ itemName = "wand of vortex", clientId = 3074, buy = 500 },
 	},
-	["exercise weapons"] = {
-		{ itemName = "durable exercise rod", clientId = 35283, buy = 1250000, count = 1800 },
-		{ itemName = "durable exercise wand", clientId = 35284, buy = 1250000, count = 1800 },
-		{ itemName = "exercise rod", clientId = 28556, buy = 347222, count = 500 },
-		{ itemName = "exercise wand", clientId = 28557, buy = 347222, count = 500 },
-		{ itemName = "lasting exercise rod", clientId = 35289, buy = 10000000, count = 14400 },
-		{ itemName = "lasting exercise wand", clientId = 35290, buy = 10000000, count = 14400 },
-	},
+	-- NOTE: no "exercise weapons" category: its 6 modern clientIds
+	-- (35283/35284/28556/28557/35289/35290) are absent from this fork's
+	-- items.xml and the names do not exist there at all (0 hits) --
+	-- exercise weapons are post-8.6 content with no 8.6 item or sprite.
+	-- The category opened an empty shop window (prover 0/6 buy entries);
+	-- dropped rather than invented. Do not re-add without 8.6 items.
 	["others"] = {
 		{ itemName = "spellwand", clientId = 651, sell = 299 },
 	},
@@ -141,11 +139,15 @@ keywordHandler:addKeyword({ "sorcerer" }, StdModule.say, { npcHandler = npcHandl
 keywordHandler:addKeyword({ "power" }, StdModule.say, { npcHandler = npcHandler, text = "Power is important, but it is just the way, not the ultimate goal." })
 keywordHandler:addKeyword({ "goal" }, StdModule.say, { npcHandler = npcHandler, text = "This secrect will be taught you by life, not by me." })
 keywordHandler:addKeyword({ "vocation" }, StdModule.say, { npcHandler = npcHandler, text = "Your vocation is your profession. There are four vocations in Tibia: Sorcerers, paladins, knights, and druids." })
+keywordHandler:addKeyword({ "spell rune" }, StdModule.say, { npcHandler = npcHandler, text = "I sell missile runes, explosive runes, field runes, wall runes, bomb runes, healing runes, convince creature runes and chameleon runes." })
+-- NOTE: "spell rune" MUST register before "spell": the matcher is substring
+-- + first-registered-wins, so the later "spell" node used to swallow it
+-- (prover: "spell rune" answered the "spell" line). Plain "spell" still
+-- reaches the "spell" node below ("spell rune" is not a substring of it).
 keywordHandler:addKeyword({ "spell" }, StdModule.say, { npcHandler = npcHandler, text = "I am too busy to teach you, ask in your guild about that." })
 keywordHandler:addKeyword({ "spells" }, StdModule.say, { npcHandler = npcHandler, text = "I am too busy to teach you, ask in your guild about that." })
 -- NOTE: no bare {"rune"} keyword -- substring matching would shadow her "runes" shop
 -- category; the rune line is answered in creatureSayCallback after the category branch.
-keywordHandler:addKeyword({ "spell rune" }, StdModule.say, { npcHandler = npcHandler, text = "I sell missile runes, explosive runes, field runes, wall runes, bomb runes, healing runes, convince creature runes and chameleon runes." })
 keywordHandler:addKeyword({ "missile rune" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you light magic missile runes, heavy magic missile runes and sudden death runes." })
 keywordHandler:addKeyword({ "explosive runes" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you fireball runes, great fireball runes and explosion runes." })
 keywordHandler:addKeyword({ "field runes" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you fire field runes, energy field runes, poison field runes and destroy field runes." })

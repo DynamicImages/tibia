@@ -52,5 +52,10 @@ end
 
 local dogSled = MoveEvent()
 dogSled.onStepIn = onSledStepIn
+-- :type("stepin") is REQUIRED: without it the event lands in the NONE
+-- bucket the step-in lookup never consults (prover: 16/16 on a copy
+-- with this line, dead without it). Prover-verified copy-only fix,
+-- now in the serving file.
+dogSled:type("stepin")
 dogSled:uid(12025, 12026, 12027, 12028)
 dogSled:register()

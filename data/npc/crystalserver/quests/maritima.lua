@@ -64,6 +64,28 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:setStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.Mission07, 3) -- StorageValue for Questlog "Mission 07: A Fishy Mission"
 			player:setStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.QuaraState, 1)
 			npcHandler:setTopic(playerId, 0)
+		elseif player:getStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.Questline) == 42 and player:getStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.QuaraState) == 2 then
+			-- Post-kill branch (authored 2026-10-25, mechanics lane): the
+			-- player took Maritima's assignment (Questline 42, QuaraState 1)
+			-- and then slew quara leaders, which sets QuaraState 2 on the
+			-- first kill. Palimuth's completion needs Questline 42 +
+			-- QuaraState 1, so without this branch the quest softlocks:
+			-- neither NPC completes it. The gate is deliberately broader
+			-- than "all three leaders slain" because ANY single kill sets
+			-- QuaraState 2 and softlocks identically, and Palimuth never
+			-- checks kill credits. This branch does NOT advance Questline
+			-- or Mission07 itself -- it only restores QuaraState to 1 so
+			-- Palimuth's own completion (42 + QuaraState 1 -> 43,
+			-- Mission07 5, GoodSide +1) can fire, with its bookkeeping
+			-- intact. At Questline 42, QuaraState 2 implies
+			-- post-assignment kills: the assignment itself overwrites any
+			-- earlier QuaraState 2 with 1.
+			npcHandler:say({
+				"So you slew the quara leaders after all? I told you they are peaceful unless provoked, and that the sewage is what drives them mad -- not their nature. ...",
+				"The leaders are dead, but the poison still flows into their waters, and nothing is solved. Take your report to Palimuth -- he must close those pipes, or more quara will rise in their place.",
+			}, npc, creature)
+			player:setStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.QuaraState, 1)
+			npcHandler:setTopic(playerId, 0)
 		end
 	end
 	return true

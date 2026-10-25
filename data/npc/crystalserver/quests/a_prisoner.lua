@@ -50,6 +50,20 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
+-- Fork-native storage for the Paradox Tower mathemagics answer and the colour
+-- the player told the Riddler (storages.lua: paradoxTowerMathemagicsAnswer /
+-- paradoxTowerFavoriteColourIndex). Never leak QuestValue numbers (leak QV(1)/QV(2)) here.
+local mathemagicsAnswerStorage = PlayerStorageKeys.paradoxTowerMathemagicsAnswer
+local favoriteColourIndexStorage = PlayerStorageKeys.paradoxTowerFavoriteColourIndex
+
+-- Leak colour order (riddler.npc Topic=10 -> QuestValue(2)): red=1, blue=2,
+-- black=3, white=4, orange=5, green=6, yellow=7, brown=8, violet=9, pink=10,
+-- silver=11, gold=12, grey=13.
+local paradoxColours = { "red", "blue", "black", "white", "orange", "green", "yellow", "brown", "violet", "pink", "silver", "gold", "grey" }
+
+-- Leak mathemagics answers (prisoner.npc Topic=9, Amount 1-4): 1->49, 2->94, 3->13, 4->1.
+local mathemagicsAnswers = { "49", "94", "13", "1" }
+
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()
@@ -119,14 +133,42 @@ local function creatureSayCallback(npc, creature, type, message)
 	elseif MsgContains(message, "yes") and npcHandler:getTopic(playerId) == 6 then
 		npcHandler:say("But first tell me your favourite colour please!", npc, creature)
 		npcHandler:setTopic(playerId, 7)
-	elseif MsgContains(message, "green") and npcHandler:getTopic(playerId) == 7 then
-		npcHandler:say("Very interesting. So are you ready to proceed in your lesson in mathemagics?", npc, creature)
-		npcHandler:setTopic(playerId, 8)
+	elseif npcHandler:getTopic(playerId) == 7 then
+		-- Leak (prisoner.npc Topic=8): the colour must be the one the player
+		-- told the Riddler, else the refusal line and no advance (stay at
+		-- topic 7 so the player can retry). Migration: under the old code
+		-- only "green" could pass the Riddler's colour step, so a set
+		-- FavoriteColour flag with no recorded index necessarily means green.
+		local toldColour = nil
+		for index, colour in ipairs(paradoxColours) do
+			if MsgContains(message, colour) then
+				toldColour = index
+				break
+			end
+		end
+		local riddlerColour = player:getStorageValue(favoriteColourIndexStorage)
+		if riddlerColour < 1 and player:getStorageValue(PlayerStorageKeys.paradoxTowerFavoriteColour) >= 1 then
+			riddlerColour = 6 -- green, the only colour the old code accepted
+		end
+		if toldColour and riddlerColour >= 1 and toldColour == riddlerColour then
+			npcHandler:say("Very interesting. So are you ready to proceed in your lesson in mathemagics?", npc, creature)
+			npcHandler:setTopic(playerId, 8)
+		else
+			npcHandler:say(" I think you are not in touch with yourself, come back if you have tuned in on your own feelings.", npc, creature)
+		end
 	elseif MsgContains(message, "yes") and npcHandler:getTopic(playerId) == 8 then
 		if player:getStorageValue(PlayerStorageKeys.paradoxTowerMathemagics) < 1 then
+			-- Roll once on the first lesson; repeats teach the SAME stored
+			-- number, never re-roll (the outer Mathemagics gate normally
+			-- blocks re-entry; this guard holds even if it ever does not).
+			local roll = player:getStorageValue(mathemagicsAnswerStorage)
+			if roll < 1 or roll > #mathemagicsAnswers then
+				roll = math.random(#mathemagicsAnswers)
+				player:setStorageValue(mathemagicsAnswerStorage, roll)
+			end
 			player:setStorageValue(PlayerStorageKeys.paradoxTowerMathemagics, 1)
 			player:addAchievement("Mathemagician")
-			npcHandler:say("So know that everything is based on the simple fact that 1 + 1 = 1!", npc, creature)
+			npcHandler:say("So know that everything is based on the simple fact that 1 + 1 = " .. mathemagicsAnswers[roll] .. "!", npc, creature)
 			npcHandler:setTopic(playerId, 0)
 		else
 			npcHandler:say(" I think you are not in touch with yourself, come back if you have tuned in on your own feelings.", npc, creature)

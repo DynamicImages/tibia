@@ -68,21 +68,6 @@ local function greetCallback(npc, creature)
 			player:addItem(12547, 1)
 		end
 
--- npc-converter additions (add-only merge; per-line provenance in report.md)
-keywordHandler:addKeyword({ "abdaisim" }, StdModule.say, { npcHandler = npcHandler, text = "I don't consider me a member of any caste, and I don't want to talk about this matter." })
-keywordHandler:addKeyword({ "asha thrazi" }, StdModule.say, { npcHandler = npcHandler, text = "Asha Thrazi, traveller." })
-keywordHandler:addKeyword({ "cenath" }, StdModule.say, { npcHandler = npcHandler, text = "I don't consider me a member of any caste, and I don't want to talk about this matter." })
-keywordHandler:addKeyword({ "crunor" }, StdModule.say, { npcHandler = npcHandler, text = "Crunor is great in his beauty." })
-keywordHandler:addKeyword({ "deraisim" }, StdModule.say, { npcHandler = npcHandler, text = "I don't consider me a member of any caste, and I don't want to talk about this matter." })
-keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "It is true that this weapon brings great power. But you should not look for power. It is wisdom you really need." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am a mystic of the suns. I provide protective blessings for those in need." })
-keywordHandler:addKeyword({ "kuridai" }, StdModule.say, { npcHandler = npcHandler, text = "I don't consider me a member of any caste, and I don't want to talk about this matter." })
-keywordHandler:addKeyword({ "mystic" }, StdModule.say, { npcHandler = npcHandler, text = "We mystics are philosophers and healers." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Edala, pilgrim." })
-keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, text = "News? I don't care about news." })
-keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "News? I don't care about news." })
-keywordHandler:addKeyword({ "priyla" }, StdModule.say, { npcHandler = npcHandler, text = "The daughter of the stars is my patron." })
-keywordHandler:addKeyword({ "teshial" }, StdModule.say, { npcHandler = npcHandler, text = "I don't consider me a member of any caste, and I don't want to talk about this matter." })
 		npcHandler:setMessage(MESSAGE_GREET, greetMessage)
 	else
 		npcHandler:setMessage(MESSAGE_GREET, "Ashari, |PLAYERNAME|.")
@@ -146,6 +131,24 @@ keywordHandler:addKeyword({ "phoenix" }, StdModule.say, { npcHandler = npcHandle
 keywordHandler:addAliasKeyword({ "spark" })
 keywordHandler:addKeyword({ "solitude" }, StdModule.say, { npcHandler = npcHandler, text = "Talk to the hermit Eremo on the isle of Cormaya about this blessing." })
 keywordHandler:addAliasKeyword({ "wisdom" })
+
+-- Lore lines moved out of greetCallback (they were re-registered on every
+-- greet from inside the function body; now top-level, registered once).
+keywordHandler:addKeyword({ "abdaisim" }, StdModule.say, { npcHandler = npcHandler, text = "I don't consider me a member of any caste, and I don't want to talk about this matter." })
+keywordHandler:addKeyword({ "asha thrazi" }, StdModule.say, { npcHandler = npcHandler, text = "Asha Thrazi, traveller." })
+keywordHandler:addKeyword({ "cenath" }, StdModule.say, { npcHandler = npcHandler, text = "I don't consider me a member of any caste, and I don't want to talk about this matter." })
+keywordHandler:addKeyword({ "crunor" }, StdModule.say, { npcHandler = npcHandler, text = "Crunor is great in his beauty." })
+keywordHandler:addKeyword({ "deraisim" }, StdModule.say, { npcHandler = npcHandler, text = "I don't consider me a member of any caste, and I don't want to talk about this matter." })
+keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "It is true that this weapon brings great power. But you should not look for power. It is wisdom you really need." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am a mystic of the suns. I provide protective blessings for those in need." })
+keywordHandler:addKeyword({ "kuridai" }, StdModule.say, { npcHandler = npcHandler, text = "I don't consider me a member of any caste, and I don't want to talk about this matter." })
+keywordHandler:addKeyword({ "mystic" }, StdModule.say, { npcHandler = npcHandler, text = "We mystics are philosophers and healers." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Edala, pilgrim." })
+keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, text = "News? I don't care about news." })
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "News? I don't care about news." })
+keywordHandler:addKeyword({ "priyla" }, StdModule.say, { npcHandler = npcHandler, text = "The daughter of the stars is my patron." })
+keywordHandler:addKeyword({ "teshial" }, StdModule.say, { npcHandler = npcHandler, text = "I don't consider me a member of any caste, and I don't want to talk about this matter." })
+keywordHandler:addKeyword({ "sacred places" }, StdModule.say, { npcHandler = npcHandler, text = "Just ask my about the blessing you are interested in." })
 
 -- Greeting message
 keywordHandler:addGreetKeyword({ "ashari" }, { npcHandler = npcHandler, text = "Greetings, |PLAYERNAME|." })

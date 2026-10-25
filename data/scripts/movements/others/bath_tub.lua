@@ -18,6 +18,9 @@ function bathtubEnter.onStepIn(creature, item, position, fromPosition)
 end
 
 bathtubEnter:id(26077)
+-- :type() REQUIRED (same NONE-bucket defect as the dog sled): without
+-- it the step-in/out handlers never fire.
+bathtubEnter:type("stepin")
 bathtubEnter:register()
 
 local bathtubExit = MoveEvent()
@@ -32,4 +35,5 @@ function bathtubExit.onStepOut(creature, item, position, fromPosition)
 end
 
 bathtubExit:id(26100)
+bathtubExit:type("stepout")
 bathtubExit:register()

@@ -211,6 +211,8 @@ keywordHandler:addKeyword({ "heal" }, StdModule.say, { npcHandler = npcHandler, 
 -- npc-converter additions (add-only merge; per-line provenance in report.md)
 keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "Ask the shopowners for their wares." })
 keywordHandler:addKeyword({ "weapon" }, StdModule.say, { npcHandler = npcHandler, text = "My weapon is property of the royal army. Find your own one." })
+npcHandler:setMessage(MESSAGE_GREET, "Greetings young traveller.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Bye.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Hm.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 

@@ -37,9 +37,31 @@ function azerusDeath.onDeath(creature, corpse, killer, mostDamageKiller, lastHit
 	end
 
 	local position = creature:getPosition()
+	-- The death tile can hold 10 blood pools (TILE_MAX_ITEMS), which makes
+	-- Game.createItem(1949) fail silently: the exit never appears. Clear
+	-- the fight's blood splashes from the death tile first so the exit
+	-- always has room. Blood splashes are the engine-created small splash
+	-- (2889) with fluid type BLOOD; map decorations are untouched.
+	-- (Neighbour-tile and pre-death options rejected: the exit belongs on
+	-- the death tile, and onDeath fires after death resolves.)
+	local deathTile = Tile(position)
+	if deathTile then
+		local tileItems = deathTile:getItems()
+		if tileItems then
+			for _, tileItem in ipairs(tileItems) do
+				if tileItem:getId() == 2889 and tileItem:getFluidType() == FLUID_BLOOD then
+					tileItem:remove()
+				end
+			end
+		end
+	end
 	position:sendMagicEffect(CONST_ME_TELEPORT)
 	local item = Game.createItem(1949, 1, position)
-	if item:isTeleport() then
+	-- createItem returns nil on failure; the old code called
+	-- item:isTeleport() unguarded, which errored and aborted the say and
+	-- the arena clear below. Guard it so a failed placement degrades to
+	-- "no exit" instead of a script error.
+	if item and item:isTeleport() then
 		item:setDestination(exitDestination)
 	end
 	creature:say("Azerus ran into teleporter! It will disappear in 2 minutes. Enter it!", TALKTYPE_MONSTER_SAY)

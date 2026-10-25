@@ -181,6 +181,7 @@ keywordHandler:addKeyword({ "visit" }, StdModule.say, { npcHandler = npcHandler,
 keywordHandler:addKeyword({ "yenny" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Yenny? Which Yenny? That is a common name." })
 npcHandler:setMessage(MESSAGE_GREET, "Welcome |PLAYERNAME|, student of the arcane arts. I teach the fiercest {spells} available.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Use your knowledge wisely, |PLAYERNAME|.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Use your knowledge wisely.")
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 

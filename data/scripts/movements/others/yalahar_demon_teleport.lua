@@ -56,10 +56,12 @@ end
 
 local fireByUid = MoveEvent()
 fireByUid.onStepIn = onFireStepIn
+fireByUid:type("stepin")
 fireByUid:uid(4244, 4245)
 fireByUid:register()
 
 local fireByAid = MoveEvent()
 fireByAid.onStepIn = onFireStepIn
+fireByAid:type("stepin")
 fireByAid:aid(4244, 4245)
 fireByAid:register()

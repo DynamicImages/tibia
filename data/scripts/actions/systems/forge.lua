@@ -410,6 +410,11 @@ function forgeTalk.onSay(player, words, param)
     return false
 end
 forgeTalk:separator(" ")
+-- God-only gate (was ungated): same accountType(6) + access(true) pair
+-- as /dupe, /stress_db, /net and the /testcreatureicon family. Covers
+-- both registered words (/forge and !forge) -- one TalkAction.
+forgeTalk:accountType(6)
+forgeTalk:access(true)
 forgeTalk:register()
 
 local forgeStation = GlobalEvent("ForgeStation")

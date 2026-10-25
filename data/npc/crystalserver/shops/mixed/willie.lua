@@ -284,12 +284,13 @@ bananaKeyword:addChildKeyword({ "" }, StdModule.say, {
 
 
 -- npc-converter additions (add-only merge; per-line provenance in report.md)
-keywordHandler:addKeyword({ "buy" }, StdModule.say, { npcHandler = npcHandler, text = "I buy food of any kind. Since I am a great cook I need much of it." })
+-- NOTE: the batch-25 "buy"/"food"/"help"/"sell"/"sell fish" nodes were
+-- REMOVED 2026-10-25: all five are dead duplicates. "buy"/"food"/"sell"
+-- are aliases of the earlier "offer" node and "help" is an alias of the
+-- earlier "information" node, so first-registered-wins answers the old
+-- lines and the converter nodes could never fire (prover). "fish" below
+-- is live (no earlier node or alias matches it) and stays.
 keywordHandler:addKeyword({ "fish" }, StdModule.say, { npcHandler = npcHandler, text = "Go away with this stinking &*#@@!" })
-keywordHandler:addKeyword({ "food" }, StdModule.say, { npcHandler = npcHandler, text = "Are you looking for food? I have bread, cheese, ham, and meat." })
-keywordHandler:addKeyword({ "help" }, StdModule.say, { npcHandler = npcHandler, text = "Help yourself, I have not stolen my time." })
-keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "I sell food of many kinds." })
-keywordHandler:addKeyword({ "sell fish" }, StdModule.say, { npcHandler = npcHandler, text = "Go away with this stinking &*#@@!" })
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Yeah go away!")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Yeah, bye |PLAYERNAME|.")
 npcHandler:setMessage(MESSAGE_SENDTRADE, "Ya take a good look.")

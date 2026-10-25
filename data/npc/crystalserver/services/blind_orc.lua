@@ -104,6 +104,7 @@ addBuyableKeyword("hakhak", 3276, 1, 85, "Maruk goshak ta?")
 keywordHandler:addKeyword({ "ikem" }, StdModule.say, { npcHandler = npcHandler, text = "Ikem pashak porak, bata, dora. Ba goshak maruk?" })
 keywordHandler:addKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, text = "huh?" })
 keywordHandler:addKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "huh?" })
+keywordHandler:addKeyword({ "goshak" }, StdModule.say, { npcHandler = npcHandler, text = "Ikem pashak charcha, burka, burka bata, hakhak. Ba goshak maruk?" })
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Futchi.")
 
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)

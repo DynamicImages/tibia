@@ -241,6 +241,7 @@ keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, 
 keywordHandler:addKeyword({ "ring" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I'm selling and buying stealth rings, power rings, sword rings, axe rings, and club rings." })
 keywordHandler:addKeyword({ "rod" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I'm not interested in rods." })
 keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I only deal with magical equipment. Our range of goods include amulets, rings, wands and some special items." })
+keywordHandler:addKeyword({ "merchant" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = { "It is my mission to trade items on behalf of our community. ...", "Just ask me for my current offers." } })
 npcHandler:setMessage(MESSAGE_FAREWELL, "Farewell! May the serene light of the enlightened one rest shine on your travels.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Farewell, human.")
 npcHandler:setMessage(MESSAGE_SENDTRADE, "At your service, just browse through my wares.")

@@ -56,6 +56,7 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
+
 local node1 = keywordHandler:addKeyword({ "paladin familiar" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to learn Summon {Paladin Familiar} magic spell for 50000 gold?" })
 node1:addChildKeyword({ "yes" }, StdModule.learnSpell, { npcHandler = npcHandler, premium = true, spellName = "paladin familiar", vocation = { 3, 7 }, price = 50000, level = 200 })
 
@@ -279,6 +280,16 @@ npcConfig.shop = {
 	{ itemName = "quiver", clientId = 35562, buy = 400 },
 	{ itemName = "red quiver", clientId = 35849, buy = 400 },
 	{ itemName = "spear", clientId = 3277, buy = 9, sell = 3 },
+	{ itemName = "Earth Arrow", clientId = 774, sell = 5 },
+	{ itemName = "Flaming Arrow", clientId = 763, sell = 5 },
+	{ itemName = "Flash Arrow", clientId = 761, sell = 5 },
+	{ itemName = "Onyx Arrow", clientId = 7365, sell = 7 },
+	{ itemName = "Piercing Bolt", clientId = 7363, sell = 5 },
+	{ itemName = "Power Bolt", clientId = 3450, sell = 7 },
+	{ itemName = "Royal Spear", clientId = 7378, sell = 15 },
+	{ itemName = "Shiver Arrow", clientId = 762, sell = 5 },
+	{ itemName = "Sniper Arrow", clientId = 7364, sell = 5 },
+	{ itemName = "Throwing Star", clientId = 3287, sell = 42 },
 }
 -- On buy npc shop message
 npcType.onBuyItem = function(npc, player, itemId, subType, amount, ignore, inBackpacks, totalCost)

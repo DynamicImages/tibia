@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><title>The Gate — server emblem</title>
+  <!-- The Gate: a stone arch with a diamond keystone; the doorway is negative space.
+       Original geometric mark for the server. Flat candle-gold (#C8A24A). -->
+  <path fill="#C8A24A" fill-rule="evenodd" d="M40 228 L40 124 A88 88 0 0 1 216 124 L216 228 L178 228 L178 124 A50 50 0 0 0 78 124 L78 228 Z"/>
+  <path fill="#C8A24A" d="M128 18 L150 55 L128 90 L106 55 Z"/>
+</svg>

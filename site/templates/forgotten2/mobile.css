@@ -1,0 +1,253 @@
+/* ============ forgotten2 mobile pass (2026-10-25) ============
+   Companion to style.css, loaded AFTER it so same-specificity rules
+   win. Deliberately additive: no palette, typeface, or layout change
+   above phone/tablet widths — the Drowned Citadel direction is
+   untouched. Breakpoints mirror the gap found in the 2026-10-25
+   audit: style.css stops at 900px/760px, so phones (600px and
+   below, incl. the 380px small-phone range ourtibia's mobile.css
+   covers) only got the 760px rules shrunk. Nothing here needs a
+   build step: this file ships as-is, same as style.css. */
+
+/* ---------- Safety nets, all widths ---------- */
+
+/* News headline bars: the inherited kathrine layout positions the
+   date absolute at left:50px and the title relative at left:135px
+   inside a full-width bar. That 135px shift pushes the bar past the
+   viewport on anything narrower than ~1350px (masked on very wide
+   screens only by the centered page margins) — a pre-existing live
+   bug, not a phone-only one. Flex keeps the same visual order
+   (date, title, author) at every width and wraps instead of
+   overflowing. The bar backgrounds are gradients, so auto height
+   is safe. */
+.Content #News .NewsHeadlineBackground,
+.Content #NewsArchive .NewsHeadlineBackground,
+.Content #FeaturedArticle .NewsHeadlineBackground
+{
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 4px 10px;
+	height: auto;
+	min-height: 28px;
+	padding: 4px 10px 4px 50px;
+	box-sizing: border-box;
+}
+
+.Content #News .NewsHeadlineDate,
+.Content #NewsArchive .NewsHeadlineDate,
+.Content #FeaturedArticle .NewsHeadlineDate
+{
+	position: static;
+	width: auto;
+}
+
+.Content #News .NewsHeadlineText,
+.Content #NewsArchive .NewsHeadlineText,
+.Content #FeaturedArticle .NewsHeadlineText
+{
+	position: static;
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.Content #News .NewsHeadlineAuthor,
+.Content #NewsArchive .NewsHeadlineAuthor,
+.Content #FeaturedArticle .NewsHeadlineAuthor
+{
+	position: static;
+	margin-left: auto;
+	white-space: nowrap;
+}
+
+/* News/account content images must never force horizontal scroll. */
+#content img
+{
+	max-width: 100%;
+	height: auto;
+}
+
+/* Form controls in content pages must never overflow a narrow column. */
+#content input[type="text"],
+#content input[type="password"],
+#content input[type="email"],
+#content select,
+#content textarea
+{
+	max-width: 100%;
+	box-sizing: border-box;
+}
+
+/* ---------- Tablet landscape / small laptop: 1060px and below ----------
+   Fills the 900–1180 gap where the two-column hero gets tight but
+   style.css has no rule at all. */
+
+@media (max-width: 1060px)
+{
+	.hero-title
+	{
+		font-size: 44px;
+	}
+
+	#page
+	{
+		padding: 12px 14px 20px 14px;
+	}
+}
+
+/* ---------- Small tablets and phones: 760px and below ----------
+   Plugin tables (spells, monsters) are plain tables outside the
+   .TableContainer system, so style.css's 760px table-scroll rule
+   never reaches them. display:block + overflow-x:auto is the
+   standard scrollable-table treatment; inner table layout is
+   preserved via anonymous table boxes. */
+
+@media (max-width: 760px)
+{
+	#content table.spells,
+	#content table#monsters_datatable
+	{
+		display: block;
+		overflow-x: auto;
+		width: 100%;
+	}
+}
+
+/* ---------- Phones: 600px and below ---------- */
+
+@media (max-width: 600px)
+{
+	/* Utility bar: let status and links wrap instead of squeezing. */
+	.ub-inner
+	{
+		flex-wrap: wrap;
+		gap: 6px 12px;
+		padding: 7px 10px;
+	}
+
+	.ub-status
+	{
+		font-size: 12px;
+	}
+
+	.ub-links a
+	{
+		margin-left: 10px;
+	}
+
+	/* Header: smaller wordmark, tighter tabs and submenu. */
+	.brand-name
+	{
+		font-size: 22px;
+	}
+
+	.brand-emblem
+	{
+		width: 32px;
+		height: 32px;
+	}
+
+	#tabs .tab,
+	#tabs .tab-active
+	{
+		font-size: 13px;
+		padding: 8px 8px 6px 8px;
+	}
+
+	#mainsubmenu
+	{
+		padding: 6px 10px 7px 10px;
+		font-size: 12.5px;
+	}
+
+	/* Hero: smaller title, full-width stacked CTAs for tap targets. */
+	.hero-inner
+	{
+		padding: 28px 16px 24px 16px;
+	}
+
+	.hero-title
+	{
+		font-size: 32px;
+	}
+
+	.hero-ctas .btn-gold,
+	.hero-ctas .btn-ghost
+	{
+		flex: 1 1 100%;
+		text-align: center;
+		padding: 13px 16px;
+	}
+
+	/* Login card: reclaim horizontal padding on narrow screens. */
+	.login-card
+	{
+		padding: 18px 16px;
+	}
+
+	/* Wide tables (spells, highscores, houses): keep the 760px
+	   horizontal scroll, but set a smaller base size so fewer
+	   columns force scrolling in the first place. */
+	#content .TableContainer table
+	{
+		font-size: 13px;
+	}
+
+	/* Countdown: stack label above a 2x2 grid. Grid, not flex-basis
+	   percentages: .f2cd-units is itself a shrink-fit flex item of
+	   .f2cd, so percentage bases resolve unpredictably there (proven
+	   by probe: basis applied yet each unit still took a full row);
+	   1fr tracks are definite and always pair up. */
+	.f2cd
+	{
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.f2cd-units
+	{
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 10px;
+	}
+
+	.f2cd-unit
+	{
+		min-width: 0;
+	}
+
+	.f2cd-num
+	{
+		font-size: 26px;
+	}
+
+	#page
+	{
+		padding: 8px 6px 16px 6px;
+	}
+}
+
+/* ---------- Small phones: 400px and below ----------
+   The 380px range ourtibia's mobile.css covers and ours ignored. */
+
+@media (max-width: 400px)
+{
+	.hero-title
+	{
+		font-size: 28px;
+	}
+
+	.brand-name
+	{
+		font-size: 20px;
+	}
+
+	.ub-status
+	{
+		font-size: 11px;
+	}
+
+	.f2cd-num
+	{
+		font-size: 24px;
+	}
+}

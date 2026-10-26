@@ -1,0 +1,162 @@
+{
+ "Museum Stone Golem": {
+  "summon_name": "Museum Stone Golem",
+  "file_looktype": 67,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787061,
+   "pos": [
+    32096,
+    32206,
+    8
+   ],
+   "looktype": 67,
+   "looktypeex": 0
+  },
+  "texts": []
+ },
+ "Nightslayer": {
+  "summon_name": "Nightslayer",
+  "file_looktype": 152,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787062,
+   "pos": [
+    32097,
+    32205,
+    8
+   ],
+   "looktype": 152,
+   "looktypeex": 0
+  },
+  "texts": []
+ },
+ "Nutterfly": {
+  "summon_name": "Nutterfly",
+  "file_looktype": 227,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787063,
+   "pos": [
+    32097,
+    32206,
+    8
+   ],
+   "looktype": 227,
+   "looktypeex": 0
+  },
+  "texts": []
+ },
+ "Old Cockroach": {
+  "summon_name": "Old Cockroach",
+  "file_looktype": 229,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787064,
+   "pos": [
+    32097,
+    32204,
+    8
+   ],
+   "looktype": 229,
+   "looktypeex": 0
+  },
+  "texts": []
+ },
+ "Oodok Witchmaster": {
+  "summon_name": "Oodok Witchmaster",
+  "file_looktype": 214,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787065,
+   "pos": [
+    32096,
+    32204,
+    8
+   ],
+   "looktype": 214,
+   "looktypeex": 0
+  },
+  "texts": []
+ },
+ "Overcharged Energy Element": {
+  "summon_name": "Overcharged Energy Element",
+  "file_looktype": 290,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787061,
+   "pos": [
+    32096,
+    32206,
+    8
+   ],
+   "looktype": 290,
+   "looktypeex": 0
+  },
+  "texts": []
+ },
+ "Pink Butterfly": {
+  "summon_name": "Butterfly",
+  "file_looktype": 213,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787062,
+   "pos": [
+    32096,
+    32204,
+    8
+   ],
+   "looktype": 213,
+   "looktypeex": 0
+  },
+  "texts": []
+ },
+ "Poisonthrower": {
+  "summon_name": "Poisonthrower",
+  "file_looktype": null,
+  "file_looktypeex": 1560,
+  "observed": {
+   "cid": 1073787068,
+   "pos": [
+    32097,
+    32204,
+    8
+   ],
+   "looktype": 0,
+   "looktypeex": 1560
+  },
+  "texts": []
+ },
+ "purple butterfly": {
+  "summon_name": "purple butterfly",
+  "file_looktype": 213,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787063,
+   "pos": [
+    32097,
+    32205,
+    8
+   ],
+   "looktype": 213,
+   "looktypeex": 0
+  },
+  "texts": []
+ },
+ "raid orc": {
+  "summon_name": "orc",
+  "file_looktype": 5,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787064,
+   "pos": [
+    32097,
+    32206,
+    8
+   ],
+   "looktype": 5,
+   "looktypeex": 0
+  },
+  "texts": []
+ }
+}

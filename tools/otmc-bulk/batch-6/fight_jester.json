@@ -1,0 +1,21 @@
+{
+ "killer": "K2",
+ "loot": {
+  "0": {
+   "name": "dead human",
+   "capacity": 10,
+   "items": [
+    3578
+   ]
+  }
+ },
+ "containers": {
+  "0": {
+   "name": "dead human",
+   "capacity": 10,
+   "items": [
+    3578
+   ]
+  }
+ }
+}

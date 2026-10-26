@@ -1,0 +1,469 @@
+{
+ "batch": 1,
+ "items": [
+  {
+   "key": "amarie",
+   "display": "Amarie",
+   "census_class": "unique",
+   "census_looktype": 159,
+   "comments_injected": 0,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: corpse: id 6081 via majority_usage\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: canWalkOn* = false is the converter default when the old XML has no walk flags; live demon walks on all three - review per monster\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-1/fixed/amarie.lua",
+   "name": "Amarie",
+   "looktype": 159,
+   "looktypeex": null,
+   "corpse": {
+    "source": 3058,
+    "fixed": 6081,
+    "fork_name": "dead human",
+    "is_container": true,
+    "changed": true
+   },
+   "loot_ids": [],
+   "loot_validation": {
+    "mismatches": [],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 0,
+    "fixed_count": 0
+   },
+   "collision": null,
+   "corpse_broken": false,
+   "status": "converted_ok"
+  },
+  {
+   "key": "armenius",
+   "display": "Armenius",
+   "census_class": "unique",
+   "census_looktype": 79,
+   "comments_injected": 0,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: corpse: id 6024 via majority_usage\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: canWalkOn* = false is the converter default when the old XML has no walk flags; live demon walks on all three - review per monster\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-1/fixed/armenius.lua",
+   "name": "Armenius",
+   "looktype": 79,
+   "looktypeex": null,
+   "corpse": {
+    "source": 6021,
+    "fixed": 6024,
+    "fork_name": "dead scarab",
+    "is_container": true,
+    "changed": true
+   },
+   "loot_ids": [],
+   "loot_validation": {
+    "mismatches": [],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 0,
+    "fixed_count": 0
+   },
+   "collision": null,
+   "corpse_broken": false,
+   "status": "converted_ok"
+  },
+  {
+   "key": "arthei",
+   "display": "Arthei",
+   "census_class": "quest_variant",
+   "census_looktype": 287,
+   "comments_injected": 7,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: loot: resolved 7 name-only ids to fork ids\nWARNING: corpse: id 8109 via majority_usage\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-1/fixed/arthei.lua",
+   "name": "Arthei",
+   "looktype": 287,
+   "looktypeex": null,
+   "corpse": {
+    "source": 8937,
+    "fixed": 8109,
+    "fork_name": "remains of a vampire lord",
+    "is_container": true,
+    "changed": true
+   },
+   "loot_ids": [
+    236,
+    3031,
+    3035,
+    3098,
+    3434,
+    7419,
+    11449
+   ],
+   "loot_validation": {
+    "mismatches": [],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 7,
+    "fixed_count": 7
+   },
+   "collision": null,
+   "corpse_broken": false,
+   "status": "converted_ok"
+  },
+  {
+   "key": "arthom the hunter",
+   "display": "Arthom The Hunter",
+   "census_class": "unique",
+   "census_looktype": 129,
+   "comments_injected": 13,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: loot: remapped 10 ids to fork ids (see above for kept/ambiguous)\nWARNING: corpse: no fork mapping for \"dead hunter\" (source id 20419, candidates []); keeping\nWARNING: corpse: id 20419 via unmapped\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: canWalkOn* = false is the converter default when the old XML has no walk flags; live demon walks on all three - review per monster\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-1/fixed/arthom_the_hunter.lua",
+   "name": "Arthom The Hunter",
+   "looktype": 129,
+   "looktypeex": null,
+   "corpse": {
+    "source": 20419,
+    "fixed": 20419,
+    "fork_name": null,
+    "is_container": false,
+    "changed": false
+   },
+   "loot_ids": [
+    3028,
+    3030,
+    3035,
+    3085,
+    3350,
+    3383,
+    3447,
+    3448,
+    3449,
+    5875,
+    7364,
+    7400,
+    11469
+   ],
+   "loot_validation": {
+    "mismatches": [],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 13,
+    "fixed_count": 13
+   },
+   "collision": null,
+   "corpse_broken": true,
+   "status": "corpse_broken"
+  },
+  {
+   "key": "beholder",
+   "display": "Beholder",
+   "census_class": "rename",
+   "census_looktype": 17,
+   "comments_injected": 11,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: loot: ambiguous fork name \"Spellbook\" (ids [648, 3101]); keeping\nWARNING: loot: no fork item named \"Beholder Eye\"; keeping\nWARNING: loot: no fork item named \"Beholder Shield\"; keeping\nWARNING: loot: resolved 8 name-only ids to fork ids\nWARNING: corpse: id 5992 via equivalent_monster\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: canWalkOn* = false is the converter default when the old XML has no walk flags; live demon walks on all three - review per monster\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-1/fixed/beholder.lua",
+   "name": "Beholder",
+   "looktype": 17,
+   "looktypeex": null,
+   "corpse": {
+    "source": 5992,
+    "fixed": 5992,
+    "fork_name": "dead bonelord",
+    "is_container": true,
+    "changed": false
+   },
+   "loot_ids": [
+    268,
+    3031,
+    3065,
+    3265,
+    3282,
+    3285,
+    3409,
+    11512,
+    "Beholder Eye",
+    "Beholder Shield",
+    "Spellbook"
+   ],
+   "loot_validation": {
+    "mismatches": [
+     {
+      "pos": 4,
+      "source_name": "Spellbook",
+      "source_id": null,
+      "fixed_id": "Spellbook",
+      "expected_fork_ids": "unresolved string id"
+     },
+     {
+      "pos": 7,
+      "source_name": "Beholder Eye",
+      "source_id": null,
+      "fixed_id": "Beholder Eye",
+      "expected_fork_ids": "unresolved string id"
+     },
+     {
+      "pos": 10,
+      "source_name": "Beholder Shield",
+      "source_id": null,
+      "fixed_id": "Beholder Shield",
+      "expected_fork_ids": "unresolved string id"
+     }
+    ],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 11,
+    "fixed_count": 11
+   },
+   "collision": "exact",
+   "corpse_broken": false,
+   "status": "loot_mismatch"
+  },
+  {
+   "key": "bone beast",
+   "display": "bone beast",
+   "census_class": "rename",
+   "census_looktype": 101,
+   "comments_injected": 0,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: loot: ambiguous fork name \"skull\" (ids [3114, 5015, 5016, 7558, 7563, 7568, 7569, 7574, 7575, 9590]); keeping\nWARNING: loot: bridged 8 id-only ids to fork ids via source items file\nWARNING: corpse: id 6030 via equivalent_monster\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: canWalkOn* = false is the converter default when the old XML has no walk flags; live demon walks on all three - review per monster\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-1/fixed/bone_beast.lua",
+   "name": "bone beast",
+   "looktype": 101,
+   "looktypeex": null,
+   "corpse": {
+    "source": 3031,
+    "fixed": 6030,
+    "fork_name": "slain bonebeast",
+    "is_container": true,
+    "changed": true
+   },
+   "loot_ids": [
+    2229,
+    2853,
+    3031,
+    3116,
+    3337,
+    3338,
+    3357,
+    3441
+   ],
+   "loot_validation": {
+    "mismatches": [
+     {
+      "pos": 1,
+      "source_name": "skull",
+      "source_id": "2229",
+      "fixed_id": 2229,
+      "expected_fork_ids": [
+       3114,
+       5015,
+       5016,
+       7558,
+       7563,
+       7568,
+       7569,
+       7574,
+       7575,
+       9590
+      ]
+     }
+    ],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 9,
+    "fixed_count": 9
+   },
+   "collision": null,
+   "corpse_broken": false,
+   "status": "loot_mismatch"
+  },
+  {
+   "key": "condensed sin",
+   "display": "Condensed Sin",
+   "census_class": "rename",
+   "census_looktype": 315,
+   "comments_injected": 0,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: corpse: id 11317 via equivalent_monster\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: canWalkOn* = false is the converter default when the old XML has no walk flags; live demon walks on all three - review per monster\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-1/fixed/condensed_sin.lua",
+   "name": "Condensed Sin",
+   "looktype": 315,
+   "looktypeex": null,
+   "corpse": {
+    "source": 9960,
+    "fixed": 11317,
+    "fork_name": null,
+    "is_container": false,
+    "changed": true
+   },
+   "loot_ids": [],
+   "loot_validation": {
+    "mismatches": [],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 0,
+    "fixed_count": 0
+   },
+   "collision": null,
+   "corpse_broken": true,
+   "status": "corpse_broken"
+  },
+  {
+   "key": "death reaper",
+   "display": "Death Reaper",
+   "census_class": "unique",
+   "census_looktype": 300,
+   "comments_injected": 0,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: corpse: id 0 via no_corpse_by_design\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: canWalkOn* = false is the converter default when the old XML has no walk flags; live demon walks on all three - review per monster\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-1/fixed/death_reaper.lua",
+   "name": "Death Reaper",
+   "looktype": 300,
+   "looktypeex": null,
+   "corpse": {
+    "source": 0,
+    "fixed": 0,
+    "fork_name": null,
+    "is_container": false,
+    "changed": false
+   },
+   "loot_ids": [],
+   "loot_validation": {
+    "mismatches": [],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 0,
+    "fixed_count": 0
+   },
+   "collision": null,
+   "corpse_broken": false,
+   "status": "converted_ok"
+  },
+  {
+   "key": "elder beholder",
+   "display": "Elder Beholder",
+   "census_class": "rename",
+   "census_looktype": 108,
+   "comments_injected": 12,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: loot: no fork item named \"Elder Beholder Tentacle\"; keeping\nWARNING: loot: no fork item named \"Beholder Eye\"; keeping\nWARNING: loot: ambiguous fork name \"Spellbook\" (ids [648, 3101]); keeping\nWARNING: loot: no fork item named \"Beholder Helmet\"; keeping\nWARNING: loot: no fork item named \"Beholder Shield\"; keeping\nWARNING: loot: resolved 7 name-only ids to fork ids\nWARNING: corpse: id 6037 via equivalent_monster\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: canWalkOn* = false is the converter default when the old XML has no walk flags; live demon walks on all three - review per monster\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-1/fixed/elder_beholder.lua",
+   "name": "Elder Beholder",
+   "looktype": 108,
+   "looktypeex": null,
+   "corpse": {
+    "source": 6037,
+    "fixed": 6037,
+    "fork_name": "slain bonelord",
+    "is_container": true,
+    "changed": false
+   },
+   "loot_ids": [
+    237,
+    3031,
+    3265,
+    3409,
+    7364,
+    10280,
+    11512,
+    "Beholder Eye",
+    "Beholder Helmet",
+    "Beholder Shield",
+    "Elder Beholder Tentacle",
+    "Spellbook"
+   ],
+   "loot_validation": {
+    "mismatches": [
+     {
+      "pos": 1,
+      "source_name": "Elder Beholder Tentacle",
+      "source_id": null,
+      "fixed_id": "Elder Beholder Tentacle",
+      "expected_fork_ids": "unresolved string id"
+     },
+     {
+      "pos": 6,
+      "source_name": "Beholder Eye",
+      "source_id": null,
+      "fixed_id": "Beholder Eye",
+      "expected_fork_ids": "unresolved string id"
+     },
+     {
+      "pos": 7,
+      "source_name": "Spellbook",
+      "source_id": null,
+      "fixed_id": "Spellbook",
+      "expected_fork_ids": "unresolved string id"
+     },
+     {
+      "pos": 10,
+      "source_name": "Beholder Helmet",
+      "source_id": null,
+      "fixed_id": "Beholder Helmet",
+      "expected_fork_ids": "unresolved string id"
+     },
+     {
+      "pos": 11,
+      "source_name": "Beholder Shield",
+      "source_id": null,
+      "fixed_id": "Beholder Shield",
+      "expected_fork_ids": "unresolved string id"
+     }
+    ],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 12,
+    "fixed_count": 12
+   },
+   "collision": null,
+   "corpse_broken": false,
+   "status": "loot_mismatch"
+  },
+  {
+   "key": "example",
+   "display": "example",
+   "census_class": "rename",
+   "census_looktype": 37,
+   "status": "blocked_format",
+   "detail": "lua template only (angelion lua/#example.lua); no XML twin on shelf"
+  },
+  {
+   "key": "flamecaller zazrak",
+   "display": "Flamecaller Zazrak",
+   "census_class": "unique",
+   "census_looktype": 339,
+   "comments_injected": 7,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: loot: no fork item named \"Dragon Priest's Wandtip\"; keeping\nWARNING: loot: ambiguous fork name \"Life Ring\" (ids [3052, 3089]); keeping\nWARNING: loot: resolved 5 name-only ids to fork ids\nWARNING: corpse: id 10363 via decay_chain_head\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: canWalkOn* = false is the converter default when the old XML has no walk flags; live demon walks on all three - review per monster\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-1/fixed/flamecaller_zazrak.lua",
+   "name": "Flamecaller Zazrak",
+   "looktype": 339,
+   "looktypeex": null,
+   "corpse": {
+    "source": 11280,
+    "fixed": 10363,
+    "fork_name": "dead lizard dragon priest",
+    "is_container": true,
+    "changed": true
+   },
+   "loot_ids": [
+    238,
+    3031,
+    5881,
+    10328,
+    10439,
+    "Dragon Priest's Wandtip",
+    "Life Ring"
+   ],
+   "loot_validation": {
+    "mismatches": [
+     {
+      "pos": 0,
+      "source_name": "Dragon Priest's Wandtip",
+      "source_id": null,
+      "fixed_id": "Dragon Priest's Wandtip",
+      "expected_fork_ids": "unresolved string id"
+     },
+     {
+      "pos": 4,
+      "source_name": "Life Ring",
+      "source_id": null,
+      "fixed_id": "Life Ring",
+      "expected_fork_ids": "unresolved string id"
+     }
+    ],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 7,
+    "fixed_count": 7
+   },
+   "collision": null,
+   "corpse_broken": false,
+   "status": "loot_mismatch"
+  }
+ ]
+}

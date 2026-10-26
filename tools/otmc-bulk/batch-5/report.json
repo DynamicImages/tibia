@@ -1,0 +1,396 @@
+{
+ "batch": 5,
+ "items": [
+  {
+   "key": "servant golem",
+   "display": "Servant Golem",
+   "census_class": "unique",
+   "census_looktype": 304,
+   "comments_injected": 0,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: corpse: id 8887 via majority_usage\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-5/fixed/servant_golem.lua",
+   "name": "Servant Golem",
+   "looktype": 304,
+   "looktypeex": null,
+   "corpse": {
+    "source": 9801,
+    "fixed": 8887,
+    "fork_name": "dead worker golem",
+    "is_container": true,
+    "changed": true
+   },
+   "loot_ids": [],
+   "loot_validation": {
+    "mismatches": [],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 0,
+    "fixed_count": 0
+   },
+   "collision": null,
+   "corpse_broken": false,
+   "status": "converted_ok"
+  },
+  {
+   "key": "shadow of boreth",
+   "display": "Shadow of Boreth",
+   "census_class": "quest_variant",
+   "census_looktype": 287,
+   "comments_injected": 0,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: corpse: id 8109 via majority_usage\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-5/fixed/shadow_of_boreth.lua",
+   "name": "Shadow of Boreth",
+   "looktype": 287,
+   "looktypeex": null,
+   "corpse": {
+    "source": 8937,
+    "fixed": 8109,
+    "fork_name": "remains of a vampire lord",
+    "is_container": true,
+    "changed": true
+   },
+   "loot_ids": [],
+   "loot_validation": {
+    "mismatches": [],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 0,
+    "fixed_count": 0
+   },
+   "collision": null,
+   "corpse_broken": false,
+   "status": "converted_ok"
+  },
+  {
+   "key": "shadow of lersatio",
+   "display": "Shadow of Lersatio",
+   "census_class": "quest_variant",
+   "census_looktype": 287,
+   "comments_injected": 0,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: corpse: id 8109 via majority_usage\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-5/fixed/shadow_of_lersatio.lua",
+   "name": "Shadow of Lersatio",
+   "looktype": 287,
+   "looktypeex": null,
+   "corpse": {
+    "source": 8937,
+    "fixed": 8109,
+    "fork_name": "remains of a vampire lord",
+    "is_container": true,
+    "changed": true
+   },
+   "loot_ids": [],
+   "loot_validation": {
+    "mismatches": [],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 0,
+    "fixed_count": 0
+   },
+   "collision": null,
+   "corpse_broken": false,
+   "status": "converted_ok"
+  },
+  {
+   "key": "shadow of marziel",
+   "display": "Shadow of Marziel",
+   "census_class": "quest_variant",
+   "census_looktype": 287,
+   "comments_injected": 0,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: corpse: id 8109 via majority_usage\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-5/fixed/shadow_of_marziel.lua",
+   "name": "Shadow of Marziel",
+   "looktype": 287,
+   "looktypeex": null,
+   "corpse": {
+    "source": 8937,
+    "fixed": 8109,
+    "fork_name": "remains of a vampire lord",
+    "is_container": true,
+    "changed": true
+   },
+   "loot_ids": [],
+   "loot_validation": {
+    "mismatches": [],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 0,
+    "fixed_count": 0
+   },
+   "collision": null,
+   "corpse_broken": false,
+   "status": "converted_ok"
+  },
+  {
+   "key": "slime2",
+   "display": "slime2",
+   "census_class": "rename",
+   "census_looktype": 19,
+   "comments_injected": 0,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: corpse: id 2127 via equivalent_monster\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: canWalkOn* = false is the converter default when the old XML has no walk flags; live demon walks on all three - review per monster\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-5/fixed/slime_summon.lua",
+   "name": "slime2",
+   "looktype": 19,
+   "looktypeex": null,
+   "corpse": {
+    "source": 1496,
+    "fixed": 2127,
+    "fork_name": "poisonous gas",
+    "is_container": false,
+    "changed": true
+   },
+   "loot_ids": [],
+   "loot_validation": {
+    "mismatches": [],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 0,
+    "fixed_count": 0
+   },
+   "collision": null,
+   "corpse_broken": true,
+   "status": "corpse_broken"
+  },
+  {
+   "key": "somewhat beatable dragon",
+   "display": "Somewhat Beatable Dragon",
+   "census_class": "quest_variant",
+   "census_looktype": 39,
+   "comments_injected": 0,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: corpse: id 0 via no_corpse_by_design\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: canWalkOn* = false is the converter default when the old XML has no walk flags; live demon walks on all three - review per monster\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-5/fixed/somewhat_beatable_dragon.lua",
+   "name": "Somewhat Beatable Dragon",
+   "looktype": 39,
+   "looktypeex": null,
+   "corpse": {
+    "source": 0,
+    "fixed": 0,
+    "fork_name": null,
+    "is_container": false,
+    "changed": false
+   },
+   "loot_ids": [],
+   "loot_validation": {
+    "mismatches": [],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 0,
+    "fixed_count": 0
+   },
+   "collision": null,
+   "corpse_broken": false,
+   "status": "converted_ok"
+  },
+  {
+   "key": "spawn of despair",
+   "display": "Spawn of Despair",
+   "census_class": "unique",
+   "census_looktype": 322,
+   "comments_injected": 1,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: loot: resolved 1 name-only ids to fork ids\nWARNING: corpse: id 9009 via majority_usage\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-5/fixed/spawn_of_despair.lua",
+   "name": "Spawn of Despair",
+   "looktype": 322,
+   "looktypeex": null,
+   "corpse": {
+    "source": 9923,
+    "fixed": 9009,
+    "fork_name": "dead hellspawn",
+    "is_container": true,
+    "changed": true
+   },
+   "loot_ids": [
+    9615
+   ],
+   "loot_validation": {
+    "mismatches": [],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 1,
+    "fixed_count": 1
+   },
+   "collision": null,
+   "corpse_broken": false,
+   "status": "converted_ok"
+  },
+  {
+   "key": "spirit of light",
+   "display": "Spirit of Light",
+   "census_class": "unique",
+   "census_looktype": 294,
+   "comments_injected": 0,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: corpse: no fork mapping for \"elemental ashes\" (source id 6324, candidates []); keeping\nWARNING: corpse: id 6324 via unmapped\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-5/fixed/spirit_of_light.lua",
+   "name": "Spirit of Light",
+   "looktype": 294,
+   "looktypeex": null,
+   "corpse": {
+    "source": 6324,
+    "fixed": 6324,
+    "fork_name": "slain hellfire fighter",
+    "is_container": true,
+    "changed": false
+   },
+   "loot_ids": [],
+   "loot_validation": {
+    "mismatches": [],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 0,
+    "fixed_count": 0
+   },
+   "collision": null,
+   "corpse_broken": false,
+   "status": "converted_ok"
+  },
+  {
+   "key": "the black knight",
+   "display": "The Black Knight",
+   "census_class": "rename",
+   "census_looktype": 131,
+   "comments_injected": 0,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: loot: id-only entry 7589 has no name in source items file; keeping\nWARNING: loot: ambiguous fork name \"knight axe\" (ids [666, 685, 785, 802, 3318]); keeping\nWARNING: loot: bridged 20 id-only ids to fork ids via source items file\nWARNING: corpse: id 18074 via equivalent_monster\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: canWalkOn* = false is the converter default when the old XML has no walk flags; live demon walks on all three - review per monster\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-5/fixed/the_black_knight.lua",
+   "name": "The Black Knight",
+   "looktype": 131,
+   "looktypeex": null,
+   "corpse": {
+    "source": 3128,
+    "fixed": 18074,
+    "fork_name": null,
+    "is_container": false,
+    "changed": true
+   },
+   "loot_ids": [
+    2430,
+    2853,
+    3003,
+    3016,
+    3031,
+    3079,
+    3265,
+    3269,
+    3277,
+    3302,
+    3305,
+    3351,
+    3357,
+    3369,
+    3370,
+    3371,
+    3372,
+    3383,
+    3384,
+    3602,
+    7589
+   ],
+   "loot_validation": {
+    "mismatches": [
+     {
+      "pos": 18,
+      "source_name": "knight axe",
+      "source_id": "2430",
+      "fixed_id": 2430,
+      "expected_fork_ids": [
+       666,
+       685,
+       785,
+       802,
+       3318
+      ]
+     }
+    ],
+    "unverifiable": [
+     {
+      "pos": 16,
+      "source_id": "7589",
+      "fixed_id": 7589,
+      "reason": "id-only source entry; kept id, name unknown"
+     }
+    ],
+    "count_ok": true,
+    "src_count": 22,
+    "fixed_count": 22
+   },
+   "collision": null,
+   "corpse_broken": true,
+   "status": "loot_mismatch"
+  },
+  {
+   "key": "the old orc",
+   "display": "The Old Orc",
+   "census_class": "unique",
+   "census_looktype": 7,
+   "comments_injected": 0,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: loot: bridged 9 id-only ids to fork ids via source items file\nWARNING: corpse: id 6008 via majority_usage\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: canWalkOn* = false is the converter default when the old XML has no walk flags; live demon walks on all three - review per monster\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-5/fixed/the_old_orc.lua",
+   "name": "The Old Orc",
+   "looktype": 7,
+   "looktypeex": null,
+   "corpse": {
+    "source": 2862,
+    "fixed": 6008,
+    "fork_name": "dead orc",
+    "is_container": true,
+    "changed": true
+   },
+   "loot_ids": [
+    2853,
+    2875,
+    3031,
+    3273,
+    3299,
+    3358,
+    3412,
+    3430,
+    3577
+   ],
+   "loot_validation": {
+    "mismatches": [],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 9,
+    "fixed_count": 9
+   },
+   "collision": null,
+   "corpse_broken": false,
+   "status": "converted_ok"
+  },
+  {
+   "key": "the old whopper",
+   "display": "The Old Whopper",
+   "census_class": "unique",
+   "census_looktype": 277,
+   "comments_injected": 6,
+   "converter_log": "Scanning...\nCompleted.\n1 Monsters converted succesfully.\n0 Monsters converted with warnings.\n0 Monsters converted with errors.",
+   "postprocessor_log": "WARNING: loot: resolved 6 name-only ids to fork ids\nWARNING: corpse: id 5962 via majority_usage\nWARNING: missing monster.Bestiary (add from live/wiki data, do not invent)\nWARNING: missing monster.raceId (add from live/wiki data, do not invent)\nWARNING: missing monster.strategiesTarget (add from live/wiki data, do not invent)\nWARNING: canWalkOn* = false is the converter default when the old XML has no walk flags; live demon walks on all three - review per monster\nWARNING: speed is source-era value; compare against the live Mateuzkl scale before importing (trial demon: source 280 vs live 128)\nwrote /home/hatch/workspace/projects/tibia-server/tools/otmc-bulk/batch-5/fixed/the_old_whopper.lua",
+   "name": "The Old Whopper",
+   "looktype": 277,
+   "looktypeex": null,
+   "corpse": {
+    "source": 7740,
+    "fixed": 5962,
+    "fork_name": "dead cyclops",
+    "is_container": true,
+    "changed": true
+   },
+   "loot_ids": [
+    3031,
+    3410,
+    3577,
+    7398,
+    9657
+   ],
+   "loot_validation": {
+    "mismatches": [],
+    "unverifiable": [],
+    "count_ok": true,
+    "src_count": 6,
+    "fixed_count": 6
+   },
+   "collision": null,
+   "corpse_broken": false,
+   "status": "converted_ok"
+  }
+ ]
+}

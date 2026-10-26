@@ -1,0 +1,178 @@
+{
+ "Kitty": {
+  "summon_name": "Kitty",
+  "file_looktype": 125,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787060,
+   "pos": [
+    32096,
+    32207,
+    7
+   ],
+   "looktype": 125,
+   "looktypeex": 0
+  },
+  "texts": []
+ },
+ "Lizard Gate Guardian": {
+  "summon_name": "Lizard Gate Guardian",
+  "file_looktype": 343,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787060,
+   "pos": [
+    32096,
+    32204,
+    8
+   ],
+   "looktype": 343,
+   "looktypeex": 0
+  },
+  "texts": []
+ },
+ "Lonely Deer": {
+  "summon_name": "Lonely Deer",
+  "file_looktype": 31,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787062,
+   "pos": [
+    32098,
+    32207,
+    7
+   ],
+   "looktype": 31,
+   "looktypeex": 0
+  },
+  "texts": []
+ },
+ "Lonely Polar Bear": {
+  "summon_name": "Lonely Polar Bear",
+  "file_looktype": 42,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787063,
+   "pos": [
+    32096,
+    32206,
+    7
+   ],
+   "looktype": 42,
+   "looktypeex": 0
+  },
+  "texts": []
+ },
+ "Lonely Rotworm": {
+  "summon_name": "Lonely Rotworm",
+  "file_looktype": 26,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787064,
+   "pos": [
+    32097,
+    32205,
+    7
+   ],
+   "looktype": 26,
+   "looktypeex": 0
+  },
+  "texts": []
+ },
+ "Lonely Scorpion": {
+  "summon_name": "Lonely Scorpion",
+  "file_looktype": 43,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787065,
+   "pos": [
+    32097,
+    32207,
+    7
+   ],
+   "looktype": 43,
+   "looktypeex": 0
+  },
+  "texts": []
+ },
+ "Lonely Snake": {
+  "summon_name": "Lonely Snake",
+  "file_looktype": 28,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787066,
+   "pos": [
+    32098,
+    32205,
+    7
+   ],
+   "looktype": 28,
+   "looktypeex": 0
+  },
+  "texts": []
+ },
+ "Lonely Souleater": {
+  "summon_name": "Lonely Souleater",
+  "file_looktype": 355,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787067,
+   "pos": [
+    32098,
+    32206,
+    7
+   ],
+   "looktype": 355,
+   "looktypeex": 0
+  },
+  "texts": []
+ },
+ "Mad Sheep": {
+  "summon_name": "Mad Sheep",
+  "file_looktype": 14,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787062,
+   "pos": [
+    32097,
+    32204,
+    8
+   ],
+   "looktype": 14,
+   "looktypeex": 0
+  },
+  "texts": []
+ },
+ "Mahatheb": {
+  "summon_name": "Mahatheb",
+  "file_looktype": 65,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787063,
+   "pos": [
+    32097,
+    32206,
+    8
+   ],
+   "looktype": 65,
+   "looktypeex": 0
+  },
+  "texts": []
+ },
+ "Mr Gulos": {
+  "summon_name": "Mr Gulos",
+  "file_looktype": 49,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787064,
+   "pos": [
+    32097,
+    32205,
+    8
+   ],
+   "looktype": 49,
+   "looktypeex": 0
+  },
+  "texts": []
+ }
+}

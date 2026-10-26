@@ -1,0 +1,178 @@
+{
+ "Servant Golem": {
+  "summon_name": "Servant Golem",
+  "file_looktype": 304,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787060,
+   "pos": [
+    32096,
+    32206,
+    8
+   ],
+   "looktype": 304,
+   "looktypeex": 0
+  },
+  "texts": []
+ },
+ "Shadow of Boreth": {
+  "summon_name": "Shadow of Boreth",
+  "file_looktype": 287,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787061,
+   "pos": [
+    32096,
+    32204,
+    8
+   ],
+   "looktype": 287,
+   "looktypeex": 0
+  },
+  "texts": []
+ },
+ "Shadow of Lersatio": {
+  "summon_name": "Shadow of Lersatio",
+  "file_looktype": 287,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787062,
+   "pos": [
+    32097,
+    32205,
+    8
+   ],
+   "looktype": 287,
+   "looktypeex": 0
+  },
+  "texts": []
+ },
+ "Shadow of Marziel": {
+  "summon_name": "Shadow of Marziel",
+  "file_looktype": 287,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787063,
+   "pos": [
+    32097,
+    32206,
+    8
+   ],
+   "looktype": 287,
+   "looktypeex": 0
+  },
+  "texts": []
+ },
+ "slime2": {
+  "summon_name": "slime2",
+  "file_looktype": 19,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787065,
+   "pos": [
+    32097,
+    32204,
+    8
+   ],
+   "looktype": 19,
+   "looktypeex": 0
+  },
+  "texts": []
+ },
+ "Somewhat Beatable Dragon": {
+  "summon_name": "Somewhat Beatable Dragon",
+  "file_looktype": 39,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787084,
+   "pos": [
+    32096,
+    32206,
+    8
+   ],
+   "looktype": 39,
+   "looktypeex": 0
+  },
+  "texts": []
+ },
+ "Spawn of Despair": {
+  "summon_name": "Spawn of Despair",
+  "file_looktype": 322,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787080,
+   "pos": [
+    32096,
+    32206,
+    8
+   ],
+   "looktype": 322,
+   "looktypeex": 0
+  },
+  "texts": []
+ },
+ "Spirit of Light": {
+  "summon_name": "Spirit of Light",
+  "file_looktype": 294,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787081,
+   "pos": [
+    32097,
+    32204,
+    8
+   ],
+   "looktype": 294,
+   "looktypeex": 0
+  },
+  "texts": []
+ },
+ "The Black Knight": {
+  "summon_name": "The Black Knight",
+  "file_looktype": 131,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787091,
+   "pos": [
+    32097,
+    32204,
+    8
+   ],
+   "looktype": 131,
+   "looktypeex": 0
+  },
+  "texts": []
+ },
+ "The Old Orc": {
+  "summon_name": "The Old Orc",
+  "file_looktype": 7,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787082,
+   "pos": [
+    32096,
+    32204,
+    8
+   ],
+   "looktype": 7,
+   "looktypeex": 0
+  },
+  "texts": []
+ },
+ "The Old Whopper": {
+  "summon_name": "The Old Whopper",
+  "file_looktype": 277,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787092,
+   "pos": [
+    32097,
+    32204,
+    8
+   ],
+   "looktype": 277,
+   "looktypeex": 0
+  },
+  "texts": []
+ }
+}

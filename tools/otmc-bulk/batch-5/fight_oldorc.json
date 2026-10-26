@@ -1,0 +1,23 @@
+{
+ "killer": "K1",
+ "loot": {
+  "0": {
+   "name": "dead orc",
+   "capacity": 10,
+   "items": [
+    3031,
+    2853
+   ]
+  }
+ },
+ "containers": {
+  "0": {
+   "name": "dead orc",
+   "capacity": 10,
+   "items": [
+    3031,
+    2853
+   ]
+  }
+ }
+}

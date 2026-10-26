@@ -1,0 +1,162 @@
+{
+ "Gamemaster": {
+  "summon_name": "Gamemaster",
+  "file_looktype": 75,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787060,
+   "pos": [
+    32097,
+    32206,
+    8
+   ],
+   "looktype": 75,
+   "looktypeex": 0
+  },
+  "texts": []
+ },
+ "Ghost Of A Planegazer": {
+  "summon_name": "Ghost Of A Planegazer",
+  "file_looktype": 319,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787061,
+   "pos": [
+    32096,
+    32204,
+    8
+   ],
+   "looktype": 319,
+   "looktypeex": 0
+  },
+  "texts": []
+ },
+ "Ghostly Apparition": {
+  "summon_name": "Ghostly Apparition",
+  "file_looktype": 319,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787062,
+   "pos": [
+    32097,
+    32204,
+    8
+   ],
+   "looktype": 319,
+   "looktypeex": 0
+  },
+  "texts": []
+ },
+ "Gloombringer": {
+  "summon_name": "Gloombringer",
+  "file_looktype": 12,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787063,
+   "pos": [
+    32096,
+    32206,
+    8
+   ],
+   "looktype": 12,
+   "looktypeex": 0
+  },
+  "texts": []
+ },
+ "Grodrik": {
+  "summon_name": "Grodrik",
+  "file_looktype": 160,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787064,
+   "pos": [
+    32097,
+    32205,
+    8
+   ],
+   "looktype": 160,
+   "looktypeex": 0
+  },
+  "texts": []
+ },
+ "Harbinger of Darkness": {
+  "summon_name": "Harbinger of Darkness",
+  "file_looktype": 244,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787077,
+   "pos": [
+    32096,
+    32206,
+    8
+   ],
+   "looktype": 244,
+   "looktypeex": 0
+  },
+  "texts": []
+ },
+ "Hatebreeder": {
+  "summon_name": "Hatebreeder",
+  "file_looktype": 351,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787066,
+   "pos": [
+    32097,
+    32205,
+    8
+   ],
+   "looktype": 351,
+   "looktypeex": 0
+  },
+  "texts": []
+ },
+ "House Spider": {
+  "summon_name": "House Spider",
+  "file_looktype": 30,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787078,
+   "pos": [
+    32096,
+    32204,
+    8
+   ],
+   "looktype": 30,
+   "looktypeex": 0
+  },
+  "texts": []
+ },
+ "Human": {
+  "summon_name": "Human",
+  "file_looktype": 1,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787060,
+   "pos": [
+    32097,
+    32204,
+    8
+   ],
+   "looktype": 1,
+   "looktypeex": 0
+  },
+  "texts": []
+ },
+ "illusion": {
+  "summon_name": "illusion",
+  "file_looktype": 107,
+  "file_looktypeex": null,
+  "observed": {
+   "cid": 1073787060,
+   "pos": [
+    32096,
+    32207,
+    7
+   ],
+   "looktype": 107,
+   "looktypeex": 0
+  },
+  "texts": []
+ }
+}

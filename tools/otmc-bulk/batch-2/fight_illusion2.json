@@ -1,0 +1,17 @@
+{
+ "killer": "K1",
+ "loot": {
+  "0": {
+   "name": "dead goblin",
+   "capacity": 10,
+   "items": []
+  }
+ },
+ "containers": {
+  "0": {
+   "name": "dead goblin",
+   "capacity": 10,
+   "items": []
+  }
+ }
+}

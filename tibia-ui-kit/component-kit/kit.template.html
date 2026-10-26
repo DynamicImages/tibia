@@ -1,0 +1,321 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tibia UI Kit — Components</title>
+<style>
+__FONT_TIBIA_UI__
+__FONT_MARTEL__ __FONT_SMALL__ __FONT_ICONS__ __FONT_GAME__ __FONT_NAME__
+body{margin:0;padding:16px;background:#191919 url('__BGDARK__') repeat;color:#dfdfdf;font-family:Verdana,sans-serif;font-size:11px}
+h1{color:#fff;font-size:24px;margin:0 0 4px} h1 span{color:#e8c878}
+.kit-card{background:#232323;border:1px solid #000;outline:1px solid #555;padding:16px;margin:16px 0}
+.kit-card h3{margin:0 0 6px;color:#fff;font-size:16px} .desc{color:#b0b0b0;margin:0 0 10px}
+.badge{font-size:10px;padding:2px 6px;border:1px solid #5a4d2a;background:#2a2415;color:#e8c878}
+.badge.KIT{background:#3a1f1f;color:#e8a878} .badge.OTCLIENT{background:#1f2a3a;color:#a8c8e8} .badge.SYSTEM{background:#222;color:#fff}
+.preview{background:#1e1e1e;border:1px solid #000;padding:12px}
+pre{background:#111;border:1px solid #333;padding:10px;overflow:auto;white-space:pre-wrap;word-break:break-all;color:#ffe9a8;font-size:11px}
+details summary{cursor:pointer;color:#e8c878;margin:8px 0}
+#kitSearch{width:100%;max-width:400px;padding:8px;background:#363636;border:1px solid #555;color:#fff}
+/* Tibia UI Design System — shared tokens + components.
+   Lanes: TRUE-TIBIA = TLG / tool.html / OTClient chrome (use for new tools).
+          KIT = earlier kit rebuilds (v1-v6, v7-tlg) — useful later, NOT true Tibia feel.
+   Assets are shared, not copied per component: this file lives in
+   component-kit/components/, so __TLG__/ and __REC__/
+   resolve to tibia-ui-kit/tlg-assets/ and tibia-ui-kit/recolor-assets/.
+   Tibia UI font is a data URI in tool.html / mini-client templates — copy
+   that @font-face block if you need it outside the kit folder. */
+/* --- Backgrounds: v7-recolor, page only, NOT panels --- */
+.bg-recolor-page{background:#191919 url('__REC__/background-dark.95edca67.png') repeat;color:#dfdfdf}
+.panel-recolor{background:#232323 url('__REC__/background-regular.b0337118.png') repeat;border:1px solid #000;outline:1px solid #555}
+/* --- TRUE-TIBIA: TLG window --- */
+.tibia-window{box-sizing:border-box;color:silver;word-spacing:-2px;text-align:left;background:url('__TLG__/tbg-DrKcn9CQ.png');border:4px solid;border-top-width:17px;border-image:url('__TLG__/tibia-window-piZweI8p.png') 17 4 4 repeat;position:relative;overflow:visible;padding:18px 10px 10px;font:16px/10px 'Tibia UI',Verdana,sans-serif}
+.tibia-window__header{position:absolute;top:-12px;left:0;width:100%;text-align:center;color:#8f8f8f;font:16px/10px 'Tibia UI',Verdana,sans-serif}
+/* --- TRUE-TIBIA: TLG button, widths micro 38 / small 43 / medium 54 / default 58 / big 64 / huge 72 --- */
+.tibia-button{box-sizing:border-box;letter-spacing:-1px;color:silver;white-space:nowrap;background:url('__TLG__/tbg-DrKcn9CQ.png');border:1px solid #00000073;border-color:#ffffff3d #00000073 #00000073 #ffffff3d;grid-template-columns:1fr auto;place-items:center;height:20px;padding:2px 6px 0;font:8px/16px 'Tibia Small',Arial,sans-serif;display:inline-grid;cursor:pointer}
+.tibia-button:active,.tibia-button.is-selected{border-color:#00000073 #ffffff3d #ffffff3d #00000073;padding:3px 5px 0 7px}
+.tibia-button.micro{width:38px}.tibia-button.small{width:43px}.tibia-button.medium{width:54px}.tibia-button.default{width:58px}.tibia-button.big{width:64px}.tibia-button.huge{width:72px}
+/* --- TRUE-TIBIA: input / pill select --- */
+.tibia-input{box-sizing:border-box;appearance:none;color:silver;caret-color:silver;background:#363636;border:1px solid #747474;border-color:#2b2b2b #747474 #747474 #2b2b2b;border-radius:0;outline:none;height:20px;padding:4px 3px;font:16px/10px 'Tibia UI',Verdana,sans-serif}
+.tibia-select{box-sizing:border-box;color:silver;background:#363636;border:1px solid #747474;border-color:#2b2b2b #747474 #747474 #2b2b2b;height:20px;padding:2px 6px;font:16px/10px 'Tibia UI',Verdana,sans-serif}
+/* --- TRUE-TIBIA: checkbox 12x12 --- */
+.tibia-checkbox{display:flex;align-items:center;gap:6px;color:#afafaf;word-spacing:-2px;padding:0 5px;cursor:pointer}
+.tibia-checkbox input{appearance:none;width:12px;height:12px;background:#363636;border:1px solid #262626;border-color:#262626 #737373 #737373 #262626;margin:0;padding:0}
+.tibia-checkbox input:checked{background-image:url('__TLG__/checkbox_check-BO1ozZ95.png');background-repeat:no-repeat;background-position:center}
+/* --- TRUE-TIBIA: colour picker, 19 cols x 7 rows = 133 colours, marker left=col*13+1, top=row*13+1 --- */
+.colormap{background-image:url('__TLG__/color_map-RJcvcitd.png');width:248px;height:92px;position:relative;cursor:pointer}
+.colormap_border{width:12px;height:12px;position:absolute;background-repeat:no-repeat}
+/* --- TRUE-TIBIA: outfit tiles --- */
+.tiles{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.tiles img{width:64px;height:64px;image-rendering:pixelated;cursor:pointer;background:#1e1e1e;border:1px solid #000}
+.tiles img.sel{outline:2px solid #e8c878}
+/* TLG list picker: 64x64 left, name, ID below */
+.tile-list{overflow-y:auto;flex:1;padding:2px}
+.tile{display:grid;grid-template-rows:auto auto;grid-template-columns:64px 1fr;gap:6px 12px;width:100%;padding:4px;margin-bottom:2px;cursor:pointer}
+.tile-image{grid-row:1/3;width:64px;height:64px;margin-top:-10px;pointer-events:none}
+.tile-name{font:16px/10px 'Tibia UI',Verdana,sans-serif;color:silver;align-self:end}
+.tile-id{font:8px/10px 'Tibia Small',Arial,sans-serif;color:#707070;align-self:start}
+/* --- OTCLIENT: side-panel button, 40x20 file, 20x20 clip, pressed = right half --- */
+.sidebtn{width:20px;height:20px;overflow:hidden;padding:0;border:0;background:#1e1e1e;cursor:pointer}
+.sidebtn img{width:40px;height:20px;max-width:none;image-rendering:pixelated}
+.sidebtn.on img{margin-left:-20px}
+/* --- OTCLIENT / TRUE-TIBIA: value/count on the right --- */
+.value-right{display:flex;align-items:center;gap:6px;padding:2px 0}
+.value-right .label{flex:1}
+.value-right .value{text-align:right}
+.value-right .xp{color:#1bd625}
+.pbar{height:5px;background:#111;border:1px solid #000;margin:2px 0 4px}
+.pbar i{display:block;height:100%;background:#2a8a2a}
+/* --- OTCLIENT: MiniWindow header icons (transparent, not buttons) --- */
+.mw-icon{background:transparent;border:0;color:#9d9d9d;font-family:Verdana,sans-serif;font-size:11px;padding:0 3px;cursor:pointer;line-height:1}
+/* --- KIT lane (not true Tibia feel, kept for later reuse) --- */
+.kit-window{background:#232323;border:1px solid #000;outline:1px solid #555;box-shadow:0 10px 30px rgba(0,0,0,.6);padding:12px}
+.kit-btn{font:11px Verdana;color:#dfdfdf;background:linear-gradient(#4a4a4a,#2f2f2f 50%,#262626);border:1px solid #000;outline:1px solid #5a5a5a;padding:4px 12px;cursor:pointer}
+.kit-btn:hover{filter:brightness(1.25)}
+.kit-inp{background:#363636;border:1px solid #000;outline:1px solid #3a3a3a;color:#c0c0c0;font:11px Verdana;padding:4px 6px}
+/* --- Scrollbar, tile-list style --- */
+.scroll::-webkit-scrollbar{width:10px}.scroll::-webkit-scrollbar-thumb{background:#5a5a5a}.scroll::-webkit-scrollbar-track{background:#2b2b2b}
+
+.colormap_border{background-image:url('__COLORMAP_BORDER__')}
+</style></head><body>
+<h1>Tibia UI Kit <span>— Components</span></h1>
+<p><b>This is the one file.</b> Every component, live, with its code under it. Copy a component's code, copy the Kit CSS once, keep <code>tlg-assets/</code> next to your tool — or copy this whole file and delete the cards you don't need, it renders on its own anywhere (assets + fonts embedded).</p>
+<p><b>How to add a component:</b> add one entry to <code>gen_kit.py</code> COMPONENTS, run <code>python3 gen_kit.py &amp;&amp; python3 build_kit.py</code>, git commit. Do NOT make a new loose version (no v9, v10) — add to this file. Old versions live in git history, not in loose files.</p>
+<p><b>Lanes:</b> TRUE-TIBIA = use for new tools. OTCLIENT = OTClient modules. KIT = grey/gradient kit look, useful later, not true Tibia feel.</p>
+<p><input id="kitSearch" placeholder="Search components… (e.g. colour, gender, dialog)" oninput="kitFilter()"></p>
+<p id="scopebar" style="display:flex;gap:6px;flex-wrap:wrap">
+<button class="tibia-button is-selected" data-scopebtn="All" onclick="kitScope='All';kitFilter();document.querySelectorAll('[data-scopebtn]').forEach(b=>b.classList.remove('is-selected'));this.classList.add('is-selected')">All</button>
+<button class="tibia-button" data-scopebtn="Components" onclick="kitScope='Components';kitFilter();document.querySelectorAll('[data-scopebtn]').forEach(b=>b.classList.remove('is-selected'));this.classList.add('is-selected')">Components</button>
+<button class="tibia-button" data-scopebtn="Pickers" onclick="kitScope='Pickers';kitFilter();document.querySelectorAll('[data-scopebtn]').forEach(b=>b.classList.remove('is-selected'));this.classList.add('is-selected')">Pickers</button>
+<button class="tibia-button" data-scopebtn="Dialogs & Panels" onclick="kitScope='Dialogs & Panels';kitFilter();document.querySelectorAll('[data-scopebtn]').forEach(b=>b.classList.remove('is-selected'));this.classList.add('is-selected')">Dialogs & Panels</button>
+<button class="tibia-button" data-scopebtn="Bars & Slots" onclick="kitScope='Bars & Slots';kitFilter();document.querySelectorAll('[data-scopebtn]').forEach(b=>b.classList.remove('is-selected'));this.classList.add('is-selected')">Bars & Slots</button>
+<button class="tibia-button" data-scopebtn="Skins" onclick="kitScope='Skins';kitFilter();document.querySelectorAll('[data-scopebtn]').forEach(b=>b.classList.remove('is-selected'));this.classList.add('is-selected')">Skins</button>
+<button class="tibia-button" data-scopebtn="System" onclick="kitScope='System';kitFilter();document.querySelectorAll('[data-scopebtn]').forEach(b=>b.classList.remove('is-selected'));this.classList.add('is-selected')">System</button>
+</p>
+<section class="kit-card" data-name="kit css — copy once system system" data-lane="SYSTEM" data-scope="System">
+<h3>Kit CSS — copy once <span class="badge SYSTEM">SYSTEM</span></h3><p class="desc">Every component below needs this stylesheet once. Copy it into your tool, keep tlg-assets/ next to it, and every snippet below just works.</p>
+<div class="preview" id="pv-css"><button class="tibia-button default">Button</button> <input class="tibia-input" value="Input" style="width:120px"></div>
+<details><summary>Code — copy this</summary><pre id="code-css">/* Tibia UI Design System — shared tokens + components.
+   Lanes: TRUE-TIBIA = TLG / tool.html / OTClient chrome (use for new tools).
+          KIT = earlier kit rebuilds (v1-v6, v7-tlg) — useful later, NOT true Tibia feel.
+   Assets are shared, not copied per component: this file lives in
+   component-kit/components/, so ../tlg-assets/ and ../recolor-assets/
+   resolve to tibia-ui-kit/tlg-assets/ and tibia-ui-kit/recolor-assets/.
+   Tibia UI font is a data URI in tool.html / mini-client templates — copy
+   that @font-face block if you need it outside the kit folder. */
+/* --- Backgrounds: v7-recolor, page only, NOT panels --- */
+.bg-recolor-page{background:#191919 url(&#x27;../recolor-assets/background-dark.95edca67.png&#x27;) repeat;color:#dfdfdf}
+.panel-recolor{background:#232323 url(&#x27;../recolor-assets/background-regular.b0337118.png&#x27;) repeat;border:1px solid #000;outline:1px solid #555}
+/* --- TRUE-TIBIA: TLG window --- */
+.tibia-window{box-sizing:border-box;color:silver;word-spacing:-2px;text-align:left;background:url(&#x27;../tlg-assets/tbg-DrKcn9CQ.png&#x27;);border:4px solid;border-top-width:17px;border-image:url(&#x27;../tlg-assets/tibia-window-piZweI8p.png&#x27;) 17 4 4 repeat;position:relative;overflow:visible;padding:18px 10px 10px;font:16px/10px &#x27;Tibia UI&#x27;,Verdana,sans-serif}
+.tibia-window__header{position:absolute;top:-12px;left:0;width:100%;text-align:center;color:#8f8f8f;font:16px/10px &#x27;Tibia UI&#x27;,Verdana,sans-serif}
+/* --- TRUE-TIBIA: TLG button, widths micro 38 / small 43 / medium 54 / default 58 / big 64 / huge 72 --- */
+.tibia-button{box-sizing:border-box;letter-spacing:-1px;color:silver;white-space:nowrap;background:url(&#x27;../tlg-assets/tbg-DrKcn9CQ.png&#x27;);border:1px solid #00000073;border-color:#ffffff3d #00000073 #00000073 #ffffff3d;grid-template-columns:1fr auto;place-items:center;height:20px;padding:2px 6px 0;font:8px/16px &#x27;Tibia Small&#x27;,Arial,sans-serif;display:inline-grid;cursor:pointer}
+.tibia-button:active,.tibia-button.is-selected{border-color:#00000073 #ffffff3d #ffffff3d #00000073;padding:3px 5px 0 7px}
+.tibia-button.micro{width:38px}.tibia-button.small{width:43px}.tibia-button.medium{width:54px}.tibia-button.default{width:58px}.tibia-button.big{width:64px}.tibia-button.huge{width:72px}
+/* --- TRUE-TIBIA: input / pill select --- */
+.tibia-input{box-sizing:border-box;appearance:none;color:silver;caret-color:silver;background:#363636;border:1px solid #747474;border-color:#2b2b2b #747474 #747474 #2b2b2b;border-radius:0;outline:none;height:20px;padding:4px 3px;font:16px/10px &#x27;Tibia UI&#x27;,Verdana,sans-serif}
+.tibia-select{box-sizing:border-box;color:silver;background:#363636;border:1px solid #747474;border-color:#2b2b2b #747474 #747474 #2b2b2b;height:20px;padding:2px 6px;font:16px/10px &#x27;Tibia UI&#x27;,Verdana,sans-serif}
+/* --- TRUE-TIBIA: checkbox 12x12 --- */
+.tibia-checkbox{display:flex;align-items:center;gap:6px;color:#afafaf;word-spacing:-2px;padding:0 5px;cursor:pointer}
+.tibia-checkbox input{appearance:none;width:12px;height:12px;background:#363636;border:1px solid #262626;border-color:#262626 #737373 #737373 #262626;margin:0;padding:0}
+.tibia-checkbox input:checked{background-image:url(&#x27;../tlg-assets/checkbox_check-BO1ozZ95.png&#x27;);background-repeat:no-repeat;background-position:center}
+/* --- TRUE-TIBIA: colour picker, 19 cols x 7 rows = 133 colours, marker left=col*13+1, top=row*13+1 --- */
+.colormap{background-image:url(&#x27;../tlg-assets/color_map-RJcvcitd.png&#x27;);width:248px;height:92px;position:relative;cursor:pointer}
+.colormap_border{width:12px;height:12px;position:absolute;background-repeat:no-repeat}
+/* --- TRUE-TIBIA: outfit tiles --- */
+.tiles{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.tiles img{width:64px;height:64px;image-rendering:pixelated;cursor:pointer;background:#1e1e1e;border:1px solid #000}
+.tiles img.sel{outline:2px solid #e8c878}
+/* TLG list picker: 64x64 left, name, ID below */
+.tile-list{overflow-y:auto;flex:1;padding:2px}
+.tile{display:grid;grid-template-rows:auto auto;grid-template-columns:64px 1fr;gap:6px 12px;width:100%;padding:4px;margin-bottom:2px;cursor:pointer}
+.tile-image{grid-row:1/3;width:64px;height:64px;margin-top:-10px;pointer-events:none}
+.tile-name{font:16px/10px &#x27;Tibia UI&#x27;,Verdana,sans-serif;color:silver;align-self:end}
+.tile-id{font:8px/10px &#x27;Tibia Small&#x27;,Arial,sans-serif;color:#707070;align-self:start}
+/* --- OTCLIENT: side-panel button, 40x20 file, 20x20 clip, pressed = right half --- */
+.sidebtn{width:20px;height:20px;overflow:hidden;padding:0;border:0;background:#1e1e1e;cursor:pointer}
+.sidebtn img{width:40px;height:20px;max-width:none;image-rendering:pixelated}
+.sidebtn.on img{margin-left:-20px}
+/* --- OTCLIENT / TRUE-TIBIA: value/count on the right --- */
+.value-right{display:flex;align-items:center;gap:6px;padding:2px 0}
+.value-right .label{flex:1}
+.value-right .value{text-align:right}
+.value-right .xp{color:#1bd625}
+.pbar{height:5px;background:#111;border:1px solid #000;margin:2px 0 4px}
+.pbar i{display:block;height:100%;background:#2a8a2a}
+/* --- OTCLIENT: MiniWindow header icons (transparent, not buttons) --- */
+.mw-icon{background:transparent;border:0;color:#9d9d9d;font-family:Verdana,sans-serif;font-size:11px;padding:0 3px;cursor:pointer;line-height:1}
+/* --- KIT lane (not true Tibia feel, kept for later reuse) --- */
+.kit-window{background:#232323;border:1px solid #000;outline:1px solid #555;box-shadow:0 10px 30px rgba(0,0,0,.6);padding:12px}
+.kit-btn{font:11px Verdana;color:#dfdfdf;background:linear-gradient(#4a4a4a,#2f2f2f 50%,#262626);border:1px solid #000;outline:1px solid #5a5a5a;padding:4px 12px;cursor:pointer}
+.kit-btn:hover{filter:brightness(1.25)}
+.kit-inp{background:#363636;border:1px solid #000;outline:1px solid #3a3a3a;color:#c0c0c0;font:11px Verdana;padding:4px 6px}
+/* --- Scrollbar, tile-list style --- */
+.scroll::-webkit-scrollbar{width:10px}.scroll::-webkit-scrollbar-thumb{background:#5a5a5a}.scroll::-webkit-scrollbar-track{background:#2b2b2b}
+
+/* Fonts: Tibia UI is a data-URI @font-face in tool.html&#x27;s inline style.
+   Martel / Tibia Small / Tibia Icons / Tibia Game / Tibia Name are in
+   tlg-assets/ (woff2/ttf). Add @font-face rules for the ones you use. */</pre>
+<button class="tibia-button" onclick="copyText('code-css')">Copy code</button></details></section>
+<section class="kit-card" data-name="page background true-tibia skins" data-lane="TRUE-TIBIA" data-scope="Skins">
+<h3>Page background <span class="badge TRUE-TIBIA">TRUE-TIBIA</span></h3><p class="desc">v7-recolor background, for the PAGE only — not for panels. #191919 + background-dark.png (96x96) tiled.</p>
+<div class="preview" id="pv-bg"><div class="bg-recolor-page" style="padding:16px">Page background — dark texture, not a panel</div></div>
+<details><summary>Code — copy this</summary><pre id="code-bg">.bg-recolor-page{background:#191919 url(&#x27;recolor-assets/background-dark.95edca67.png&#x27;) repeat;color:#dfdfdf}</pre>
+<button class="tibia-button" onclick="copyText('code-bg')">Copy code</button></details></section>
+<section class="kit-card" data-name="tibia window true-tibia dialogs & panels" data-lane="TRUE-TIBIA" data-scope="Dialogs & Panels">
+<h3>Tibia window <span class="badge TRUE-TIBIA">TRUE-TIBIA</span></h3><p class="desc">TLG chrome: tbg background, tibia-window border-image 17 4 4, header absolute top -12px, Tibia UI 16px/10px, silver, word-spacing -2px.</p>
+<div class="preview" id="pv-window"><div class="tibia-window"><div class="tibia-window__header">Window title</div><p>Window body. Header sits on the top border.</p></div></div>
+<details><summary>Code — copy this</summary><pre id="code-window">&lt;div class=&quot;tibia-window&quot;&gt;&lt;div class=&quot;tibia-window__header&quot;&gt;Window title&lt;/div&gt;
+  &lt;p&gt;Window body.&lt;/p&gt;
+&lt;/div&gt;</pre>
+<button class="tibia-button" onclick="copyText('code-window')">Copy code</button></details></section>
+<section class="kit-card" data-name="tibia button true-tibia components" data-lane="TRUE-TIBIA" data-scope="Components">
+<h3>Tibia button <span class="badge TRUE-TIBIA">TRUE-TIBIA</span></h3><p class="desc">20px high, Tibia Small 8px/16px, tbg, pressed = border swap + padding shift. Widths: micro 38, small 43, medium 54, default 58, big 64, huge 72.</p>
+<div class="preview" id="pv-button"><button class="tibia-button micro">Micro</button> <button class="tibia-button small">Small</button> <button class="tibia-button medium">Medium</button> <button class="tibia-button default">Default</button> <button class="tibia-button big">Big</button> <button class="tibia-button huge">Huge</button> <button class="tibia-button default is-selected">Pressed</button></div>
+<details><summary>Code — copy this</summary><pre id="code-button">&lt;button class=&quot;tibia-button default&quot;&gt;Default&lt;/button&gt;
+&lt;button class=&quot;tibia-button default is-selected&quot;&gt;Pressed&lt;/button&gt;</pre>
+<button class="tibia-button" onclick="copyText('code-button')">Copy code</button></details></section>
+<section class="kit-card" data-name="gender buttons true-tibia pickers" data-lane="TRUE-TIBIA" data-scope="Pickers">
+<h3>Gender buttons <span class="badge TRUE-TIBIA">TRUE-TIBIA</span></h3><p class="desc">TLG sex selector: tibia-buttons, pressed = is-selected. TLG uses Tibia Icons ti-male U+E0FE / ti-female U+E0FF; Unicode male/female shown here if Icons is not loaded.</p>
+<div class="preview" id="pv-gender"><button class="tibia-button default is-selected" onclick="setGender(this)">Male</button> <button class="tibia-button default" onclick="setGender(this)">Female</button></div>
+<details><summary>Code — copy this</summary><pre id="code-gender">&lt;button class=&quot;tibia-button default is-selected&quot;&gt;Male&lt;/button&gt;
+&lt;button class=&quot;tibia-button default&quot;&gt;Female&lt;/button&gt;</pre>
+<button class="tibia-button" onclick="copyText('code-gender')">Copy code</button></details></section>
+<section class="kit-card" data-name="tibia input + pill selects true-tibia components" data-lane="TRUE-TIBIA" data-scope="Components">
+<h3>Tibia input + pill selects <span class="badge TRUE-TIBIA">TRUE-TIBIA</span></h3><p class="desc">Input: #363636, border #2b2b2b #747474 #747474 #2b2b2b, 20px. Selects: Size x1/x2/x3, Background Transp./Dark/Light, Version 15.01-7.10.</p>
+<div class="preview" id="pv-input"><input class="tibia-input" value="Billy" style="width:120px"> <select class="tibia-select"><option>x1</option><option selected>x2</option><option>x3</option></select> <select class="tibia-select"><option>Transp.</option><option>Dark</option><option>Light</option></select> <select class="tibia-select"><option>15.01</option><option>10.98</option><option>8.60</option></select></div>
+<details><summary>Code — copy this</summary><pre id="code-input">&lt;input class=&quot;tibia-input&quot; value=&quot;Billy&quot;&gt;
+&lt;select class=&quot;tibia-select&quot;&gt;&lt;option&gt;x1&lt;/option&gt;&lt;option selected&gt;x2&lt;/option&gt;&lt;option&gt;x3&lt;/option&gt;&lt;/select&gt;</pre>
+<button class="tibia-button" onclick="copyText('code-input')">Copy code</button></details></section>
+<section class="kit-card" data-name="tibia checkbox true-tibia components" data-lane="TRUE-TIBIA" data-scope="Components">
+<h3>Tibia checkbox <span class="badge TRUE-TIBIA">TRUE-TIBIA</span></h3><p class="desc">12x12, #363636, border #262626/#737373. Checked = checkbox_check.png (10x10). Use for Addon 1/2, Darkness, Mount, etc.</p>
+<div class="preview" id="pv-checkbox"><label class="tibia-checkbox"><input type="checkbox" checked> <span>Addon 1</span></label> <label class="tibia-checkbox"><input type="checkbox"> <span>Addon 2</span></label></div>
+<details><summary>Code — copy this</summary><pre id="code-checkbox">&lt;label class=&quot;tibia-checkbox&quot;&gt;&lt;input type=&quot;checkbox&quot; checked&gt; &lt;span&gt;Addon 1&lt;/span&gt;&lt;/label&gt;</pre>
+<button class="tibia-button" onclick="copyText('code-checkbox')">Copy code</button></details></section>
+<section class="kit-card" data-name="colour picker true-tibia pickers" data-lane="TRUE-TIBIA" data-scope="Pickers">
+<h3>Colour picker <span class="badge TRUE-TIBIA">TRUE-TIBIA</span></h3><p class="desc">Real TLG picker: color_map 248x92, 19 cols x 7 rows = 133 colours (0-132), marker left=col*13+1 top=row*13+1, part tabs, click to pick, arrow keys move +/-1 / +/-19. Live below.</p>
+<div class="preview" id="pv-colour"><div style="display:flex;gap:6px;margin-bottom:8px"><button class="tibia-button is-selected" data-part="head" onclick="kitPart('head',this)">Head</button><button class="tibia-button" data-part="body" onclick="kitPart('body',this)">Body</button><button class="tibia-button" data-part="legs" onclick="kitPart('legs',this)">Legs</button><button class="tibia-button" data-part="feet" onclick="kitPart('feet',this)">Feet</button></div>
+<p>Head <input class="tibia-input" id="kcHead" value="78" size="4"> Body <input class="tibia-input" id="kcBody" value="69" size="4"> Legs <input class="tibia-input" id="kcLegs" value="58" size="4"> Feet <input class="tibia-input" id="kcFeet" value="76" size="4"></p>
+<div class="colormap" id="kcm" onclick="kitPick(event)"><div class="colormap_border" id="kmk" style="left:27px;top:53px"></div></div></div>
+<details><summary>Code — copy this</summary><pre id="code-colour">&lt;div class=&quot;colormap&quot; id=&quot;cm&quot; onclick=&quot;pick(event)&quot;&gt;&lt;div class=&quot;colormap_border&quot; id=&quot;mk&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;script&gt;let part=&#x27;head&#x27;;const map={head:&#x27;cHead&#x27;,body:&#x27;cBody&#x27;,legs:&#x27;cLegs&#x27;,feet:&#x27;cFeet&#x27;};
+function pick(e){const r=document.getElementById(&#x27;cm&#x27;).getBoundingClientRect();
+const col=Math.max(0,Math.min(18,Math.floor((e.clientX-r.left)/13)));
+const row=Math.max(0,Math.min(6,Math.floor((e.clientY-r.top)/13)));
+document.getElementById(map[part]).value=Math.min(row*19+col,132);sync()}
+function sync(){const c=+document.getElementById(map[part]).value||0;
+document.getElementById(&#x27;mk&#x27;).style.left=(c%19*13+1)+&#x27;px&#x27;;
+document.getElementById(&#x27;mk&#x27;).style.top=(Math.floor(c/19)*13+1)+&#x27;px&#x27;}&lt;/script&gt;</pre>
+<button class="tibia-button" onclick="copyText('code-colour')">Copy code</button></details></section>
+<section class="kit-card" data-name="outfit picker — grid true-tibia pickers" data-lane="TRUE-TIBIA" data-scope="Pickers">
+<h3>Outfit picker — grid <span class="badge TRUE-TIBIA">TRUE-TIBIA</span></h3><p class="desc">tool2 v6, the picker Jared liked: 64x64 tiles, click to select. Full catalog (125/125) is in extracted/tlg-outfit-lists.json; first 6 shown.</p>
+<div class="preview" id="pv-grid"><div class="tiles" id="kgrid"></div><p id="ksel" style="color:#ffe9a8">Citizen — 128</p>
+<script>const KL=[[128,'Citizen'],[129,'Hunter'],[130,'Mage'],[131,'Knight'],[132,'Nobleman'],[133,'Summoner']];document.getElementById('kgrid').innerHTML=KL.map(o=>`<img src="https://sleqqus.com/tlg/outfit/v1/1501/${o[0]}:78:69:58:76.png" title="${o[1]}" onclick="document.getElementById('ksel').textContent='${o[1]} — ${o[0]}';document.querySelectorAll('#kgrid img').forEach(i=>i.classList.remove('sel'));this.classList.add('sel')">`).join('');</script></div>
+<details><summary>Code — copy this</summary><pre id="code-grid">&lt;div class=&quot;tiles&quot; id=&quot;tiles&quot;&gt;&lt;/div&gt;
+&lt;!-- tile: &lt;img src=&quot;https://sleqqus.com/tlg/outfit/v1/1501/128:78:69:58:76.png&quot;&gt; --&gt;
+&lt;!-- full catalog: extracted/tlg-outfit-lists.json (125 male, 125 female) --&gt;</pre>
+<button class="tibia-button" onclick="copyText('code-grid')">Copy code</button></details></section>
+<section class="kit-card" data-name="outfit picker — list true-tibia pickers" data-lane="TRUE-TIBIA" data-scope="Pickers">
+<h3>Outfit picker — list <span class="badge TRUE-TIBIA">TRUE-TIBIA</span></h3><p class="desc">TLG list picker, tool2 v7: 64x64 left, name, ID below, search by name or ID.</p>
+<div class="preview" id="pv-list"><input class="tibia-input" placeholder="Search..." style="width:100%" oninput="document.querySelectorAll('#klist .tile').forEach(t=>t.style.display=t.dataset.name.includes(this.value.toLowerCase())?'':'none')">
+<div class="tile-list" id="klist">
+<label class="tile" data-name="citizen"><span class="tile-image"><img src="https://sleqqus.com/tlg/outfit/v1/1501/128:78:69:58:76.png" width="64" height="64"></span><span class="tile-name">Citizen</span><span class="tile-id">128</span></label>
+<label class="tile" data-name="hunter"><span class="tile-image"><img src="https://sleqqus.com/tlg/outfit/v1/1501/129:78:69:58:76.png" width="64" height="64"></span><span class="tile-name">Hunter</span><span class="tile-id">129</span></label></div></div>
+<details><summary>Code — copy this</summary><pre id="code-list">&lt;input class=&quot;tibia-input tile-search&quot; placeholder=&quot;Search...&quot;&gt;
+&lt;div class=&quot;tile-list&quot;&gt;&lt;label class=&quot;tile&quot;&gt;&lt;span class=&quot;tile-image&quot;&gt;&lt;img src=&quot;https://sleqqus.com/tlg/outfit/v1/1501/128:78:69:58:76.png&quot; width=&quot;64&quot; height=&quot;64&quot;&gt;&lt;/span&gt;&lt;span class=&quot;tile-name&quot;&gt;Citizen&lt;/span&gt;&lt;span class=&quot;tile-id&quot;&gt;128&lt;/span&gt;&lt;/label&gt;&lt;/div&gt;</pre>
+<button class="tibia-button" onclick="copyText('code-list')">Copy code</button></details></section>
+<section class="kit-card" data-name="mount picker true-tibia pickers" data-lane="TRUE-TIBIA" data-scope="Pickers">
+<h3>Mount picker <span class="badge TRUE-TIBIA">TRUE-TIBIA</span></h3><p class="desc">235 mounts at 15.01, 0 at 8.60 and earlier. Click to mount, 'No mount' to clear. Mount URL keeps direction + animate: …:0:2:0:370.png for War Bear.</p>
+<div class="preview" id="pv-mount"><div class="tiles"><img src="https://sleqqus.com/tlg/outfit/v1/1501/128:78:69:58:76:0:2:0:370.png" title="War Bear"> <img src="https://sleqqus.com/tlg/outfit/v1/1501/128:78:69:58:76:0:2:0:371.png" title="Horse"></div> <button class="tibia-button" onclick="alert('Mount: War Bear (370)')">Mount: War Bear</button></div>
+<details><summary>Code — copy this</summary><pre id="code-mount">&lt;!-- mount tile: outfit URL with mount id at the end, e.g. …:78:69:58:76:0:2:0:370.png --&gt;
+&lt;button class=&quot;tibia-button&quot;&gt;No mount&lt;/button&gt;</pre>
+<button class="tibia-button" onclick="copyText('code-mount')">Copy code</button></details></section>
+<section class="kit-card" data-name="preview inset true-tibia pickers" data-lane="TRUE-TIBIA" data-scope="Pickers">
+<h3>Preview inset <span class="badge TRUE-TIBIA">TRUE-TIBIA</span></h3><p class="desc">TLG main preview: large inset, x1/x2/x3 (128/256/384), Rotate cycles direction, Walk steps forward. Direction: default 2 south, other dirs append :addons:direction to the URL. Live below.</p>
+<div class="preview" id="pv-preview"><div style="text-align:center"><img id="kpv" src="https://sleqqus.com/tlg/outfit/v1/1501/128:78:69:58:76.png" style="width:256px;height:256px;background:#1e1e1e;border:1px solid #000"><div id="kpvlabel">Citizen — 128, facing South</div>
+<button class="tibia-button" onclick="kpvSize(128)">x1</button> <button class="tibia-button" onclick="kpvSize(256)">x2</button> <button class="tibia-button" onclick="kpvSize(384)">x3</button> <button class="tibia-button" onclick="kpvRot()">Rotate</button></div>
+<script>let kdir=2;const kdirs=['North','East','South','West'];
+function kpvUrl(){return kdir===2?'https://sleqqus.com/tlg/outfit/v1/1501/128:78:69:58:76.png':`https://sleqqus.com/tlg/outfit/v1/1501/128:78:69:58:76:0:${kdir}.png`}
+function kpvSize(s){const i=document.getElementById('kpv');i.style.width=s+'px';i.style.height=s+'px'}
+function kpvRot(){kdir=(kdir+1)%4;document.getElementById('kpv').src=kpvUrl();document.getElementById('kpvlabel').textContent='Citizen — 128, facing '+kdirs[kdir]}</script></div>
+<details><summary>Code — copy this</summary><pre id="code-preview">&lt;img id=&quot;preview&quot; src=&quot;https://sleqqus.com/tlg/outfit/v1/1501/128:78:69:58:76.png&quot; style=&quot;width:256px;height:256px&quot;&gt;
+&lt;!-- south = default URL, no suffix; other dirs: …:76:0:0/1/3.png --&gt;
+&lt;button class=&quot;tibia-button&quot; onclick=&quot;rotate()&quot;&gt;Rotate&lt;/button&gt;</pre>
+<button class="tibia-button" onclick="copyText('code-preview')">Copy code</button></details></section>
+<section class="kit-card" data-name="skills panel otclient dialogs & panels" data-lane="OTCLIENT" data-scope="Dialogs & Panels">
+<h3>Skills panel <span class="badge OTCLIENT">OTCLIENT</span></h3><p class="desc">From skills.otui: Level, XP (green #1bd625), HP, Mana, Soul, Capacity, Speed, Stamina, Offline Training, combat rows with 9x9 icons + 5px bars. Values are plain text on the right, not inputs.</p>
+<div class="preview" id="pv-skills"><div class="value-right"><span class="label">Level</span><span class="value">100</span></div><div class="value-right"><span class="label xp">XP</span><span class="value xp">15,694,800</span></div><div class="pbar"><i style="width:62%"></i></div>
+<div class="value-right"><span class="label">Hit Points</span><span class="value">185 / 185</span></div><div class="pbar"><i style="width:100%"></i></div>
+<div class="value-right"><span class="label">Stamina</span><span class="value">42:00</span></div><div class="pbar"><i style="width:85%"></i></div></div>
+<details><summary>Code — copy this</summary><pre id="code-skills">&lt;div class=&quot;value-right&quot;&gt;&lt;span class=&quot;label&quot;&gt;Level&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;100&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;value-right&quot;&gt;&lt;span class=&quot;label xp&quot;&gt;XP&lt;/span&gt;&lt;span class=&quot;value xp&quot;&gt;15,694,800&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;pbar&quot;&gt;&lt;i style=&quot;width:62%&quot;&gt;&lt;/i&gt;&lt;/div&gt;</pre>
+<button class="tibia-button" onclick="copyText('code-skills')">Copy code</button></details></section>
+<section class="kit-card" data-name="side-panel buttons otclient bars & slots" data-lane="OTCLIENT" data-scope="Bars & Slots">
+<h3>Side-panel buttons <span class="badge OTCLIENT">OTCLIENT</span></h3><p class="desc">OTClient: 40x20 file, 20x20 clip, pressed = right half. The BOX is button_empty.png, not just the icon art. Click a button below to toggle it.</p>
+<div class="preview" id="pv-sidebtn"><button class="sidebtn" onclick="this.classList.toggle('on')"><img src="__BTN_SKILLS__"></button> <button class="sidebtn" onclick="this.classList.toggle('on')"><img src="__BTN_SPELLS__"></button> <button class="sidebtn" onclick="this.classList.toggle('on')"><img src="__BTN_OPTIONS__"></button> <button class="sidebtn" onclick="this.classList.toggle('on')"><img src="__BTN_LOGOUT__"></button></div>
+<details><summary>Code — copy this</summary><pre id="code-sidebtn">&lt;button class=&quot;sidebtn&quot;&gt;&lt;img src=&quot;data/images/options/button_skills.png&quot;&gt;&lt;/button&gt;
+&lt;!-- .sidebtn img is 40px wide, clipped to 20px; .on shifts it -20px --&gt;</pre>
+<button class="tibia-button" onclick="copyText('code-sidebtn')">Copy code</button></details></section>
+<section class="kit-card" data-name="health / mana bars otclient bars & slots" data-lane="OTCLIENT" data-scope="Bars & Slots">
+<h3>Health / mana bars <span class="badge OTCLIENT">OTCLIENT</span></h3><p class="desc">OTClient healthmana + bars: filled PNGs, 94x11, with border. CSS version below uses the same sizes/colours; PNGs live in data/images/healthmana/ and data/images/bars/.</p>
+<div class="preview" id="pv-bars"><div style="background:#111;border:1px solid #000;width:200px;height:11px"><div style="background:#c00;height:100%;width:82%"></div></div><div style="background:#111;border:1px solid #000;width:200px;height:11px;margin-top:4px"><div style="background:#06c;height:100%;width:65%"></div></div><p>HP 82% / MP 65%</p></div>
+<details><summary>Code — copy this</summary><pre id="code-bars">&lt;div style=&quot;background:#111;border:1px solid #000;width:200px;height:11px&quot;&gt;&lt;div style=&quot;background:#c00;height:100%;width:82%&quot;&gt;&lt;/div&gt;&lt;/div&gt;</pre>
+<button class="tibia-button" onclick="copyText('code-bars')">Copy code</button></details></section>
+<section class="kit-card" data-name="action bar otclient bars & slots" data-lane="OTCLIENT" data-scope="Bars & Slots">
+<h3>Action bar <span class="badge OTCLIENT">OTCLIENT</span></h3><p class="desc">12 slots, containerslot PNG (32x33), F-key labels. From data/images/game/actionbar/ and ui/containerslot.png.</p>
+<div class="preview" id="pv-actionbar"><div style="display:flex;gap:2px"><div style="width:32px;height:33px;background-image:url(__SLOT__);display:flex;align-items:flex-end;justify-content:center;color:#c0c0c0;font-size:9px">F1</div><div style="width:32px;height:33px;background-image:url(__SLOT__);display:flex;align-items:flex-end;justify-content:center;color:#c0c0c0;font-size:9px">F2</div><div style="width:32px;height:33px;background-image:url(__SLOT__);display:flex;align-items:flex-end;justify-content:center;color:#c0c0c0;font-size:9px">F3</div><div style="width:32px;height:33px;background-image:url(__SLOT__);display:flex;align-items:flex-end;justify-content:center;color:#c0c0c0;font-size:9px">F4</div><div style="width:32px;height:33px;background-image:url(__SLOT__);display:flex;align-items:flex-end;justify-content:center;color:#c0c0c0;font-size:9px">F5</div><div style="width:32px;height:33px;background-image:url(__SLOT__);display:flex;align-items:flex-end;justify-content:center;color:#c0c0c0;font-size:9px">F6</div><div style="width:32px;height:33px;background-image:url(__SLOT__);display:flex;align-items:flex-end;justify-content:center;color:#c0c0c0;font-size:9px">F7</div><div style="width:32px;height:33px;background-image:url(__SLOT__);display:flex;align-items:flex-end;justify-content:center;color:#c0c0c0;font-size:9px">F8</div><div style="width:32px;height:33px;background-image:url(__SLOT__);display:flex;align-items:flex-end;justify-content:center;color:#c0c0c0;font-size:9px">F9</div><div style="width:32px;height:33px;background-image:url(__SLOT__);display:flex;align-items:flex-end;justify-content:center;color:#c0c0c0;font-size:9px">F10</div><div style="width:32px;height:33px;background-image:url(__SLOT__);display:flex;align-items:flex-end;justify-content:center;color:#c0c0c0;font-size:9px">F11</div><div style="width:32px;height:33px;background-image:url(__SLOT__);display:flex;align-items:flex-end;justify-content:center;color:#c0c0c0;font-size:9px">F12</div></div></div>
+<details><summary>Code — copy this</summary><pre id="code-actionbar">&lt;!-- slot: 32x33 containerslot.png, F-key label bottom --&gt;
+&lt;div style=&quot;width:32px;height:33px;background-image:url(&#x27;data/images/ui/containerslot.png&#x27;)&quot;&gt;F1&lt;/div&gt;</pre>
+<button class="tibia-button" onclick="copyText('code-actionbar')">Copy code</button></details></section>
+<section class="kit-card" data-name="dialog — npc editor true-tibia dialogs & panels" data-lane="TRUE-TIBIA" data-scope="Dialogs & Panels">
+<h3>Dialog — NPC editor <span class="badge TRUE-TIBIA">TRUE-TIBIA</span></h3><p class="desc">tool2: NPC name/outfit, greeting, topics (topic|reply), chat preview, Export Lua/JSON. Live below — type a greeting, hit 'Say hi'.</p>
+<div class="preview" id="pv-dialog"><label>NPC name <input class="tibia-input" id="kn" value="Billy" style="width:120px"></label><br><br>
+<label>Greeting <input class="tibia-input" id="kg" value="Hello, traveller!" style="width:100%"></label><br><br>
+<button class="tibia-button" onclick="document.getElementById('kchat').innerHTML+='<div>'+document.getElementById('kn').value+' says: '+document.getElementById('kg').value+'</div>'">Say hi</button>
+<div id="kchat" style="border:1px solid #000;background:#111;padding:8px;margin-top:8px;min-height:50px"></div></div>
+<details><summary>Code — copy this</summary><pre id="code-dialog">&lt;label&gt;NPC name &lt;input class=&quot;tibia-input&quot; value=&quot;Billy&quot;&gt;&lt;/label&gt;
+&lt;label&gt;Greeting &lt;input class=&quot;tibia-input&quot; value=&quot;Hello, traveller!&quot;&gt;&lt;/label&gt;
+&lt;!-- topics: one &quot;topic|reply&quot; per line, chat preview, Export Lua/JSON --&gt;</pre>
+<button class="tibia-button" onclick="copyText('code-dialog')">Copy code</button></details></section>
+<section class="kit-card" data-name="panels bar — close / minimise / reopen true-tibia dialogs & panels" data-lane="TRUE-TIBIA" data-scope="Dialogs & Panels">
+<h3>Panels bar — close / minimise / reopen <span class="badge TRUE-TIBIA">TRUE-TIBIA</span></h3><p class="desc">mini-client v4: every window gets – (minimise, header stays) and × (close). Panels bar reopens closed windows. Live demo below.</p>
+<div class="preview" id="pv-panels"><div style="display:flex;gap:4px;margin-bottom:8px"><button class="tibia-button is-selected" id="kpt" onclick="kdemo()">Demo Panel</button></div>
+<div class="tibia-window" id="kdemo"><div class="tibia-window__header">Demo Panel</div><p>Close me from Panels, reopen me the same way.</p></div>
+<script>function kdemo(){const w=document.getElementById('kdemo');const b=document.getElementById('kpt');const hid=w.style.display==='none';w.style.display=hid?'':'none';b.classList.toggle('is-selected',hid)}</script></div>
+<details><summary>Code — copy this</summary><pre id="code-panels">&lt;button class=&quot;tibia-button is-selected&quot; onclick=&quot;togglePanel(&#x27;skills&#x27;)&quot;&gt;Skills&lt;/button&gt;
+&lt;!-- close: window.style.display=&#x27;none&#x27;; minimise: hide everything except the header --&gt;</pre>
+<button class="tibia-button" onclick="copyText('code-panels')">Copy code</button></details></section>
+<section class="kit-card" data-name="value / count on the right true-tibia components" data-lane="TRUE-TIBIA" data-scope="Components">
+<h3>Value / count on the right <span class="badge TRUE-TIBIA">TRUE-TIBIA</span></h3><p class="desc">The pattern everywhere in this chat: label left, value/count right. Skills rows, Recolor group counts, Owns counts.</p>
+<div class="preview" id="pv-valueright"><div class="value-right"><span class="label">Level</span><span class="value">100</span></div><div class="value-right"><span class="label">Group 1 colours</span><span class="value">69</span></div><div class="value-right"><span class="label">Saved NPCs</span><span class="value">4</span></div></div>
+<details><summary>Code — copy this</summary><pre id="code-valueright">&lt;div class=&quot;value-right&quot;&gt;&lt;span class=&quot;label&quot;&gt;Group 1 colours&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;69&lt;/span&gt;&lt;/div&gt;</pre>
+<button class="tibia-button" onclick="copyText('code-valueright')">Copy code</button></details></section>
+<section class="kit-card" data-name="recolor palette true-tibia skins" data-lane="TRUE-TIBIA" data-scope="Skins">
+<h3>Recolor palette <span class="badge TRUE-TIBIA">TRUE-TIBIA</span></h3><p class="desc">v7-recolor: source colours clustered into groups, each group remapped to one target colour, neutrals ignored. Export: {colorGroups, ignoredColors}, group {centroid, target, diff:{h,s,l,a}, colors:[#RRGGBBAA]}. Panel background here is background-regular — page background is background-dark, do not swap them.</p>
+<div class="preview" id="pv-recolor"><div class="panel-recolor" style="padding:12px"><b>Group 1</b> — Target <input type="color" value="#0c6ad6"> <span>#0C6AD6FF</span><div>69 colours</div></div></div>
+<details><summary>Code — copy this</summary><pre id="code-recolor">&lt;div class=&quot;panel-recolor&quot;&gt;&lt;b&gt;Group 1&lt;/b&gt; — Target &lt;input type=&quot;color&quot; value=&quot;#0c6ad6&quot;&gt; &lt;span&gt;#0C6AD6FF&lt;/span&gt;&lt;div&gt;69 colours&lt;/div&gt;&lt;/div&gt;</pre>
+<button class="tibia-button" onclick="copyText('code-recolor')">Copy code</button></details></section>
+<section class="kit-card" data-name="kit lane — grey window / gradient button / kit input kit skins" data-lane="KIT" data-scope="Skins">
+<h3>Kit lane — grey window / gradient button / kit input <span class="badge KIT">KIT</span></h3><p class="desc">NOT true Tibia feel — kept because it may be useful down the road. v1-v6 / v7-tlg grey windows, Bestiary gradient buttons, Verdana inputs. Use only when you deliberately want kit look, not Tibia look.</p>
+<div class="preview" id="pv-kitlane"><div class="kit-window"><b>Kit window</b><br><button class="kit-btn">Kit button</button> <input class="kit-inp" value="Kit input" style="width:120px"></div></div>
+<details><summary>Code — copy this</summary><pre id="code-kitlane">&lt;div class=&quot;kit-window&quot;&gt;&lt;button class=&quot;kit-btn&quot;&gt;Kit button&lt;/button&gt; &lt;input class=&quot;kit-inp&quot; value=&quot;Kit input&quot;&gt;&lt;/div&gt;</pre>
+<button class="tibia-button" onclick="copyText('code-kitlane')">Copy code</button></details></section>
+<section class="kit-card" data-name="skins — same component, four looks true-tibia skins" data-lane="TRUE-TIBIA" data-scope="Skins">
+<h3>Skins — same component, four looks <span class="badge TRUE-TIBIA">TRUE-TIBIA</span></h3><p class="desc">One window + button, four skins. This is what 'skins' means in the kit: same component, different chrome. TLG = true Tibia, Recolor = dark/regular textures, OTClient = grey, Kit = gradient grey. Click a skin to switch the demo below.</p>
+<div class="preview" id="pv-skins"><div style="display:flex;gap:6px;margin-bottom:10px"><button class="tibia-button" onclick="setSkin('tlg')">TLG</button><button class="tibia-button" onclick="setSkin('recolor')">Recolor</button><button class="tibia-button" onclick="setSkin('otclient')">OTClient</button><button class="tibia-button" onclick="setSkin('kit')">Kit</button></div>
+<div id="skindemo" class="tibia-window"><div class="tibia-window__header">Demo window</div><p>Demo body.</p><button class="tibia-button default" id="skinbtn">Demo button</button></div>
+<script>function setSkin(s){const d=document.getElementById('skindemo');
+if(s==='tlg'){d.className='tibia-window';d.innerHTML='<div class="tibia-window__header">Demo window</div><p>Demo body.</p><button class="tibia-button default">Demo button</button>'}
+if(s==='recolor'){d.className='panel-recolor';d.innerHTML='<b>Demo window</b><p>Demo body.</p><button class="kit-btn">Demo button</button>'}
+if(s==='otclient'){d.className='kit-window';d.innerHTML='<b>Demo window</b><p>Demo body.</p><button class="kit-btn">Demo button</button>'}
+if(s==='kit'){d.className='kit-window';d.innerHTML='<b>Demo window</b><p>Demo body.</p><button class="kit-btn">Demo button</button>'}}</script></div>
+<details><summary>Code — copy this</summary><pre id="code-skins">&lt;!-- skin = same HTML, different class: tibia-window (TLG) / panel-recolor (Recolor) / kit-window (OTClient/Kit) --&gt;</pre>
+<button class="tibia-button" onclick="copyText('code-skins')">Copy code</button></details></section>
+<script>
+let kitScope='All';
+function kitFilter(){const q=document.getElementById('kitSearch').value.toLowerCase();document.querySelectorAll('.kit-card').forEach(c=>{const okQ=c.dataset.name.includes(q);const okS=kitScope==='All'||c.dataset.scope===kitScope;c.style.display=(okQ&&okS)?'':'none'})}
+function copyText(id){const t=document.getElementById(id).textContent;navigator.clipboard.writeText(t).then(()=>alert('Copied.'));}
+let kpart='head';const kmap={head:'kcHead',body:'kcBody',legs:'kcLegs',feet:'kcFeet'};
+function kitPart(p,el){kpart=p;document.querySelectorAll('[data-part]').forEach(b=>b.classList.remove('is-selected'));el.classList.add('is-selected');kitSync()}
+function kitSync(){const c=+document.getElementById(kmap[kpart]).value||0;document.getElementById('kmk').style.left=(c%19*13+1)+'px';document.getElementById('kmk').style.top=(Math.floor(c/19)*13+1)+'px'}
+function kitPick(e){const r=document.getElementById('kcm').getBoundingClientRect();const col=Math.max(0,Math.min(18,Math.floor((e.clientX-r.left)/13)));const row=Math.max(0,Math.min(6,Math.floor((e.clientY-r.top)/13)));document.getElementById(kmap[kpart]).value=Math.min(row*19+col,132);kitSync()}
+function setGender(el){document.querySelectorAll('#pv-gender .tibia-button').forEach(b=>b.classList.remove('is-selected'));el.classList.add('is-selected')}
+</script></body></html>

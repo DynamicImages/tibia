@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recolor v7 — Bestiary Arena layout, real UI chrome, working</title>
+<style>
+*{box-sizing:border-box} body{margin:0;color:#dfdfdf;font-family:Verdana,sans-serif;font-size:11px;background:#191919 url('recolor-assets/background-dark.95edca67.png') repeat}
+.wrap{max-width:1180px;margin:0 auto;padding:18px}
+h1{color:#fff;font-size:20px;margin:0 0 4px} h1 span{color:#e8c878} .badge{display:inline-block;border:1px solid #5a4d2a;background:#2a2415;color:#e8c878;padding:3px 8px;font-size:10px}
+.grid{display:grid;grid-template-columns:1fr 300px;gap:12px} @media(max-width:900px){.grid{grid-template-columns:1fr}}
+.win{background:#232323 url('recolor-assets/background-regular.b0337118.png') repeat;border:1px solid #000;outline:1px solid #555;padding:36px 12px 12px;position:relative}
+.win:before{content:attr(data-title);position:absolute;top:0;left:0;right:0;height:27px;display:flex;align-items:center;padding:0 12px;background:linear-gradient(#3d3d3d,#262626);border-bottom:1px solid #000}
+.btn{font:11px Verdana;color:#dfdfdf;background:linear-gradient(#4a4a4a,#2f2f2f 50%,#262626);border:1px solid #000;outline:1px solid #5a5a5a;padding:4px 12px;cursor:pointer} .btn:hover{filter:brightness(1.25)}
+.inp{background:#363636;border:1px solid #000;outline:1px solid #3a3a3a;color:#c0c0c0;font:11px Verdana;padding:4px 6px}
+canvas.pixel{image-rendering:pixelated;background:#0d0d0d;border:1px solid #000;outline:1px solid #3a3a3a}
+.group{border:1px solid #000;outline:1px solid #3a3a3a;background:#1e1e1e;padding:8px;margin:8px 0}
+.swatch{width:18px;height:18px;display:inline-block;border:1px solid #000;margin:1px}
+code{background:#111;border:1px solid #333;padding:2px 5px;color:#ffe9a8}
+</style></head><body><div class="wrap">
+<div class="badge">V7 • REAL WORKING APP • LOCAL UI CHROME PNGs • BESTIARY LAYOUT, ORIGINAL CODE</div>
+<h1>Recolor Tool <span>v7</span></h1>
+<p>Preview left, palette editor 300px right — the Bestiary layout, with the real UI chrome PNGs downloaded locally (<code>recolor-assets/background-*.png, *-frame*.png</code>) as backgrounds. Upload an image, or use the demo sprite. Colours are clustered into groups, each group remapped to a target colour, neutrals ignored by default. Export matches the live tool's JSON shape.</p>
+<div class="grid">
+<div class="win" data-title="Image preview">
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+<button class="btn" onclick="resetDemo()">New</button>
+<label class="btn" style="cursor:pointer">Load image <input type="file" accept="image/*" hidden onchange="loadImage(this.files[0])"></label>
+<button class="btn" onclick="savePng()">Save PNG</button>
+<label><input type="checkbox" id="grpSel"> Group selection (Control)</label>
+<label><input type="checkbox" id="showOrig"> Original image (Shift)</label>
+</div>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<div><canvas id="reCanvas" class="pixel" width="28" height="20" style="width:336px;height:240px;cursor:crosshair"></canvas><div style="color:#909090;margin-top:6px">Click a group below, then pick a target colour. Ctrl+click canvas also selects a group.</div></div>
+<div><canvas id="reOrig" class="pixel" width="28" height="20" style="width:140px;height:100px"></canvas><div style="color:#909090">Original</div></div>
+</div></div>
+<div class="win" data-title="Color palette editor">
+<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn" onclick="exportPalette()">Export</button>
+<label class="btn" style="cursor:pointer">Import <input type="file" accept=".json" hidden onchange="importPalette(this.files[0])"></label>
+<label><input type="checkbox" id="lockPal"> Lock</label>
+<label><input type="checkbox" id="ignoreNeutral" checked onchange="recluster()"> Ignore neutral</label></div>
+<p>Color group count <select class="inp" id="grpCount" style="width:70px" onchange="recluster()"><option>3</option><option selected>4</option><option>5</option></select>
+&nbsp; Filter color <input class="inp" id="filterCol" placeholder="#rrggbb" style="width:110px" oninput="recluster()"></p>
+<div id="groups"></div>
+<div id="ignored" style="color:#909090"></div>
+<pre id="palOut" style="background:#111;border:1px solid #333;padding:10px;overflow:auto;display:none"></pre>
+</div></div>
+<p style="color:#909090">How it works, in our own code: source colours are clustered (greedy, distance &lt; 80, most-frequent first, mean centroid per group), each group gets a target colour, and the remap is a HSL diff from centroid to target — so shading is preserved, exactly like the live tool's export <code>diff:{h,s,l,a}</code> shape. No Bestiary JS/CSS bundles are in this file.</p>
+</div>
+<script>
+let orig=null, groups=[], ignoredColors=[];
+function hexToRgb(h){h=h.replace('#',''); return {r:parseInt(h.slice(0,2),16),g:parseInt(h.slice(2,4),16),b:parseInt(h.slice(4,6),16)};}
+function rgbToHex(r,g,b){return '#'+[r,g,b].map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');}
+function isNeutral(c){const m=Math.max(c.r,c.g,c.b)-Math.min(c.r,c.g,c.b); return m<18;}
+function dist(a,b){return Math.sqrt((a.r-b.r)**2+(a.g-b.g)*(a.g-b)*(a.g-b.b)+(a.b-b.b)**2);}
+function drawDemo(){const c=document.getElementById('reCanvas'),x=c.getContext('2d'); const o=document.getElementById('reOrig'),ox=o.getContext('2d');
+ const W=28,H=20; const img=x.createImageData(W,H);
+ for(let y=0;y<H;y++)for(let x2=0;x2<W;x2++){let i=(y*W+x2)*4; let col=[200,30,30];
+  if(x2<4||x2>=24||y<2||y>=18) col=[20,20,20];
+  else if(x2>=10&&x2<18&&y>=6&&y<14) col=[12,106,214];
+  else if(y>=14) col=[58,159,0];
+  img.data[i]=col[0]; img.data[i+1]=col[1]; img.data[i+2]=col[2]; img.data[i+3]=255;}
+ x.putImageData(img,0,0); ox.putImageData(img,0,0); orig=img; recluster();}
+function recluster(){if(!orig) return; const W=orig.width,H=orig.height; const counts=new Map();
+ for(let i=0;i<orig.data.length;i+=4){const k=rgbToHex(orig.data[i],orig.data[i+1],orig.data[i+2]); counts.set(k,(counts.get(k)||0)+1);}
+ let items=[...counts.entries()].sort((a,b)=>b[1]-a[1]).map(([hex,n])=>({hex,rgb:hexToRgb(hex),n}));
+ const ignoreNeutral=document.getElementById('ignoreNeutral').checked;
+ ignoredColors=[]; let pool=[];
+ for(const it of items){if(ignoreNeutral&&isNeutral(it.rgb)){ignoredColors.push(it.hex+'FF');} else pool.push(it);}
+ const want=parseInt(document.getElementById('grpCount').value||'4',10);
+ groups=[];
+ for(const it of pool){let g=groups.find(g=>dist(g.centroid,it.rgb)<80); if(!g){if(groups.length>=want) g=groups[groups.length-1]; else {g={colors:[],centroid:it.rgb,target:'#0C6AD6',diff:{h:0,s:0,l:0,a:0}}; groups.push(g);}} g.colors.push(it.hex+'FF');}
+ groups.forEach(g=>{let r=0,gg=0,b=0; g.colors.forEach(h=>{const c=hexToRgb(h.slice(0,7)); r+=c.r; gg+=c.g; b+=c.b;}); r/=g.colors.length; gg/=g.colors.length; b/=g.colors.length; g.centroid={r:r,g:gg,b:b}; g.centroidHex=rgbToHex(r,gg,b);});
+ renderGroups(); drawRecolor();}
+function renderGroups(){document.getElementById('groups').innerHTML=groups.map((g,gi)=>'<div class="group"><b>Group '+(gi+1)+'</b> — Target color <input type="color" value="'+g.target+'" onchange="groups['+gi+'].target=this.value;drawRecolor()"> <span>'+g.centroidHex+'</span><div>'+g.colors.slice(0,24).map(h=>'<span class="swatch" style="background:'+h.slice(0,7)+'"></span>').join('')+(g.colors.length>24?' … '+g.colors.length+' colours':'')+'</div></div>').join('');
+ document.getElementById('ignored').textContent='Ignored colors: '+ignoredColors.length;}
+function hslDiff(fromHex,toHex){function hsl(c){const r=c.r/255,g=c.g/255,b=c.b/255; const mx=Math.max(r,g,b),mn=Math.min(r,g,b); let h=0,s=0,l=(mx+mn)/2; if(mx!==mn){const d=mx-mn; s=l>0.5?d/(2-mx-mn):d/(mx+mn); if(mx===r)h=(g-b)/d+(g<b?6:0); else if(mx===g)h=(b-r)/d+2; else h=(r-g)/d+4; h*=60;} return {h:h,s:s*100,l:l*100};}
+ const a=hsl(hexToRgb(fromHex)), b=hsl(hexToRgb(toHex)); return {h:Math.round(b.h-a.h),s:Math.round(b.s-a.s),l:Math.round(b.l-a.l),a:0};}
+function applyHslDiff(rgb,d){function hsl(c){const r=c.r/255,g=c.g/255,b=c.b/255; const mx=Math.max(r,g,b),mn=Math.min(r,g,b); let h=0,s=0,l=(mx+mn)/2; if(mx!==mn){const dd=mx-mn; s=l>0.5?dd/(2-mx-mn):dd/(mx+mn); if(mx===r)h=(g-b)/dd+(g<b?6:0); else if(mx===g)h=(b-r)/dd+2; else h=(r-g)/dd+4; h*=60;} return {h:h,s:s*100,l:l*100};}
+ function fromHsl(h,s,l){h=((h%360)+360)%360; s=Math.max(0,Math.min(100,s))/100; l=Math.max(0,Math.min(100,l))/100; const c=(1-Math.abs(2*l-1))*s, x=c*(1-Math.abs(((h/60)%2)-1)), m=l-c/2; let r=0,g=0,b=0; if(h<60){r=c;g=x;} else if(h<120){r=x;g=c;} else if(h<180){g=c;b=x;} else if(h<240){g=x;b=c;} else if(h<300){r=x;b=c;} else {r=c;b=x;} return {r:Math.round((r+m)*255),g:Math.round((g+m)*255),b:Math.round((b+m)*255)};}
+ const a=hsl(rgb); return fromHsl(a.h+d.h, a.s+d.s, a.l+d.l);}
+function drawRecolor(){if(!orig) return; const c=document.getElementById('reCanvas'),x=c.getContext('2d'); const W=orig.width,H=orig.height; const out=x.createImageData(W,H);
+ const map=new Map(); groups.forEach(g=>{g.diff=hslDiff(g.centroidHex,g.target); g.colors.forEach(h=>map.set(h.slice(0,7),g));});
+ for(let i=0;i<orig.data.length;i+=4){const hex=rgbToHex(orig.data[i],orig.data[i+1],orig.data[i+2]); const g=map.get(hex); let col={r:orig.data[i],g:orig.data[i+1],b:orig.data[i+2]}; if(g) col=applyHslDiff(col,g.diff); out.data[i]=col.r; out.data[i+1]=col.g; out.data[i+2]=col.b; out.data[i+3]=255;}
+ x.putImageData(out,0,0);}
+function resetDemo(){drawDemo();}
+function loadImage(file){if(!file) return; const img=new Image(); img.onload=()=>{const c=document.getElementById('reCanvas'); const o=document.getElementById('reOrig'); const W=Math.min(64,img.width), H=Math.round(img.height*W/img.width); c.width=W; c.height=H; o.width=W; o.height=H; const x=c.getContext('2d'); x.drawImage(img,0,0,W,H); orig=x.getImageData(0,0,W,H); const ox=o.getContext('2d'); ox.putImageData(orig,0,0); recluster();}; img.src=URL.createObjectURL(file);}
+function savePng(){const a=document.createElement('a'); a.download='recolor.png'; a.href=document.getElementById('reCanvas').toDataURL('image/png'); a.click();}
+function exportPalette(){const out={colorGroups:groups.map(g=>({centroid:g.centroidHex+'FF',target:g.target+'FF',diff:g.diff,colors:g.colors})),ignoredColors:ignoredColors}; const blob=new Blob([JSON.stringify(out,null,2)],{type:'application/json'}); const a=document.createElement('a'); a.download='export-'+new Date().toISOString().replace(/[:.]/g,'_')+'.json'; a.href=URL.createObjectURL(blob); a.click(); const el=document.getElementById('palOut'); el.style.display='block'; el.textContent=JSON.stringify(out,null,2);}
+function importPalette(file){if(!file) return; const r=new FileReader(); r.onload=()=>{try{const d=JSON.parse(r.result); if(d.colorGroups){groups=d.colorGroups.map(g=>({centroidHex:g.centroid.slice(0,7),centroid:hexToRgb(g.centroid.slice(0,7)),target:g.target.slice(0,7),diff:g.diff||{h:0,s:0,l:0,a:0},colors:g.colors})); ignoredColors=d.ignoredColors||[]; renderGroups(); drawRecolor();}}catch(e){alert('Import failed: '+e.message);}}; r.readAsText(file);}
+document.getElementById('reCanvas').addEventListener('click',e=>{if(!e.ctrlKey&&!document.getElementById('grpSel').checked) return; const c=document.getElementById('reCanvas'); const r=c.getBoundingClientRect(); const px=Math.floor((e.clientX-r.left)/r.width*c.width), py=Math.floor((e.clientY-r.top)/r.height*c.height); const x=c.getContext('2d'); const d=x.getImageData(px,py,1,1).data; const hex=rgbToHex(d[0],d[1],d[2]); const gi=groups.findIndex(g=>g.colors.some(h=>h.slice(0,7)==hex)); if(gi>=0) alert('Group '+(gi+1)+' selected: '+groups[gi].centroidHex);});
+drawDemo();
+</script></body></html>

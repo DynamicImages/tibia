@@ -40,8 +40,12 @@ function azerusDeath.onDeath(creature, corpse, killer, mostDamageKiller, lastHit
 	-- The death tile can hold 10 blood pools (TILE_MAX_ITEMS), which makes
 	-- Game.createItem(1949) fail silently: the exit never appears. Clear
 	-- the fight's blood splashes from the death tile first so the exit
-	-- always has room. Blood splashes are the engine-created small splash
-	-- (2889) with fluid type BLOOD; map decorations are untouched.
+	-- always has room. Engine blood splashes are pool items with fluid
+	-- type BLOOD — full splash 2886 (ITEM_FULLSPLASH, what combat damage
+	-- actually leaves) and small splash 2889 (ITEM_SMALLSPLASH); the old
+	-- code cleared 2889 only, so this fight's 2886 pools blocked the exit.
+	-- The filter is fluid type, not id, so either splash size is cleared;
+	-- map decorations are untouched.
 	-- (Neighbour-tile and pre-death options rejected: the exit belongs on
 	-- the death tile, and onDeath fires after death resolves.)
 	local deathTile = Tile(position)
@@ -49,7 +53,7 @@ function azerusDeath.onDeath(creature, corpse, killer, mostDamageKiller, lastHit
 		local tileItems = deathTile:getItems()
 		if tileItems then
 			for _, tileItem in ipairs(tileItems) do
-				if tileItem:getId() == 2889 and tileItem:getFluidType() == FLUID_BLOOD then
+				if tileItem:getFluidType() == FLUID_BLOOD then
 					tileItem:remove()
 				end
 			end

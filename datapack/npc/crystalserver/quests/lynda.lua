@@ -71,7 +71,18 @@ local function creatureSayCallback(npc, creature, type, message)
 		elseif player:getHealth() < 40 then
 			npcHandler:say("You are looking really bad. Let me heal your wounds.", npc, creature)
 			player:addHealth(40 - player:getHealth())
-			player:getPosition():sendMagicEffect(CONST_ME_ENERGYHIT)
+			-- FIXLANE item 3: a synchronous sendMagicEffect inside an NPC
+			-- onSay callback never reaches the wire (C++ returns true, no
+			-- 0x83 packet); the same call from a later tick delivers.
+			-- Send it delayed, re-looking the player up by id so a logout
+			-- inside the delay cannot touch a stale object.
+			local pid = player:getId()
+			addEvent(function()
+				local p = Player(pid)
+				if p then
+					p:getPosition():sendMagicEffect(CONST_ME_ENERGYHIT)
+				end
+			end, 500)
 		else
 			npcHandler:say("You aren't looking that bad. Sorry, I can't help you. But if you are looking for additional protection you should go on the pilgrimage of ashes.", npc, creature)
 		end

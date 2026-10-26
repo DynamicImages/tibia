@@ -70,7 +70,10 @@ local function creatureSayCallback(npc, creature, type, message)
 		npcHandler:setTopic(playerId, 0)
 	elseif MsgContains(message, "yes") then
 		if npcHandler:getTopic(playerId) == 1 then
-			if player:removeMoneyBank(50) then
+			if not player:isPremium() then
+				npcHandler:say("I'm sorry, but you need a premium account in order to travel onboard our ships.", npc, creature)
+				npcHandler:setTopic(playerId, 0)
+			elseif player:removeMoneyBank(50) then
 				npcHandler:say("And there we go!", npc, creature)
 				player:teleportTo(Position(32346, 32625, 7))
 				player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
@@ -80,7 +83,10 @@ local function creatureSayCallback(npc, creature, type, message)
 				npcHandler:setTopic(playerId, 0)
 			end
 		elseif npcHandler:getTopic(playerId) == 2 then
-			if player:removeMoneyBank(200) then
+			if not player:isPremium() then
+				npcHandler:say("I'm sorry, but you need a premium account in order to travel onboard our ships.", npc, creature)
+				npcHandler:setTopic(playerId, 0)
+			elseif player:removeMoneyBank(200) then
 				npcHandler:say("And there we go!", npc, creature)
 				player:teleportTo(Position(32131, 32913, 7))
 				player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)

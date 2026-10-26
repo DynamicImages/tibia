@@ -68,6 +68,13 @@ local function creatureSayCallback(npc, creature, type, message)
 	if MsgContains(message, "seventh seal") then
 		npcHandler:say("If you have passed the first six seals and entered the blue fires that lead to the chamber of the seal you might receive my {kiss} ... It will open the last seal. Do you think you are ready?", npc, creature)
 		npcHandler:setTopic(playerId, 1)
+	elseif MsgContains(message, "seal") then
+		-- Former converter-added "seal" keyword, moved here: as a keyword it
+		-- shadowed "seventh seal" (keywords run before MESSAGE_DEFAULT),
+		-- so the seal chain never advanced. In this elseif chain the
+		-- "seventh seal" branch above wins deterministically, and bare
+		-- "seal" keeps its guardian line.
+		npcHandler:say("I am the guardian of the {seventh} and final seal. The seal to open the last door before ... but perhaps it is better you see it with your own eyes.", npc, creature)
 	elseif MsgContains(message, "kiss") and npcHandler:getTopic(playerId) == 7 then
 		if player:getStorageValue(PlayerStorageKeys.bansheeQuestKiss) < 1 then
 			npcHandler:say("Are you prepared to receive my kiss, even though this will mean that your death as well as a part of your soul will forever belong to me, my dear?", npc, creature)
@@ -221,7 +228,9 @@ npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
 -- npc-converter additions (add-only merge; per-line provenance in report.md)
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "It is my curse to be the eternal guardian of this ancient place." })
-keywordHandler:addKeyword({ "seal" }, StdModule.say, { npcHandler = npcHandler, text = "I am the guardian of the {seventh} and final seal. The seal to open the last door before ... but perhaps it is better you see it with your own eyes." })
+-- NOTE: the converter-added "seal" keyword was removed here (2026-10-25 fix
+-- lane): it shadowed the "seventh seal" callback branch. Its text now
+-- lives in the callback's "seal" branch, after "seventh seal".
 npcHandler:setMessage(MESSAGE_GREET, "Be greeted, dear visitor. Come and {stay} ... a while.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "We will meet again, |PLAYERNAME|.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Yes, flee from death. But know it shall be always one step behind you.")

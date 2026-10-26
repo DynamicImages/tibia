@@ -155,7 +155,7 @@ function onProcessHighscores(serverName, world, worldType, battlEye, vocations, 
 end
 
 function highscoreController:onGameStart()
-    if g_game.getClientVersion() < 1310 then
+    if g_game.getClientVersion() < 860 then
         return
     end
 

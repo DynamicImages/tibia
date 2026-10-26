@@ -424,7 +424,7 @@ void ProtocolGame::parseMessage(const InputMessagePtr& msg)
                     parseRuleViolationCancel(msg);
                     break;
                 case Proto::GameServerRuleViolationLock:
-                    if (g_game.getClientVersion() >= 1310) {
+                    if (g_game.getClientVersion() >= 860) {
                         parseHighscores(msg);
                     } else {
                         parseRuleViolationLock(msg);

@@ -5,7 +5,7 @@
 Services = {
     --updater = "http://localhost/api/updater.php", --./updater
     status = "http://5.9.29.174:8081/login.php", --./client_entergame | ./client_topmenu
-    --websites = "http://localhost/?subtopic=accountmanagement", --./client_entergame "Forgot password and/or email"
+    websites = "http://5.9.29.174:8081", --./client_entergame "Create Account" + "Forgot password and/or email"
     --createAccount = "http://localhost/clientcreateaccount.php", --./client_entergame -- createAccount.lua
     --getCoinsUrl = "http://localhost/?subtopic=shop&step=terms", --./game_market
 }
@@ -49,14 +49,14 @@ if ENABLE_SERVERS then
     -- @table Servers_init
     --
     Servers_init = {
-        ["127.0.0.1"] = {
+        ["5.9.29.174"] = {
             port = 7171,
             protocol = 860
         }
     }
 end
 
-g_app.setName("OTClient - Fonticak");
+g_app.setName("Eighth Dawn");
 g_app.setCompactName("otcFonticak");
 g_app.setOrganizationName("otcFonticak");
 

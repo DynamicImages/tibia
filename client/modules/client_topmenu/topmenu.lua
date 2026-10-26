@@ -31,7 +31,6 @@ local zoomInButton = nil
 local zoomOutButton = nil
 local zoomLevel = 2
 
-local managerAccountsButton = nil
 -- private functions
 local function addButton(id, description, icon, callback, panel, toggle, front)
     local class
@@ -120,10 +119,6 @@ function init()
         callback = toggle,
       }
     })
-    if Services.websites and not managerAccountsButton then
-        managerAccountsButton = modules.client_topmenu.addTopRightRegularButton('hotkeysButton', tr('Manage Account'),
-            nil, openManagerAccounts)
-    end
     if g_platform.isMobile() then
         zoomInButton = modules.client_topmenu.addLeftToggleButton('zoomInButton', 'Zoom In',
             '/images/topbuttons/zoomin', function()
@@ -155,10 +150,6 @@ function terminate()
     if PingWidget and not PingWidget:isDestroyed() then
         PingWidget:destroy()
         PingWidget = nil
-    end
-    if managerAccountsButton and not managerAccountsButton:isDestroyed() then
-        managerAccountsButton:destroy()
-        managerAccountsButton = nil
     end
     if g_platform.isMobile() then
         if zoomInButton and not zoomOutButton:isDestroyed() then
@@ -486,13 +477,6 @@ function toggle()
     else
         show()
     end
-end
-
-function openManagerAccounts()
-    if Services.websites then
-        g_platform.openUrl(Services.websites)
-    end
-
 end
 
 function extendedView(extendedView)

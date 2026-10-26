@@ -4,7 +4,7 @@ local OPCODE_STORE_OPEN = 0xFB
 local OPCODE_STORE_BUY = 0xFC
 local OPCODE_STORE_SEND = 0xFD
 
-local DONATION_URL = "https://xangelserver.com/donate.php"
+local DONATION_URL = "http://5.9.29.174:8081"
 
 local RESP_ERROR = 0x00
 local RESP_CATALOG = 0x01

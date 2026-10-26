@@ -61,7 +61,7 @@ EnterGameWindow
 
   QtCheckBox
     id: rememberEmailBox
-    !text: tr('Remember password')
+    !text: tr('Remember Password')
     !tooltip: tr('Remember account and password when starts client')
     anchors.left: passwordLabel.left
     anchors.right: parent.right
@@ -213,17 +213,15 @@ EnterGameWindow
 
   QtButton
     id: btnCreateNewAccount
-    !text: tr('Create New Account')
+    !text: tr('Create Account')
     anchors.left: parent.left
     anchors.top: prev.bottom
     margin-top: -17
     size: 109 20
-    @onClick: |
-      self:disable()
-      createWidgetAccount()
+    @onClick: g_platform.openUrl(Services.websites)
 
     @onSetup: | 
-      if Services and Servers_init and table.size(Servers_init) == 1 and Services.createAccount then
+      if Services and Services.websites then
         self:setVisible(true)
       else
         self:setVisible(false)

@@ -42,6 +42,12 @@ local function supportsHighscores(player)
 	if player.isUsingFonticakClient and player:isUsingFonticakClient() then
 		return true
 	end
+	if player.isUsingOtcV8 and player:isUsingOtcV8() then
+		return true
+	end
+	if player.isUsingOtc and player:isUsingOtc() then
+		return true
+	end
 	return false
 end
 

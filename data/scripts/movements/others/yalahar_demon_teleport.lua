@@ -24,7 +24,15 @@ local function onFireStepIn(creature, item, position, fromPosition)
 		return true
 	end
 
-	local key = item:getUniqueId() ~= 0 and item:getUniqueId() or item:getActionId()
+	-- FIXLANE item 6: the old key was "uid if non-zero else aid", but this
+	-- fork auto-assigns uids 65536+ to map items that carry no uid attr
+	-- (the fires carry aid 4244/4245 and no uid, yet report uid 65536),
+	-- so config[65536] was nil and the handler silently returned without
+	-- bouncing or messaging. Prefer a uid only when it is a configured
+	-- key; otherwise fall back to the aid. This keeps both bindings
+	-- (uid-bound and aid-bound fires) working.
+	local uid, aid = item:getUniqueId(), item:getActionId()
+	local key = config[uid] and uid or aid
 	local teleport = config[key]
 	if not teleport then
 		return true
@@ -48,7 +56,17 @@ local function onFireStepIn(creature, item, position, fromPosition)
 		if i == #soils then
 			player:teleportTo(fromPosition)
 			player:getPosition():sendMagicEffect(CONST_ME_ENERGYHIT)
-			player:say("You may not enter without a sacrifice of a elemental soil.", TALKTYPE_MONSTER_SAY)
+			-- FIXLANE item 6: a synchronous player:say inside a stepin
+			-- callback never reaches the wire (same rule as the Lynda
+			-- ENERGYHIT fix: synchronous sends in callbacks are lost).
+			-- Delay it one tick and re-lookup the player by id.
+			local pid = player:getId()
+			addEvent(function()
+				local p = Player(pid)
+				if p then
+					p:say("You may not enter without a sacrifice of a elemental soil.", TALKTYPE_MONSTER_SAY)
+				end
+			end, 500)
 		end
 	end
 	return true

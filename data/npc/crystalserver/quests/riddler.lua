@@ -191,7 +191,16 @@ local function creatureSayCallback(npc, creature, type, message)
 		npcHandler:say("WRONG! Next time get your own answers. To hell with thee, cheater Sischfried!", npc, creature)
 		player:teleportTo({ x = 32725, y = 31589, z = 12 })
 		player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
-	else
+	elseif npcHandler:getTopic(playerId) >= 1 then
+		-- FIXLANE item 4: the old catch-all fired WRONG + Hellgate teleport
+		-- for ANY unmatched message, including a fresh player's "hi"
+		-- (topic 0, not in the test). The greet's delayed say was then
+		-- cancelled by WRONG's delayed say, and WRONG's by the farewell
+		-- from the out-of-range unGreet, so the player saw only the
+		-- farewell and could never start the test. WRONG + teleport now
+		-- only fire once the test has started (topic >= 1); a fresh
+		-- player saying "hi" (or any non-test word) gets no reply here
+		-- and keeps the greet + focus.
 		npcHandler:say("WRONG!", npc, creature)
 		player:teleportTo({ x = 32725, y = 31589, z = 12 })
 		player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)

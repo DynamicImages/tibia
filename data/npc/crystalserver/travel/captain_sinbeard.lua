@@ -77,7 +77,7 @@ local function addTravelKeyword(keyword, cost, destination, condition)
 
 	travelKeyword:addChildKeyword({ "yes" }, StdModule.travel, {
 		npcHandler = npcHandler,
-		premium = false,
+		premium = true,
 		text = "Set the sails!",
 		cost = cost,
 		discount = "postman",

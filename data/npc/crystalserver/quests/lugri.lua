@@ -55,32 +55,15 @@ local condition = Condition(CONDITION_FIRE)
 condition:setParameter(CONDITION_PARAM_DELAYED, 1)
 condition:addDamage(25, 3000, -25)
 
--- NOTE (2026-10-25, mechanics lane): the fork's condition-tick path deals
--- ZERO damage for CONDITION_FIRE in clean prover windows (trap AND a fresh
--- /testcondition, god AND normal player, up to a full 80 s window), while
--- the condition itself applies and cures fine -- so the tick path is not
--- trusted for this trap. The condition is still applied below (icon +
--- Lynda cure intact), and the 25 x -25 fire ticks are dealt through the
--- combat path on the same 3000 ms schedule, via the same
--- doTargetCombatHealth(0, ...) form demon_oak.lua already uses. Each tick
--- stops early if the player logged out, was removed, died, or lost the
--- fire condition (Lynda's cure ends the burning). If the engine tick
--- path is ever fixed, this loop MUST be removed again, or the victim
--- takes double damage.
-local function trapDamageTick(playerId, ticksLeft)
-	if ticksLeft <= 0 then
-		return
-	end
-	local player = Player(playerId)
-	if not player or player:isRemoved() or player:getHealth() <= 0 then
-		return
-	end
-	if not player:getCondition(CONDITION_FIRE) then
-		return
-	end
-	doTargetCombatHealth(0, player, COMBAT_FIREDAMAGE, -25, -25, CONST_ME_HITBYFIRE)
-	addEvent(trapDamageTick, 3000, playerId, ticksLeft - 1)
-end
+-- NOTE (2026-10-25, fix lane): the trap's damage comes from the ENGINE
+-- condition ticks alone. An earlier workaround loop (trapDamageTick,
+-- doTargetCombatHealth on a 3000 ms schedule) was REMOVED because it
+-- doubled the damage: with the loop enabled the victim took the loop
+-- ticks on top of the engine ticks (proven: 675 vs 775 at the same
+-- post-trap point with/without the loop). Engine ticks run at exactly
+-- -25 per 3000 ms and Lynda's cure stops them (proven 2026-10-25:
+-- burn-cure reply + flat post-cure health + fire=false). Do NOT
+-- re-add a damage loop here.
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -240,7 +223,6 @@ local function creatureSayCallback(npc, creature, type, message)
 		npc:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
 		player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
 		player:addCondition(condition)
-		addEvent(trapDamageTick, 3000, player:getId(), 25)
 		npcHandler:setTopic(playerId, 0)
 	end
 	return true

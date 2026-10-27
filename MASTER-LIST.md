@@ -323,10 +323,10 @@ Source: `npc-leak-program/STATUS.md` (Phase 1 + Phase 2 OPENs).
   flags; Bureaucrat greet flag; Ghostly boots disagreement; Bolfona bye
   flag; Santiago/Zirella hints selection (29 further each) +
   tutorial-skip action + Zirella self-pair exclusion; Jehan night greet
-  (day/night rule unsourced); Rehon PARKED (quest-lane: hand-in
-  `removeItem(12662,1)` impossible — 12662 in no OTB; spawn unverified;
-  no Royal Rescue mission; feeder chest (32754,31462,15) BLOCKED on
-  contents — no NPC-lane action).
+  (day/night rule unsourced); Rehon PARKED (quest-lane: serving
+  hand-in is 9172 and matches the resolved key — the 12662 line is the
+  legacy mirror, not serving; spawn unverified; feeder chest fill
+  ready, wire proof owed — no NPC-lane action).
 
 ### 2C. Rookgaard leak-less serving-coverage audit
 
@@ -541,7 +541,17 @@ unless noted. Order is player impact first.
 
 1. **B-full starters — PACK DONE 2026-10-27, split outcome:**
    - War Golem machines (12 tiles): SPEC + OPS DONE. Spec `quest-deep-program/specs/war-golem-spec.md`; ops `quest-deep-program/war-golem-ops.json` (12 creates, our ids 8066–8069 "mysterious machine" — orts2 ids 8894–8897 are rusty armor/legs here, NOT copied verbatim; USEABLE clear; serving script untouched). Map-proven on the prover copy only (`verify_ops.py` PASS 12/12). WIRE PROOF OWED: runner `quest-deep-program/war_golem_run.sh` ready for the first post-Phase-3-batch window (Phase-3 held the prover all morning; restarting TFS mid-batch would have killed its in-flight proof, so no wire checks ran — not failed). Deploy window must re-verify all 12 tiles on LIVE before applying the ops natively.
-   - Chest (32754,31462,15): BLOCKED, moved to §6. Sourced uid 50128 + aid 2000 + binding script (LittleQuestChests, already fully-wired) all hold, but NO carryable 8.6 prison-cell-key representation exists — ops file carries DO-NOT-APPLY notes only. See §6.
+   - Chest (32754,31462,15): CONTENTS RESOLVED 2026-10-27, wire proof
+    owed. Key = our 9172 (sprite cid 9172: orts2 14350 / angelion 10091 /
+    otg 14350 all map to cid 9172, flags 112 carryable; our 10091 is a
+    different wall-like sprite — the B-full test hit the wrong sprite).
+    Rename pushed `6a30e01a` (9172 'sky key' -> 'prison cell key'; only
+    Rehon uses it). Fill ops `quest-deep-program/
+    chest-32754-fill-ops.json` (aid 2000 + uid 50128 + add_child 9172,
+    scratch-validated). Serving Rehon already expects
+    removeItem(9172,1) at RoyalRescue 6→7. Proof runner `quest-deep-program/
+    chest-32754-proof-run3.py` ready; resume launched after Phase 3
+    released the prover. See §6.
 2. **A 149:** write the script for each (class A = script gap).
    Full list: `tools/pack-coverage/cache/gaps.json` (A list).
 3. **Named tail:**
@@ -603,7 +613,7 @@ unless noted. Order is player impact first.
 
 ## 6. Quests HELD / OPEN DECISIONS (never silently resolved)
 
-- **Chest (32754,31462,15) — BLOCKED 2026-10-27 (B-full pack).** Sourced uid 50128 (orts2 map tile + orts2 readme "Prison Cell Key chest (Uid) = 50128"), aid 2000, binding script LittleQuestChests (`actions/quests/quests.lua`, fully-wired) — all proven. Contents BLOCKED: "prison cell key" has no carryable 8.6 representation — orts2 literal 14350 absent from our OTB; 12662 absent; 11140/9172 wrong items; 10091 (name-attested) is OTB flags 0x03 (BLOCK_SOLID + BLOCK_PROJECTILE only, no PICKUPABLE/MOVEABLE/USEABLE) — prover-proven to ground-drop (opcode 0x6A, never inventory 0x78). Ops file `quest-deep-program/chest-32754-ops.json` is aid+uid only with DO-NOT-APPLY notes (an aid-bound empty chest ERRORS on open — worse than today's harmless empty container). Lesson: name attestation is necessary but NOT sufficient — OTB flags check on every contents candidate first. Also: Rehon hand-in expects `removeItem(12662,1)` (no such OTB id — hand-in can never succeed as scripted); Rehon spawn unverified; quest log has no Royal Rescue mission. Tool extension stands for future fills: `add_child` op patch for `otbm_stamp.py`. Unblocks only on a newly sourced carryable key + fresh proof (grant-to-inventory via 0x78, DB persistence after logout, capacity cancel under a non-god char).
+- **Chest (32754,31462,15) — CONTENTS RESOLVED 2026-10-27, WIRE PROOF OWED (fill pack + resume).** Sourced uid 50128 (orts2 map tile + orts2 readme "Prison Cell Key chest (Uid) = 50128"), aid 2000, binding script LittleQuestChests (`actions/quests/quests.lua`, fully-wired) — all proven. Key identity RESOLVED by sprite translation: prison cell key sprite = cid 9172 (orts2 sid 14350 → cid 9172 flags 112 name 'prison cell key'; angelion sid 10091 → cid 9172 flags 112; otg sid 14350 → cid 9172 flags 112); OUR sid 9172 → cid 9172 flags 112 (USEABLE+PICKUPABLE+MOVEABLE); our sid 10091 → cid 10091 flags 3 (wall-like) — the B-full 'no carryable representation' verdict tested the wrong sprite (number, not sprite; same trap as War Golem ids). Rename pushed `6a30e01a`: 9172 'sky key' -> 'prison cell key' (only Rehon consumes 9172; 'sky key' occurred nowhere else). Fill ops `quest-deep-program/chest-32754-fill-ops.json` (aid 2000 + uid 50128 + add_child 9172, scratch-validated 3 edits 0 skips; old ops file's DO-NOT-APPLY notes preserved as history). Serving Rehon (`crystalserver/quests/rehon.lua`) already expects removeItem(9172,1) at RoyalRescue 6→7 — no hand-in change needed; the 12662 line is the legacy mirror (`scripts/Rehon.lua`), not serving. Proof script `quest-deep-program/chest-32754-proof-run3.py` ready (0x78-only grant, DB persistence, non-god capacity cancel, second-open empty, Rehon hand-in); earlier run blocked by Phase-3 prover hold (correctly not forced); resume launched 2026-10-27 after Phase 3 completed. Rehon spawn still unverified (absent live + branch; orts2 position (32761,31376,15) tile-check owed) — separate deploy-window item. Lesson kept: name attestation is necessary but NOT sufficient — OTB sprite translation + flags check on every contents candidate first.
 - **Zalamon kill file — HELD.** Say texts VOID (do not deploy as written).
 - **Curos — HELD (Wave C territory).**
 - **Secret BOH / Blessed Shield / Warlock Hell — NEVER.** Standing calls:

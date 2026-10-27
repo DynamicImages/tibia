@@ -12,8 +12,9 @@ outfits + spawns are target-server decisions at use time.
 
 **Phase 3 COMPLETED 2026-10-27.** Items moved to DONE (§1B: commits
 `bf6917ec`, `47e10483`; §1C: commits `b84d8eaf`, `cdbb1f53`); remaining
-decisions in §2B. Next batch queued: Isle of Destiny anchor (see
-`npc-leak-program/PHASE-3-QUEUE.md`).
+decisions in §2B. IoD anchor COMPLETED 2026-10-27 (→ §1B trainers,
+§1C spawnless 10). Next batch queued: §2C Rookgaard leak-less
+serving-coverage audit.
 
 **How to read the counts:** batch-output name lists are the tool's working
 outputs, NOT a count of unique NPCs — names repeat across batches (see
@@ -199,6 +200,44 @@ proofs: `npc-leak-program/proofs/audit_*`).
 - Corym Worker 01–03 — NO CHANGE (audit complete; unattributed lines —
   per-instance sourcing vs shared dialogue decision owed).
 
+**Isle of Destiny anchor — trainers (2026-10-27, commit `95805793`,
+4 files, 529 insertions, 0 deletions).** Leak silent for all five (no
+leak files); legacy mirrors + angelion trainer scripts are empty
+skeletons, so s2ward transcripts led. Spawns untouched (live positions
+verified: Raffael (32096,31989,7), Narai (32111,31991,7), Hykrion
+(32089,31992,7), Estrella (32090,32003,7), Yandur (32109,32004,7)).
+Proofs via /testnpc + /reload npcs (no TFS restart by the worker),
+final 231/231.
+- Paladin Narai — skeleton → 51 keywords (6-part paladins, 5-part
+  spells), greet, farewell, 5 voices; proof 67/67.
+- Knight Hykrion — skeleton → 37 keywords (7-part knight, 3-part
+  promotion/elite knight), greet, farewell, 4 voices; proof 54/54 run2
+  (run1 53/54: `capacity` answered city text — capa-CITY substring
+  shadowing; fixed by ordering capacity before city; earliest-match
+  scan now zero-shadowing across all four files).
+- Sorcerer Estrella — skeleton → 38 keywords (6-part sorcerers),
+  greet, farewell, 1 voice; proof 54/54 run2 (same capacity/city fix).
+- Druid Yandur — skeleton → 40 keywords (6-part druids), greet,
+  farewell, 3 voices; proof 56/56.
+- Raffael — audit only, NO CHANGE: already complete (7 idle lines +
+  all flat topics; shop 48/48 entries resolve by id→name in items.xml).
+  Serving-wins: classic bank greet/farewell kept (not transcript shop
+  greet); bank/transfer/advanced/trade deliberately not keywords;
+  souvenir yes/no sale adapted to shop pointer + 100-gold figurine
+  (one-per-person limit unenforced through shop — pre-existing caveat).
+- OPEN (Oracle-flow batch, not anchor): information-lecture state
+  machines, quizzes, vocation-grant confirmations (mechanics),
+  already-vocation + festival-gate greet variants, (vanish) stage
+  lines; Narai's `information` prompt unwired (offers details/short,
+  neither wired — wiring alone would dead-end); Hykrion/Yandur first
+  information topic-list turns wired, second (lecture-choice) turns
+  not. Engine limit: substring matcher — plural transcript keyword
+  does not match a singular player message.
+- Outfit flag: Narai/Yandur serving outfits are generic lookType 140
+  (same as Raffael's) — kept, placeholder-suspect, confirm against a
+  pack/wiki source before treating as final (live already shows them,
+  not a blocker).
+
 ### 1C. DONE + BANKED, NO SPAWN (per Jared's ruling — never place in map)
 
 **Jelly (Candia) + Candra (Marapur/Silvertides) — commit `99c71f81`.**
@@ -255,6 +294,53 @@ checks pass; every shortfall is a proof-script artifact (specs:
   2 FAILs are the 2-line greet table: engine picks ONE line at random
   per greet, script waits for both at once).
 
+**Isle of Destiny anchor — spawnless 10 (2026-10-27, commit
+`51be0977`, 10 files, 330 insertions, 0 deletions).** All 10 serving
+files were bare 56-line skeletons (name + generic outfit 140 only,
+zero dialogue) — full dialogue fill in each file's legacy pattern. No
+serving-wins flags (skeletons had no dialogue). All stay spawnless by
+design (verified 0 spawn entries each); no new spawns, nothing
+removed. Proofs: run1 239/265 → run2 278/278 (run1 findings fixed:
+engine multi-keyword tables are ordered-phrase matchers, not aliases
+— Kurt passage/sail/travel, Willem ranger/hunters, Seer bow/spear
+split into separate nodes; legacy FocusModule farewell-alias
+expectation corrected). Skeleton outfit 140/60/24/38/0/0 identical
+across all 10 is a generic placeholder, not transcript-sourced —
+use-time decision before any live use. Voice timing 15000/50 is
+migrated-NPC precedent, not a transcript fact.
+- Captain Kurt (travel/) — 46 nodes: greet generic hi #1; 18 flat lore
+  + 9 sailable-city descriptions with child-keyword confirmations;
+  non-sailable cities, premium, hectors peninsula wired; NO travel
+  wired (stopover/Oracle batch owns it); verbatim typos "traver",
+  "sactle" kept.
+- Neill — 5 nodes + 3 voices; tour script, skip/yes, sword grant NOT
+  wired (state machine / item grant); "I'm a the gatekeeper" kept
+  verbatim.
+- Salbra — 2 nodes + 3 voices (name/job only); NO greet wired
+  deliberately (all 4 hi variants state/chapter-bound; engine default
+  applies); entire ready/ok/no/proceed/again script OPEN (conflicting
+  texts per keyword).
+- Shanoya — 5 nodes + 3 voices; again tutorial repeat wired; flat
+  yes/no NOT wired (context-gated).
+- Tylius — 12 nodes + 4 voices; again, repeat-ask staff, skip tutorial
+  with child yes/no wired; ready staff grant + grant/cooldown turns
+  NOT wired (item/timer).
+- Ula — 6 nodes + 3 voices, clean flat port; disambiguation verified:
+  Ula ≠ Ursula ≠ Ulala ≠ Yulas.
+- Weaponmaster — 4 nodes, no voices; weapon descriptions as dialogue;
+  NO greet wired (hi #1 pre-weapon, hi #2 post-weapon state); yes grant
+  NOT wired (context + item); transcript speaker typo `Weaponmasterr:`
+  recorded in spec.
+- Willem — 11 nodes + 2 voices; apple text wired, apple-giving yes/no
+  flow NOT wired (context + item); ranger/hunters as separate nodes.
+- Willow — 15 nodes + 2 voices, clean flat port, all 15 lore keywords.
+- The Destiny Seer — 15 nodes + 3 voices, audit-only (no duplicate
+  file), kept in legacy pattern; question chain as child keywords
+  (question → distance → bow/spear | magic → heal | death); no
+  farewell in transcript → engine default; close combat answer has NO
+  transcript turn (OPEN); (any) placeholder + (vanish) stage lines
+  never wired.
+
 ### 1D. DONE, DEPLOY STATUS NOT CONFIRMED IN RECORDS READ
 
 - **Deep full-behaviour ports, Waves 0–5 = 66 NPCs total** (program record;
@@ -279,9 +365,8 @@ Santiago 41671==13, Zirella 41673==8, Carlos 41676 (NOT mirror keys
 600276/600278/600274); Brutus identity resolved (arena, not baker);
 Chatterbone job line already in crystal (covered); Nurik no change
 (greetCallback decision owed); Corym no change (attribution owed);
-Isle of Destiny anchor queued as next batch (trainers spawned live at
-x32089–32111, y31989–32004, z7; Seer/Gatekeeper spawnless; 15 s2ward
-transcripts).
+Isle of Destiny anchor COMPLETED 2026-10-27 (→ §1B trainers incl.
+Raffael audit-no-change; §1C spawnless 10; Gatekeeper unported, §3).
 
 ### 2B. Pilot OPEN follow-ups (researchable; never invent the answer)
 
@@ -351,6 +436,14 @@ legacy, skeleton-preserving.
 
 Source: `npc-leak-program/PHASE-2-QUEUE.md` + `npc-leak-program/STATUS.md` +
 `npc-leak-program/s2ward-vetted-queue.json`.
+
+- **The Gatekeeper (Isle of Destiny) — UNPORTED, no source (IoD anchor
+  2026-10-27).** No transcript in the s2ward Isle_of_Destiny dir (15
+  files, all accounted for) and no crystalserver serving file — no
+  source, no port. Legacy `data/npc/The Gatekeeper.xml` +
+  `data/npc/scripts/The Gatekeeper.lua` exist but do not serve under
+  npcSystem="crystal". Re-queue only if a transcript or leak source
+  appears; spawn placement belongs to the stopover scope call (§6).
 
 - **Standing converter exclusions:** Umar, Chester Kahs, Costello, Kasmir
   (done via Legacy follow-up), Angus, Mortimer, The Oracle, Rata'Mari,

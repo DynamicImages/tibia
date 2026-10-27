@@ -88,6 +88,37 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
+-- Audit (Worker C, Phase 3): Bolfona turns from s2ward Yalahar/Beregar/Bolfona_And_Drog.txt;
+-- chocolate-cake quest callback + shop untouched (see specs/audit/bolfona.md).
+keywordHandler:addKeyword({ "beer" }, StdModule.say, { npcHandler = npcHandler, text = "Did you hear something about old Borre? Haven't seen him for a while." })
+keywordHandler:addKeyword({ "beregar" }, StdModule.say, { npcHandler = npcHandler, text = "These 20 hour shifts kill me." })
+keywordHandler:addKeyword({ "rehal" }, StdModule.say, { npcHandler = npcHandler, text = "These 20 hour shifts kill me." })
+keywordHandler:addKeyword({ "buy" }, StdModule.say, { npcHandler = npcHandler, text = "If you pay for it, no problem." })
+keywordHandler:addKeyword({ "shop" }, StdModule.say, { npcHandler = npcHandler, text = "If you pay for it, no problem." })
+keywordHandler:addKeyword({ "chatting" }, StdModule.say, { npcHandler = npcHandler, text = "I am not sure if I'd like to trade with you." })
+keywordHandler:addKeyword({ "tavern" }, StdModule.say, { npcHandler = npcHandler, text = "I am not sure if I'd like to trade with you." })
+keywordHandler:addKeyword({ "druid" }, StdModule.say, { npcHandler = npcHandler, text = "I told you 1000 times, it's because of the mushrooms. They grow faster and so the flavour of the mushroom beer is better!" })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "I told you 1000 times, it's because of the mushrooms. They grow faster and so the flavour of the mushroom beer is better!" })
+keywordHandler:addKeyword({ "dwarf" }, StdModule.say, { npcHandler = npcHandler, text = "Guys, I have a good one. Do you know the term for a foolish, tall being that roams through Beregar? ....It's a HUMAN! Hahahaha!" })
+keywordHandler:addKeyword({ "emperor" }, StdModule.say, { npcHandler = npcHandler, text = "Guys, I have a good one. Do you know the term for a foolish, tall being that roams through Beregar? ....It's a HUMAN! Hahahaha!" })
+keywordHandler:addKeyword({ "food" }, StdModule.say, { npcHandler = npcHandler, text = "Have you heard the rumours about that other dwarven city?" })
+keywordHandler:addKeyword({ "meat" }, StdModule.say, { npcHandler = npcHandler, text = "Have you heard the rumours about that other dwarven city?" })
+keywordHandler:addKeyword({ "grombur" }, StdModule.say, { npcHandler = npcHandler, text = "I'll give a good thrashing to the next lucky dwarf who spills beer on my counter. Understand?!" })
+keywordHandler:addKeyword({ "ham" }, StdModule.say, { npcHandler = npcHandler, text = "Bad?!? It was your 13th beer today!!!" })
+keywordHandler:addKeyword({ "paladin" }, StdModule.say, { npcHandler = npcHandler, text = "Bad?!? It was your 13th beer today!!!" })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I'm standing behind the counter in a tavern. What do you think I'm doing?" })
+keywordHandler:addKeyword({ "kazordoon" }, StdModule.say, { npcHandler = npcHandler, text = "Hey Drog, have you been in the mines when that rotworm attack took place?" })
+keywordHandler:addKeyword({ "quest" }, StdModule.say, { npcHandler = npcHandler, text = "Hey Drog, have you been in the mines when that rotworm attack took place?" })
+keywordHandler:addKeyword({ "knight" }, StdModule.say, { npcHandler = npcHandler, text = "You still owe me 2000 gold from our last game." })
+keywordHandler:addKeyword({ "sorcerer" }, StdModule.say, { npcHandler = npcHandler, text = "You still owe me 2000 gold from our last game." })
+keywordHandler:addKeyword({ "male" }, StdModule.say, { npcHandler = npcHandler, text = "WHAT DID YOU JUST SAY?!?" })
+keywordHandler:addKeyword({ "female" }, StdModule.say, { npcHandler = npcHandler, text = "WHAT DID YOU JUST SAY?!?" })
+keywordHandler:addKeyword({ "man" }, StdModule.say, { npcHandler = npcHandler, text = "WHAT DID YOU JUST SAY?!?" })
+keywordHandler:addKeyword({ "woman" }, StdModule.say, { npcHandler = npcHandler, text = "WHAT DID YOU JUST SAY?!?" })
+keywordHandler:addKeyword({ "mine" }, StdModule.say, { npcHandler = npcHandler, text = "Drog, your next beer is on its way!" })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "Drog, your next beer is on its way!" })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "Who are you that you are interested in a dwarf woman?!? Pick someone of your own kind." })
+
 npcHandler:setMessage(MESSAGE_WALKAWAY, "See you my friend.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "See you my friend.")
 

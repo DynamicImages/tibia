@@ -14,8 +14,9 @@ outfits + spawns are target-server decisions at use time.
 `bf6917ec`, `47e10483`; §1C: commits `b84d8eaf`, `cdbb1f53`); remaining
 decisions in §2B. IoD anchor COMPLETED 2026-10-27 (→ §1B trainers,
 §1C spawnless 10). Rookgaard leak-less audit COMPLETED 2026-10-27
-(→ §2C DONE, commit `469782ae`). Next batch queued: §2D Wave 6 queue
-(quest-deep program).
+(→ §2C DONE, commit `469782ae`). Wave 6 COMPLETED + PUSHED 2026-10-27
+(→ §2D DONE, chain `47ee5aaa` → `931b080a` → `2763b524` → `dc6d5e9a`).
+Next batch queued: §5 A 149 (write the script for each).
 
 **How to read the counts:** batch-output name lists are the tool's working
 outputs, NOT a count of unique NPCs — names repeat across batches (see
@@ -447,15 +448,136 @@ serves, level-100 char correctly hits the too-experienced branch).
 OPENs carried: Asralius conversion shape (above); Paulie deltas concur;
 bank-account phrase note.
 
-### 2D. Wave 6 queue (quest-deep program)
+### 2D. Wave 6 queue — DONE + PUSHED 2026-10-27 (chain `47ee5aaa` → `931b080a` → `2763b524` → `dc6d5e9a`)
 
-Source: `client-test/linux-client/readiness/QUEST-DEEP-PROGRAM-2026-10-26.md`.
-Order: (1) quest-critical NPCs first (those gating the quest queue);
-(2) high-traffic city NPCs (shop/travel/trainers); (3) triage-fed rest —
-decide real-or-not BEFORE porting: 41 inert-looking + 19 shop-only + 28
-unmatched spawns. Standing exclusions (§3) hold until their judgment calls
-resolve. Full rewrites → MODERN NpcsHandler; additions to legacy files →
-legacy, skeleton-preserving.
+Source: `npc-leak-program/WAVE-6-QUEUE.md` + `wave-6-derivation.json`
+(derivation script `wave6-derive.py`). Serving counted as crystalserver
+only UNDERCOUNTED — correction (W6-A, proven live): legacy XML+scripts
+NPCs DO serve under npcSystem="crystal" when no crystalserver twin exists
+(shadowing rule: twin exists → twin serves, legacy shadowed; no twin →
+legacy serves). First-registered-wins: `/reload npc` does NOT replace an
+already-registered same-name type — fresh prover restart is ground truth
+for shadowed names. §2D's cited tier-3 counts (41 inert-looking + 19
+shop-only + 28 unmatched spawns) did NOT reproduce as itemized lists and
+were not chased; mechanical re-derivation gave pool = 52 transcript-backed
+NPCs with no serving file, unmatched spawns = 7 (not 28), leak gap = 1
+(`bansheequeen.npc`, plural-name special case). All ports banked,
+no spawns placed (era ruling), no outfit() unless sourced.
+
+**W6-C Dream Labyrinth — commit `47ee5aaa`, proof run2 26/26.**
+Port: Absaan (`data/npc/crystalserver/services/absaan.lua`, 126
+insertions). Dispositions (greet-only, no file): Barzak, Blubster,
+Boasty_Twoeyes, Bulltus, Cheesy_the_Chosen, Gnomenace, Izzkl, Kalissa,
+Mandly, Olhan, The_Dentist, Yrlin. Record:
+`npc-leak-program/specs/s2ward/w6c_dream_labyrinth_dispositions.md`.
+OPEN: Absaan outfit (unsourced); "guilding" keyword wired verbatim
+(possibly "guiding" — no alias invented).
+
+**W6-A Tier 1 — commit `931b080a` (6 files, 640 insertions), proof run3
+110/110.** Ports (all Modern NpcsHandler): Addoner
+(`quests/addoner.lua`, 152 — legacy addon quest, 28 addons, storage keys
+60001–60028 + 60055/60056; spawn verified at (32350,32219,7) Thais post
+office, never moved); Brutus_The_Baker (`quests/brutus_the_baker.lua`,
+170 — LORE-ONLY, deciding Phase-3 OPEN #7; state-gated reward choices left
+unwired; distinct from arena Brutus); Yselda (`quests/yselda.lua`, 47 —
+separate NPC, NOT an Onfroi callback target); Golem_Servant
+(`quests/golem_servant.lua`, 63 — real Fenrock lift NPC, outfit 304/walk
+from XML mirror); Hoaxette (`shops/mixed/hoaxette.lua`, 139 — dialogue +
+jester-doll assembly + XML-mirror shop); Ned_Nobel
+(`shops/mixed/ned_nobel.lua`, 69 — dialogue + XML shop, Fireworks Rocket
+6576 @ 50). Dispositions: Ben (Port_Hope — one turn, "Groar.",
+greet-only, distinct from Benjamin/Benny/Benevola); Lizard_Prisoner
+(Farmine — one turn, "(does not respond)", mirror silent too). Record:
+`npc-leak-program/WAVE-6-W6A.md`. OPEN: Brutus reward storages +
+furniture/cupcake item ids; Addoner 'addons'/'help' keyword responses
+(greet mentions them, legacy defines none); Yselda/Brutus outfits
+(unsourced); Hoaxette April-only gate + metadata voice-like lines;
+Golem Servant repair mechanics; repo-level item-data remapping
+(7735/9074/8072/2148/9693/9695). Pre-existing data gaps (not port bugs):
+spellwand 7735 not pickupable in this tree's items.xml; jester-doll torso
+9695 absent from items.xml; this build's money ids are 3031/3035/3043
+(src/const.h), not 2148/2152/2160.
+
+**W6-D tier-2 remainder + tier-3 dispositions — commit `2763b524`
+(18 files, 1534 insertions), proof run3 289/289.** Ports (all
+s2ward-transcript, banked, no spawn; no leak.npc file for any of the 20
+items; no shop/travel/storage/items wired — none sourced): A Wandering
+Soul, Kito, Makao, Namasa, Tatak (Vengoth replacements of mute legacy
+placeholders, legacy looks verbatim), A Runaway Goblin, Gnomish Operative
+(Firefoot), Gnomish Operative (Moss), Atui, Petaloid, Two Lips, Georgia
+Rainbird, Yeo, Planestrider, Morax (Dream) (`services/morax_dream.lua` —
+avoids dialogue-less stub `morax.lua`), A Bloodshade, Dread Guardian,
+Gruffy. Record: `npc-leak-program/specs/wave6/w6-d.md`. Dispositions:
+Garzon (one mute turn + legacy twin — legacy-served mute placeholder, NO
+file; promotes only if a future source gives it lines); A Ghostly Woman
+(Dream Realm) — ALREADY SERVED by `services/a_ghostly_woman.lua`, NO
+second file (boots item-exchange + hints gap already flagged by Phase-3).
+Tier-3 dispositions (all verified, NO port): Bolfona_And_Drog (covered by
+separate Phase-3 ports; 2 deltas do not justify a combined third NPC);
+Test (one turn, test/roleplay content, skip); Dalbrect2 → `quests/dalbrect.lua`
+exists; Rapanaio1/Rapanaio2 → `quests/rapanaio.lua` exists (known
+display-name defect); Banshee Queen →
+`quests/the_queen_of_the_banshees.lua` exists (plural-name variant);
+Arkothep → `services/arkhothep.lua` exists BUT is a dialogue-less stub —
+identity resolves, dialogue completeness does not (flagged, not
+promoted); UzonE → `quests/uzon.lua` + `quests/uzon_eclipse.lua` exist.
+OPEN: A Wandering Soul state-gated hi variants; A Runaway Goblin
+after-quest lines state-gated; Gnomish Operative time snapshots (9:18 am,
+5:22 am) not wired; Two Lips second `worth` flat branch; Georgia Rainbird
+risks-progress check state-gated; Yeo first `glooth` turn is an item-give
+(lore wired, give flagged); Planestrider opening line as voice, no
+farewell in transcript; Morax dream-vs-sleeping spawn decision owed;
+A Bloodshade post-vestibule `quest` state-gated; Dread Guardian
+already-given chain state-gated; Gruffy transport-yes not wired (no
+destination sourced) + 24-load `status` state-gated; outfits for the 13
+non-Vengoth files (transcript-silent, no legacy XML — use-time decision).
+Engine notes proven in W6-D: hyphenated keywords never match (pattern
+quantifier); multi-line tables speak at 6s/line; substring shadowing in
+registration order (Morax `sleepwalking` before `sleep`).
+
+**W6-B2 Candia — commit `dc6d5e9a` (6 files, 391 insertions), proof run2
+118/118.** Adopted after verification (5 new files, Modern NpcsHandler,
+banked, no spawns): A_Stressed_Sugar_Cube_Worker, A_Taffy_Bunny (hello
+line-1 drops the transcript's descriptive prefix — narration, not
+speech), Dulcineo (FIXED, not adopted blindly — 3 leading idle lines
+restored via `handler:talk`), Candis, Sugar_Plum_Fairy (flat repeat/found
+branches deliberately NOT wired — need unsourced progress storage).
+Modified existing file (1): Tooth Fairy — adjudicated SAME character as
+the existing `internalNpcName "Tooth Fairy"` (identical greet/farewell;
+"(Candia)" parenthetical is the sister link to Sugar Plum Fairy; s2ward
+files the transcript under Feyrist, not a second Candia NPC); legacy
+skeleton-preserving enrichment only (24 Feyrist topics, verbatim), all
+pre-existing lines untouched (serving-wins); Feyrist "mission" line NOT
+wired (conflicts with existing mission quest branch); added "humans"
+keyword REMOVED after run1 proved it dead (substring match fires
+pre-existing "human"). No legacy XML+scripts twin exists for any of the
+10 Candia items. Dispositions (no file, verbatim lines preserved in
+`npc-leak-program/specs/s2ward/w6b_candia.md` §D1–D4): A_Floating_Sugar_Ball
+(zero speech — idle lines + descriptive `hi` only); A_Taffy_Bunny_(Cherry)
+(zero speech, vetted DISTINCT from the surface bunny — pink, Hot Milk
+Springs, cannot be caught, report-to-SPF only; quest role survives in
+SPF's taffy/cherry branch); Coco (greet-only); Toffee (greet-only, not
+merged with Coco, no shop invented). OPEN: outfits for all 5 new files;
+first-meeting lipstick-gesture greets (need sourced first-talk storage
+keys); SPF flat branches (need sweets/Cherry progress storage); SPF quest
+acceptance/items, Taffy marzipan-carrot state, Tooth Fairy Feyrist
+mission state (all need sourced quest data); greet-only rule overturn?
+(spec holds complete verbatim port input); `hello`/`farewell` aliases
+transcript-silent throughout the group; Tooth Fairy Feyrist idle lines
+vs existing outside-world voices (serving-wins, kept).
+
+**Duplicate-worker incident (corrected, no pushed history rewritten):**
+a duplicate W6-D replacement committed `00a9f18e` (Garzon port,
+contradicting W6-D's vetted disposition, reusing the 289/289 number
+without proving Garzon). It was NEVER pushed; branch reset `--mixed` to
+`2763b524`, stray `services/garzon.lua` removed, W6-B2 committed on the
+correct base. Dangling `00a9f18e` must never be pushed or cherry-picked.
+
+**Wave 6 chain pushed 2026-10-27: remote tip `dc6d5e9a`.** Nothing live
+touched; all ports banked-no-spawn per the era ruling. Next deploy window
+(when Jared is out of game or says go) still owes: Waverider island
+return fix + Demon (Goblin) rename + 9 Zalamon/Husky spawn-drift lines +
+banked branch content review (Jelly/Candra stay spawnless by design).
 
 ---
 

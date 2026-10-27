@@ -13,8 +13,9 @@ outfits + spawns are target-server decisions at use time.
 **Phase 3 COMPLETED 2026-10-27.** Items moved to DONE (§1B: commits
 `bf6917ec`, `47e10483`; §1C: commits `b84d8eaf`, `cdbb1f53`); remaining
 decisions in §2B. IoD anchor COMPLETED 2026-10-27 (→ §1B trainers,
-§1C spawnless 10). Next batch queued: §2C Rookgaard leak-less
-serving-coverage audit.
+§1C spawnless 10). Rookgaard leak-less audit COMPLETED 2026-10-27
+(→ §2C DONE, commit `469782ae`). Next batch queued: §2D Wave 6 queue
+(quest-deep program).
 
 **How to read the counts:** batch-output name lists are the tool's working
 outputs, NOT a count of unique NPCs — names repeat across batches (see
@@ -413,12 +414,38 @@ Source: `npc-leak-program/STATUS.md` (Phase 1 + Phase 2 OPENs).
   legacy mirror, not serving; spawn unverified; feeder chest fill
   ready, wire proof owed — no NPC-lane action).
 
-### 2C. Rookgaard leak-less serving-coverage audit
+### 2C. Rookgaard leak-less serving-coverage audit — DONE 2026-10-27
+(commit `469782ae`, proofs 17/17 + 6/6 + 12/12)
 
-Source: `npc-leak-program/PHASE-2-QUEUE.md` (Batch 2, Rookgaard note).
-Rookgaard picks nothing new (most have leak files; leak-less ones already have
-serving files whose coverage was NOT audited; Paulie/Vascalir transcripts are
-empty). Audit serving coverage of the leak-less set rather than assuming gaps.
+Spec: `npc-leak-program/specs/audit/rookgaard_leakless.md`. Source:
+`npc-leak-program/PHASE-2-QUEUE.md` (Batch 2, Rookgaard note).
+Screen corrections (hand-verified): The Oracle DOES have a leak file
+(`oracle.npc`, Name = "The Oracle", Rookgaard) — NOT leak-less, standing
+exclusion (§3), untouched. True leak-less set = 4: An Orc Guard,
+Asralius, Paulie, Vascalir (Vascalir + An Orc Guard have no serving
+`.xml`; crystal files only). The other 18 Rookgaard names all match a
+leak `Name=` exactly; nothing added to the audit set.
+Verdicts: An Orc Guard COVERED, no change (voices byte-identical to the
+transcript's idle lines; hi/charach silence is the file's correct
+default; spawnless). Asralius GENUINE GAP HELD for decision (serving
+voices-only, 60 lines; transcript is a scripted death-recovery sequence
+— two `hi` responses, `help` claiming an experience restore, closing
+`yes` implying a teleport with no sourced destination + a chest/backpack
+branch; flat-wiring would assert actions that don't happen; orts2
+Asralius is voices-only too — options: dialogue-only chain vs full
+sequence port once a state machine + destination is sourced vs leave
+voices-only; proof 12/12 silence). Paulie +14 (4 alias gaps converted,
+prover 17/17: dallheim→zerbrus, money→bank, function+account→help;
+serving-wins deltas kept: quest-gated greet, "Have a nice day."
+farewell, "earnt" vs wiki "earned", "World Bank" wording; ordering
+effect proven: the exact phrase "bank account" now answers help text,
+legacy mirror behaves identically). Vascalir NO CHANGE (no external
+transcript exists: s2ward empty, fandom 0 pairs, .br 0 pairs,
+`/Transcripts` subpages missingtitle; the 943-line serving Rookie Guard
+quest is itself the only source; smoke proof only: spawn + quest greet
+serves, level-100 char correctly hits the too-experienced branch).
+OPENs carried: Asralius conversion shape (above); Paulie deltas concur;
+bank-account phrase note.
 
 ### 2D. Wave 6 queue (quest-deep program)
 

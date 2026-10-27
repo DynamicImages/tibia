@@ -2,4 +2,4 @@
 <npc name="Roughington" script="Roughington.lua" walkinterval="2000" floorchange="0">
   <health now="100" max="100" />
   <look type="132" head="21" body="57" legs="99" feet="57" addons="1" />
-<parameters><parameter key="message_greet" value="Greetings, |PLAYERNAME|." /><parameter key="message_farewell" value="Farewell." /></parameters></npc>
+<parameters><parameter key="message_greet" value="We both know it's the thrill of combat you're here for, so let's get to it. Just tell me if you're ready to {fight} or if you need me to {explain} everything to you." /><parameter key="message_farewell" value="Good fight, good night." /></parameters></npc>

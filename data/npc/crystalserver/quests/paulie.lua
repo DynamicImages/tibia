@@ -361,6 +361,27 @@ keywordHandler:addKeyword({ "mainland" }, StdModule.say, { npcHandler = npcHandl
 keywordHandler:addKeyword({ "rookgaard" }, StdModule.say, { npcHandler = npcHandler, text = 'What a godforsaken place! Well, at least there are no criminals robbing the bank which would be - me. <gulp>' })
 keywordHandler:addKeyword({ "premium" }, StdModule.say, { npcHandler = npcHandler, text = 'Another excellent way of investing your money.' })
 keywordHandler:addKeyword({ "trade" }, StdModule.say, { npcHandler = npcHandler, text = 'I don\'t trade. Ask the shop owners for a trade instead. I can only help you with your {bank account}.' })
+-- Trade-refusal aliases (Phase 3 Worker B, transferred from the legacy
+-- mirror data/npc/scripts/Paulie.lua). CORRECTION NOTE: the crystal file
+-- had NO alias set on 'trade' at all — not even the mirror's singular
+-- 'potion'. B's mirror fix was sword + potions; the equivalent crystal
+-- fix restores the full 13-keyword transcript trade-refusal set, so all
+-- of sell/buy/wares/offer/stuff/weapon/armor/sword/shield/equip/food/
+-- potion/potions reach the refusal instead of silence. None of these
+-- words is another crystal keyword or a bank-callback word here.
+keywordHandler:addAliasKeyword({ "offer" })
+keywordHandler:addAliasKeyword({ "potion" })
+keywordHandler:addAliasKeyword({ "sell" })
+keywordHandler:addAliasKeyword({ "buy" })
+keywordHandler:addAliasKeyword({ "stuff" })
+keywordHandler:addAliasKeyword({ "wares" })
+keywordHandler:addAliasKeyword({ "weapon" })
+keywordHandler:addAliasKeyword({ "equip" })
+keywordHandler:addAliasKeyword({ "food" })
+keywordHandler:addAliasKeyword({ "armor" })
+keywordHandler:addAliasKeyword({ "shield" })
+keywordHandler:addAliasKeyword({ "sword" })
+keywordHandler:addAliasKeyword({ "potions" })
 keywordHandler:addKeyword({ "help" }, StdModule.say, { npcHandler = npcHandler, text = 'Every Tibian has a bank account. You can {deposit} your gold in one bank and {withdraw} it from the same or any other Tibian bank. Ask me for your {balance} to learn how much money you\'ve already saved. There are also {advanced} functions.' })
 keywordHandler:addKeyword({ "bank" }, StdModule.say, { npcHandler = npcHandler, text = 'You can {deposit} and {withdraw} money from your {bank account} here. I can also {change} money for you.' })
 keywordHandler:addKeyword({ "zerbrus" }, StdModule.say, { npcHandler = npcHandler, text = 'Thank god that guy guards our bridge. Without him, I believe all sorts of critters would storm the bank!' })

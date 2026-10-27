@@ -297,6 +297,8 @@ keywordHandler:addAliasKeyword({'equip'})
 keywordHandler:addAliasKeyword({'food'})
 keywordHandler:addAliasKeyword({'armor'})
 keywordHandler:addAliasKeyword({'shield'})
+keywordHandler:addAliasKeyword({'sword'})
+keywordHandler:addAliasKeyword({'potions'})
 
 keywordHandler:addKeyword({'help'}, StdModule.say, {npcHandler = npcHandler, text = 'Every Tibian has a bank account. You can {deposit} your gold in one bank and {withdraw} it from the same or any other Tibian bank. Ask me for your {balance} to learn how much money you\'ve already saved. There are also {advanced} functions.'})
 keywordHandler:addAliasKeyword({'function'})

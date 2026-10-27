@@ -404,6 +404,31 @@ nodeLevels:addChildKeyword({ "9" }, StdModule.say, { npcHandler = npcHandler, on
 nodeLevels:addChildKeyword({ "8" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 8 I can teach you {Apprentice's Strike} for free, {Find Person} for 80 gold, {Light} for free and {Light Healing} for free." })
 nodeLevels:addChildKeyword({ "1" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 1 I have {Buzz} for free, {Chill Out} for free, {Magic Patch} for free, {Mud Attack} for free and {Scorch} for free." })
 
+-- leak-first pilot (gundralph.npc): lore lines added verbatim from the
+-- leak. The serving "spells" menu and all learnSpell nodes are untouched
+-- (serving wins on the spell-menu intent; the leak's bare "spell" list
+-- line is NOT added — it would substring-match "spells" messages).
+-- "tibianus" precedes "tibia" on purpose (substring matching order).
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am a teacher for some powerful Spells." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "They call me Gundralph." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Let me see, it's |TIME|." })
+keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Unfortunately, I never met King Tibianus III in person." })
+keywordHandler:addKeyword({ "tibianus" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Unfortunately, I never met King Tibianus III in person." })
+keywordHandler:addKeyword({ "army" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "They live in the castle to the west." })
+keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "How low can a sorceror sink." })
+keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "An awesome weapon if it exists." })
+keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I see Thais as a lost course." })
+keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The world is so big and we have only so little time to travel." })
+keywordHandler:addKeyword({ "carlin" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Carlin is a fine place for druids." })
+keywordHandler:addKeyword({ "edron" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Sciences are thriving on this isle." })
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I have heard nothing of intrest lately, sorry." })
+keywordHandler:addKeyword({ "rumors" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I have heard nothing of intrest lately, sorry." })
+keywordHandler:addKeyword({ "spellbook" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Please ask the stationer in the west tower for that." })
+
+npcHandler:setMessage(MESSAGE_GREET, "Oh, be welcome |PLAYERNAME|.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Goodbye")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Goodbye.")
+
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table

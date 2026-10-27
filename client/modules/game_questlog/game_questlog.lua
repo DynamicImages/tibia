@@ -332,8 +332,23 @@ local function createQuestItem(parent, id, text, color, icon)
 end
 
 local function updateQuestCounter()
-    UIlabel.numberQuestComplete:setText(questLogCache.completed)
-    UIlabel.numberQuestHidden:setText(questLogCache.hidden)
+    -- The counter <td>s render their HTML child text node in front of
+    -- their own text (proven on the rig: child "5" + td "1" rendered
+    -- "51", and a td-only setText left the stale initial "0" child on
+    -- screen, so the counter always read "0"). setText on the td alone
+    -- never reaches the drawn child, so write the value to the child
+    -- and clear the td's own text; the two together render exactly the
+    -- value. Do NOT empty the HTML initial "0": it guarantees the child
+    -- node exists for this write.
+    local function setCounter(label, value)
+        local children = label:getChildren()
+        if #children > 0 then
+            children[1]:setText(value)
+        end
+        label:setText("")
+    end
+    setCounter(UIlabel.numberQuestComplete, questLogCache.completed)
+    setCounter(UIlabel.numberQuestHidden, questLogCache.hidden)
 end
 
 local function recolorVisibleItems()

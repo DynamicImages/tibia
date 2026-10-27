@@ -209,6 +209,12 @@ nodeLevels:addChildKeyword({ "10" }, StdModule.say, { npcHandler = npcHandler, o
 nodeLevels:addChildKeyword({ "8" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 8 I have {Apprentice's Strike} for free, {Find Person} for 80 gold, {Light} for free and {Light Healing} for free." })
 nodeLevels:addChildKeyword({ "1" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 1 I have {Buzz} for free, {Magic Patch} for free and {Scorch} for free." })
 
+-- leak-first Batch 1 (etzel.npc): messages added verbatim from the leak.
+-- All non-machine lore already served (verified); sorcerer-variant greet + wand gift + vial machine flagged OPEN in spec.
+npcHandler:setMessage(MESSAGE_GREET, "Hiho, |PLAYERNAME|. <cough>")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Take care out there, young one. <cough>")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Take care out there, young one. <cough>")
+
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- Shop created: Etzel teaches the full spell list but had no shop,

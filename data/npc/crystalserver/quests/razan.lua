@@ -288,6 +288,15 @@ node40:addChildKeyword({ "yes" }, StdModule.learnSpell, { npcHandler = npcHandle
 local node41 = keywordHandler:addKeyword({ "light healing" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to learn {light healing} magic spell for free?" })
 node41:addChildKeyword({ "yes" }, StdModule.learnSpell, { npcHandler = npcHandler, premium = false, spellName = "light healing", vocation = { 3, 7 }, price = 0, level = 8 })
 
+-- leak-first Batch 1 (razan.npc): "enlightenment" MUST precede the "light"
+-- spell node — the engine matches keywords by substring in insertion
+-- order (keywordhandler.lua checkMessage), and "enlightenment" contains
+-- "light"; appended at the end it lost to the spell node (proven by
+-- run1: "enlightenment" answered the light prompt). A bare "light"
+-- message does not contain "enlightenment", so the spell prompt is
+-- unaffected. The knight/paladin lore nodes stay appended AFTER the
+-- spell nodes for the mirror reason ("knight familiar" contains "knight").
+keywordHandler:addKeyword({ "enlightenment" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The path of enlightenment, leading to ascension as thaught to us by Daraman." })
 local node42 = keywordHandler:addKeyword({ "light" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to learn {light} magic spell for free?" })
 node42:addChildKeyword({ "yes" }, StdModule.learnSpell, { npcHandler = npcHandler, premium = false, spellName = "light", vocation = { 3, 4, 7, 8 }, price = 0, level = 8 })
 
@@ -375,6 +384,30 @@ nodeLevels:addChildKeyword({ "10" }, StdModule.say, { npcHandler = npcHandler, o
 nodeLevels:addChildKeyword({ "9" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 9 I have {Magic Rope} for 200 gold." })
 nodeLevels:addChildKeyword({ "8" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 8 I have {Find Person} for 80 gold, {Light} for free, {Light Healing} for free and {Wound Cleansing} for free." })
 nodeLevels:addChildKeyword({ "1" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 1 I have {Arrow Call} for free, {Bruise Bane} for free, {Lesser Front Sweep} for free and {Magic Patch} for free." })
+
+-- leak-first Batch 1 (razan.npc): lore added verbatim from the leak.
+-- Greet/farewell already served (verified, untouched); spell shop + outfit/task callback untouched.
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am the weaponmaster of Caliph Kazzan the great." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Razan ... Razan Ibn Rublai." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You are talking of what you are wasting right now?" })
+keywordHandler:addKeyword({ "caliph" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "We owe caliph Kazzan our loyality and gratitude, thrice praised be his name." })
+keywordHandler:addKeyword({ "kazzan" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "We owe caliph Kazzan our loyality and gratitude, thrice praised be his name." })
+keywordHandler:addKeyword({ "shalmar" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "He is competent. That's fine enough for a mage." })
+keywordHandler:addKeyword({ "djinn" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Some people in Darashia rely to much on the services of these creatures. I wonder if they keep the path in mind." })
+keywordHandler:addKeyword({ "path" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The path of enlightenment, leading to ascension as thaught to us by Daraman." })
+keywordHandler:addKeyword({ "daraman" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Better talk to Kasmir about that." })
+keywordHandler:addKeyword({ "ascension" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The path of enlightenment, leading to ascension as thaught to us by Daraman." })
+keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Maybe a worthy oponent, but probably only another of these spellcasting cowards." })
+keywordHandler:addKeyword({ "army" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "This information is confidential." })
+keywordHandler:addKeyword({ "guards" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "This information is confidential." })
+keywordHandler:addKeyword({ "kasmir" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You will find him in the Muhayin, the sacred tower of meditation." })
+keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The skill should make a fighter strong, not the weapon." })
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I don't care for rumours but for facts." })
+keywordHandler:addKeyword({ "weaponmaster" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I mastered the arts of close combat and distance fight alike. I teach both, paladins and knights in their ways." })
+keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The world is a dangerous place for body and for soul." })
+keywordHandler:addKeyword({ "knight" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The way of the warrior is not that different from the way to ascension." })
+keywordHandler:addKeyword({ "paladin" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The way of the warrior is not that different from the way to ascension." })
+keywordHandler:addKeyword({ "spellbook" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "In a spellbook, your spells are listed. There you will find the pronunciation of each spell. Rely more on your skills, though." })
 
 npcHandler:setMessage(MESSAGE_GREET, "Greetings |PLAYERNAME|. What leads you to me?")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Daraman's blessings.")

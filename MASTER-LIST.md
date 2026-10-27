@@ -5,7 +5,7 @@ its source file or commit. Nothing here is invented: no positions, prices,
 rules, or names that are not in a source record.
 
 **As-of:** 2026-10-27. Live = deployed through window 3 (commit `534ee208`).
-Branch = `fix/windows-x86-mariadb` at tip `b643aed6` (0 ahead).
+Branch = `fix/windows-x86-mariadb` (tip moves with every batch — see git log).
 **Ruling (Jared 2026-10-27 ~01:47 EDT): PORT ALL NPCs, never place newly ported
 NPCs in the map** — ports are banked as reusable files for future servers;
 outfits + spawns are target-server decisions at use time.
@@ -677,18 +677,37 @@ config-table loops (`:aid(var)` + `[N] = {...}`).
   later "no map chest / position owed" records were wrong (presence
   missed, same class as the Fire Axe correction). Do NOT create a chest.
   Remaining work: in-game open test of the reward modal.
-- **U4. Rookgaard 18 live status.** The sweep restoration (commit `7608a9b`)
-  is recorded and the IoD 5 were confirmed in the live spawn file
-  2026-10-27, but the Rookgaard 18 were not separately confirmed live in
-  the records read. Treat Rookgaard 18 as restored-but-unverified-live
-  until a live spawn-file grep confirms them (same check that confirmed
-  the IoD 5).
+- **U4. RESOLVED 2026-10-27 — Rookgaard 18 confirmed live.** All 18
+  restoration NPCs are present in BOTH the live staging spawn file and
+  the branch spawn file, identical positions: Hyacinth (32138,32171,4),
+  Dallheim (32092,32180,6), The Oracle (32104,32190,6), Dixi
+  (32105,32207,6), Norma (32097,32177,7), Al Dee (32063,32180,7), Loui
+  (32034,32187,7), Seymour (32103,32195,7), Tom (32085,32199,7), Obi
+  (32109,32203,7), Willie (32046,32204,7), Billy (32040,32205,7),
+  Cipfried (32096,32219,7), Lily (32067,32225,7), Amber (32103,32182,8),
+  Paulie (32117,32188,8), Lee'Delle (32024,32196,7), Zerbrus
+  (32022,32203,6). Restoration is live, not just branch.
 - **U5. Speed-wave / tranche per-quest names.** No single record lists the
   speed-wave (C1/C2/C3/C5/Riddler/C4) or tranche (T2–T7) items by quest
   name. They are recorded here as batches, not itemized, so their contents
   cannot be cross-checked against §5 TODO without re-reading the wave /
   tranche reports. Do not reconstruct either list from memory.
-- **U6. The 35 fully-wired names.** REPORT.md text names ~19 of the 35;
-  the full list lives only in `stamp-matrix-rerun.json`, which was cited
-  but not itemized here. Before working any §5 TODO item, check that JSON
-  first — a TODO candidate may already be in the 35.
+- **U6. RESOLVED 2026-10-27 — the 35 fully-wired quest scripts,
+  itemized.** `stamp-matrix-rerun.json` `current_verdict` counts are
+  fully 36 / dormant 35 / partial 1 / FILE GONE 14 (= 86). The 36th
+  "fully" entry is `movements/system/boosted_info.lua`, a system file,
+  not a quest — removing it reconciles the JSON to the REPORT.md 35.
+  The 35, by script path: Carlin/alawars_vault_lever, annihilator,
+  annihilator_reward, banshee_queen_flame, banshee_queen_reward,
+  behemoth_quest, behemoth_quest_gate, demon_helmet_reward,
+  desert_quest, devil_helmet, draconia_parede, draconia_pedra,
+  elvenbane_quest, fathers_burden_corpses, fire_axe, fire_axe_bones,
+  ghoul_room_well, hellgate_door, inquisition_grimoire,
+  inquisition_reward, large/thieves_guild/climbing_vine,
+  large/wrath/mission12_reward, large/yalahar/last_fight,
+  large/yalahar/mechanism, large/yalahar/morik_summon,
+  large/yalahar/mr_west_door, non_container_quests,
+  paradox_tower_switches, pits_of_inferno/oil_lever,
+  pits_of_inferno/poireward, quests, rookgaard/train_monster1-4
+  (all under `actions/quests/`). A §5 TODO candidate already in this
+  list is DONE, not TODO.

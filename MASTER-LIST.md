@@ -1,0 +1,694 @@
+# MASTER TASK LIST — Tibia 8.6 server: NPCs + Quests
+
+**Purpose:** one DONE vs TODO list so no work is ever redone. Every entry cites
+its source file or commit. Nothing here is invented: no positions, prices,
+rules, or names that are not in a source record.
+
+**As-of:** 2026-10-27. Live = deployed through window 3 (commit `534ee208`).
+Branch = `fix/windows-x86-mariadb` at tip `b643aed6` (0 ahead).
+**Ruling (Jared 2026-10-27 ~01:47 EDT): PORT ALL NPCs, never place newly ported
+NPCs in the map** — ports are banked as reusable files for future servers;
+outfits + spawns are target-server decisions at use time.
+
+**⚠ PHASE 3 IS RUNNING RIGHT NOW.** Its whole scope below is marked IN
+PROGRESS. Nothing in Phase 3 is claimed done here. **Re-sync this file after
+the Phase 3 handoff lands** (move its completed items to DONE with commit +
+proof, and its remaining items to TODO).
+
+**How to read the counts:** batch-output name lists are the tool's working
+outputs, NOT a count of unique NPCs — names repeat across batches (see
+UNCERTAIN U1). Never sum lists across programs.
+
+---
+
+## 1. NPCs DONE
+
+### 1A. DONE + LIVE (deployed through window 3, `534ee208`)
+
+**Converter v1 batches 1–51 — applied + deployed per program record.**
+Detail lives in `tools/npc-converter/out-batch<N>/` (one dir per candidate).
+`tools/npc-converter/README.md` is the program record.
+
+- Batch 1: Al_Dee, Charles, H_L_, Morpel, Robert
+- Batch 2: Ahmet, Jack_Springer, Maria, Rottin_Wood, Yanni
+- Batch 3: Captain_Fearless, Iwan, Melchior, Nydala, Shiantis
+- Batch 4: Irea, Legola, Livielle, Timur, Yana
+- Batch 5: Aneus, Asrak, Bonifacius, Etzel, Jessica
+- Batch 6: Baltim, Jezzara, Talphion, Ulrik, Urkalio
+- Batch 7: Bertha, Imalas, Muriel, Rapanaio, Xodet
+- Batch 8: Asima, Brewster, Captain Jack, Costello, Dankwart, Maryza, Sherry McRonald
+- Batch 9: A Prisoner, Captain Seahorse, Eremo, Herbert, Kasmir, Mirabell, Pydar
+- Batch 10: Edala, James, Janz, Larek, Miraia, Mugruu, Omur
+- Batch 11: Blind Orc, Brasith, Clyde, Frans, Rudolph, Smiley, Thomas
+- Batch 12: Baxter, Guide Alexena, Kawill, Norbert, Sigurd, Thanita, Tokel
+- Batch 13: Ashtamor, Cerdras, Daniel Steelsoul, Norf, Partos, Snake Eye, Tandros
+- Batch 14: Andrew Lyze, Boozer, Elvith, Humphrey, Julian, Kazzan, Marlene
+- Batch 15: Angus, Arito, Captain Bluebear, Dorbin, Olrik, Scott, Tereban
+- Batch 16: Digger, Hofech, Pompan, Rodney, Undal, Vanys, Vera
+- Batch 17: A Strange Fellow, Adrenius, Pino, Quero, Ray, The Gate Keeper, The Oracle
+- Batch 18: Captain Cookie, Hardek, The Queen Of The Banshees, Theodore Loveless, Ubaid, Ukea, Xed
+- Batch 19: Bron, Duria, King Tibianus, Lucius, Mugluf, Perac, Shiriel
+- Batch 20: A Beautiful Girl, Chatterbone, Hugo, Jakahr, Lothar, Mr Brandon, Skjaar
+- Batch 21: Anerui, Galuna, Ghorza, Jimbin, Leeland, Lorek, Zaidal
+- Batch 22: A Fading Memory, Alexander, Alia, Captain Greyhound, Djema, Eddy, Elathriel
+- Batch 23: Bloodshade, Rotten Buddel, Captain Seagull, Carlson, Dane, Guide Kunibert, Rata'Mari
+- Batch 24: Benjamin, Feizuhl, Mortimer, Telas, Golem, Tezila, Vulturenose, Yoem
+- Batch 25: Captain Sinbeard, Ruprecht, Santiago, Stutch, Topsy, Willie, Zirella
+- Batch 26: Chrystal, Dalbrect, Edvard, Esrik, Harsky, Ishina, Milos
+- Batch 27: Black Bert, Lector, Liane, Mehkesh, Oswald, Sandra, Wyda
+- Batch 28: Ajax, Angelina, Bruno, Carina, Humgolf, Nielson, Uzon
+- Batch 29: Anderson, Bertram, Cipfried, Dermot, Fenbala, Maealil, Maelyrra
+- Batch 30: Kepar, Old Adall, Sinatuki, Stricken Soul, Tehlim, Victor, Vincent
+- Batch 31: Captain Waverider, Gree Dee, Henricus, Imbul, Ishebad, Lyonel, Zora
+- Batch 32: Lea, Lisander, Nelly, Serafin, Shauna, Simon, The Beggar, Yulas
+- Batch 33: Chrak, Iwar, Jean Pierre, Lurik, Pemaret, Petros, Svenson
+- Batch 34: Boveas, Gamon, Gurbasch, Redward, Sven, Tarak Inner, Tarak Sunken, Vladruc
+- Batch 35: Berenice, Briasol, Fenech, Harog, Markwin, Shirith, Trimegis
+- Batch 36: Clark, Cobra, Grumpy Stone, Hagor, Noodles, Percybald, Phillip
+- Batch 37: Aldo, Bo'Ques, Borkas, Palimuth, Soilan, The Blind Prophet, Warbert
+- Batch 38: Evan, Ferryman Kamil, Meluna, Jean Claude, Messenger of Santa, Morun, Nemal
+- Batch 39: Abran Ironeye, Albert, Alwin, Ambassador Manop, Christoph, Dabui, Ztiss
+- Batch 40: Tamara, Tamoril, The Forgemaster, Timothy, Tony, Tulf, Zarak
+- Batch 41: Oliver, Pugwah, Reed, Robin, Roderick, Stan, Talesia
+- Batch 42: Klaus, Lizard Tunnel Guard, Lorietta, Loui, Maris, Maris Mistrock, Mr. West, Oiriz
+- Batch 43: Bruce, Chuckles, Dallheim, Ethan, Ezean, Hal, Karith
+- Batch 44: A Starving Dog, Armenius, Bambi, Bonecrusher Barry, Blossom, Bonecrusher Tanaro, Towncryer
+- Batch 45: Oldrak, Penny, Peter, Pythius, The Rotten, Santa Claus, Strange Pipe, Strange Pipe 1, Taegen
+- Batch 46: Graubart, Harlow, Karl, Llathriel, Lorbas, Luna, Nienna
+- Batch 47: Busty Bonecrusher, Dario, Edowir, Edron Guardsman, Gail, Gelagos, Gerimor
+- Batch 48: Alesar, Jefrey, Kaya, Lee'Delle, Murim, Nah'Bob, Znozel
+- Batch 49: Eva, Finarfin, Haroun, Naji, Rokyn, Suzy, Yaman
+- Batch 50: A Fluffy Squirrel, Alissa, Alkestios, Aurita, Billy, Fa'Hradin
+- Batch 51: A Restless Soul, Amarie, An Old Dragonlord, Dancing Fairy, Edoch, Elf Guard, Florentine, Ikassis, Irmana, Jerom, Padreia, Soilance, The Crone, Tigo, Todd, Valindara, Zerbrus, Zoltan
+- (Batch 51 also contains a `tereban functions` dir — not an NPC, not counted.)
+
+**AST deep batches — deployed (1+2 deployed; 3 deployed window 2).**
+Detail lives in `tools/npc-ast-converter/out/`. Program record:
+`tools/npc-ast-converter/README.md`. Names below are conversion outputs;
+they overlap the v1 lists — do not sum.
+
+- Deep Batch 1 (`c0d422f`, 39 outputs): Al_Dee, Alia, Asrak, Baxter, Blind Orc, Briasol, Chatterbone, Dallheim, Dario, Edala, Eva, Fa'Hradin, Finarfin, H_L_, Haroun, Humphrey, Jakahr, Jefrey, Jerom, Jessica, Kaya, Lea, Lee'Delle, Legola, Lorietta, Loui, Murim, Nah'Bob, Norf, Padreia, Ray, Rokyn, Smiley, Suzy, Tezila, Yaman, Zerbrus, Znozel, Zoltan
+- Deep Batch 2 (`2ae7d47`, 38 outputs): same list as Deep Batch 1 minus H_L_
+- Deep Batch 3 / shopfix (`1599b37`, window 2): Kaya, Padreia (shop blocks)
+
+**Penny — fully ported + deployed window 3.**
+Source: `client-test/linux-client/readiness/PENNY-2026-10-26.md`. Fresh
+crystal port (transcript wins over OTLand CIP wording); first proof 33/33,
+re-proof 16/17 (walkaway failure is the fork-wide farewell-wins engine
+reason, not a file defect). Spawn committed window 3 at the live position
+(32318,31937,7). Converter: `penny-converter/convert_br_transcript.py`.
+
+**NPC sweep restoration — 23 spawns restored (commit `7608a9b`).**
+Source: `client-test/linux-client/readiness/npc-sweep/NPC-SWEEP.md`.
+Rookgaard 18 (Hyacinth, Dallheim, The Oracle, Dixi, Norma, Al Dee, Loui,
+Seymour, Tom, Obi, Willie, Billy, Cipfried, Lily, Amber, Paulie, Lee'Delle,
+Zerbrus) + Isle of Destiny 5 (Raffael, Paladin Narai, Knight Hykrion,
+Sorcerer Estrella, Druid Yandur). Census 550 placements / 482 unique names;
+post-fix boot 0 errors, 23/23 restored spawns found. IoD 5 confirmed present
+in the live spawn file 2026-10-27; see UNCERTAIN U4 for Rookgaard 18.
+
+### 1B. DONE + BRANCH, NOT LIVE (banked at `b643aed6`, deploy via a window)
+
+**A Wrinkled Beholder — full modern rewrite, proof 29/29.**
+Commit `3f189869`. Spec: `quest-deep-program/specs/beholder-spec.md`;
+proof: `quest-deep-program/beholder_proof-run1.log`. Supplies dialogue for
+the EXISTING spawn (32785,31684,13) — no serving file existed, so the spawn
+was silently dropped. Spawn not moved. OPEN (flagged, not wired): VANISH
+line (no modern walkout-text path), BUSY line (no revnpcsys busy path),
+Burning(10,25) semantics unsourced.
+
+**Bo'ques — verification + 2 sourced completions, proof 39/39.**
+Commit `96397ba9`. Spec: `quest-deep-program/specs/boques-spec.md`;
+proof: `quest-deep-program/boques_proof-run5.log`. Correction to its brief:
+the file EXISTS as `bo_ques.lua` — a rewrite would have duplicated the NPC
+type. Added: alesar truncation restored verbatim (leak `boques.npc:77`),
+kha'zeel keyword (leak `boques.npc:72`). Legacy, skeleton-preserving.
+
+**Leak Phase 1 — lore ports, commit `92ccc1cc` (82 insertions, 0 deletions).**
+Source: `npc-leak-program/STATUS.md` + `npc-leak-program/specs/leak/`.
+These modify EXISTING serving files (the NPCs exist live with older
+dialogue); the dialogue additions below are branch-only until a window.
+- William — proof 22/22. Serving was a 56-line skeleton, zero dialogue.
+- Captain Jack — proof 25/25. 13 leak lore lines added; travel node kept
+  serving-wins (ungated/free), teleport prompt-only in this proof.
+- Avar Tar — proof 25/25. 14 leak lore lines added to a quest-callback file.
+- Gundralph — proof 27/27. 15 lore lines + greet/farewell added to a
+  spell shop. Leak bare `spell` list line NOT added (substring hazard).
+
+**Leak Phase 2, Batch 1 — lore ports, commit `b643aed6` (124 insertions).**
+Source: `npc-leak-program/STATUS.md` (Phase 2, Batch 1).
+- Helor — proof 35/35 (+30: greet/farewell/walkaway + 24 lore; `time` is a
+  genuine %T clock, proven "It is 01:33 right now.")
+- Uso — proof 36/36 (+31: 26 lore; `time` verbatim refusal, no %T)
+- Razan — proof 33/33 run3 (+33: 16 lore; outfit/task callback untouched)
+- Ursula — proof 26/26 (+21: greet/farewell/walkaway distinction preserved
+  + 16 lore; outfit exact match, no flag)
+- Etzel — proof 15/15 (+6: generic greet/farewell/walkaway only — all
+  non-machine lore already served)
+- Banshee Queen — proof 10/10 (+3: the one missing `name` line, verbatim;
+  NO second NPC created, NO rename — leak singular is a source-name variant
+  of serving plural `the_queen_of_the_banshees.lua`)
+
+### 1C. DONE + BANKED, NO SPAWN (per Jared's ruling — never place in map)
+
+**Jelly (Candia) + Candra (Marapur/Silvertides) — commit `99c71f81`.**
+Source: `npc-leak-program/STATUS.md` (Worker B) + `npc-leak-program/specs/s2ward/`.
+Jelly proof 49/49 run2; Candra proof 66/66. Modern style, no `outfit()`
+(transcript-silent → boot would warn INVISIBLE), no spawns, proofs via
+/testnpc only. s2ward coordinates are modern-map provenance, NOT 8.6 spawn
+claims. Era-scope ruling covers them: banked for future servers.
+
+**s2ward Phase 2, Batch 2 — commit `2e41d4f4` (512 insertions, 5 files).**
+Source: `npc-leak-program/STATUS.md` (Phase 2, Batch 2) +
+`npc-leak-program/s2ward-vetted-queue.json`. All modern style, no `outfit()`,
+no spawns.
+- Owin (Edron/Grimvale) — proof 37/37
+- Lesh the Seer (Liberty Bay/Bounac) — proof 40/40 run2 (run1 38/40 transient)
+- Innkeeper Alphonse (Bounac) — proof 37/37
+- Evrard (Bounac) — proof 36/36
+- Spirit Speaker (Venore) — proof 27/27 (`god` line wired verbatim with the
+  literal transcript token `Player` — do NOT substitute `|PLAYERNAME|`
+  until modern-handler substitution is proven)
+
+### 1D. DONE, DEPLOY STATUS NOT CONFIRMED IN RECORDS READ
+
+- **Deep full-behaviour ports, Waves 0–5 = 66 NPCs total** (program record;
+  Wave 5 committed, proof pass still owed). No single record lists all 66
+  names — see UNCERTAIN U1/U2. Do not re-queue wave items without checking
+  the wave commits first.
+
+---
+
+## 2. NPCs TODO (program-queue order)
+
+### 2A. IN PROGRESS — Phase 3 (do not claim done; re-sync after its handoff)
+
+Source: `npc-leak-program/s2ward-vetted-queue.json` (vetted-in 40) +
+`npc-leak-program/transcript-parser/batch-runs/conversion-queue.json` (10) +
+`npc-leak-program/STATUS.md` (Phase 2 next picks + coverage audits).
+
+**Vetted-in 40 (s2ward, hand-verified clean gaps; per-file notes in the queue JSON):**
+Gilmak_Copperbeard (Port Hope, first pick), Lost_Traveler (Thais, first pick),
+Benny_The_Baker (Carlin), Balduin_The_Baker (Darashia), Brian_The_Baker (Edron),
+Biff_The_Baker (Thais), Billy_The_Baker (Liberty Bay — NOT Rookgaard Billy),
+Chip (Carlin), Casper (Darashia), Domizian (Darashia), Emilio (Edron),
+Gnomcruiter (Edron), Gunther (Edron), The_Thaian (Edron), Ysbasra (Edron),
+Demonic_Messenger (Farmine), Alberto (Kazordoon — NOT Edron healer Albert),
+Brodraem_Orcbeard (Kazordoon), Gnomenezer (Kazordoon), Gnomevisor (Kazordoon),
+Gnominimus (Kazordoon), Gnomystery (Kazordoon), Malech (Kazordoon),
+A_Captive_Forest_Fury (Liberty Bay — NOT A Weakened Forest Fury),
+Dal_the_Huntress (Bounac), Fitzmaurice (Bounac), Fral_the_Butcher (Bounac),
+Jehan_the_Baker (Bounac — day/night greet split needs a sourced rule),
+Kesar_the_Younger (Bounac), Ahau's_Dead_Chamberlain (Port Hope),
+Dino (Thais), Emilie (Thais), Lorenzo (Thais), Red_Robert (Thais — NOT serving
+Robert), Smaralda (Thais), Theodora (Thais), Xaver (Thais), Demon_Mother (Venore),
+Minzy (Venore), Para_Norbert (Venore — needs a quest-acceptance decision FIRST;
+NOT Norbert the shopkeeper).
+
+**Conversion queue 10 (batch-parser transcripts; hand-verify each serving file first):**
+Brutus (fandom 11), Carlos (1/1, greeting-only), Nurik (.br 1, greeting fragment),
+Paulie (.br 37; s2ward file is an empty placeholder), Roughington (fandom 11),
+Sane Mage (fandom 9), Santiago (81/82), Strange Pipe (fandom 10; variant stems
+1/2/3 flagged for canonical mapping), The Bone Master (fandom 14), Zirella (67/68).
+
+**Chatterbone — 1 line:** only `job` genuinely missing (Phase 2 hand-verification).
+Source: `npc-leak-program/STATUS.md` (Phase 2, Batch 1).
+
+**Coverage audits (NOT new files — audit serving coverage, convert only genuine gaps):**
+Brutus (`services/brutus.lua` — identity question: is the skeleton the Cormaya
+baker?), Junkar (`junkar_thais/mines/robsons.lua`), Onfroi
+(`onfroi_day/night.lua`), A Dead Bureaucrat 1–4, A Ghostly Woman (serving `boots`
+text DIFFERS from transcript — flagged disagreement, never silently overwrite),
+Corym Worker 01–03, A Weakened Forest Fury (transcript adds distress/seeds/
+water/intruders/birds/cages/phials + yes-branches), Bolfona + Drog individually
+(the combined transcript is two NPCs, not one file).
+Source: `npc-leak-program/s2ward-vetted-queue.json` (vetted_out_serving_exists).
+
+### 2B. Pilot OPEN follow-ups (researchable; never invent the answer)
+
+Source: `npc-leak-program/STATUS.md` (Phase 1 + Phase 2 OPENs).
+- Captain Jack: outfit head/body (leak 19/70 vs serving 0/128, cosmetic);
+  travel destination x + gated/20gp vs ungated/free (serving node EXECUTED in
+  proof: lands (32204,31756,6); 1-tile delta to leak 32205 NOT proven wrong);
+  abbot-permission gate — read the White Raven Monastery chain end-to-end
+  for who sets 1 vs 2 before any gating (candidates 600384 + U7_24 Passage ≥2).
+- Gundralph: Undead Legion (no such player spell in tree — see §3);
+  Cancel Invisibility (engine spell is paladin, level 26, vs leak sorcerer-only).
+- Etzel: sorcerer-variant greet (single greet slot); wand gift (foreign
+  QuestValue 333, item 3074); deposit/vial machine (serving-wins).
+- Avar Tar: traveller-vs-traveler spelling (serving British spelling kept).
+- Spirit Speaker: `Player` token (see §1C — substitution unproven).
+- Owin: `time` line is a fixed transcript snapshot, no dynamic clock invented.
+- Candra: mission-acceptance (`yes` to the mission offer transcript-silent —
+  acceptance/items/storages OPEN, never invented).
+- Jelly: first-greet gesture text (needs a sourced first-talk key);
+  `hello`/`farewell` aliases transcript-silent, not wired.
+- Brutus identity question (see §2A audits); Wes port check (the
+  `John_the_Carpenter.txt` file is really Wes dialogue — a future Wes port
+  needs its own serving/leak name check; do NOT port as John).
+- Conversion-time decisions (apply to all transcript ports): keyword-case
+  normalization across wikis; representation for repeated `hints` (30 distinct
+  responses, one keyword, both wikis — the old "fandom ~29 vs .br one generic"
+  claim is SUPERSEDED, see STATUS.md Phase 2 Batch 3 correction).
+
+### 2C. Rookgaard leak-less serving-coverage audit
+
+Source: `npc-leak-program/PHASE-2-QUEUE.md` (Batch 2, Rookgaard note).
+Rookgaard picks nothing new (most have leak files; leak-less ones already have
+serving files whose coverage was NOT audited; Paulie/Vascalir transcripts are
+empty). Audit serving coverage of the leak-less set rather than assuming gaps.
+
+### 2D. Wave 6 queue (quest-deep program)
+
+Source: `client-test/linux-client/readiness/QUEST-DEEP-PROGRAM-2026-10-26.md`.
+Order: (1) quest-critical NPCs first (those gating the quest queue);
+(2) high-traffic city NPCs (shop/travel/trainers); (3) triage-fed rest —
+decide real-or-not BEFORE porting: 41 inert-looking + 19 shop-only + 28
+unmatched spawns. Standing exclusions (§3) hold until their judgment calls
+resolve. Full rewrites → MODERN NpcsHandler; additions to legacy files →
+legacy, skeleton-preserving.
+
+---
+
+## 3. NPCs EXCLUDED / HELD (never re-queue without a new decision)
+
+Source: `npc-leak-program/PHASE-2-QUEUE.md` + `npc-leak-program/STATUS.md` +
+`npc-leak-program/s2ward-vetted-queue.json`.
+
+- **Standing converter exclusions:** Umar, Chester Kahs, Costello, Kasmir
+  (done via Legacy follow-up), Angus, Mortimer, The Oracle, Rata'Mari,
+  Stutch, Harsky, Fenbala, Curos (Wave C territory). Reasons are judgment
+  calls the tools refuse by design (source disagreements, insult-callbacks,
+  Wave C). Note: out-batch dirs still contain CANDIDATE outputs for some of
+  these names (e.g. batch 8 Costello, batch 9 Kasmir, batch 15 Angus, batch
+  23 Rata'Mari, batch 24 Mortimer, batch 25 Stutch, batch 26 Harsky, batch 29
+  Fenbala, batch 17 The Oracle) — candidate output ≠ applied; the exclusion
+  governs what was applied.
+- **Wizard-contest trio — REJECTED for now:** Paulette (Thais), Nathaniel
+  (Venore), Friedolin (Carlin). State-dependent greet/bonus/reward mechanics
+  the transcript alone cannot source. Rejection stands unless new sourcing
+  appears.
+- **Basilisk — report-only, not a dialogue port.** Leak is a letter-effect
+  machine, zero say-lines. Future effect-machine port only after researching
+  GIMUD EffectMe ids → `CONST_ME_*` + ADDRESS single-letter semantics +
+  effect-observing proof. Spec: `npc-leak-program/specs/leak/basilisk.md`.
+- **Gundralph Undead Legion — HELD.** No such player spell in this engine;
+  never invented.
+- **Vetted-out as too thin (21, s2ward) — not queued:** Secretive_Rascoohan
+  (empty placeholder), Dwarf_Captain, Dwarf_Deep_Guard, Dwarf_Explorer,
+  Dwarf_Guard_Day_Shift, Dwarf_Guard_Night_Shift, Dwarven_Guard,
+  Gnome_Crystalomancer, Gnome_Explorer, Gnome_Gemsplicer, Gnome_Guard,
+  Gnome_Guard_Captain, Gnome_Guard_Night_Shift, Gnome_Outer_Guard (all
+  greet-only), Ratha (voice block only), Bounac_Guard, Kesar's_Valet,
+  Relaxed_Bartender, Stressed_Storeman, Dog_Lady, Gaberiel.
+- **Duplicates / misfiled (3, s2ward) — not second NPCs:** Evrard_the_Miller
+  (duplicate of Evrard, ported once), John_the_Carpenter (really Wes
+  dialogue — see §2B), Ghost_Captain (byte-identical to Smaralda).
+- **Skipped, non-NPC (7, s2ward) — entity type checked first:**
+  Opticorder_Forge, Mysterious_Device (objects), Player_Level_999 (Female),
+  Player_Level_999 (Male), Player_Level_1000, Player_Level_1001,
+  Player_Level_1003 (test/roleplay entries).
+- **Soya — genuinely absent from the world, no position anywhere.**
+  Source: `client-test/linux-client/readiness/npc-sweep/NPC-SWEEP.md`. Type
+  exists; no reference gives an on-map position. Do NOT place without one.
+- **Silfind — EXCLUDED from the parser conversion queue (verified).**
+  Its 42 fandom pairs belong to Siflind (transposed letters; fandom title
+  redirects), whose s2ward transcript is real coverage. Serving holds BOTH
+  spellings (`Siflind.xml` + `Silfind.xml`) — duplicate stem for a serving
+  audit, not a new port.
+
+---
+
+## 4. Quests DONE
+
+### 4A. DONE + LIVE
+
+**Stamp-matrix fully wired — 35 scripts (inventory rerun vs live map).**
+Source: `client-test/linux-client/readiness/QUEST-INVENTORY-2026-10-25/REPORT.md`
++ `stamp-matrix-rerun.json` (full 35-name list lives in the JSON; the report
+text names these): Annihilator (uids 2208+5000, one lever), Banshee flame
+(aid 9900, flame 946 at (32245,31861,14)), Behemoth gate (uid 25281),
+Desert lever (uid 8890), Draconia pair (uids 1654/1657), Inquisition rewards
+(uids 41710–41718, chest row), Yalahar mechanism (all 14 uids), Morik summon
+(uid 1015), Mr West 3081 (uid, door at (32786,31286,8)), POI oil lever
+(uid 10203), POI rewards 9/9 (uids 10544–10552), Rookgaard trainers 1–4
+(aids 3102–3105), behemoth retarget (uids 1296–1299, reward row).
+Plus new files the old matrix never listed, all fully on live: djinn_tear
+(aid 5390), family_brooch (9011), oasis_tomb_lever_door (12107),
+postman_package (3120), postman_present (3116), postman_waldo (3118).
+
+**POI batches 1–3 + Dreamer's batches 2–3 — deployed window 2.**
+Source: `client-test/linux-client/readiness/QUEST-INVENTORY-2026-10-25/poi-batch/MAPPING.md`
++ serving files `data/scripts/actions/quests/pits_of_inferno/poi_native_switches.lua`,
+`dreamers_challenge.lua`, `dreamers_movements.lua`.
+Batch 1: 17 POI native switch triggers WITH handler (uids 2050–2065 lever
+puzzle + aid 50160 maze stone); lever order enforced statelessly.
+Batch 2: 13 Dreamer's Challenge switch triggers WITH handler + item-use
+handler (768/769/770 → nightmare/brotherhood outfits).
+Batch 3: 28 triggers in 13 MoveEvent blocks (ticTacTeleport sets aid 9032
+on the created teleport — Batch 3's stepin needs it; `:tileItem(1)` required
+on additem handlers; every teleport checks ground at runtime, bounces on
+failure). Verification still owed on the unproven pulls — see §5.
+
+**C4 map-prep — deployed window 2.**
+Source: `map-prep/` (REPORT.md, shrines_portal.lua, bright_sword_chest.lua,
+citizenship_stamps.json, archway_creates.json) + `DEPLOY-WINDOW2-2026-10-25.md`.
+Archway port (shrines_portal.lua, UIDs 9069–9116, all 12 towns; vocation +
+level-30 gates; premium gate added per wiki); 48/48 carriers post-window
+(Ab'Dendriel 9081–9084 created in window 2); return flames activated (aid
+9117 was unbound). Citizenship: 13 cluster tiles stamped via byte-surgery
+(aid = 30020 + town id; Ab'Dendriel + Farmine weakest). Wave C build prep:
+oven script (aid 25009), quest chest 2472 uid 15042 at (32623,32189,9),
+key-in-chest insert (child 2972, aid 3304), bright_sword_chest.lua (Bright
+Sword 3295 + Red Gem 3039 per wiki). HELD parts in §6.
+
+**Speed wave (C1/C2/C3/C5/Riddler/C4) — deployed window 2.**
+Program record (components: C1 dialogue remainder, C2 dialogue/shadowing,
+C3 mechanics incl. Maritima post-kill branch + Dwarven Armor gate script +
+chest, C5 Wrath proofs 7/7 + 13/13 + 13/13 + 13/13 + banish chain 50/50,
+Riddler leak-truth fix, C4 map-prep). Note the live Dwarven cap-check wart:
+script checks capacity >100 but the armor weighs 13000 — see §6.
+
+**Tranche lane T2–T7 — deployed; prover-proven count 16 → 190.**
+Program record; proofs in `client-test/linux-client/readiness/PROVER-REPROOF-2026-10-25.md`
++ `FIX-LANE-2026-10-25.md`. Includes the blessings-unpurchasable fix
+(string "|BLESSCOST|", effect-proven) and namesake-variant shadowing fix.
+Per-quest names for the tranche set live in the tranche reports, not in a
+single list — do not reconstruct them from memory.
+
+**Premium program — 21 files, deployed window 3, proof run4 all-proven.**
+Source: `client-test/linux-client/readiness/PREMIUM-PROGRAM-2026-10-25.md` +
+`tools/prover/premium_proof_run4.py` + `premium_proof-run4.log`.
+13 city ship captains (Bluebear, Fearless, Greyhound, Seagull, Seahorse,
+Sinbeard, Breezelda, Pelagia, Harava, Chelop, Gulliver, Cookie, Max
+Calassa/Yalahar) + 5 magic carpet pilots (Gewen, Pino, Tanyt, Uzon, Ziyad)
++ 2 steamship pilots + Waverider. Rule: ALL boat travel was premium-only in
+8.6. Every free trial: verbatim premium refusal, position + balance unmoved.
+Every premium trial: exact destination + exact fare. Deliberately NOT gated:
+returns, Fibula shuttle, Dalbrect ferry, unsourced routes. Sail/trip/route
+lists still ADVERTISE destinations free players can't buy (blocked at yes).
+
+**Rookgaard bridges — 2 gates, deployed window 3, prover-proven.**
+Source: `client-test/linux-client/readiness/ROOK-BRIDGES-2026-10-26.md` +
+`rook-bridges/`. Files: `data/scripts/movements/others/rookgaard_premium_bridge.lua`
+(non-premium → teleport (32066,32192,7) + message) and
+`rookgaard_level_bridge.lua` (level ≤1 blocked, ≥2 passes; Dallheim line).
+Both bind by POSITION (aids 50240/50241 absent from all six tiles).
+Item teleports NOT built (bridge tiles are plain 452; items.xml 1387/8058
+match nothing) — throw proof 6/6. Gating the approach tiles (32063) too is
+a small future-window refinement, unassigned.
+
+**Fix lane — 8 items, deployed window 3, all proven.**
+Source: `client-test/linux-client/readiness/FIX-LANE-2026-10-25.md`.
+Azerus exit (clear ANY BLOOD fluid item, 2886 + 2889); Lugri trap (workaround
+loop REMOVED — engine ticks alone are exactly −25/3000 ms); Lynda effect 12
+via addEvent 500 ms + player-id re-lookup (sync-send loss rule); Riddler
+(topic ≥1 gate); Banshee seals (converter-added generic {"seal"} keyword
+shadowing "seventh seal" deleted); Banshee flame (items.otb USEABLE flag bit
+0x10 cleared on clientId 946); Demon-fire (key logic `config[uid] and uid or
+aid` — auto-uid trap: fork auto-assigns uids 65536+ to aid-only items).
+Proven working, no fix needed: Dwarven chest, Towers v1/v2/v4, Walls 2246,
+Document positives + tiers, ticTac teleport.
+
+**Constants-resolution pass — orphans aids 471 → 312, uids 716 → 692.**
+Source: `client-test/linux-client/readiness/QUEST-INVENTORY-2026-10-25/constants-resolution.md`.
+Honesty split on 24 uid flips: 11 effective (lever rows), 10 BOUND-INERT
+(startup tables effectively empty), 3 BOUND-WRONG-OBJECT (anihiChest uids
+2000/2001/2002 sit on strange carvings + a stone tile, not chests). ZERO of
+the 36 dormant verdicts flip on this pass.
+
+**Aid-2002 — RESOLVED, nothing to restore (supersedes REPORT.md wording).**
+The inventory report calls `simple_levers.lua` (aid 2002) "THE ONE TRUE
+REGRESSION". Later resolution (2026-10-25): at deletion it bound ONLY uids;
+its own note records the aid-2002 bind never dispatched on this fork
+(rig-proven, zero invocations). Live read of all 12 aid-2002 objects: 10 are
+SWITCHES (2772/2773) that ALSO carry uids — ALL covered; aid is vestigial
+XML-era marking. Remaining 2 are COFFINS — see coffin chamber (§6).
+
+### 4B. DONE + BRANCH (pilots, not live)
+
+**B-stamp pilot — CLOSED 2026-10-26, stamp-only queue is dead.**
+Source: `quest-deep-program/specs/b-stamp-triage-2026-10-26.md` +
+`quest-deep-program/b-stamp-true-2026-10-26.json`.
+Scanner claimed 699 B-stamp gaps; fresh full-position re-scan of the
+md5-verified live map gives a true set of 64; ALL 64 tile-verified against
+rules S1–S6 → **0 stampable** (empty tiles, no-tile, non-containers,
+already-working chests, B-full items, FORBIDDEN 51901–51904 7.4-convention
+aids, zimbadev-space coords). Next B work is B-full (creates + fills), §5.
+
+**Fire Axe — vector proof DONE (placement verification, part 1 of 2).**
+Source: program record (2026-10-26 live-map search + wiki vector). Objects +
+scripts EXIST on live: chest uid 15091 (item 2472) at (33082,31171,8), bones
+uid 15092 (item 3116) at (33085,31166,9), both bound (`fire_axe.lua`,
+`fire_axe_bones.lua`). Vector: bones are exactly +3 east, −5 north, +1 down
+from the chest = the wiki's "pick hole 3 sqm east and 5 sqm north of the
+quest chest, bones below". Internal geometry correct. Absolute lair identity
+still OPEN — see §5. Never call this "room import": the room exists; only
+placement is in question.
+
+**Coffin chamber — research DONE, quest still UNNAMED.**
+Two aid-2002 coffins (7875 at (32779,31979,9), 1989 at (32779,31980,9)) in a
+void-floating stone complex (x32776–32782, y31976–31985, z9); angelion has
+DIFFERENT items at the IDENTICAL tiles with the SAME aid 2002. NO script in
+either lineage acts on the coffins; NO spawns serve the complex. Wiki path
+exhausted (Inquisition Count room shape REJECTED). Remaining path: attr-8
+reader fix + entrance-destination re-scan only. DO NOT BIND ANYTHING, DO NOT
+INVENT A HANDLER.
+
+---
+
+## 5. Quests TODO (program-queue order)
+
+Source: `client-test/linux-client/readiness/QUEST-DEEP-PROGRAM-2026-10-26.md`
+unless noted. Order is player impact first.
+
+1. **B-full starters:** War Golem machines (12 tiles, script + rows
+   verified — needs creates, no machine items on any tile) + chest
+   (32754,31462,15) (needs orts2 uid + contents).
+2. **A 149:** write the script for each (class A = script gap).
+   Full list: `tools/pack-coverage/cache/gaps.json` (A list).
+3. **Named tail:**
+   - Banshee reward chest uid 15043 — EXISTS on live at (32202,31812,8)
+     (2472 chest, full-position live-map scan 2026-10-26). Remaining work
+     is an in-game open test, NOT a map create (U3 resolved 2026-10-27).
+   - Djinn placements uid 8604 + 8501 (scripts already modern RevScript
+     from the 2026-10-21 P3 pass — gap is PURELY map placement; tear step
+     aid 5390 live).
+   - Inquisition grimoire / placement (see §6 for the uid conflict).
+   - Behemoth rewards (beyond the retargeted 1296–1299 row — per-quest pass).
+   - Fire Axe placement verification (part 2): prover route-walk from a
+     verified anchor (Edron Castle south exit → Stonehome bridge → Avar Tar
+     → Wyvern Hill pass west, DOWN at the end → north to a large hill →
+     west to the lair hill → down the ramp → north + down the hole → north
+     + rope up → main area → middle ramp down → single Dragon Lord → down
+     the hole → level 60 Gate of Expertise west → down the hole → 3 Dragon
+     Lords + 3 Dragon Lord Hatchlings → chest in the room's south-west
+     corner → pick hole 3E/5N of chest) + fauna-gap check (NO plain Dragons,
+     NO Dragon Lord Hatchlings within 40 tiles of the chest; 4 Dragon Lord
+     spawns at z11–12 within ~60 tiles). If misplaced, MOVE the pair — never
+     import duplicates. Cross-pack consensus BLOCKED (only one fire-axe
+     script entry across the pack index; 7.4 map unscanned — needs 7z tooling).
+   - Desert (per-quest pass; Desert lever uid 8890 already live).
+   - Thais exhibition aids 50030–50056 + aid 50057 (orts2 exhibition.lua
+     binds exactly that range; 50057 UNPROVEN).
+   - POI movement triggers beyond Batch 1 (see also verification items below).
+   - bazir tiles (aid 50082/50083), pumin teleport (aid 50087),
+     clockTile (aid 9049), fireBugTeleport (uid 2243) — all SKIPPED in Batch 3
+     with no handler (zimbadev-space destinations / empty handlers /
+     undefined references); each needs its own investigation.
+4. **Yalahar reward — the 1 remaining partial:** 3088/3089/3090 present,
+   30091 missing. Source: inventory REPORT.md (stamp-matrix rerun).
+5. **Dormant rest (each needs its own stamp/placement pass):**
+   Vampire shield uid 15041 (genuinely absent — NEITHER aid nor uid exists
+   on live); Annihilator lever aid 1940 (absent; the annihilator.lua uids
+   ARE live); Barbarian Arena doors/rewards (uids 42357–42386, unbuilt tail);
+   demon_legs trio, formorgar_hoist, hydra_egg, demon_oak pair, thieves
+   fish_napping, wrath mission04, mintwallin pair, naginata_quest,
+   white_pearl, walkback movements. (Yalahar war_golem is counted under
+   B-full starters above, not twice.)
+6. **B-full + C by player impact, angelion-first, era-filtered.**
+   Full lists: `tools/pack-coverage/cache/gaps.json` (B-full 2119, C 628).
+   Scanner fixes owed before the B list is reusable: full-position baseline
+   (drop the 5-per-aid cap) + S1–S6 item-presence/aid-slot/handler filter.
+7. **Verification owed (in-game, not new code):**
+   - POI unproven pulls: 3301 + 3302 separately, 2025–2028 separately, 50105,
+     50106's 4 toggle tiles, 3300's stone position (step on 3303 was
+     no-teleport PROVEN). Source: poi-batch/MAPPING.md.
+   - Dreamer's movements destination landings beyond prover/fix-lane coverage.
+   - Citizenship + archway in-game checks: 48 hallway steps, 4 shrine
+     landings, 4 return flames, 13 citizenship walk-throughs (watch
+     Ab'Dendriel + Farmine). Source: map-prep/REPORT.md (C4).
+   - 2-client party test on live (party CREDIT is prover-proven; the live
+     two-client test is separate). 4-client lever proofs are an OWED gap
+     class (prover does two-client today).
+
+---
+
+## 6. Quests HELD / OPEN DECISIONS (never silently resolved)
+
+- **Zalamon kill file — HELD.** Say texts VOID (do not deploy as written).
+- **Curos — HELD (Wave C territory).**
+- **Secret BOH / Blessed Shield / Warlock Hell — NEVER.** Standing calls:
+  secret_boh (25020/25021/25024), warlock_hell (25001), blessed_shield
+  (15064) are correctly dormant exclusions, not TODO.
+- **Demon (Goblin) rename — DECIDED, not done.** orts2 registers
+  "Demon (Goblin)"; serving `demon_goblin.lua` is that file under the wrong
+  name. Queued for a future deploy window; do NOT run a solo window for it.
+- **Waverider island return fix — QUEUED for a future window.**
+  A free player on the treasure island cannot return (island NPC answers
+  `passage` with Meriana's 200g text, ignores `liberty bay`, `yes` fires
+  the premium refusal). Root cause: "Captain Waverider (Island)" appears
+  0 times in the serving world-spawn.xml — the ungated 50g return type
+  (`travel/captain_waverider_island.lua`) is NEVER spawned. Fix shape:
+  spawn entry name → "Captain Waverider (Island)", with EXPLICIT spawn-file
+  handling; write the spawn line at window time from the island NPC's
+  verified game position (the coordinator's cited island center
+  (32132,32914,7) did NOT reproduce in the parent's grep of the serving
+  file — do not reuse it).
+- **Dwarven Armor cap-check wart — UNFIXED, in window review.** Script
+  checks capacity >100 but the armor weighs 13000; a player with 101–12999
+  free capacity passes the check then gets "no room".
+- **Banshee reward chest position — OPEN, mapper decision.** See §5 + U3.
+- **Oven lever position (aid 25009) — mapper's choice at window time.**
+  Search COMPLETE: NONE on all four full pack maps (angelion-86, TFS 1.2
+  7.4, extracted-7.4, Avesta). Expected, not a search failure: 25009–25011
+  are 7.72 actions.xml bindings and no pack contains a 7.72-era map. The
+  window may place the lever (1945 + aid 25009) at a chosen tile adjacent
+  to the oven row without contradicting any source. Source: inventory
+  REPORT.md (oven lever section).
+- **Wave C final-chamber walls + 3304 locked-door geometry — HELD.**
+  Mapper's choice owed; demon skeletons NOT authored.
+- **POI 519xx system — deliberately unstamped, NOT TODO until geometry exists.**
+  voc 51901–51904, wall 51905–51920, floor 51921–51941, mirror 51943,
+  completo 51954: geometry mismatch per C4/READINESS; the map's native
+  series is a separate, partially scriptless set.
+- **Isle of Destiny stopover — scope call (Jared's), NOT started.**
+  Real Tibia 8.2 flow (era-correct): Oracle → one-way IoD → vocation
+  teachers + Destiny Seer + hometown choice → boat out (Captain Kurt).
+  Our lineage skips it (Oracle teleports directly to town temple + kit,
+  while Seymour dialogue still promises IoD — a genuine inconsistency).
+  Present: OTBM town 20 = Island of Destiny, temple (32091,32027,7); island
+  map; 5 IoD trainer spawns live (see §1A). Missing: Oracle flow change +
+  IoD side + Seer/Gatekeeper spawns at verified positions (both files
+  exist, neither spawned — see §1C ruling note: ports stay spawnless
+  unless a future scope call places them).
+- **Inquisition grimoire — uid conflict OPEN.** Script binds uid 41719;
+  the (32649,31932,1) chest is z1, far from the Inquisition complex, while
+  the orphan uid 1017 chest at (32316,32260,8) has no script. The script's
+  uid and the plausible chest are two different objects. Source: inventory
+  REPORT.md (flips section).
+- **POI vocation-gate question — OPEN.** Re-register voc_levers on
+  identified real gate uids? Undecided.
+- **Aid-2000 winner file — load order unknown.** A bad-tile prover probe
+  could settle it; not pursued.
+- **Modern greet-gate mechanism — analysis incomplete.** revnpcsys
+  events.lua: onStorageValue on greet node vs greet callback refusal.
+- **2-client busy behaviour — OWED gap class** (known, unproven).
+- **Branch spawn drift — close in a future window.** Live's
+  world-spawn.xml carries VPS-only lines the branch lacks (9 Zalamon/Husky
+  lines from the window-2 merge); window 3 deliberately preserved live's
+  file. Reconcile branch vs live in a window with EXPLICIT spawn-file
+  handling — never overwrite live's file blindly.
+
+---
+
+## 7. Scanner backlog summary
+
+Source: `tools/pack-coverage/cache/gaps.json` +
+`client-test/linux-client/readiness/PACK-COVERAGE-2026-10-26.md` +
+`quest-deep-program/specs/b-stamp-triage-2026-10-26.md`.
+Method: pack script bindings parsed from code → one OTBM walk per pack map
+→ joins against our map + our serving bindings (own parse of 1,383 files).
+Packs: angelion-86 (9,422,086 tiles), orts2 (12,206,337), zimbadev-crystal
+(1,182,951 — mechanisms only), otg-global860 (340,592), extracted-7.4
+(7,737,389). Legacy maps UNSCANNED (world.7z — no 7z tooling on the VM).
+
+| Class | Count | Meaning / status |
+|---|---|---|
+| A (script gap) | 149 | TODO (§5 item 2 — write the script) |
+| B (map+script gap) | 2,818 | Split below |
+| B-stamp | 699 in gaps.json — **STALE, DO NOT USE** | Truncation artifact (scan stored only 5 positions per aid). True set: **64** (`quest-deep-program/b-stamp-true-2026-10-26.json`); **0 stampable** — stamp-only queue CLOSED (§4B). Angelion survivors 0; orts2 27, extracted-7.4 30, zimbadev 7. |
+| B-full | 2,119 | TODO (§5 items 1 + 6 — creates + fills) |
+| C (item gap) | 628 | TODO (§5 item 6, angelion-first, era-filtered) |
+| D (dead serving script) | 98 | Report only, not queued |
+
+**Scanner fixes owed before the B list is reusable:** full-position baseline
+(drop the 5-per-aid cap) + S1–S6 item-presence/aid-slot/handler filter.
+**Tooling gap:** install 7z tooling so legacy world.7z maps scan (also
+unblocks Fire Axe cross-pack consensus).
+**Parser traps (standing):** ITEM-node record-after-parse (aid-carrying
+items live in OTBM ITEM child nodes; TILE-prop items carry zero aids);
+coverage holes: XML bindings (angelion), `moveevent` vs `movevent`,
+config-table loops (`:aid(var)` + `[N] = {...}`).
+
+---
+
+## 8. How to update this list
+
+1. **After each batch:** move its items from TODO to DONE with the commit
+   hash + proof log (e.g. "proof 35/35, `proofs/leak_helor_run1.log`").
+   Move nothing without both: a commit and a proof.
+2. **Live vs branch is a deployment fact, not a guess.** An item is LIVE
+   only after a deploy window receipt names it. Banked branch work stays in
+   §1B/§1C until a window moves it.
+3. **Never delete history.** When a count or verdict is corrected, keep the
+   old value struck through with the reason — e.g. the 699 → 64 B-stamp
+   correction (§7), the aid-2002 "regression" withdrawal (§4A), the
+   "fandom ~29 vs .br one generic hints" supersession (§2B).
+4. **Newly found duplicates go to §3 with the reason** (duplicate, misfiled,
+   thin, non-NPC, rejected) — never silently dropped, never re-queued.
+5. **A TODO item that turns out to be unbuildable moves to §6 (HELD/OPEN)
+   with the blocker stated** — never deleted, never quietly left in TODO.
+6. **Re-sync triggers:** after every coordinator handoff (Phase 3 now),
+   after every deploy window, and after every scanner re-run (which
+   re-baselines §7 — and must preserve the §7 stale-count warning until
+   gaps.json itself is regenerated).
+7. **Repo sync (Jared's rule, 2026-10-27):** this file lives in the GitHub
+   repo DynamicImages/Tibia on branch `fix/windows-x86-mariadb` at
+   `MASTER-LIST.md` (repo root). The working copy is that file — edit it
+   via the repo path (the project-dir path is a symlink to it). After
+   every re-sync above, commit ONLY this file (explicit pathspec — the
+   tree is shared with other lanes) and push the branch, so the repo copy
+   is always the current one. Never keep a second copy: one file, in the
+   repo, synced.
+
+---
+
+## UNCERTAIN (conflicts / gaps not resolvable from the records — stated, not silently resolved)
+
+- **U1. Waves vs batches overlap.** Three program totals overlap and no
+  single record reconciles them: v1 batches 1–51 (§1A), AST deep batches
+  1–3 (§1A), and Waves 0–5 = 66 NPCs (§1D). The same names appear in
+  multiple lists (e.g. Blind Orc, Haroun, Dario, Lee'Delle, Jessica in
+  both v1 batches and deepbatch outputs). Do NOT sum the lists and do NOT
+  re-queue a name found in any DONE list without checking which program
+  actually applied it.
+- **U2. Wave 5 + deep-batch applied subsets.** The program record says
+  deep batches 1+2 deployed and Wave 5 committed with a proof pass still
+  owed, but no single record maps each deepbatch output candidate to its
+  deploy commit. The out-dir name lists are conversion outputs; the
+  per-NPC deploy receipt for deepbatch1/2 and Wave 5 is not recoverable
+  from the records read. A commit-diff audit (`git show <wave>`) would
+  settle it — owed, not assumed.
+- **U3. RESOLVED 2026-10-27 — Banshee reward chest uid 15043 EXISTS on
+  live.** The full-position live-map scan (`quest-deep-program/
+  live-map-scan-full-2026-10-26.json`) records uid 15043 count 1, itemid
+  2472, position (32202,31812,8) — exactly the REPORT.md candidate. The
+  later "no map chest / position owed" records were wrong (presence
+  missed, same class as the Fire Axe correction). Do NOT create a chest.
+  Remaining work: in-game open test of the reward modal.
+- **U4. Rookgaard 18 live status.** The sweep restoration (commit `7608a9b`)
+  is recorded and the IoD 5 were confirmed in the live spawn file
+  2026-10-27, but the Rookgaard 18 were not separately confirmed live in
+  the records read. Treat Rookgaard 18 as restored-but-unverified-live
+  until a live spawn-file grep confirms them (same check that confirmed
+  the IoD 5).
+- **U5. Speed-wave / tranche per-quest names.** No single record lists the
+  speed-wave (C1/C2/C3/C5/Riddler/C4) or tranche (T2–T7) items by quest
+  name. They are recorded here as batches, not itemized, so their contents
+  cannot be cross-checked against §5 TODO without re-reading the wave /
+  tranche reports. Do not reconstruct either list from memory.
+- **U6. The 35 fully-wired names.** REPORT.md text names ~19 of the 35;
+  the full list lives only in `stamp-matrix-rerun.json`, which was cited
+  but not itemized here. Before working any §5 TODO item, check that JSON
+  first — a TODO candidate may already be in the 35.

@@ -10,10 +10,10 @@ Branch = `fix/windows-x86-mariadb` (tip moves with every batch — see git log).
 NPCs in the map** — ports are banked as reusable files for future servers;
 outfits + spawns are target-server decisions at use time.
 
-**⚠ PHASE 3 IS RUNNING RIGHT NOW.** Its whole scope below is marked IN
-PROGRESS. Nothing in Phase 3 is claimed done here. **Re-sync this file after
-the Phase 3 handoff lands** (move its completed items to DONE with commit +
-proof, and its remaining items to TODO).
+**Phase 3 COMPLETED 2026-10-27.** Items moved to DONE (§1B: commits
+`bf6917ec`, `47e10483`; §1C: commits `b84d8eaf`, `cdbb1f53`); remaining
+decisions in §2B. Next batch queued: Isle of Destiny anchor (see
+`npc-leak-program/PHASE-3-QUEUE.md`).
 
 **How to read the counts:** batch-output name lists are the tool's working
 outputs, NOT a count of unique NPCs — names repeat across batches (see
@@ -149,6 +149,56 @@ Source: `npc-leak-program/STATUS.md` (Phase 2, Batch 1).
   NO second NPC created, NO rename — leak singular is a source-name variant
   of serving plural `the_queen_of_the_banshees.lua`)
 
+**Leak Phase 3, B — parser queue corrected to serving (crystal) files,
+commit `bf6917ec` (682 insertions, 4 deletions).**
+CORRECTION (recorded, not hidden): Worker B first edited legacy mirrors
+(`scripts/*.lua` + `Roughington.xml`), which do NOT serve under
+`npcSystem="crystal"` — the coordinator batch proved it (crystal greet
+served, mirror dialogue silent). Transfers below are into the true
+serving files; mirror edits kept as legacy-dialect audit trail.
+- Roughington — proof 17/17 (+60 into `services/roughington.lua`;
+  `fight` NOT wired, arena mechanics OPEN).
+- Santiago — proof 62/62 (+121 into `quests/santiago.lua`; gate
+  re-derived to crystal key 41671==13, NOT mirror 600276; hints-first,
+  29 further OPEN; tutorial-skip action OPEN).
+- Zirella — proof 47/47 (+94 into `quests/zirella.lua`; gate re-derived
+  to crystal key 41673==8, NOT mirror 600278; self-pair exclusion kept:
+  Santiago text keyed under Zirella NOT wired, wiki copy error).
+- The Bone Master — proof 18/20 (+66/-1 into
+  `quests/the_bone_master.lua` incl. `group` alias; 2 FAILs are
+  serving-greet/farewell text deltas, kept deliberately; transcript Hi
+  conflict: serving greet kept).
+- Paulie — proof 9/12 (+21 into `quests/paulie.lua`, full
+  trade-refusal alias set; 3 FAILs are serving-text deltas, aliases
+  proven).
+- COVERED, no crystal change: Chatterbone (job line already present
+  modulo case; proof 5/9 deltas only), Carlos (proof 4/5; re-greet
+  artifact, stage-8 line proven by probe; gate key 41676, not mirror
+  600274), Sane Mage 9/9, Strange Pipe 9/9 (incl. variants 1/2/3).
+- Nurik — NO CHANGE (substance present; .br Hi conflicts with the
+  quest-gated greet — greetCallback decision OPEN).
+
+**Leak Phase 3, C — coverage audits, commit `47e10483` (206 insertions,
+0 deletions).** Proofs 258/258 (specs: `npc-leak-program/specs/audit/`;
+proofs: `npc-leak-program/proofs/audit_*`).
+- Brutus — 11/11. IDENTITY RESOLVED: serving skeleton is the Ankrahmun
+  arena Brutus (outfit 143/97/77/78/116 addons 3); Cormaya baker proven
+  missing — lore-only vs full cake-quest port decision owed. Arena
+  fight-setup lines NOT wired (mechanics OPEN).
+- Junkar — 21/15/12 (lore in all 3 variants; travel untouched;
+  passage/price attribution + `techmomancers` typo flagged).
+- Onfroi — day 28/28, night 14/14 (lore both variants; shop greet,
+  yselda callback, healer/help flagged; siege/drume list possibly
+  truncated).
+- A Dead Bureaucrat 1–4 — 15/15 each (shared lore; greet flagged).
+- A Ghostly Woman — 16/16 (lore; boots disagreement PRESERVED,
+  serving kept).
+- A Weakened Forest Fury — 11/11 (+1 farewell line only).
+- Bolfona 37/37 + Drog 33/33 (separately; shop/callback words
+  protected; Bolfona bye flagged).
+- Corym Worker 01–03 — NO CHANGE (audit complete; unattributed lines —
+  per-instance sourcing vs shared dialogue decision owed).
+
 ### 1C. DONE + BANKED, NO SPAWN (per Jared's ruling — never place in map)
 
 **Jelly (Candia) + Candra (Marapur/Silvertides) — commit `99c71f81`.**
@@ -170,6 +220,41 @@ no spawns.
   literal transcript token `Player` — do NOT substitute `|PLAYERNAME|`
   until modern-handler substitution is proven)
 
+**Leak Phase 3, A1 — vetted s2ward 20, commit `b84d8eaf` (2120
+insertions).** Modern style, no `outfit()`, no spawns. Proofs 658/658
+total (specs: `npc-leak-program/specs/s2ward/`; proofs:
+`npc-leak-program/proofs/s2ward_*`).
+- Gilmak_Copperbeard 29/29, Lost_Traveler 29/29, Benny_The_Baker 41/41,
+  Balduin_The_Baker 41/41, Brian_The_Baker 41/41, Billy_The_Baker 41/41
+  (NOT Rookgaard Billy), Biff_The_Baker 41/41, Jehan_the_Baker 36/36
+  (day greet wired; night greet OPEN — no day/night rule sourced),
+  Chip 25/25, Casper 29/29, Domizian 31/31, Emilio 61/61, Gnomcruiter
+  28/28, Gunther 32/32, The_Thaian 25/25, Ysbasra 33/33,
+  Demonic_Messenger 20/20 (placeholder `(any word)` never wired),
+  Alberto 24/24 (NOT Edron healer Albert), Brodraem_Orcbeard 23/23,
+  Gnomenezer 28/28. State-variant dialogue + mechanics flagged OPEN in
+  specs.
+
+**Leak Phase 3, A2 — vetted s2ward 20, commit `cdbb1f53` (1556
+insertions).** Modern style, no `outfit()`, no spawns. All lore/content
+checks pass; every shortfall is a proof-script artifact (specs:
+`npc-leak-program/specs/s2ward/`; proofs:
+`npc-leak-program/proofs/s2ward_*`).
+- Malech 25/25 full. 17 items one short on the re-greet template bug
+  (script compares `got == [GREET]` where GREET is already a list —
+  `got` holds the correct greet text): Gnomevisor 29/30, Gnominimus
+  23/24, Gnomystery 32/33, A_Captive_Forest_Fury 19/20, Dal_the_Huntress
+  38/39, Fitzmaurice 28/29, Fral_the_Butcher 32/33, Kesar_the_Younger
+  21/22, Dino 24/25, Emilie 29/30, Lorenzo 23/24, Red_Robert 23/24 (NOT
+  serving Robert), Smaralda 29/30, Theodora 23/24, Xaver 27/28,
+  Demon_Mother 32/33, Ahau's_Dead_Chamberlain 24/25.
+- Minzy 33/35 (re-greet bug + white-alias talkState artifact; grey
+  passes on the same node).
+- Para_Norbert 19/21 DIALOGUE-ONLY (NOT Norbert the shopkeeper; no
+  sourced acceptance mechanic — quest acceptance/portal/potion OPEN;
+  2 FAILs are the 2-line greet table: engine picks ONE line at random
+  per greet, script waits for both at once).
+
 ### 1D. DONE, DEPLOY STATUS NOT CONFIRMED IN RECORDS READ
 
 - **Deep full-behaviour ports, Waves 0–5 = 66 NPCs total** (program record;
@@ -181,48 +266,22 @@ no spawns.
 
 ## 2. NPCs TODO (program-queue order)
 
-### 2A. IN PROGRESS — Phase 3 (do not claim done; re-sync after its handoff)
+### 2A. Phase 3 — COMPLETED 2026-10-27 (moved to DONE)
 
-Source: `npc-leak-program/s2ward-vetted-queue.json` (vetted-in 40) +
-`npc-leak-program/transcript-parser/batch-runs/conversion-queue.json` (10) +
-`npc-leak-program/STATUS.md` (Phase 2 next picks + coverage audits).
-
-**Vetted-in 40 (s2ward, hand-verified clean gaps; per-file notes in the queue JSON):**
-Gilmak_Copperbeard (Port Hope, first pick), Lost_Traveler (Thais, first pick),
-Benny_The_Baker (Carlin), Balduin_The_Baker (Darashia), Brian_The_Baker (Edron),
-Biff_The_Baker (Thais), Billy_The_Baker (Liberty Bay — NOT Rookgaard Billy),
-Chip (Carlin), Casper (Darashia), Domizian (Darashia), Emilio (Edron),
-Gnomcruiter (Edron), Gunther (Edron), The_Thaian (Edron), Ysbasra (Edron),
-Demonic_Messenger (Farmine), Alberto (Kazordoon — NOT Edron healer Albert),
-Brodraem_Orcbeard (Kazordoon), Gnomenezer (Kazordoon), Gnomevisor (Kazordoon),
-Gnominimus (Kazordoon), Gnomystery (Kazordoon), Malech (Kazordoon),
-A_Captive_Forest_Fury (Liberty Bay — NOT A Weakened Forest Fury),
-Dal_the_Huntress (Bounac), Fitzmaurice (Bounac), Fral_the_Butcher (Bounac),
-Jehan_the_Baker (Bounac — day/night greet split needs a sourced rule),
-Kesar_the_Younger (Bounac), Ahau's_Dead_Chamberlain (Port Hope),
-Dino (Thais), Emilie (Thais), Lorenzo (Thais), Red_Robert (Thais — NOT serving
-Robert), Smaralda (Thais), Theodora (Thais), Xaver (Thais), Demon_Mother (Venore),
-Minzy (Venore), Para_Norbert (Venore — needs a quest-acceptance decision FIRST;
-NOT Norbert the shopkeeper).
-
-**Conversion queue 10 (batch-parser transcripts; hand-verify each serving file first):**
-Brutus (fandom 11), Carlos (1/1, greeting-only), Nurik (.br 1, greeting fragment),
-Paulie (.br 37; s2ward file is an empty placeholder), Roughington (fandom 11),
-Sane Mage (fandom 9), Santiago (81/82), Strange Pipe (fandom 10; variant stems
-1/2/3 flagged for canonical mapping), The Bone Master (fandom 14), Zirella (67/68).
-
-**Chatterbone — 1 line:** only `job` genuinely missing (Phase 2 hand-verification).
-Source: `npc-leak-program/STATUS.md` (Phase 2, Batch 1).
-
-**Coverage audits (NOT new files — audit serving coverage, convert only genuine gaps):**
-Brutus (`services/brutus.lua` — identity question: is the skeleton the Cormaya
-baker?), Junkar (`junkar_thais/mines/robsons.lua`), Onfroi
-(`onfroi_day/night.lua`), A Dead Bureaucrat 1–4, A Ghostly Woman (serving `boots`
-text DIFFERS from transcript — flagged disagreement, never silently overwrite),
-Corym Worker 01–03, A Weakened Forest Fury (transcript adds distress/seeds/
-water/intruders/birds/cages/phials + yes-branches), Bolfona + Drog individually
-(the combined transcript is two NPCs, not one file).
-Source: `npc-leak-program/s2ward-vetted-queue.json` (vetted_out_serving_exists).
+Phase 3 completed 2026-10-27. All items moved: new spawnless ports to
+§1C (commits `b84d8eaf`, `cdbb1f53`); additions to serving files +
+audits to §1B (commits `bf6917ec`, `47e10483`). Prior content of this
+section (vetted-40 list, conversion-10 list, Chatterbone line, audit
+list) is preserved in git history. Key corrections from Phase 3 (see
+§1B/§1C + `npc-leak-program/PHASE-3-QUEUE.md`): B's first edits went to
+legacy mirrors, corrected to crystal serving files; crystal gate keys
+Santiago 41671==13, Zirella 41673==8, Carlos 41676 (NOT mirror keys
+600276/600278/600274); Brutus identity resolved (arena, not baker);
+Chatterbone job line already in crystal (covered); Nurik no change
+(greetCallback decision owed); Corym no change (attribution owed);
+Isle of Destiny anchor queued as next batch (trainers spawned live at
+x32089–32111, y31989–32004, z7; Seer/Gatekeeper spawnless; 15 s2ward
+transcripts).
 
 ### 2B. Pilot OPEN follow-ups (researchable; never invent the answer)
 
@@ -250,6 +309,24 @@ Source: `npc-leak-program/STATUS.md` (Phase 1 + Phase 2 OPENs).
   normalization across wikis; representation for repeated `hints` (30 distinct
   responses, one keyword, both wikis — the old "fandom ~29 vs .br one generic"
   claim is SUPERSEDED, see STATUS.md Phase 2 Batch 3 correction).
+- Phase 3 OPENs (2026-10-27; detail in `npc-leak-program/PHASE-3-QUEUE.md`):
+  A2 re-greet template fix + re-run, or accept artifact totals; Minzy
+  alias-loop parent re-say, or accept 33/35; Para Norbert greet
+  random-single vs sequential 2-line queue; first-hi transient (accept
+  rerun evidence, or harden proof scripts); Nurik .br Hi vs quest-gated
+  greet (greetCallback decision); Corym attribution (per-instance
+  sourcing vs shared dialogue); Brutus The Baker port (lore-only vs full
+  cake-quest port); Brutus arena mechanics (mechanics port vs lore-only);
+  Chatterbone full leak gap incl. wand gift QuestValue 333 shared with
+  Etzel (port or leave); Junkar passage/price attribution +
+  `techmomancers` typo authorization; Onfroi greet/yselda/healer-help
+  flags; Bureaucrat greet flag; Ghostly boots disagreement; Bolfona bye
+  flag; Santiago/Zirella hints selection (29 further each) +
+  tutorial-skip action + Zirella self-pair exclusion; Jehan night greet
+  (day/night rule unsourced); Rehon PARKED (quest-lane: hand-in
+  `removeItem(12662,1)` impossible — 12662 in no OTB; spawn unverified;
+  no Royal Rescue mission; feeder chest (32754,31462,15) BLOCKED on
+  contents — no NPC-lane action).
 
 ### 2C. Rookgaard leak-less serving-coverage audit
 

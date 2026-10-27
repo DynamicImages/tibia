@@ -383,8 +383,22 @@ keywordHandler:addAliasKeyword({ "shield" })
 keywordHandler:addAliasKeyword({ "sword" })
 keywordHandler:addAliasKeyword({ "potions" })
 keywordHandler:addKeyword({ "help" }, StdModule.say, { npcHandler = npcHandler, text = 'Every Tibian has a bank account. You can {deposit} your gold in one bank and {withdraw} it from the same or any other Tibian bank. Ask me for your {balance} to learn how much money you\'ve already saved. There are also {advanced} functions.' })
+-- Rookgaard leak-less audit: restore the legacy mirror's help aliases
+-- (wiki .br pair 30 keywords: functions,account,help). Substring matching
+-- means 'function' also answers 'functions'. NOTE: keywords run before
+-- CALLBACK_MESSAGE_DEFAULT, so the exact phrase 'bank account' now
+-- answers this help text (alias node precedes the 'bank' node) — the
+-- legacy mirror behaves the same way; no serving text changed.
+keywordHandler:addAliasKeyword({ "function" })
+keywordHandler:addAliasKeyword({ "account" })
 keywordHandler:addKeyword({ "bank" }, StdModule.say, { npcHandler = npcHandler, text = 'You can {deposit} and {withdraw} money from your {bank account} here. I can also {change} money for you.' })
+-- Rookgaard leak-less audit: restore the legacy mirror's bank alias
+-- (wiki .br pair 29 keywords: money,bank).
+keywordHandler:addAliasKeyword({ "money" })
 keywordHandler:addKeyword({ "zerbrus" }, StdModule.say, { npcHandler = npcHandler, text = 'Thank god that guy guards our bridge. Without him, I believe all sorts of critters would storm the bank!' })
+-- Rookgaard leak-less audit: restore the legacy mirror's zerbrus alias
+-- (wiki .br pair 16 keywords: dallheim,zerbrus).
+keywordHandler:addAliasKeyword({ "dallheim" })
 keywordHandler:addKeyword({ "al dee" }, StdModule.say, { npcHandler = npcHandler, text = 'He sells general equipment such as ropes or torches.' })
 keywordHandler:addKeyword({ "amber" }, StdModule.say, { npcHandler = npcHandler, text = '<blushes> It\'s making me nervous to have her around my working place all the time. Actually it\'s distracting, but I can\'t say why.' })
 keywordHandler:addKeyword({ "billy" }, StdModule.say, { npcHandler = npcHandler, text = 'A fine cook and farmer.' })

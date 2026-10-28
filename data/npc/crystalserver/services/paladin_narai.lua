@@ -65,12 +65,26 @@ end
 -- wired as flat root keywords in the file's existing StdModule.say idiom.
 -- Multi-part responses keep the transcript's trailing " ..." on non-final
 -- parts and are delivered by the engine's delayed multi-say.
--- Deliberately NOT wired (OPEN, see npc-leak-program/specs/s2ward/):
--- the information-lecture state machine (short/detailed stepping, yes/no
--- prompts, quizzes) and the vocation-grant confirmations (they change
--- vocation, teach spells and grant cellar access -- mechanics owned by the
--- Oracle-flow batch, not this anchor batch); already-vocation and
--- festival-gate greet variants (state-gated); (vanish) stage lines.
+-- Isle-of-Destiny trainer chain (Oracle-flag follow-up, 2026-10-28): the
+-- lecture (information -> details/short, yes/no stepping), quiz and
+-- grant-offer state machines below are wired as child keywords of the same
+-- KeywordHandler tree (the_destiny_seer.lua question-tree pattern).
+-- Children are checked before root keywords, so quiz answers that are also
+-- flat topics (bow, holy, distance, arrows, runes) answer in quiz context
+-- while the quiz node is current; flat topics still answer at root.
+-- Bye/walkaway reset is engine behaviour (npchandler unGreet/onWalkAway
+-- call resetNpc -> keywordHandler:reset), so quitting mid-chain restarts
+-- at the lecture entry, never mid-chain.
+-- Still HELD, NOT invented (see the HELD comments at the nodes): the grant
+-- itself -- the transcript records no "yes" turn after the quiz question
+-- ("What do you think?") or after the short-lecture grant offer, and names
+-- no paladin spell words, so no setVocation/spell/cellar-grant node exists;
+-- a "yes" at either grant-offer node is silence by design. The festival-gate
+-- greet is NOT wired (festival is 9.8, out of era scope, spec §6.3).
+-- Cellar door (map-verified, branch World.otbm): z8 quest door
+-- (32112,31988,8), action id 4533 -- its storage is NOT set by this file
+-- because the grant is HELD. Cellar gear contents are unsourced (no chests
+-- near this door in the branch map); see the program report.
 keywordHandler:addKeyword({ "crossbow" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "A crossbow is used like a bow, but it has a slightly shorter range." })
 keywordHandler:addKeyword({ "promotion" }, StdModule.say, {
 	npcHandler = npcHandler,
@@ -199,6 +213,109 @@ keywordHandler:addKeyword({ "monster" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "wand" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Wands are toys for sorcerers." })
 keywordHandler:addKeyword({ "rod" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Rods are little thingies used by druids." })
+
+-- Isle-of-Destiny trainer chain (transcript Paladin_Narai.txt). Greet
+-- callback: trainers talk to everyone, so it always returns true; it
+-- selects the already-paladin greet when the player IS a paladin and
+-- re-selects the default greet on every other greet (MESSAGE_GREET is
+-- handler state, not per-player, so the variant must be re-set each time).
+-- NOTE (report): the transcript slot is literally "[ vocation ]"; it is
+-- filled with the player's vocation name here and gated on paladin. The
+-- text also reads plausibly as an any-vocation greet -- the coordinator
+-- may want any-vocation gating; that is a decision, not made here.
+local function greetCallback(npc, creature)
+	local player = Player(creature)
+	if player:getVocation():getId() == VOCATION.ID.PALADIN then
+		npcHandler:setMessage(MESSAGE_GREET, "Hello |PLAYERNAME|! As I can see, you're a " .. player:getVocation():getName():lower() .. " now... aww... well, I'm sure you made the right decision for you.")
+	else
+		npcHandler:setMessage(MESSAGE_GREET, "Hello |PLAYERNAME|! Wanna have some fun and listen to paladin stories?")
+	end
+	return true
+end
+npcHandler:setCallback(CALLBACK_GREET, greetCallback)
+
+-- Greet "no" turn: "No?? How can you not want to be a paladin?? ..." The
+-- farewell child uses reset=true (clears the chain to root; focus stays
+-- open so the player can re-enter via "information"). No "yes" child is
+-- recorded after the hi-no turn -- the player re-enters via "information".
+local hiNoNode = keywordHandler:addKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "No?? How can you not want to be a paladin?? Wait, let me convince you and give you some information, okay?" })
+hiNoNode:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, reset = true, text = "Aww, come on, don't tease me. Just make up your mind and then come back. I'll happily tell you whatever you want to know. I mean it. Bye bye!" })
+
+-- Lecture entry ("information" turn). Children: "details" (detailed
+-- lecture) and "short" (short summary).
+local informationNode = keywordHandler:addKeyword({ "information" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You'd like some information? I got lots and lots and lots! Sit down and listen to some details! Or... do you want the tiny short version?" })
+
+-- Detailed lecture, steps D1-D6. Each step's "yes" child is the next step;
+-- each step's "no" child is a simplified repeat that loops on "no"
+-- (self-loop via addChildKeywordNode) and advances on "yes" (shared next
+-- step node). The transcript shows at most two consecutive "no"s, but the
+-- real NPC presumably loops; the loop mechanism needs prover verification
+-- (static luac cannot prove runtime loop behaviour).
+local d1Node = informationNode:addChildKeyword({ "details" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Okaaaay, here we go! Being a paladin means to be always on the run. Not like running cowardly, of course, but we paladins like to keep our distance. Because - distance fighting is what we're best at! Got that, yes?" })
+local d1NoNode = d1Node:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Meh, it's not that hard. Just don't run right into enemies, but shoot at them without getting hit yourself. Got that?" })
+local d2Node = d1Node:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "We can handle all sorts of bows and throwing weapons instinctively well. Paladins can even use some magic, including the class-exclusive holy spells! Undead creatures will fear you, nyahahaha! Got that?" })
+d1NoNode:addChildKeywordNode(d2Node)
+d1NoNode:addChildKeywordNode(d1NoNode)
+local d2NoNode = d2Node:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Okay, short version: Equip bow and arrows! Use magic! Kill! Teehee. Got that?" })
+local d3Step = d2Node:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "We also aren't as wimpy as those mages but have enough health to take a hit or two. Actually we can be quite good blockers with a shield. But as I said, it's all about being on the move! Run run run like the wind! Yay! Got that?" })
+d2NoNode:addChildKeywordNode(d3Step)
+d2NoNode:addChildKeywordNode(d2NoNode)
+local d3NoNode = d3Step:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Duh, I just tried to explain that we can also shield attacks, but that's not our main strength. Keep your distance and you'll be fine. Got that?" })
+local d4Step = d3Step:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Um, what else to tell you... well, one thing you might need patience for is training. You will not hit anything well unless you invest some time in improving your distance skills. Got that?" })
+d3NoNode:addChildKeywordNode(d4Step)
+d3NoNode:addChildKeywordNode(d3NoNode)
+local d4NoNode = d4Step:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "In other words - train your distance skill by using distance weapons, simple as that. You'll hit better and do more damage. Got that?" })
+local d5Step = d4Step:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Bleh, training can be boring! And well, you have to buy ammunition and carry all that stuff around with you. But that's really the only thing which I can think of that's not pure fun! You'll like being a paladin! Right?" })
+d4NoNode:addChildKeywordNode(d5Step)
+d4NoNode:addChildKeywordNode(d4NoNode)
+local d5NoNode = d5Step:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Well, apart from carrying ammunition and training, I can't think of any drawbacks. Really! Let's carry on, yes?" })
+local d6Step = d5Step:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Oh, the best part! You can even get a vocation promotion and become a royal paladin once you've reached level 20! Doesn't that simply sound... royal? Teehee! Got that?" })
+d5NoNode:addChildKeywordNode(d6Step)
+d5NoNode:addChildKeywordNode(d5NoNode)
+local d6NoNode = d6Step:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I just explained that you can improve your vocation once you are level 20. Royal paladins have even more power! Got that now?" })
+d6NoNode:addChildKeywordNode(d6Step)
+d6NoNode:addChildKeywordNode(d6NoNode)
+
+-- Quiz Q1 (D6 "yes" child). "bow" (the correct answer) has NO recorded
+-- response -- HELD, no child: the answer falls to the flat "bow" lore
+-- node and the quiz is lost (player restarts via "information").
+local q1Node = d6Step:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Great! So umm, I love quizzes, so let's do a little quiz about paladins! Tell me a weapon used by paladins - is it a sword or a bow?" })
+local q1RetryNode = q1Node:addChildKeyword({ "wand" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Uh, what? Let's do this again: What is a typical paladin weapon, a sword or a bow?" })
+q1RetryNode:addChildKeywordNode(q1RetryNode)
+-- Quiz Q2 (Q1 "sword" child -- wrong answer advances with a correction,
+-- transcript pattern; see the report's wrong-answer conflict note).
+local q2Node = q1Node:addChildKeyword({ "sword" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Uhhh... no. Although we CAN use swords, we're not that good at it, so you should stick to bows and throwing weapons. One more question! Which magic is exclusively for paladins? Is it death, holy or fire?" })
+q1RetryNode:addChildKeywordNode(q2Node)
+-- Quiz Q3 (Q2 "death" child). "holy" (correct) and "fire" have NO recorded
+-- response -- HELD, no children.
+local q3Node = q2Node:addChildKeyword({ "death" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "No, death is quite the contrary of what we do. Our exclusive magic is holy! Okay, next question: What does a paladin need to spend some time on? Is it training the fishing or distance skill?" })
+-- The "magic" retry turn belongs contextually to Q3 (it answers a
+-- training question) and is attached here; the transcript compresses the
+-- Q2-correct and Q3-question turns, which are not separately recorded.
+local q3RetryNode = q3Node:addChildKeyword({ "magic" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You think you need to train that? Well... naah. You're supposed to choose between distance and fishing!" })
+q3RetryNode:addChildKeywordNode(q3RetryNode)
+-- Quiz Q4 (Q3 "fishing" child). "distance" (correct) has NO recorded
+-- response -- HELD, no child.
+local q4Node = q3Node:addChildKeyword({ "fishing" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Well, fishing for compliments, maybe. Duh! Of course it's distance training, that's important! One last question for you, smartypants. As a paladin, what would you rather buy - arrows or blank runes?" })
+q3RetryNode:addChildKeywordNode(q4Node)
+-- Quiz end (Q4 "runes" child -- wrong answer, quiz "just for fun").
+-- "arrows" (correct) has NO recorded response -- HELD, no child.
+local quizEndNode = q4Node:addChildKeyword({ "runes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Noooooo so close! There are some people for whom 50/50 chances aren't quite enough. <giggles> Anyway, that quiz was just for fun, so if you really like to be a paladin, I can turn you into one even if you sorta... failed. What do you think?" })
+quizEndNode:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, reset = true, text = "Aww, really? I promise, being a paladin is really fun! Come back if you change your mind and in the meantime talk to Hykrion, Estrella and Yandur, too. Ask me for information anytime!" })
+-- HELD: quizEnd "yes" -- no grant turn, no spell words in the transcript.
+-- No child by design (silence; the grant must not be invented).
+
+-- Short summary ("short" child of "information"). Its "no" child is the
+-- grant offer; the offer's "no" child is the shared farewell above (the
+-- same text, so a separate node with reset=true is used here).
+local shortNode = informationNode:addChildKeyword({ "short" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "In short: Paladins use bows or throwing weapons to hunt their enemies from a distance. We can use some advanced magic like healing and holy spells, too, as well as runes. Cool, right?" })
+local shortNoNode = shortNode:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Anyway um... you just took the basic tour, but if you like, I could turn you into a paladin right away. What do you think, yes or no?" })
+shortNoNode:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, reset = true, text = "Aww, really? I promise, being a paladin is really fun! Come back if you change your mind and in the meantime talk to Hykrion, Estrella and Yandur, too. Ask me for information anytime!" })
+-- HELD: shortNo "yes" -- no grant turn, no spell words in the transcript.
+-- No child by design (silence; the grant must not be invented).
+
+-- Narai needs NO default callback: quiz invalids are explicit children
+-- ("wand", "magic"), and no transcript "(any)" line exists for her.
 
 npcHandler:setMessage(MESSAGE_GREET, "Hello |PLAYERNAME|! Wanna have some fun and listen to paladin stories?")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Seeeeee you |PLAYERNAME| and take care!")

@@ -323,6 +323,24 @@ John, John (Bounac). Storage untouched (49 rows), session log
 clean. Proof:
 `npc-leak-program/auto-converter/bulk/gap-fills/results-batch6.jsonl`.
 
+**Gap-fill batch 7 — 25 prover-proven MESSAGE_FAREWELL fills, commit `a43085f3` (LOCAL ONLY, not pushed — branch push on hold pending A 149 Batch 2 verification).**
+Proof 25/25: 24 via the first standard hi→bye walk (Jondrin,
+Jorge, Jossel, Julian, Kalvin, Kazzan, Kihil the Guard, Klesar,
+Kromrek, Lardoc Bashsmite, Larfion The Shaman, Larry, Lazaran,
+Lesser Messenger of Heaven, Lora, Lorbas, Lunch, Maeryn, Malunga,
+Marcus, Maria, Marina, Maritima, Maro) plus Klom Stonecutter via
+a corrected-placement re-proof after a TFS restart — its
+MESSAGE_GREET is a multi-line table and the generator had
+anchored on the opening line, so the patch landed inside the
+table and the script failed to load (runtime nil-call, NPC
+silent); placement corrected to after the closing `})`, and the
+restart mattered because TFS had cached the failed type.
+Generator now anchors on the call closing line; audit found 0
+multi-line anchors among the remaining ready queue. Storage
+untouched (49 rows), session log clean. Proof:
+`npc-leak-program/auto-converter/bulk/gap-fills/results-batch7.jsonl`
++ `results-batch7-klom-rerun3.jsonl`.
+
 ### 1C. DONE + BANKED, NO SPAWN (per Jared's ruling — never place in map)
 
 **Jelly (Candia) + Candra (Marapur/Silvertides) — commit `99c71f81`.**

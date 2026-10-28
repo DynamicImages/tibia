@@ -341,6 +341,15 @@ untouched (49 rows), session log clean. Proof:
 `npc-leak-program/auto-converter/bulk/gap-fills/results-batch7.jsonl`
 + `results-batch7-klom-rerun3.jsonl`.
 
+**Gap-fill batch 8 — 25 prover-proven MESSAGE_FAREWELL fills, commit `7d2e7595` (LOCAL ONLY, not pushed — branch push on hold pending A 149 Batch 2 verification).**
+Clean first run, 25/25 via the standard hi→bye walk: Marvin,
+Maun, Melfar, Messenger of Heaven, Milos, Moe, Morax, Mortis,
+Mother Of Jack, Mugruu, Navigator, Nemal, Nibble, Nicholas,
+Nilsor, Nor, Norman The Foreman, Normod, Norris, Oiriz, Old
+Rock Boy, Omrabas, Ongulf, Ormuhn, Orockle. Storage untouched
+(49 rows), session log clean. Proof:
+`npc-leak-program/auto-converter/bulk/gap-fills/results-batch8.jsonl`.
+
 ### 1C. DONE + BANKED, NO SPAWN (per Jared's ruling — never place in map)
 
 **Jelly (Candia) + Candra (Marapur/Silvertides) — commit `99c71f81`.**

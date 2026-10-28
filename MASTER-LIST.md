@@ -313,6 +313,16 @@ silent FAIL gets one re-run before being held. Storage untouched
 `npc-leak-program/auto-converter/bulk/gap-fills/results-batch5.jsonl`
 + `results-batch5-gw-rerun.jsonl`.
 
+**Gap-fill batch 6 — 25 prover-proven MESSAGE_FAREWELL fills, commit `2ac50e6d` (LOCAL ONLY, not pushed — branch push on hold pending A 149 Batch 2 verification).**
+Clean first run, 25/25 via the standard hi→bye walk: Graham,
+Grodrik, Grubokk, Guard Inurta, Guard Senet, Guardian of the
+Deep Seas, Guide Meruka, H.L., Halvar, Hamilton, Harkath
+Bloodblade, Hawkyr, Hemor the guard, Hexel, Hjaern, Humnog the
+guard, Ikassis, Irvin, Isolde, Ivalisse, Izsh, James, Jason,
+John, John (Bounac). Storage untouched (49 rows), session log
+clean. Proof:
+`npc-leak-program/auto-converter/bulk/gap-fills/results-batch6.jsonl`.
+
 ### 1C. DONE + BANKED, NO SPAWN (per Jared's ruling — never place in map)
 
 **Jelly (Candia) + Candra (Marapur/Silvertides) — commit `99c71f81`.**

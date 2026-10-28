@@ -142,6 +142,7 @@ keywordHandler:addKeyword({ "plundering" }, StdModule.say, {
 })
 
 npcHandler:setMessage(MESSAGE_GREET, "GET ME OUT OF HERE! NOW!")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Get me out now or I'll kill you!")
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 

@@ -16,7 +16,7 @@ decisions in §2B. IoD anchor COMPLETED 2026-10-27 (→ §1B trainers,
 §1C spawnless 10). Rookgaard leak-less audit COMPLETED 2026-10-27
 (→ §2C DONE, commit `469782ae`). Wave 6 COMPLETED + PUSHED 2026-10-27
 (→ §2D DONE, chain `47ee5aaa` → `931b080a` → `2763b524` → `dc6d5e9a`).
-Next batch queued: §5 A 149 (write the script for each).
+A 149 IN PROGRESS: bucket (a) 7 recorded + bucket (c) 17 recorded OPEN, 9117 placed (see §5); bucket (b) 125 in implementation, Batch 1 first.
 
 **How to read the counts:** batch-output name lists are the tool's working
 outputs, NOT a count of unique NPCs — names repeat across batches (see
@@ -794,6 +794,50 @@ unless noted. Order is player impact first.
     removeItem(9172,1) at RoyalRescue 6→7. Proof run3 2026-10-27 (proof resume window): 18/20 — grant via 0x78 only, DB persistence, second-open empty, Rehon hand-in (42010 6→7 + 9172 consumed) all proven; capacity-cancel OBSERVED by run4 2026-10-27 (see §6) — proof COMPLETE. See §6.
 2. **A 149:** write the script for each (class A = script gap).
    Full list: `tools/pack-coverage/cache/gaps.json` (A list).
+   Triage DONE 2026-10-27 (`quest-deep-program/a149-triage.md` +
+   `a149-triage.json`; positions from the 2026-10-26 full map scan):
+   (a) 7 ALREADY COVERED / (b) 125 NEEDS SCRIPT / (c) 17 OPEN-UNSOURCABLE.
+   - (a) COVERED: 2002 (vestigial, §4A-resolved, do not re-queue); 3101
+     (lever_system.lua academy-gate row); 4254 (lever_system.lua
+     draconia-flip row); 9117 (PLACED this commit, see below); 12026
+     (ice_islands_dog_sled.lua uid tiles — the aid stones are route
+     markers with no distinct rule); 42535 (dwarven_armor_door.lua
+     DOOR_AID); 50027 (lever_system.lua hellgate-bridge row).
+   - (a) 9117 PLACEMENT: `map-prep/shrines_portal.lua` copied VERBATIM
+     (md5-identical, luac clean) to
+     `data/scripts/movements/teleports/shrines_portal.lua` (the REPORT.md
+     install path; new subdir, engine loads scripts recursively).
+     MoveEvent stepin uid 9069-9116 archways + aid 9117 return
+     (storages 10017-10028, verified free in storages.lua).
+     Duplicate-bind check before placement: no aid-9117 bind anywhere in
+     data/scripts/, no MoveEvent uid 9069-9116 binds in movements/
+     (flower_pot 9069/9070 hits are Action itemid, a different registry).
+     The branch serves 9117 as of this commit; live-proven window 2
+     (return flames). No rewrite, no behavior change to the port.
+   - (c) OPEN (no invention, no placeholder scripts): 3007 (7.4
+     spell-dialog APIs absent in TFS 1.x; our tiles are key/door, not
+     scrolls); 3142 (only pack handler dispatches on uid; our door has
+     uid None; no 3140/3141 anywhere); 4531/4532/4533/4534 (pack stepins
+     belong to POI tiles absent from our map; ours are Drefia quest
+     doors with no sourced door rule); 5000 (7.4 coal-basin handler;
+     ours are door + nested key, no basins); 7841/7842/7843/7844 (7.4
+     postman city messages vs Svargrond tiles; city mapping unsourced);
+     9049 (orts2 clockTile unrunnable; deliberately skipped in fork);
+     11002 (bridge-crossing rule vs our switch tile; crossing
+     unverified); 13001 (Ashmunrah switch rule vs a strange-carving
+     tile nowhere near Ashmunrah); 13002 (cited file rules 13000, not
+     13002; no 13002 rule anywhere); 24545 (per-vocation soil flags
+     have no fork equivalent; triggers z13 vs crystal z10 rooms);
+     50087 (destination sourced but fork permission-key semantics
+     unresolved — throne-batch decision).
+   - (b) SUB-BATCH PLAN (triage "Sub-batch plan" section, player-impact
+     order): B1 17 (seals/tombs/ape/unnatural/secret + 3 door shadows);
+     B2 20 (Beregar ore-wagon family); B3 18 (Zao Wrath/Children/New
+     Frontier); B4 19 (POI/Bazir/Dreamer/Banuta/Kazordoon); B5 2 + arena
+     lib port; B6 22 (Farmine elevators + singles); B7 27 (Thais
+     exhibition, single handler, last). Adjacent flag (not in A, not
+     counted): aid 50057 (5 exhibition-hall switches) verified by the
+     B7 worker and reported to the coordinator.
 3. **Named tail:**
    - Banshee reward chest uid 15043 — EXISTS on live at (32202,31812,8)
      (2472 chest, full-position live-map scan 2026-10-26). Remaining work

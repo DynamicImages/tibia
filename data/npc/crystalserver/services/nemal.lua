@@ -137,6 +137,7 @@ keywordHandler:addKeyword({ "blind" }, StdModule.say, { npcHandler = npcHandler,
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:setMessage(MESSAGE_GREET, "Hello. How are you? Maybe you can help me: Do my shoes have the same colour?")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Farewell!")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Where are you? Are you gone?")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 

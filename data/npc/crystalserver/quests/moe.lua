@@ -111,6 +111,7 @@ end, function(player)
 end)
 
 npcHandler:setMessage(MESSAGE_GREET, "Greetings, traveller. It seems, you're a {guest} here, just like me.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Farewell!")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Well, bye then.")
 
 npcHandler:setCallback(CALLBACK_SET_INTERACTION, onAddFocus)

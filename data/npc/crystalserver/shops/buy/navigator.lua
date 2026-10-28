@@ -129,6 +129,7 @@ end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_FAREWELL, "Yeah whatever, whatever")
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

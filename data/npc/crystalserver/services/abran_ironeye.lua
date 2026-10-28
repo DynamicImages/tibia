@@ -75,6 +75,7 @@ keywordHandler:addKeyword({ "gambling" }, StdModule.say, { npcHandler = npcHandl
 npcHandler:setMessage(MESSAGE_FAREWELL, "You are dismissed.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "HEY! I did not dismiss you!")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_GREET, "Hail, Simula! Why do you disturb me?")
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

@@ -202,6 +202,7 @@ npcHandler:setMessage(MESSAGE_SENDTRADE, "Of course, just browse through my ware
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Daraman's blessings.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_GREET, "Daraman's blessings, Simula. If you need magical equipment, just ask me for a trade.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Daraman's blessings, Simula.")
 
 -- On buy npc shop message

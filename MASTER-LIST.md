@@ -385,6 +385,20 @@ all 244 v2 ready specs attempted; 240 proven+committed, 4
 unproven (Atrad, Cillia, Dixi-not-a-gap, Zurak) plus pilot
 hold Sleeping Dragon.**
 
+**Greet batch 1 — 25 prover-proven MESSAGE_GREET fills, commit `e332c929` (LOCAL ONLY, not pushed — branch push on hold pending A 149 Batch 2 verification).**
+Clean first run, 25/25 via the standard hi walk: A Confused
+Frog, A Dark Priestess, A Dwarven Ghost, A Ghostly Guardian,
+A Ghostly Knight, A Goblin Exile, Abran Ironeye, Admiral
+Wyrmslicer, Alaistar, Aldo, Alternative Rock, An Ancient
+Priest, An Imprisoned Goblin, Arkhothep, Asima, Asnarus,
+Auron, Barney, Bigfoot Soldier, Bill The Worker, Bob The
+Worker, Bonifacius, Bozarn, Braden, Bradford. Storage
+untouched (49 rows), session log clean. Proof:
+`npc-leak-program/auto-converter/bulk/gap-fills/results-greet1.jsonl`.
+Arkhothep's line is literally `<nothing>`, verified verbatim
+in its s2ward transcript. Greet specs: 193 ready of 240
+fillable (`greet_specs.json`); 168 ready remain.
+
 ### 1C. DONE + BANKED, NO SPAWN (per Jared's ruling — never place in map)
 
 **Jelly (Candia) + Candra (Marapur/Silvertides) — commit `99c71f81`.**

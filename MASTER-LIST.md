@@ -369,6 +369,22 @@ Tulf, Ulala, Uncle, Undal. Storage untouched (49 rows),
 session log clean. Proof:
 `npc-leak-program/auto-converter/bulk/gap-fills/results-batch10.jsonl`.
 
+**Gap-fill batch 11 — 18 prover-proven MESSAGE_FAREWELL fills, commit `9b18342b` (LOCAL ONLY, not pushed — branch push on hold pending A 149 Batch 2 verification). FINAL batch of the v2 ready queue.**
+18/19 via the standard hi→bye walk: Urkalio, Ustan, Vanys,
+Vigintius, Vuzrog, Wesley, Wyat, Xed, Xelvar, Yalahari, Yawno,
+Yulas, Zaidal, Zarifan, Zeronex, Zethra, Zizzle, Ztiss.
+Storage untouched (49 rows), session log clean. Proof:
+`npc-leak-program/auto-converter/bulk/gap-fills/results-batch11.jsonl`.
+HELD OUT: Zurak — its name is duplicated (two legacy XML NPCs
+both named Zurak, greet only, no farewell; two crystal files
+both registering internalNpcName Zurak, quests/zurak.lua and
+quests/zurak_arena.lua). The spawned NPC speaks the XML greet,
+so the crystal patch never runs; which file should serve is a
+coordinator decision, not a flat fill. **Queue exhausted:
+all 244 v2 ready specs attempted; 240 proven+committed, 4
+unproven (Atrad, Cillia, Dixi-not-a-gap, Zurak) plus pilot
+hold Sleeping Dragon.**
+
 ### 1C. DONE + BANKED, NO SPAWN (per Jared's ruling — never place in map)
 
 **Jelly (Candia) + Candra (Marapur/Silvertides) — commit `99c71f81`.**

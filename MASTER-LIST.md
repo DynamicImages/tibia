@@ -270,6 +270,22 @@ hi→bye walk never focuses (greet and bye both silent); its farewell
 needs a state-gated proof, not a flat fill. Proven-subset derivation
 now automated (`proven_subset.py`, validated against the pilot).
 
+**Gap-fill batch 3 — 23 prover-proven MESSAGE_FAREWELL fills, commit `6ebf6131` (LOCAL ONLY, not pushed — branch push on hold pending A 149 Batch 2 verification).**
+Proof 23/25: Broken Servant Sentry, Brom, Cael, Cameron, Captain
+Tiberius, Caramellia, Chantalle, Charos, Chartan, Christine, Chuckles,
+Cledwyn, Clyde, Commander Stone, Cranky Lizard Crone, Crowned Tree,
+Cruleo, Dedoras, Djema, Doubleday, Doug, Dr Merlay, Dreadeye — each
+returned its exact s2ward farewell line on `bye`; storage untouched,
+session log clean. Proof:
+`npc-leak-program/auto-converter/bulk/gap-fills/results-batch3.jsonl`.
+HELD OUT: Cillia — its callback answers any focused message with
+"Then not." and releases focus, so `bye` can never fire in the
+standard walk (needs a yes-path proof); Dixi — farewell already
+served via addFarewellKeyword ("Good bye, Ma'am."), and the
+transcript variant "Good bye, Mam." must not overwrite it (generator
+now checks FarewellKeyword too; audit found Dixi was the only such
+miss among the remaining 194).
+
 ### 1C. DONE + BANKED, NO SPAWN (per Jared's ruling — never place in map)
 
 **Jelly (Candia) + Candra (Marapur/Silvertides) — commit `99c71f81`.**

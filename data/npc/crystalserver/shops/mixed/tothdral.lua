@@ -309,6 +309,7 @@ nodeLevels:addChildKeyword({ "8" }, StdModule.say, { npcHandler = npcHandler, on
 nodeLevels:addChildKeyword({ "1" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 1 I have {Buzz} for free, {Magic Patch} for free and {Scorch} for free." })
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_FAREWELL, "Strive for enlightenment, mourned mortal Simula. Your incivility will not be tolerated much longer.")
 
 npcConfig.shop = {
 	{ itemName = "black hood", clientId = 9645, sell = 190 },

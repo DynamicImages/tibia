@@ -350,6 +350,15 @@ Rock Boy, Omrabas, Ongulf, Ormuhn, Orockle. Storage untouched
 (49 rows), session log clean. Proof:
 `npc-leak-program/auto-converter/bulk/gap-fills/results-batch8.jsonl`.
 
+**Gap-fill batch 9 — 25 prover-proven MESSAGE_FAREWELL fills, commit `564a967c` (LOCAL ONLY, not pushed — branch push on hold pending A 149 Batch 2 verification).**
+Clean first run, 25/25 via the standard hi→bye walk: Ottokar,
+Palomino, Parlan, Peaceful Pooka, Peggy, Percy Silverhand,
+Percybald, Peremin, Pyro Peter, Rafzan, Rahkem, Ray, Rebel,
+Rock Steady, Rose, Ross, Roswitha, Rotem Valos, Samir, Scott
+The Scout, Scrutinon, Shadowpunch, Shalmar, Sharon, Sholley.
+Storage untouched (49 rows), session log clean. Proof:
+`npc-leak-program/auto-converter/bulk/gap-fills/results-batch9.jsonl`.
+
 ### 1C. DONE + BANKED, NO SPAWN (per Jared's ruling — never place in map)
 
 **Jelly (Candia) + Candra (Marapur/Silvertides) — commit `99c71f81`.**

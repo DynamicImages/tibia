@@ -286,6 +286,18 @@ transcript variant "Good bye, Mam." must not overwrite it (generator
 now checks FarewellKeyword too; audit found Dixi was the only such
 miss among the remaining 194).
 
+**Gap-fill batch 4 — 25 prover-proven MESSAGE_FAREWELL fills, commit `ab2aba77` (LOCAL ONLY, not pushed — branch push on hold pending A 149 Batch 2 verification).**
+Proof 25/25: 24 via the standard hi→bye walk (Dregor, Dronk,
+Drystan Wildweed, Eathar, Eclesius, Edmund, Eirik, Elbert, Elyen
+Ravenlock, Emily, Emperor Kruzak, Erayo, Ezebeth, Fadil, Fayla,
+Fergus, Fillias, Flint, Frank The Plank, Frok The Guard, Frosty,
+Fynn, Fyodor, Gate Guardian) plus Emperor Rehal via a custom-greet
+probe — its greetCallback refuses plain "hi" and requires "hail
+emperor", after which `bye` returned "Farewell, Player!" exactly.
+Storage untouched (49 rows before and after), session log clean.
+Proof: `npc-leak-program/auto-converter/bulk/gap-fills/results-batch4.jsonl`
++ `custom_greet_probe.py` (reusable for custom-greet NPCs).
+
 ### 1C. DONE + BANKED, NO SPAWN (per Jared's ruling — never place in map)
 
 **Jelly (Candia) + Candra (Marapur/Silvertides) — commit `99c71f81`.**

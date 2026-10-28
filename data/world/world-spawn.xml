@@ -85478,6 +85478,15 @@
   <spawn centerx="32109" centery="32004" centerz="7" radius="2">
     <npc name="Druid Yandur" x="0" y="0" z="7" spawntime="60"/>
   </spawn>
+  <!-- Oracle IoD flag follow-up (2026-10-28): Captain Kurt, pack-consensus
+       position (orts2 + angelion-86 agree: center 32096,31964,6 + offset
+       (1,0,6) = (32097,31964,6), ship deck, tile parser-verified walkable).
+       Parent spawn exception approved 2026-10-28; banked, rides a later
+       window, never direct to live. The Destiny Seer stays spawnless
+       (no sourceable position anywhere) — see oracle-iod-flag-spec.md §11. -->
+  <spawn centerx="32096" centery="31964" centerz="6" radius="1">
+    <npc name="Captain Kurt" x="1" y="0" z="6" spawntime="60" direction="2"/>
+  </spawn>
   <!-- Tranche 2 (2026-10-23): banker spawns restored from the shelf packs
        (angelion-86/orts2 consensus; both absent from this spawn file
        while their scripts served). Eighty/Gnomillion/Kepar/Kaya have no

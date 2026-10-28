@@ -298,6 +298,21 @@ Storage untouched (49 rows before and after), session log clean.
 Proof: `npc-leak-program/auto-converter/bulk/gap-fills/results-batch4.jsonl`
 + `custom_greet_probe.py` (reusable for custom-greet NPCs).
 
+**Gap-fill batch 5 — 25 prover-proven MESSAGE_FAREWELL fills, commit `9ba6c29c` (LOCAL ONLY, not pushed — branch push on hold pending A 149 Batch 2 verification).**
+Proof 25/25: 24 via the first standard hi→bye walk (Gederas,
+Gladys, Gnomailion, Gnomally, Gnomargery, Gnombold, Gnomejam,
+Gnomelvis, Gnomerik, Gnomerrow, Gnomespector, Gnomette, Gnomewart,
+Gnomfurry, Gnomilly, Gnomincia, Gnominer, Gnominus, Gnomish
+Operative (GT-M-01), Gnomission, Gnommander, Gnomus, Gnomux,
+Gordon) plus Ghostly Wolf via a standard-walk re-run — its first
+run recorded greet [] and bye [] with the identical patch in the
+prover tree, and the re-run passed unchanged, so the first FAIL
+was a driver-run focus race, not a file problem. Lesson: a lone
+silent FAIL gets one re-run before being held. Storage untouched
+(49 rows), session log clean. Proof:
+`npc-leak-program/auto-converter/bulk/gap-fills/results-batch5.jsonl`
++ `results-batch5-gw-rerun.jsonl`.
+
 ### 1C. DONE + BANKED, NO SPAWN (per Jared's ruling — never place in map)
 
 **Jelly (Candia) + Candra (Marapur/Silvertides) — commit `99c71f81`.**

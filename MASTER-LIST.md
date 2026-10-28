@@ -359,6 +359,16 @@ The Scout, Scrutinon, Shadowpunch, Shalmar, Sharon, Sholley.
 Storage untouched (49 rows), session log clean. Proof:
 `npc-leak-program/auto-converter/bulk/gap-fills/results-batch9.jsonl`.
 
+**Gap-fill batch 10 — 25 prover-proven MESSAGE_FAREWELL fills, commit `74f35c06` (LOCAL ONLY, not pushed — branch push on hold pending A 149 Batch 2 verification).**
+Clean first run, 25/25 via the standard hi→bye walk:
+Shortsighted Dwarf, Siflind, Silas, Sirik, Sister Of Jack,
+Squeekquek, Storkus, Stricken Soul, Swolt, Sylvester, Talesia,
+Tandros, Terrence, The First Dragon, The Librarian, Thomas,
+Tomruk The Ruddy, Toothless Tim, Torence, Tothdral, Tristan,
+Tulf, Ulala, Uncle, Undal. Storage untouched (49 rows),
+session log clean. Proof:
+`npc-leak-program/auto-converter/bulk/gap-fills/results-batch10.jsonl`.
+
 ### 1C. DONE + BANKED, NO SPAWN (per Jared's ruling — never place in map)
 
 **Jelly (Candia) + Candra (Marapur/Silvertides) — commit `99c71f81`.**

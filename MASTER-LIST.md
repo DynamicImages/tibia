@@ -240,6 +240,22 @@ final 231/231.
   pack/wiki source before treating as final (live already shows them,
   not a blocker).
 
+**Gap-fill batch 1 pilot — 9 prover-proven MESSAGE_FAREWELL fills, commit `46561afb` (LOCAL ONLY, not pushed — branch push on hold pending A 149 Batch 2 verification).**
+Proof 9/10: A Bearded Woman, A Beggar, A Confused Frog, A Dark Priestess,
+A Dwarven Ghost, A Ghostly Guardian, A Ghostly Knight, A Goblin Exile,
+A Strange Chalice — each returned its exact s2ward farewell line on `bye`
+in a headless-prover /testnpc hi→bye walk; storage untouched, session
+log clean. Proof: `npc-leak-program/auto-converter/bulk/gap-fills/results-pilot.jsonl`.
+Specs: `npc-leak-program/auto-converter/bulk/gap-fills/farewell_specs.json`
+(v1 preserved as `farewell_specs-v1.json`). HELD OUT of this batch:
+A Sleeping Dragon (farewell state-gated on Wrath questline == 27
+greetCallback branch; flat patch landed inside that branch and the
+unstored prover player got the engine default — needs a state-gated
+proof or a human call, not a flat fill). Pilot lesson baked into the
+generator: anchors must be column-0; 18 further ready specs with
+indented (callback) anchors were reclassified to review, leaving
+244 ready in the regenerated queue.
+
 ### 1C. DONE + BANKED, NO SPAWN (per Jared's ruling — never place in map)
 
 **Jelly (Candia) + Candra (Marapur/Silvertides) — commit `99c71f81`.**

@@ -399,6 +399,23 @@ Arkhothep's line is literally `<nothing>`, verified verbatim
 in its s2ward transcript. Greet specs: 193 ready of 240
 fillable (`greet_specs.json`); 168 ready remain.
 
+**Greet batch 2 — 24 prover-proven MESSAGE_GREET fills, commit `7585d89d` (LOCAL ONLY, not pushed — branch push on hold pending A 149 Batch 2 verification).**
+24/25: Brom, Cameron, Carlson, Chantalle, Christine, Chuck
+The Worker, Clyde, Cranky Lizard Crone, Crowned Tree,
+Cruleo, Dagomir, Doug, Dr Merlay, Dreadeye, Dream Butterfly,
+Dregor, Drog, Dronk, Drystan Wildweed, Eathar, Edmund,
+Edoch, Eirik, Elbert. Storage untouched (49 rows), session
+log clean in both runs. Proof:
+`npc-leak-program/auto-converter/bulk/gap-fills/results-greet2-full.jsonl`
+(first run 11 + post-restart recovery run 14 — a runtime
+restart killed the driver mid-batch; the 11 recorded results
+were kept, the prover tree patches survived, and only the
+remaining 14 were re-run after rebooting TFS/MySQL).
+HELD OUT: Cillia — its CALLBACK_MESSAGE_DEFAULT answers hi
+with "Then not." + removeInteraction + resetNpc, so the flat
+MESSAGE_GREET never speaks (same custom-interaction class as
+its held farewell). Greet ready remaining: 143.
+
 ### 1C. DONE + BANKED, NO SPAWN (per Jared's ruling — never place in map)
 
 **Jelly (Candia) + Candra (Marapur/Silvertides) — commit `99c71f81`.**

@@ -155,6 +155,53 @@ keywordHandler:addKeyword({ "human" }, StdModule.say, { npcHandler = npcHandler,
 keywordHandler:addKeyword({ "elves" }, StdModule.say, { npcHandler = npcHandler, text = "They are inhabiting Ab'Dendriel and live in close touch with nature." })
 keywordHandler:addKeyword({ "dwarves" }, StdModule.say, { npcHandler = npcHandler, text = "They are living underneath the earth and are ... digging. Or so I heard." })
 
+-- W6-B (2026-10-27) additions from s2ward Feyrist/Tooth_Fairy_(Candia).txt:
+-- this file ALREADY served this character (the "(Candia)" parenthetical
+-- is the sister link, and s2ward metadata puts this transcript in
+-- Feyrist, not Candia), so no second file was created — a second
+-- internalNpcName "Tooth Fairy" would collide. Only topics ABSENT here
+-- were added, verbatim from the transcript; every pre-existing line is
+-- serving-wins and untouched (name, job, tooth fairy, seagull, fae,
+-- siblings, protect, realm, alkestios, ab'dendriel, tibia, thais, carlin,
+-- venore, child, human, elves, dwarves, and the mission quest branch).
+-- NOT wired, see npc-leak-program/specs/s2ward/w6b_candia.md: the
+-- transcript's Feyrist "mission" line ("Ah, I know you. We have met in
+-- the outside world...") conflicts with the existing mission quest
+-- branch — it needs a met-outside storage state that is not sourced.
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Time is getting short because quite a few children are waiting for their presents." })
+keywordHandler:addKeyword({ "feyrist" }, StdModule.say, { npcHandler = npcHandler, text = "It is a secret, hidden place. Just few mortals get permission to enter it. A long time ago, we learned how to hide our realm from the outside world." })
+keywordHandler:addKeyword({ "evil" }, StdModule.say, { npcHandler = npcHandler, text = "Something is threatening our realm. But I don't know the details. If you are interested you should talk to Alkestios." })
+keywordHandler:addKeyword({ "maelyrra" }, StdModule.say, { npcHandler = npcHandler, text = "She the fae queen of Feyrist." })
+keywordHandler:addKeyword({ "ikassis" }, StdModule.say, { npcHandler = npcHandler, text = "She's one of my sisters. I guess she took over the body of a snake in the world out there." })
+keywordHandler:addKeyword({ "aurita" }, StdModule.say, { npcHandler = npcHandler, text = "She's a beautiful mermaid, dwelling in the warm waters at Feyrist's shores. She stole Taegen's heart." })
+keywordHandler:addKeyword({ "taegen" }, StdModule.say, { npcHandler = npcHandler, text = "He's one of my brethren, a faun. He never left Feyrist - mainly because of Aurita, I assume." })
+keywordHandler:addKeyword({ "valindara" }, StdModule.say, { npcHandler = npcHandler, text = "She is a swan maiden and if you are nice you can surely ask her for a trade." })
+keywordHandler:addKeyword({ "talila" }, StdModule.say, { npcHandler = npcHandler, text = "She is a pixie and if you are nice you can surely ask her for a trade." })
+keywordHandler:addKeyword({ "benevola" }, StdModule.say, { npcHandler = npcHandler, text = "She's a druid who is living near Ab'Dendriel. Alkestios befriended her, so I guess she is trustworthy." })
+keywordHandler:addKeyword({ "sugar plum fairy" }, StdModule.say, { npcHandler = npcHandler, text = "Listen, I love my sister. But it's not easy. She just won't realise that so many sweets aren't good for children's teeth. That's also the reason why I live here in Feyrist. For me, Candia is just as much a nightmare as Roshamuul." })
+keywordHandler:addKeyword({ "candia" }, StdModule.say, { npcHandler = npcHandler, text = "I have to admit that I'm not very enthusiastic about this island, fae realm or not. Far too many sweets, bad for the teeth." })
+keywordHandler:addKeyword({ "candis" }, StdModule.say, { npcHandler = npcHandler, text = "He is the forecube in the Chocolate Mines. Very hard-working, but I wish he wouldn't increase the influx of chocolate and sugar into the world." })
+keywordHandler:addKeyword({ "dulcineo" }, StdModule.say, { npcHandler = npcHandler, text = "He is a faun who has left Feyrist to live in Candia. He's one of my sister's cavaliers - a kind of knight at her court, that is. Well, she has always attracted many suitors." })
+keywordHandler:addKeyword({ "jelly" }, StdModule.say, { npcHandler = npcHandler, text = "Jelly, hm ... I think I once met a sugar sprite with that name in Candia." })
+keywordHandler:addKeyword({ "coco" }, StdModule.say, { npcHandler = npcHandler, text = "She is a candy designer and also sews gowns for my sister. All made from sugar and fondant, of course! Terrible." })
+keywordHandler:addKeyword({ "toffee" }, StdModule.say, { npcHandler = npcHandler, text = "Hm, I think he's one of my sister's royal confectioners." })
+keywordHandler:addKeyword({ "roshamuul" }, StdModule.say, { npcHandler = npcHandler, text = "This is a dark and dangerous place. It is full of terrible monsters and made of nightmares - literally." })
+keywordHandler:addKeyword({ "kazordoon" }, StdModule.say, { npcHandler = npcHandler, text = "It has something to do with ... dwarves, I guess." })
+keywordHandler:addKeyword({ "milk teeth" }, StdModule.say, { npcHandler = npcHandler, text = "Children's milk teeth are precious. You can use them to ... Well, if I think it through this is nothing you have to know. I'm sorry, that's exclusive fae knowledge." })
+-- NOT added (W6-B2, 2026-10-27, run1-proven): transcript "humans" is
+-- SHADOWED by the pre-existing "human" keyword under legacy substring
+-- matching — a player typing "humans" gets the serving "human" text
+-- (transcript text + the waiting-children clause). A "humans" keyword
+-- registered after "human" can never fire, so it is omitted, not kept
+-- as dead code. Serving-wins.
+-- NOTE: one addKeyword per keyword here — a multi-string table in this
+-- engine is a multi-word phrase (all words required), NOT aliases.
+keywordHandler:addKeyword({ "edron" }, StdModule.say, { npcHandler = npcHandler, text = "It's a place full of stone buildings and people." })
+keywordHandler:addKeyword({ "darashia" }, StdModule.say, { npcHandler = npcHandler, text = "It's a place full of stone buildings and people." })
+keywordHandler:addKeyword({ "oramond" }, StdModule.say, { npcHandler = npcHandler, text = "I have never heard of this place." })
+keywordHandler:addKeyword({ "rathleton" }, StdModule.say, { npcHandler = npcHandler, text = "I have never heard of this place." })
+keywordHandler:addKeyword({ "darama" }, StdModule.say, { npcHandler = npcHandler, text = "I have never heard of this place." })
+
 npcHandler:setMessage(MESSAGE_GREET, "Greetings, human being.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Take care of your teeth!")
 

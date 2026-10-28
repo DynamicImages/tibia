@@ -47,6 +47,7 @@ npcType.onThink = function(npc, interval)
 end
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_FAREWELL, "Goodbye. It would be nice to see you again.")
 
 npcConfig.shop = {
 	{ itemName = "collar of blue plasma", clientId = 23542, sell = 6000 },

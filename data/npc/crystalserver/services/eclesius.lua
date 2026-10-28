@@ -116,6 +116,7 @@ keywordHandler:addKeyword({ "tailor" }, StdModule.say, { npcHandler = npcHandler
 keywordHandler:addKeyword({ "hat" }, StdModule.say, { npcHandler = npcHandler, text = "My favourite hat is totally dented and stained! I need a new one, stylish and manly. Not pink! Ask me about a {mission} if you want to help." })
 
 npcHandler:setMessage(MESSAGE_GREET, "Who are you? What do you want? You seem too experienced to become my assistant. Please leave.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Oh, have you already finished your tasks? Then, uh, have a pleasant day! Don't forget to drop by tomorrow!")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 

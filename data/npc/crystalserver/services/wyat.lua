@@ -124,6 +124,7 @@ end
 keywordHandler:addCustomGreetKeyword({ "salutations", "hail" }, greetCallback, { npcHandler = npcHandler })
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_FAREWELL, "LONG LIVE THE KING!")
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

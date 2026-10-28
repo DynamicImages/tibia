@@ -83,6 +83,7 @@ keywordHandler:addKeyword({ "lizard" }, StdModule.say, { npcHandler = npcHandler
 keywordHandler:addKeyword({ "dworc" }, StdModule.say, { npcHandler = npcHandler, text = "If we could get rid of them, a whole new area which is rich in bamboo would be ours." })
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye Player.")
 
 npcConfig.shop = {
 	{ itemName = "bamboo drawer kit", clientId = 2465, buy = 20 },

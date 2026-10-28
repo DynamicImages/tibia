@@ -84,6 +84,7 @@ keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, 
 
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Goodbye, and may the gods be with you.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_FAREWELL, "Goodbye Simula, and may the gods be with you.")
 
 npcConfig.shop = {
 	{ itemName = "arrow", clientId = 3447, buy = 3 },

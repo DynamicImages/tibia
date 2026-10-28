@@ -65,6 +65,7 @@ keywordHandler:addKeyword({ "table" }, StdModule.say, { npcHandler = npcHandler,
 
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, Simula. Good bye.")
 
 npcConfig.shop = {
 	{ itemName = "big table kit", clientId = 2314, buy = 30 },

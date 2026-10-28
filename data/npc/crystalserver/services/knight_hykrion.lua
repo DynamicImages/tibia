@@ -71,19 +71,22 @@ end
 -- pattern). Bye/walkaway reset is engine behaviour (npchandler
 -- unGreet/onWalkAway call resetNpc -> keywordHandler:reset), so quitting
 -- mid-chain restarts at the lecture entry, never mid-chain.
--- Still HELD, NOT invented (see the HELD comments at the nodes): the grant
--- itself -- the transcript records no "yes" turn after the grant question
--- ("are you still interested in becoming a powerful knight?") or after the
--- knighthood confirmation, and names no knight spell words, so no
--- setVocation/spell/cellar-grant node exists. The festival-gate greet is
--- NOT wired (festival is 9.8, out of era scope, spec §6.3).
+-- DESIGNED grant (parent decision 2026-10-28, Jared: "reason and choose"):
+-- the transcript records the grant question and the knighthood
+-- confirmation but no acceptance + grant turn, and no knight spell words.
+-- The DESIGNED section below the quiz wires acceptance branches on ALL
+-- offer nodes (direct confirmation + both quiz-final nodes), mirroring
+-- the proven Estrella grant shape (proud-announcement ask -> yes ->
+-- SO BE IT + vocation + cellar-door storage). Only the acceptance
+-- wording itself is invented, and every designed line is marked DESIGNED
+-- (non-transcript) below. Still HELD, NOT invented: starter spells (no
+-- source names any) and cellar gear (lore-only, no item ids or chest
+-- binding). The festival-gate greet is NOT wired (festival is 9.8, out of
+-- era scope, spec §6.3).
 -- Cellar door (map-verified, branch World.otbm): z8 quest door
--- (32085,31988,8), action id 4534 -- its storage is NOT set by this file
--- because the grant is HELD. Cellar gear is only lore-sourced so far
--- (flat lines: basic sword/axe/club "from the weapon chamber in the
--- cellar", brass armor "in the cellar of this basement", steel shield
--- "in the cellar"); no item ids or chest binding exist, so no gear is
--- wired -- see the program report.
+-- (32085,31988,8), action id 4534 -- its storage IS set by the DESIGNED
+-- grant below (mirroring the mage doors 4531/4532); no storages.lua entry
+-- is needed, the door's action id IS the storage key by engine design.
 keywordHandler:addKeyword({ "promotion" }, StdModule.say, {
 	npcHandler = npcHandler,
 	onlyFocus = true,
@@ -253,9 +256,9 @@ hiNoNode:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, onl
 -- confirmation question. The transcript label "knighthood -> no" is
 -- ambiguous (see report): the confirm question is sourced, but what a
 -- "no" answer does is NOT recorded -- loop-back to the choice text is
--- the least-inventive reading. The confirm "yes" is HELD (no grant turn,
--- no spell words): no child, so it falls through to the root "yes" node
--- (choice text) and never grants.
+-- the least-inventive reading. The confirm "yes" is DESIGNED (see the
+-- DESIGNED section below): it now leads to the proud-announcement ask
+-- instead of falling through to the root "yes" node (choice text).
 local infoPromptNode = choiceNode:addChildKeyword({ "information" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I understand not everyone has the time to listen to details. I can give you a short lecture or a rather detailed one. What do you prefer?" })
 local confirmNode = choiceNode:addChildKeyword({ "knighthood" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Are you sure that you can fulfil the duties of a knight and that you have all needed information?" })
 local confirmNoNode = confirmNode:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Yes, that's the attitude you need as a knight - strong-willed and determined! I can either grant you knighthood immediately or give you some more information about us. What's your wish?" })
@@ -332,10 +335,56 @@ q4SwordNode:addChildKeywordNode(grantQRobeNode)
 q4AxeNode:addChildKeywordNode(grantQArmorNode)
 q4AxeNode:addChildKeywordNode(grantQRobeNode)
 -- Grant question: "no" is the shared farewell (reset=true). "yes" is
--- HELD (no grant turn, no spell words): no child, so it falls through to
--- the root "yes" node (choice text) and never grants.
+-- DESIGNED (see the DESIGNED section below): it now leads to the
+-- proud-announcement ask instead of falling through to the root "yes"
+-- node (choice text).
 grantQArmorNode:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, reset = true, text = "Well, I won't talk you into it. Maybe you would like to hear what Narai, Estrella and Yandur have to say about the other vocations. Ask me about information anytime." })
 grantQRobeNode:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, reset = true, text = "Well, I won't talk you into it. Maybe you would like to hear what Narai, Estrella and Yandur have to say about the other vocations. Ask me about information anytime." })
+
+-- DESIGNED (non-transcript) grant -- parent decision 2026-10-28 (Jared:
+-- "reason and choose"). The transcript records the knighthood
+-- confirmation and the quiz-final grant question but no acceptance +
+-- grant turn and no knight spell words. These branches mirror the proven
+-- Estrella grant shape exactly (proud-announcement ask -> yes -> SO BE
+-- IT + vocation + cellar-door storage) and invent nothing except the
+-- acceptance wording itself, which is the drafted text below. Condition
+-- AND action both guard on vocation == NONE (a player who already has
+-- ANY vocation must never be grantable). NO starter spells (no source
+-- names any). NO cellar gear (lore-only, separate decision). Reversible
+-- if a real source ever appears: delete this section and the three
+-- pointer comments above. Note on paths: Hykrion's short summary is
+-- terminal with no recorded offer, so it has no DESIGNED branch -- the
+-- offer nodes wired here (direct confirmation + both quiz-final nodes)
+-- are every offer node in this file.
+-- DESIGNED (non-transcript) ask + grant, direct path:
+local hykrionDirectAskNode = confirmNode:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Then say it proudly: YES, I WANT TO BECOME A KNIGHT!" })
+hykrionDirectAskNode:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, reset = true, text = "SO BE IT! You are a knight now. The cellar door below will open for you." }, function(player) return player:getVocation():getId() == VOCATION.ID.NONE end, function(player)
+	if player:getVocation():getId() ~= VOCATION.ID.NONE then
+		return
+	end
+	player:setVocation(Vocation(VOCATION.ID.KNIGHT))
+	player:setStorageValue(4534, 1)
+end)
+-- DESIGNED (non-transcript) ask + grant, quiz-final path (armor answer):
+local hykrionQuizArmorAskNode = grantQArmorNode:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Then say it proudly: YES, I WANT TO BECOME A KNIGHT!" })
+hykrionQuizArmorAskNode:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, reset = true, text = "SO BE IT! You are a knight now. The cellar door below will open for you." }, function(player) return player:getVocation():getId() == VOCATION.ID.NONE end, function(player)
+	if player:getVocation():getId() ~= VOCATION.ID.NONE then
+		return
+	end
+	player:setVocation(Vocation(VOCATION.ID.KNIGHT))
+	player:setStorageValue(4534, 1)
+end)
+-- DESIGNED (non-transcript) ask + grant, quiz-final path (robes answer):
+local hykrionQuizRobeAskNode = grantQRobeNode:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Then say it proudly: YES, I WANT TO BECOME A KNIGHT!" })
+hykrionQuizRobeAskNode:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, reset = true, text = "SO BE IT! You are a knight now. The cellar door below will open for you." }, function(player) return player:getVocation():getId() == VOCATION.ID.NONE end, function(player)
+	if player:getVocation():getId() ~= VOCATION.ID.NONE then
+		return
+	end
+	player:setVocation(Vocation(VOCATION.ID.KNIGHT))
+	player:setStorageValue(4534, 1)
+end)
+-- The DESIGNED ask "no" is deliberately unrecorded (falls to the root
+-- "no" node -> hi-no text), mirroring Estrella's grant-ask "no".
 
 -- Default callback for the two transcript "(any)" quiz lines (oracle
 -- idiom). It fires only when no keyword matched, so flat topics are

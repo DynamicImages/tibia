@@ -75,16 +75,21 @@ end
 -- Bye/walkaway reset is engine behaviour (npchandler unGreet/onWalkAway
 -- call resetNpc -> keywordHandler:reset), so quitting mid-chain restarts
 -- at the lecture entry, never mid-chain.
--- Still HELD, NOT invented (see the HELD comments at the nodes): the grant
--- itself -- the transcript records no "yes" turn after the quiz question
--- ("What do you think?") or after the short-lecture grant offer, and names
--- no paladin spell words, so no setVocation/spell/cellar-grant node exists;
--- a "yes" at either grant-offer node is silence by design. The festival-gate
--- greet is NOT wired (festival is 9.8, out of era scope, spec §6.3).
+-- DESIGNED grant (parent decision 2026-10-28, Jared: "reason and choose"):
+-- the transcript records the grant offers below but no acceptance + grant
+-- turn, and no paladin spell words. The DESIGNED section at the end of the
+-- chain wires acceptance branches on BOTH offer nodes (quiz-final and
+-- short), mirroring the proven Estrella grant shape (proud-announcement
+-- ask -> yes -> SO BE IT + vocation + cellar-door storage). Only the
+-- acceptance wording itself is invented, and every designed line is marked
+-- DESIGNED (non-transcript) below. Still HELD, NOT invented: starter
+-- spells (no source names any) and cellar gear contents (unsourced, no
+-- chests near this door in the branch map). The festival-gate greet is NOT
+-- wired (festival is 9.8, out of era scope, spec §6.3).
 -- Cellar door (map-verified, branch World.otbm): z8 quest door
--- (32112,31988,8), action id 4533 -- its storage is NOT set by this file
--- because the grant is HELD. Cellar gear contents are unsourced (no chests
--- near this door in the branch map); see the program report.
+-- (32112,31988,8), action id 4533 -- its storage IS set by the DESIGNED
+-- grant below (mirroring the mage doors 4531/4532); no storages.lua entry
+-- is needed, the door's action id IS the storage key by engine design.
 keywordHandler:addKeyword({ "crossbow" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "A crossbow is used like a bow, but it has a slightly shorter range." })
 keywordHandler:addKeyword({ "promotion" }, StdModule.say, {
 	npcHandler = npcHandler,
@@ -302,8 +307,8 @@ q3RetryNode:addChildKeywordNode(q4Node)
 -- "arrows" (correct) has NO recorded response -- HELD, no child.
 local quizEndNode = q4Node:addChildKeyword({ "runes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Noooooo so close! There are some people for whom 50/50 chances aren't quite enough. <giggles> Anyway, that quiz was just for fun, so if you really like to be a paladin, I can turn you into one even if you sorta... failed. What do you think?" })
 quizEndNode:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, reset = true, text = "Aww, really? I promise, being a paladin is really fun! Come back if you change your mind and in the meantime talk to Hykrion, Estrella and Yandur, too. Ask me for information anytime!" })
--- HELD: quizEnd "yes" -- no grant turn, no spell words in the transcript.
--- No child by design (silence; the grant must not be invented).
+-- DESIGNED: quizEnd "yes" is wired to the DESIGNED grant-ask below (the
+-- transcript records the offer but no acceptance turn).
 
 -- Short summary ("short" child of "information"). Its "no" child is the
 -- grant offer; the offer's "no" child is the shared farewell above (the
@@ -311,8 +316,40 @@ quizEndNode:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, 
 local shortNode = informationNode:addChildKeyword({ "short" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "In short: Paladins use bows or throwing weapons to hunt their enemies from a distance. We can use some advanced magic like healing and holy spells, too, as well as runes. Cool, right?" })
 local shortNoNode = shortNode:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Anyway um... you just took the basic tour, but if you like, I could turn you into a paladin right away. What do you think, yes or no?" })
 shortNoNode:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, reset = true, text = "Aww, really? I promise, being a paladin is really fun! Come back if you change your mind and in the meantime talk to Hykrion, Estrella and Yandur, too. Ask me for information anytime!" })
--- HELD: shortNo "yes" -- no grant turn, no spell words in the transcript.
--- No child by design (silence; the grant must not be invented).
+-- DESIGNED: shortNo "yes" is wired to the DESIGNED grant-ask below (the
+-- transcript records the offer but no acceptance turn).
+
+-- DESIGNED (non-transcript) grant -- parent decision 2026-10-28 (Jared:
+-- "reason and choose"). The transcript records the offers at quizEndNode
+-- and shortNoNode but no acceptance + grant turn and no paladin spell
+-- words. These branches mirror the proven Estrella grant shape exactly
+-- (proud-announcement ask -> yes -> SO BE IT + vocation + cellar-door
+-- storage) and invent nothing except the acceptance wording itself, which
+-- is the drafted text below. Condition AND action both guard on vocation
+-- == NONE (a player who already has ANY vocation must never be
+-- grantable). NO starter spells (no source names any). NO cellar gear
+-- (contents unsourced, separate decision). Reversible if a real source
+-- ever appears: delete this section and the two pointer comments above.
+-- DESIGNED (non-transcript) ask + grant, quiz-final path:
+local naraiQuizAskNode = quizEndNode:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Then say it proudly: YES, I WANT TO BECOME A PALADIN!" })
+naraiQuizAskNode:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, reset = true, text = "SO BE IT! You are a paladin now. The cellar door below will open for you." }, function(player) return player:getVocation():getId() == VOCATION.ID.NONE end, function(player)
+	if player:getVocation():getId() ~= VOCATION.ID.NONE then
+		return
+	end
+	player:setVocation(Vocation(VOCATION.ID.PALADIN))
+	player:setStorageValue(4533, 1)
+end)
+-- DESIGNED (non-transcript) ask + grant, short-lecture path (same shape):
+local naraiShortAskNode = shortNoNode:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Then say it proudly: YES, I WANT TO BECOME A PALADIN!" })
+naraiShortAskNode:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, reset = true, text = "SO BE IT! You are a paladin now. The cellar door below will open for you." }, function(player) return player:getVocation():getId() == VOCATION.ID.NONE end, function(player)
+	if player:getVocation():getId() ~= VOCATION.ID.NONE then
+		return
+	end
+	player:setVocation(Vocation(VOCATION.ID.PALADIN))
+	player:setStorageValue(4533, 1)
+end)
+-- The DESIGNED ask "no" is deliberately unrecorded (falls to the root
+-- "no" node -> hi-no text), mirroring Estrella's grant-ask "no".
 
 -- Narai needs NO default callback: quiz invalids are explicit children
 -- ("wand", "magic"), and no transcript "(any)" line exists for her.

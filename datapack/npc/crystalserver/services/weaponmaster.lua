@@ -1,3 +1,6 @@
+-- Weaponmaster -- s2ward transcript port (Isle_of_Destiny/Weaponmaster.txt), legacy KeywordHandler pattern (skeleton-preserving).
+-- NO transcript greet wired: hi #1 is pre-weapon state, hi #2 is post-weapon state (engine default greet applies; OPEN). Weapon descriptions are dialogue text, wired flat.
+-- The 'yes' weapon grant is NOT wired: context-gated AND an item grant (no items from transcripts; OPEN). Transcript speaker typo 'Weaponmasterr:' on the yes line is recorded in the spec, not wired. See npc-leak-program/specs/s2ward/weaponmaster.md.
 local internalNpcName = "Weaponmaster"
 local npcType = Game.createNpcType(internalNpcName)
 local npcConfig = {}
@@ -49,6 +52,20 @@ end
 npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
+
+keywordHandler:addKeyword({ "choice" }, StdModule.say, { npcHandler = npcHandler, text = "You can choose a daramian mace, a steel axe or a jagged sword!" })
+keywordHandler:addKeyword({ "daramian mace" }, StdModule.say, { npcHandler = npcHandler, text = {
+		"The first rule of club fighting is: you do not talk about club fighting! But let us ignore this rule for a moment. ...",
+		"The daramian mace is obviously used in the mace fighting style. Maces tend to be a bit more defensive then other weapon category. ...",
+		"This becomes especially interesting when using two handed weapons without the protection of a shield. So shall the daramian mace become your weapon of choice?",
+	} })
+keywordHandler:addKeyword({ "steel axe" }, StdModule.say, { npcHandler = npcHandler, text = "The steel axe suits the style of axe fighters well. Axes tend to be better for attacking then for defense, which becomes most important while using two handed weapons. Do you really want to choose the steel axe as your weapon?" })
+keywordHandler:addKeyword({ "jagged sword" }, StdModule.say, { npcHandler = npcHandler, text = {
+		"Sword fighting is a balanced style, not giving up attack power for defense or the other way round. Swords are not as damaging as comparable axes or defensive as comparable maces but does neither share their weaknesses. ...",
+		"Do you want to take the jagged sword as your first weapon?",
+	} })
+
+npcHandler:setMessage(MESSAGE_FAREWELL, "Farewell then, adventurer!")
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 

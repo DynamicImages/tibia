@@ -80,7 +80,31 @@ local function creatureSayCallback(npc, creature, type, message)
 	end
 end
 
+-- Audit (Worker C, Phase 3): lore from s2ward Liberty_Bay/Bounac/Onfroi.txt;
+-- shop, yselda quest callback, greet untouched (see specs/audit/onfroi.md).
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "They call me TRAVELLER! Yehees! Oh, I mean, no - NO! They call me Onfroi. I am Onfroi, the wizard. Pleased to meet you, traveller!" })
+keywordHandler:addKeyword({ "onfroi" }, StdModule.say, { npcHandler = npcHandler, text = "Oh yes, that's me, indeed!" })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am the local healer currently. Well, most of the time. I'm actually a well-known wizard, you might not know me, though." })
+keywordHandler:addKeyword({ "bounac" }, StdModule.say, { npcHandler = npcHandler, text = "A fine place, I absolutely love it here. Time and space for all my experiments and I'm free to do as I please." })
+keywordHandler:addKeyword({ "spectulus" }, StdModule.say, { npcHandler = npcHandler, text = "You know him? Spectulus is a very old friend of mine! We haven't seen in years now, however. I wonder how he's doing...!" })
+keywordHandler:addKeyword({ "lesh the seer" }, StdModule.say, { npcHandler = npcHandler, text = "Lesh is a mysterium, an enigma. A big, unstable question mark. He knows nothing about healing magic and I don't know what he does to people." })
+keywordHandler:addKeyword({ "john the carpenter" }, StdModule.say, { npcHandler = npcHandler, text = "John is not here, we had to send him out of town for medicine as even I couldn't treat his bite." })
+keywordHandler:addKeyword({ "wes the smith" }, StdModule.say, { npcHandler = npcHandler, text = "The blacksmith has some quite handy tools. He helped me building some of the machinery I need during my experiments." })
+keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, text = {"Oh you mean Kesar, he is quite alright. I like him. You know, the whole part of him trying not to act like a king. ...", "It's adorable. And of course he is. A true king, I mean."} })
+keywordHandler:addKeyword({ "dal the huntress" }, StdModule.say, { npcHandler = npcHandler, text = "Dal is always kind to me. And I have the most refreshing conversations with her." })
+keywordHandler:addKeyword({ "jehan the baker" }, StdModule.say, { npcHandler = npcHandler, text = "Jehan makes some delicious pastry. You got to try it." })
+keywordHandler:addKeyword({ "fral the butcher" }, StdModule.say, { npcHandler = npcHandler, text = "We have an excellent butcher in town, skilled and knowledgeable in all things meat." })
+keywordHandler:addKeyword({ "evrard the miller" }, StdModule.say, { npcHandler = npcHandler, text = "Evrard is our miller, he's very honest and trustworthy." })
+keywordHandler:addKeyword({ "innkeeper alphonse" }, StdModule.say, { npcHandler = npcHandler, text = "I don't visit the inn much but Alphonse is a nice person." })
+keywordHandler:addKeyword({ "augustin" }, StdModule.say, { npcHandler = npcHandler, text = "Kesar's royal trader, he trades in the most peculiar wares." })
+keywordHandler:addKeyword({ "siege" }, StdModule.say, { npcHandler = npcHandler, text = "Pah, the siege. It's horrible! Nobody can finish their experiments... well I can't for one... it's unbearable." })
+keywordHandler:addKeyword({ "drume" }, StdModule.say, { npcHandler = npcHandler, text = "Pah, the siege. It's horrible! Nobody can finish their experiments... well I can't for one... it's unbearable." })
+keywordHandler:addKeyword({ "potion" }, StdModule.say, { npcHandler = npcHandler, text = "We offer health, spirit and mana potions in up to four sizes: normal, strong, great and ultimate. Ask me for a trade to see my offers." })
+local vialNode = keywordHandler:addKeyword({ "vial" }, StdModule.say, { npcHandler = npcHandler, text = "Well, you could ask me for a trade to deposit your flasks, but you can also do it old style. I will pay you 5 gold for every empty vial and potion flask. Ok?" })
+vialNode:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, text = "Hmm, but please keep Tibia litter free." })
+
 npcHandler:setMessage(MESSAGE_GREET, "Oh, a customer! Welcome to my magic shop. What can I do for you?")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Farewell, traveller...")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 

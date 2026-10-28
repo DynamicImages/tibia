@@ -189,6 +189,120 @@ local function creatureSayCallback(cid, type, msg)
 			storeTalkCid[cid] = 9
 		end
 	end
+	-- Transcript chat (fandom + .br, Phase 3 Worker B): post-tutorial chat ONLY, gated to storage == 13.
+	-- Tutorial stages 0-12 cannot reach this block. 'hints' wires the FIRST transcript response verbatim;
+	-- 29 further sourced hints responses exist and selection is OPEN (see specs/parser/santiago.md).
+	-- 'tom' (.br only), 'dallheim'/'zerbrus' (both spellings, one shared response) and
+	-- 'rookgard'/'rookgaard' (sic + Zirella-sourced spelling) are wired as aliases. 'yes' uses exact match.
+	if player:getStorageValue(Storage.RookgaardTutorialIsland.SantiagoNpcGreetStorage) == 13 then
+		if msgcontains(msg, 'keywords') then
+			npcHandler:say('Right, this was a keyword. But actually there are more interesting topics to talk about.', cid)
+		elseif msgcontains(msg, 'job') then
+			npcHandler:say('I catch fish for a living. But I\'m telling you, those cockroaches are ruining me.', cid)
+		elseif msgcontains(msg, 'name') then
+			npcHandler:say('Oh, my name is Santiago. I could tell you some gossip about me, harhar. I also know many stories.', cid)
+		elseif msgcontains(msg, 'time') then
+			npcHandler:say('Time is passing slowly on Rookgaard, I can tell you!', cid)
+		elseif msgcontains(msg, 'rookgard') or msgcontains(msg, 'rookgaard') then
+			npcHandler:say('We are currently south of the village of Rookgaard, just follow the path to the east. Once you are there, you will meet many other citizens.', cid)
+		elseif msgcontains(msg, 'main') then
+			npcHandler:say('The main continent is so much bigger than Rookgaard. You can travel there once you are level 8 and have chosen a vocation.', cid)
+		elseif msgcontains(msg, 'vocation') then
+			npcHandler:say('The Tibian vocations are knight, paladin, sorcerer and druid, each of them has its own specialities.', cid)
+		elseif msgcontains(msg, 'knight') then
+			npcHandler:say('Knights are strong melee fighters. They usually use weapons such as swords, clubs or axes.', cid)
+		elseif msgcontains(msg, 'druid') then
+			npcHandler:say('Druids are nature magic users, specialised in earth, ice and healing.', cid)
+		elseif msgcontains(msg, 'paladin') then
+			npcHandler:say('Paladins are distance fighters and holy magic users. They outrun their enemies and shoot them with arrows or bolts.', cid)
+		elseif msgcontains(msg, 'sorcerer') then
+			npcHandler:say('Sorcerers are elemental magic users, specialised in fire, energy and death magic.', cid)
+		elseif msgcontains(msg, 'cockroach') then
+			npcHandler:say('Every morning, I\'m missing about a dozen fishes. Once, I\'ve seen one of those beasts nibbling on a fish! They are SO disgusting!', cid)
+		elseif msgcontains(msg, 'tibia') then
+			npcHandler:say('Tibia is a huge world with many cities - most of them threatened by monsters. If you help us fighting them, you will earn experience and grow into a strong warrior.', cid)
+		elseif msgcontains(msg, 'cities') then
+			npcHandler:say('There are many cities on the main continent, much bigger than our little village here. You should visit all of them!', cid)
+		elseif msgcontains(msg, 'monsters') then
+			npcHandler:say('Here on Rookgaard, we are lucky that the monsters threatening our village are rather weak. I wouldn\'t want to have the dragons and demons of the main continent here!', cid)
+		elseif msgcontains(msg, 'dragons') then
+			npcHandler:say('You\'ll never forget your first dragon. That is true even after all those years. Fierce beasts they are!', cid)
+		elseif msgcontains(msg, 'demons') then
+			npcHandler:say('There are numerous different demons all over Tibia. They mostly hide deep in dungeons, but sometimes they dare entering the human realm.', cid)
+		elseif msgcontains(msg, 'citizens') then
+			npcHandler:say('Most of the citizens are merchants. We have also two guards and a healer, and a teacher in our academy.', cid)
+		elseif msgcontains(msg, 'santiago') then
+			npcHandler:say('Everyone in Tibia has a job, and I\'m a fisherman! Well - I used to be a famous pirate, to be honest, but all those adventures were too much for me.', cid)
+		elseif msgcontains(msg, 'gossip') then
+			npcHandler:say('Did you hear that story about me catching this HUUUUGE fish?! It was so big that I couldn\'t pull it on board of my ship... and... and ...', cid)
+		elseif msgcontains(msg, 'stories') then
+			npcHandler:say('There are so many things I could tell you, I don\'t even know where to start! My best stories are about Svargrond and the explorer society.', cid)
+		elseif msgcontains(msg, 'merchants') then
+			npcHandler:say('We have a weapon smith called Obi, Dixi is selling armors and Al Dee is offering general tools. Also, you can buy potions from Lily. I think those are the most important people to trade with.', cid)
+		elseif msgcontains(msg, 'guards') then
+			npcHandler:say('The bridge guards Dallheim and Zerbrus can tell you which monsters are suitable for your level and where to find them.', cid)
+		elseif msgcontains(msg, 'healer') then
+			npcHandler:say('Our healer is called Cipfried. He guards the temple.', cid)
+		elseif msgcontains(msg, 'teacher') then
+			npcHandler:say('The teacher of the academy is called Seymour. The academy is just north of the temple.', cid)
+		elseif msgcontains(msg, 'fisherman') then
+			npcHandler:say('To be a fisherman, you only need a fishing rod and worms. You can become one too! Fishing rods can be bought in all cities, even in Rookgaard.', cid)
+		elseif msgcontains(msg, 'pirate') then
+			npcHandler:say('Oh, that life is over. I\'ve settled down. Fighting against those cockroaches is the only excitement I have nowadays, and that\'s already enough!', cid)
+		elseif msgcontains(msg, 'adventures') then
+			npcHandler:say('You\'ll experience more than enough adventures soon enough, I\'m sure! You look young and strong, Tibia awaits you!', cid)
+		elseif msgcontains(msg, 'svargrond') then
+			npcHandler:say({
+				'There was a huge fuzz about it. Actually no one ever knew that it existed until a while ago when the sea serpents which had blocked the sea passage there suddenly disappeared',
+				'Nowadays there is a barbarian settlement, and I heard that you need to win a drinking contest to become an inhabitant! Now that\'s something!',
+				'Also, there are many different types of fish. They catch them through ice holes there.',
+			}, cid)
+		elseif msgcontains(msg, 'explorer society') then
+			npcHandler:say('The explorer society has always work for brave adventurers. You can join them in Port Hope or Northport once you arrive on the main continent.', cid)
+		elseif msgcontains(msg, 'port hope') then
+			npcHandler:say('That\'s a small settlement in the south of Tibia. The jungle of Tiquanda is all around it. There are many places to discover like Banuta, Trapwood or Chor.', cid)
+		elseif msgcontains(msg, 'northport') then
+			npcHandler:say('That\'s a very small village near one of the main cities, Carlin. I considered living there because it\'s almost as quiet as Rookgaard.', cid)
+		elseif msgcontains(msg, 'banuta') then
+			npcHandler:say('That is the name of the ape town. They say there is an ape who can talk! I don\'t believe that, harharhar!', cid)
+		elseif msgcontains(msg, 'chor') then
+			npcHandler:say('This place was discovered some years ago. It\'s a lizard town and those snake-human mixed thingies are still there! I wonder why they haven\'t been discovered earlier.', cid)
+		elseif msgcontains(msg, 'trapwood') then
+			npcHandler:say('Wild horses couldn\'t drag me there!! Evil little beasts called dworcs live there. They use a weird type of voodoo magic.', cid)
+		elseif msgcontains(msg, 'trade') then
+			npcHandler:say('Oh sorry, I don\'t trade. But if you meet other citizens, it can\'t hurt to ask them for a trade! If they have offers or buy your stuff, they\'ll tell you.', cid)
+		elseif msgcontains(msg, 'obi') then
+			npcHandler:say('Obi is a skilled smith. If you need weapons, you can buy them at his shop.', cid)
+		elseif msgcontains(msg, 'dixi') then
+			npcHandler:say('She\'s Obi\'s granddaughter and deals with armors and shields, just upstairs from Obi\'s shop.', cid)
+		elseif msgcontains(msg, 'al dee') then
+			npcHandler:say('Al Dee sells tools such as torches, ropes and shovels. You will learn about them soon!', cid)
+		elseif msgcontains(msg, 'lily') then
+			npcHandler:say('Lily\'s shop is just behind the bridge that leads to the village. She sells potions which will refill your health or cure poison.', cid)
+		elseif msgcontains(msg, 'dallheim') or msgcontains(msg, 'zerbrus') then
+			npcHandler:say('He\'s a great warrior. He can also tell you much about monsters and dungeons on this island.', cid)
+		elseif msgcontains(msg, 'cipfried') then
+			npcHandler:say('Visiting Cipfried is a good idea if you are badly injured or poisoned. Just ask him for a heal.', cid)
+		elseif msgcontains(msg, 'seymour') then
+			npcHandler:say('Seymour is a teacher running the academy. He has many important information about Tibia.', cid)
+		elseif msgcontains(msg, 'experience') then
+			npcHandler:say('Earning experience and gaining levels will make you stronger. It\'s all about power in Tibia!', cid)
+		elseif msgcontains(msg, 'warrior') then
+			npcHandler:say('Well, everybody is a \'warrior\' in general. You can choose between four vocations once you are level 8.', cid)
+		elseif msgcontains(msg, 'quest') then
+			npcHandler:say('I think apart from killing cockroaches there\'s no quest I could give you. There are many more quests on the main continent, just ask around!', cid)
+		elseif msgcontains(msg, 'oracle') then
+			npcHandler:say('Oh, you\'re a bit young to hear about the oracle. Be patient, you\'ll learn everything in time.', cid)
+		elseif msgcontains(msg, 'skip tutorial') then
+			npcHandler:say('Oh, so you know everything about Tibia already? Do you really want to skip the tutorial?', cid)
+		elseif msg == 'yes' then
+			npcHandler:say('Well, then good luck and take care!', cid)
+		elseif msgcontains(msg, 'tom') then
+			npcHandler:say('He\'s the locla tanner. You could try selling fresh corpses or leather to him.', cid)
+		elseif msgcontains(msg, 'hints') then
+			npcHandler:say('If you don\'t know the meaning of an icon on the right side, move the mouse cursor on it and wait a moment.', cid)
+		end
+	end
 	return true
 end
 

@@ -231,6 +231,9 @@ keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, t
 -- NOTE: the converter-added "seal" keyword was removed here (2026-10-25 fix
 -- lane): it shadowed the "seventh seal" callback branch. Its text now
 -- lives in the callback's "seal" branch, after "seventh seal".
+-- leak-first Batch 1 special case (bansheequeen.npc): the one gap line; seal/kiss/spectral already served.
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "It hurts me to even think about my mortal past. Its long lost and forgotten. So don't ask me about it!" })
+
 npcHandler:setMessage(MESSAGE_GREET, "Be greeted, dear visitor. Come and {stay} ... a while.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "We will meet again, |PLAYERNAME|.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Yes, flee from death. But know it shall be always one step behind you.")

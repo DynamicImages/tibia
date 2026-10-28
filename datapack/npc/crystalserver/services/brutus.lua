@@ -46,6 +46,14 @@ npcType.onThink = function(npc, interval)
 	npcHandler:onThink(npc, interval)
 end
 
+-- Audit (Worker C, Phase 3): arena-Brutus lore from fandom transcript;
+-- mechanics lines (fight/explain/rules/initiate/prizes/stakes/split) NOT wired (OPEN).
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "Maintaining this arena of course." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "Brutus is my name. Got any problems with that? Thought so." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "In battle, time is precious." })
+
+npcHandler:setMessage(MESSAGE_FAREWELL, "Good fight, good night.")
+
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table

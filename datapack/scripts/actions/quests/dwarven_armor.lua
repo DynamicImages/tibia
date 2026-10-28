@@ -19,8 +19,8 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 		return true
 	end
 
-	if player:getFreeCapacity() <= 100 then
-		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You need 100 cap or more to loot this!")
+	if player:getFreeCapacity() < 13000 then
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You need 130 oz of free capacity to loot this!")
 		return true
 	end
 

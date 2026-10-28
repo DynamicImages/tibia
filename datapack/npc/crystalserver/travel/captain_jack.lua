@@ -57,6 +57,24 @@ travelNode:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, r
 keywordHandler:addKeyword({ "passage" }, StdModule.say, { npcHandler = npcHandler, text = "I can travel you to {Tibia}." })
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I can travel you to {Tibia}." })
 
+-- leak-first pilot (ferrymanjack.npc): lore lines added verbatim from the
+-- leak. Serving job/passage/tibia-travel nodes are untouched (serving
+-- wins on those disagreements; see spec). "monastery" precedes "monk" on
+-- purpose (substring matching, insertion order).
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I'm m ol' Captain Jack." })
+keywordHandler:addKeyword({ "ship" }, StdModule.say, { npcHandler = npcHandler, text = "All right she's small. But she's a real beauty, don't you think?" })
+keywordHandler:addKeyword({ "ferry" }, StdModule.say, { npcHandler = npcHandler, text = "All right she's small. But she's a real beauty, don't you think?" })
+keywordHandler:addKeyword({ "wares" }, StdModule.say, { npcHandler = npcHandler, text = "They always need provisions from the cities, and they sell their wine there." })
+keywordHandler:addKeyword({ "traveller" }, StdModule.say, { npcHandler = npcHandler, text = "Sometimes pilgrims come to this place. And now and then a monk leaves the monastery for some time." })
+keywordHandler:addKeyword({ "trip" }, StdModule.say, { npcHandler = npcHandler, text = "Where do you want to go today?" })
+keywordHandler:addKeyword({ "carlin" }, StdModule.say, { npcHandler = npcHandler, text = "For some obscure political reason the monks never sail to Carlin or Thais directly." })
+keywordHandler:addKeyword({ "island" }, StdModule.say, { npcHandler = npcHandler, text = "This is the isle of the kings. All the great Tibian leaders have found their final rest here under the monastery." })
+keywordHandler:addKeyword({ "monastery" }, StdModule.say, { npcHandler = npcHandler, text = "The white raven monastery is a place of wisdom and contemplation, or so the monks say. Sounds like a pretty boring place to me! HAR HAR!" })
+keywordHandler:addKeyword({ "monk" }, StdModule.say, { npcHandler = npcHandler, text = "The order of the white raven." })
+keywordHandler:addKeyword({ "white", "raven" }, StdModule.say, { npcHandler = npcHandler, text = "I prefer parrots. And monkeys! And snakes! HAR! HAR!" })
+keywordHandler:addKeyword({ "sail" }, StdModule.say, { npcHandler = npcHandler, text = "I work as a kind of ferryman. I transport wares and travellers for the monks." })
+keywordHandler:addKeyword({ "captain" }, StdModule.say, { npcHandler = npcHandler, text = "I work as a kind of ferryman. I transport wares and travellers for the monks." })
+
 npcHandler:setMessage(MESSAGE_GREET, "Ahoy, matey. You are lucky to catch me here. I was preparing to set sail.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye. You are welcome.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye. You are welcome.")

@@ -123,6 +123,7 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setMessage(MESSAGE_GREET, "The Master is-is-is-is de-ad. Plea*chrrrrchk*se. Be. In. Mourning.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Goodbye. Human. Be-Be-Be-Be*chhhhrk*ing! Accom-com-com-co*chrkchhhrrrk*complished.")
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 

@@ -118,6 +118,7 @@ local node2 = keywordHandler:addKeyword({ "second addon" }, StdModule.say, { npc
 node2:addChildKeyword({ "yes" }, WayfarerSecond, {})
 node2:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Alright then. Come back when you got all neccessary items.", reset = true })
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_FAREWELL, "Goodbye erm... your name waz... erm...")
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

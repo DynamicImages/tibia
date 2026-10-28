@@ -42,6 +42,7 @@ npcType.onThink = function(npc, interval)
 end
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_FAREWELL, "Good fight, good night.")
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

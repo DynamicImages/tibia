@@ -68,6 +68,7 @@ keywordHandler:addKeyword(
 )
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_FAREWELL, "Bye bye. Come back with much money to trade soon.")
 
 npcConfig.shop = {
 	{ itemName = "advertisement sign", clientId = 17668, buy = 75 },

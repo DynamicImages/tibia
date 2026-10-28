@@ -74,6 +74,7 @@ keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, 
 
 npcHandler:setMessage(MESSAGE_WALKAWAY, "I hope to see you back soon.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_FAREWELL, "I hope to see you back soon, Player.")
 
 npcConfig.shop = {
 	{ itemName = "label", clientId = 3507, buy = 1 },

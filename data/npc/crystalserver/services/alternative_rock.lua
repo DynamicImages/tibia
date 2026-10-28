@@ -68,6 +68,7 @@ keywordHandler:addKeyword({ "help" }, StdModule.say, { npcHandler = npcHandler, 
 --keywordHandler:addKeyword({'captain'}, StdModule.say, {npcHandler = npcHandler, text = 'I am the captain of this ship.'})
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_FAREWELL, "Yeah yeah, no problem man.")
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

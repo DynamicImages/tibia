@@ -145,6 +145,7 @@ keywordHandler:addKeyword({ "trouser" }, StdModule.say, { npcHandler = npcHandle
 
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Yeah, get lost.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_FAREWELL, "That's music in my ears.")
 
 
 npcConfig.voices = {

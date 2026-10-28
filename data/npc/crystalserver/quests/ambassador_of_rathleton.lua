@@ -76,6 +76,7 @@ keywordHandler:addKeyword({ "present" }, StdModule.say, {
 	return player:getStorageValue(Storage.Kilmaresh.Third.Recovering) == 2
 end)
 npcHandler:setMessage(MESSAGE_GREET, "Greetings, friend.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Farewell.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Well, bye then.")
 
 npcHandler:setCallback(CALLBACK_SET_INTERACTION, onAddFocus)

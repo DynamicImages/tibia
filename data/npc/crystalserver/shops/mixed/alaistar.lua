@@ -127,5 +127,6 @@ end
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_FAREWELL, "Don't waste everything at once! Always in a hurry, eh?")
 
 npcType:register(npcConfig)

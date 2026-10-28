@@ -38,6 +38,7 @@ npcType.onThink = function(npc, interval)
 end
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_FAREWELL, "All go away.")
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

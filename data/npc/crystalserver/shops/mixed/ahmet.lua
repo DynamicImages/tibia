@@ -198,6 +198,7 @@ keywordHandler:addKeyword({ "undeath" }, StdModule.say, { npcHandler = npcHandle
 keywordHandler:addKeyword({ "worm" }, StdModule.say, { npcHandler = npcHandler, text = "I sell worms only in sixpacks for 5 gold each, how many sixpacks of worms do you want to buy?" })
 keywordHandler:addKeyword({ "worms" }, StdModule.say, { npcHandler = npcHandler, text = "I sell worms only in sixpacks for 5 gold each, how many sixpacks of worms do you want to buy?" })
 npcHandler:setMessage(MESSAGE_GREET, "Be mourned pilgrim in flesh. I'm selling general goods. Just ask me for a {trade}.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "What do you mean with 'bye'?? You got to stay here dutifully!!")
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 

@@ -70,6 +70,7 @@ keywordHandler:addKeyword({ "fruit" }, StdModule.say, { npcHandler = npcHandler,
 keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It is |TIME| right now." })
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_FAREWELL, "May the gods bless your travels Player.")
 
 npcConfig.shop = {
 	{ itemName = "banana", clientId = 3587, buy = 2 },

@@ -77,6 +77,7 @@ keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler,
 keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "<Gulp gulp>....Ahhhh." })
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_GREET, "<Gulp>... Hellooo<burp>oo!")
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

@@ -74,8 +74,12 @@ end
 -- (no return to IoD exists), so the single sailing needs no flag; no storages.lua edit is needed.
 -- Sailing order mirrors the_oracle.lua (say, setTown, effect, teleport, effect) so no state
 -- is read after the teleport (FocusModule releases the interaction on teleport).
-local function kurtTravelHandler(npc, creature, message, keywords, parameters, node)
-	local player = Player(creature)
+-- 5-arg crystal KeywordNode callback form: KeywordNode:processMessage calls
+-- callback(cid, message, keywords, parameters, node). The previous 6-arg legacy
+-- form (npc, creature, ...) received the "yes"/"no" string as creature, so
+-- Player(creature) was nil and every yes/no child silently returned false.
+local function kurtTravelHandler(cid, message, keywords, parameters, node)
+	local player = Player(cid)
 	if not player then
 		return false
 	end
@@ -84,15 +88,15 @@ local function kurtTravelHandler(npc, creature, message, keywords, parameters, n
 		-- Transcript 'no' turn, verbatim (Captain_Kurt.txt, final 'no' turn). "Thais Peninsula"
 		-- inside this quoted line is NOT wired as a destination (it has no description turn of
 		-- its own and no town id); the line is quoted speech, not a destination list.
-		npcHandler:say("Changed yer mind? What city d'ya wanna head to, Ab'Dendriel, Ankrahmun, Carlin, Darashia, Edron, Liberty Bay, Port Hope, Thais, Thais Peninsula or Venore?", npc, creature)
+		npcHandler:say("Changed yer mind? What city d'ya wanna head to, Ab'Dendriel, Ankrahmun, Carlin, Darashia, Edron, Liberty Bay, Port Hope, Thais, Thais Peninsula or Venore?", cid)
 		-- Back to city choice (captain_dreadnought.lua decline idiom); no state changed, no town set.
-		npcHandler.keywordHandler:moveUp(creature, 1)
+		npcHandler.keywordHandler:moveUp(cid, 1)
 		return true
 	end
 
 	-- Gate 1 (FIRST): vocation. Transcript passage/sail/travel refusal, verbatim.
 	if player:getVocation():getId() == VOCATION.ID.NONE then
-		npcHandler:say("Nope, yer not going anywhere. Can't transport ya without a vocation, y'know?", npc, creature)
+		npcHandler:say("Nope, yer not going anywhere. Can't transport ya without a vocation, y'know?", cid)
 		return true
 	end
 
@@ -101,13 +105,13 @@ local function kurtTravelHandler(npc, creature, message, keywords, parameters, n
 	-- sourced premium texts are the city-line prefix ("Only for premium travellers!") and the
 	-- 'premium'-topic line; neither is a refusal turn. PARENT APPROVAL OWED on this wording.
 	if parameters.premium == true and not player:isPremium() then
-		npcHandler:say("Only for premium travellers! You need a premium account to sail to " .. parameters.townName .. ".", npc, creature)
+		npcHandler:say("Only for premium travellers! You need a premium account to sail to " .. parameters.townName .. ".", cid)
 		return true
 	end
 
 	-- Sail (free, once; no money taken). Sail line is the transcript's only sail-outcome
 	-- line, verbatim (Captain_Kurt.txt, final 'yes' turn).
-	npcHandler:say("And off we go! If yer lost, dun forget t'talk to Hector at the port for directions to get a head start!", npc, creature)
+	npcHandler:say("And off we go! If yer lost, dun forget t'talk to Hector at the port for directions to get a head start!", cid)
 	player:setTown(Town(parameters.townId))
 	player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
 	player:teleportTo(Town(parameters.townId):getTemplePosition())

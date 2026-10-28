@@ -256,6 +256,20 @@ generator: anchors must be column-0; 18 further ready specs with
 indented (callback) anchors were reclassified to review, leaving
 244 ready in the regenerated queue.
 
+**Gap-fill batch 2 — 24 prover-proven MESSAGE_FAREWELL fills, commit `a1fc2e50` (LOCAL ONLY, not pushed — branch push on hold pending A 149 Batch 2 verification).**
+Proof 24/25: A Strange Fellow, A Swan, Admiral Wyrmslicer, Adrenius,
+Ahmet, Alaistar, Albinius, Aldo, Alternative Rock, Ambassador Of
+Rathleton, An Ancient Priest, An Imprisoned Goblin, Appaloosa, Ariella,
+Asima, Asnarus, Auron, Barazbaz, Barney, Bonifacius, Borkas, Bozarn,
+Braden, Bradford — each returned its exact s2ward farewell line on
+`bye`; storage untouched, session log clean. Proof:
+`npc-leak-program/auto-converter/bulk/gap-fills/results-batch2.jsonl`.
+HELD OUT: Atrad — its greetCallback refuses focus unless the player
+has CONDITION_FIRE and assassin outfit 152/156, so the standard
+hi→bye walk never focuses (greet and bye both silent); its farewell
+needs a state-gated proof, not a flat fill. Proven-subset derivation
+now automated (`proven_subset.py`, validated against the pilot).
+
 ### 1C. DONE + BANKED, NO SPAWN (per Jared's ruling — never place in map)
 
 **Jelly (Candia) + Candra (Marapur/Silvertides) — commit `99c71f81`.**

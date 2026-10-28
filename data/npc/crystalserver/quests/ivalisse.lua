@@ -122,6 +122,7 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setMessage(MESSAGE_GREET, "Hello, worshiper of the Astral Shapers! Welcome to the temple! While you are here to pay tribute, you can also learn something about the ancient art of imbuing.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Goodbye, have a pleasant day. Oh, farewell!")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Oh... farewell, child.")
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

@@ -185,6 +185,7 @@ nodeLevels:addChildKeyword({ "8" }, StdModule.say, { npcHandler = npcHandler, on
 nodeLevels:addChildKeyword({ "1" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 1 I have {Bruise Bane} for free and {Lesser Front Sweep} for free." })
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

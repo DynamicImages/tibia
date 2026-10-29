@@ -564,6 +564,23 @@ since landed on this shared branch — pushing batch 3 now would
 carry those too, so it waits until the lanes' push sequencing is
 decided rather than repeating the batch-2 cross-carry.
 
+**Skeleton batch 4 — 15 prover-proven keyword fills (303 nodes),
+commit `12325e97` (LOCAL ONLY, push held with batch 3).**
+13 NPCs fully proven, 2 partial (proven nodes only). Proof:
+`npc-leak-program/auto-converter/bulk/gap-fills/results-skel-batch4-merged.jsonl`
+13/15 PASS, 2 FAIL-node (4 pre-restart records + 11 resumed
+records after a runtime restart killed the driver mid-batch; the
+recovery run over-ran its slice by 4 NPCs and those unpatched
+0/N records were discarded, never committed). Storage untouched
+(49 rows), log clean. 3 nodes HELD
+(`skeleton_held_batch4.json`): Fynn ice shelf by elf, guildhall
+by guild (shadows); Fyodor soirée — NEW encoding-unproven class
+(non-ASCII keyword, empty observation, no shadow, zero serving
+files carry a non-ASCII keyword; whether a real client encoding
+matches is an open question). Prover restored md5-verified (15
+files), lock released, MySQL stopped. Serving files only; no
+spawns placed.
+
 **Skeleton batch 2 — 15 prover-proven keyword fills (252 nodes),
 commit `0e101ca1`.**
 12 NPCs fully proven, 3 partial (proven nodes only). Proof:

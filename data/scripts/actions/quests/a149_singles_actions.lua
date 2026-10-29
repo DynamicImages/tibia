@@ -9,7 +9,10 @@
 --   * research-inputs/orts2 data/scripts/actions/quests/hunter_outfits.lua (33216)
 --   * research-inputs/orts2 data/scripts/actions/locations/kazordoon/ (50237, 50238)
 -- Fork keys (verified):
---   Storage.SeaOfLightQuest.Questline = 600283 (serving Shoddy Beggar family)
+--   Storage.Quest.U8_54.SeaOfLight.Questline = 42616 (serving crystal
+--     Spectulus family; the 4225 gate below was rewritten to it with
+--     the mission-3 batch — the old fork-key gate blocked every
+--     serving-family player, whose fork key reads -1 < 8)
 --   Storage.thievesGuild.Mission06 = 600472 (serving Bertram/Chantalle family)
 --   Storage.Quest.U8_2.TheThievesGuildQuest.StealFromThieves = 41727
 --   Storage.Quest.U7_8.HunterOutfits.HunterMusicSheet01-04 = 40788-40791
@@ -42,11 +45,14 @@
 --     floor via getThing iteration (fork has no Tile:getItems()).
 -- One Action per aid.
 
--- 4225: Sea of Light ice cube. Questline < 8 -> return false (fall
--- through, no effect); otherwise teleport + TELEPORT.
+-- 4225: Sea of Light ice cube. Serving-family Questline < 8 -> return
+-- false (fall through, no effect); otherwise teleport + TELEPORT.
+-- (Serving family U8_54 = 42616; see header note. The ice cube is item
+-- 7741 at (32011, 31709, 7), the well tile; the lair entry is the
+-- mission-3 DESTINATION (32017, 31730, 8).)
 local seaOfLight4225 = Action()
 function seaOfLight4225.onUse(player, item, fromPosition, target, toPosition, isHotkey)
-	if player:getStorageValue(Storage.SeaOfLightQuest.Questline) < 8 then
+	if player:getStorageValue(Storage.Quest.U8_54.SeaOfLight.Questline) < 8 then
 		return false
 	end
 	local destination = Position(32017, 31730, 8)

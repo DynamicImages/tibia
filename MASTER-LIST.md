@@ -547,7 +547,7 @@ reorder vs hold. Prover restored md5-verified (15 files), lock
 released, MySQL stopped. Serving files only; no spawns placed.
 
 **Skeleton batch 3 — 15 prover-proven keyword fills (279 nodes),
-commit `807a0d2c` (LOCAL ONLY, push held — see below).**
+commit `807a0d2c` (pushed 2026-10-29, Round-2 batch-end push; rebased as `67b1e9dd`).**
 13 NPCs fully proven, 2 partial (proven nodes only). Proof:
 `npc-leak-program/auto-converter/bulk/gap-fills/results-skel-batch3.jsonl`
 13/15 PASS, 2 FAIL-node; storage untouched (49 rows), log clean.
@@ -557,15 +557,10 @@ earlier general keyword: fears by fear, ice shelf by elf (inside
 like tfs.pid, holds a launcher pid — the mariadbd needed a direct
 kill by prover datadir; verify by process, not pidfile. Prover
 restored md5-verified (15 files), lock released, MySQL stopped.
-Serving files only; no spawns placed. **Push HELD pending parent
-direction:** the batch-2 push also carried the quest lane's A149
-B3–B7 commits, and new quest-lane commits (P0/P1P2 batch 1) have
-since landed on this shared branch — pushing batch 3 now would
-carry those too, so it waits until the lanes' push sequencing is
-decided rather than repeating the batch-2 cross-carry.
+Serving files only; no spawns placed. **Pushed 2026-10-29** with the Round-2 batch-end push (push sequencing decided; batch content rides as `67b1e9dd`).
 
 **Skeleton batch 4 — 15 prover-proven keyword fills (303 nodes),
-commit `12325e97` (LOCAL ONLY, push held with batch 3).**
+commit `12325e97` (pushed 2026-10-29 with batch 3; rebased as `08820a3d`).**
 13 NPCs fully proven, 2 partial (proven nodes only). Proof:
 `npc-leak-program/auto-converter/bulk/gap-fills/results-skel-batch4-merged.jsonl`
 13/15 PASS, 2 FAIL-node (4 pre-restart records + 11 resumed
@@ -582,7 +577,7 @@ files), lock released, MySQL stopped. Serving files only; no
 spawns placed.
 
 **Skeleton batch 5 — 15 prover-proven keyword fills (226 nodes),
-commit `b3088df2` (LOCAL ONLY, push held with batches 3+4).**
+commit `b3088df2` (pushed 2026-10-29 with batches 3+4; rebased as `c6e9749e`).**
 14 NPCs fully proven, 1 partial (proven nodes only). Proof:
 `npc-leak-program/auto-converter/bulk/gap-fills/results-skel-batch5.jsonl`
 14/15 PASS, 1 FAIL-node; storage untouched (49 rows), log clean.
@@ -611,7 +606,7 @@ lock released, MySQL stopped. Serving files only; no spawns
 placed.
 
 **Skeleton batch 6 — 15 prover-proven keyword fills (249 nodes),
-commit `e178b80c` (LOCAL ONLY, push held with batches 3–5).**
+commit `e178b80c` (pushed 2026-10-29 with batches 3–5; rebased as `0bdd69df`).**
 10 NPCs fully proven, 5 partial (proven nodes only). Proof:
 `npc-leak-program/auto-converter/bulk/gap-fills/results-skel-batch6.jsonl`
 10/15 PASS, 5 FAIL-node; storage untouched (49 rows), log clean.

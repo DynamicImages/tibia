@@ -489,6 +489,29 @@ Storage untouched (49 rows), session log clean. Proof:
 `npc-leak-program/auto-converter/bulk/gap-fills/results-greet7.jsonl`.
 Greet ready remaining: 18.
 
+**Greet batch 8 (FINAL) — 17 prover-proven MESSAGE_GREET fills, commit `64e0a3c5` (follow-up push queued).**
+16 clean PASS + Yanni proven by substitution under the
+Julian rule (spec "Salutations, |PLAYERNAME|. Welcome to
+the Ironhouse, warehouse of Abran Ironeye." rendered as
+"Salutations, Prover. Welcome to the Ironhouse, warehouse
+of Abran Ironeye.", every other character exact; source is
+the leak ADDRESS line with %N): Urkalio, Vanys,
+Vigintius, Vladruc, Vuzrog, Weaponmaster, Wesley, Xed,
+Yalahari, Yanni, Yasir, Yawno, Yulas, Zaidal, Zeronex,
+Zethra, Zirkon. Storage untouched (49 rows), session log
+clean. Proof:
+`npc-leak-program/auto-converter/bulk/gap-fills/results-greet8.jsonl`.
+**Zurak HELD (duplicate-name, same decision as its
+farewell hold):** the spawned NPC spoke "{Hurry} before
+zzomeone will zee uzz." — verbatim the legacy XML
+message_greet in both serving-tree zurak.xml and
+zurakarena.xml — not the patched crystal quests/zurak.lua
+line, so the crystal fill would be dead code against the
+spawned NPC. Which file should serve is the coordinator's
+call. **Flat-fill greet queue EXHAUSTED: 191 committed
+across batches 1–8, 2 held (Cillia custom-interaction,
+Zurak duplicate-name), 0 ready remaining.**
+
 ### 1C. DONE + BANKED, NO SPAWN (per Jared's ruling — never place in map)
 
 **Jelly (Candia) + Candra (Marapur/Silvertides) — commit `99c71f81`.**

@@ -49,6 +49,15 @@ end
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 npcHandler:setMessage(MESSAGE_GREET, "Welcome! I suppose you are looking for a trade.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Goodbye. It would be nice to see you again.")
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Fadil." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am a Darashian trader. I specialise in strange and unknown objects out of other dimensions. I know that sounds weird. But believe me, such things do exist!" })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It is 6:26 am." })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I'm interested in objects out of pure plasma or energy. If you really have the like of it ask me for a trade." })
+keywordHandler:addKeyword({ "buy" }, StdModule.say, { npcHandler = npcHandler, text = "I'm interested in objects out of pure plasma or energy. If you really have the like of it ask me for a trade." })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "I'm interested in objects out of pure plasma or energy. If you really have the like of it ask me for a trade." })
+keywordHandler:addKeyword({ "trade" }, StdModule.say, { npcHandler = npcHandler, text = "Of course, let's have a look." })
+keywordHandler:addKeyword({ "weapons" }, StdModule.say, { npcHandler = npcHandler, text = "I don't have any weapons to offer." })
+keywordHandler:addKeyword({ "armor" }, StdModule.say, { npcHandler = npcHandler, text = "I only buy plasmatic and energetic objects. If you have to offer something like this, ask me for a trade." })
 
 npcConfig.shop = {
 	{ itemName = "collar of blue plasma", clientId = 23542, sell = 6000 },

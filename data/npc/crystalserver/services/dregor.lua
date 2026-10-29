@@ -53,6 +53,13 @@ end
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 npcHandler:setMessage(MESSAGE_GREET, "Hi!")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I'm a security guard of the plant." })
+keywordHandler:addKeyword({ "plant" }, StdModule.say, { npcHandler = npcHandler, text = "The plant is of greatest value and has to be protected appropriately." })
+keywordHandler:addKeyword({ "magistrate" }, StdModule.say, { npcHandler = npcHandler, text = "I think the magistrate should invest in some form of army. With all the threads and hand we few guardsmen are not numerous enough to fight back." })
+keywordHandler:addKeyword({ "minotaurs" }, StdModule.say, { npcHandler = npcHandler, text = "They will never give up. There will be no peace until all of them are dead." })
+keywordHandler:addKeyword({ "maxxen" }, StdModule.say, { npcHandler = npcHandler, text = "That was the madman responsible for that walker incident. It many good men died that day but in the end order prevailed." })
+keywordHandler:addKeyword({ "captain caveworm" }, StdModule.say, { npcHandler = npcHandler, text = "Spare me that nonsense." })
+keywordHandler:addKeyword({ "stories" }, StdModule.say, { npcHandler = npcHandler, text = "We have everything under control and I have nothing to discuss with you. Move on. [walks away]" })
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

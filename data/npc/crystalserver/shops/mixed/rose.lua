@@ -95,6 +95,7 @@ end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_GREET, "Welcome to Crunor's finest warehouse, Simula.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")
 
 npcConfig.shop = {

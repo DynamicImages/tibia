@@ -447,6 +447,7 @@ nodeLevels:addChildKeyword({ "8" }, StdModule.say, { npcHandler = npcHandler, on
 nodeLevels:addChildKeyword({ "1" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 1 I have {Chill Out} for free, {Magic Patch} for free and {Mud Attack} for free." })
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_GREET, "Be mourned pilgrim in flesh. How can I help you, Simula? I'm a healer and also teach druid spells.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "May enlightenment be your path, Simula. Accept my thanks for your gift of silence.")
 
 -- npcType registering the npcConfig table

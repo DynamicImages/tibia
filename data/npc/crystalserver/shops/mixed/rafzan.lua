@@ -68,6 +68,7 @@ keywordHandler:addKeyword(
 )
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_GREET, "Hello, hello. Me peaceful, poor and honest goblin. Are you lookin' for trade or want to help me?")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Bye bye. Come back with much money to trade soon.")
 
 npcConfig.shop = {

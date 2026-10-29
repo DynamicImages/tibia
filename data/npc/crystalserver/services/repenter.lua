@@ -50,6 +50,7 @@ npcType.onCloseChannel = function(npc, creature)
 end
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_GREET, "I am sorry, it is not our custom to talk to outsiders. Please address our leader, Ashari.")
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

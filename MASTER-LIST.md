@@ -546,6 +546,25 @@ Shadowed topics await a coordinator call: specific-before-general
 reorder vs hold. Prover restored md5-verified (15 files), lock
 released, MySQL stopped. Serving files only; no spawns placed.
 
+**Skeleton batch 2 — 15 prover-proven keyword fills (252 nodes),
+commit `0e101ca1`.**
+12 NPCs fully proven, 3 partial (proven nodes only). Proof:
+`npc-leak-program/auto-converter/bulk/gap-fills/results-skel-batch2-merged.jsonl`
+12/15 PASS, 3 FAIL-node; storage untouched (49 rows), log clean.
+Christine re-proofed under the new encoding-equivalence rule: 3
+café nodes pass via=encoding (serving file holds UTF-8 C3 A9; 104
+crystal files already hold non-ASCII — the proof client's U+FFFD
+decoding is the artifact, not the content). 3 nodes HELD
+(`skeleton_held_batch2.json`), all shadowed by an earlier general
+keyword: grandmother by mother, barbarian test by barbarian,
+yalahari by yalahar. Teardown lesson: tfs.pid holds the setsid
+launcher pid, not ./tfs — batch 2's TFS survived as orphan pid
+49302 (prover-tree cwd) and needed a direct kill plus ~10 s
+graceful shutdown; verify zero ./tfs processes and closed ports,
+not just the pid file. Prover restored md5-verified (15 files),
+lock released, MySQL stopped. Serving files only; no spawns
+placed.
+
 ### 1C. DONE + BANKED, NO SPAWN (per Jared's ruling — never place in map)
 
 **Jelly (Candia) + Candra (Marapur/Silvertides) — commit `99c71f81`.**

@@ -416,6 +416,22 @@ with "Then not." + removeInteraction + resetNpc, so the flat
 MESSAGE_GREET never speaks (same custom-interaction class as
 its held farewell). Greet ready remaining: 143.
 
+**Greet batch 3 — 25 prover-proven MESSAGE_GREET fills, commit `72b3a3fb` (follow-up push queued after the 39-commit push).**
+Clean first run, 25/25 via the standard hi walk: Emily,
+Fadil, Falk, Fayla, Fergus, Fillias, Flint, Frank The
+Plank, Frok The Guard, Fynn, Fyodor, Gederas, George The
+Boyscout, Gladys, Gnomailion, Gnomejam, Gnomenursey,
+Gnomerrow, Gnomette, Gnomfurry, Gnomincia, Gnomux, Gordon,
+Graham, Grodrik. Storage untouched (49 rows), session log
+clean. Proof:
+`npc-leak-program/auto-converter/bulk/gap-fills/results-greet3.jsonl`.
+Gnomenursey's line is literally `<ignore>`, verified
+verbatim in its s2ward transcript. Greet ready remaining:
+118. Note: this batch's commit was held until the 39-commit
+branch push finished, so the push script would not read a
+moving HEAD — commit + MASTER-LIST close after the push
+landed.
+
 ### 1C. DONE + BANKED, NO SPAWN (per Jared's ruling — never place in map)
 
 **Jelly (Candia) + Candra (Marapur/Silvertides) — commit `99c71f81`.**

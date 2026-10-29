@@ -546,6 +546,24 @@ Shadowed topics await a coordinator call: specific-before-general
 reorder vs hold. Prover restored md5-verified (15 files), lock
 released, MySQL stopped. Serving files only; no spawns placed.
 
+**Skeleton batch 3 — 15 prover-proven keyword fills (279 nodes),
+commit `807a0d2c` (LOCAL ONLY, push held — see below).**
+13 NPCs fully proven, 2 partial (proven nodes only). Proof:
+`npc-leak-program/auto-converter/bulk/gap-fills/results-skel-batch3.jsonl`
+13/15 PASS, 2 FAIL-node; storage untouched (49 rows), log clean.
+3 nodes HELD (`skeleton_held_batch3.json`), all shadowed by an
+earlier general keyword: fears by fear, ice shelf by elf (inside
+'shelf'), guildhall by guild. Teardown refined again: mysqld.pid,
+like tfs.pid, holds a launcher pid — the mariadbd needed a direct
+kill by prover datadir; verify by process, not pidfile. Prover
+restored md5-verified (15 files), lock released, MySQL stopped.
+Serving files only; no spawns placed. **Push HELD pending parent
+direction:** the batch-2 push also carried the quest lane's A149
+B3–B7 commits, and new quest-lane commits (P0/P1P2 batch 1) have
+since landed on this shared branch — pushing batch 3 now would
+carry those too, so it waits until the lanes' push sequencing is
+decided rather than repeating the batch-2 cross-carry.
+
 **Skeleton batch 2 — 15 prover-proven keyword fills (252 nodes),
 commit `0e101ca1`.**
 12 NPCs fully proven, 3 partial (proven nodes only). Proof:

@@ -46,6 +46,7 @@ npcType.onCloseChannel = function(npc, creature)
 end
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_GREET, "SHHHHHHH, QUIET HERE! THIS IS THE SACRED PLACE OF THE DWARVEN GEOMANCERS!")
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

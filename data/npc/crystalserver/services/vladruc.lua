@@ -82,6 +82,7 @@ keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, 
 
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Go safely, and leave something of the happiness you bring!")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_GREET, "I am Vladruc Urghain and welcome you, Player, to my house.")
 
 -- npcType registering the npcConfig table
 

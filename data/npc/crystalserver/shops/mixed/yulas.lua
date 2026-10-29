@@ -65,6 +65,7 @@ keywordHandler:addKeyword({ "table" }, StdModule.say, { npcHandler = npcHandler,
 
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_GREET, "Welcome to the Plank and Treasurechest Market, Simula! Looking for furniture, I hope.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, Simula. Good bye.")
 
 npcConfig.shop = {

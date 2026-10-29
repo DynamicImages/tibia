@@ -76,6 +76,7 @@ keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, 
 
 npcHandler:setMessage(MESSAGE_WALKAWAY, "How rude...")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_GREET, "Salutations, |PLAYERNAME|. Welcome to the Ironhouse, warehouse of Abran Ironeye.")
 
 npcConfig.shop = {
 	{ itemName = "battle shield", clientId = 3413, sell = 95 },

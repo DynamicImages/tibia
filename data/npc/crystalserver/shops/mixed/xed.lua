@@ -84,6 +84,7 @@ keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, 
 
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Goodbye, and may the gods be with you.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_GREET, "Greetings, Simula. Welcome to the distance fighting booth of the Ironhouse where you can buy bows, crossbows and ammunit")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Goodbye Simula, and may the gods be with you.")
 
 npcConfig.shop = {

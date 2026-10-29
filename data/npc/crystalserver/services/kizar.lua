@@ -52,6 +52,26 @@ end
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 npcHandler:setMessage(MESSAGE_GREET, "Greetings, brave adventurer!")
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Kizar." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I'm kind of a butler of the First Dragon. I used to be a bard but I decided I needed a job change." })
+keywordHandler:addKeyword({ "butler" }, StdModule.say, {
+	npcHandler = npcHandler,
+	text = {
+		"He has no unreasonable demands so the job is acceptable. Sometimes he's moody and some of his demands are strange, especially the deliveries he orders now and then. ...",
+		"Well, rich and eccentric people are all the same, be they humans or dragons.",
+	},
+})
+keywordHandler:addKeyword({ "deliveries" }, StdModule.say, { npcHandler = npcHandler, text = "The boss has some kind of agreement with the amazons of the Green Claw Swamp. They sent us all the goods we need." })
+keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = "For a while they tried to train local wasps for deliveries, but later on they preferred to assign them to dragons." })
+keywordHandler:addKeyword({ "bard" }, StdModule.say, { npcHandler = npcHandler, text = "Yes, I travelled from town to town to perform my songs - sometimes for the populace, sometimes for the nobility. But eventually it took its toll on me." })
+keywordHandler:addKeyword({ "toll" }, StdModule.say, { npcHandler = npcHandler, text = "There is always this pressure and the possibility of failure. Also, there is a good chance that people hold you - a travelling stranger - responsible for everything from weather to bad harvests." })
+keywordHandler:addKeyword({ "responsible" }, StdModule.say, { npcHandler = npcHandler, text = "I couldn't stand the pressure anymore and decided I'd prefer working for a dragon." })
+keywordHandler:addKeyword({ "dragon" }, StdModule.say, { npcHandler = npcHandler, text = "Yes he hired me as his butler so to say. He is a real pain sometimes and requires me to bath in hot water - along with loads of vegetables. However, he is also not worse than my boss before him." })
+keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, text = "I was born and raised there. Later I travelled the whole world as a bard." })
+keywordHandler:addKeyword({ "gods" }, StdModule.say, { npcHandler = npcHandler, text = "I just try not to upset the gods." })
+keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, text = "He was here as a visitor years ago. He left after a heated argument and never returned." })
+keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "I wouldn't be surprised if that old scaleface hid it somewhere in his secret lair." })
+keywordHandler:addKeyword({ "chess" }, StdModule.say, { npcHandler = npcHandler, text = "Yes. At the time I invented it, it had little in common with the version you know today. I changed and perfected it step by step. But the backlash was horrible!" })
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

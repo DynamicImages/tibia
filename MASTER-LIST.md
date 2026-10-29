@@ -474,6 +474,21 @@ session log clean. Proof:
 `npc-leak-program/auto-converter/bulk/gap-fills/results-greet6.jsonl`.
 Greet ready remaining: 43.
 
+**Greet batch 7 — 25 prover-proven MESSAGE_GREET fills, commit `76e8b41a` (follow-up push queued).**
+24 clean PASS + Talphion proven by substitution under the
+Julian rule (spec "HIHOOOO |PLAYERNAME|! <waves his
+hands>" rendered as "HIHOOOO Prover! <waves his hands>",
+every other character exact; source is the leak ADDRESS
+line "HIHOOOO %N! <waves his hands>", gesture kept per the
+documented serving precedent): Salbra, Samir, Scott The
+Scout, Shadowpunch, Shalmar, Sharon, Shortsighted Dwarf,
+Silas, Sirik, Squeekquek, Storkus, Svenson, Swolt,
+Talphion, Tamed Lion, Tandros, Thomas, Toothless Tim,
+Torence, Tothdral, Trimegis, Tristan, Tulf, Uncle, Undal.
+Storage untouched (49 rows), session log clean. Proof:
+`npc-leak-program/auto-converter/bulk/gap-fills/results-greet7.jsonl`.
+Greet ready remaining: 18.
+
 ### 1C. DONE + BANKED, NO SPAWN (per Jared's ruling — never place in map)
 
 **Jelly (Candia) + Candra (Marapur/Silvertides) — commit `99c71f81`.**

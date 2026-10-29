@@ -128,6 +128,7 @@ keywordHandler:addKeyword({ "colossus" }, StdModule.say, { npcHandler = npcHandl
 
 npcHandler:setMessage(MESSAGE_FAREWELL, "HEY! CAREFUL WHERE YOU STEP!")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_GREET, "HIHOOOO |PLAYERNAME|! <waves his hands>")
 
 npcConfig.shop = {
 	{ itemName = "bolt", clientId = 3446, buy = 5 },

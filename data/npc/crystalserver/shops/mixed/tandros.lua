@@ -209,6 +209,7 @@ keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, 
 keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "I'm selling life and mana fluids, runes, wands, rods and spellbooks." })
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_GREET, "Be greeted Player, student of the arcane. If you're looking for potions, wands or runes, look at my wares.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Farewell, Player.")
 
 -- On buy npc shop message

@@ -463,6 +463,17 @@ untouched (49 rows), session log clean. Proof:
 `npc-leak-program/auto-converter/bulk/gap-fills/results-greet5.jsonl`.
 Greet ready remaining: 68.
 
+**Greet batch 6 — 25 prover-proven MESSAGE_GREET fills, commit `0550da1c` (follow-up push queued).**
+Clean first run, 25/25 via the standard hi walk: Old Rock
+Boy, Ormuhn, Orockle, Ottokar, Paolo, Parlan, Pat The
+Worker, Peaceful Pooka, Peggy, Perac, Percy Silverhand,
+Peremin, Pyro Peter, Pyromental, Rafzan, Rahkem, Ray,
+Rebel, Repenter, Rock Steady, Rodney, Roger The Worker,
+Rose, Ross, Rotem Valos. Storage untouched (49 rows),
+session log clean. Proof:
+`npc-leak-program/auto-converter/bulk/gap-fills/results-greet6.jsonl`.
+Greet ready remaining: 43.
+
 ### 1C. DONE + BANKED, NO SPAWN (per Jared's ruling — never place in map)
 
 **Jelly (Candia) + Candra (Marapur/Silvertides) — commit `99c71f81`.**

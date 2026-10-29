@@ -1099,6 +1099,38 @@ exhausted (Inquisition Count room shape REJECTED). Remaining path: attr-8
 reader fix + entrance-destination re-scan only. DO NOT BIND ANYTHING, DO NOT
 INVENT A HANDLER.
 
+**P1/P2 batch 1 — WIRED-UNVERIFIED 2026-10-28, serving `78c4958c` (10 files, 9 quests).**
+Source: `quest-deep-program/fast-quest/p1p2/` (pack audit as primary
+source; orts2/zimbadev/angelion mechanisms paraphrased, no wiki text,
+no foreign keys) + coordinator apply record
+`quest-deep-program/fast-quest/p1p2/COORDINATOR-APPLY-2026-10-28.md`.
+All 10 pass real `luac`; no duplicate binds vs serving + A149 files.
+Committed: Shattered Isles barrier, Children of the Revolution
+unserved parts, Explorer Society item-uses, Sea of Light mission 3,
+Hot Cuisine cookbook, Inukaya chest, New Frontier beaver/vines/retreat,
+Sea Serpent bait + telescope pick, Koshei amulet return. Proof queued
+behind skeleton batch 3 (prover lock held there; no prover contact by
+this lane). Census effect (baseline file untouched): 8 MISSING →
+PARTIAL (Shattered, Children, Explorer, Sea of Light, Hot Cuisine,
+Inukaya, New Frontier, Sea Serpent); Koshei is NOT in the 127 census.
+New tallies: VERIFIED 7/127 = 5.5% (unchanged), WIRED-UNVERIFIED 27
+(unchanged), PARTIAL 16, MISSING 77; +partial 50/127 = 39.4%.
+Coordinator fixes (worker output corrected before apply): Explorer
+flat 600073 → U7_6 40629 (serving Angus/Wyrdin family); New Frontier
+beaver flags are NESTED Mission02.Beaver1/2/3 (flat is nil, Mission02
+is a table, counter increments dropped); Sea Serpent U8_1 → U8_2 (U8_1
+has no TheHunt block; serving Haba uses U8_2); Koshei raw 50521 →
+SweatyCyclops.AmuletStatus 600296 (serving key). HELD, not committed:
+Blood Brothers (keys + fire-bug id), Foolish (4 keys), NF arena
+(Mission09 is a table, not a flag, + empty BOSSES/ARENA_TILES), Isle
+of Evil (Mission07 + KV question), Shadows of Yalahar (full key set),
+specs-only (White Raven tail, Scatterbrained, Blessed Stake, Tomes,
+Haba, Jean Pierre). Open flags: Sea of Light flat-vs-U8_54 family
+split (batch 1 follows flat, per A149 singles action); all
+PACK-EVIDENCE positions map-check at proof; Zalamon door inert until
+its cross-quest gate is confirmed; Sea Serpent sighting resolution
+still owed.
+
 ---
 
 ## 5. Quests TODO (program-queue order)

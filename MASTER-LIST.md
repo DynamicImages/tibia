@@ -528,6 +528,24 @@ Specs: `skeleton_specs.json` (151 ready / 2,686 nodes); 3 blocked
 wireable nodes). Prover restored md5-verified, lock released,
 MySQL stopped. Serving files only; no spawns placed.
 
+**Skeleton batch 1 — 15 prover-proven keyword fills (248 nodes),
+commit `80dd1197`.**
+10 NPCs fully proven, 5 partial (proven nodes only). Proof:
+`npc-leak-program/auto-converter/bulk/gap-fills/results-skel-batch1.jsonl`
+10/15 PASS, 5 FAIL-node; storage untouched (49 rows), log clean.
+7 nodes HELD, never committed blind
+(`skeleton_held_batch1.json`): 5 shadowed by an earlier general
+keyword (hopgoblin by goblin in both goblin NPCs, pirate treasure
+map by pirate, treasure map by the treasure alias, yalahari by
+yalahar) and 2 pattern-dead bracket keywords (Auron's [hidden]
+topics — checkMessage runs string.find without the plain flag, so
+'[' can never match literally). The generator now excludes
+bracket keywords as dead (also pruned Emily '[as female]' and
+Rebel 'name [east/west]' before they could fail in proof).
+Shadowed topics await a coordinator call: specific-before-general
+reorder vs hold. Prover restored md5-verified (15 files), lock
+released, MySQL stopped. Serving files only; no spawns placed.
+
 ### 1C. DONE + BANKED, NO SPAWN (per Jared's ruling — never place in map)
 
 **Jelly (Candia) + Candra (Marapur/Silvertides) — commit `99c71f81`.**

@@ -610,6 +610,19 @@ not just the pid file. Prover restored md5-verified (15 files),
 lock released, MySQL stopped. Serving files only; no spawns
 placed.
 
+**Skeleton batch 6 — 15 prover-proven keyword fills (249 nodes),
+commit `e178b80c` (LOCAL ONLY, push held with batches 3–5).**
+10 NPCs fully proven, 5 partial (proven nodes only). Proof:
+`npc-leak-program/auto-converter/bulk/gap-fills/results-skel-batch6.jsonl`
+10/15 PASS, 5 FAIL-node; storage untouched (49 rows), log clean.
+9 nodes HELD (`skeleton_held_batch6.json`), all shadows: Janz
+barbarian test by barbarian; Jason treasure map by treasure,
+pirate treasure map by pirate; Jimmy yalahari by yalahar; John
+treasure map by treasure; Kalvin free/premium/quest outfit by
+outfit, demon hunter by hunter. Prover restored md5-verified (15
+files), lock released, MySQL stopped. Serving files only; no
+spawns placed.
+
 ### 1C. DONE + BANKED, NO SPAWN (per Jared's ruling — never place in map)
 
 **Jelly (Candia) + Candra (Marapur/Silvertides) — commit `99c71f81`.**

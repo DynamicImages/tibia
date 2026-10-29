@@ -432,6 +432,26 @@ branch push finished, so the push script would not read a
 moving HEAD — commit + MASTER-LIST close after the push
 landed.
 
+**Greet batch 4 — 25 prover-proven MESSAGE_GREET fills, commit `c457312b` (follow-up push queued).**
+24 clean PASS + Julian proven by substitution (see below):
+Grubokk, Guard Inurta, Guard Senet, Guardian of the Deep
+Seas, Guide Meruka, Hamilton, Heavenly Messenger, Hemor
+the guard, Hexel, Humnog the guard, Imbul, Irvin, Isolde,
+Jack The Worker, James, Jason, Jimmy, John, John (Bounac),
+Jorge, Jossel, Julian, Kalvin, Kihil The Guard, Kizar.
+Storage untouched (49 rows), session log clean. Proof:
+`npc-leak-program/auto-converter/bulk/gap-fills/results-greet4.jsonl`.
+**Pipeline rule set by Julian:** a `|PLAYERNAME|` spec is
+proven iff the spoken line equals the spec with the token
+replaced by the prover player name ("Prover"), every other
+character exact — Julian spoke "Be greeted, Prover! May I
+help you?" against spec "Be greeted, |PLAYERNAME|! May I
+help you?"; the token is already used in serving files
+(banker, quests) and the source is the leak ADDRESS line
+"Be greeted, %N! May I help you?". This pattern governs
+Talphion's upcoming `%N` greet too. Greet ready remaining:
+93.
+
 ### 1C. DONE + BANKED, NO SPAWN (per Jared's ruling — never place in map)
 
 **Jelly (Candia) + Candra (Marapur/Silvertides) — commit `99c71f81`.**

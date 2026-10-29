@@ -53,6 +53,23 @@ end
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 npcHandler:setMessage(MESSAGE_GREET, "Hello and welcome to the gnomish post station, Simula. If you're here for a trade just ask me. I can also explain the ma")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Bye, bye, Simula.")
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "This is the gnomish post station. If you have questions about the mail system or the depots, just ask me." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Gnomailion." })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I sell parcels and letters. Ask me for a trade if you're interested. I can also explain how the mail system works." })
+keywordHandler:addKeyword({ "here" }, StdModule.say, { npcHandler = npcHandler, text = "Well, you can always ask me for help if you need information." })
+keywordHandler:addKeyword({ "crystal" }, StdModule.say, { npcHandler = npcHandler, text = "Ah you are amazed by our crystals, aren't you? Well, you have only seen a tiny fraction of what they are able to do." })
+keywordHandler:addKeyword({ "mushroom" }, StdModule.say, { npcHandler = npcHandler, text = "In the last century mushrooms have become more and more important for producing raw materials and tools and less important for sustenance." })
+keywordHandler:addKeyword({ "dwarf" }, StdModule.say, { npcHandler = npcHandler, text = "Dwarfs have been our allies for quite a while now." })
+keywordHandler:addKeyword({ "gnomes" }, StdModule.say, {
+	npcHandler = npcHandler,
+	text = {
+		"We gnomes are masters of growing and working crystals and we also mastered the raising of a variety of mushrooms for different purposes.",
+		"I admit they can be a bit irritating sometimes. Then again, aren't we all now and then? The gnomes have fought an isolated war for centuries all on their own. I can't blame them for having some problems with outsiders.",
+	},
+})
+keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, text = "We have established a teleport outpost somewhere near the city, although not many gnomes use it at the moment to visit this strange city." })
+keywordHandler:addKeyword({ "sky" }, StdModule.say, { npcHandler = npcHandler, text = "The sky is a somewhat frightening concept to us gnomes." })
+keywordHandler:addKeyword({ "those below" }, StdModule.say, { npcHandler = npcHandler, text = "The more we learn about them, the more it becomes clear how little we know." })
 
 npcConfig.shop = {
 	{ itemName = "label", clientId = 3507, buy = 1 },

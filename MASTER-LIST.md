@@ -1144,6 +1144,18 @@ unless noted. Order is player impact first.
      exhibition, single handler, last). Adjacent flag (not in A, not
      counted): aid 50057 (5 exhibition-hall switches) verified by the
      B7 worker and reported to the coordinator.
+   - B3–B7 LANDED 2026-10-28 (fast-quest program, LOCAL ONLY, wired-unverified,
+     prover proof owed): B3 Zao 18 aids `de417ee3`; B4 POI/Dreamer part 12 aids
+     `5f7349ac` (bazir file HELD — 50082/50083 overlap the P0 dreamer file,
+     one version kept after P0 lands); B5 arena lib `6b541db8` (25100/25300 +
+     25200 kill event, droploot-precedent login attachment); B6 Farmine/singles
+     21 aids `b0619985` (5556 ghostship handler STRIPPED — key unminted, reward
+     3357 unconfirmed; 12505 key branch HELD — duplicate id(7934) bind vs
+     serving fish_napping_key.lua; Thieves Mission06 dual-family 600472 vs
+     600580 carried); B7 exhibition 27 aids `e5b2f90d` (12 with exhibits, 15
+     EXHIBIT-ABSENT return-false). Per-aid statuses + mapper fix-list:
+     `quest-deep-program/fast-quest/a149/PER-AID-TABLE.md`. Census quest grades
+     UNCHANGED by this landing (unproven mechanisms, not verified quests).
 3. **Named tail:**
    - Banshee reward chest uid 15043 — EXISTS on live at (32202,31812,8)
      (2472 chest, full-position live-map scan 2026-10-26). Remaining work

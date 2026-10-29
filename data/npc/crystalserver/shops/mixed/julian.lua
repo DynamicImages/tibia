@@ -63,6 +63,7 @@ keywordHandler:addKeyword({ "instrument" }, StdModule.say, { npcHandler = npcHan
 
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_GREET, "Be greeted, |PLAYERNAME|! May I help you?")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, Player.")
 
 npcConfig.shop = {

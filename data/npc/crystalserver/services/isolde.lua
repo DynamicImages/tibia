@@ -205,6 +205,7 @@ nodeLevels:addChildKeyword({ "8" }, StdModule.say, { npcHandler = npcHandler, on
 nodeLevels:addChildKeyword({ "1" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 1 I have {Arrow Call} for free and {Magic Patch} for free." })
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_GREET, "Oh, be greeted. Maybe you require my assistance as a paladin spell trainer.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")
 
 -- npcType registering the npcConfig table

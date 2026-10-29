@@ -51,6 +51,7 @@ npcType.onCloseChannel = function(npc, creature)
 end
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_GREET, "Greetings, mortal heroes! I am a messenger of the heavenly forces.")
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

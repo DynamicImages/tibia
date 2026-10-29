@@ -51,6 +51,7 @@ npcType.onCloseChannel = function(npc, creature)
 end
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_GREET, "Suon's and Bastesh's blessings! Welcome to Issavi, traveller.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "May Suon and Bastesh guard your ways!")
 
 -- npcType registering the npcConfig table

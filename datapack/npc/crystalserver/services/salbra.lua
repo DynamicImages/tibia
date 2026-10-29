@@ -67,6 +67,7 @@ keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, t
 npcHandler:setMessage(MESSAGE_FAREWELL, "Goodbye.")
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_GREET, "Hi there! Why don't you talk to the others first? (idle)")
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

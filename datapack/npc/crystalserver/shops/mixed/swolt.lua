@@ -75,6 +75,8 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_GREET, "Hello.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Bye.")
 
 npcConfig.shop = {
 	{ itemName = "bread", clientId = 3600, buy = 4 },

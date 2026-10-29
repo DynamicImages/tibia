@@ -99,6 +99,7 @@ keywordHandler:addKeyword({ "name" }, StdModule.say, {
 })
 
 npcHandler:setMessage(MESSAGE_GREET, "|PLAYERNAME|. I have been watching your fate for quite some time. It's about time you came here. Do you seek to enter the riven island of Quirefang or travel back from where you came?")
+npcHandler:setMessage(MESSAGE_FAREWELL, "I will see you again.")
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 

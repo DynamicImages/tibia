@@ -154,6 +154,7 @@ keywordHandler:addKeyword({ "dwarfs" }, StdModule.say, { npcHandler = npcHandler
 keywordHandler:addKeyword({ "elfs" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "They will have to learn on their own." })
 keywordHandler:addKeyword({ "gods" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am not worthy to speak about the gods." })
 npcHandler:setMessage(MESSAGE_GREET, "Be greeted, dear traveller.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Accept my sincere good wishes, Player.")
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Accept my sincere good wishes.")

@@ -51,6 +51,8 @@ npcType.onCloseChannel = function(npc, creature)
 end
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_GREET, "Hmm? Oh yes, hello. Please, what do you have to report? Any progress?")
+npcHandler:setMessage(MESSAGE_FAREWELL, "<absentmindedly> Err yes, good bye!")
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

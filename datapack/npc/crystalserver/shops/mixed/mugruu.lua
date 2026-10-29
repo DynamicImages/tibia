@@ -42,6 +42,8 @@ npcType.onThink = function(npc, interval)
 end
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_GREET, "Hello tasty!")
+npcHandler:setMessage(MESSAGE_FAREWELL, "This time you buyer, next time perhaps you meal. Hrhrhr.")
 
 npcConfig.shop = {
 	{ itemName = "arrow", clientId = 3447, buy = 3 },

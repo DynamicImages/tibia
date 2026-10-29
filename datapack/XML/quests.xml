@@ -567,4 +567,7 @@
 		<mission name="The Wrath of the Kahn" storageid="42551" startvalue="1" endvalue="2" description="" />
 		<mission name="The Maw of the Dragon" storageid="42551" startvalue="3" endvalue="4" description="" />
 	</quest>
+	<quest name="Torch Quest" startstorageid="64100" startstoragevalue="1">
+		<mission name="Torch Quest" storageid="64100" startvalue="1" endvalue="1" description="" />
+	</quest>
 </quests>

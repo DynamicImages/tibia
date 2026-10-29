@@ -51,6 +51,8 @@ npcType.onCloseChannel = function(npc, creature)
 end
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_GREET, "Hi there, Player. Furniture on sale!")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, Player.")
 
 npcConfig.shop = {
 	{ itemName = "amphora", clientId = 2893, buy = 4 },

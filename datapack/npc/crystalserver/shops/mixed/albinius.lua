@@ -282,6 +282,7 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setMessage(MESSAGE_GREET, "Greetings, pilgrim. Welcome to the halls of hope. We are the keepers of this {temple} and welcome everyone willing to contribute.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Farewell, my child. Oh... farewell, child.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Oh... farewell, child.")
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

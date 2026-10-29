@@ -64,6 +64,7 @@ keywordHandler:addKeyword({ "equipment" }, StdModule.say, { npcHandler = npcHand
 keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Time is |TIME| now." })
 
 npcHandler:setMessage(MESSAGE_GREET, "Hey |PLAYERNAME|, what'cha want?")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Thanks and see ya. Yeah, get lost...")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Yeah, sod off...")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 

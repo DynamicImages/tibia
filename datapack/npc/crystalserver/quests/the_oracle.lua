@@ -47,6 +47,11 @@ end
 
 local vocation = {}
 local town = {}
+-- Isle-of-Destiny flag mode, read ONCE per greet (see greetCallback):
+-- true only when the flag read exactly 1 at greet time. Any other value
+-- (including -1 unset) leaves this false and the classic topic machine
+-- below runs byte-identically to before this program.
+local iodEnabled = {}
 local config = {
 	-- 2026-10-22 traversal fix: TOWNS_LIST comes from the engine's stock
 	-- town table, whose ids do NOT match this map (THAIS resolved to
@@ -164,6 +169,47 @@ local function greetCallback(npc, creature)
 		return false
 	else
 		npcHandler:setMessage(MESSAGE_GREET, player:getName() .. ", ARE YOU PREPARED TO FACE YOUR DESTINY?")
+		-- Isle-of-Destiny flag read, greet time only (spec §3.1): the
+		-- flag changes nothing for a player already mid-conversation;
+		-- it affects the next greet. Exactly 1 = ON, anything else OFF.
+		iodEnabled[playerId] = getGlobalStorageValue(GlobalStorageKeys.isleOfDestinyEnabled) == 1
+	end
+	return true
+end
+
+-- Isle-of-Destiny topic machine (flag ON only, spec §4 Step 1). The town
+-- question and the vocation question are both SKIPPED, not replaced:
+-- greet -> yes -> one-way warning -> yes -> "SO BE IT!" + town 20 +
+-- teleport to the town-20 temple position (never a hardcoded coordinate).
+-- No vocation set here, no starter kit: the trainer cellars replace the
+-- kit (spec §2.4), and the trainer grant itself is HELD (spec §6).
+local function creatureSayIodCallback(npc, creature, type, message)
+	local player = Player(creature)
+	local playerId = player:getId()
+
+	if npcHandler:getTopic(playerId) == 0 then
+		if MsgContains(message, "yes") then
+			npcHandler:say("I WILL BRING YOU TO THE ISLAND OF DESTINY AND YOU WILL BE UNABLE TO RETURN HERE! ARE YOU SURE?", npc, creature)
+			npcHandler:setTopic(playerId, 1)
+		end
+	elseif npcHandler:getTopic(playerId) == 1 then
+		if MsgContains(message, "yes") then
+			npcHandler:say("SO BE IT!", npc, creature)
+			-- Town 20 at arrival (spec §4 Step 1, a spec decision, not
+			-- a transcript fact): death on IoD must respawn at the
+			-- IoD temple, not the old Rookgaard town, or the player
+			-- strands (Oracle refuses the vocated, Kurt unreachable).
+			player:setTown(Town(20))
+			player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
+			player:teleportTo(Town(20):getTemplePosition())
+			player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
+		else
+			-- Spec §4 Step 1 leaves this branch to the implement
+			-- worker: farewell idiom chosen. Interaction ends, no
+			-- state changed, no town set, no teleport.
+			npcHandler:say("COME BACK WHEN YOU ARE PREPARED TO FACE YOUR DESTINY!", npc, creature)
+			npcHandler:resetNpc(creature)
+		end
 	end
 	return true
 end
@@ -174,6 +220,13 @@ local function creatureSayCallback(npc, creature, type, message)
 
 	if not npcHandler:checkInteraction(npc, creature) then
 		return false
+	end
+
+	-- Flag-ON dispatch (spec §3.4): the classic machine below is
+	-- untouched; ON players never reach it, OFF players never reach
+	-- the IoD machine above.
+	if iodEnabled[playerId] then
+		return creatureSayIodCallback(npc, creature, type, message)
 	end
 
 	if npcHandler:getTopic(playerId) == 0 then
@@ -275,6 +328,7 @@ local function onReleaseFocus(npc, player)
 	local playerId = player:getId()
 	town[playerId] = nil
 	vocation[playerId] = nil
+	iodEnabled[playerId] = nil
 end
 
 npcHandler:setCallback(CALLBACK_SET_INTERACTION, onAddFocus)

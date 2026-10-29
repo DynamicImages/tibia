@@ -206,6 +206,8 @@ end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_GREET, "Greetings, Simula! Good you're showing up.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, Simula! Bye!")
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

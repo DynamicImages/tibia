@@ -86,6 +86,7 @@ keywordHandler:addKeyword({ "fa'hradin" }, StdModule.say, { npcHandler = npcHand
 keywordHandler:addKeyword({ "book" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The books around here are not exactly what I would call a riveting read. Most of them are technical documents written by uncle Fad at some point or other. Now and then he turns up and brings new files. Not that anybody would ever re" })
 
 npcHandler:setMessage(MESSAGE_GREET, "Wow! A human? Here? Hey? Where do you come from, |PLAYERNAME|? Oh, I'm so excited!")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Aww - you really have to leave so soon? You must come and visit me again. Please - promise me! Please don't go!")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Please don't go!")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 

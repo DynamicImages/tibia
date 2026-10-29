@@ -66754,20 +66754,20 @@
     <monster name="deaththrower" x="2" y="7" z="11" spawntime="60"/>
   </spawn>
   <spawn centerx="33197" centery="31695" centerz="11" radius="10">
-    <monster name="lava hole" x="-4" y="-9" z="11" spawntime="60"/>
-    <monster name="lava hole" x="0" y="-9" z="11" spawntime="60"/>
-    <monster name="lava hole" x="4" y="-9" z="11" spawntime="60"/>
-    <monster name="lava hole" x="5" y="-8" z="11" spawntime="60"/>
-    <monster name="lava hole" x="-7" y="-7" z="11" spawntime="60"/>
+    <monster name="Lavahole" x="-4" y="-9" z="11" spawntime="60"/>
+    <monster name="Lavahole" x="0" y="-9" z="11" spawntime="60"/>
+    <monster name="Lavahole" x="4" y="-9" z="11" spawntime="60"/>
+    <monster name="Lavahole" x="5" y="-8" z="11" spawntime="60"/>
+    <monster name="Lavahole" x="-7" y="-7" z="11" spawntime="60"/>
     <monster name="Annihilon" x="0" y="-5" z="11" spawntime="120"/>
-    <monster name="lava hole" x="-9" y="-4" z="11" spawntime="60"/>
-    <monster name="lava hole" x="9" y="-4" z="11" spawntime="60"/>
-    <monster name="lava hole" x="-9" y="4" z="11" spawntime="60"/>
-    <monster name="lava hole" x="9" y="4" z="11" spawntime="60"/>
-    <monster name="lava hole" x="-7" y="7" z="11" spawntime="60"/>
-    <monster name="lava hole" x="7" y="7" z="11" spawntime="60"/>
-    <monster name="lava hole" x="-4" y="9" z="11" spawntime="60"/>
-    <monster name="lava hole" x="4" y="9" z="11" spawntime="60"/>
+    <monster name="Lavahole" x="-9" y="-4" z="11" spawntime="60"/>
+    <monster name="Lavahole" x="9" y="-4" z="11" spawntime="60"/>
+    <monster name="Lavahole" x="-9" y="4" z="11" spawntime="60"/>
+    <monster name="Lavahole" x="9" y="4" z="11" spawntime="60"/>
+    <monster name="Lavahole" x="-7" y="7" z="11" spawntime="60"/>
+    <monster name="Lavahole" x="7" y="7" z="11" spawntime="60"/>
+    <monster name="Lavahole" x="-4" y="9" z="11" spawntime="60"/>
+    <monster name="Lavahole" x="4" y="9" z="11" spawntime="60"/>
   </spawn>
   <spawn centerx="33293" centery="31695" centerz="11" radius="1">
     <monster name="Cyclops Drone" x="1" y="0" z="11" spawntime="60"/>
@@ -66910,7 +66910,6 @@
     <monster name="Magicthrower" x="-7" y="-5" z="11" spawntime="60"/>
     <monster name="Magicthrower" x="7" y="-5" z="11" spawntime="60"/>
     <monster name="Madareth" x="0" y="-4" z="11" spawntime="120"/>
-    <monster name="paralyzethrower" x="0" y="0" z="11" spawntime="60"/>
     <monster name="Magicthrower" x="-7" y="5" z="11" spawntime="60"/>
     <monster name="Magicthrower" x="7" y="5" z="11" spawntime="60"/>
   </spawn>
@@ -85516,4 +85515,19 @@
     <monster name="Husky" x="0" y="1" z="7" spawntime="59"/>
   </spawn>
 <spawn centerx="32760" centery="31376" centerz="15" radius="1"><npc name="Rehon" x="0" y="0" z="15" spawntime="60"/></spawn>
+  <spawn centerx="32087" centery="32148" centerz="10" radius="1">
+    <monster name="Bug" x="1" y="0" z="10" spawntime="240"/>
+  </spawn>
+  <spawn centerx="32089" centery="32148" centerz="10" radius="1">
+    <monster name="Wolf" x="1" y="0" z="10" spawntime="240"/>
+  </spawn>
+  <spawn centerx="32092" centery="32148" centerz="10" radius="1">
+    <monster name="Troll" x="0" y="0" z="10" spawntime="240"/>
+  </spawn>
+  <spawn centerx="32093" centery="32148" centerz="10" radius="1">
+    <monster name="spider" x="1" y="0" z="10" spawntime="240"/>
+  </spawn>
+  <spawn centerx="33268" centery="31837" centerz="1" radius="1">
+    <npc name="Spectulus" x="0" y="0" z="1" spawntime="60" direction="2"/>
+  </spawn>
 </spawns>

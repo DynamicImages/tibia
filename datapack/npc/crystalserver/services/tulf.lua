@@ -62,6 +62,8 @@ keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, 
 keywordHandler:addKeyword({ "trouble" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The mines are raided again and again by the bandits of the Horned Fox." })
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Yeah, bye.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_GREET, "Hiho! <mumbles>")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Yeah, bye Player.")
 
 -- npcType registering the npcConfig table
 

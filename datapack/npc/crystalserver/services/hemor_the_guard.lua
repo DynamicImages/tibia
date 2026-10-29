@@ -51,6 +51,19 @@ npcType.onCloseChannel = function(npc, creature)
 end
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_GREET, "MIND YOUR MANNERS, FOREIGNER! To address the emperor greet with his title!")
+npcHandler:setMessage(MESSAGE_FAREWELL, "LONG LIVE THE EMPEROR!")
+keywordHandler:addKeyword({ "hail emperor" }, StdModule.say, { npcHandler = npcHandler, text = "HAIL TO THE EMPEROR!" })
+keywordHandler:addKeyword({ "hello emperor" }, StdModule.say, { npcHandler = npcHandler, text = "HAIL TO THE EMPEROR!" })
+keywordHandler:addKeyword({ "salutations emperor" }, StdModule.say, { npcHandler = npcHandler, text = "HAIL TO THE EMPEROR!" })
+keywordHandler:addKeyword({ "fuck" }, StdModule.say, { npcHandler = npcHandler, text = "How dare you!" })
+keywordHandler:addKeyword({ "ass" }, StdModule.say, { npcHandler = npcHandler, text = "How dare you!" })
+keywordHandler:addKeyword({ "idiot" }, StdModule.say, { npcHandler = npcHandler, text = "How dare you!" })
+keywordHandler:addKeyword({ "stupid" }, StdModule.say, { npcHandler = npcHandler, text = "How dare you!" })
+keywordHandler:addKeyword({ "homophobic word" }, StdModule.say, { npcHandler = npcHandler, text = "How dare you!" })
+keywordHandler:addKeyword({ "tyrant" }, StdModule.say, { npcHandler = npcHandler, text = "How dare you!" })
+keywordHandler:addKeyword({ "lunatic" }, StdModule.say, { npcHandler = npcHandler, text = "How dare you!" })
+keywordHandler:addKeyword({ "shit" }, StdModule.say, { npcHandler = npcHandler, text = "How dare you!" })
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

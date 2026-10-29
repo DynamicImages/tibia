@@ -80,6 +80,7 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setMessage(MESSAGE_GREET, "Hi! What is it, what d'ye {want}?")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Yeah, whatever.")
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 

@@ -64,12 +64,29 @@ end
 -- wired as flat root keywords in the file's existing StdModule.say idiom.
 -- Multi-part responses keep the transcript's trailing " ..." on non-final
 -- parts and are delivered by the engine's delayed multi-say.
--- Deliberately NOT wired (OPEN, see npc-leak-program/specs/s2ward/):
--- the information-lecture state machine (short/detailed stepping, yes/no
--- prompts, quizzes) and the vocation-grant confirmations (they change
--- vocation, teach spells and grant cellar access -- mechanics owned by the
--- Oracle-flow batch, not this anchor batch); already-vocation and
--- festival-gate greet variants (state-gated); (vanish) stage lines.
+-- Isle-of-Destiny trainer chain (Oracle-flag follow-up, 2026-10-28): the
+-- lecture (choice -> information -> short/detailed, yes/no stepping), quiz
+-- and grant-question state machines below are wired as child keywords of
+-- the same KeywordHandler tree (the_destiny_seer.lua question-tree
+-- pattern). Bye/walkaway reset is engine behaviour (npchandler
+-- unGreet/onWalkAway call resetNpc -> keywordHandler:reset), so quitting
+-- mid-chain restarts at the lecture entry, never mid-chain.
+-- DESIGNED grant (parent decision 2026-10-28, Jared: "reason and choose"):
+-- the transcript records the grant question and the knighthood
+-- confirmation but no acceptance + grant turn, and no knight spell words.
+-- The DESIGNED section below the quiz wires acceptance branches on ALL
+-- offer nodes (direct confirmation + both quiz-final nodes), mirroring
+-- the proven Estrella grant shape (proud-announcement ask -> yes ->
+-- SO BE IT + vocation + cellar-door storage). Only the acceptance
+-- wording itself is invented, and every designed line is marked DESIGNED
+-- (non-transcript) below. Still HELD, NOT invented: starter spells (no
+-- source names any) and cellar gear (lore-only, no item ids or chest
+-- binding). The festival-gate greet is NOT wired (festival is 9.8, out of
+-- era scope, spec §6.3).
+-- Cellar door (map-verified, branch World.otbm): z8 quest door
+-- (32085,31988,8), action id 4534 -- its storage IS set by the DESIGNED
+-- grant below (mirroring the mage doors 4531/4532); no storages.lua entry
+-- is needed, the door's action id IS the storage key by engine design.
 keywordHandler:addKeyword({ "promotion" }, StdModule.say, {
 	npcHandler = npcHandler,
 	onlyFocus = true,
@@ -120,7 +137,7 @@ keywordHandler:addKeyword({ "knight" }, StdModule.say, {
 	},
 })
 keywordHandler:addKeyword({ "vocation" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Choosing your vocation is a big step on your adventure, if not the biggest. It will change your life enormously, whether you become a knight, paladin, sorcerer or druid!" })
-keywordHandler:addKeyword({ "information" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Which information do you require? I can tell you about knights, spells, monsters, weapons, potions or equipment as well as about some other topics, just ask me." })
+local informationKeyword = keywordHandler:addKeyword({ "information" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Which information do you require? I can tell you about knights, spells, monsters, weapons, potions or equipment as well as about some other topics, just ask me." })
 keywordHandler:addKeyword({ "spells" }, StdModule.say, {
 	npcHandler = npcHandler,
 	onlyFocus = true,
@@ -207,6 +224,189 @@ keywordHandler:addKeyword({ "monsters" }, StdModule.say, {
 		"...on the other hand we can hunt quite effectively and at low cost when sticking to weaker monsters. It's a matter of personal taste and how much you are willing to invest, I guess.",
 	},
 })
+
+-- Isle-of-Destiny trainer chain (transcript Knight_Hykrion.txt). Greet
+-- callback: always returns true; selects the already-knight greet when
+-- the player IS a knight and re-selects the default greet on every other
+-- greet (MESSAGE_GREET is handler state, not per-player).
+-- NOTE (report): the text also reads plausibly as an any-vocation greet
+-- ("I can't convince you anymore to join the rank of a knight" fits a
+-- player who already chose elsewhere) -- the coordinator may want
+-- any-vocation gating; that is a decision, not made here.
+local function greetCallback(npc, creature)
+	local player = Player(creature)
+	if player:getVocation():getId() == VOCATION.ID.KNIGHT then
+		npcHandler:setMessage(MESSAGE_GREET, "Welcome, |PLAYERNAME|! I can't convince you anymore to join the rank of a knight, but you will find your own path.")
+	else
+		npcHandler:setMessage(MESSAGE_GREET, "Honoured to meet you, |PLAYERNAME|! Are you interested in learning about the knight vocation?")
+	end
+	return true
+end
+npcHandler:setCallback(CALLBACK_GREET, greetCallback)
+
+-- Greet "yes" turn (choice node) and greet "no" turn (hi-no node). The
+-- hi-no "yes" child is the shared choice node; the hi-no "no" child is a
+-- farewell with reset=true (clears the chain to root).
+local choiceNode = keywordHandler:addKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Yes, that's the attitude you need as a knight - strong-willed and determined! I can either grant you knighthood immediately or give you some more information about us. What's your wish?" })
+local hiNoNode = keywordHandler:addKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Well, if you still need time to take that decision, I understand perfectly. Maybe I can help you with some information?" })
+hiNoNode:addChildKeywordNode(choiceNode)
+hiNoNode:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, reset = true, text = "Well, what should I say - then not, I won't force you to become a knight nor to listen to information. Come back anytime if you change your mind. Farewell!" })
+
+-- Choice children: "information" -> short/detailed prompt; "knighthood" ->
+-- confirmation question. The transcript label "knighthood -> no" is
+-- ambiguous (see report): the confirm question is sourced, but what a
+-- "no" answer does is NOT recorded -- loop-back to the choice text is
+-- the least-inventive reading. The confirm "yes" is DESIGNED (see the
+-- DESIGNED section below): it now leads to the proud-announcement ask
+-- instead of falling through to the root "yes" node (choice text).
+local infoPromptNode = choiceNode:addChildKeyword({ "information" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I understand not everyone has the time to listen to details. I can give you a short lecture or a rather detailed one. What do you prefer?" })
+local confirmNode = choiceNode:addChildKeyword({ "knighthood" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Are you sure that you can fulfil the duties of a knight and that you have all needed information?" })
+local confirmNoNode = confirmNode:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Yes, that's the attitude you need as a knight - strong-willed and determined! I can either grant you knighthood immediately or give you some more information about us. What's your wish?" })
+confirmNoNode:addChildKeywordNode(infoPromptNode)
+confirmNoNode:addChildKeywordNode(confirmNode)
+
+-- Short summary (root node, shared from the info prompt and from the flat
+-- "information" topic node). Terminal: no recorded continuation to the
+-- quiz -- do NOT invent a short->quiz transition. A later "yes" falls
+-- through to the root "yes" node (choice text).
+local shortNode = keywordHandler:addKeyword({ "short" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "In short: Knights are melee fighters using sword, axe and club weapons. We are good tanks, but for stronger monsters we rely heavily on health potions or magicians healing us. Easy to learn, hard to master vocation. Alright?" })
+local d1Node = keywordHandler:addKeyword({ "detailed" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Good, I value a patient listener. Patience is a virtue as well as kindness and temperance. You should never abuse the powers given to you! As a knight you will courageously confront your enemies face to face. Understood?" })
+infoPromptNode:addChildKeywordNode(shortNode)
+infoPromptNode:addChildKeywordNode(d1Node)
+informationKeyword:addChildKeywordNode(shortNode)
+informationKeyword:addChildKeywordNode(d1Node)
+
+-- Detailed lecture, steps D1-D8. Each step's "yes" child is the next step;
+-- each step's "no" child is a simplified repeat that loops on "no"
+-- (self-loop) and advances on "yes" (shared next-step node). The loop
+-- mechanism needs prover verification (static luac cannot prove it).
+local d1NoNode = d1Node:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Well, what I mean is that knights fight almost always in close combat. Do you understand?" })
+local d2Node = d1Node:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Let's move on. We are true masters of the sword, the axe and the club - whether we wield two-handers seemingly effortlessly or protect ourselves with shields. Can you follow me so far?" })
+d1NoNode:addChildKeywordNode(d2Node)
+d1NoNode:addChildKeywordNode(d1NoNode)
+local d2NoNode = d2Node:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "To put it in other words, we have a wide range of weapons that we can use - swords, axes and clubs. We also can shield ourselves well. Is that clearer?" })
+local d3Node = d2Node:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You'll need a lot of combat training since your weapon skill has direct influence on the damage you deal with that type of weapon. Do you understand that?" })
+d2NoNode:addChildKeywordNode(d3Node)
+d2NoNode:addChildKeywordNode(d2NoNode)
+local d3NoNode = d3Node:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Well, what I mean is that you can raise, for example, your sword damage by training with a sword. Got that?" })
+local d4Node = d3Node:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Also, as knights are not what you would call a talented magician, we heavily rely on healing potions or have a druid friend heal us whenever we fight strong monsters. Alright?" })
+d3NoNode:addChildKeywordNode(d4Node)
+d3NoNode:addChildKeywordNode(d3NoNode)
+local d4NoNode = d4Node:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "In short, we spend a lot of money on health potions or need friends to heal us. Do you understand that?" })
+local d5Node = d4Node:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Well, otherwise our fighting style is quite uncomplicated. When facing enemies which are weak, your sword will feel like a knife cutting through butter. Got that part?" })
+d4NoNode:addChildKeywordNode(d5Node)
+d4NoNode:addChildKeywordNode(d4NoNode)
+local d5NoNode = d5Node:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Well, I basically said that hunting as a knight is easy. Target and kill, target and kill. Alright?" })
+local d6Node = d5Node:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You also won't need a large supply of different runes or ammunition like mages or paladins do. However, you will need to buy stronger weapons and protective equipment regularly. Can you follow me?" })
+d5NoNode:addChildKeywordNode(d6Node)
+d5NoNode:addChildKeywordNode(d5NoNode)
+local d6NoNode = d6Node:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I simply said you will have to spend money regularly on buying better equipment. Okay?" })
+local d7Node = d6Node:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "No good hunting party leaves without a knight! Always in the front row and close to action, I'm confident that you will be able to protect your teammates well. Do you understand that?" })
+d6NoNode:addChildKeywordNode(d7Node)
+d6NoNode:addChildKeywordNode(d6NoNode)
+local d7NoNode = d7Node:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Well in short, a hunting party needs a good tank. Which would be - a knight. Got that?" })
+local d8Node = d7Node:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Last but not least, a level 20 knight can receive a vocation promotion to become an elite knight. Alas! I have some questions for you to check whether you understood how it is to be a knight. Do you think knights are better with magic or with weapons?" })
+d7NoNode:addChildKeywordNode(d8Node)
+d7NoNode:addChildKeywordNode(d7NoNode)
+
+-- Quiz Q1 is the D8 text itself. Wrong answers advance with a correction
+-- (transcript pattern; see the report's wrong-answer conflict note).
+local q2MagicNode = d8Node:addChildKeyword({ "magic" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "No - if you want to use magic well, you should rather become a sorcerer or druid. Knights are mostly weapon users. Do you think knights rather fight in close combat or attack from a distance?" })
+local q2WeaponsNode = d8Node:addChildKeyword({ "weapons" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "That's right. We may not be good at using spells, but we are weapon masters! So, do knights rather fight in close combat or attack from a distance?" })
+-- Quiz Q2 (shared children of both Q1 answers).
+local q3DistNode = q2MagicNode:addChildKeyword({ "distance" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Although we have some attacks which we can use from a distance, this is not our main strength. Close combat is what we are best at. How about weapons? From the following weapon types, pick one that is NOT usually used by knights: sword, axe or bow?" })
+local q3CloseNode = q2MagicNode:addChildKeyword({ "close" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Very good! Do not fear standing close to the action! As long as you have healing available, you won't fall easily. What about weapons? From the following weapon types, pick one that is NOT usually used by knights: sword, axe or bow?" })
+q2WeaponsNode:addChildKeywordNode(q3DistNode)
+q2WeaponsNode:addChildKeywordNode(q3CloseNode)
+-- Quiz Q3 (shared children of both Q2 answers). Any other answer is the
+-- transcript "(any)" line, handled by the default callback below.
+local q4BowNode = q3DistNode:addChildKeyword({ "bow" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Right, bows are not used by knights but by paladins, well done! I have another question for you. Would you rather spend your money on sturdy armor or on light robes?" })
+local q4SwordNode = q3DistNode:addChildKeyword({ "sword" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "No, I asked you which weapons we do NOT use. Wielding a sword is quite common for knights, but there're the paladins that use bows. I have another question for you: Would you rather spend you money on sturdy armor or on light robes?" })
+local q4AxeNode = q3DistNode:addChildKeyword({ "axe" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "No, I asked you which weapons we do NOT use. Wielding an axe is quite common for knights, but there're the paladins that use bows. I have another question for you: Would you rather spend you money on sturdy armor or on light robes?" })
+q3CloseNode:addChildKeywordNode(q4BowNode)
+q3CloseNode:addChildKeywordNode(q4SwordNode)
+q3CloseNode:addChildKeywordNode(q4AxeNode)
+-- Quiz Q4 (shared children of all three Q3 answers). Any other answer is
+-- the transcript "(any)" line, handled by the default callback below.
+local grantQArmorNode = q4BowNode:addChildKeyword({ "armor" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "That's an excellent choice indeed! Buy sturdy armor so you can take attacks even better! So, after listening to me for a while, are you still interested in becoming a powerful knight?" })
+local grantQRobeNode = q4BowNode:addChildKeyword({ "robes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I'm sorry to say that, but cloth robes won't protect you from monsters as good as sturdy armor does. So, after listening to me for a while, are you still interested in becoming a powerful knight?" })
+q4SwordNode:addChildKeywordNode(grantQArmorNode)
+q4SwordNode:addChildKeywordNode(grantQRobeNode)
+q4AxeNode:addChildKeywordNode(grantQArmorNode)
+q4AxeNode:addChildKeywordNode(grantQRobeNode)
+-- Grant question: "no" is the shared farewell (reset=true). "yes" is
+-- DESIGNED (see the DESIGNED section below): it now leads to the
+-- proud-announcement ask instead of falling through to the root "yes"
+-- node (choice text).
+grantQArmorNode:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, reset = true, text = "Well, I won't talk you into it. Maybe you would like to hear what Narai, Estrella and Yandur have to say about the other vocations. Ask me about information anytime." })
+grantQRobeNode:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, reset = true, text = "Well, I won't talk you into it. Maybe you would like to hear what Narai, Estrella and Yandur have to say about the other vocations. Ask me about information anytime." })
+
+-- DESIGNED (non-transcript) grant -- parent decision 2026-10-28 (Jared:
+-- "reason and choose"). The transcript records the knighthood
+-- confirmation and the quiz-final grant question but no acceptance +
+-- grant turn and no knight spell words. These branches mirror the proven
+-- Estrella grant shape exactly (proud-announcement ask -> yes -> SO BE
+-- IT + vocation + cellar-door storage) and invent nothing except the
+-- acceptance wording itself, which is the drafted text below. Condition
+-- AND action both guard on vocation == NONE (a player who already has
+-- ANY vocation must never be grantable). NO starter spells (no source
+-- names any). NO cellar gear (lore-only, separate decision). Reversible
+-- if a real source ever appears: delete this section and the three
+-- pointer comments above. Note on paths: Hykrion's short summary is
+-- terminal with no recorded offer, so it has no DESIGNED branch -- the
+-- offer nodes wired here (direct confirmation + both quiz-final nodes)
+-- are every offer node in this file.
+-- DESIGNED (non-transcript) ask + grant, direct path:
+local hykrionDirectAskNode = confirmNode:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Then say it proudly: YES, I WANT TO BECOME A KNIGHT!" })
+hykrionDirectAskNode:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, reset = true, text = "SO BE IT! You are a knight now. The cellar door below will open for you." }, function(player) return player:getVocation():getId() == VOCATION.ID.NONE end, function(player)
+	if player:getVocation():getId() ~= VOCATION.ID.NONE then
+		return
+	end
+	player:setVocation(Vocation(VOCATION.ID.KNIGHT))
+	player:setStorageValue(4534, 1)
+end)
+-- DESIGNED (non-transcript) ask + grant, quiz-final path (armor answer):
+local hykrionQuizArmorAskNode = grantQArmorNode:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Then say it proudly: YES, I WANT TO BECOME A KNIGHT!" })
+hykrionQuizArmorAskNode:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, reset = true, text = "SO BE IT! You are a knight now. The cellar door below will open for you." }, function(player) return player:getVocation():getId() == VOCATION.ID.NONE end, function(player)
+	if player:getVocation():getId() ~= VOCATION.ID.NONE then
+		return
+	end
+	player:setVocation(Vocation(VOCATION.ID.KNIGHT))
+	player:setStorageValue(4534, 1)
+end)
+-- DESIGNED (non-transcript) ask + grant, quiz-final path (robes answer):
+local hykrionQuizRobeAskNode = grantQRobeNode:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Then say it proudly: YES, I WANT TO BECOME A KNIGHT!" })
+hykrionQuizRobeAskNode:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, reset = true, text = "SO BE IT! You are a knight now. The cellar door below will open for you." }, function(player) return player:getVocation():getId() == VOCATION.ID.NONE end, function(player)
+	if player:getVocation():getId() ~= VOCATION.ID.NONE then
+		return
+	end
+	player:setVocation(Vocation(VOCATION.ID.KNIGHT))
+	player:setStorageValue(4534, 1)
+end)
+-- The DESIGNED ask "no" is deliberately unrecorded (falls to the root
+-- "no" node -> hi-no text), mirroring Estrella's grant-ask "no".
+
+-- Default callback for the two transcript "(any)" quiz lines (oracle
+-- idiom). It fires only when no keyword matched, so flat topics are
+-- never hijacked; lastNode stays on the quiz node so the player can
+-- re-answer. Anything else returns false (silence).
+local function creatureSayCallback(npc, creature, type, message)
+	if not npcHandler:checkInteraction(npc, creature) then
+		return false
+	end
+	local player = Player(creature)
+	local lastNode = keywordHandler:getLastNode(player:getId())
+	if lastNode == q3DistNode or lastNode == q3CloseNode then
+		npcHandler:say("No, no, please stick to the options that I gave you. What is NOT used by knights: sword, axe or bow?", npc, creature)
+		return true
+	end
+	if lastNode == q4BowNode or lastNode == q4SwordNode or lastNode == q4AxeNode then
+		npcHandler:say("You would want to wear that?? No, please answer seriously now, would you buy sturdy armor OR cloth robes to protect yourself?", npc, creature)
+		return true
+	end
+	return false
+end
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
 npcHandler:setMessage(MESSAGE_GREET, "Honoured to meet you, |PLAYERNAME|! Are you interested in learning about the knight vocation?")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Farewell |PLAYERNAME|, and may your weapon and mind stay sharp!")

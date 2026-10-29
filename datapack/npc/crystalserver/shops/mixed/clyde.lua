@@ -85,6 +85,8 @@ keywordHandler:addKeyword({ "drink" }, StdModule.say, { npcHandler = npcHandler,
 
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_GREET, "Greetings, dear customer. Have a drink and some food.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, do visit us again.")
 
 npcConfig.shop = {
 	{ itemName = "bread", clientId = 3600, buy = 3 },

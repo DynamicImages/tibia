@@ -112,6 +112,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 npcHandler:setMessage(MESSAGE_GREET, "Ah our human {alliez} have finally arrived! I've already feared zat ze emperor'z forzez had caught you. Your rezilienze and prowezz are imprezzive.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Ze Great Znake may guide you.")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 

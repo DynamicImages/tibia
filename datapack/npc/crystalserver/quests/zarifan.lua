@@ -87,6 +87,7 @@ end
 keywordHandler:addKeyword({ "mission" }, StdModule.say, { npcHandler = npcHandler, text = "..what about {magic}.." })
 
 npcHandler:setMessage(MESSAGE_GREET, "... ... hello...magic... words?")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Fare...well...")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 

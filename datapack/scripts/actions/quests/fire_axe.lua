@@ -42,7 +42,14 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 		return true
 	end
 
-	local bag = player:addItem(235, 1)
+	-- NOTE (2026-10-29, Item 3 fix): bag MUST be 2853, not 235. Item 235 is
+	-- a non-container "bag" (no containerSize; isContainer() false), so the
+	-- returned userdata carries the Item metatable and both bag:addItem and
+	-- bag:addItemEx are nil (proven by the run3 runtime error at line 53).
+	-- 2853 is the real quest bag (containerSize 8; the weight math above
+	-- already uses it, and the pack chest grants the same bag) — with it,
+	-- the userdata carries the Container metatable and addItemEx works.
+	local bag = player:addItem(2853, 1)
 	if not bag then
 		return false
 	end

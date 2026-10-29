@@ -52,6 +52,8 @@ npcType.onCloseChannel = function(npc, creature)
 end
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_GREET, "Greetings hero. I guess you came to talk.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Goodbye, Player.")
 
 local outfits = { 1147, 1146 }
 

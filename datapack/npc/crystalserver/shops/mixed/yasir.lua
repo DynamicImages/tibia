@@ -831,5 +831,6 @@ npcHandler:setMessage(MESSAGE_FAREWELL, "Si, jema ze harun. <waves>")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:setCallback(CALLBACK_ON_TRADE_REQUEST, onTradeRequest)
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_GREET, "Yasu me halaka. <greets you friendly>")
 
 npcType:register(npcConfig)

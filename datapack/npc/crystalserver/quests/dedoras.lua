@@ -307,6 +307,7 @@ keywordHandler:addKeyword({ "rumors" }, StdModule.say, {
 })
 
 npcHandler:setMessage(MESSAGE_GREET, "Greetings seekers of knowledge. You seem to be just the person I'm {looking} for.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, friend.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Well, bye then.")
 
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)

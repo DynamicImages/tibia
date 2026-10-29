@@ -73,6 +73,7 @@ end, function(player)
 end)
 
 npcHandler:setMessage(MESSAGE_GREET, "Greetings, dear guest. If you are interested in paperware such as books or scrolls, ask me for a trade.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Farewell!")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Well, bye then.")
 
 npcHandler:setCallback(CALLBACK_SET_INTERACTION, onAddFocus)

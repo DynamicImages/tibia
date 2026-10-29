@@ -103,6 +103,7 @@ end
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
 npcHandler:setMessage(MESSAGE_GREET, "Uh? What do you want?!")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Good riddance.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Still I am better in vanishing!")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 

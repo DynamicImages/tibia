@@ -95,6 +95,8 @@ end
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_GREET, "Hello. What brings you here?")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Farewell.")
 
 npcConfig.shop = {
 	{ itemName = "bounty talisman", clientId = 51978, buy = 5000 },

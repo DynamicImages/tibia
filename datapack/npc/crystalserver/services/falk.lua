@@ -105,6 +105,7 @@ end
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_GREET, "LONG LIVE KING TIBIANUS! Welcome to the isle of Edron!")
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

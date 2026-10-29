@@ -143,6 +143,8 @@ npcHandler:setCallback(CALLBACK_REMOVE_INTERACTION, onReleaseFocus)
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_GREET, "Hi there! You have surely come here because you have heard of me, and what a great replicating artist I am, right? ... O")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Take care!")
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

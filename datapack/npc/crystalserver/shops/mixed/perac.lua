@@ -66,6 +66,7 @@ keywordHandler:addKeyword({ "ammunition" }, StdModule.say, { npcHandler = npcHan
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_GREET, "Oh, please come in. What do you need?")
 
 npcConfig.shop = {
 	{ itemName = "arrow", clientId = 3447, buy = 3 },

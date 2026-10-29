@@ -51,6 +51,7 @@ npcType.onCloseChannel = function(npc, creature)
 end
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_GREET, "Sorry. I'm on duty. Move on.")
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

@@ -71,6 +71,7 @@ GlobalStorageKeys = {
     boostedCreatureDay = 90002,
     battlePassSeasonEpoch = 90500,
     battlePassSeasonStartedAt = 90501,
+    isleOfDestinyEnabled = 30062,
 }
 
 AccountStorageKeys = {}
@@ -1749,6 +1750,10 @@ Storage = {
 				UnholyCryptChests = 43385,
 				OrcFortressChests = 43386,
 				Level8Warning = 43387,
+				-- Mission 1 death flow (Asralius port): 52360-52395 is the
+				-- documented "Reserved storage (TheRookieGuard)" range.
+				Mission01DeathExp = 52360, -- saved pre-loss experience; -1 = none/consumed
+				Mission01Chest = 52361, -- RESERVED ONLY (blue chest HELD); nothing sets it yet
 			},
 			TheirMastersVoiceWorldChange = {
 				CurrentServantWave = 43388,

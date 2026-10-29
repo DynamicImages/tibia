@@ -71,6 +71,7 @@ keywordHandler:addKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, 
 
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Daraman's blessings, traveller.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_GREET, "Daraman's blessings, Simula. If you need distance weapons or ammunition, let me know.")
 
 npcConfig.shop = {
 	{ itemName = "arrow", clientId = 3447, buy = 3 },

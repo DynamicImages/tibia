@@ -51,6 +51,26 @@ npcType.onCloseChannel = function(npc, creature)
 end
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_GREET, "Nice to see you. So what is it that you need? Are you interested in my stuff?")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I'm called Gnomerrow. A name you should remember!" })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am the gnome that sells bows, crossbows, and ammunition. I thought it would be obvious." })
+keywordHandler:addKeyword({ "stuff" }, StdModule.say, { npcHandler = npcHandler, text = "I offer bows, crossbows and ammunition. If you are interested then let us trade." })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I offer bows, crossbows and ammunition. If you are interested then let us trade." })
+keywordHandler:addKeyword({ "trade" }, StdModule.say, { npcHandler = npcHandler, text = "Of course, just browse through my wares." })
+keywordHandler:addKeyword({ "ammunition" }, StdModule.say, { npcHandler = npcHandler, text = "I sell arrows for bows and bolts for crossbows. Ask me for a trade if you're interested to see my wares." })
+keywordHandler:addKeyword({ "crossbows" }, StdModule.say, { npcHandler = npcHandler, text = "I don't buy used crossbows. If you want to buy one, just ask me for a trade." })
+keywordHandler:addKeyword({ "bows" }, StdModule.say, { npcHandler = npcHandler, text = "I don't buy used bows. If you want to buy one, just ask me for a trade." })
+keywordHandler:addKeyword({ "spears" }, StdModule.say, { npcHandler = npcHandler, text = "Yes, I sell spears. Ask me for a trade if you're interested to see my wares." })
+keywordHandler:addKeyword({ "gnome" }, StdModule.say, { npcHandler = npcHandler, text = "We gnomes are quite specialized and we hope by opening up towards outsiders we add some more diversity." })
+keywordHandler:addKeyword({ "dwarf" }, StdModule.say, { npcHandler = npcHandler, text = "Dwarfs have been our allies for quite a while now." })
+keywordHandler:addKeyword({ "crystal" }, StdModule.say, { npcHandler = npcHandler, text = "Ah you are amazed by our crystals, aren't you? Well, you have only seen a tiny fraction of what they are able to do." })
+keywordHandler:addKeyword({ "mushrooms" }, StdModule.say, { npcHandler = npcHandler, text = "It's a common misconception that mushrooms are the only source of gnomish food. We gnomes also grow several other plants and mosses for that purpose." })
+keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, text = "From all what I hear it seems to be a pretty rough place." })
+keywordHandler:addKeyword({ "surface" }, StdModule.say, { npcHandler = npcHandler, text = "For all I heard it has to be a place of incredible poverty! They say peole there are so poor, that they even are often out of doors!" })
+keywordHandler:addKeyword({ "global warming" }, StdModule.say, { npcHandler = npcHandler, text = "Those below are heating up the earth. Probably to burn everything but themselves." })
+keywordHandler:addKeyword({ "sky" }, StdModule.say, { npcHandler = npcHandler, text = "The sky is a somewhat frightening concept to us gnomes." })
+keywordHandler:addKeyword({ "those below" }, StdModule.say, { npcHandler = npcHandler, text = "Those cowards have never shown their faces in all those years of war." })
 
 npcConfig.shop = {
 	{ itemName = "arrow", clientId = 3447, buy = 3 },

@@ -512,6 +512,22 @@ call. **Flat-fill greet queue EXHAUSTED: 191 committed
 across batches 1–8, 2 held (Cillia custom-interaction,
 Zurak duplicate-name), 0 ready remaining.**
 
+**Skeleton pilot — 3 prover-proven keyword fills, commit `ed66658c`.**
+First skeleton-queue fills (flat nodes only, legacy addKeyword
+rendering): A Beautiful Girl (10 nodes), A Confused Frog (13),
+A Dark Priestess (14). Proof:
+`npc-leak-program/auto-converter/bulk/gap-fills/results-skel-pilot2.jsonl`
+3/3 PASS, storage untouched (49 rows), log clean. Pilot 1
+(1/3) root-caused two pipeline bugs before anything committed:
+multi-keyword calls are conjunctive in
+KeywordNode:checkMessage, so aliases render as separate calls with
+identical text; multi-line tables speak at 6 s/line
+(doNPCTalkALot), so the proof window scales with line count.
+Specs: `skeleton_specs.json` (151 ready / 2,686 nodes); 3 blocked
+(An Orc Guard + Harlow: no FocusModule; Peaceful Pooka: zero
+wireable nodes). Prover restored md5-verified, lock released,
+MySQL stopped. Serving files only; no spawns placed.
+
 ### 1C. DONE + BANKED, NO SPAWN (per Jared's ruling — never place in map)
 
 **Jelly (Candia) + Candra (Marapur/Silvertides) — commit `99c71f81`.**

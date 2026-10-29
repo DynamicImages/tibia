@@ -581,6 +581,16 @@ matches is an open question). Prover restored md5-verified (15
 files), lock released, MySQL stopped. Serving files only; no
 spawns placed.
 
+**Skeleton batch 5 — 15 prover-proven keyword fills (226 nodes),
+commit `b3088df2` (LOCAL ONLY, push held with batches 3+4).**
+14 NPCs fully proven, 1 partial (proven nodes only). Proof:
+`npc-leak-program/auto-converter/bulk/gap-fills/results-skel-batch5.jsonl`
+14/15 PASS, 1 FAIL-node; storage untouched (49 rows), log clean.
+2 nodes HELD (`skeleton_held_batch5.json`), both shadows: Gree
+Dee yalahari by yalahar, trade quarter by trade. Prover restored
+md5-verified (15 files), lock released, MySQL stopped. Serving
+files only; no spawns placed.
+
 **Skeleton batch 2 — 15 prover-proven keyword fills (252 nodes),
 commit `0e101ca1`.**
 12 NPCs fully proven, 3 partial (proven nodes only). Proof:

@@ -1131,6 +1131,37 @@ PACK-EVIDENCE positions map-check at proof; Zalamon door inert until
 its cross-quest gate is confirmed; Sea Serpent sighting resolution
 still owed.
 
+**P0 batch 1 — WIRED-UNVERIFIED 2026-10-28, serving `c3d0134f` (3 files).**
+Source: `quest-deep-program/fast-quest/p0/` (audit re-check pass;
+pack audit as primary source) + coordinator apply record
+`quest-deep-program/fast-quest/p0/COORDINATOR-APPLY-2026-10-28.md`.
+All 3 pass luac; no duplicate binds. Committed: Paradox re-port
+(zimbadev aids 50308–50311 + dormant census-uid aliases 15044–15047,
+storages 600566–600569, FIREAREA; supersedes realots draft
+50009–50012; dormant until mapper stamps trigger tiles; one-of-four
+NOT enforced — needs a quests.lua change, flagged); Dreamer
+bazir/pumin (orts2: 50082/50083 → (32745,32394,14) with ground-check +
+bounce; 50087 gated on ThronePumin 41026 > 8, crystal bureaucrat
+chain verified); Annihilator setter (reward claim sets
+AnnihilatorDone 600000 = 1, +7 lines, diff-verified). B4 staging
+`b4_poi_bazir.lua` binds 50082/50083 but was NEVER committed, so
+P0's file is the one version — staging is SUPERSEDED, do not apply
+on top (would double-bind). NOT committed: Djinn (HELD, no binds in
+any holder; 8604 script exists dormant, placements absent — place
+vs retire is a parent call); Yalahar 30091 map-op (serving
+reward.lua already binds 30091; package gated on room-inference
+acceptance + 50289 .otb restore); Beregar (plan only); Fire Axe
+(route-walk plan only; stamped-pair retire held pending the walk);
+Inquisition (verdict only, walk owed). Owed decisions: Paradox
+egg child 3606 vs zimbadev 3215 (mapper call); Paradox trigger
+create_item choice (approach row holds no items); Annihilator
+grandfathered-claimant migration (live-DB window call); crystal
+Avar Tar 1→2 port (twin has no AnnihilatorDone reference, so the
+advance is not assumed live); Dreamer 9049 UNSOURCEABLE (do not
+implement); pumin key final confirmation via prover NPC dialogue.
+Census: NO tally change (P0 quests stay PARTIAL except Inquisition
+VERIFIED; VERIFIED 7/127 = 5.5% unchanged).
+
 ---
 
 ## 5. Quests TODO (program-queue order)

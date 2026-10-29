@@ -452,6 +452,17 @@ help you?"; the token is already used in serving files
 Talphion's upcoming `%N` greet too. Greet ready remaining:
 93.
 
+**Greet batch 5 — 25 prover-proven MESSAGE_GREET fills, commit `1b241953` (follow-up push queued).**
+Clean first run, 25/25 via the standard hi walk: Klesar,
+Kromrek, Larfion The Shaman, Lesser Messenger of Heaven,
+Lora, Lorek, Lunch, Lungelen, Marcus, Maria, Maritima,
+Maro, Maun, Messenger of Heaven, Morax, Mortis, Mugruu,
+Mysterious Ornate Chest, Navigator, Nibble, Nicholas,
+Norbert, Norman The Foreman, Norris, Old Adall. Storage
+untouched (49 rows), session log clean. Proof:
+`npc-leak-program/auto-converter/bulk/gap-fills/results-greet5.jsonl`.
+Greet ready remaining: 68.
+
 ### 1C. DONE + BANKED, NO SPAWN (per Jared's ruling — never place in map)
 
 **Jelly (Candia) + Candra (Marapur/Silvertides) — commit `99c71f81`.**

@@ -53,6 +53,14 @@ end
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 npcHandler:setMessage(MESSAGE_GREET, "Failed. I have ... failed.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Loneliness ... again.")
+keywordHandler:addKeyword({ "failed" }, StdModule.say, { npcHandler = npcHandler, text = "The pits. We have sealed the pits. We have concealed the way." })
+keywordHandler:addKeyword({ "pits" }, StdModule.say, { npcHandler = npcHandler, text = "The pits. We have sealed the pits. We have concealed the way." })
+keywordHandler:addKeyword({ "nightmare" }, StdModule.say, { npcHandler = npcHandler, text = "The pits. We have sealed the pits. We have concealed the way." })
+keywordHandler:addKeyword({ "concealed" }, StdModule.say, { npcHandler = npcHandler, text = "I cannot ... tell you. I died ... long ago ... But I still remember my duties." })
+keywordHandler:addKeyword({ "duties" }, StdModule.say, { npcHandler = npcHandler, text = "My duties are the only thing death had left me. I have no remembrance of my mortal days ... perhaps with one exception." })
+keywordHandler:addKeyword({ "dead" }, StdModule.say, { npcHandler = npcHandler, text = "My duties are the only thing death had left me. I have no remembrance of my mortal days ... perhaps with one exception." })
+keywordHandler:addKeyword({ "exception" }, StdModule.say, { npcHandler = npcHandler, text = "I remember there used to be something I liked. Grapes! Delicious juicy grapes! What a joy it is to even remember." })
+keywordHandler:addKeyword({ "grapes" }, StdModule.say, { npcHandler = npcHandler, text = "You would not have some grapes for me, would you?" })
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

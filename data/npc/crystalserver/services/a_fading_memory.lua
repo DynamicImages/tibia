@@ -51,6 +51,12 @@ npcType.onCloseChannel = function(npc, creature)
 end
 
 npcHandler:setMessage(MESSAGE_GREET, "Oh...")
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "... it was Kala... a long time ago..." })
+keywordHandler:addKeyword({ "kala" }, StdModule.say, { npcHandler = npcHandler, text = "... my name..." })
+keywordHandler:addKeyword({ "arthei" }, StdModule.say, { npcHandler = npcHandler, text = "... shhh..." })
+keywordHandler:addKeyword({ "boreth" }, StdModule.say, { npcHandler = npcHandler, text = "... he had a heart for all living things..." })
+keywordHandler:addKeyword({ "lersatio" }, StdModule.say, { npcHandler = npcHandler, text = "... his vanity killed him..." })
+keywordHandler:addKeyword({ "marziel" }, StdModule.say, { npcHandler = npcHandler, text = "... he was a good person..." })
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 

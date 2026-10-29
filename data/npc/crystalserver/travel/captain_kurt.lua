@@ -111,7 +111,28 @@ local function kurtTravelHandler(cid, message, keywords, parameters, node)
 
 	-- Sail (free, once; no money taken). Sail line is the transcript's only sail-outcome
 	-- line, verbatim (Captain_Kurt.txt, final 'yes' turn).
-	npcHandler:say("And off we go! If yer lost, dun forget t'talk to Hector at the port for directions to get a head start!", cid)
+	-- The sail line is NOT said synchronously: NpcHandler:say queues one pending
+	-- say per focus and every new say cancels the pending one, so the teleport
+	-- farewell (fired when focus releases on teleport) always cancels the
+	-- synchronous sail line and only the farewell reaches the wire. The sail
+	-- line goes out on its own tick via addEvent (500 ms, beholder idiom):
+	-- the callback re-fetches the player by id and bails if gone, then says
+	-- directly on the NPC object, so it neither cancels nor is cancelled by
+	-- the farewell's pending say. Travel itself stays immediate, so the
+	-- farewell still fires on its own later tick.
+	local sailPlayerId = cid
+	local sailNpcId = Npc():getId()
+	addEvent(function(pid, nid)
+		local sailPlayer = Player(pid)
+		if not sailPlayer then
+			return
+		end
+		local sailNpc = Npc(nid)
+		if not sailNpc then
+			return
+		end
+		sailNpc:say("And off we go! If yer lost, dun forget t'talk to Hector at the port for directions to get a head start!", TALKTYPE_PRIVATE_NP, false, sailPlayer, sailNpc:getPosition())
+	end, 500, sailPlayerId, sailNpcId)
 	player:setTown(Town(parameters.townId))
 	player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
 	player:teleportTo(Town(parameters.townId):getTemplePosition())

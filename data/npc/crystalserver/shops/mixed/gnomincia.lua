@@ -51,6 +51,7 @@ npcType.onCloseChannel = function(npc, creature)
 end
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:setMessage(MESSAGE_GREET, "A gnomish day to you my friend! What can I do for you?")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye and take care my friend. Don't forget the world is a dangerous and crazy place.")
 
 npcConfig.shop = {

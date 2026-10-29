@@ -10,8 +10,22 @@ function tunnel.onStepIn(creature, item, position, fromPosition)
 	if not player then
 		return true
 	end
+	local playerId = player:getId()
 	player:teleportTo(Position(32616, 31514, 9))
-	player:say("Use the ore wagon to pass this spot.", TALKTYPE_MONSTER_SAY)
+	-- The ore-wagon line is NOT said synchronously: a say issued inside
+	-- this MoveEvent callback never reaches the wire (sync-send-loss
+	-- class, same shape as Captain Kurt's sail line, which is cancelled
+	-- by the pending say queued around the teleport). The line goes out
+	-- on its own tick via addEvent (500 ms, Kurt idiom): the callback
+	-- re-fetches the player by id and bails if gone, then says exactly
+	-- the original line. Teleport itself stays immediate and unchanged.
+	addEvent(function(pid)
+		local delayedPlayer = Player(pid)
+		if not delayedPlayer then
+			return
+		end
+		delayedPlayer:say("Use the ore wagon to pass this spot.", TALKTYPE_MONSTER_SAY)
+	end, 500, playerId)
 	return true
 end
 tunnel:type("stepin")

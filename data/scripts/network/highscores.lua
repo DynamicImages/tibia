@@ -175,7 +175,7 @@ local function sendHighscores(player, requestType, categoryId, vocationId, world
 
 	local rows = loadRows(category.column, vocationCondition, page, entriesPerPage)
 	local serverName = getServerName()
-	local selectedWorld = getServerName()
+	local selectedWorld = worldName ~= "" and worldName or "All Game Worlds"
 	local out = NetworkMessage(player)
 	out:addByte(OPCODE_HIGHSCORES)
 	out:addByte(0)

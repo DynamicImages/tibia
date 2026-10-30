@@ -98,6 +98,7 @@ function onProcessHighscores(serverName, world, worldType, battlEye, vocations, 
     Category = table.copy(categories)
     currentPage = page
     countPages = totalInPages
+    serverSide.world = serverName -- Current world only: requests send the current world.
     local ui = highscoreController.ui
     local uiFilters = ui.filters
 
@@ -134,7 +135,8 @@ function onProcessHighscores(serverName, world, worldType, battlEye, vocations, 
     end
 
     if not uiFilters.gameWorldBox.isFilled then
-        uiFilters.gameWorldBox:addOption(world ~= "" and world or serverName)
+        -- Current world only (Jared 2026-10-30): never offer "All Game Worlds".
+        uiFilters.gameWorldBox:addOption(serverName)
         uiFilters.gameWorldBox.isFilled = true
     end
 

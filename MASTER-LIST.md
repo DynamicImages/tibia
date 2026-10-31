@@ -618,6 +618,19 @@ outfit, demon hunter by hunter. Prover restored md5-verified (15
 files), lock released, MySQL stopped. Serving files only; no
 spawns placed.
 
+**Skeleton batch 7 — 15 prover-proven keyword fills (269 nodes),
+commit `ed9fb6ea`.**
+13 NPCs fully proven, 2 partial (proven nodes only). Proof:
+`npc-leak-program/auto-converter/bulk/gap-fills/results-skel-batch7.jsonl`
+13/15 PASS, 2 FAIL-node; storage untouched (49 rows), log clean.
+3 nodes HELD (`skeleton_held_batch7.json`), all shadows: Milos
+yalahari by yalahar; Morpel trade quarter by trade, yalahari by
+yalahar. Batch 7 ran 2026-10-30 after the parent confirmed both
+prover locks free; pre-flight regen confirmed the queued slice
+unchanged (58 ready) and no other-lane NPC edits since batch 6.
+Prover restored md5-verified (15 files), lock released, MySQL
+stopped. Serving files only; no spawns placed.
+
 ### 1C. DONE + BANKED, NO SPAWN (per Jared's ruling — never place in map)
 
 **Jelly (Candia) + Candra (Marapur/Silvertides) — commit `99c71f81`.**

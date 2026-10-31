@@ -26,7 +26,7 @@ spell:name("Groundshaker")
 spell:words("exori mas")
 spell:castSound(SOUND_EFFECT_TYPE_SPELL_GROUNDSHAKER)
 spell:level(33)
-spell:mana(200) -- Phase A rebalance: 160 -> 200
+spell:mana(160) -- 8.6 value; raised to 200 in the 2026 vocation update
 spell:isPremium(true)
 spell:needWeapon(true)
 spell:cooldown(8 * 1000)

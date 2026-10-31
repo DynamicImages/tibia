@@ -22,15 +22,16 @@ function spell.onCastSpell(creature, variant)
 end
 
 spell:name("Wound Cleansing")
-spell:words("exura ico")
+spell:words("exana mort")
 spell:group("healing")
 spell:vocation("knight;true", "elite knight;true")
 spell:castSound(SOUND_EFFECT_TYPE_SPELL_WOUND_CLEANSING)
 spell:id(123)
 spell:cooldown(1 * 1000)
-spell:groupCooldown(2 * 1000) -- Phase A rebalance: 1s -> 2s
-spell:level(8)
-spell:mana(40)
+spell:groupCooldown(1 * 1000) -- 8.6 value; 2s group cooldown came with the 2026 rework
+spell:level(30)
+spell:mana(65)
+spell:isPremium(true)
 spell:isSelfTarget(true)
 spell:isAggressive(false)
 

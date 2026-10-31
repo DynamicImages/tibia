@@ -102,7 +102,7 @@ function SharpshooterWheel.refreshActive(player)
 end
 
 spell:name("Sharpshooter")
-spell:words("utori con")
+spell:words("utito tempo san")
 spell:group("support", "stance")
 spell:vocation("paladin;true", "royal paladin;true")
 spell:castSound(SOUND_EFFECT_TYPE_SPELL_SHARPSHOOTER)
@@ -114,6 +114,6 @@ spell:mana(450)
 spell:needLearn(false)
 spell:isSelfTarget(true)
 spell:isAggressive(false)
-spell:isPremium(false)
+spell:isPremium(true)
 
 spell:register()

@@ -1,5 +1,12 @@
 local addPremium = TalkAction("/addpremium")
 
+-- NOTE (2026-10-30): this previously called target:addPremiumDays, which
+-- has no Player binding in this fork (the online path errored and granted
+-- nothing), and its offline path wrote the premdays/lastday columns that
+-- migration 26 renamed away (the engine reads premium_ends_at only).
+-- Both paths now use premium_ends_at with the shop stacking rule:
+-- max(existing, now) + days, so re-granting an expired account never
+-- shortchanges it. See /removepremium for the god-only mirror.
 function addPremium.onSay(player, words, param)
 	if not player:getGroup():getAccess() then
 		return true
@@ -16,28 +23,24 @@ function addPremium.onSay(player, words, param)
 
 	local target = Player(name)
 	if target then
-		target:addPremiumDays(days)
+		local endsAt = math.max(target:getPremiumEndsAt(), os.time()) + days * 86400
+		target:setPremiumEndsAt(endsAt)
 		player:sendTextMessage(MESSAGE_STATUS_CONSOLE_BLUE, "Added " .. days .. " premium days to " .. target:getName() .. ".")
 		target:sendTextMessage(MESSAGE_INFO_DESCR, "You received " .. days .. " premium days!")
 	else
-		-- Player offline, update database directly
+		-- Player offline, update database directly (same column the engine reads).
 		local resultId = db.storeQuery("SELECT `account_id` FROM `players` WHERE `name` = " .. db.escapeString(name))
 		if resultId then
 			local accountId = result.getNumber(resultId, "account_id")
 			result.free(resultId)
-			
-			local currentTime = os.time()
-			local premiumResult = db.storeQuery("SELECT `premdays`, `lastday` FROM `accounts` WHERE `id` = " .. accountId)
+
+			local premiumResult = db.storeQuery("SELECT `premium_ends_at` FROM `accounts` WHERE `id` = " .. accountId)
 			if premiumResult then
-				local premDays = result.getNumber(premiumResult, "premdays")
-				local lastDay = result.getNumber(premiumResult, "lastday")
+				local endsAt = result.getNumber(premiumResult, "premium_ends_at")
 				result.free(premiumResult)
-				
-				if lastDay < currentTime then
-					lastDay = currentTime
-				end
-				
-				db.query("UPDATE `accounts` SET `premdays` = " .. (premDays + days) .. ", `lastday` = " .. lastDay .. " WHERE `id` = " .. accountId)
+
+				local newEndsAt = math.max(endsAt, os.time()) + days * 86400
+				db.query("UPDATE `accounts` SET `premium_ends_at` = " .. newEndsAt .. " WHERE `id` = " .. accountId)
 				player:sendTextMessage(MESSAGE_STATUS_CONSOLE_BLUE, "Added " .. days .. " premium days to offline player " .. name .. ".")
 			end
 		else

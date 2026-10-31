@@ -450,6 +450,14 @@ Storage = {
 				LastSealDoor = 10088,
 				BansheeDoor = 10089,
 				FinalBattle = 10090,
+				-- Port-queue 2026-10-30 (Questlog seal6lever chain + dbody +
+				-- costellodoor). 10095/10096 are MadMageRoom; skipped, not reused.
+				SixthSealLever1 = 10091,
+				SixthSealLever2 = 10092,
+				SixthSealLever3 = 10093,
+				SixthSealLever4 = 10094,
+				DeadBody = 10097,
+				CostelloDoor = 10098,
 			},
 		},
 		U7_24 = { -- update 7.24 - Reserved Storages 40201 - 40350
@@ -1464,7 +1472,21 @@ Storage = {
 			LoneMedusa = 42503,
 			PilgrimageOfAshes = {},
 			ShadowsOfYalahar = {},
-			TheIsleOfEvil = {},
+			TheIsleOfEvil = {
+				-- Port-queue 2026-10-30 (Questlog pack structure, OUR numbers).
+				-- Mirrors Questlog keys 1:1: Questline<-100000, NoteFlag<-100001,
+				-- WrongWorm<-100002, RightWorm<-100003, CorpseChain<-100005,
+				-- PunishFee<-100006 (set nowhere in the Questlog files either),
+				-- QuestCounter<-100063 (write-only quest-log counter).
+				-- Questlog numbers are NEVER imported (100xxx space is foreign).
+				Questline = 42504,
+				NoteFlag = 42505,
+				WrongWorm = 42506,
+				RightWorm = 42507,
+				CorpseChain = 42508,
+				PunishFee = 42509,
+				QuestCounter = 42510,
+			},
 			TheLightbearer = {},
 			TheScatterbrainedSorcerer = {},
 			TreasureHunt = {},

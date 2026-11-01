@@ -36,6 +36,20 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 		player:addItem(reward.extra, 1)
 	end
 	player:setStorageValue(PlayerStorageKeys.annihilatorReward, 1)
+	-- Completion marker: the Edron door (a149_annihilator_door.lua,
+	-- aid 2214) stays sealed while Storage.AnnihilatorDone (600000)
+	-- == 1, and Avar Tar's base-outfit dialogue advances it 1 -> 2.
+	-- No serving script set this key before (the door script's own
+	-- header notes the gap); the reward claim IS the completion
+	-- event, so it is set here. No new key invented.
+	player:setStorageValue(Storage.AnnihilatorDone, 1)
+	-- Port-queue 2026-10-30 (JUDGMENT CALL, parent review owed): also set
+	-- the U7_24 outfit key. Avar Tar's base-outfit dialogue advances
+	-- TheAnnihilator.Reward 1 -> 2, but NO serving script set it to 1 --
+	-- the reward claim IS the completion event (Questlog's reward.lua
+	-- sets its completion storage at claim, same shape), so it is set
+	-- here. Trivially revertible: delete this one line.
+	player:setStorageValue(Storage.Quest.U7_24.TheAnnihilator.Reward, 1)
 	player:addAchievement("Annihilator")
 	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have found a " .. itemType:getName() .. ".")
 	return true

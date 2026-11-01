@@ -75,7 +75,10 @@ function spell.onCastSpell(creature, variant)
 	local target = Creature(variant:getNumber())
 	local hpBefore = target and target:getHealth() or 0
 	local result = combat:execute(creature, variant)
-	if result and player and target then
+	-- Wheel link is nil on Wheel-OFF servers; calling it unguarded throws
+	-- here, so postCastSpell never runs and the spell costs no mana and
+	-- gets no cooldown. Guard it so mana/cooldowns apply with Wheel OFF.
+	if result and player and target and player.applyWheelHealingLinkSelfHeal then
 		player:applyWheelHealingLinkSelfHeal(target, hpBefore)
 	end
 	shareConservationHeal(player, variant:getNumber())
@@ -91,7 +94,7 @@ spell:id(84)
 spell:cooldown(1000)
 spell:groupCooldown(1000)
 spell:level(18)
-spell:mana(120)
+spell:mana(140) -- 8.6 value (140 since 8.1; lowered to 120 in 12.55)
 spell:needTarget(true)
 spell:hasParams(true)
 spell:hasPlayerNameParam(true)

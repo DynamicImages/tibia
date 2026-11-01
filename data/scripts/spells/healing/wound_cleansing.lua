@@ -22,7 +22,10 @@ function spell.onCastSpell(creature, variant)
 end
 
 spell:name("Wound Cleansing")
-spell:words("exana mort")
+-- Real-Tibia words: Wound Cleansing is "exura ico" (PT wiki, added 8.1);
+-- "exana mort" is Cure Curse's word, and sharing it made Cure Curse win
+-- the words registry so knights got "wrong vocation".
+spell:words("exura ico")
 spell:group("healing")
 spell:vocation("knight;true", "elite knight;true")
 spell:castSound(SOUND_EFFECT_TYPE_SPELL_WOUND_CLEANSING)

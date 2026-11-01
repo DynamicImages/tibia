@@ -28,10 +28,15 @@ function setSpeed.onSay(player, words, param)
 
 	-- Remove any existing haste condition first, mirroring the compat
 	-- helper's try-both-ids pattern. This is what makes re-application
-	-- replace instead of stack, and what "off" uses.
+	-- replace instead of stack, and what "off" uses. A negative
+	-- speedDelta flips the condition's type to PARALYZE
+	-- (ConditionSpeed::setParam), so both types must be removed or a
+	-- slow is never removed by "off".
 	local function removeHaste()
 		target:removeCondition(CONDITION_HASTE, CONDITIONID_COMBAT, 0)
 		target:removeCondition(CONDITION_HASTE, CONDITIONID_DEFAULT, 0)
+		target:removeCondition(CONDITION_PARALYZE, CONDITIONID_COMBAT, 0)
+		target:removeCondition(CONDITION_PARALYZE, CONDITIONID_DEFAULT, 0)
 	end
 
 	if arg == "off" then
@@ -54,6 +59,13 @@ function setSpeed.onSay(player, words, param)
 
 	removeHaste()
 	local delta = desired - target:getSpeed()
+	-- A zero delta after removal means the target is already at the
+	-- desired speed; adding a condition with speedDelta 0 would make
+	-- startCondition roll random formula values instead (a random haste).
+	if delta == 0 then
+		player:sendTextMessage(MESSAGE_STATUS_CONSOLE_BLUE, target:getName() .. " is already at speed " .. target:getSpeed() .. ".")
+		return false
+	end
 	local condition = Condition(CONDITION_HASTE)
 	condition:setParameter(CONDITION_PARAM_SPEED, delta)
 	condition:setTicks(-1)

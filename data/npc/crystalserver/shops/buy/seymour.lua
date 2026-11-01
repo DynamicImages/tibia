@@ -171,7 +171,8 @@ keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, 
 keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Seymour, but for you I am 'Sir' Seymour." })
 keywordHandler:addKeyword({ "sir" }, StdModule.say, { npcHandler = npcHandler, text = "At least you know how to address a man of my importance." })
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am the master of this fine academy." })
-keywordHandler:addKeyword({ "lesson" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, which lesson did you want to attend again? Was it {Rookgaard}, {fighting}, {equipment}, {citizens}, the {academy} or the {oracle}?" })
+-- POST-8.6 (wiki first appearance 2012-07-06 rev 447147): lesson menu prompt.
+-- keywordHandler:addKeyword({ "lesson" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, which lesson did you want to attend again? Was it {Rookgaard}, {fighting}, {equipment}, {citizens}, the {academy} or the {oracle}?" })
 keywordHandler:addKeyword({ "bank" }, StdModule.say, { npcHandler = npcHandler, text = "In a bank you can deposit your earned gold coins safely. Just go downstairs to {Paulie} and ask him to {deposit} your money." })
 keywordHandler:addKeyword({ "deposit" }, StdModule.say, { npcHandler = npcHandler, text = "Yes, depositing your money will keep it safe, so it is a good idea to store it in the bank. Of course, you can always withdraw it again." })
 keywordHandler:addKeyword({ "how", "are", "you" }, StdModule.say, { npcHandler = npcHandler, text = "Well, the {king} doesn't send troops anymore, the {academy} is dreadfully low on money, and the end of the world is pretty nigh. Apart from that I'm reasonably fine, I suppose." })
@@ -205,7 +206,8 @@ keywordHandler:addKeyword({ "dungeon" }, StdModule.say, { npcHandler = npcHandle
 end)
 keywordHandler:addKeyword({ "dungeon" }, StdModule.say, { npcHandler = npcHandler, text = "There are some dungeons on this isle. You should be strong enough to explore them now, but make sure to take a rope with you." })
 keywordHandler:addKeyword({ "torch" }, StdModule.say, { npcHandler = npcHandler, text = "A torch will provide you with light in dark {dungeons}. 'Use' it to light it. You can buy them from {Al Dee} or {Lee'Delle}." })
-keywordHandler:addKeyword({ "student" }, StdModule.say, { npcHandler = npcHandler, text = "Well, I could give you valuable {lessons} or some general {hints} about the game, or a small {quest} if you're interested." })
+-- POST-8.6 (wiki first appearance 2012-07-06 rev 447147): student keyword.
+-- keywordHandler:addKeyword({ "student" }, StdModule.say, { npcHandler = npcHandler, text = "Well, I could give you valuable {lessons} or some general {hints} about the game, or a small {quest} if you're interested." })
 keywordHandler:addKeyword({ "armor" }, StdModule.say, { npcHandler = npcHandler, text = "The starter armor, a coat, does not protect you well. First of all, earn some money and try to get a sturdy leather armor from {Dixi}'s  or {Lee'Delle}'s shop. Simply ask for a {trade}." })
 keywordHandler:addKeyword({ "weapon" }, StdModule.say, { npcHandler = npcHandler, text = "The starter weapon, a club, won't get you far. You should earn some {money} and buy a better weapon such as a sabre from {Obi}'s or {Lee'Delle}'s shop. Simply ask for a {trade}." })
 keywordHandler:addKeyword({ "helmet" }, StdModule.say, { npcHandler = npcHandler, text = "A sturdy leather helmet is a good choice for a beginner. You can either buy it from {Dixi} and {Lee'Delle}, or, once you are strong enough, {loot} them from {trolls}." })
@@ -270,35 +272,36 @@ keywordHandler:addKeyword({ "center" }, StdModule.say, { npcHandler = npcHandler
 keywordHandler:addKeyword({ "cellar" }, StdModule.say, { npcHandler = npcHandler, text = "You can try some basic things down there, but don't challenge the monsters in our arena if you are inexperienced." })
 keywordHandler:addKeyword({ "smuggler" }, StdModule.say, { npcHandler = npcHandler, text = "They are pretty annoying yes, they use to steal food and water from the basement here.. I hope someday there will be a player that can help us get rid of them once and for all." })
 
-local destinyKeyword = keywordHandler:addKeyword({ "destiny" }, StdModule.say, { npcHandler = npcHandler, text = "Shall I try and take a guess at your destiny?" }, function(player)
-	return player:getStorageValue(Storage.RookgaardDestiny) == -1
-end)
-destinyKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, reset = true }, nil, function(player)
-	local destiny = math.random(1, 4)
-	if destiny == 1 then
-		npcHandler:say("Hmmm, let me look at you. You got that intelligent sparkle in your eyes and you'd love to handle great power - that must be a future sorcerer!", player.uid)
-	elseif destiny == 2 then
-		npcHandler:say("Hmmm, let me look at you. You have an aura of great wisdom and may have healing hands as well as a sense for the powers of nature - I think you're a natural born druid!", player.uid)
-	elseif destiny == 3 then
-		npcHandler:say("Hmmm, let me look at you. <missing message, destiny for paladin>!", player.uid)
-	elseif destiny == 4 then
-		npcHandler:say("Hmmm, let me look at you. Strong and sturdy, with a determined look in your eyes - no doubt the knight profession would be suited for you!", player.uid)
-	end
-	player:setStorageValue(Storage.RookgaardDestiny, destiny)
-end)
+-- POST-8.6 (wiki first appearance 2012-07-06 rev 447147): destiny guess + repeat lines; paladin placeholder line preserved verbatim inside, awaiting fresh-writing call.
+-- local destinyKeyword = keywordHandler:addKeyword({ "destiny" }, StdModule.say, { npcHandler = npcHandler, text = "Shall I try and take a guess at your destiny?" }, function(player)
+-- 	return player:getStorageValue(Storage.RookgaardDestiny) == -1
+-- end)
+-- destinyKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, reset = true }, nil, function(player)
+-- 	local destiny = math.random(1, 4)
+-- 	if destiny == 1 then
+-- 		npcHandler:say("Hmmm, let me look at you. You got that intelligent sparkle in your eyes and you'd love to handle great power - that must be a future sorcerer!", player.uid)
+-- 	elseif destiny == 2 then
+-- 		npcHandler:say("Hmmm, let me look at you. You have an aura of great wisdom and may have healing hands as well as a sense for the powers of nature - I think you're a natural born druid!", player.uid)
+-- 	elseif destiny == 3 then
+-- 		npcHandler:say("Hmmm, let me look at you. <missing message, destiny for paladin>!", player.uid)
+-- 	elseif destiny == 4 then
+-- 		npcHandler:say("Hmmm, let me look at you. Strong and sturdy, with a determined look in your eyes - no doubt the knight profession would be suited for you!", player.uid)
+-- 	end
+-- 	player:setStorageValue(Storage.RookgaardDestiny, destiny)
+-- end)
 
-keywordHandler:addKeyword({ "destiny" }, StdModule.say, { npcHandler = npcHandler, text = "Well, like I told you before, I really think you got that spirit of a sorcerer in you. But of course it's completely up to you!" }, function(player)
-	return player:getStorageValue(Storage.RookgaardDestiny) == 1
-end)
-keywordHandler:addKeyword({ "destiny" }, StdModule.say, { npcHandler = npcHandler, text = "Well, like I told you before, I really think you got that spirit of a druid in you. But of course it's completely up to you!" }, function(player)
-	return player:getStorageValue(Storage.RookgaardDestiny) == 2
-end)
-keywordHandler:addKeyword({ "destiny" }, StdModule.say, { npcHandler = npcHandler, text = "Well, like I told you before, I really think you got that spirit of a paladin in you. But of course it's completely up to you!" }, function(player)
-	return player:getStorageValue(Storage.RookgaardDestiny) == 3
-end)
-keywordHandler:addKeyword({ "destiny" }, StdModule.say, { npcHandler = npcHandler, text = "Well, like I told you before, I really think you got that spirit of a knight in you. But of course it's completely up to you!" }, function(player)
-	return player:getStorageValue(Storage.RookgaardDestiny) == 4
-end)
+-- keywordHandler:addKeyword({ "destiny" }, StdModule.say, { npcHandler = npcHandler, text = "Well, like I told you before, I really think you got that spirit of a sorcerer in you. But of course it's completely up to you!" }, function(player)
+-- 	return player:getStorageValue(Storage.RookgaardDestiny) == 1
+-- end)
+-- keywordHandler:addKeyword({ "destiny" }, StdModule.say, { npcHandler = npcHandler, text = "Well, like I told you before, I really think you got that spirit of a druid in you. But of course it's completely up to you!" }, function(player)
+-- 	return player:getStorageValue(Storage.RookgaardDestiny) == 2
+-- end)
+-- keywordHandler:addKeyword({ "destiny" }, StdModule.say, { npcHandler = npcHandler, text = "Well, like I told you before, I really think you got that spirit of a paladin in you. But of course it's completely up to you!" }, function(player)
+-- 	return player:getStorageValue(Storage.RookgaardDestiny) == 3
+-- end)
+-- keywordHandler:addKeyword({ "destiny" }, StdModule.say, { npcHandler = npcHandler, text = "Well, like I told you before, I really think you got that spirit of a knight in you. But of course it's completely up to you!" }, function(player)
+-- 	return player:getStorageValue(Storage.RookgaardDestiny) == 4
+-- end)
 
 -- Names
 keywordHandler:addKeyword({ "obi" }, StdModule.say, { npcHandler = npcHandler, text = "Obi sells and buys {weapons}. You can find his shop south of the academy." })

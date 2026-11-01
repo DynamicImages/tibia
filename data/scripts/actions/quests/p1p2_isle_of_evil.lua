@@ -143,7 +143,10 @@ function heatedPunisher.onUse(player, item, fromPosition, target, toPosition, is
 		player:sendCancelMessage("You need to pay your punish fee to Scutty.")
 		return true
 	end
-	if player:getCondition(CONDITION_EXHAUST, CONDITIONID_DEFAULT) then
+	-- NOTE: Condition() defaults to CONDITIONID_COMBAT (luacondition.cpp),
+	-- so the exhaust created below carries COMBAT; checking DEFAULT never
+	-- matched and an immediate re-use counted twice.
+	if player:getCondition(CONDITION_EXHAUST, CONDITIONID_COMBAT) then
 		player:sendCancelMessage(RETURNVALUE_YOUAREEXHAUSTED)
 		return true
 	end

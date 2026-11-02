@@ -52,6 +52,38 @@ end
 
 npcHandler:setMessage(MESSAGE_GREET, "Welcome! I'm in charge of selling weapons and armor. Are you here for a trade?")
 npcHandler:setMessage(MESSAGE_FAREWELL, "See you later!")
+keywordHandler:addKeyword({ "alchemist quarter" }, StdModule.say, { npcHandler = npcHandler, text = "As a smith I know better than to underestimate the power of fire, jawoll. It seems the alchemists never learnt this lesson." })
+keywordHandler:addKeyword({ "arena quarter" }, StdModule.say, { npcHandler = npcHandler, text = "Now and then, one of the gladiators comes here to by some piece of equipment. Usually they simply use what they loot from slain visitors." })
+keywordHandler:addKeyword({ "blood crystal" }, StdModule.say, { npcHandler = npcHandler, text = "No, I don't sell that, sorry." })
+keywordHandler:addKeyword({ "cookie" }, StdModule.say, { npcHandler = npcHandler, text = "I'm only allowed to eat during my break." })
+keywordHandler:addKeyword({ "cyclops" }, StdModule.say, {
+	npcHandler = npcHandler,
+	text = {
+		"Uhm <whispers> just between you and me. That cyclops with this unpronounceable name is the owner of this store. I just do all the talking and trade ...",
+		"I get a decent share of the profit though. It seems he is more interested in this smithing stuff than in getting rich.",
+	},
+})
+keywordHandler:addKeyword({ "factory quarter" }, StdModule.say, { npcHandler = npcHandler, text = "The people in that quarter are desperate enough to attack any strangers. So if you are planning on going there, be well armed and prepared." })
+keywordHandler:addKeyword({ "foreign quarter" }, StdModule.say, { npcHandler = npcHandler, text = "I can't say I have the guts to pay this quarter a visit." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I have an incredible assortment of weapons and armor for sale. Just ask me for a trade." })
+keywordHandler:addKeyword({ "shop" }, StdModule.say, { npcHandler = npcHandler, text = "I have an incredible assortment of weapons and armor for sale. Just ask me for a trade." })
+keywordHandler:addKeyword({ "magician quarter" }, StdModule.say, { npcHandler = npcHandler, text = "For me magic is just scary." })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "My offers are weapons, armors, helmets, legs, and shields. If you'd like to see my offers, ask me for a trade." })
+keywordHandler:addKeyword({ "buy" }, StdModule.say, { npcHandler = npcHandler, text = "My offers are weapons, armors, helmets, legs, and shields. If you'd like to see my offers, ask me for a trade." })
+keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = "My offers are weapons, armors, helmets, legs, and shields. If you'd like to see my offers, ask me for a trade." })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "My offers are weapons, armors, helmets, legs, and shields. If you'd like to see my offers, ask me for a trade." })
+keywordHandler:addKeyword({ "equipment" }, StdModule.say, { npcHandler = npcHandler, text = "My offers are weapons, armors, helmets, legs, and shields. If you'd like to see my offers, ask me for a trade." })
+keywordHandler:addKeyword({ "stuff" }, StdModule.say, { npcHandler = npcHandler, text = "My offers are weapons, armors, helmets, legs, and shields. If you'd like to see my offers, ask me for a trade." })
+keywordHandler:addKeyword({ "ware" }, StdModule.say, { npcHandler = npcHandler, text = "My offers are weapons, armors, helmets, legs, and shields. If you'd like to see my offers, ask me for a trade." })
+keywordHandler:addKeyword({ "weapon" }, StdModule.say, { npcHandler = npcHandler, text = "My offers are weapons, armors, helmets, legs, and shields. If you'd like to see my offers, ask me for a trade." })
+keywordHandler:addKeyword({ "armor" }, StdModule.say, { npcHandler = npcHandler, text = "My offers are weapons, armors, helmets, legs, and shields. If you'd like to see my offers, ask me for a trade." })
+keywordHandler:addKeyword({ "helmet" }, StdModule.say, { npcHandler = npcHandler, text = "My offers are weapons, armors, helmets, legs, and shields. If you'd like to see my offers, ask me for a trade." })
+keywordHandler:addKeyword({ "legs" }, StdModule.say, { npcHandler = npcHandler, text = "My offers are weapons, armors, helmets, legs, and shields. If you'd like to see my offers, ask me for a trade." })
+keywordHandler:addKeyword({ "trousers" }, StdModule.say, { npcHandler = npcHandler, text = "My offers are weapons, armors, helmets, legs, and shields. If you'd like to see my offers, ask me for a trade." })
+keywordHandler:addKeyword({ "shield" }, StdModule.say, { npcHandler = npcHandler, text = "My offers are weapons, armors, helmets, legs, and shields. If you'd like to see my offers, ask me for a trade." })
+keywordHandler:addKeyword({ "sunken quarter" }, StdModule.say, { npcHandler = npcHandler, text = "We can only hope that this catastrophe was a one-time occurrence. We dwarfs live long enough to make it likely that I'm around when another part of the city might sink, jawoll." })
+keywordHandler:addKeyword({ "trade" }, StdModule.say, { npcHandler = npcHandler, text = "Of course, just browse through my wares." })
+keywordHandler:addKeyword({ "yalahar" }, StdModule.say, { npcHandler = npcHandler, text = "I guess for a city that does not consist of caves, it's ok." })
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {

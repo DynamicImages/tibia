@@ -67943,4 +67943,236 @@
     <monster name="Dragon Lord" x="5" y="1" z="15" spawntime="60"/>
     <monster name="Flamethrower" x="4" y="3" z="15" spawntime="60"/>
   </spawn>
+
+<spawn centerx="32035" centery="32287" centerz="9" radius="3">
+		<monster name="Cockroach" x="0" y="-3" z="9" spawntime="90" />
+		<monster name="Cockroach" x="2" y="3" z="9" spawntime="240" />
+	</spawn>
+<spawn centerx="32037" centery="32290" centerz="9" radius="1">
+		<monster name="Cockroach" x="-1" y="1" z="9" spawntime="240" />
+	</spawn>
+<spawn centerx="32033" centery="32292" centerz="9" radius="1">
+		<monster name="Cockroach" x="0" y="0" z="9" spawntime="240" />
+		<monster name="Cockroach" x="1" y="1" z="9" spawntime="240" />
+	</spawn>
+<spawn centerx="32037" centery="32295" centerz="9" radius="1">
+		<monster name="Cockroach" x="0" y="-1" z="9" spawntime="32256" />
+		<monster name="Cockroach" x="0" y="0" z="9" spawntime="240" />
+		<monster name="Cockroach" x="-1" y="1" z="9" spawntime="240" />
+	</spawn>
+<spawn centerx="32033" centery="32296" centerz="9" radius="1">
+		<monster name="Cockroach" x="1" y="-1" z="9" spawntime="240" />
+		<monster name="Cockroach" x="0" y="0" z="9" spawntime="240" />
+	</spawn>
+<spawn centerx="32042" centery="32296" centerz="9" radius="1">
+		<monster name="Cockroach" x="-1" y="-1" z="9" spawntime="240" />
+		<monster name="Cockroach" x="0" y="0" z="9" spawntime="240" />
+		<monster name="Cockroach" x="1" y="0" z="9" spawntime="240" />
+	</spawn>
+<spawn centerx="32045" centery="32296" centerz="9" radius="1">
+		<monster name="Cockroach" x="0" y="0" z="9" spawntime="240" />
+	</spawn>
+<spawn centerx="32048" centery="32297" centerz="9" radius="1">
+		<monster name="Cockroach" x="0" y="0" z="9" spawntime="240" />
+		<monster name="Cockroach" x="-1" y="1" z="9" spawntime="240" />
+		<monster name="Cockroach" x="0" y="1" z="9" spawntime="240" />
+	</spawn>
+<spawn centerx="32037" centery="32298" centerz="9" radius="1">
+		<monster name="Cockroach" x="0" y="0" z="9" spawntime="240" />
+		<monster name="Cockroach" x="-1" y="1" z="9" spawntime="240" />
+	</spawn>
+<spawn centerx="32040" centery="32299" centerz="9" radius="1">
+		<monster name="Cockroach" x="-1" y="-1" z="9" spawntime="240" />
+		<monster name="Cockroach" x="0" y="0" z="9" spawntime="240" />
+	</spawn>
+<spawn centerx="32046" centery="32299" centerz="9" radius="1">
+		<monster name="Cockroach" x="0" y="0" z="9" spawntime="240" />
+	</spawn>
+<spawn centerx="32033" centery="32300" centerz="9" radius="1">
+		<monster name="Cockroach" x="0" y="0" z="9" spawntime="240" />
+		<monster name="Cockroach" x="1" y="1" z="9" spawntime="240" />
+	</spawn>
+<spawn centerx="32049" centery="32300" centerz="9" radius="1">
+		<monster name="Cockroach" x="0" y="0" z="9" spawntime="240" />
+	</spawn>
+<spawn centerx="32035" centery="32302" centerz="9" radius="1">
+		<monster name="Cockroach" x="0" y="0" z="9" spawntime="240" />
+	</spawn>
+<spawn centerx="33197" centery="31695" centerz="11" radius="10">
+		<monster name="Hell Hole" x="-4" y="-9" z="11" spawntime="180" />
+		<monster name="Hell Hole" x="0" y="-9" z="11" spawntime="180" />
+		<monster name="Hell Hole" x="4" y="-9" z="11" spawntime="180" />
+		<monster name="Hell Hole" x="-7" y="-7" z="11" spawntime="180" />
+		<monster name="Hell Hole" x="7" y="-7" z="11" spawntime="180" />
+		<monster name="Hell Hole" x="-9" y="-4" z="11" spawntime="180" />
+		<monster name="Hell Hole" x="9" y="-4" z="11" spawntime="180" />
+		<monster name="Hell Hole" x="-9" y="0" z="11" spawntime="180" />
+		<monster name="Hell Hole" x="9" y="0" z="11" spawntime="180" />
+		<monster name="Hell Hole" x="-9" y="4" z="11" spawntime="180" />
+		<monster name="Hell Hole" x="9" y="4" z="11" spawntime="180" />
+		<monster name="Hell Hole" x="-7" y="7" z="11" spawntime="180" />
+		<monster name="Hell Hole" x="7" y="7" z="11" spawntime="180" />
+		<monster name="Hell Hole" x="-4" y="9" z="11" spawntime="180" />
+		<monster name="Hell Hole" x="4" y="9" z="11" spawntime="180" />
+	</spawn>
+<spawn centerx="32746" centery="31449" centerz="12" radius="1">
+		<monster name="Troll Legionnaire" x="1" y="0" z="12" spawntime="90" />
+	</spawn>
+<spawn centerx="32761" centery="31453" centerz="12" radius="1">
+		<monster name="Furious Troll" x="1" y="-1" z="12" spawntime="90" />
+		<monster name="Troll Legionnaire" x="1" y="1" z="12" spawntime="90" />
+	</spawn>
+<spawn centerx="32760" centery="31456" centerz="12" radius="1">
+		<monster name="Furious Troll" x="1" y="0" z="12" spawntime="90" />
+	</spawn>
+<spawn centerx="32762" centery="31462" centerz="12" radius="1">
+		<monster name="Troll Legionnaire" x="0" y="0" z="12" spawntime="90" />
+		<monster name="Furious Troll" x="1" y="0" z="12" spawntime="90" />
+	</spawn>
+<spawn centerx="32763" centery="31468" centerz="12" radius="1">
+		<monster name="Troll Legionnaire" x="1" y="0" z="12" spawntime="90" />
+	</spawn>
+<spawn centerx="32773" centery="31473" centerz="12" radius="1">
+		<monster name="Troll Legionnaire" x="-1" y="0" z="12" spawntime="90" />
+		<monster name="Mechanical Fighter" x="1" y="0" z="12" spawntime="90" />
+		<monster name="Furious Troll" x="0" y="1" z="12" spawntime="90" />
+	</spawn>
+<spawn centerx="32767" centery="31476" centerz="12" radius="1">
+		<monster name="Furious Troll" x="1" y="0" z="12" spawntime="90" />
+	</spawn>
+<spawn centerx="32751" centery="31399" centerz="13" radius="7">
+		<monster name="Furious Troll" x="-1" y="-2" z="13" spawntime="90" />
+		<monster name="Troll Legionnaire" x="2" y="-2" z="13" spawntime="90" />
+		<monster name="Furious Troll" x="4" y="1" z="13" spawntime="90" />
+		<monster name="Troll Legionnaire" x="5" y="3" z="13" spawntime="90" />
+	</spawn>
+<spawn centerx="32773" centery="31408" centerz="13" radius="7">
+		<monster name="Furious Troll" x="-4" y="-1" z="13" spawntime="90" />
+		<monster name="Troll Legionnaire" x="1" y="0" z="13" spawntime="90" />
+		<monster name="Furious Troll" x="2" y="2" z="13" spawntime="90" />
+		<monster name="Troll Legionnaire" x="5" y="4" z="13" spawntime="90" />
+	</spawn>
+<spawn centerx="32778" centery="31434" centerz="13" radius="7">
+		<monster name="Furious Troll" x="4" y="-6" z="13" spawntime="90" />
+		<monster name="Troll Legionnaire" x="3" y="-3" z="13" spawntime="90" />
+		<monster name="Furious Troll" x="-4" y="-1" z="13" spawntime="90" />
+		<monster name="Troll Legionnaire" x="-2" y="1" z="13" spawntime="90" />
+		<monster name="Furious Troll" x="1" y="2" z="13" spawntime="90" />
+	</spawn>
+<spawn centerx="32750" centery="31460" centerz="13" radius="1">
+		<monster name="Troll Legionnaire" x="1" y="0" z="13" spawntime="90" />
+	</spawn>
+<spawn centerx="32741" centery="31465" centerz="13" radius="1">
+		<monster name="Troll Legionnaire" x="1" y="0" z="13" spawntime="90" />
+	</spawn>
+<spawn centerx="32749" centery="31465" centerz="13" radius="1">
+		<monster name="Furious Troll" x="1" y="0" z="13" spawntime="90" />
+	</spawn>
+<spawn centerx="32753" centery="31468" centerz="13" radius="1">
+		<monster name="Furious Troll" x="1" y="0" z="13" spawntime="90" />
+	</spawn>
+<spawn centerx="32752" centery="31472" centerz="13" radius="1">
+		<monster name="Furious Troll" x="1" y="0" z="13" spawntime="90" />
+	</spawn>
+<spawn centerx="32738" centery="31475" centerz="13" radius="1">
+		<monster name="Troll Legionnaire" x="1" y="0" z="13" spawntime="90" />
+	</spawn>
+<spawn centerx="32742" centery="31477" centerz="13" radius="1">
+		<monster name="Troll Legionnaire" x="1" y="0" z="13" spawntime="90" />
+	</spawn>
+<spawn centerx="32542" centery="31888" centerz="13" radius="5">
+		<monster name="Dwarf Henchman" x="2" y="-4" z="13" spawntime="20" />
+		<monster name="Dwarf Henchman" x="3" y="-1" z="13" spawntime="20" />
+		<monster name="Dwarf Henchman" x="-3" y="0" z="13" spawntime="20" />
+	</spawn>
+<spawn centerx="32736" centery="31399" centerz="14" radius="7">
+		<monster name="Troll Legionnaire" x="-3" y="-5" z="14" spawntime="90" />
+		<monster name="Troll Legionnaire" x="3" y="3" z="14" spawntime="90" />
+	</spawn>
+<spawn centerx="32757" centery="31429" centerz="14" radius="1">
+		<monster name="Mechanical Fighter" x="1" y="0" z="14" spawntime="90" />
+	</spawn>
+<spawn centerx="32753" centery="31438" centerz="14" radius="1">
+		<monster name="Mechanical Fighter" x="1" y="0" z="14" spawntime="90" />
+	</spawn>
+<spawn centerx="32778" centery="31457" centerz="14" radius="1">
+		<monster name="Troll Legionnaire" x="1" y="0" z="14" spawntime="90" />
+	</spawn>
+<spawn centerx="32771" centery="31466" centerz="14" radius="1">
+		<monster name="Troll Legionnaire" x="1" y="0" z="14" spawntime="90" />
+	</spawn>
+<spawn centerx="32743" centery="31470" centerz="14" radius="1">
+		<monster name="Troll Legionnaire" x="1" y="0" z="14" spawntime="90" />
+	</spawn>
+<spawn centerx="32724" centery="31473" centerz="14" radius="1">
+		<monster name="Furious Troll" x="1" y="0" z="14" spawntime="90" />
+		<monster name="Mechanical Fighter" x="1" y="1" z="14" spawntime="90" />
+	</spawn>
+<spawn centerx="32771" centery="31475" centerz="14" radius="1">
+		<monster name="Troll Legionnaire" x="1" y="0" z="14" spawntime="90" />
+	</spawn>
+<spawn centerx="32769" centery="31477" centerz="14" radius="1">
+		<monster name="Furious Troll" x="1" y="0" z="14" spawntime="90" />
+	</spawn>
+<spawn centerx="32573" centery="31852" centerz="14" radius="5">
+		<monster name="Dwarf Henchman" x="0" y="-3" z="14" spawntime="20" />
+		<monster name="Dwarf Henchman" x="3" y="-3" z="14" spawntime="20" />
+		<monster name="Dwarf Henchman" x="-3" y="-2" z="14" spawntime="20" />
+		<monster name="Dwarf Henchman" x="4" y="0" z="14" spawntime="20" />
+		<monster name="Dwarf Henchman" x="-3" y="1" z="14" spawntime="20" />
+		<monster name="Dwarf Henchman" x="-4" y="3" z="14" spawntime="20" />
+	</spawn>
+<spawn centerx="32581" centery="31859" centerz="14" radius="5">
+		<monster name="Dwarf Henchman" x="3" y="-3" z="14" spawntime="20" />
+		<monster name="Dwarf Henchman" x="-1" y="-1" z="14" spawntime="20" />
+		<monster name="Dwarf Henchman" x="4" y="1" z="14" spawntime="20" />
+		<monster name="Dwarf Henchman" x="-3" y="2" z="14" spawntime="20" />
+		<monster name="Dwarf Henchman" x="3" y="4" z="14" spawntime="20" />
+		<monster name="Dwarf Henchman" x="-3" y="5" z="14" spawntime="20" />
+	</spawn>
+<spawn centerx="32561" centery="31860" centerz="14" radius="5">
+		<monster name="Dwarf Henchman" x="1" y="-3" z="14" spawntime="20" />
+		<monster name="Dwarf Henchman" x="3" y="-3" z="14" spawntime="20" />
+		<monster name="Dwarf Henchman" x="-4" y="0" z="14" spawntime="20" />
+		<monster name="Dwarf Henchman" x="3" y="0" z="14" spawntime="20" />
+		<monster name="Dwarf Henchman" x="1" y="3" z="14" spawntime="20" />
+	</spawn>
+<spawn centerx="32546" centery="31861" centerz="14" radius="5">
+		<monster name="Dwarf Henchman" x="0" y="-2" z="14" spawntime="20" />
+		<monster name="Dwarf Henchman" x="-3" y="0" z="14" spawntime="20" />
+		<monster name="Dwarf Henchman" x="4" y="0" z="14" spawntime="20" />
+		<monster name="Dwarf Henchman" x="-2" y="3" z="14" spawntime="20" />
+	</spawn>
+<spawn centerx="32574" centery="31868" centerz="14" radius="5">
+		<monster name="Dwarf Henchman" x="-3" y="-4" z="14" spawntime="20" />
+		<monster name="Dwarf Henchman" x="4" y="-2" z="14" spawntime="20" />
+		<monster name="Dwarf Henchman" x="-4" y="-1" z="14" spawntime="20" />
+		<monster name="Dwarf Henchman" x="-2" y="0" z="14" spawntime="20" />
+		<monster name="Dwarf Henchman" x="-3" y="2" z="14" spawntime="20" />
+		<monster name="Dwarf Henchman" x="3" y="2" z="14" spawntime="20" />
+	</spawn>
+<spawn centerx="32754" centery="31463" centerz="15" radius="1">
+		<monster name="Troll Legionnaire" x="1" y="0" z="15" spawntime="90" />
+	</spawn>
+<spawn centerx="32749" centery="31465" centerz="15" radius="1">
+		<monster name="Troll Legionnaire" x="1" y="0" z="15" spawntime="90" />
+	</spawn>
+<spawn centerx="32757" centery="31468" centerz="15" radius="1">
+		<monster name="Furious Troll" x="1" y="0" z="15" spawntime="90" />
+	</spawn>
+<spawn centerx="32753" centery="31470" centerz="15" radius="1">
+		<monster name="Furious Troll" x="1" y="0" z="15" spawntime="90" />
+	</spawn>
+<spawn centerx="32755" centery="31471" centerz="15" radius="1">
+		<monster name="Troll Legionnaire" x="1" y="0" z="15" spawntime="90" />
+	</spawn>
+<spawn centerx="32768" centery="31483" centerz="15" radius="1">
+		<monster name="Troll Legionnaire" x="1" y="0" z="15" spawntime="90" />
+	</spawn>
+<spawn centerx="32769" centery="31486" centerz="15" radius="1">
+		<monster name="Furious Troll" x="1" y="0" z="15" spawntime="90" />
+	</spawn>
+<spawn centerx="32761" centery="31491" centerz="15" radius="1">
+		<monster name="Furious Troll" x="1" y="0" z="15" spawntime="90" />
+	</spawn>
 </spawns>

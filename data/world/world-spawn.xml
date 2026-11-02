@@ -73,17 +73,8 @@
   <spawn centerx="32661" centery="31915" centerz="0" radius="1">
     <npc name="UzonE" x="-1" y="-1" z="0" spawntime="60"/>
   </spawn>
-  <spawn centerx="31945" centery="30616" centerz="1" radius="1">
-    <npc name="Gorn" x="0" y="0" z="1" spawntime="60"/>
-  </spawn>
   <spawn centerx="31952" centery="30618" centerz="1" radius="1">
     <npc name="Rashid" x="0" y="0" z="1" spawntime="60"/>
-  </spawn>
-  <spawn centerx="31941" centery="30623" centerz="1" radius="1">
-    <npc name="Frodo" x="-1" y="0" z="1" spawntime="60"/>
-  </spawn>
-  <spawn centerx="31956" centery="30624" centerz="1" radius="1">
-    <npc name="Soya" x="0" y="0" z="1" spawntime="60"/>
   </spawn>
   <spawn centerx="32199" centery="30662" centerz="1" radius="5"/>
   <spawn centerx="31938" centery="30704" centerz="1" radius="5">
@@ -388,9 +379,6 @@
   <spawn centerx="32967" centery="31478" centerz="1" radius="3">
     <monster name="Vampire Bride" x="-2" y="-2" z="1" spawntime="60"/>
   </spawn>
-  <spawn centerx="32983" centery="31539" centerz="1" radius="1">
-    <npc name="Chemar" x="0" y="0" z="1" spawntime="50"/>
-  </spawn>
   <spawn centerx="32941" centery="31555" centerz="1" radius="2">
     <monster name="Energy Elemental" x="1" y="0" z="1" spawntime="60"/>
   </spawn>
@@ -597,9 +585,6 @@
   <spawn centerx="32207" centery="30613" centerz="2" radius="5"/>
   <spawn centerx="32194" centery="30614" centerz="2" radius="5"/>
   <spawn centerx="32237" centery="30616" centerz="2" radius="5"/>
-  <spawn centerx="31947" centery="30624" centerz="2" radius="1">
-    <npc name="Xed" x="1" y="0" z="2" spawntime="60"/>
-  </spawn>
   <spawn centerx="32170" centery="30624" centerz="2" radius="5"/>
   <spawn centerx="32268" centery="30629" centerz="2" radius="5"/>
   <spawn centerx="32195" centery="30631" centerz="2" radius="5"/>
@@ -5972,9 +5957,6 @@
   <spawn centerx="32058" centery="30334" centerz="6" radius="1">
     <monster name="Seagull" x="1" y="0" z="6" spawntime="45"/>
   </spawn>
-  <spawn centerx="32014" centery="30341" centerz="6" radius="1">
-    <npc name="Captain Bluebear" x="0" y="0" z="6" spawntime="60"/>
-  </spawn>
   <spawn centerx="32222" centery="30399" centerz="6" radius="1">
     <monster name="Dragon Lord Hatchling" x="0" y="1" z="6" spawntime="60"/>
   </spawn>
@@ -6004,18 +5986,11 @@
     <monster name="Frost Dragon" x="1" y="-1" z="6" spawntime="60"/>
     <monster name="Frost Dragon" x="-2" y="1" z="6" spawntime="60"/>
   </spawn>
-  <spawn centerx="31365" centery="30445" centerz="6" radius="3">
-    <npc name="Xed" x="0" y="-3" z="6" spawntime="60"/>
-    <npc name="Frodo" x="0" y="3" z="6" spawntime="60"/>
-  </spawn>
   <spawn centerx="32179" centery="30447" centerz="6" radius="3">
     <monster name="Dragon Hatchling" x="1" y="-1" z="6" spawntime="60"/>
   </spawn>
   <spawn centerx="32212" centery="30448" centerz="6" radius="3">
     <monster name="Dragon Hatchling" x="2" y="0" z="6" spawntime="60"/>
-  </spawn>
-  <spawn centerx="31289" centery="30462" centerz="6" radius="1">
-    <npc name="Captain Bluebear" x="0" y="1" z="6" spawntime="60"/>
   </spawn>
   <spawn centerx="32135" centery="30480" centerz="6" radius="5">
     <monster name="Wyvern" x="-2" y="-3" z="6" spawntime="60"/>
@@ -6713,9 +6688,6 @@
   <spawn centerx="33229" centery="31154" centerz="6" radius="2">
     <monster name="Lizard High Guard" x="0" y="1" z="6" spawntime="60"/>
   </spawn>
-  <spawn centerx="31257" centery="31155" centerz="6" radius="1">
-    <npc name="Frodo" x="-1" y="0" z="6" spawntime="60"/>
-  </spawn>
   <spawn centerx="32128" centery="31155" centerz="6" radius="4">
     <monster name="Novice Of The Cult" x="-1" y="-4" z="6" spawntime="59"/>
     <monster name="Novice Of The Cult" x="3" y="1" z="6" spawntime="59"/>
@@ -6803,9 +6775,6 @@
   <spawn centerx="33061" centery="31165" centerz="6" radius="1">
     <monster name="Lizard High Guard" x="1" y="0" z="6" spawntime="60"/>
   </spawn>
-  <spawn centerx="31233" centery="31167" centerz="6" radius="5">
-    <npc name="Gorn" x="1" y="0" z="6" spawntime="60"/>
-  </spawn>
   <spawn centerx="32040" centery="31167" centerz="6" radius="2">
     <monster name="Silver Rabbit" x="1" y="1" z="6" spawntime="60"/>
   </spawn>
@@ -6877,9 +6846,6 @@
   <spawn centerx="33099" centery="31178" centerz="6" radius="1">
     <monster name="Lizard Dragon Priest" x="1" y="0" z="6" spawntime="60"/>
   </spawn>
-  <spawn centerx="31272" centery="31179" centerz="6" radius="1">
-    <npc name="Captain Bluebear" x="-1" y="0" z="6" spawntime="60"/>
-  </spawn>
   <spawn centerx="33072" centery="31179" centerz="6" radius="1">
     <monster name="Lizard High Guard" x="1" y="0" z="6" spawntime="60"/>
   </spawn>
@@ -6914,9 +6880,6 @@
   </spawn>
   <spawn centerx="33080" centery="31183" centerz="6" radius="1">
     <monster name="Lizard Dragon Priest" x="1" y="0" z="6" spawntime="60"/>
-  </spawn>
-  <spawn centerx="31243" centery="31184" centerz="6" radius="5">
-    <npc name="Xodet" x="1" y="0" z="6" spawntime="60"/>
   </spawn>
   <spawn centerx="33073" centery="31184" centerz="6" radius="1">
     <monster name="Lizard Dragon Priest" x="1" y="0" z="6" spawntime="60"/>
@@ -8726,9 +8689,6 @@
     <monster name="Training Monk" x="-2" y="4" z="6" spawntime="71"/>
     <monster name="Training Monk" x="2" y="5" z="6" spawntime="768"/>
   </spawn>
-  <spawn centerx="32363" centery="32225" centerz="6" radius="1">
-    <npc name="Nah'Bob" x="0" y="-1" z="6" spawntime="90"/>
-  </spawn>
   <spawn centerx="32425" centery="32225" centerz="6" radius="3">
     <npc name="Tim, The Guard" x="0" y="-2" z="6" spawntime="60"/>
   </spawn>
@@ -9173,17 +9133,11 @@
     <monster name="Pirate Marauder" x="1" y="1" z="6" spawntime="59"/>
   </spawn>
   <spawn centerx="31401" centery="30338" centerz="7" radius="5"/>
-  <spawn centerx="32035" centery="30346" centerz="7" radius="1">
-    <npc name="Xodet" x="0" y="0" z="7" spawntime="20"/>
-  </spawn>
   <spawn centerx="31400" centery="30347" centerz="7" radius="5"/>
   <spawn centerx="32029" centery="30350" centerz="7" radius="1">
     <npc name="Rashid" x="0" y="0" z="7" spawntime="20"/>
   </spawn>
   <spawn centerx="31386" centery="30361" centerz="7" radius="5"/>
-  <spawn centerx="32057" centery="30361" centerz="7" radius="1">
-    <npc name="Lector" x="0" y="0" z="7" spawntime="20"/>
-  </spawn>
   <spawn centerx="31414" centery="30377" centerz="7" radius="1"/>
   <spawn centerx="31499" centery="30377" centerz="7" radius="5"/>
   <spawn centerx="32009" centery="30378" centerz="7" radius="5">
@@ -9330,9 +9284,6 @@
     <monster name="Frost Dragon" x="-2" y="1" z="7" spawntime="30"/>
     <monster name="Frost Dragon" x="4" y="4" z="7" spawntime="30"/>
   </spawn>
-  <spawn centerx="31364" centery="30434" centerz="7" radius="1">
-    <npc name="Soya" x="0" y="1" z="7" spawntime="60"/>
-  </spawn>
   <spawn centerx="31945" centery="30434" centerz="7" radius="5"/>
   <spawn centerx="31998" centery="30434" centerz="7" radius="5">
     <monster name="Frost Dragon" x="3" y="-3" z="7" spawntime="30"/>
@@ -9385,12 +9336,6 @@
   <spawn centerx="31967" centery="30456" centerz="7" radius="5">
     <monster name="Frost Dragon" x="-3" y="-3" z="7" spawntime="60"/>
     <monster name="Frost Dragon" x="0" y="-2" z="7" spawntime="60"/>
-  </spawn>
-  <spawn centerx="31341" centery="30458" centerz="7" radius="1">
-    <npc name="Gorn" x="-1" y="0" z="7" spawntime="60"/>
-  </spawn>
-  <spawn centerx="31313" centery="30459" centerz="7" radius="1">
-    <npc name="Xodet" x="1" y="-1" z="7" spawntime="60"/>
   </spawn>
   <spawn centerx="31948" centery="30459" centerz="7" radius="5">
     <monster name="Frost Dragon" x="1" y="-2" z="7" spawntime="60"/>
@@ -11020,9 +10965,6 @@
     <monster name="Bog Raider" x="-3" y="6" z="7" spawntime="60"/>
     <monster name="Bog Raider" x="6" y="7" z="7" spawntime="60"/>
   </spawn>
-  <spawn centerx="32895" centery="31139" centerz="7" radius="1">
-    <npc name="Yaman" x="0" y="0" z="7" spawntime="60"/>
-  </spawn>
   <spawn centerx="33087" centery="31139" centerz="7" radius="1">
     <monster name="Lizard High Guard" x="1" y="0" z="7" spawntime="60"/>
   </spawn>
@@ -11333,12 +11275,6 @@
   <spawn centerx="33248" centery="31159" centerz="7" radius="4">
     <monster name="Lizard Dragon Priest" x="-3" y="-2" z="7" spawntime="60"/>
     <monster name="Lizard High Guard" x="3" y="0" z="7" spawntime="60"/>
-  </spawn>
-  <spawn centerx="31221" centery="31160" centerz="7" radius="5">
-    <npc name="Soya" x="0" y="-1" z="7" spawntime="60"/>
-  </spawn>
-  <spawn centerx="31248" centery="31160" centerz="7" radius="2">
-    <npc name="Xed" x="-1" y="0" z="7" spawntime="60"/>
   </spawn>
   <spawn centerx="32713" centery="31160" centerz="7" radius="2">
     <monster name="Mutated Rat" x="0" y="1" z="7" spawntime="60"/>
@@ -15298,9 +15234,6 @@
   <spawn centerx="32348" centery="32099" centerz="7" radius="2">
     <monster name="Squirrel" x="-1" y="0" z="7" spawntime="60"/>
   </spawn>
-  <spawn centerx="32032" centery="32112" centerz="7" radius="5">
-    <npc name="Xodet" x="-1" y="0" z="7" spawntime="60"/>
-  </spawn>
   <spawn centerx="32488" centery="32119" centerz="7" radius="2">
     <npc name="Lubo" x="1" y="0" z="7" spawntime="61"/>
   </spawn>
@@ -15309,9 +15242,6 @@
   </spawn>
   <spawn centerx="33044" centery="32136" centerz="7" radius="1">
     <monster name="Wisp" x="-1" y="-1" z="7" spawntime="60"/>
-  </spawn>
-  <spawn centerx="31978" centery="32144" centerz="7" radius="5">
-    <npc name="Xodet" x="-2" y="0" z="7" spawntime="60"/>
   </spawn>
   <spawn centerx="32178" centery="32145" centerz="7" radius="5">
     <monster name="Training Monk" x="3" y="-3" z="7" spawntime="71"/>
@@ -15590,9 +15520,6 @@
   <spawn centerx="33010" centery="32208" centerz="7" radius="1">
     <monster name="Wisp" x="1" y="-1" z="7" spawntime="60"/>
   </spawn>
-  <spawn centerx="32353" centery="32210" centerz="7" radius="1">
-    <npc name="Grizzly Adams" x="0" y="-1" z="7" spawntime="60"/>
-  </spawn>
   <spawn centerx="32171" centery="32211" centerz="7" radius="5">
     <monster name="Training Monk" x="-2" y="0" z="7" spawntime="768"/>
     <monster name="Training Monk" x="2" y="1" z="7" spawntime="768"/>
@@ -15665,9 +15592,6 @@
   <spawn centerx="32335" centery="32217" centerz="7" radius="3">
     <npc name="Towncryer" x="-1" y="-1" z="7" spawntime="60"/>
   </spawn>
-  <spawn centerx="32362" centery="32218" centerz="7" radius="1">
-    <npc name="Alesar" x="0" y="0" z="7" spawntime="50"/>
-  </spawn>
   <spawn centerx="32349" centery="32219" centerz="7" radius="1">
     <npc name="Addoner" x="1" y="0" z="7" spawntime="60"/>
     <npc name="Benjamin" x="0" y="0" z="7" spawntime="60" direction="2"/>
@@ -15725,9 +15649,6 @@
     <monster name="Training Monk" x="4" y="3" z="7" spawntime="768"/>
     <monster name="Training Monk" x="-4" y="4" z="7" spawntime="768"/>
     <monster name="Training Monk" x="4" y="5" z="7" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32358" centery="32224" centerz="7" radius="1">
-    <npc name="Haroun" x="1" y="-1" z="7" spawntime="90"/>
   </spawn>
   <spawn centerx="32183" centery="32225" centerz="7" radius="5">
     <monster name="Training Monk" x="-2" y="-4" z="7" spawntime="71"/>
@@ -15788,9 +15709,6 @@
   </spawn>
   <spawn centerx="32348" centery="32230" centerz="7" radius="1">
     <npc name="Naji" x="1" y="0" z="7" spawntime="60"/>
-  </spawn>
-  <spawn centerx="32356" centery="32230" centerz="7" radius="1">
-    <npc name="Yaman" x="0" y="-1" z="7" spawntime="50"/>
   </spawn>
   <spawn centerx="32183" centery="32231" centerz="7" radius="5">
     <monster name="Training Monk" x="-2" y="0" z="7" spawntime="768"/>
@@ -16628,7 +16546,6 @@
     <monster name="Red Butterfly" x="0" y="1" z="7" spawntime="60"/>
   </spawn>
   <spawn centerx="33038" centery="32627" centerz="7" radius="2">
-    <npc name="Ubaid" x="2" y="-2" z="7" spawntime="59"/>
     <npc name="Rata'Mari" x="-1" y="-1" z="7" spawntime="60"/>
   </spawn>
   <spawn centerx="33149" centery="32627" centerz="7" radius="2">
@@ -18433,9 +18350,6 @@
   </spawn>
   <spawn centerx="33329" centery="31169" centerz="8" radius="2">
     <monster name="Lizard Legionnaire" x="-1" y="1" z="8" spawntime="60"/>
-  </spawn>
-  <spawn centerx="33080" centery="31172" centerz="8" radius="1">
-    <npc name="Yaman" x="0" y="1" z="8" spawntime="60"/>
   </spawn>
   <spawn centerx="32692" centery="31174" centerz="8" radius="2">
     <monster name="Mutated Human" x="0" y="-1" z="8" spawntime="60"/>

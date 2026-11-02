@@ -105,6 +105,20 @@ function onUsePick(player, item, fromPosition, target, toPosition, isHotkey)
 		return true
 	end
 
+	if target.itemid == 7806 and target.actionid == 4224 then -- Sea of Light: large crystal, Lost Mines
+		if player:getStorageValue(Storage.Quest.U8_54.SeaOfLight.Questline) ~= 4 then
+			return false
+		end
+		if math.random(100) <= 30 then
+			player:addItem(9697, 1)
+			player:setStorageValue(Storage.Quest.U8_54.SeaOfLight.Questline, 5)
+			player:say("*crush*", TALKTYPE_MONSTER_SAY)
+		else
+			player:getPosition():sendMagicEffect(CONST_ME_POFF)
+		end
+		return true
+	end
+
 	local tile = Tile(toPosition)
 	if not tile then return false end
 

@@ -95,4 +95,5 @@ monster.immunities = {
 	{ type = "bleed", condition = false },
 }
 
+mType:registerEvent("ShardOfCorruptionDeath")
 mType:register(monster)

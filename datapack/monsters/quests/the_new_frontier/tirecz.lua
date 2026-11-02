@@ -100,4 +100,5 @@ monster.immunities = {
 	{ type = "bleed", condition = false },
 }
 
+mType:registerEvent("TireczDeath")
 mType:register(monster)

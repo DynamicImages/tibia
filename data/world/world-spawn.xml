@@ -73,9 +73,6 @@
   <spawn centerx="32661" centery="31915" centerz="0" radius="1">
     <npc name="UzonE" x="-1" y="-1" z="0" spawntime="60"/>
   </spawn>
-  <spawn centerx="31952" centery="30618" centerz="1" radius="1">
-    <npc name="Rashid" x="0" y="0" z="1" spawntime="60"/>
-  </spawn>
   <spawn centerx="32199" centery="30662" centerz="1" radius="5"/>
   <spawn centerx="31938" centery="30704" centerz="1" radius="5">
     <monster name="Frost Dragon" x="1" y="-1" z="1" spawntime="60"/>
@@ -7968,9 +7965,6 @@
   <spawn centerx="32362" centery="32210" centerz="6" radius="1">
     <npc name="Todd" x="-1" y="0" z="6" spawntime="29"/>
   </spawn>
-  <spawn centerx="32358" centery="32219" centerz="6" radius="1">
-    <npc name="Rashid" x="0" y="1" z="6" spawntime="90"/>
-  </spawn>
   <spawn centerx="32425" centery="32225" centerz="6" radius="3">
     <npc name="Tim, The Guard" x="0" y="-2" z="6" spawntime="60"/>
   </spawn>
@@ -8342,9 +8336,6 @@
   </spawn>
   <spawn centerx="31401" centery="30338" centerz="7" radius="5"/>
   <spawn centerx="31400" centery="30347" centerz="7" radius="5"/>
-  <spawn centerx="32029" centery="30350" centerz="7" radius="1">
-    <npc name="Rashid" x="0" y="0" z="7" spawntime="20"/>
-  </spawn>
   <spawn centerx="31386" centery="30361" centerz="7" radius="5"/>
   <spawn centerx="31414" centery="30377" centerz="7" radius="1"/>
   <spawn centerx="31499" centery="30377" centerz="7" radius="5"/>
@@ -8516,9 +8507,6 @@
   </spawn>
   <spawn centerx="31938" centery="30441" centerz="7" radius="5">
     <monster name="Frost Dragon" x="-1" y="-2" z="7" spawntime="60"/>
-  </spawn>
-  <spawn centerx="31371" centery="30442" centerz="7" radius="1">
-    <npc name="Rashid" x="-1" y="0" z="7" spawntime="60"/>
   </spawn>
   <spawn centerx="31946" centery="30446" centerz="7" radius="5">
     <monster name="Frost Dragon" x="-2" y="-3" z="7" spawntime="60"/>
@@ -10905,9 +10893,6 @@
   <spawn centerx="33332" centery="31186" centerz="7" radius="5">
     <monster name="Lizard High Guard" x="-2" y="2" z="7" spawntime="60"/>
     <monster name="Lizard Legionnaire" x="0" y="2" z="7" spawntime="60"/>
-  </spawn>
-  <spawn centerx="31226" centery="31187" centerz="7" radius="2">
-    <npc name="Rashid" x="0" y="0" z="7" spawntime="60"/>
   </spawn>
   <spawn centerx="33073" centery="31187" centerz="7" radius="1">
     <monster name="Lizard Legionnaire" x="1" y="0" z="7" spawntime="60"/>
@@ -14527,9 +14512,6 @@
   </spawn>
   <spawn centerx="33010" centery="32208" centerz="7" radius="1">
     <monster name="Wisp" x="1" y="-1" z="7" spawntime="60"/>
-  </spawn>
-  <spawn centerx="32273" centery="32211" centerz="7" radius="1">
-    <npc name="Rashid" x="0" y="1" z="7" spawntime="60"/>
   </spawn>
   <spawn centerx="32369" centery="32212" centerz="7" radius="1">
     <npc name="Aruda" x="0" y="-1" z="7" spawntime="60"/>
@@ -66918,5 +66900,26 @@
 	</spawn>
 <spawn centerx="32761" centery="31491" centerz="15" radius="1">
 		<monster name="Furious Troll" x="1" y="0" z="15" spawntime="90" />
+	</spawn>
+<spawn centerx="32210" centery="31158" centerz="7" radius="1">
+		<npc name="Rashid" x="0" y="0" z="7" spawntime="60" />
+	</spawn>
+<spawn centerx="32301" centery="32837" centerz="7" radius="1">
+		<npc name="Rashid" x="0" y="0" z="7" spawntime="60" />
+	</spawn>
+<spawn centerx="32578" centery="32754" centerz="7" radius="1">
+		<npc name="Rashid" x="0" y="0" z="7" spawntime="60" />
+	</spawn>
+<spawn centerx="33070" centery="32882" centerz="6" radius="1">
+		<npc name="Rashid" x="0" y="0" z="6" spawntime="60" />
+	</spawn>
+<spawn centerx="33235" centery="32485" centerz="7" radius="1">
+		<npc name="Rashid" x="0" y="0" z="7" spawntime="60" />
+	</spawn>
+<spawn centerx="33168" centery="31809" centerz="6" radius="1">
+		<npc name="Rashid" x="0" y="0" z="6" spawntime="60" />
+	</spawn>
+<spawn centerx="32330" centery="31782" centerz="6" radius="1">
+		<npc name="Rashid" x="0" y="0" z="6" spawntime="60" />
 	</spawn>
 </spawns>

@@ -5260,124 +5260,11 @@
     <monster name="Elf Scout" x="2" y="-2" z="5" spawntime="60"/>
     <monster name="Elf Scout" x="-1" y="0" z="5" spawntime="60"/>
   </spawn>
-  <spawn centerx="32179" centery="32144" centerz="5" radius="5">
-    <monster name="Training Monk" x="3" y="-3" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="-1" y="-2" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="3" y="-1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="0" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="3" y="1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="2" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="3" y="3" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="4" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="3" y="5" z="5" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32162" centery="32145" centerz="5" radius="5">
-    <monster name="Training Monk" x="-3" y="-4" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="4" y="-4" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="-3" y="-2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="-2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="0" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="0" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="4" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="4" z="5" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32168" centery="32145" centerz="5" radius="5">
-    <monster name="Training Monk" x="2" y="-3" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="2" y="-1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="3" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="5" z="5" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32185" centery="32145" centerz="5" radius="5">
-    <monster name="Training Monk" x="5" y="-4" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="5" y="-2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="5" y="0" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="5" y="2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="5" y="4" z="5" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32168" centery="32151" centerz="5" radius="5">
-    <monster name="Training Monk" x="-2" y="0" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="3" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="4" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="5" z="5" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32179" centery="32151" centerz="5" radius="5">
-    <monster name="Training Monk" x="-1" y="-1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="0" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="3" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="4" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="5" z="5" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32186" centery="32151" centerz="5" radius="5">
-    <monster name="Training Monk" x="4" y="0" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="4" z="5" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32162" centery="32153" centerz="5" radius="5">
-    <monster name="Training Monk" x="-3" y="-2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="0" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="4" z="5" spawntime="71"/>
-  </spawn>
   <spawn centerx="33059" centery="32159" centerz="5" radius="2">
     <monster name="Elf Scout" x="1" y="-2" z="5" spawntime="60"/>
   </spawn>
   <spawn centerx="33066" centery="32159" centerz="5" radius="2">
     <monster name="Elf Scout" x="2" y="2" z="5" spawntime="60"/>
-  </spawn>
-  <spawn centerx="32163" centery="32162" centerz="5" radius="5">
-    <monster name="Training Monk" x="-4" y="-3" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="-1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="0" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="-4" y="1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="3" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="4" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="5" z="5" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32186" centery="32162" centerz="5" radius="5">
-    <monster name="Training Monk" x="4" y="-5" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="-3" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="-1" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="-4" y="0" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="4" y="1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="3" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="4" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="5" z="5" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32180" centery="32165" centerz="5" radius="5">
-    <monster name="Training Monk" x="-2" y="-4" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="-2" y="-2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="0" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="3" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="4" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="2" y="5" z="5" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32168" centery="32166" centerz="5" radius="5">
-    <monster name="Training Monk" x="2" y="-5" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="2" y="-3" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="-1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="3" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="-2" y="4" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="5" z="5" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32186" centery="32170" centerz="5" radius="5">
-    <monster name="Training Monk" x="4" y="-1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="3" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="4" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="5" z="5" spawntime="768"/>
   </spawn>
   <spawn centerx="33072" centery="32170" centerz="5" radius="1">
     <monster name="Elf Scout" x="0" y="-1" z="5" spawntime="60"/>
@@ -5385,297 +5272,14 @@
   <spawn centerx="33079" centery="32170" centerz="5" radius="1">
     <monster name="Elf Scout" x="0" y="-1" z="5" spawntime="60"/>
   </spawn>
-  <spawn centerx="32180" centery="32171" centerz="5" radius="5">
-    <monster name="Training Monk" x="-2" y="0" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="4" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="5" z="5" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32163" centery="32172" centerz="5" radius="5">
-    <monster name="Training Monk" x="-4" y="-3" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="-1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="0" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="2" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="-4" y="3" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="4" z="5" spawntime="71"/>
-  </spawn>
   <spawn centerx="32430" centery="32172" centerz="5" radius="3">
     <npc name="Miles, The Guard" x="-1" y="1" z="5" spawntime="60"/>
-  </spawn>
-  <spawn centerx="32168" centery="32173" centerz="5" radius="5">
-    <monster name="Training Monk" x="2" y="0" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="2" z="5" spawntime="768"/>
   </spawn>
   <spawn centerx="32307" centery="32185" centerz="5" radius="1">
     <npc name="Trimegis" x="0" y="0" z="5" spawntime="60"/>
   </spawn>
-  <spawn centerx="32183" centery="32203" centerz="5" radius="5">
-    <monster name="Training Monk" x="3" y="-3" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="-1" y="-2" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="3" y="-1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="0" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="3" y="1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="2" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="3" y="3" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="4" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="3" y="5" z="5" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32244" centery="32203" centerz="5" radius="5">
-    <monster name="Training Monk" x="3" y="-3" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="-1" y="-2" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="3" y="-1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="0" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="3" y="1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="2" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="3" y="3" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="4" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="3" y="5" z="5" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32166" centery="32204" centerz="5" radius="5">
-    <monster name="Training Monk" x="-3" y="-4" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="4" y="-4" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="-3" y="-2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="-2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="0" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="0" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="4" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="4" z="5" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32172" centery="32204" centerz="5" radius="5">
-    <monster name="Training Monk" x="2" y="-3" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="2" y="-1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="3" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="5" z="5" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32189" centery="32204" centerz="5" radius="5">
-    <monster name="Training Monk" x="5" y="-4" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="5" y="-2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="5" y="0" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="5" y="2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="5" y="4" z="5" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32227" centery="32204" centerz="5" radius="5">
-    <monster name="Training Monk" x="-3" y="-4" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="4" y="-4" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="-3" y="-2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="-2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="0" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="0" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="4" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="4" z="5" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32233" centery="32204" centerz="5" radius="5">
-    <monster name="Training Monk" x="2" y="-3" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="2" y="-1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="3" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="5" z="5" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32250" centery="32204" centerz="5" radius="5">
-    <monster name="Training Monk" x="5" y="-4" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="5" y="-2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="5" y="0" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="5" y="2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="5" y="4" z="5" spawntime="768"/>
-  </spawn>
   <spawn centerx="33051" centery="32207" centerz="5" radius="2">
     <monster name="Elf Scout" x="1" y="0" z="5" spawntime="60"/>
-  </spawn>
-  <spawn centerx="32172" centery="32210" centerz="5" radius="5">
-    <monster name="Training Monk" x="-2" y="0" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="3" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="4" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="5" z="5" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32183" centery="32210" centerz="5" radius="5">
-    <monster name="Training Monk" x="-1" y="-1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="0" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="3" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="4" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="5" z="5" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32190" centery="32210" centerz="5" radius="5">
-    <monster name="Training Monk" x="4" y="0" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="4" z="5" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32233" centery="32210" centerz="5" radius="5">
-    <monster name="Training Monk" x="-2" y="0" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="3" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="4" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="5" z="5" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32244" centery="32210" centerz="5" radius="5">
-    <monster name="Training Monk" x="-1" y="-1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="0" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="3" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="4" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="5" z="5" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32251" centery="32210" centerz="5" radius="5">
-    <monster name="Training Monk" x="4" y="0" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="4" z="5" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32166" centery="32212" centerz="5" radius="5">
-    <monster name="Training Monk" x="-3" y="-2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="0" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="4" z="5" spawntime="71"/>
-  </spawn>
-  <spawn centerx="32227" centery="32212" centerz="5" radius="5">
-    <monster name="Training Monk" x="-3" y="-2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="0" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="4" z="5" spawntime="71"/>
-  </spawn>
-  <spawn centerx="32167" centery="32221" centerz="5" radius="5">
-    <monster name="Training Monk" x="-4" y="-3" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="-1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="0" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="-4" y="1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="3" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="4" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="5" z="5" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32190" centery="32221" centerz="5" radius="5">
-    <monster name="Training Monk" x="4" y="-5" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="-3" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="-1" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="-4" y="0" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="4" y="1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="3" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="4" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="5" z="5" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32228" centery="32221" centerz="5" radius="5">
-    <monster name="Training Monk" x="-4" y="-3" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="-1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="0" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="-4" y="1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="3" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="4" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="5" z="5" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32251" centery="32221" centerz="5" radius="5">
-    <monster name="Training Monk" x="4" y="-5" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="-3" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="-1" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="-4" y="0" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="4" y="1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="3" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="4" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="5" z="5" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32184" centery="32224" centerz="5" radius="5">
-    <monster name="Training Monk" x="-2" y="-4" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="-2" y="-2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="0" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="3" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="4" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="2" y="5" z="5" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32245" centery="32224" centerz="5" radius="5">
-    <monster name="Training Monk" x="-2" y="-4" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="-2" y="-2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="0" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="3" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="4" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="2" y="5" z="5" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32172" centery="32225" centerz="5" radius="5">
-    <monster name="Training Monk" x="2" y="-5" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="2" y="-3" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="-1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="3" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="-2" y="4" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="5" z="5" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32233" centery="32225" centerz="5" radius="5">
-    <monster name="Training Monk" x="2" y="-5" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="2" y="-3" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="-1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="3" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="-2" y="4" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="5" z="5" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32190" centery="32229" centerz="5" radius="5">
-    <monster name="Training Monk" x="4" y="-1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="3" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="4" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="5" z="5" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32251" centery="32229" centerz="5" radius="5">
-    <monster name="Training Monk" x="4" y="-1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="3" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="4" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="5" z="5" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32184" centery="32230" centerz="5" radius="5">
-    <monster name="Training Monk" x="-2" y="0" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="4" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="5" z="5" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32245" centery="32230" centerz="5" radius="5">
-    <monster name="Training Monk" x="-2" y="0" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="2" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="4" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="5" z="5" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32167" centery="32231" centerz="5" radius="5">
-    <monster name="Training Monk" x="-4" y="-3" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="-1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="0" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="2" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="-4" y="3" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="4" z="5" spawntime="71"/>
-  </spawn>
-  <spawn centerx="32228" centery="32231" centerz="5" radius="5">
-    <monster name="Training Monk" x="-4" y="-3" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="-1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="0" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="1" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="2" z="5" spawntime="71"/>
-    <monster name="Training Monk" x="-4" y="3" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="4" z="5" spawntime="71"/>
-  </spawn>
-  <spawn centerx="32172" centery="32232" centerz="5" radius="5">
-    <monster name="Training Monk" x="2" y="0" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="2" z="5" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32233" centery="32232" centerz="5" radius="5">
-    <monster name="Training Monk" x="2" y="0" z="5" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="2" z="5" spawntime="768"/>
   </spawn>
   <spawn centerx="33244" centery="32266" centerz="5" radius="1">
     <monster name="Wyrm" x="0" y="1" z="5" spawntime="60"/>
@@ -8292,77 +7896,12 @@
   <spawn centerx="32935" centery="32144" centerz="6" radius="7">
     <npc name="Warbert" x="0" y="0" z="6" spawntime="61"/>
   </spawn>
-  <spawn centerx="32178" centery="32145" centerz="6" radius="5">
-    <monster name="Training Monk" x="3" y="-3" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="-1" y="-2" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="3" y="-1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="0" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="3" y="1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="2" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="3" y="3" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="4" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="3" y="5" z="6" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32161" centery="32146" centerz="6" radius="5">
-    <monster name="Training Monk" x="-3" y="-4" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="4" y="-4" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="-3" y="-2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="-2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="0" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="0" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="4" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="4" z="6" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32167" centery="32146" centerz="6" radius="5">
-    <monster name="Training Monk" x="2" y="-3" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="2" y="-1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="3" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="5" z="6" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32184" centery="32146" centerz="6" radius="5">
-    <monster name="Training Monk" x="5" y="-4" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="5" y="-2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="5" y="0" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="5" y="2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="5" y="4" z="6" spawntime="768"/>
-  </spawn>
   <spawn centerx="33091" centery="32149" centerz="6" radius="3">
     <monster name="Elf Scout" x="0" y="-3" z="6" spawntime="60"/>
   </spawn>
   <spawn centerx="33111" centery="32150" centerz="6" radius="3">
     <monster name="Elf Scout" x="-2" y="-2" z="6" spawntime="60"/>
     <monster name="Elf Scout" x="1" y="-1" z="6" spawntime="60"/>
-  </spawn>
-  <spawn centerx="32167" centery="32152" centerz="6" radius="5">
-    <monster name="Training Monk" x="-2" y="0" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="3" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="4" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="5" z="6" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32178" centery="32152" centerz="6" radius="5">
-    <monster name="Training Monk" x="-1" y="-1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="0" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="3" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="4" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="5" z="6" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32185" centery="32152" centerz="6" radius="5">
-    <monster name="Training Monk" x="4" y="0" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="4" z="6" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32161" centery="32154" centerz="6" radius="5">
-    <monster name="Training Monk" x="-3" y="-2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="0" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="4" z="6" spawntime="71"/>
   </spawn>
   <spawn centerx="33096" centery="32157" centerz="6" radius="3">
     <monster name="Elf Scout" x="-2" y="0" z="6" spawntime="60"/>
@@ -8377,84 +7916,17 @@
   <spawn centerx="33105" centery="32160" centerz="6" radius="2">
     <monster name="Elf Scout" x="0" y="2" z="6" spawntime="60"/>
   </spawn>
-  <spawn centerx="32162" centery="32163" centerz="6" radius="5">
-    <monster name="Training Monk" x="-4" y="-3" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="-1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="0" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="-4" y="1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="3" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="4" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="5" z="6" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32185" centery="32163" centerz="6" radius="5">
-    <monster name="Training Monk" x="4" y="-5" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="-3" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="-1" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="-4" y="0" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="4" y="1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="3" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="4" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="5" z="6" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32179" centery="32166" centerz="6" radius="5">
-    <monster name="Training Monk" x="-2" y="-4" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="-2" y="-2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="0" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="3" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="4" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="2" y="5" z="6" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32167" centery="32167" centerz="6" radius="5">
-    <monster name="Training Monk" x="2" y="-5" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="2" y="-3" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="-1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="3" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="-2" y="4" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="5" z="6" spawntime="768"/>
-  </spawn>
   <spawn centerx="33097" centery="32167" centerz="6" radius="2">
     <monster name="Elf Scout" x="-2" y="0" z="6" spawntime="60"/>
-  </spawn>
-  <spawn centerx="32185" centery="32171" centerz="6" radius="5">
-    <monster name="Training Monk" x="4" y="-1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="3" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="4" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="5" z="6" spawntime="768"/>
   </spawn>
   <spawn centerx="33075" centery="32171" centerz="6" radius="3">
     <monster name="Elf Scout" x="2" y="-2" z="6" spawntime="60"/>
     <monster name="Elf Scout" x="-1" y="0" z="6" spawntime="60"/>
   </spawn>
-  <spawn centerx="32179" centery="32172" centerz="6" radius="5">
-    <monster name="Training Monk" x="-2" y="0" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="4" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="5" z="6" spawntime="768"/>
-  </spawn>
   <spawn centerx="32311" centery="32172" centerz="6" radius="2">
     <npc name="Stutch" x="-1" y="-2" z="6" spawntime="60"/>
     <npc name="Harsky" x="1" y="-2" z="6" spawntime="60"/>
     <npc name="King Tibianus" x="0" y="0" z="6" spawntime="60"/>
-  </spawn>
-  <spawn centerx="32162" centery="32173" centerz="6" radius="5">
-    <monster name="Training Monk" x="-4" y="-3" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="-1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="0" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="2" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="-4" y="3" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="4" z="6" spawntime="71"/>
-  </spawn>
-  <spawn centerx="32167" centery="32174" centerz="6" radius="5">
-    <monster name="Training Monk" x="2" y="0" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="2" z="6" spawntime="768"/>
   </spawn>
   <spawn centerx="32314" centery="32178" centerz="6" radius="1">
     <npc name="Noodles" x="1" y="0" z="6" spawntime="60"/>
@@ -8481,80 +7953,6 @@
   <spawn centerx="32405" centery="32201" centerz="6" radius="3">
     <npc name="Gregor" x="1" y="0" z="6" spawntime="60"/>
   </spawn>
-  <spawn centerx="32182" centery="32204" centerz="6" radius="5">
-    <monster name="Training Monk" x="3" y="-3" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="-1" y="-2" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="3" y="-1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="0" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="3" y="1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="2" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="3" y="3" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="4" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="3" y="5" z="6" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32243" centery="32204" centerz="6" radius="5">
-    <monster name="Training Monk" x="3" y="-3" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="-1" y="-2" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="3" y="-1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="0" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="3" y="1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="2" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="3" y="3" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="4" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="3" y="5" z="6" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32165" centery="32205" centerz="6" radius="5">
-    <monster name="Training Monk" x="-3" y="-4" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="4" y="-4" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="-3" y="-2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="-2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="0" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="0" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="4" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="4" z="6" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32171" centery="32205" centerz="6" radius="5">
-    <monster name="Training Monk" x="2" y="-3" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="2" y="-1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="3" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="5" z="6" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32188" centery="32205" centerz="6" radius="5">
-    <monster name="Training Monk" x="5" y="-4" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="5" y="-2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="5" y="0" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="5" y="2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="5" y="4" z="6" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32226" centery="32205" centerz="6" radius="5">
-    <monster name="Training Monk" x="-3" y="-4" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="4" y="-4" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="-3" y="-2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="-2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="0" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="0" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="4" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="4" z="6" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32232" centery="32205" centerz="6" radius="5">
-    <monster name="Training Monk" x="2" y="-3" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="2" y="-1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="3" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="5" z="6" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32249" centery="32205" centerz="6" radius="5">
-    <monster name="Training Monk" x="5" y="-4" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="5" y="-2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="5" y="0" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="5" y="2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="5" y="4" z="6" spawntime="768"/>
-  </spawn>
   <spawn centerx="32319" centery="32206" centerz="6" radius="1">
     <npc name="Guide Luke" x="1" y="0" z="6" spawntime="60"/>
   </spawn>
@@ -8570,201 +7968,11 @@
   <spawn centerx="32362" centery="32210" centerz="6" radius="1">
     <npc name="Todd" x="-1" y="0" z="6" spawntime="29"/>
   </spawn>
-  <spawn centerx="32171" centery="32211" centerz="6" radius="5">
-    <monster name="Training Monk" x="-2" y="0" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="3" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="4" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="5" z="6" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32182" centery="32211" centerz="6" radius="5">
-    <monster name="Training Monk" x="-1" y="-1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="0" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="3" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="4" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="5" z="6" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32189" centery="32211" centerz="6" radius="5">
-    <monster name="Training Monk" x="4" y="0" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="4" z="6" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32232" centery="32211" centerz="6" radius="5">
-    <monster name="Training Monk" x="-2" y="0" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="3" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="4" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="5" z="6" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32243" centery="32211" centerz="6" radius="5">
-    <monster name="Training Monk" x="-1" y="-1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="0" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="3" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="4" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="5" z="6" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32250" centery="32211" centerz="6" radius="5">
-    <monster name="Training Monk" x="4" y="0" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="4" z="6" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32165" centery="32213" centerz="6" radius="5">
-    <monster name="Training Monk" x="-3" y="-2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="0" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="4" z="6" spawntime="71"/>
-  </spawn>
-  <spawn centerx="32226" centery="32213" centerz="6" radius="5">
-    <monster name="Training Monk" x="-3" y="-2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="0" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="4" z="6" spawntime="71"/>
-  </spawn>
   <spawn centerx="32358" centery="32219" centerz="6" radius="1">
     <npc name="Rashid" x="0" y="1" z="6" spawntime="90"/>
   </spawn>
-  <spawn centerx="32166" centery="32222" centerz="6" radius="5">
-    <monster name="Training Monk" x="-4" y="-3" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="-1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="0" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="-4" y="1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="3" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="4" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="5" z="6" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32189" centery="32222" centerz="6" radius="5">
-    <monster name="Training Monk" x="4" y="-5" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="-3" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="-1" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="-4" y="0" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="4" y="1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="3" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="4" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="5" z="6" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32227" centery="32222" centerz="6" radius="5">
-    <monster name="Training Monk" x="-4" y="-3" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="-1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="0" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="-4" y="1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="3" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="4" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="5" z="6" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32250" centery="32222" centerz="6" radius="5">
-    <monster name="Training Monk" x="4" y="-5" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="-3" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="-1" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="-4" y="0" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="4" y="1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="3" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="4" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="5" z="6" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32183" centery="32225" centerz="6" radius="5">
-    <monster name="Training Monk" x="-2" y="-4" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="-2" y="-2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="0" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="3" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="4" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="2" y="5" z="6" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32244" centery="32225" centerz="6" radius="5">
-    <monster name="Training Monk" x="-2" y="-4" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="-2" y="-2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="0" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="3" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="4" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="2" y="5" z="6" spawntime="768"/>
-  </spawn>
   <spawn centerx="32425" centery="32225" centerz="6" radius="3">
     <npc name="Tim, The Guard" x="0" y="-2" z="6" spawntime="60"/>
-  </spawn>
-  <spawn centerx="32171" centery="32226" centerz="6" radius="5">
-    <monster name="Training Monk" x="2" y="-5" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="2" y="-3" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="-1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="3" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="-2" y="4" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="5" z="6" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32232" centery="32226" centerz="6" radius="5">
-    <monster name="Training Monk" x="2" y="-5" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="2" y="-3" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="-1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="3" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="-2" y="4" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="5" z="6" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32189" centery="32230" centerz="6" radius="5">
-    <monster name="Training Monk" x="4" y="-1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="3" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="4" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="5" z="6" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32250" centery="32230" centerz="6" radius="5">
-    <monster name="Training Monk" x="4" y="-1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="3" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="4" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="5" z="6" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32183" centery="32231" centerz="6" radius="5">
-    <monster name="Training Monk" x="-2" y="0" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="4" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="5" z="6" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32244" centery="32231" centerz="6" radius="5">
-    <monster name="Training Monk" x="-2" y="0" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="2" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="4" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="5" z="6" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32166" centery="32232" centerz="6" radius="5">
-    <monster name="Training Monk" x="-4" y="-3" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="-1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="0" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="2" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="-4" y="3" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="4" z="6" spawntime="71"/>
-  </spawn>
-  <spawn centerx="32227" centery="32232" centerz="6" radius="5">
-    <monster name="Training Monk" x="-4" y="-3" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="-1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="0" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="1" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="2" z="6" spawntime="71"/>
-    <monster name="Training Monk" x="-4" y="3" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="4" z="6" spawntime="71"/>
-  </spawn>
-  <spawn centerx="32171" centery="32233" centerz="6" radius="5">
-    <monster name="Training Monk" x="2" y="0" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="2" z="6" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32232" centery="32233" centerz="6" radius="5">
-    <monster name="Training Monk" x="2" y="0" z="6" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="2" z="6" spawntime="768"/>
   </spawn>
   <spawn centerx="32342" centery="32244" centerz="6" radius="1">
     <npc name="Galuna" x="1" y="0" z="6" spawntime="60"/>
@@ -15243,77 +14451,12 @@
   <spawn centerx="33044" centery="32136" centerz="7" radius="1">
     <monster name="Wisp" x="-1" y="-1" z="7" spawntime="60"/>
   </spawn>
-  <spawn centerx="32178" centery="32145" centerz="7" radius="5">
-    <monster name="Training Monk" x="3" y="-3" z="7" spawntime="71"/>
-    <monster name="Training Monk" x="-1" y="-2" z="7" spawntime="71"/>
-    <monster name="Training Monk" x="3" y="-1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="0" z="7" spawntime="71"/>
-    <monster name="Training Monk" x="3" y="1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="2" z="7" spawntime="71"/>
-    <monster name="Training Monk" x="3" y="3" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="4" z="7" spawntime="71"/>
-    <monster name="Training Monk" x="3" y="5" z="7" spawntime="768"/>
-  </spawn>
   <spawn centerx="32818" centery="32145" centerz="7" radius="1">
     <monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="90"/>
-  </spawn>
-  <spawn centerx="32161" centery="32146" centerz="7" radius="5">
-    <monster name="Training Monk" x="-3" y="-4" z="7" spawntime="71"/>
-    <monster name="Training Monk" x="4" y="-4" z="7" spawntime="71"/>
-    <monster name="Training Monk" x="-3" y="-2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="-2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="0" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="0" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="4" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="4" z="7" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32167" centery="32146" centerz="7" radius="5">
-    <monster name="Training Monk" x="2" y="-3" z="7" spawntime="71"/>
-    <monster name="Training Monk" x="2" y="-1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="3" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="5" z="7" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32184" centery="32146" centerz="7" radius="5">
-    <monster name="Training Monk" x="5" y="-4" z="7" spawntime="71"/>
-    <monster name="Training Monk" x="5" y="-2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="5" y="0" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="5" y="2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="5" y="4" z="7" spawntime="768"/>
   </spawn>
   <spawn centerx="33059" centery="32147" centerz="7" radius="3">
     <monster name="Wisp" x="-2" y="-1" z="7" spawntime="60"/>
     <monster name="Wisp" x="2" y="1" z="7" spawntime="60"/>
-  </spawn>
-  <spawn centerx="32167" centery="32152" centerz="7" radius="5">
-    <monster name="Training Monk" x="-2" y="0" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="3" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="4" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="5" z="7" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32178" centery="32152" centerz="7" radius="5">
-    <monster name="Training Monk" x="-1" y="-1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="0" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="3" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="4" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="5" z="7" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32185" centery="32152" centerz="7" radius="5">
-    <monster name="Training Monk" x="4" y="0" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="4" z="7" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32161" centery="32154" centerz="7" radius="5">
-    <monster name="Training Monk" x="-3" y="-2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="0" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="4" z="7" spawntime="71"/>
   </spawn>
   <spawn centerx="33094" centery="32157" centerz="7" radius="2">
     <monster name="Elf Scout" x="1" y="0" z="7" spawntime="60"/>
@@ -15324,48 +14467,8 @@
   <spawn centerx="33105" centery="32160" centerz="7" radius="2">
     <monster name="Elf Scout" x="0" y="1" z="7" spawntime="60"/>
   </spawn>
-  <spawn centerx="32162" centery="32163" centerz="7" radius="5">
-    <monster name="Training Monk" x="-4" y="-3" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="-1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="0" z="7" spawntime="71"/>
-    <monster name="Training Monk" x="-4" y="1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="3" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="4" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="5" z="7" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32185" centery="32163" centerz="7" radius="5">
-    <monster name="Training Monk" x="4" y="-5" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="-3" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="-1" z="7" spawntime="71"/>
-    <monster name="Training Monk" x="-4" y="0" z="7" spawntime="71"/>
-    <monster name="Training Monk" x="4" y="1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="3" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="4" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="5" z="7" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32179" centery="32166" centerz="7" radius="5">
-    <monster name="Training Monk" x="-2" y="-4" z="7" spawntime="71"/>
-    <monster name="Training Monk" x="-2" y="-2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="0" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="3" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="4" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="5" z="7" spawntime="768"/>
-  </spawn>
   <spawn centerx="33062" centery="32166" centerz="7" radius="2">
     <monster name="Elf Scout" x="1" y="1" z="7" spawntime="60"/>
-  </spawn>
-  <spawn centerx="32167" centery="32167" centerz="7" radius="5">
-    <monster name="Training Monk" x="2" y="-5" z="7" spawntime="71"/>
-    <monster name="Training Monk" x="2" y="-3" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="-1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="3" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="4" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="5" z="7" spawntime="768"/>
   </spawn>
   <spawn centerx="32914" centery="32167" centerz="7" radius="1">
     <monster name="Blue Butterfly" x="0" y="-1" z="7" spawntime="60"/>
@@ -15382,27 +14485,6 @@
   </spawn>
   <spawn centerx="33076" centery="32170" centerz="7" radius="2">
     <monster name="Elf Scout" x="0" y="-1" z="7" spawntime="60"/>
-  </spawn>
-  <spawn centerx="32185" centery="32171" centerz="7" radius="5">
-    <monster name="Training Monk" x="4" y="-1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="3" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="4" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="5" z="7" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32179" centery="32172" centerz="7" radius="5">
-    <monster name="Training Monk" x="-2" y="0" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="5" z="7" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32162" centery="32173" centerz="7" radius="5">
-    <monster name="Training Monk" x="-4" y="-3" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="-1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="0" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="2" z="7" spawntime="71"/>
-    <monster name="Training Monk" x="-4" y="3" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="4" z="7" spawntime="71"/>
   </spawn>
   <spawn centerx="32414" centery="32178" centerz="7" radius="1">
     <npc name="Turvy" x="0" y="-1" z="7" spawntime="60"/>
@@ -15437,82 +14519,8 @@
   <spawn centerx="32378" centery="32200" centerz="7" radius="2">
     <npc name="Gorn" x="-1" y="0" z="7" spawntime="60"/>
   </spawn>
-  <spawn centerx="32182" centery="32204" centerz="7" radius="5">
-    <monster name="Training Monk" x="3" y="-3" z="7" spawntime="71"/>
-    <monster name="Training Monk" x="-1" y="-2" z="7" spawntime="71"/>
-    <monster name="Training Monk" x="3" y="-1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="0" z="7" spawntime="71"/>
-    <monster name="Training Monk" x="3" y="1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="2" z="7" spawntime="71"/>
-    <monster name="Training Monk" x="3" y="3" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="4" z="7" spawntime="71"/>
-    <monster name="Training Monk" x="3" y="5" z="7" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32243" centery="32204" centerz="7" radius="5">
-    <monster name="Training Monk" x="3" y="-3" z="7" spawntime="71"/>
-    <monster name="Training Monk" x="-1" y="-2" z="7" spawntime="71"/>
-    <monster name="Training Monk" x="3" y="-1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="0" z="7" spawntime="71"/>
-    <monster name="Training Monk" x="3" y="1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="2" z="7" spawntime="71"/>
-    <monster name="Training Monk" x="3" y="3" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="4" z="7" spawntime="71"/>
-    <monster name="Training Monk" x="3" y="5" z="7" spawntime="768"/>
-  </spawn>
   <spawn centerx="32362" centery="32204" centerz="7" radius="1">
     <npc name="Frodo" x="1" y="0" z="7" spawntime="60"/>
-  </spawn>
-  <spawn centerx="32165" centery="32205" centerz="7" radius="5">
-    <monster name="Training Monk" x="-3" y="-4" z="7" spawntime="71"/>
-    <monster name="Training Monk" x="4" y="-4" z="7" spawntime="71"/>
-    <monster name="Training Monk" x="-3" y="-2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="-2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="0" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="0" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="4" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="4" z="7" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32171" centery="32205" centerz="7" radius="5">
-    <monster name="Training Monk" x="2" y="-3" z="7" spawntime="71"/>
-    <monster name="Training Monk" x="2" y="-1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="3" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="5" z="7" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32188" centery="32205" centerz="7" radius="5">
-    <monster name="Training Monk" x="5" y="-4" z="7" spawntime="71"/>
-    <monster name="Training Monk" x="5" y="-2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="5" y="0" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="5" y="2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="5" y="4" z="7" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32226" centery="32205" centerz="7" radius="5">
-    <monster name="Training Monk" x="-3" y="-4" z="7" spawntime="71"/>
-    <monster name="Training Monk" x="4" y="-4" z="7" spawntime="71"/>
-    <monster name="Training Monk" x="-3" y="-2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="-2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="0" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="0" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="4" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="4" z="7" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32232" centery="32205" centerz="7" radius="5">
-    <monster name="Training Monk" x="2" y="-3" z="7" spawntime="71"/>
-    <monster name="Training Monk" x="2" y="-1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="3" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="5" z="7" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32249" centery="32205" centerz="7" radius="5">
-    <monster name="Training Monk" x="5" y="-4" z="7" spawntime="71"/>
-    <monster name="Training Monk" x="5" y="-2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="5" y="0" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="5" y="2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="5" y="4" z="7" spawntime="768"/>
   </spawn>
   <spawn centerx="32985" centery="32208" centerz="7" radius="2">
     <monster name="Wisp" x="1" y="1" z="7" spawntime="60"/>
@@ -15520,67 +14528,11 @@
   <spawn centerx="33010" centery="32208" centerz="7" radius="1">
     <monster name="Wisp" x="1" y="-1" z="7" spawntime="60"/>
   </spawn>
-  <spawn centerx="32171" centery="32211" centerz="7" radius="5">
-    <monster name="Training Monk" x="-2" y="0" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="3" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="4" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="5" z="7" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32182" centery="32211" centerz="7" radius="5">
-    <monster name="Training Monk" x="-1" y="-1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="0" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="3" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="4" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="5" z="7" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32189" centery="32211" centerz="7" radius="5">
-    <monster name="Training Monk" x="4" y="0" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="4" z="7" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32232" centery="32211" centerz="7" radius="5">
-    <monster name="Training Monk" x="-2" y="0" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="3" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="4" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="5" z="7" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32243" centery="32211" centerz="7" radius="5">
-    <monster name="Training Monk" x="-1" y="-1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="0" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="3" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="4" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-1" y="5" z="7" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32250" centery="32211" centerz="7" radius="5">
-    <monster name="Training Monk" x="4" y="0" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="4" z="7" spawntime="768"/>
-  </spawn>
   <spawn centerx="32273" centery="32211" centerz="7" radius="1">
     <npc name="Rashid" x="0" y="1" z="7" spawntime="60"/>
   </spawn>
   <spawn centerx="32369" centery="32212" centerz="7" radius="1">
     <npc name="Aruda" x="0" y="-1" z="7" spawntime="60"/>
-  </spawn>
-  <spawn centerx="32165" centery="32213" centerz="7" radius="5">
-    <monster name="Training Monk" x="-3" y="-2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="0" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="4" z="7" spawntime="71"/>
-  </spawn>
-  <spawn centerx="32226" centery="32213" centerz="7" radius="5">
-    <monster name="Training Monk" x="-3" y="-2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="0" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-3" y="4" z="7" spawntime="71"/>
   </spawn>
   <spawn centerx="32959" centery="32214" centerz="7" radius="2">
     <monster name="Blue Butterfly" x="2" y="-1" z="7" spawntime="60"/>
@@ -15608,133 +14560,11 @@
   <spawn centerx="32399" centery="32220" centerz="7" radius="2">
     <npc name="Xodet" x="0" y="2" z="7" spawntime="60"/>
   </spawn>
-  <spawn centerx="32166" centery="32222" centerz="7" radius="5">
-    <monster name="Training Monk" x="-4" y="-3" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="-1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="0" z="7" spawntime="71"/>
-    <monster name="Training Monk" x="-4" y="1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="3" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="4" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="5" z="7" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32189" centery="32222" centerz="7" radius="5">
-    <monster name="Training Monk" x="4" y="-5" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="-3" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="-1" z="7" spawntime="71"/>
-    <monster name="Training Monk" x="-4" y="0" z="7" spawntime="71"/>
-    <monster name="Training Monk" x="4" y="1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="3" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="4" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="5" z="7" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32227" centery="32222" centerz="7" radius="5">
-    <monster name="Training Monk" x="-4" y="-3" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="-1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="0" z="7" spawntime="71"/>
-    <monster name="Training Monk" x="-4" y="1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="3" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="4" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="5" z="7" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32250" centery="32222" centerz="7" radius="5">
-    <monster name="Training Monk" x="4" y="-5" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="-3" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="-1" z="7" spawntime="71"/>
-    <monster name="Training Monk" x="-4" y="0" z="7" spawntime="71"/>
-    <monster name="Training Monk" x="4" y="1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="3" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="4" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="5" z="7" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32183" centery="32225" centerz="7" radius="5">
-    <monster name="Training Monk" x="-2" y="-4" z="7" spawntime="71"/>
-    <monster name="Training Monk" x="-2" y="-2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="0" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="3" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="4" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="5" z="7" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32244" centery="32225" centerz="7" radius="5">
-    <monster name="Training Monk" x="-2" y="-4" z="7" spawntime="71"/>
-    <monster name="Training Monk" x="-2" y="-2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="0" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="3" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="4" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="5" z="7" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32171" centery="32226" centerz="7" radius="5">
-    <monster name="Training Monk" x="2" y="-5" z="7" spawntime="71"/>
-    <monster name="Training Monk" x="2" y="-3" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="-1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="3" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="4" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="5" z="7" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32232" centery="32226" centerz="7" radius="5">
-    <monster name="Training Monk" x="2" y="-5" z="7" spawntime="71"/>
-    <monster name="Training Monk" x="2" y="-3" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="-1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="3" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-2" y="4" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="5" z="7" spawntime="768"/>
-  </spawn>
   <spawn centerx="32388" centery="32228" centerz="7" radius="3">
     <npc name="Donald McRonald" x="1" y="1" z="7" spawntime="60"/>
   </spawn>
-  <spawn centerx="32189" centery="32230" centerz="7" radius="5">
-    <monster name="Training Monk" x="4" y="-1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="3" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="4" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="5" z="7" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32250" centery="32230" centerz="7" radius="5">
-    <monster name="Training Monk" x="4" y="-1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="2" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="3" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="4" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="4" y="5" z="7" spawntime="768"/>
-  </spawn>
   <spawn centerx="32348" centery="32230" centerz="7" radius="1">
     <npc name="Naji" x="1" y="0" z="7" spawntime="60"/>
-  </spawn>
-  <spawn centerx="32183" centery="32231" centerz="7" radius="5">
-    <monster name="Training Monk" x="-2" y="0" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="5" z="7" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32244" centery="32231" centerz="7" radius="5">
-    <monster name="Training Monk" x="-2" y="0" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="2" y="5" z="7" spawntime="768"/>
-  </spawn>
-  <spawn centerx="32166" centery="32232" centerz="7" radius="5">
-    <monster name="Training Monk" x="-4" y="-3" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="-1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="0" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="2" z="7" spawntime="71"/>
-    <monster name="Training Monk" x="-4" y="3" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="4" z="7" spawntime="71"/>
-  </spawn>
-  <spawn centerx="32227" centery="32232" centerz="7" radius="5">
-    <monster name="Training Monk" x="-4" y="-3" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="-1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="0" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="-4" y="1" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="2" z="7" spawntime="71"/>
-    <monster name="Training Monk" x="-4" y="3" z="7" spawntime="768"/>
-    <monster name="Training Monk" x="3" y="4" z="7" spawntime="71"/>
   </spawn>
   <spawn centerx="32343" centery="32237" centerz="7" radius="3"/>
   <spawn centerx="32369" centery="32237" centerz="7" radius="3">

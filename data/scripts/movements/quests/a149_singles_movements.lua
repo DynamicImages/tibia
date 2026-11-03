@@ -23,6 +23,14 @@
 --     fork Storage.BarbarianTest.Mission03 = 600005, the family the
 --     serving Sven NPC sets (to 1 and 3). Say text keeps orts2's
 --     "a honorary" wording verbatim (pack script content).
+--   * 2026-11-03 KEY ALIGNMENT (staged, prover-proven): the SERVING Sven
+--     is crystalserver/quests/sven.lua, which writes ONLY the U8_0 family
+--     (Questline 41174, Mission03 41177) — it never touches flat 600005,
+--     and its mammoth branch never set Mission03=3 at all (legacy did).
+--     This handler therefore reads the U8_0 key the serving Sven actually
+--     sets (mammoth branch fixed alongside to set 41177=3). No serving
+--     path ever produced flat 600005==3, so the U8_0 read breaks nothing
+--     reachable and opens the intended path.
 --   * 60999 parchment: our map's parchment is 2819 (orts2 recreates 1953;
 --     the tile at (33063, 31624, 15) holds coffin 2474 + parchment 2819
 --     aid 60999). Recreate uses 2819 + the seal text. Demon corners:
@@ -165,13 +173,15 @@ magicianQuarter7813:register()
 -- 30032: Svargrond citizen roof. Honorary barbarians (Mission03 == 3)
 -- reach the roof (32212, 31131, 5); everyone else is sent to
 -- (32210, 31134, 7) with the Jarl line. EAST + TELEPORT either way.
+-- Key: Storage.Quest.U8_0.BarbarianTest.Mission03 (41177), the key the
+-- SERVING (crystalserver) Sven sets — see header note above.
 local svargrondCitizen30032 = MoveEvent()
 function svargrondCitizen30032.onStepIn(creature, item, position, fromPosition)
 	local player = creature:getPlayer()
 	if not player then
 		return true
 	end
-	if player:getStorageValue(Storage.BarbarianTest.Mission03) == 3 then
+	if player:getStorageValue(Storage.Quest.U8_0.BarbarianTest.Mission03) == 3 then
 		player:teleportTo(Position(32212, 31131, 5))
 	else
 		player:teleportTo(Position(32210, 31134, 7))

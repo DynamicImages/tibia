@@ -400,7 +400,7 @@ nodeLevels:addChildKeyword({ "8" }, StdModule.say, { npcHandler = npcHandler, on
 nodeLevels:addChildKeyword({ "1" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 1 I have {Buzz} for free, {Chill Out} for free, {Magic Patch} for free, {Mud Attack} for free and {Scorch} for free." })
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
-npcHandler:setMessage(MESSAGE_GREET, "Daraman's blessings, Simula. If you'd like to learn sorcerer or druid spells, let me know.")
+npcHandler:setMessage(MESSAGE_GREET, "Daraman's blessings, |PLAYERNAME|. If you'd like to learn sorcerer or druid spells, let me know.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Daraman's blessings.")
 
 -- npcType registering the npcConfig table

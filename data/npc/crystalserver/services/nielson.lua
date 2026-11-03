@@ -108,6 +108,7 @@ keywordHandler:addKeyword({ "ferries" }, StdModule.say, { npcHandler = npcHandle
 keywordHandler:addKeyword({ "water" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Our ferries are strong enough to stand the high waves of the Nordic Ocean." })
 keywordHandler:addKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "We can transport everything you want." })
 keywordHandler:addKeyword({ "passanger" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "We would like to welcome you on board our ferries." })
+keywordHandler:addKeyword({ "passenger" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "We would like to welcome you on board our ferries." })
 keywordHandler:addKeyword({ "trip" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Where do you want to go today? We serve the routes to Senja, Folda, and Vega, and back to Tibia." })
 keywordHandler:addKeyword({ "round" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The fee for the trip back to Tibia is included." })
 keywordHandler:addKeyword({ "island" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "We serve the routes to Senja, Folda, and Vega, and back to Tibia." })

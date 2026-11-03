@@ -54,7 +54,7 @@ end
 local function addTravelKeyword(keyword, text, cost, destination)
 	local travelKeyword = keywordHandler:addKeyword({ keyword }, StdModule.say, { npcHandler = npcHandler, text = "Do you want to sail " .. text, cost = cost })
 	travelKeyword:addChildKeyword({ "yes" }, StdModule.travel, { npcHandler = npcHandler, premium = false, cost = cost, destination = destination })
-	travelKeyword:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, text = "We would like to serve you some time.", reset = true })
+	travelKeyword:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, text = "You shouldn't miss the experience.", reset = true })
 end
 
 addTravelKeyword("tibia", "back to Tibia?", 0, Position(32235, 31674, 7))
@@ -86,7 +86,7 @@ keywordHandler:addKeyword({ "vega" }, StdModule.say, { npcHandler = npcHandler, 
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye. You are welcome.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye. You are welcome.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
-npcHandler:setMessage(MESSAGE_GREET, "Ahoi, young man Player and welcome to the Nordic Tibia Ferries. If you need a passage, let me know.")
+npcHandler:setMessage(MESSAGE_GREET, "Ahoi, young man |PLAYERNAME| and welcome to the Nordic Tibia Ferries. If you need a passage, let me know.")
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

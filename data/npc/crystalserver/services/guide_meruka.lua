@@ -51,8 +51,8 @@ npcType.onCloseChannel = function(npc, creature)
 end
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
-npcHandler:setMessage(MESSAGE_GREET, "Bastesh's blessings, Player and welcome to Issavi! Would you like some information and a map guide?")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye and enjoy your stay in Issavi, Player.")
+npcHandler:setMessage(MESSAGE_GREET, "Bastesh's blessings, |PLAYERNAME| and welcome to Issavi! Would you like some information and a map guide?")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye and enjoy your stay in Issavi, |PLAYERNAME|.")
 keywordHandler:addKeyword({ "information" }, StdModule.say, { npcHandler = npcHandler, text = "Currently, I can tell you all about the town, its temples, the bank, shops and the depot, as well as about the world status." })
 keywordHandler:addKeyword({ "town" }, StdModule.say, { npcHandler = npcHandler, text = "The city Issavi with its shops and magnificent buildings is built between two branches of the river Nykri. Remarkable buildings are the palace, the temples, the Hanging Gardens and the great southern gate. We also have a theatre." })
 keywordHandler:addKeyword({ "issavi" }, StdModule.say, { npcHandler = npcHandler, text = "The city Issavi with its shops and magnificent buildings is built between two branches of the river Nykri. Remarkable buildings are the palace, the temples, the Hanging Gardens and the great southern gate. We also have a theatre." })

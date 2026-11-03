@@ -226,7 +226,25 @@ keywordHandler:addKeyword({ "spellbook" }, StdModule.say, { npcHandler = npcHand
 keywordHandler:addKeyword({ "support spells" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "In this category I have '{Creature Illusion}', '{Destroy Field}', '{Energy Field}', '{Energy Wall}', '{Explosion}', '{Find Person}', '{Fire Bomb}', '{Fire Field}', '{Fire Wall}', '{Great Fireball}', '{Great Light}', '{Heavy Magic Missile}', '{Invisible}', '{Light}', '{Light Magic Missile}', '{Magic Shield}', '{Poison Field}', '{Poison Wall}', '{Stalagmite}', '{Sudden Death}' and '{Summon Creature}'." })
 keywordHandler:addKeyword({ "vocation" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Your vocation is your profession. There are four vocations in this world: Sorcerers, paladins, knights, and druids." })
 keywordHandler:addKeyword({ "wisdom" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You need great wisdom to cast spells of power." })
-keywordHandler:addKeyword({ "wand" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I'm sorry, I'm not having any of those anymore, but please ask Rachel downstairs, I think she got some." })
+-- First-wand present (leak lea.npc, GT verbatim): grant wand of vortex
+-- (3074) when the player carries none; otherwise keep the old refusal.
+local function creatureSayCallback(npc, creature, type, message)
+	if not npcHandler:checkInteraction(npc, creature) then
+		return false
+	end
+	if MsgContains(message, "wand") then
+		local player = Player(creature)
+		if player:getItemCount(3074) == 0 then
+			player:addItem(3074, 1)
+			npcHandler:say("Oh, you did not purchase your first magical wand yet? Please take this little present from me as your magic teacher!", npc, creature)
+		else
+			npcHandler:say("I'm sorry, I'm not having any of those anymore, but please ask Rachel downstairs, I think she got some.", npc, creature)
+		end
+	end
+	return true
+end
+
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:setMessage(MESSAGE_GREET, "Greetings, |PLAYERNAME|.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Take care on your journeys.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Take care on your journeys.")

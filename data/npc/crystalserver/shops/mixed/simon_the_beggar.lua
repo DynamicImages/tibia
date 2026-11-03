@@ -259,7 +259,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:resetNpc(creature)
 		elseif npcHandler:getTopic(playerId) == 9 then
 			if not player:removeMoneyBank(100) then
-				npcHandler:say("You haven't got enough money for me.", npc, creature)
+				npcHandler:say("You've not enough money for me.", npc, creature)
 				npcHandler:setTopic(playerId, 0)
 				return true
 			end
@@ -299,11 +299,11 @@ local function creatureSayCallback(npc, creature, type, message)
 			[4] = "I see.",
 			[5] = "Hmm, maybe next time.",
 			[6] = "It was your decision.",
-			[7] = "Ok. No problem",
-			[8] = "Ok. No problem",
-			[9] = "Ok. No problem",
-			[10] = "Ok. No problem",
-			[11] = "Ok. No problem",
+			[7] = "Ok. No problem. I'll find another buyer.",
+			[8] = "Ok. No problem. I'll find another buyer.",
+			[9] = "Ok. No problem. I'll find another buyer.",
+			[10] = "Ok. No problem. I'll find another buyer.",
+			[11] = "Ok. No problem. I'll find another buyer.",
 		}
 		npcHandler:say(noResponse[npcHandler:getTopic(playerId)], npc, creature)
 		npcHandler:setTopic(playerId, 0)

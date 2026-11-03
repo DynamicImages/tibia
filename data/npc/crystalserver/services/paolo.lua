@@ -50,7 +50,7 @@ npcType.onCloseChannel = function(npc, creature)
 end
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
-npcHandler:setMessage(MESSAGE_GREET, "Hello, but would you be so kind not to dig here, Player? This is my spot!")
+npcHandler:setMessage(MESSAGE_GREET, "Hello, but would you be so kind not to dig here, |PLAYERNAME|? This is my spot!")
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

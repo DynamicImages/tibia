@@ -52,7 +52,7 @@ end
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 npcHandler:setMessage(MESSAGE_GREET, "Welcome to Travora, Player! I suppose you're here for the Character World Transfer.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Bye-bye, Player! Don't forget - if you logout on the platform and fulfil all requirements, your character will arrive on")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Bye-bye, |PLAYERNAME|! Don't forget - if you logout on the platform and fulfil all requirements, your character will arrive on your new world after the next server save.")
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

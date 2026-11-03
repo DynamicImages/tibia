@@ -63,7 +63,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("You have a present for me?? Realy?", npc, creature)
 			npcHandler:setTopic(playerId, 1)
 		end
-	elseif MsgContains(message, "key") then
+	elseif MsgContains(message, "key") or MsgContains(message, "door") then
 		npcHandler:say("Do you want to buy the dungeon key for 2000 gold?", npc, creature)
 		npcHandler:setTopic(playerId, 2)
 	elseif MsgContains(message, "yes") then
@@ -100,7 +100,6 @@ keywordHandler:addKeyword({ "monsters" }, StdModule.say, { npcHandler = npcHandl
 
 -- npc-converter additions (add-only merge; per-line provenance in report.md)
 keywordHandler:addKeyword({ "dermot" }, StdModule.say, { npcHandler = npcHandler, text = "I am the magistrate of this isle." })
-keywordHandler:addKeyword({ "door" }, StdModule.say, { npcHandler = npcHandler, text = "The entrance is near here." })
 keywordHandler:addKeyword({ "dungeon sewer monster" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, my god. In the dungeon of Fibula are a lot of monsters. That's why we have sealed it with a solid door." })
 keywordHandler:addKeyword({ "monster" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, my god. In the dungeon of Fibula are a lot of monsters. That's why we have sealed it with a solid door." })
 npcHandler:setMessage(MESSAGE_GREET, "Hello, traveller |PLAYERNAME|. How can I help you?")

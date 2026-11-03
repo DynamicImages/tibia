@@ -51,8 +51,8 @@ npcType.onCloseChannel = function(npc, creature)
 end
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
-npcHandler:setMessage(MESSAGE_GREET, "Hello and welcome to the gnomish post station, Simula. If you're here for a trade just ask me. I can also explain the ma")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Bye, bye, Simula.")
+npcHandler:setMessage(MESSAGE_GREET, "Hello and welcome to the gnomish post station, |PLAYERNAME|. If you're here for a trade just ask me. I can also explain the mail system.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Bye, bye, |PLAYERNAME|.")
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "This is the gnomish post station. If you have questions about the mail system or the depots, just ask me." })
 keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Gnomailion." })
 keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I sell parcels and letters. Ask me for a trade if you're interested. I can also explain how the mail system works." })

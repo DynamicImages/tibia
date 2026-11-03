@@ -219,7 +219,7 @@ keywordHandler:addKeyword({ "key" }, StdModule.say, { npcHandler = npcHandler, t
 -- Leak-only dialogue (riddler.npc): quiz mechanics above are the proven port and stay untouched.
 keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It is the age of the talon." })
 keywordHandler:addKeyword({ "guard" }, StdModule.say, { npcHandler = npcHandler, text = "I am guarding the treasures of the tower. Only those who pass the {test} of the three sigils may pass." })
-keywordHandler:addKeyword({ "sigil" }, StdModule.say, { npcHandler = npcHandler, text = "Death awaits those who fail the test of the three seals! Do you really want me to test you?" })
+keywordHandler:addKeyword({ "sigil" }, StdModule.say, { npcHandler = npcHandler, text = "I am guarding the treasures of the tower. Only those who pass the {test} of the three sigils may pass." })
 keywordHandler:addAliasKeyword({ "door" })
 
 npcHandler:setMessage(MESSAGE_GREET, "|PLAYERNAME| HEHEHEHE! Another fool visits the {tower}! Excellent!")

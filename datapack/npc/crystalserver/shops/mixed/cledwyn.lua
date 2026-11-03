@@ -209,8 +209,8 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Blessings, Player! How may I be of service? Do you wish to trade some {token}s, or would you like some {information} or {talk}? Should I {enchant} certain items for you?")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Make your own destiny, Player.")
+npcHandler:setMessage(MESSAGE_GREET, "Blessings, |PLAYERNAME|! How may I be of service? Do you wish to trade some {token}s, or would you like some {information} or {talk}? Should I {enchant} certain items for you?")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Make your own destiny, |PLAYERNAME|.")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 

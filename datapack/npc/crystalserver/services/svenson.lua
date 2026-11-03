@@ -114,7 +114,7 @@ npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye. You are welcome.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye. You are welcome.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
-npcHandler:setMessage(MESSAGE_GREET, "Ahoi, young man Player and welcome to the Nordic Tibia Ferries. If you need a passage, let me know.")
+npcHandler:setMessage(MESSAGE_GREET, "Ahoi, young man |PLAYERNAME| and welcome to the Nordic Tibia Ferries. If you need a passage, let me know.")
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

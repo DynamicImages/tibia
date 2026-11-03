@@ -68,7 +68,7 @@ keywordHandler:addKeyword({ "jagged sword" }, StdModule.say, { npcHandler = npcH
 npcHandler:setMessage(MESSAGE_FAREWELL, "Farewell then, adventurer!")
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
-npcHandler:setMessage(MESSAGE_GREET, "Hello Player! I have already heard about you! As our newest member you are eligible to be granted a weapon of your choic")
+npcHandler:setMessage(MESSAGE_GREET, "Hello |PLAYERNAME|! I have already heard about you! As our newest member you are eligible to be granted a weapon of your choice!")
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

@@ -115,6 +115,12 @@ local function creatureSayCallback(npc, creature, type, message)
 				"We usually solve our problems on our own but some of the people might have a mission for you. Old Iskan, on the ice in the northern part of the town had some trouble with his dogs lately.",
 			}, npc, creature)
 			player:setStorageValue(Storage.Quest.U8_0.BarbarianTest.Questline, 8)
+			-- 2026-11-03 KEY ALIGNMENT (staged, prover-proven): the legacy
+			-- Sven set Mission03=3 here; the crystal port dropped it, so
+			-- no serving path ever produced Mission03=3 and the Svargrond
+			-- citizen roof (aid 30032, now reading this U8_0 key) was
+			-- unreachable. Restored.
+			player:setStorageValue(Storage.Quest.U8_0.BarbarianTest.Mission03, 3)
 			player:addAchievement("Honorary Barbarian")
 			npcHandler:setTopic(playerId, 0)
 		end

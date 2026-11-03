@@ -88,8 +88,8 @@ keywordHandler:addKeyword({ "solitude" }, StdModule.say, { npcHandler = npcHandl
 keywordHandler:addKeyword({ "heal" }, StdModule.say, { npcHandler = npcHandler, text = text }, function(player)
 	return player:getCondition(CONDITION_FIRE) ~= nil
 end)
-keywordHandler:addKeyword({ "heal" }, StdModule.say, { npcHandler = npcHandler, text = "You aren't looking that bad. Sorry, I can't help you. But if you are looking for additional protection you should go on the {pilgrimage} of ashes." })
-keywordHandler:addKeyword({ "pilgrimage" }, StdModule.say, { npcHandler = npcHandler, text = "I'm the head pyromancer of Kazordoon. I guess you are here for healing or looking for a blessing." })
+keywordHandler:addKeyword({ "heal" }, StdModule.say, { npcHandler = npcHandler, text = "I'm the head pyromancer of Kazordoon. I guess you are here for healing or looking for a blessing." })
+keywordHandler:addKeyword({ "pilgrimage" }, StdModule.say, { npcHandler = npcHandler, text = "You aren't looking that bad. Sorry, I can't help you. But if you are looking for additional protection you should go on the {pilgrimage} of ashes." })
 keywordHandler:addKeyword({ "blessing" }, StdModule.say, { npcHandler = npcHandler, text = "There are five different blessings available in five sacred places. These blessings are: the {spiritual} shielding, the spark of the {phoenix}, the {embrace} of Tibia, the fire of the {suns} and the wisdom of {solitude}." })
 keywordHandler:addKeyword({ "pyromancer" }, StdModule.say, { npcHandler = npcHandler, text = "We are the keepers and shepherds of the elemental force of {fire}." })
 -- Ported 2026-10-23 (TibiaLegacy cross-check): standalone legacy lore dialogue only.

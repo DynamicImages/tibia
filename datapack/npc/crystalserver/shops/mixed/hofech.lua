@@ -169,7 +169,7 @@ keywordHandler:addKeyword({ "instruments" }, StdModule.say, { npcHandler = npcHa
 keywordHandler:addKeyword({ "decoration" }, StdModule.say, { npcHandler = npcHandler, text = "I sell coal basin, water pipe, birdcage, globe, pendulum clock, table lamp, rocking horse, globe and cuckoo clock." })
 keywordHandler:addKeyword({ "tapestry" }, StdModule.say, { npcHandler = npcHandler, text = "I sell green, yellow, orange, red, blue and white tapestry." })
 keywordHandler:addKeyword({ "tapestries" }, StdModule.say, { npcHandler = npcHandler, text = "I sell green, yellow, orange, red, blue and white tapestry." })
-keywordHandler:addKeyword({ "container" }, StdModule.say, { npcHandler = npcHandler, text = "I seel wooden drawer, dresser, locker, large trunk, box, chest, crate, barrel and trough." })
+keywordHandler:addKeyword({ "container" }, StdModule.say, { npcHandler = npcHandler, text = "I sell wooden drawer, dresser, locker, large trunk, box, chest, crate, barrel and trough." })
 keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am Hofech Ibn Kalith." })
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling furniture and equipment to grace the homes." })
 keywordHandler:addKeyword({ "caliph" }, StdModule.say, { npcHandler = npcHandler, text = "The caliph has the finest home and interior decoration in Darashia." })

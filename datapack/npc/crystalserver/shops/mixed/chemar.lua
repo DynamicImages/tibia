@@ -168,6 +168,7 @@ keywordHandler:addKeyword({ "kazzan" }, StdModule.say, { npcHandler = npcHandler
 keywordHandler:addKeyword({ "daraman" }, StdModule.say, { npcHandler = npcHandler, text = "The prophet of our people; praised be his name." })
 keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, text = "This scourge of the west may have connections to the evil soils in Drefia." })
 keywordHandler:addKeyword({ "derfia" }, StdModule.say, { npcHandler = npcHandler, text = "In the west a big city existed. Its people were corrupted and drew the wrath of the djinn upon them and Drefia was destroyed." })
+keywordHandler:addKeyword({ "drefia" }, StdModule.say, { npcHandler = npcHandler, text = "In the west a big city existed. Its people were corrupted and drew the wrath of the djinn upon them and Drefia was destroyed." })
 keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "I have been almost everywhere in the world and think it's only a myth." })
 keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, text = "I think it's a rolemodel for what befalls people if they forget the teachings of Daraman." })
 keywordHandler:addKeyword({ "carlin" }, StdModule.say, { npcHandler = npcHandler, text = "That city is getting noisier and more crowded each month." })
@@ -181,6 +182,7 @@ keywordHandler:addKeyword({ "ride" }, StdModule.say, { npcHandler = npcHandler, 
 keywordHandler:addKeyword({ "trip" }, StdModule.say, { npcHandler = npcHandler, text = "I can fly you to {Edron}, {Svargrond}, {Kazordoon} or {Femor Hills} if you like. Where do you want to go?" })
 keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "I can fly you to {Edron}, {Svargrond}, {Kazordoon} or {Femor Hills} if you like. Where do you want to go?" })
 keywordHandler:addKeyword({ "femur" }, StdModule.say, { npcHandler = npcHandler, text = "Are you sure that you are not talking about the FEMOR Hills?" })
+keywordHandler:addKeyword({ "femor" }, StdModule.say, { npcHandler = npcHandler, text = "Are you sure that you are not talking about the FEMOR Hills?" })
 keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It's |TIME|, precisely." })
 
 npcHandler:setMessage(MESSAGE_FAREWELL, "It was a pleasure to help you, |PLAYERNAME|.")

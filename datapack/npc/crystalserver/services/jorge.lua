@@ -143,7 +143,7 @@ npcHandler:setCallback(CALLBACK_REMOVE_INTERACTION, onReleaseFocus)
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
-npcHandler:setMessage(MESSAGE_GREET, "Hi there! You have surely come here because you have heard of me, and what a great replicating artist I am, right? ... O")
+npcHandler:setMessage(MESSAGE_GREET, "Hi there! You have surely come here because you have heard of me, and what a great replicating artist I am, right? ... Or could it be that you haven't heard of me? Anyway, I am always on the hunt for beautiful and rare items. Almost a collector, you could say. ... My grandfather taught me the art of carving and replicating. In my younger years I have also developed a knack for hunting. I once started to catalogue all the monsters in this world. ... So I resorted to copying interesting artefacts that were found inside all those monsters. Just look at my display here. They look just like the real ones, eh? ... Anyway, can you help me, please? You seem to be eager to fight against any monster that comes your way!")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Take care!")
 
 -- npcType registering the npcConfig table

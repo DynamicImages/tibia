@@ -163,7 +163,7 @@ keywordHandler:addKeyword({ "offer" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "key" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Lost what? Key?",
+	text = "Me not give key! Key my precious now! By old goblin law all that one has in his pockets for two days is family heirloom! Me no part with my precious ... hm unless you provide Woblin with some reward!",
 })
 
 npcHandler:setMessage(MESSAGE_GREET, "Hi there human!")

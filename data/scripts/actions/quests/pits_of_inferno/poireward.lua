@@ -17,7 +17,7 @@
 --   10549: panda teddy (5080)
 --   10550: frozen starlight (2361)
 --   10551: ornamented ankh (2354)
---   10552: the holy Tible (1970, with the Banor prayer text)
+--   10552: the holy Tible (4844, with the Banor prayer text)
 --
 -- Deviation from the 7.7 reference: 7.7's script dropped admin/god checks and
 -- the "choose one of three" chests share storage 10544 (all three check and

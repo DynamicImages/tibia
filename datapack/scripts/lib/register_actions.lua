@@ -262,6 +262,30 @@ function onUseKitchenKnife(player, item, fromPosition, target, toPosition,
                            isHotkey)
 	if not table.contains({3469, 9594, 9598}, item.itemid) then return false end
 
+	-- What a Foolish Quest, mission 1 (cut the flower)
+	if target:getActionId() == 4200 then
+		if toPosition.x == 32349 and toPosition.y == 32361 and toPosition.z == 7 then
+			player:addItem(102, 1)
+			player:say("The stubborn flower has ruined your knife but at least you got it.", TALKTYPE_MONSTER_SAY, false, player, toPosition)
+			item:remove(1)
+		else
+			player:say("This flower is too pathetic.", TALKTYPE_MONSTER_SAY, false, player, toPosition)
+		end
+		return true
+	end
+
+	-- What a Foolish Quest, mission 8 (jungle dweller leaves)
+	if target:getId() == 3744 then
+		if player:getStorageValue(Storage.Quest.U8_1.WhatAFoolishQuest.Questline) ~= 22 or player:getStorageValue(Storage.Quest.U8_1.WhatAFoolishQuest.SpecialLeaves) == 1 then
+			return false
+		end
+
+		player:setStorageValue(Storage.Quest.U8_1.WhatAFoolishQuest.SpecialLeaves, 1)
+		player:addItem(3129, 1)
+		toPosition:sendMagicEffect(CONST_ME_BLOCKHIT)
+		return true
+	end
+
 	if table.contains(fruits, target.itemid) and player:removeItem(6277, 1) then
 		target:remove(1)
 		player:addItem(6278, 1)

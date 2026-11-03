@@ -254,6 +254,8 @@ local function creatureSayCallback(npc, creature, type, message)
 		-- quest already done
 		if player:kv():get("koshei-amulet-done") then
 			npcHandler:say("Lil' one already has mighty amulet. Big Ben no make another!", npc, creature)
+			-- GATE FIX: self-heal pre-fix grants (kv done, storage never set) to AmuletStatus 2
+			player:setStorageValue(Storage.SweatyCyclops.AmuletStatus, 2)
 			npcHandler:setTopic(playerId, 0)
 			return true
 		end
@@ -293,6 +295,8 @@ local function creatureSayCallback(npc, creature, type, message)
 				player:addItem(7532, 1)
 				npcHandler:say("Ahh, li'l one wants amulet. Here! Have it! Mighty, mighty amulet li'l one has. Don't know what but mighty, mighty it is!!!", npc, creature)
 				player:kv():set("koshei-amulet-done", true)
+				-- GATE FIX: mirror legacy AmuletStatus 2 at amulet grant
+				player:setStorageValue(Storage.SweatyCyclops.AmuletStatus, 2)
 				npcHandler:setTopic(playerId, 0)
 				return true
 			end
@@ -327,6 +331,8 @@ local function creatureSayCallback(npc, creature, type, message)
 				player:removeItem(7531, 1)
 				-- timer 24h
 				player:kv():set("koshei-amulet-timer", os.time() + 24 * 60 * 60)
+				-- GATE FIX: mirror legacy AmuletStatus 1 at pieces+gold handover
+				player:setStorageValue(Storage.SweatyCyclops.AmuletStatus, 1)
 				npcHandler:say("Well, well. I do that! Big Ben makes li'l amulet unbroken with big hammer in big hands! No worry! Come back after sun hits the horizon 24 times and ask me for amulet.", npc, creature)
 			else
 				npcHandler:say("Lil' one not have all pieces.", npc, creature)

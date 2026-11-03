@@ -14,6 +14,12 @@ Look README.md for look the reserved action/unique
         }
     },
     ]]
+
+	-- Koshei the deathless quest door
+	[Storage.Quest.U8_1.KosheiTheDeathless.RewardDoor] = {
+		itemId = false,
+		itemPos = { { x = 33269, y = 32446, z = 12 } },
+	},
 }
 
 QuestDoorUnique = {

@@ -180,8 +180,8 @@ nodeLevels:addChildKeyword({ "8" }, StdModule.say, { npcHandler = npcHandler, on
 nodeLevels:addChildKeyword({ "1" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 1 I have {Bruise Bane} for free and {Lesser Front Sweep} for free." })
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
-npcHandler:setMessage(MESSAGE_GREET, "Be mourned pilgrim in flesh, Simula. Looking for knight spells?")
-npcHandler:setMessage(MESSAGE_FAREWELL, "May enlightenment be your path, Simula.")
+npcHandler:setMessage(MESSAGE_GREET, "Be mourned pilgrim in flesh, |PLAYERNAME|. Looking for knight spells?")
+npcHandler:setMessage(MESSAGE_FAREWELL, "May enlightenment be your path, |PLAYERNAME|.")
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

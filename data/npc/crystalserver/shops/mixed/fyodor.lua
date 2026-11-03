@@ -52,7 +52,7 @@ end
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 npcHandler:setMessage(MESSAGE_GREET, "Ah, hello! You come from our... mutual friend again?")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Always a pleasure to be of assistance, Simula.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Always a pleasure to be of assistance, |PLAYERNAME|.")
 keywordHandler:addKeyword({ "friend" }, StdModule.say, { npcHandler = npcHandler, text = "I believe you are a friend and a helper in a good cause. We need more like you if we want to make this city a truly great place to live for all the people!" })
 keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My full name is Fyodor Bariton Fairfax." })
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I'm your local post office contact. If you have questions about the Royal Tibia Mail System or the depots, ask me. I am also the local news editor." })

@@ -53,7 +53,7 @@ end
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 npcHandler:setMessage(MESSAGE_GREET, "Greetings hero. I guess you came to talk.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Goodbye, Player.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Goodbye, |PLAYERNAME|.")
 
 local outfits = { 1147, 1146 }
 

@@ -60,13 +60,13 @@ local function creatureSayCallback(npc, creature, type, message)
 
 	if MsgContains(message, "report") then
 		if player:getStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.Questline) == 8 or player:getStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.Questline) == 12 then
-			npcHandler:say("Nobody knows the trouble I've seen .. <tells a quite detailed report>. ", npc, creature)
+			-- Report line silenced (was a transcript stage direction spoken verbatim); quest advance below is preserved.
 			player:setStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.Questline, player:getStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.Questline) + 1)
 			player:setStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.Mission02, player:getStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.Mission02) + 1) -- StorageValue for Questlog "Mission 02: Watching the Watchmen"
 			npcHandler:setTopic(playerId, 0)
 		end
 	elseif MsgContains(message, "pass") then
-		npcHandler:say("You can {pass} either to the {Factory Quarter} or {Sunken Quarter}. Which one will it be?", npc, creature)
+		npcHandler:say("Do you want to pass the gate? Are you headed for the sunken or the factory quarter?", npc, creature)
 		npcHandler:setTopic(playerId, 1)
 	elseif MsgContains(message, "factory") then
 		if npcHandler:getTopic(playerId) == 1 then
@@ -87,8 +87,8 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-npcHandler:setMessage(MESSAGE_GREET, "Hello. Unless you have official business or want to {pass} the gate, please move on.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "So I am alone again.")
+npcHandler:setMessage(MESSAGE_GREET, "Hello. Unless you have official business here or want to {pass} the gate, please move on.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Goodbye citizen!")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "So I am alone again.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 

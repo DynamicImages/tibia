@@ -390,7 +390,7 @@ local function onTradeRequest(npc, creature)
 end
 
 npcHandler:setMessage(MESSAGE_GREET, "Greetings, |PLAYERNAME|! You must have come around quite a bit. I'm always interested in learning new things about Zao.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Farewell, Player! Come back with new stories!")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Farewell, |PLAYERNAME|! Come back with new stories!")
 npcHandler:setMessage(MESSAGE_SENDTRADE, "Keep in mind you won't find better offers here. Just browse through my wares.")
 
 npcHandler:setCallback(CALLBACK_ON_TRADE_REQUEST, onTradeRequest)

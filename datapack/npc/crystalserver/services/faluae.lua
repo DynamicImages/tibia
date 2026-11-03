@@ -112,7 +112,25 @@ keywordHandler:addKeyword({ "nera" }, StdModule.say, { npcHandler = npcHandler, 
 keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "What is that?" })
 keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Sorry, the only news I have concern the growth of plants and the coming and going of animal herds." })
 keywordHandler:addKeyword({ "wand" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I'm sorry, I don't have any left. but think the magic shop got some." })
-keywordHandler:addKeyword({ "rod" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I'm sorry, I don't have any left. but think the magic shop got some." })
+-- First-rod present (leak faluae.npc, GT verbatim): grant snakebite rod
+-- (3066) when the player carries none; otherwise keep the old refusal.
+local function creatureSayCallback(npc, creature, type, message)
+	if not npcHandler:checkInteraction(npc, creature) then
+		return false
+	end
+	if MsgContains(message, "rod") then
+		local player = Player(creature)
+		if player:getItemCount(3066) == 0 then
+			player:addItem(3066, 1)
+			npcHandler:say("Oh, you did not purchase your first magical rod yet? Please take this little present from me as your magic teacher!", npc, creature)
+		else
+			npcHandler:say("I'm sorry, I don't have any left. but think the magic shop got some.", npc, creature)
+		end
+	end
+	return true
+end
+
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 keywordHandler:addKeyword({ "druid" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Druids are very close to Crunor." })
 keywordHandler:addKeyword({ "sorcerer" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "They are so ... destructive." })
 keywordHandler:addKeyword({ "spellbook" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Sorry, I have none on me." })

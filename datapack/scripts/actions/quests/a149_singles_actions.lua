@@ -97,7 +97,19 @@ stealFromThieves19910:register()
 -- at the piano; otherwise the hymn line + POFF.
 local hunterPiano33216 = Action()
 function hunterPiano33216.onUse(player, item, fromPosition, target, toPosition, isHotkey)
-	if not target or target:getActionId() ~= 33216 then
+	-- FIX (2026-11-03): plain use passes a DUMMY TABLE as target (engine
+	-- Lua::pushThing pushes {uid=0,itemid=0,actionid=0,type=0} for a null
+	-- Thing, not nil), so the old `target or item` / `target:getActionId()`
+	-- guard crashed with "attempt to call a nil value (method
+	-- 'getActionId')" on every plain use (64 events in tfs.log). Only
+	-- trust target when it carries a real Item method; otherwise the
+	-- used item itself is the piano. Real-Item use-with semantics are
+	-- preserved: target wins when it is a genuine Item.
+	local piano = item
+	if target and target.getActionId then
+		piano = target
+	end
+	if piano:getActionId() ~= 33216 then
 		return true
 	end
 	local hunter = Storage.Quest.U7_8.HunterOutfits

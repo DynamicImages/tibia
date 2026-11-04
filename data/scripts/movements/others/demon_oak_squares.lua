@@ -5,7 +5,7 @@
 -- Ported 2026-10-23 from angelion-86
 -- (data/movements/scripts/Quests/demon_oak_squares.lua, registered there on
 -- uniqueids 9001-9005), converted to this fork's MoveEvent revscript style.
--- Behaviour unchanged. PlayerStorageKeys.DemonOak.Squares was added to
+-- Behaviour unchanged. Storage.Quest.U8_2.TheDemonOak.Squares was added to
 -- storages.lua for this port (600594; angelion numbers it 1014).
 
 local demonOakPosition = Position(32716, 32351, 7)
@@ -27,10 +27,10 @@ function squares.onStepIn(creature, item, position, fromPosition)
 		return true
 	end
 
-	local status = math.max(player:getStorageValue(PlayerStorageKeys.DemonOak.Squares), 0)
+	local status = math.max(player:getStorageValue(Storage.Quest.U8_2.TheDemonOak.Squares), 0)
 	local startUid = 9000
 	if item:getUniqueId() - startUid == status + 1 then
-		player:setStorageValue(PlayerStorageKeys.DemonOak.Squares, status + 1)
+		player:setStorageValue(Storage.Quest.U8_2.TheDemonOak.Squares, status + 1)
 		player:say(voices[math.random(#voices)], TALKTYPE_MONSTER_YELL, false, player, demonOakPosition)
 	end
 	return true

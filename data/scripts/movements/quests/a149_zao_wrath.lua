@@ -3,11 +3,20 @@
 -- Source mechanism: research-inputs/orts2 data/scripts/movements/quests/wrath_of_the_emperor.lua
 --   (mechanism paraphrased; orts2 Player(cid)/item.actionid idioms modernized to
 --   creature:getPlayer() / getActionId()).
--- Fork storage keys (verified in mateuzkl-86 data/lib/core/storages.lua):
---   Storage.WrathoftheEmperor.Questline = 600409, Mission10 = 600405,
---   GuardcaughtYou = 600394, CrateStatus = 600390,
+-- Fork storage keys (verified in mateuzkl-86 data/lib/core/storages.lua),
+-- KEY-RECONCILIATION 2026-11-03: the serving Wrath NPCs (Zalamon,
+-- Chartan, Zizzle, Zlak, Sleeping Dragon, Awareness, Izsh, Gate Guardian,
+-- Ghost of a Priest) all read/write Storage.Quest.U8_6.WrathOfTheEmperor
+-- (Questline 43000, Mission10 43010, GuardcaughtYou 43014). The flat
+-- 600409/600405 family this file used matched NEITHER the serving NPCs
+-- NOR the PSK action family (600507/600504). Repointed to U8_6, U8_6-only.
+-- CrateStatus has no U8_6 counterpart and no reader anywhere in the
+-- serving tree (only this file and legacy Lizard Tunnel Guard wrote it),
+-- so its write is retired, not repointed.
 --   GlobalStorageKeys.WrathOfTheEmperor.Light01/02/03 = 600588/600589/600590
 --   (read via Game.getStorageValue, fork precedent exists in serving movements).
+--   (Global lights are shared correctly with mission01_lights.lua and are
+--   untouched by this repoint; no serving NPC reads the Light keys.)
 -- Fork itemid notes:
 --   * 8016 spy-row check uses item 12213 (orts2 "observation slit"). 12213 is
 --     ABSENT from the fork items.xml, so the row check can never match as
@@ -26,8 +35,7 @@ local CATCH_POSITION = Position(33361, 31206, 8)
 local CATCH_MESSAGE = "The guards have spotted you. You were forcibly dragged into a small cell. It looks like you need to build another disguise."
 
 local function catchPlayer(player)
-	player:setStorageValue(Storage.WrathoftheEmperor.GuardcaughtYou, 1)
-	player:setStorageValue(Storage.WrathoftheEmperor.CrateStatus, 0)
+	player:setStorageValue(Storage.Quest.U8_6.WrathOfTheEmperor.GuardcaughtYou, 1)
 	player:teleportTo(CATCH_POSITION)
 	player:say(CATCH_MESSAGE, TALKTYPE_MONSTER_SAY)
 end
@@ -126,7 +134,7 @@ function wrathRealm8028.onStepIn(creature, item, position, fromPosition)
 	if not player then
 		return true
 	end
-	if player:getStorageValue(Storage.WrathoftheEmperor.Mission10) < 2 or not player:hasBlessing(1) then
+	if player:getStorageValue(Storage.Quest.U8_6.WrathOfTheEmperor.Mission10) < 2 or not player:hasBlessing(1) then
 		player:teleportTo(fromPosition)
 		return true
 	end
@@ -141,7 +149,7 @@ wrathRealm8028:register()
 -- in orts2). Effects at origin and destination.
 local function wrathPortal(player, fromPosition, firstDestination, secondDestination)
 	local destination
-	if player:getStorageValue(Storage.WrathoftheEmperor.Questline) >= 23 then
+	if player:getStorageValue(Storage.Quest.U8_6.WrathOfTheEmperor.Questline) >= 23 then
 		destination = firstDestination
 	else
 		destination = secondDestination

@@ -15,13 +15,13 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 		return false
 	end
 
-	if player:getStorageValue(PlayerStorageKeys.TheIceIslands.Questline) == 8 then
+	if player:getStorageValue(Storage.Quest.U8_0.TheIceIslands.Questline) == 8 then
 		toPosition:sendMagicEffect(CONST_ME_GREEN_RINGS)
-		local paintSeal = math.max(0, player:getStorageValue(PlayerStorageKeys.TheIceIslands.PaintSeal))
-		player:setStorageValue(PlayerStorageKeys.TheIceIslands.PaintSeal, paintSeal + 1)
-		if player:getStorageValue(PlayerStorageKeys.TheIceIslands.PaintSeal) == 2 then
-			player:setStorageValue(PlayerStorageKeys.TheIceIslands.Questline, 9)
-			player:setStorageValue(PlayerStorageKeys.TheIceIslands.Mission04, 2)
+		local paintSeal = math.max(0, player:getStorageValue(Storage.Quest.U8_0.TheIceIslands.PaintSeal))
+		player:setStorageValue(Storage.Quest.U8_0.TheIceIslands.PaintSeal, paintSeal + 1)
+		if player:getStorageValue(Storage.Quest.U8_0.TheIceIslands.PaintSeal) == 2 then
+			player:setStorageValue(Storage.Quest.U8_0.TheIceIslands.Questline, 9)
+			player:setStorageValue(Storage.Quest.U8_0.TheIceIslands.Mission04, 2)
 			player:removeItem(7253, 1)
 		end
 		player:say("You painted a baby seal.", TALKTYPE_MONSTER_SAY)

@@ -1,13 +1,21 @@
 -- Demon Oak Quest (8.2) - Full mission implementation
--- Player uses Hallowed Axe (8293) on Demon Oak tree parts (8288-8291)
+-- Player uses Hallowed Axe (919) on Demon Oak tree parts (914-917)
 -- Each of the 4 parts needs 11 axe blows; waves spawn at blows 5 and 10
 -- After all 44 blows, tree is defeated; talk to Oldrak, then use gravestone for reward
 -- Adapted from otservbr-global reference to TFS 1.x API
+-- DEMON-OAK-AXE-FIX 2026-11-03: ids translated back to this fork's item
+-- space. The staged batch carried angelion-86's numbering (axe 8293,
+-- parts 8288-8291), which in this fork are iron wall / iron floor and
+-- iron wall; Oldrak gives 919 and the real map's tree is 914-917
+-- (prover/branch World.otbm: 914 at (32716,32349,7), 915 at
+-- (32714,32351,7), 916 at (32718,32351,7), 917 at (32716,32352,7)).
+-- 919 is useable in this fork's items.otb (flags 0x70), so no OTB edit
+-- is needed; 8293 is NOT useable (flags 0x22003) and is never held.
 
 local demonOakPosition = Position(32716, 32351, 7)
 local kickPosition = Position(32716, 32340, 7)
 
-local demonOakIds = { 8288, 8289, 8290, 8291 } -- bird, left, right, face
+local demonOakIds = { 914, 915, 916, 917 } -- bird, left, right, face
 
 local sounds = {
 	"MY ROOTS ARE SHARP AS A SCYTHE! FEEL IT?!?",
@@ -38,29 +46,29 @@ local summonPositions = {
 
 -- Wave summons per tree part at blow 5 and blow 10
 local summons = {
-	[8288] = {
+	[914] = {
 		[5] = { "Spectre", "Blightwalker", "Braindeath", "Demon" },
 		[10] = { "Betrayed Wraith", "Betrayed Wraith" },
 	},
-	[8289] = {
+	[915] = {
 		[5] = { "Plaguesmith", "Plaguesmith", "Blightwalker" },
 		[10] = { "Dark Torturer", "Blightwalker" },
 	},
-	[8290] = {
+	[916] = {
 		[5] = { "Banshee", "Plaguesmith", "Hellhound" },
 		[10] = { "Grim Reaper" },
 	},
-	[8291] = {
+	[917] = {
 		[5] = { "Plaguesmith", "Hellhound", "Hellhound" },
 		[10] = { "Undead Dragon", "Hand of Cursed Fate" },
 	},
 }
 
 local storages = {
-	[8288] = PlayerStorageKeys.DemonOak.AxeBlowsBird,
-	[8289] = PlayerStorageKeys.DemonOak.AxeBlowsLeft,
-	[8290] = PlayerStorageKeys.DemonOak.AxeBlowsRight,
-	[8291] = PlayerStorageKeys.DemonOak.AxeBlowsFace,
+	[914] = Storage.Quest.U8_2.TheDemonOak.AxeBlowsBird,
+	[915] = Storage.Quest.U8_2.TheDemonOak.AxeBlowsLeft,
+	[916] = Storage.Quest.U8_2.TheDemonOak.AxeBlowsRight,
+	[917] = Storage.Quest.U8_2.TheDemonOak.AxeBlowsFace,
 }
 
 local function getRandomSummonPosition()
@@ -84,7 +92,7 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	end
 
 	-- Must have started the quest with Oldrak
-	if player:getStorageValue(PlayerStorageKeys.DemonOak.Progress) < 1 then
+	if player:getStorageValue(Storage.Quest.U8_2.TheDemonOak.Progress) < 1 then
 		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You need to talk to Oldrak about the demon oak first.")
 		return true
 	end
@@ -114,8 +122,8 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	if isDefeated then
 		player:teleportTo(kickPosition)
 		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Tell Oldrak about your great victory against the demon oak.")
-		player:setStorageValue(PlayerStorageKeys.DemonOak.Done, 1)
-		player:setStorageValue(PlayerStorageKeys.DemonOak.Progress, 3)
+		player:setStorageValue(Storage.Quest.U8_2.TheDemonOak.Done, 1)
+		player:setStorageValue(Storage.Quest.U8_2.TheDemonOak.Progress, 3)
 		return true
 	end
 
@@ -152,5 +160,5 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	return true
 end
 
-action:id(8293)
+action:id(919)
 action:register()

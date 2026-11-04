@@ -65,6 +65,25 @@ keywordHandler:addKeyword({ "troll" }, StdModule.say, { npcHandler = npcHandler,
 keywordHandler:addKeyword({ "magic" }, StdModule.say, { npcHandler = npcHandler, text = "Sorry, I don't feel like teaching magic today." })
 keywordHandler:addKeyword({ "hellgate" }, StdModule.say, { npcHandler = npcHandler, text = "For the worst of crimes, criminals are cast into hellgate. It is said no one can return from there. Since it is not actually forbidden to enter hellgate, you might convince Elathriel to grant you entrance." })
 
+-- STAGED REPLACEMENT for data/npc/crystalserver/shops/mixed/elvith.lua
+-- (Kissing a Pig Quest, mission "Poem for Elvith", 8.10).
+-- Served Elvith had a "love poem" shop line only (poem scroll 200
+-- gp). Added here (diff = this header + "kiss"/"poem" branches +
+-- topic-10 "yes" handling, nothing else): "kiss" -> transcript
+-- lines ("I will not share the secrets of kissing with someone
+-- not worthy. Impress me! ..." + parchment/inkwell hint) and sets
+-- ElvithAsked=1, opening the poem-writing window (see
+-- poem_writing.lua); "poem" -> "Do you have a love poem that might
+-- impress me?" (topic 10); "yes" (topic 10) -> if a perfect poem
+-- is ready (PoemReady=1) and a parchment is taken: genius lines,
+-- Elvith flag = 1, "Poet Laureate" achievement. "Yes" without a
+-- ready poem, and "poem"/"yes" after completion, repeat the ask
+-- line (GT text reuse, no second grant). Note the branch order:
+-- "love poem" (served shop) MUST precede "poem", since the former
+-- contains the latter.
+-- Storages (see NOTES.md patch): U8_1.KissingAPig.Elvith (41362),
+-- ElvithAsked (41371), PoemReady (41372).
+
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()
@@ -81,8 +100,31 @@ local function creatureSayCallback(npc, creature, type, message)
 	elseif MsgContains(message, "love poem") then
 		npcHandler:say("Do you want to buy a poem scroll for 200 gold?", npc, creature)
 		npcHandler:setTopic(playerId, 1)
+	elseif MsgContains(message, "kiss") then
+		npcHandler:say({
+			"I will not share the secrets of kissing with someone not worthy. Impress me! Write a good love poem and then show it to me ...",
+			"You can buy poetry parchment at the Thaian embassy. Use an inkwell on it to write a poem.",
+		}, npc, creature)
+		player:setStorageValue(Storage.Quest.U8_1.KissingAPig.ElvithAsked, 1)
+	elseif MsgContains(message, "poem") then
+		npcHandler:say("Do you have a love poem that might impress me?", npc, creature)
+		npcHandler:setTopic(playerId, 10)
 	elseif MsgContains(message, "yes") then
-		if npcHandler:getTopic(playerId) == 1 then
+		if npcHandler:getTopic(playerId) == 10 then
+			local K = Storage.Quest.U8_1.KissingAPig
+			if player:getStorageValue(K.Elvith) == 1 then
+				npcHandler:say("Do you have a love poem that might impress me?", npc, creature)
+			elseif player:getStorageValue(K.PoemReady) == 1 and player:removeItem(172, 1) then
+				npcHandler:say({
+					"You are a pure genius! You should really consider writing a few songs for me. It's a pleasure to share my little secrets with you. So listen <whisper> <whisper>.",
+				}, npc, creature)
+				player:setStorageValue(K.Elvith, 1)
+				player:addAchievement("Poet Laureate")
+				npcHandler:setTopic(playerId, 0)
+			else
+				npcHandler:say("Do you have a love poem that might impress me?", npc, creature)
+			end
+		elseif npcHandler:getTopic(playerId) == 1 then
 			npcHandler:setTopic(playerId, 0)
 			local player = Player(creature)
 			if not player:removeMoneyBank(200) then

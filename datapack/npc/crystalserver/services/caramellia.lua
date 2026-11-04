@@ -68,6 +68,30 @@ keywordHandler:addKeyword({ "venore" }, StdModule.say, { npcHandler = npcHandler
 keywordHandler:addKeyword({ "ab'dendriel" }, StdModule.say, { npcHandler = npcHandler, text = "The city of the elves is an exotic wonder." })
 keywordHandler:addKeyword({ "kazordoon" }, StdModule.say, { npcHandler = npcHandler, text = "The city is like the dwarfs that built it. Stony, never-changing and hard to understand for an outsider." })
 
+-- STAGED REPLACEMENT for data/npc/crystalserver/services/caramellia.lua
+-- (Kissing a Pig Quest, mission "Saving Caramellia", tower step,
+-- 8.10).
+-- Served Caramellia had the Winfred/father/tower backstory only.
+-- Added here (diff = this header + the "true love never dies"
+-- branch + topic-10 "yes" handling, nothing else): quoting
+-- Winfred's letter ("True love never dies") -> "Those were his
+-- words, weren't they?" (topic 10); "yes" (topic 10) -> the four
+-- love/kiss lesson messages + Caramellia flag = 1. After
+-- completion, "true love never dies" / "yes" repeat the question
+-- line (GT text reuse, no second grant). The served "winfred"
+-- backstory and the served "mourning" keyword (which already
+-- carries the GT "All is lost..." line) are untouched; the quest
+-- chain does not depend on them.
+-- REACHABILITY NOTE: in-game, Caramellia sits atop the Femor
+-- Hills Tower (spawn (32586,31786,2)) behind jungle grass
+-- (z=4 patch, x32583-32594, y31787-31796) that per the spoiler
+-- requires Hoggle's lawn skill (GardenDone >= 1) to cut -- and
+-- the lawn tile itself is held (see hoggle_quest.lua header).
+-- The dialogue here is staged and prover-provable via storage;
+-- tower traversal is held with the lawn script.
+-- Storages (see NOTES.md patch): U8_1.KissingAPig.Caramellia
+-- (41361).
+
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()
@@ -93,6 +117,24 @@ local function creatureSayCallback(npc, creature, type, message)
 			"Once, this tower has been my prison but after the death of Winfred it has become my refuge from the rest of the world. ...",
 			"I welcome the loneliness here because it mirrors the state of my heart.",
 		}, npc, creature)
+	elseif MsgContains(message, "true love never dies") then
+		npcHandler:say("Those were his words, weren't they?", npc, creature)
+		npcHandler:setTopic(playerId, 10)
+	elseif MsgContains(message, "yes") then
+		if npcHandler:getTopic(playerId) == 10 then
+			if player:getStorageValue(Storage.Quest.U8_1.KissingAPig.Caramellia) == 1 then
+				npcHandler:say("Those were his words, weren't they?", npc, creature)
+			else
+				npcHandler:say({
+					"Yes, it's true, he is so right. As long as I remember the love and happiness we shared, neither love nor my beloved will be truly dead ...",
+					"They will always have a special place in my heart. Thank you stranger, for reminding me about it. Know that life is like a kiss of lovers ...",
+					"It's about sharing emotions and feelings, it's about knowing that you are not alone but belong to something greater, something more beautiful ...",
+					"Keep this in mind and your life will improve and so will your kisses.",
+				}, npc, creature)
+				player:setStorageValue(Storage.Quest.U8_1.KissingAPig.Caramellia, 1)
+			end
+			npcHandler:setTopic(playerId, 0)
+		end
 	end
 	return true
 end

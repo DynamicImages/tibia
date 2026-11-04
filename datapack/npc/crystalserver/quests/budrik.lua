@@ -1,3 +1,21 @@
+-- STAGED REPLACEMENT for data/npc/crystalserver/quests/budrik.lua
+-- (Kissing a Pig Quest, mission "Favour for Dwarven Ghost",
+-- pick-exchange step, 8.10).
+-- Served Budrik had the Horned Fox / minotaur content plus a bare
+-- "grothmok" line ("You may enter the tunnel.") but no pick
+-- exchange. Added here (diff = this header + the "pick" branch +
+-- topic-10 "yes" handling, nothing else): "pick" -> "You brought
+-- the picks?" (topic 10); "yes" (topic 10) -> if the player
+-- carries 5 picks (item 3456): remove them, transcript grant line,
+-- GrothmokAccess = 1. "Yes" without 5 picks repeats the question
+-- (GT text reuse). No door currently consumes GrothmokAccess --
+-- the served "grothmok" line already lets anyone enter the
+-- tunnel, so the flag records the exchange (and gates the ghost
+-- room narratively) until a door is added; the flag itself is
+-- still set and provable.
+-- Storages (see NOTES.md patch): U8_1.KissingAPig.GrothmokAccess
+-- (41370).
+
 local internalNpcName = "Budrik"
 local npcType = Game.createNpcType(internalNpcName)
 local npcConfig = {}
@@ -96,8 +114,19 @@ local function creatureSayCallback(npc, creature, type, message)
 		else
 			npcHandler:say("Hum... what, {task}?", npc, creature)
 		end
+	elseif MsgContains(message, "pick") then
+		npcHandler:say("You brought the picks?", npc, creature)
+		npcHandler:setTopic(playerId, 10)
 	elseif MsgContains(message, "yes") then
-		if npcHandler:getTopic(playerId) == 1 then
+		if npcHandler:getTopic(playerId) == 10 then
+			if player:removeItem(3456, 5) then
+				npcHandler:say("Not the best craftsmanship but they'll do. As promised I grant you permission to enter the Grothmok tunnels. Good luck.", npc, creature)
+				player:setStorageValue(Storage.Quest.U8_1.KissingAPig.GrothmokAccess, 1)
+				npcHandler:setTopic(playerId, 0)
+			else
+				npcHandler:say("You brought the picks?", npc, creature)
+			end
+		elseif npcHandler:getTopic(playerId) == 1 then
 			npcHandler:say("I knew you have the guts for that task! We presume the hideout of The Horned Fox somewhere in the south-west near the coast. Good luck!", npc, creature)
 			npcHandler:setTopic(playerId, 0)
 			if player:getStorageValue(Storage.Quest.U8_1.TibiaTales.DefaultStart) <= 0 then

@@ -50,6 +50,23 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
+-- STAGED REPLACEMENT for data/npc/crystalserver/quests/lynda.lua
+-- (Kissing a Pig Quest, mission "Ice cream for Lynda", 8.10).
+-- Served Lynda had wedding/healing/addon content only; the only
+-- "kiss" line was the wedding "You may now kiss your bride."
+-- Added here (diff = this header + the "ice cream" branch + the
+-- topic-10 "yes" handling, nothing else): "ice cream" -> the
+-- transcript question "Are you saying you have ... some Venorean
+-- ice cream for me???" (topic 10); "yes" (topic 10) -> if the player
+-- carries the melting Venorean cone (item 7372, decay 120s = the
+-- spoiler's 2-minute melt; Boozer sells clientId 229 @ 10 gp --
+-- prover shop_buy must confirm 229 maps to 7372, see PROOF.md):
+-- remove it, transcript thank-you lines, Lynda flag = 1. "Yes"
+-- without the cone repeats the question (GT text reuse). Once the
+-- flag is set, "ice cream" gets no further response (no repeat
+-- dialogue recorded).
+-- Storages (see NOTES.md patch): U8_1.KissingAPig.Lynda (41363).
+
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()
@@ -130,8 +147,24 @@ local function creatureSayCallback(npc, creature, type, message)
 				npcHandler:say("Please let me focus for a while, |PLAYERNAME|.", npc, creature)
 			end
 		end
+	elseif MsgContains(message, "ice cream") then
+		if player:getStorageValue(Storage.Quest.U8_1.KissingAPig.Lynda) ~= 1 then
+			npcHandler:say("Are you saying you have ... some Venorean ice cream for me???", npc, creature)
+			npcHandler:setTopic(playerId, 10)
+		end
 	elseif MsgContains(message, "yes") then
-		if npcHandler:getTopic(playerId) == 1 then
+		if npcHandler:getTopic(playerId) == 10 then
+			if player:removeItem(7372, 1) then
+				npcHandler:say({
+					"Oh, that is marvellous. Thank you very much. You know, I just LOVE ice cream! Of course it can't be compared to the love to the gods ...",
+					"To truly love is pure happiness of heart and soul. <She tells you much about pure love and devotion. You learn a lot for life.>",
+				}, npc, creature)
+				player:setStorageValue(Storage.Quest.U8_1.KissingAPig.Lynda, 1)
+				npcHandler:setTopic(playerId, 0)
+			else
+				npcHandler:say("Are you saying you have ... some Venorean ice cream for me???", npc, creature)
+			end
+		elseif npcHandler:getTopic(playerId) == 1 then
 			npcHandler:say({
 				"Thank you, I promise that your efforts won't be in vain! Listen closely now: First, I need a sample of five druid rods and five sorcerer wands. ...",
 				"I need a snakebite rod, a moonlight rod, a necrotic rod, a terra rod and a hailstorm rod. Then, I need a wand of vortex, a wand of dragonbreath ...",

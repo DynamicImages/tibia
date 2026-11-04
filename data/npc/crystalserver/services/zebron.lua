@@ -56,6 +56,30 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
+-- STAGED REPLACEMENT for data/npc/crystalserver/services/zebron.lua
+-- (Kissing a Pig Quest, mission "Play with Zebron", 8.10).
+-- Served Zebron had the money/dice gambling game only (topics
+-- 0-4). Added here (diff = this header + "kiss"/"worthy" branches
+-- + topic-10 "yes" handling + the streak table, nothing else):
+-- "kiss" -> transcript line; "worthy" -> transcript challenge
+-- ("beat me 3 times in a row", topic 10); each "yes" (topic 10)
+-- plays one dice game: both roll 1-6 (ties re-rolled invisibly --
+-- no tie outcome is recorded, so no tie line is invented); win ->
+-- "You win with P over Z. You'll keep your 25 gold this time. Are
+-- you ready for another game?"; third consecutive win -> secrets
+-- line + Zebron flag = 1; loss -> 25 gold taken (removeMoney) and
+-- the SERVED loss line ("Ok, here we go ... X! You have lost. Bad
+-- luck. One more game?") reused, since no quest loss line is
+-- recorded. A loss resets the streak. "No" during the quest game
+-- falls through to the served no-line and exits the game (topic 1).
+-- Winning costs nothing; losing costs 25 gold (spoiler). Too poor
+-- to pay a loss -> served "I am sorry, but you don't have so much
+-- money." + game over (topic 0). The quest game is replayable
+-- after completion (flag stays set, no second grant).
+-- Storages (see NOTES.md patch): U8_1.KissingAPig.Zebron (41364).
+
+local zebronStreak = {}
+
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()
@@ -64,8 +88,39 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
-	if MsgContains(message, "yes") then
-		if npcHandler:getTopic(playerId) == 0 then
+	if MsgContains(message, "kiss") then
+		npcHandler:say("Ah, love is the most exciting game of all. I've learnt a few tricks of this game, too and I might share them with someone worthy.", npc, creature)
+	elseif MsgContains(message, "worthy") then
+		npcHandler:say("If you want to learn my kissing secrets, you will have to beat me in a game of dice first! Your bet is 25 gold a game, beat me 3 times in a row and I will tell you all my littlesecrets. Are you interested?", npc, creature)
+		zebronStreak[playerId] = 0
+		npcHandler:setTopic(playerId, 10)
+	elseif MsgContains(message, "yes") then
+		if npcHandler:getTopic(playerId) == 10 then
+			npc:getPosition():sendMagicEffect(CONST_ME_CRAPS)
+			local playerRoll, zebronRoll = math.random(6), math.random(6)
+			while playerRoll == zebronRoll do
+				playerRoll, zebronRoll = math.random(6), math.random(6)
+			end
+			if playerRoll > zebronRoll then
+				zebronStreak[playerId] = (zebronStreak[playerId] or 0) + 1
+				if zebronStreak[playerId] >= 3 then
+					npcHandler:say("You win with " .. playerRoll .. " over " .. zebronRoll .. ". I'm mildly impressed. You've beaten me 3 times in a row, so what? Oh well, now listen to my secrets: <whisper> <whisper> <whisper>. Interesting,isn't it?", npc, creature)
+					player:setStorageValue(Storage.Quest.U8_1.KissingAPig.Zebron, 1)
+					zebronStreak[playerId] = 0
+					npcHandler:setTopic(playerId, 0)
+				else
+					npcHandler:say("You win with " .. playerRoll .. " over " .. zebronRoll .. ". You'll keep your 25 gold this time. Are you ready for another game?", npc, creature)
+				end
+			else
+				zebronStreak[playerId] = 0
+				if not player:removeMoney(25) then
+					npcHandler:say("I am sorry, but you don't have so much money.", npc, creature)
+					npcHandler:setTopic(playerId, 0)
+				else
+					npcHandler:say("Ok, here we go ... " .. playerRoll .. "! You have lost. Bad luck. One more game?", npc, creature)
+				end
+			end
+		elseif npcHandler:getTopic(playerId) == 0 then
 			npcHandler:say("Hmmm, would you like to play for {money} or for a chance to win your own {dice}?", npc, creature)
 			npcHandler:setTopic(playerId, 2)
 		elseif npcHandler:getTopic(playerId) == 4 then

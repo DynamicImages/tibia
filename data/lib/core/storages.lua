@@ -871,6 +871,14 @@ Storage = {
 				MeadSuccessSips = 41179,
 			},
 			FishingBox = 41180,
+			BerserkPotion = 41181,
+			FrostDragon = 41182,
+			LionTrophy = 41183,
+			MastermindPotion = {
+				Chest = 41184,
+				Box = 41185,
+			},
+			SkeletonDecoration = 41186,
 			ShardsofAncientWinters = {
 				Inukaya = 41271,
 				Tyrsung = 41272,
@@ -918,7 +926,27 @@ Storage = {
 			},
 		},
 		U8_1 = { -- update 8.1 - Reserved Storages 41351 - 41650
-			KissingAPig = {},
+			NomadsLand = {
+				Reward = 41359,
+				CasketObtained = 41360,
+			},
+			KissingAPig = {
+				Caramellia = 41361,
+				Elvith = 41362,
+				Lynda = 41363,
+				Zebron = 41364,
+				DwarvenGhost = 41365,
+				ToothlessTim = 41366,
+				PigCompleted = 41367,
+				GardenAccepted = 41368,
+				GardenDone = 41369,
+				GrothmokAccess = 41370,
+				ElvithAsked = 41371,
+				PoemReady = 41372,
+				BeardBurnt = 41373,
+				RewardChest = 41374,
+				PoemUses = 41375,
+			},
 			KosheiTheDeathless = {
 				RewardDoor = 41351,
 				KosheiTheDeathlessLegs = 41352,
@@ -1086,7 +1114,15 @@ Storage = {
 				SoilDruid = 41665,
 				SoilSorcerer = 41666,
 			},
-			MachineryOfWar = {},
+			MachineryOfWar = {
+				WarPoints = 41667,
+				Rank = 41668,
+				BurnPending = 41669,
+				BurnTotal = 41734,
+				RepairTotal = 41735,
+				WarPlansState = 41736,
+				WarPlansCooldownUntil = 41737,
+			},
 			TheBeginningQuest = {
 				TutorialHintsStorage = 41670,
 				SantiagoNpcGreetStorage = 41671,
@@ -1265,10 +1301,13 @@ Storage = {
 				BPTheUndeathStare = 42022,
 				FirewalkerBoots = 42023,
 			},
-			TopOfTheCity = {},
+			TopOfTheCity = {
+				JimmyMission = 41913,
+			},
 		},
 		U8_5 = { -- update 8.5 - Reserved Storages 42146 - 42550
 			DarashiaDragon = 42146,
+			Braindeath = 42231,
 			HotCuisineQuest = {
 				QuestStart = 42147,
 				CurrentDish = 42148,

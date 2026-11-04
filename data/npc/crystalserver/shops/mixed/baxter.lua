@@ -1,3 +1,33 @@
+-- STAGED REPLACEMENT for data/npc/crystalserver/shops/mixed/baxter.lua
+-- (Machinery of War Quest, 8.20, Thais + Orc Fortress/Ulderek's Rock).
+-- What is new here vs the served file (see NOTES.md for provenance):
+--   * "mission"/"quest" now answer with the transcript's rat text PLUS
+--     the orc-war hook (served gave the rat text only).
+--   * "orc war" -> the 4-part transcript text (outposts, burning,
+--     war plans, achievements).
+--   * "orc land" -> the transcript directions text.
+--   * "achievement" -> burn-report logic: base exp (1000, or 2000 once
+--     War Hero), promotion lines + bonus exp at 3/6/12/20 achievements
+--     (Henchman +2000, Mercenary +3000, Orc Butcher +5000,
+--     War Hero +7000), "Salutations <rank>" when already ranked,
+--     "Not bad..." otherwise. Fires only when a burn cycle awaits
+--     report (BurnPending); the burn/repair task scripts themselves
+--     are HELD (see NOTES.md), so the pending flag is set by those
+--     scripts when built, and the logic here is provable via storage.
+--   * "war plans" -> the 3 transcript variants (offer / cooldown /
+--     completion +1000 exp), gated on having completed both other
+--     missions at least once; cooldown is a judgment-call 3 days
+--     ("a few days" per wiki, exact duration unrecorded).
+-- Unchanged from served: greet/farewell, voices, all generic keywords,
+-- rat "work" line, shop (incl. bricklayers kit 7785 @ 100).
+-- Points model (wiki-rule-derived, NOT a GT storage): a burn cycle is
+-- worth 2 points, a repair cycle 1 point; ranks at 6/12/24/40 points
+-- (= 3/6/12/20 achievements, since 1 burn cycle or 2 repair cycles =
+-- 1 rank step per the wiki Ranks section). Repairs auto-count on
+-- completion (no Baxter report is recorded for them); burns count on
+-- the "achievement" report.
+-- Storages (see NOTES.md patch): Storage.Quest.U8_2.MachineryOfWar.*
+
 local internalNpcName = "Baxter"
 local npcType = Game.createNpcType(internalNpcName)
 local npcConfig = {}
@@ -104,9 +134,100 @@ keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHand
 keywordHandler:addKeyword({ "chester" }, StdModule.say, { npcHandler = npcHandler, text = "This man is paranoid, but I guess that is useful in his job." })
 keywordHandler:addKeyword({ "tbi" }, StdModule.say, { npcHandler = npcHandler, text = "There is almost nothing known about that organization." })
 keywordHandler:addKeyword({ "work" }, StdModule.say, { npcHandler = npcHandler, text = "We have a rat problem in the sewers. In the name of our glorious king I am paying 1 blinking piece of gold for every freshly killed rat you bring to me." })
-keywordHandler:addKeyword({ "mission" }, StdModule.say, { npcHandler = npcHandler, text = "We have a rat problem in the sewers. In the name of our glorious king I am paying 1 blinking piece of gold for every freshly killed rat you bring to me." })
-keywordHandler:addKeyword({ "quest" }, StdModule.say, { npcHandler = npcHandler, text = "We have a rat problem in the sewers. In the name of our glorious king I am paying 1 blinking piece of gold for every freshly killed rat you bring to me." })
+-- "mission" and "quest" are handled in creatureSayCallback below
+-- (rat text + orc-war hook, per the transcript).
 
+local War = Storage.Quest.U8_2.MachineryOfWar
+
+local RANK_NAMES = { "henchman", "mercenary", "orc butcher", "war hero" }
+local RANK_THRESHOLDS = { 6, 12, 24, 40 }
+local RANK_BONUS = { 2000, 3000, 5000, 7000 }
+local RANK_PROMOTION_LINES = {
+	"Good news everyone!! |PLAYERNAME| will be promoted to 'henchman' of war! Congratulations!",
+	"Good news everyone!! |PLAYERNAME| will be promoted to 'mercenary' of war! Congratulations!",
+	"Good news everyone!! |PLAYERNAME| will be promoted to the rank of an 'orc butcher'! Congratulations!",
+	"Good news everyone!! |PLAYERNAME| will be promoted to the highest rank, a 'war hero'! Congratulations!",
+}
+
+local function storageOrZero(player, key)
+	local value = player:getStorageValue(key)
+	if value < 0 then
+		return 0
+	end
+	return value
+end
+
+local function creatureSayCallback(npc, creature, type, message)
+	local player = Player(creature)
+
+	if not npcHandler:checkInteraction(npc, creature) then
+		return false
+	end
+
+	if MsgContains(message, "mission") or MsgContains(message, "quest") then
+		npcHandler:say({
+			"We've got a rat problem in the sewers. In the name of our glorious king, I'm paying 1 blinking piece of gold for every freshly killed rat you bring me. ...",
+			"You seem strong! Do you want to help fighting the orcs? They prepare themselves for war! We need everyone who's capable of killing greenskins! Ask me about the orc war if you are interested.",
+		}, npc, creature)
+	elseif MsgContains(message, "orc war") then
+		npcHandler:say({
+			"I hope you know where to find orc land!! There are various things that you can do for your country! First of all, we need to establish some outposts that need to be maintained. ...",
+			"For that, you can buy bricklayer kits from me. Just tell me if you need some. Secondly, the orcs are building ballistae, catapults and siege towers for their attack! Set them on fire! ...",
+			"Thirdly, we need to find out what they are planning. Go find the current war plans! Actually they are not THAT smart, so they don't change them very often. Ask me first before you are heading there for nothing! ...",
+			"That would be all for the moment. Oh I forgot, you collect achievement points while you're on duty. Ask me regularly about them, you might get a promotion if you're doing well!",
+		}, npc, creature)
+	elseif MsgContains(message, "orc land") then
+		npcHandler:say("It's north east of here. Pass the mountains of Kazordoon and go east. Past the wyvern nest, you'll find our outpost and then you'll enter Ulderek's Rock. Take care!", npc, creature)
+	elseif MsgContains(message, "achievement") then
+		if player:getStorageValue(War.BurnPending) ~= 1 then
+			return true
+		end
+		player:setStorageValue(War.BurnPending, 0)
+		player:setStorageValue(War.BurnTotal, storageOrZero(player, War.BurnTotal) + 1)
+		local oldRank = storageOrZero(player, War.Rank)
+		local points = storageOrZero(player, War.WarPoints) + 2
+		player:setStorageValue(War.WarPoints, points)
+		local newRank = oldRank
+		while newRank < 4 and points >= RANK_THRESHOLDS[newRank + 1] do
+			newRank = newRank + 1
+		end
+		player:setStorageValue(War.Rank, newRank)
+		if oldRank == 4 then
+			player:addExperience(2000)
+		else
+			player:addExperience(1000)
+		end
+		if newRank > oldRank then
+			player:addExperience(RANK_BONUS[newRank])
+			npcHandler:say(RANK_PROMOTION_LINES[newRank], npc, creature)
+		elseif newRank > 0 then
+			npcHandler:say("Salutations " .. RANK_NAMES[newRank] .. " |PLAYERNAME|!! Keep up the good work! Here you go.", npc, creature)
+		else
+			npcHandler:say("Not bad, you will come a long way if you keep up the good work!", npc, creature)
+		end
+	elseif MsgContains(message, "war plans") then
+		local state = storageOrZero(player, War.WarPlansState)
+		if state == 2 then
+			player:addExperience(1000)
+			player:setStorageValue(War.WarPlansState, 0)
+			player:setStorageValue(War.WarPlansCooldownUntil, os.time() + 3 * 24 * 3600)
+			npcHandler:say("Great job!! I have to discuss their plans with the king immediately. Keep it up!", npc, creature)
+		elseif state == 1 then
+			npcHandler:say("The orcs are moving their troops. We need to know what they are up to! Go to the orc fortress. There should be some kind of blackboard somewhere. Study it and tell me their plans!", npc, creature)
+		else
+			local cooldownUntil = storageOrZero(player, War.WarPlansCooldownUntil)
+			if cooldownUntil > os.time() then
+				npcHandler:say("We already know their current plan! Come back in a few days. By then they might have changed their plans and I will have a mission for you.", npc, creature)
+			elseif storageOrZero(player, War.BurnTotal) >= 1 and storageOrZero(player, War.RepairTotal) >= 1 then
+				player:setStorageValue(War.WarPlansState, 1)
+				npcHandler:say("The orcs are moving their troops. We need to know what they are up to! Go to the orc fortress. There should be some kind of blackboard somewhere. Study it and tell me their plans!", npc, creature)
+			end
+		end
+	end
+	return true
+end
+
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {

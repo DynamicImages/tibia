@@ -6,7 +6,7 @@ local rewardRoomPosition = Position(32714, 32398, 8)
 
 local action = Action()
 function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
-	if player:getStorageValue(PlayerStorageKeys.DemonOak.Done) == 2 then
+	if player:getStorageValue(Storage.Quest.U8_2.TheDemonOak.Done) == 2 then
 		player:teleportTo(rewardRoomPosition)
 		rewardRoomPosition:sendMagicEffect(CONST_ME_TELEPORT)
 		return true

@@ -10,7 +10,7 @@ local action = Action()
 function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	local itemId = item:getId()
 	-- Note: Mission03 uses a global counter in the reference; using player storage here
-	local keeperStorage = PlayerStorageKeys.WrathoftheEmperor.Mission03
+	local keeperStorage = Storage.Quest.U8_6.WrathOfTheEmperor.Mission03
 	if itemId == 11364 and target:getActionId() == 8026 then
 		local count = math.max(0, player:getStorageValue(keeperStorage))
 		if count < 5 then
@@ -24,9 +24,9 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 			Position(33171, 31058, 11):sendMagicEffect(CONST_ME_TELEPORT)
 		end
 	elseif itemId == 11360 then
-		if player:getStorageValue(PlayerStorageKeys.WrathoftheEmperor.Questline) == 7 then
-			player:setStorageValue(PlayerStorageKeys.WrathoftheEmperor.Questline, 8)
-			player:setStorageValue(PlayerStorageKeys.WrathoftheEmperor.Mission03, 2)
+		if player:getStorageValue(Storage.Quest.U8_6.WrathOfTheEmperor.Questline) == 7 then
+			player:setStorageValue(Storage.Quest.U8_6.WrathOfTheEmperor.Questline, 8)
+			player:setStorageValue(Storage.Quest.U8_6.WrathOfTheEmperor.Mission03, 2)
 			player:addItem(11367, 1)
 		end
 	end

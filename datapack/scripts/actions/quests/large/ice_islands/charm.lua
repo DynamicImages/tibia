@@ -7,7 +7,7 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 		return false
 	end
 
-	if player:getStorageValue(PlayerStorageKeys.TheIceIslands.Questline) ~= 39 then
+	if player:getStorageValue(Storage.Quest.U8_0.TheIceIslands.Questline) ~= 39 then
 		return true
 	end
 
@@ -20,10 +20,10 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 
 	for _, obelisk in ipairs(obelisks) do
 		if toPosition.x == obelisk.x and toPosition.y == obelisk.y and toPosition.z == obelisk.z then
-			if player:getStorageValue(PlayerStorageKeys.TheIceIslands[obelisk.storage]) < 5 then
-				player:setStorageValue(PlayerStorageKeys.TheIceIslands[obelisk.storage], 5)
-				local mission12 = math.max(0, player:getStorageValue(PlayerStorageKeys.TheIceIslands.Mission12))
-				player:setStorageValue(PlayerStorageKeys.TheIceIslands.Mission12, mission12 + 1)
+			if player:getStorageValue(Storage.Quest.U8_0.TheIceIslands[obelisk.storage]) < 5 then
+				player:setStorageValue(Storage.Quest.U8_0.TheIceIslands[obelisk.storage], 5)
+				local mission12 = math.max(0, player:getStorageValue(Storage.Quest.U8_0.TheIceIslands.Mission12))
+				player:setStorageValue(Storage.Quest.U8_0.TheIceIslands.Mission12, mission12 + 1)
 				toPosition:sendMagicEffect(CONST_ME_FIREWORK_BLUE)
 				player:say("You mark an obelisk with the frost charm.", TALKTYPE_MONSTER_SAY)
 			end

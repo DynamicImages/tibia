@@ -5,7 +5,7 @@
 -- Ported 2026-10-23 from angelion-86
 -- (data/movements/scripts/Quests/demon_oak_entrance.lua, registered there on
 -- uniqueid 9000), converted to this fork's MoveEvent revscript style.
--- Behaviour unchanged; it keys on the same PlayerStorageKeys.DemonOak
+-- Behaviour unchanged; it keys on the same Storage.Quest.U8_2.TheDemonOak
 -- storages as our demon_oak.lua action (Progress/Done), so it interlocks
 -- with the existing axe-fight and reward scripts.
 
@@ -21,7 +21,7 @@ function entrance.onStepIn(creature, item, position, fromPosition)
 	end
 
 	-- Already done: kick out
-	if player:getStorageValue(PlayerStorageKeys.DemonOak.Done) >= 1 then
+	if player:getStorageValue(Storage.Quest.U8_2.TheDemonOak.Done) >= 1 then
 		player:teleportTo(kickPosition)
 		player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
 		return true
@@ -37,20 +37,22 @@ function entrance.onStepIn(creature, item, position, fromPosition)
 
 	-- Only one player/team in the area at a time
 	if #Game.getSpectators(demonOakPosition, false, true, 9, 9, 6, 6) == 0 then
-		if player:getStorageValue(PlayerStorageKeys.DemonOak.Progress) < 1 then
+		if player:getStorageValue(Storage.Quest.U8_2.TheDemonOak.Progress) < 1 then
 			player:say("You need to talk to Oldrak about the demon oak first!", TALKTYPE_MONSTER_YELL, false, player, kickPosition)
 			player:teleportTo(kickPosition)
 			player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
 			return true
 		end
 
-		if player:getItemCount(8293) == 0 then
+		-- DEMON-OAK-AXE-FIX 2026-11-03: Hallowed Axe is 919 in this
+		-- fork (Oldrak gives 919); 8293 is iron wall, never held.
+		if player:getItemCount(919) == 0 then
 			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Go talk with Oldrak and get the Hallowed Axe to kill the Demon Oak.")
 		end
 
 		player:teleportTo(enterPosition)
 		player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
-		player:setStorageValue(PlayerStorageKeys.DemonOak.Progress, 1)
+		player:setStorageValue(Storage.Quest.U8_2.TheDemonOak.Progress, 1)
 		player:say("I AWAITED YOU! COME HERE AND GET YOUR REWARD!", TALKTYPE_MONSTER_YELL, false, player, demonOakPosition)
 	else
 		player:teleportTo(kickPosition)

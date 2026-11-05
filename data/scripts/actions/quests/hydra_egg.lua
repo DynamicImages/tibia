@@ -5,7 +5,7 @@
 --   * one-shot: storage 15089 set to 1 after looting; repeat use -> "it's empty."
 --   * capacity gate: needs MORE than 50 oz free capacity
 --     ("You need 50 cap or more to loot this!")
---   * reward: hydra egg (4850) x1
+--   * reward: hydra egg (7.4 id 4850; 8.6 id 4839) x1
 -- Alternate classic variants (same reward) exist in the 7.4 sources on uids
 -- 8029 ("Old Quest file.lua", 5-cap gate) and 8079 ("quest.lua", 5-cap gate);
 -- the dedicated script/uid pair is the most complete and is the one ported.
@@ -31,7 +31,7 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 		return true
 	end
 
-	player:addItem(4850, 1) -- hydra egg
+	player:addItem(4839, 1) -- hydra egg
 	player:setStorageValue(storage, 1)
 	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have found a hydra egg.")
 	return true

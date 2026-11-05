@@ -3,18 +3,30 @@
 -- Global "rempedra, criaramp, rempedra2, criapiso, rempiso" scripts,
 -- consolidated into one).
 --
---   51921 (rempedra):  removes/creates the stalagmites (387) at (32860,32313,11)
---   51922 (criaramp):  builds/removes the drawbridge (1284) over the lava at
+--   51921 (rempedra):  removes/creates the stalagmites (389) at (32860,32313,11)
+--   51922 (criaramp):  builds/removes the drawbridge (5770) over the lava at
 --                      (32861,32305,11) and (32861,32306,11)
 --   51932 (rempedra2): removes/creates the magic wall at (32849,32282,10)
---   51940 (criapiso):  swaps black marble floor (407) <-> lava (598) at
+--   51940 (criapiso):  swaps black marble floor (410) <-> lava (727) at
 --                      (32910,32196,15)
 --   51941 (rempiso):   same spot, opposite direction
 --
 -- Deviations from the 7.4 reference:
 --   - the ramp ids 4816/4818 do not exist in this 8.6 items.xml; when the
 --     drawbridge lever is pulled back the drawbridges are replaced with
---     lava (598) instead of the 7.4 ramp+lava combo.
+--     lava (727) instead of the 7.4 ramp+lava combo.
+--
+-- FIX BATCH 1 (2026-11-05): 7.4 carry-over ids corrected to 8.6 ids, verified
+-- in data/items/items.xml AND against the prover map (World.otbm 7097c5ac):
+--   598 'strange carving' -> 727 'lava' (86,528 lava-ground tiles on the map;
+--     the sibling POI bridge tile (32851,32309,11) has ground 727)
+--   1284 'framework wall' -> 5770 'drawbridge' (the fork's proven drawbridge:
+--     oil_lever.lua, sewer_lever.lua, lever_system.lua all use 5770; the oil
+--     gate (32802,32336,11) holds 5770 on the map)
+--   387 'small hole' -> 389 'stalagmites' (389 is ON the target tile
+--     (32860,32313,11) on the map; giant_smithhammer_lever.lua also uses 389)
+--   407 'grass' -> 410 'black marble tile' (66,416 ground uses vs 118 for
+--     7351; Thais temple ground and the dreamers shortcut floors are 410)
 --
 -- Ground truth (2026-10-11): 1304 ("a stone wall" per CipSoft 2006 leak
 -- objects.srv) IS in this 8.6 items.xml and IS on the map at (32849,32282,10).
@@ -22,10 +34,10 @@
 -- behemoth script). 1497 is a decaying rune field, wrong for a permanent wall.
 
 local MAGIC_WALL = 1304
-local LAVA = 598
-local DRAWBRIDGE = 1284
-local STALAGMITES = 387
-local BLACK_MARBLE_FLOOR = 407
+local LAVA = 727
+local DRAWBRIDGE = 5770
+local STALAGMITES = 389
+local BLACK_MARBLE_FLOOR = 410
 
 local floorLevers = {
 	[51921] = {type = "stone",  pos = Position(32860, 32313, 11), itemId = STALAGMITES},

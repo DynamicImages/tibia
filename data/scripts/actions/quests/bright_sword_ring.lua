@@ -43,9 +43,9 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
         ringPos:sendMagicEffect(CONST_ME_GREEN_RINGS)
         ringItem:remove()
         relocate(wallPos0, nextTile0)
-        Game.createItem(1026, 1, wallPos0)
+        Game.createItem(1271, 1, wallPos0)
         relocate(wallPos1, nextTile1)
-        Game.createItem(1026, 1, wallPos1)
+        Game.createItem(1271, 1, wallPos1)
         local wallItem8 = getTopItem(wallPos8)
         if wallItem8 then
             wallItem8:transform(1207)
@@ -57,18 +57,18 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
         relocate(wallPos10, nextTile10)
         local wallItem10 = getTopItem(wallPos10)
         if wallItem10 then
-            wallItem10:transform(1026)
+            wallItem10:transform(1271)
         end
         relocate(wallPos11, nextTile11)
         local wallItem11 = getTopItem(wallPos11)
         if wallItem11 then
-            wallItem11:transform(1026)
+            wallItem11:transform(1271)
         end
-        local wallItem13 = getItemById(wallPos13, 1026)
+        local wallItem13 = getItemById(wallPos13, 1271)
         if wallItem13 then
             wallItem13:remove()
         end
-        local wallItem14 = getItemById(wallPos14, 1026)
+        local wallItem14 = getItemById(wallPos14, 1271)
         if wallItem14 then
             wallItem14:remove()
         end
@@ -86,11 +86,11 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
         end
         local wallItem8 = getTopItem(wallPos8)
         if wallItem8 then
-            wallItem8:transform(1026)
+            wallItem8:transform(1271)
         end
         local wallItem9 = getTopItem(wallPos9)
         if wallItem9 then
-            wallItem9:transform(1026)
+            wallItem9:transform(1271)
         end
         local wallItem10 = getTopItem(wallPos10)
         if wallItem10 then
@@ -100,8 +100,8 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
         if wallItem11 then
             wallItem11:transform(1208)
         end
-        Game.createItem(1026, 1, wallPos13)
-        Game.createItem(1026, 1, wallPos14)
+        Game.createItem(1271, 1, wallPos13)
+        Game.createItem(1271, 1, wallPos14)
         item:transform(item:getId() - 1)
     else
         ringPos:sendMagicEffect(CONST_ME_POFF)

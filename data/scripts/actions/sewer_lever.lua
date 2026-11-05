@@ -1,84 +1,101 @@
--- Rookgaard sewer lever / rat bridge (adapted replacement for the
--- "rat-bridge" row in data/scripts/actions/quests/lever_system.lua).
+-- Rookgaard sewer lever / rat bridge — CORRECTED down-state (2026-11-05).
 --
--- DEPLOY NOTE: the lever_system.lua row binds the SAME two lever tiles by
--- position. The coordinator must REMOVE that row (or regenerate
--- lever_system.lua from intent.json without it) when deploying this file,
--- or both handlers will fire on every pull. This file is staged as a
--- standalone action, not as an edit to lever_system.lua (report-only +
--- build/prove scope: no branch edits by this audit).
+-- THE BUG (Jared, in game 2026-11-05): with the bridge DOWN the side tiles
+-- showed stone carvings. Cause: the old file used down-state ground ids
+-- 508/509, carried over from 7.4 without conversion. In 8.6 items.xml
+-- 508/509 are literally named "strange carving". The 7.4->8.6 translation
+-- in lever-system-work/intent.json ("sprite-verified large stone carving
+-- panels") recorded the sprite without noticing the name: the sprite IS a
+-- carving. The correct 8.6 down-state is Canary's, verified against this
+-- fork's items.xml: ground 352 ("dirt floor") + side item 4634/4636
+-- ("shallow water", no decay), middle ground 4611 ("shallow water",
+-- decays to 4599 in 60s).
 --
--- BINDING (ours, kept): onUse on the lever items at (32098, 32204, 8)
--- and (32104, 32204, 8). Canary binds aid 50239 (actions/rookgaard/
--- sewer_lever.lua) — our lever tiles carry NO aid (verified: dirt-floor
--- 352 ground + switch 2772 on top, no aid/uid), so Canary's aid binding
--- would never fire here. Position binding is the only portable choice.
+-- MECHANISM: Canary data-otservbr-global/scripts/actions/rookgaard/
+-- sewer_lever.lua, config verbatim (bridge/lever/relocate positions and
+-- ids), with three documented deviations:
+--   (a) BINDING: position binding kept (ours). Canary binds aid 50239;
+--       our lever tiles carry no aid (dirt-floor 352 ground + switch
+--       2772 on top, no aid/uid), so Canary's aid binding would never
+--       fire here.
+--   (b) TURN-OFF createItem GUARDED: Canary calls
+--       Game.createItem(bridge.itemId, 1, bridge.position) for every
+--       tile including the middle, whose itemId is nil. This file only
+--       creates when itemId is set, so the script never depends on the
+--       engine tolerating a nil id. Observable behavior identical.
+--   (c) RELOCATION skips the ground explicitly (Canary's moveToPosition
+--       skips only the bridge id). In the ON->OFF path the ground IS the
+--       bridge id (5770), so the observable behavior is identical; the
+--       explicit skip only covers a decayed-mid-state edge (middle ground
+--       already 4599 when OFF is pulled).
+-- Turn-ON transforms the ground UNCONDITIONALLY (Canary), so a decayed
+-- middle (4599) still comes back up; and removes the side water items.
+-- Turn-OFF relocates creatures/items off the tiles first, transforms the
+-- ground to the down-state ground, and creates the side water items.
 --
--- DOWN-STATE IDS (ours, kept — NOT Canary's): sides 508/509, middle 4611.
--- Source: lever-system-work/intent.json rat-bridge row — "rat_bridge.lua
--- (rig-proven 2026-10-24); b-ends 7.4-508/509 translated to 8.6 cids
--- 508/509 (sprite-verified large stone carving panels; middle 4611 water
--- retained)". Canary's down-state (ground 352 + side items 4634/4636)
--- does NOT match our map's established design and is not used.
+-- LEVER POLARITY: the item passed to onUse is the PRE-use state: a pulled
+-- 2772 lever turns the bridge ON (ground -> 5770, levers -> 2773); a
+-- pulled 2773 lever turns it OFF (relocate, then ground -> 352/4611/352
+-- + side items 4634/4636, levers -> 2772). The shipped map state is
+-- levers 2772 + bridge UP (5770), so the first pull from map state is a
+-- sync pull (bridge already ON).
 --
--- MECHANISM (Canary sewer_lever.lua — the fix for the known DECAY WART):
--- ours' toggle matches the middle tile by EXACT id (4611), so after the
--- middle decays (4611 -> 4599 in 60s) the toggle back UP silently skips
--- the middle tile and the bridge stays broken. Canary transforms
--- tile:getGround() UNCONDITIONALLY, so decay cannot break it (4599 ->
--- 5770 works, and 5770 -> 4611 restores fresh water). Canary also
--- relocates creatures/items off the bridge tiles before removing the
--- bridge; ours' toggle strands anything standing on a toggled tile.
--- Both mechanisms are adopted here; the ids they operate on are ours.
+-- DEPLOY (parent): replace data/scripts/actions/sewer_lever.lua with this
+-- file. NO map change (live map already has 5770 ground = up-state).
+-- WARNING: lever-system-work/intent.json STILL lists the "rat-bridge" row
+-- (b-ends 508/509); regenerating lever_system.lua from it would re-add a
+-- second handler on these same lever tiles AND the wrong ids. Do not
+-- regenerate until that row is removed from intent.json. The branch
+-- lever_system.lua itself has no rat-bridge row (removed W35).
 --
--- LEVER POLARITY (Canary's reading, prover-verified — see PROOF.md):
--- the item passed to onUse is the PRE-use state: a pulled 2772 lever
--- turns the bridge ON (ground -> 5770, levers -> 2773); a pulled 2773
--- lever turns it OFF (relocate, then ground -> 508/4611/509, levers ->
--- 2772). Current map state is levers 2772 + bridge UP (5770), i.e. the
--- first pull from today's state is a sync pull (bridge already ON);
--- the prover test accounts for this (pull, pull, pull: sync, OFF, ON).
---
--- Provenance: binding + down-state ids from ours (serving/intent.json);
--- unconditional ground transform + relocation + lever sync from Canary
--- actions/rookgaard/sewer_lever.lua; relocate positions (32102, 32205, 8)
--- for items/other creatures and (32103, 32205, 8) for monsters from
--- Canary verbatim.
+-- Provenance: down-state ids + mechanism from Canary
+-- actions/rookgaard/sewer_lever.lua; position binding + relocate
+-- positions (32102, 32205, 8) items/others and (32103, 32205, 8)
+-- monsters from Canary verbatim; item names verified in this fork's
+-- data/items/items.xml (508/509 "strange carving", 352 "dirt floor",
+-- 4611/4634/4636 "shallow water", 5770 "drawbridge", 2772/2773 "switch").
 
-local leverPositions = { Position(32098, 32204, 8), Position(32104, 32204, 8) }
-local bridgePositions = {
-	{ position = Position(32099, 32205, 8), downId = 508 },
-	{ position = Position(32100, 32205, 8), downId = 4611 },
-	{ position = Position(32101, 32205, 8), downId = 509 },
+local config = {
+	bridgePositions = {
+		{ position = Position(32099, 32205, 8), groundId = 352, itemId = 4634 },
+		{ position = Position(32100, 32205, 8), groundId = 4611 },
+		{ position = Position(32101, 32205, 8), groundId = 352, itemId = 4636 },
+	},
+	leverPositions = {
+		Position(32098, 32204, 8),
+		Position(32104, 32204, 8),
+	},
+	relocatePosition = Position(32102, 32205, 8),
+	relocateMonsterPosition = Position(32103, 32205, 8),
+	bridgeId = 5770,
+	leverOff = 2772,
+	leverOn = 2773,
 }
-local relocatePosition = Position(32102, 32205, 8)
-local relocateMonsterPosition = Position(32103, 32205, 8)
-local bridgeId = 5770
-local leverOff, leverOn = 2772, 2773
 
 local function relocateOffTile(tile)
+	local ground = tile:getGround()
 	local items = {}
 	for _, item in ipairs(tile:getItems()) do
-		if item:getId() ~= bridgeId and item ~= tile:getGround() then
+		if item:getId() ~= config.bridgeId and item ~= ground then
 			items[#items + 1] = item
 		end
 	end
 	for _, item in ipairs(items) do
-		item:moveTo(relocatePosition)
+		item:moveTo(config.relocatePosition)
 	end
 	for _, creature in ipairs(tile:getCreatures()) do
 		if creature:isMonster() then
-			creature:teleportTo(relocateMonsterPosition)
+			creature:teleportTo(config.relocateMonsterPosition)
 		else
-			creature:teleportTo(relocatePosition)
+			creature:teleportTo(config.relocatePosition)
 		end
 	end
 end
 
 local function syncLevers(newId)
-	for _, pos in ipairs(leverPositions) do
+	for _, pos in ipairs(config.leverPositions) do
 		local tile = Tile(pos)
-		local lever = tile and (tile:getItemById(leverOff) or tile:getItemById(leverOn))
+		local lever = tile and (tile:getItemById(config.leverOff) or tile:getItemById(config.leverOn))
 		if lever then
 			lever:transform(newId)
 		end
@@ -87,30 +104,39 @@ end
 
 local sewerLever = Action()
 function sewerLever.onUse(player, item, fromPosition, target, toPosition, isHotkey)
-	local turnOn = item:getId() == leverOff
+	local turnOn = item:getId() == config.leverOff
 	if turnOn then
-		for _, bridge in ipairs(bridgePositions) do
+		for _, bridge in ipairs(config.bridgePositions) do
 			local tile = Tile(bridge.position)
 			local ground = tile and tile:getGround()
 			if ground then
-				ground:transform(bridgeId)
+				ground:transform(config.bridgeId)
+			end
+			if bridge.itemId then
+				local side = tile and tile:getItemById(bridge.itemId)
+				if side then
+					side:remove()
+				end
 			end
 		end
-		syncLevers(leverOn)
+		syncLevers(config.leverOn)
 	else
-		for _, bridge in ipairs(bridgePositions) do
+		for _, bridge in ipairs(config.bridgePositions) do
 			local tile = Tile(bridge.position)
 			if tile then
 				relocateOffTile(tile)
 				local ground = tile:getGround()
 				if ground then
-					ground:transform(bridge.downId)
+					ground:transform(bridge.groundId)
+				end
+				if bridge.itemId then
+					Game.createItem(bridge.itemId, 1, bridge.position)
 				end
 			end
 		end
-		syncLevers(leverOff)
+		syncLevers(config.leverOff)
 	end
 	return true
 end
-sewerLever:position(leverPositions[1], leverPositions[2])
+sewerLever:position(config.leverPositions[1], config.leverPositions[2])
 sewerLever:register()

@@ -52,6 +52,19 @@ local bridgeTiles = {
 }
 
 function bridgeAddItem.onAddItem(moveitem, tileitem, position)
+	-- GROUND GUARD (2026-11-05, bridge-walk repro): the floor-press script
+	-- (movements/others/tiles.lua) transforms a 452 ground to 453 on step-in,
+	-- and Game::transformItem's postAddNotification fires onAddItem for the
+	-- re-added ground item. Without this guard the handler moved the bridge's
+	-- own ground to the fail position, voiding the tile (black tile,
+	-- unwalkable). Thrown/dropped items are never the tile's ground, so skip
+	-- exactly the ground item (id match; a thrown 452/453 floor piece is
+	-- harmlessly left in place, a negligible anti-smuggling gap).
+	local tile = Tile(position)
+	local ground = tile and tile:getGround()
+	if ground and moveitem:getId() == ground:getId() then
+		return true
+	end
 	for _, bridge in ipairs(bridgeTiles) do
 		if position == bridge.position then
 			moveitem:moveTo(bridge.destination)

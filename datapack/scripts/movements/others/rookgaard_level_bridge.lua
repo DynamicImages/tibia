@@ -32,6 +32,13 @@ function levelBridge.onStepIn(creature, item, position, fromPosition)
 		return true
 	end
 
+	-- GMs bypass the level rule (2026-11-05): a god/gamemaster is not
+	-- stopped by Dallheim's level-1 rule; without this, a level-1 GM
+	-- character cannot cross at all.
+	if player:getGroup():getAccess() then
+		return true
+	end
+
 	if player:getLevel() >= 2 then
 		return true
 	end

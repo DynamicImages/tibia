@@ -20,6 +20,12 @@ function premiumBridge.onStepIn(creature, item, position, fromPosition)
 		return true
 	end
 
+	-- GMs bypass the premium rule (2026-11-05): explicit, so passage
+	-- never depends on the group's isalwayspremium flag alone.
+	if player:getGroup():getAccess() then
+		return true
+	end
+
 	if player:isPremium() then
 		return true
 	end

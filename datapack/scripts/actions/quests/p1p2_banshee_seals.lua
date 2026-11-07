@@ -333,7 +333,7 @@ function dbody.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	if player:getStorageValue(B.DeadBody) == -1 then
 		player:setStorageValue(B.DeadBody, 1)
 		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have found a backpack.")
-		player:addItem(1988, 1)
+		player:addItem(2854, 1)
 	else
 		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The body is empty.")
 	end

@@ -239,10 +239,40 @@
 	<quest name="The Ape City" startstorageid="40612" startstoragevalue="1">
 		<mission name="Hairycles' Missions" storageid="40613" startvalue="1" endvalue="18" description="" />
 	</quest>
-	<quest name="The Beginning" startstorageid="41672" startstoragevalue="1">
-		<mission name="The Cockroach Plague" storageid="41672" startvalue="1" endvalue="11" description="" />
-		<mission name="Collecting Wood" storageid="41674" startvalue="1" endvalue="8" description="" />
-		<mission name="A Hungry Tailor" storageid="41677" startvalue="1" endvalue="8" description="" />
+	<quest name="The Beginning" startstorageid="50087" startstoragevalue="1">
+		<mission name="The Cockroach Plague" storageid="50087" startvalue="1" endvalue="11">
+			<missionstate id="1" description="You have found Santiago. Talk to him again." />
+			<missionstate id="2" description="Find the chest in Santiago's house." />
+			<missionstate id="3" description="Find Santiago's coat and report back." />
+			<missionstate id="4" description="Equip your weapon and investigate the cellar." />
+			<missionstate id="5" description="Bring three cockroach legs to Santiago." />
+			<missionstate id="6" description="Learn about experience and leveling." />
+			<missionstate id="7" description="Learn about health and damage." />
+			<missionstate id="8" description="Learn how to heal yourself." />
+			<missionstate id="9" description="Eat the fish Santiago gave you." />
+			<missionstate id="10" description="Find out whether Santiago knows Zirella." />
+			<missionstate id="11" description="Complete Santiago's mission." />
+		</mission>
+		<mission name="Collecting Wood" storageid="50092" startvalue="1" endvalue="8">
+			<missionstate id="1" description="Talk to Zirella about her quest." />
+			<missionstate id="2" description="Find the dead trees." />
+			<missionstate id="3" description="Learn how to break a branch." />
+			<missionstate id="4" description="Learn how to push branches." />
+			<missionstate id="5" description="Learn how to use a branch with the cart." />
+			<missionstate id="6" description="Collect and deliver firewood." />
+			<missionstate id="7" description="Report your completed task." />
+			<missionstate id="8" description="Collect your reward." />
+		</mission>
+		<mission name="A Hungry Tailor" storageid="50098" startvalue="1" endvalue="8">
+			<missionstate id="1" description="Talk to Carlos about your outfit." />
+			<missionstate id="2" description="Learn how to change outfits." />
+			<missionstate id="3" description="Learn about food." />
+			<missionstate id="4" description="Agree to hunt for food." />
+			<missionstate id="5" description="Find meat or ham." />
+			<missionstate id="6" description="Sell food to Carlos." />
+			<missionstate id="7" description="Complete the trading tutorial." />
+			<missionstate id="8" description="Cross the bridge to Rookgaard." />
+		</mission>
 	</quest>
 	<quest name="The Djinn War - Efreet Faction" startstorageid="40441" startstoragevalue="1">
 		<mission name="Efreet Mission 1: The Supply Thief" storageid="40442" startvalue="1" endvalue="3" description="" />

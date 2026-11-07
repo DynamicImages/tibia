@@ -240,8 +240,10 @@ local function creatureSayCallback(npc, creature, type, message)
 	-- legacy mirror data/npc/scripts/Santiago.lua to this serving file).
 	-- Gate RE-DERIVED from this file's own greetCallback: the post-tutorial
 	-- stage is Storage.Quest.U8_2.TheBeginningQuest.SantiagoNpcGreetStorage
-	-- (41671) == 13, where the greet sets NO storeTalkCid, so no tutorial
-	-- branch can fire. The mirror's legacy key 600276 is NOT read here.
+	-- (50086) == 13, where the greet sets NO storeTalkCid, so no tutorial
+	-- branch can fire. (Storage keys unified to historical 50085-50098;
+	-- the legacy mirror uses the same value via its own table but does not
+	-- serve, so there is no conflict.)
 	-- Tutorial stages 0-12 cannot reach this block. 'hints' wires the FIRST
 	-- transcript response verbatim; 29 further sourced hints responses
 	-- exist and selection is OPEN (see specs/parser/santiago.md).

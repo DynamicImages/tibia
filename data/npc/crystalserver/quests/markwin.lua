@@ -128,7 +128,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:removeInteraction(npc, creature)
 			npcHandler:resetNpc(creature)
 		end
-	elseif MsgContains(message, "bye") then
+	elseif MsgContains(message, "bye") and npcHandler:isFocused(playerId) then
 		npcHandler:say("Hm ... good bye.", npc, creature)
 		player:addCondition(condition)
 		npcHandler:removeInteraction(npc, creature)

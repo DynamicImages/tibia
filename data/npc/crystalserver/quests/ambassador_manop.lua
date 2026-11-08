@@ -82,7 +82,7 @@ local function creatureSayCallback(npc, creature, msgType, msg)
 	local playerId = player:getId()
 	msg = msg:lower()
 
-	if msg == "bye" or msg == "farewell" then
+	if (msg == "bye" or msg == "farewell") and npcHandler:isFocused(playerId) then
 		npcHandler:say("May the Three-Fold Path guide your steps.", npc, creature)
 		npcHandler:resetNpc(creature)
 		return true

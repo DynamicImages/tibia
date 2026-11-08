@@ -155,7 +155,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		npcHandler:say("I'm a pirate. Normally I'm sailing the seas, boarding other ships and gathering treasures. But at the moment my captain graciously assigned me to watch this {cursed} entrance.", npc, creature)
 	elseif MsgContains(message, "name") then
 		npcHandler:say("I'm One-Eyed Joe. From Josephina, got that? And I regard this eye patch as a personal feature of beauty!", npc, creature)
-	elseif MsgContains(message, "bye") then
+	elseif MsgContains(message, "bye") and npcHandler:isFocused(playerId) then
 		npcHandler:say("Good bye adventurer. It was nice to talk with you.", npc, creature)
 		npcHandler:setTopic(playerId, 0)
 	elseif player:getStorageValue(Storage.Quest.U10_70.TheCursedCrystal.Oneeyedjoe) >= 0 and player:getStorageValue(Storage.Quest.U10_70.TheCursedCrystal.Oneeyedjoe) < 3 then

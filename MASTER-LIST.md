@@ -4,11 +4,28 @@
 its source file or commit. Nothing here is invented: no positions, prices,
 rules, or names that are not in a source record.
 
-**As-of:** 2026-10-27. Live = deployed through window 3 (commit `534ee208`).
-Branch = `fix/windows-x86-mariadb` (tip moves with every batch — see git log).
+**As-of:** 2026-11-09. Live = deployed through window 52 (commit `77d0d071`) + bye-patch deploy 2026-11-09 (commit `b10ec3bc`).
+Branch = `fix/windows-x86-mariadb` (local tip `8f0ed0ea`, remote tip `b10ec3bc` —
+`461cff22` tile.cpp fix + `b10ec3bc` bye fix both pushed; `8f0ed0ea` Santiago
+stage-2 fix local-only, NOT pushed; bye fix DEPLOYED live 2026-11-09; engine
+binary (W53) still owed; see §1B + §6).
 **Ruling (Jared 2026-10-27 ~01:47 EDT): PORT ALL NPCs, never place newly ported
 NPCs in the map** — ports are banked as reusable files for future servers;
 outfits + spawns are target-server decisions at use time.
+
+**Re-sync 2026-11-08.** This file was 12 days stale (as-of 2026-10-27, live
+through window 3) while windows 4–52 shipped. This re-sync moves W4–W52
+deploys into §1A/§4A from the window receipts (each entry cites its receipt
++ commit), updates the quest census to the 2026-11-08 re-run (VERIFIED 24 /
+WIRED-UNVERIFIED 25 / PARTIAL 23 / MISSING 55 of 127), records the map-variant
+sweep + bulk-fix decision in §7, and adds the banked Jared decisions + the
+EPERM-blocked items to §6. Nothing was deleted; corrections keep the old value
+struck through per §8 rule 3. **Commit + push of this re-sync is DEFERRED:**
+the VM file-write EPERM block breaks git object writes (verified 2026-11-08 —
+`git add` fails `unable to write loose object file`); the file is updated in
+place and the push waits for the block to lift (§8 rule 7, deferred, not
+skipped). Windows 4–5 have no receipt in `window-staging/` — their deploy
+status could NOT be confirmed from records (see report note, not in this file).
 
 **Phase 3 COMPLETED 2026-10-27.** Items moved to DONE (§1B: commits
 `bf6917ec`, `47e10483`; §1C: commits `b84d8eaf`, `cdbb1f53`); remaining
@@ -26,7 +43,9 @@ UNCERTAIN U1). Never sum lists across programs.
 
 ## 1. NPCs DONE
 
-### 1A. DONE + LIVE (deployed through window 3, `534ee208`)
+### 1A. DONE + LIVE (deployed through window 52, `77d0d071` — see §1A-add
+for W4–W52; ~~deployed through window 3, `534ee208`~~ — superseded by the
+2026-11-08 re-sync)
 
 **Converter v1 batches 1–51 — applied + deployed per program record.**
 Detail lives in `tools/npc-converter/out-batch<N>/` (one dir per candidate).
@@ -110,7 +129,133 @@ Sorcerer Estrella, Druid Yandur). Census 550 placements / 482 unique names;
 post-fix boot 0 errors, 23/23 restored spawns found. IoD 5 confirmed present
 in the live spawn file 2026-10-27; see UNCERTAIN U4 for Rookgaard 18.
 
-### 1B. DONE + BRANCH, NOT LIVE (banked at `b643aed6`, deploy via a window)
+### 1A-add. LIVE NPC DEPLOYS, WINDOWS 4–52 (2026-10-29–2026-11-07)
+
+Added in the 2026-11-08 re-sync. Every item below was deployed live in the
+named window (receipt + commit cited); branch-only work stays in §1B.
+NPC count on live: 573 (W6) → 575 (W7) → 569 (W13b/W16, after duplicate
+removal) → 572 (W52, +3 tutorial spawns). Monster failures 1,974 throughout.
+
+**W6 (2026-10-29, from pushed tip `052468a4`) — `window6-2026-10-29/RECEIPT.md`.**
+NPC file changed live: `captain_kurt.lua` (Kurt sail fix, delay sail line
+500 ms via addEvent so it reaches the wire). Also deployed in this window
+(quest side, see §4A): `fire_axe.lua` (quest-bag fix), `items.otb`
+(six-change OTB), `p1p2_sea_of_light_mission3.lua` (NEW),
+`a149_singles_actions.lua` (NEW), `a149_beregar_tunnel.lua` (NEW); map
+`9de98a99`, spawn `bd3c7f27`. NPCs 573. Skeleton batch 6 (15 files)
+proven + pushed but explicitly NOT deployed in W6.
+
+**W7 (2026-10-29, base tip `cb98dcd1`) — `window7-2026-10-29/RECEIPT.md`.**
+Skeleton batch 6 (15 files, commit `e178b80c`) deployed live — every live
+file md5 == staged md5 — plus the 50116 ore-wagon say fix
+(`cb98dcd1`). Spawn: Kurt (32096,31964,6), The Collector (32028,31816,8),
+Sinclair (33268,31835,2) placed; live spawn md5 `171cc5c68e71bae1b5d7b6cdf4044482`.
+NPCs 575. (Skeleton batches 1–5: pushed 2026-10-29, but NO window receipt
+names them deployed — they stay in §1B, branch-only.)
+
+**W8 (2026-11-01) — Seymour post-8.6 comment-out, commit `f521fd3b`.**
+`window8-2026-11-01/RECEIPT.md`. Single file: Seymour academy flow
+(brilliant/lessons/destiny) commented out with the `-- POST-8.6` marker,
+prover-proven. NOTHING else in this window.
+
+**W10 (2026-11-01) — skeleton batch 7 ONLY, commit `ed9fb6ea`.**
+`window10-2026-11-01/RECEIPT.md`. 15 files, 653 insertions, dialogue
+keyword fills, 269 nodes, 3 nodes held. Branch tip at deploy `b3dd666f`.
+
+**W11b (2026-11-01) — 7.7 monster spawns merged-minus-12, spawn md5 `90f905eb`.**
+`window11b-2026-11-01/RECEIPT.md`. Monster spawns only (15,904 entries);
+NPC entries multiset unchanged (598). W11 itself was DEPLOYED then ROLLED
+BACK on the 7-name boot gate — live was never on the W11 file.
+
+**W12 (2026-11-01) — 6 regular monsters from Angelion, 121 entries.**
+`window12-2026-11-01/RECEIPT.md`. Cockroach, Dwarf Henchman, Furious
+Troll, Troll Legionnaire, Mechanical Fighter, Hell Hole. No NPC changes.
+Branch commit `96e9f954`.
+
+**W13b (2026-11-01) — duplicate NPC removal, 30 entries.**
+`window13b-2026-11-01/RECEIPT.md`. 28 whole blocks + 1 entry-level removal
+(v2 adjudication, Jared-approved fresh; W13 STOPPED at construction on a
+parser error — nothing deployed). Real expat parse + byte surgery, no
+regex. NPC entries 598 → 568. Branch commit `7ae33269`. KEEP-1 list (13):
+Alesar, Captain Bluebear, Chemar, Frodo, Gorn, Grizzly Adams, Haroun,
+Lector, Nah'Bob, Ubaid, Xed, Xodet, Yaman. Xodet keep = (32399,32220,7).
+
+**W14 (2026-11-02) — all 141 Training Monk blocks removed.**
+`window14-2026-11-02/RECEIPT.md`. Monster spawns only; `training_monk.lua`
+stays registered but unspawned. Monster failures 3,640 → 1,974. Branch
+commit `6939a669`. Live spawn md5 after: `76d96add` (unchanged through W42).
+
+**W16 (2026-11-02) — Rashid spawn file ONLY, commit `c021cd93`.**
+`window16-2026-11-02/RECEIPT.md`. 6 bogus Rashid blocks out, 7 corrected
+weekday stops in: Mon Svargrond (32210,31158,7), Tue Liberty Bay
+(32301,32837,7), Wed Port Hope (32578,32754,7), Thu Ankrahmun
+(33070,32882,6), Fri Darashia (33235,32485,7), Sat Edron (33168,31809,6),
+Sun Carlin (32330,31782,6). No script deploy (legacy gated script left
+untouched — that claim was corrected in W20).
+
+**W20 (2026-11-02) — Rashid weekday gating restored, commit `07dcacd0`.**
+`window20-2026-11-02/RECEIPT.md`. `data/npc/scripts/Rashid.lua`: the 8
+commented-out `os.date("%A")` lines restored. Prover proof 16/16.
+Correction recorded: W16's "legacy gated script is dead code" was WRONG —
+legacy Rashid.lua SERVES (no crystalserver Rashid dialogue type exists);
+live had 7 simultaneous Rashids before this fix.
+
+**W37 (2026-11-03) — NPC fix-batch PASS 44 + Sven/oil fixes (3), 47 files.**
+`window37-2026-11-03/RECEIPT.md`. Commit `236415b8`. Batch-a PASS (25):
+dermot, percybald, pydar, riddler, carlson, edowir, falk, lea, nielson,
+norf, paolo, shalmar, svenson, a_sweaty_cyclops, rahkem, asima, chemar,
+edoch, hofech, simon_the_beggar, tothdral, vera, captain_fearless,
+captain_seagull, captain_sinbeard. Batch-banked PASS (19): corym_butler,
+corym_footman, corym_ratter, corym_servant, corym_slave, edgar-ellen,
+guide_meruka, jorge, kendra, llathriel, old_rock_boy, peremin, shadowpunch,
+sharon, shortsighted_dwarf, weaponmaster, woblin, cledwyn, gnomailion.
+Sven/oil (3): sven.lua, + 2 oil fixes. Boot gate ALL PASSED.
+
+**W38 (2026-11-03) — NPC re-proof PASS 27, commit `7865170a`.**
+`window38-2026-11-03/RECEIPT.md`. quests/ (14): barry, bruce,
+corym_worker_01–05, hal, oliver, reed, the_first_dragon, tony, undal,
+vanys. services/ (9): faluae, gnominer, gnomish_operative_cathing,
+gnomish_operative_gt-m-01, gnomish_operative_raiders,
+gnomish_operative_resonating, gnomish_operative_volcano, gnommander,
+ormuhn. shops/mixed/ (3): cael, fyodor, yana. travel/ (1):
+captain_tiberius. (harlow.lua excluded from the 28 staged — Harlow is a
+true duplicate type, see §3.) Boot gate ALL PASSED.
+
+**W40 (2026-11-03) — must-write batch NPC quest files (13), commit `cffcffa5`.**
+`window40-2026-11-03/RECEIPT.md`. Machinery of War: baxter. Nomads Land:
+muhad. Top of the City: iriana, jimmy. Kissing a Pig: pig, lynda, elvith,
+zebron, toothless_tim, budrik, hoggle, caramellia, a_dwarven_ghost. All
+prover-proven + deployed live, boot gate 9/9 PASS. (Quest side in §4A.)
+
+**W45 (2026-11-05) — GM bridge bypass, commit `675504cc`.**
+`window45-2026-11-05/RECEIPT.md`. Both bridge gates return early for
+`player:getGroup():getAccess()`. Live files: level `ff8977cc`, premium
+`f494cb0d`. GM north-bridge live crossing confirmation still owed (Jared
+to test in game).
+
+**W52 (2026-11-07) — Rookgaard tutorial NPC spawns, commit `77d0d071`.**
+`rookgaard-tutorial-2026-11-07/RECEIPT.md`. Santiago center (32034,32273,6)
+r2; Carlos (32082,32263,7) r2; Zirella (32058,32268,7) r2 — positions from
+Canary `otservbr-npc.xml`, verified walkable on the live bulk map. Live
+spawn file reconciled (md5 `b600a842`) — 3 live-only blocks (Spectulus NPC,
+The Collector monster, Sinclair NPC) carried forward. NPCs 569 → 572.
+Tutorial dialogue files deployed: santiago.lua (`0aa1541a`), zirella.lua
+(`61de5cb5`); storage unified to historical 50085–50098. (Tutorial core is
+PARTIAL — stalls at Santiago stage 2; see §4A + §6.)
+
+### 1B. DONE + BRANCH, NOT LIVE (branch tip local `8f0ed0ea` / remote `b10ec3bc`
+as of 2026-11-10; deploy via a window)
+
+*Update 2026-11-10: Santiago stage-2 fix (commit `8f0ed0ea`) is branch-only,
+prover-proven 14/14, NOT pushed/deployed — see §4A W52.*
+
+*Update 2026-11-09: the NPC "bye" fix (commit `b10ec3bc`) is now LIVE (deployed 2026-11-09), not branch-only. The `461cff22` tile.cpp source fix is pushed but the engine binary (W53) is still owed.*
+
+*Re-sync 2026-11-08: was "banked at `b643aed6`" (2026-10-27). The gap-fill
+batches 1–11, greet batches 1–8, and skeleton batches 1–5 below remain
+branch-only: NO window receipt names them deployed (skeleton batch 6 went
+live in W7, batch 7 in W10 — see §1A-add). Do NOT move them to §1A without
+a deploy receipt.*
 
 **A Wrinkled Beholder — full modern rewrite, proof 29/29.**
 Commit `3f189869`. Spec: `quest-deep-program/specs/beholder-spec.md`;
@@ -511,6 +656,28 @@ spawned NPC. Which file should serve is the coordinator's
 call. **Flat-fill greet queue EXHAUSTED: 191 committed
 across batches 1–8, 2 held (Cillia custom-interaction,
 Zurak duplicate-name), 0 ready remaining.**
+
+**Engine alwaysOnTop fix — DONE + BRANCH, NOT LIVE (2026-11-08).**
+Source: `window-staging/engine-alwaysontop-2026-11-08/RECEIPT.md`.
+Upstream otland/forgottenserver commit `e34d4fa` ("fix(tile): ensure
+alwaysOnTop items are inserted above existing items"): `src/tile.cpp`
+`Tile::addThing` `<=` → `<` (line 1058) and `Tile::internalAddThing`
+`>` → `>=` (line 1706). Our fork's committed source had the OLD buggy
+code — this IS part of our always-on-top brick-wall (1270/1271/1280)
+issue. Fix applied (2 lines only, verified against the fetched upstream
+diff). **Committed locally `461cff22` (2026-11-08) — NOT pushed
+(remote tip still `77d0d071`, verified by ls-remote 2026-11-08).**
+**Build SUCCEEDED** (`cmake --build build-release -j1`, exit 0): new
+binary `build-release/tfs` md5 `477b5007ee6468e0b34337726c932511`
+(old/live binary `32918562…`), `--help` exit 0. **Prover test BLOCKED:**
+MariaDB 3311 cannot start under the VM file-write EPERM block, so no
+prover boot, no test, NOT deployed. Test ready for retry:
+`tools/prover/alwaysontop_stack.py` + prover-only talkaction
+`stacktest.lua` (`/stacktest`, `/stackring`, `/stackclear`) — discriminator
+is create 1270 then 1271 on an empty tile: OLD binary yields
+`[351, 1271, 1270]`, NEW yields `[351, 1270, 1271]`. Deploy as W53 once
+proven (backup live binary, watchdog held, death-gate, verify live md5 =
+`477b5007`). See also §6 (EPERM-blocked).
 
 **Skeleton pilot — 3 prover-proven keyword fills, commit `ed66658c`.**
 First skeleton-queue fills (flat nodes only, legacy addKeyword
@@ -1135,7 +1302,337 @@ its own note records the aid-2002 bind never dispatched on this fork
 SWITCHES (2772/2773) that ALSO carry uids — ALL covered; aid is vestigial
 XML-era marking. Remaining 2 are COFFINS — see coffin chamber (§6).
 
-### 4B. DONE + BRANCH (pilots, not live)
+### 4A-add. LIVE QUEST DEPLOYS, WINDOWS 8–52 (2026-11-01–2026-11-07)
+
+Added in the 2026-11-08 re-sync. Every item below was deployed live in the
+named window (receipt + commit cited). Census grades below are from the
+2026-11-08 census re-run (`quest-deep-program/wiki-census/census-table.json`:
+VERIFIED 24 / WIRED-UNVERIFIED 25 / PARTIAL 23 / MISSING 55 of 127).
+Fenced-scope deploys are PARTIAL by design — the held parts are named, not
+hidden. Map md5s: W6 `9de98a99` → W18 `405d73e0` → W34 `b4c21dd6` →
+W42 `a33aa83e` → W50 `d8294877` (bulk map + fresh cache). Live spawn md5
+`76d96add` from W14 through W42; `b600a842` after W52.
+
+**W6 (2026-10-29) — Fire Axe quest-bag fix + Sea of Light mission 3 +
+Beregar tunnel.** `window6-2026-10-29/RECEIPT.md`. `fire_axe.lua` (chest
+grants via real quest bag 2853, not non-container 235);
+`p1p2_sea_of_light_mission3.lua` (NEW); `a149_beregar_tunnel.lua` (NEW);
+`a149_singles_actions.lua` (NEW); `items.otb` six-change OTB. Sea of Light
+mission 3: 42/42 proven (W-A rewrite, serving U8_54 family).
+
+**W9 (2026-11-01) — spells + quest ports + talkactions, branch tip `b3dd666f`.**
+`window9-2026-11-01/RECEIPT.md`. Quest ports commit `fdf27cad`
+(Pilgrimage, Isle of Evil, Annihilator, Banshee — "written, unproven") +
+fix `855d31c5` (Isle of Evil exhaust check uses CONDITIONID_COMBAT).
+Spells: `6d01f794` (RTS adjudication vs 8.6-era wiki, 9 files), `5a7506fd`
+(Wound Cleansing words `exana mort` → `exura ico`), `c889d9b2` (Heal Friend
+wheel guard). Talkactions: `1a0a8997`, `b3dd666f` (`/setspeed` removes
+paralyze conditions). Census: Isle of Evil MISSING (exhaust fixed, quest
+as a whole unserved); Annihilator PARTIAL; Banshee VERIFIED.
+
+**W15 (2026-11-02) — Shattered Isles map stamps ONLY.**
+`window15-2026-11-02/RECEIPT.md`. 4 sacrifice mushrooms + aid 4000 on the
+3 Goroma barrier tiles; serving scripts UNTOUCHED. Plans + tortoise-nest
+position: NO corroborated position found, NOT placed (banked).
+
+**W17 (2026-11-02) — STOPPED, NOT DEPLOYED.**
+`window17-2026-11-02/RECEIPT.md`. The 8 adapted New Frontier scripts + 2
+monster event wirings (branch commit `412ca954`) were never deployed — the
+brief's paths did not exist on live. New Frontier pieces that ARE live came
+via W19 (prison trap) and W31 (way-out + jail-exit) below. The other 6
+scripts (beaver/vines/retreat/arena) remain branch-only.
+
+**W18 (2026-11-02) — Shattered Isles handlers.**
+`window18-2026-11-02/RECEIPT.md`. `a149_isle_teleports.lua` (aid-12585
+sacrifice handler, check-or-fail) + `p1p2_shattered_isles_goroma_barrier.lua`
+(aid-4000 barrier handler). Corrects W15's receipt line claiming the
+handlers were "already live" — they were not. Census: Shattered Isles
+PARTIAL (plans/nest placement banked).
+
+**W19 (2026-11-02) — New Frontier prison trap, commit `1c6c9800`.**
+`window19-2026-11-02/RECEIPT.md`. Live map edit: aid 8007 → 0 on the
+ground of exactly 3 trap tiles (33170/33171/33169,31253,10) + new live
+script `new_frontier_prison_trap.lua` (md5 `c86faee7`). Prover re-proof
+GREEN. Census: New Frontier PARTIAL.
+
+**W21 (2026-11-02) — Explorer Society GO scope, commit `eb98bc65`.**
+`window21-2026-11-02/RECEIPT.md`. `explorer_society_botanist.lua`,
+`explorer_society_icicle.lua`, `explorer_society_tracing_paper.lua`
+(prover-proven). No butterfly (4863 bone_pit collision — resolved in W22),
+no VOID files, no Calassa. Census: Explorer Society MISSING as a whole
+quest (the item-use mechanisms are live; the quest chain has no single
+serving quest script — census grades the quest, not the mechanism).
+
+**W22 (2026-11-02) — Explorer Society butterfly in, Bone Pit retired,
+commit `14b13edd`.** `window22-2026-11-02/RECEIPT.md`.
+`explorer_society_butterfly.lua` (NEW, prover 4/4) +
+`bone_pit_ectoplasm.lua` RETIRED (resolves the `:id(4863)` collision).
+
+**W23 (2026-11-02) — Hot Cuisine cookbooks ONLY, commit `02fe0adc`.**
+`window23-2026-11-02/RECEIPT.md`. `hot_cuisine_cookbook1.lua` (`:id(9093)`,
+dishes 1–10) + `hot_cuisine_cookbook2.lua` (`:id(11541)`, dishes 11–14);
+dead branch `p1p2_hot_cuisine_cookbook.lua` (`:id(10006)`) deleted.
+Prover 12 PASS. Census: Hot Cuisine PARTIAL (dish-cooking chain unproven).
+
+**W24 (2026-11-02) — Sea of Light pick branch ONLY, commit `e9a957df`.**
+`window24-2026-11-02/RECEIPT.md`. `register_actions.lua` patch: pick
+(3456) on large crystal 7806 gated by aid 4224 → Q4 only; 30% grant 9697 +
+Questline 4→5. Prover 6/6. Census: Sea of Light PARTIAL (rest not deployed).
+
+**W25 (2026-11-02) — Children of the Revolution GO scope, commit `518f26dd`.**
+`window25-2026-11-02/RECEIPT.md`. 5 files: chest/poison/grease, temple
+symbols stepin, levers, stair, click. NOT done: teleport (NO-GO, both forms
+dead), spy file, Zalamon door, a149 lever puzzle. Census: Children of the
+Revolution PARTIAL (Zalamon door/lever puzzle/p1p2/display banked).
+
+**W26 (2026-11-02) — What a Foolish GO scope, commit `02643dd6`.**
+`window26-2026-11-02/RECEIPT.md`. cushion, worn cloth, watch, contract
+(WITH FIX C1 guard), sulphur spoon, cat basket (WITH FIX K1 guard) +
+`register_actions.lua` patch F1/F2 (flower/leaves). Disguise HELD for the
+lookType check (resolved in W27). Census: What a Foolish PARTIAL
+(end-to-end + basket mission banked).
+
+**W27 (2026-11-02) — What a Foolish mummy disguise ONLY, commit `765681b1`.**
+`window27-2026-11-02/RECEIPT.md`. `foolish_disguise.lua` (`:id(144)`,
+CONDITION_OUTFIT lookType 65, 10 s). Correction: lookType 65 IS mummy —
+the W26 HOLD tested it against a jester outfit and was misaimed.
+
+**W28 (2026-11-02) — Sea Serpent GO scope, commit `65b97c67`.**
+`window28-2026-11-02/RECEIPT.md`. `sea_serpent_bait_telescope.lua`
+(bait 939 + telescope 938) + `sea_serpent_teleports.lua` (ship stairs both
+directions). Replaces branch stub `p1p2_sea_serpent_bait.lua`. Dive/cave
+teleports WITHHELD. Prover 4/4. Census: Sea Serpent PARTIAL (dive/cave
+banked).
+
+**W29 (2026-11-02) — Koshei the Deathless GO scope, commit `9b30eae9`.**
+`window29-2026-11-02/RECEIPT.md`. `koshei_boss.lua` (amulet → RewardDoor
+41351) + Sweaty Cyclops gate fix (3 storage sets) + `door_quest.lua`
+QuestDoorAction entry (aid 41351 at (33269,32446,12)). Branch stub
+`p1p2_koshei.lua` DELETED (mistranslated). Switch/bag WITHHELD (switch:
+native coffin already open 167; bag: aid 40532 absent map-wide, no sourced
+bookcase; chests 3062/3064 still dead — separate decision, §6). Census:
+Koshei PARTIAL.
+
+**W30 (2026-11-02) — Elemental Spheres scripts scope, commit `9493ea95`.**
+`window30-2026-11-02/RECEIPT.md`. 12 adapted scripts + storages patch + 4
+overlord monster-event lines (17 files). NO map edits, NO OTB edits, NO 946
+fix, NO stamped mechanisms. Census: Elemental Spheres PARTIAL (map stamps
++ sorc soils2 item 946 OTB flag owed).
+
+**W31 (2026-11-02) — Zao way-out + jail-exit, commit `6841cae1`.**
+`window31-2026-11-02/RECEIPT.md`. Single file `zao_way_out_jail_exit.lua`
+(aid 8000 way-out + aid 12138 jail-exit), extracted verbatim from branch
+`a149_zao_new_frontier.lua`. Trap8007 + minotaurBoss12135 hunks deliberately
+NOT carried. Proof OVERALL PASS (C negative control: 30 other aid-8000
+tiles, NO-FIRE=30). Census: New Frontier PARTIAL (mission chain unproven).
+
+**W32 (2026-11-03) — 10 prover-PROVEN scripts + GoblinLeaderDeath,
+commit `475e1619`.** `window32-2026-11-03/RECEIPT.md`. deeper_fibula
+draw-well (aid 15005), giant_smithhammer lever (uid 30024), outlaw_camp
+chest (uid 14091) + entrance (32619,32248,6), blind_enemy mirror (id 3463),
+tower_defence goblin-leader kill (CreatureEvent `GoblinLeaderDeath` +
+`goblin_leader.lua` monster binding), troll_sabotage teleport (aid 50365),
+tibia_tales ultimate booze (id 138), druid waterskin (id 5938), hunter
+music sheets (ids 6087–6090). Census VERIFIED: Deeper Fibula, Giant
+Smithhammer, Outlaw Camp, To Blind the Enemy, Tower Defence, Troll
+Sabotage, The Ultimate Booze, Waterskin of Mead. (Hunter piano NOT proven
+— not staged; druid blooming HELD — not staged.)
+
+**W33 (2026-11-03) — residuals batch, commit `e8902b6c`.**
+`window33-2026-11-03/RECEIPT.md`. assassin_erayo_house.lua (NEW),
+druid_blooming_griffinclaw.lua (NEW GlobalEvent startup — druid blooming
+HELD, rig limit), hunter piano guard (guard-only edit in
+`a149_singles_actions.lua` — piano NOT proven), thais_lighthouse_stair.lua
+(NEW, uid 25010 — WITHHELD: uid-25010 trigger absent map-wide, handler
+dormant), storages obelisk keys 600597–600600 (INSERT), poireward header
+comment (1970 → 4844). Census: Thais Lighthouse PARTIAL.
+
+**W34 (2026-11-03) — oil-lever SWAP + live map edit, commit `16b4ebc5`.**
+`window34-2026-11-03/RECEIPT.md`. `oil_lever.lua` REPLACED (swapped:
+2772-pull oil-gated → create 5770; 2773-pull → remove 5770, create 622) +
+live map edit: tile (32802,32336,11) ground 5770 → 622, duplicate stamped
+5770 child removed → clean `[622]`. Map `b4c21dd6`. v2 as-is NEVER deployed
+(inverted, per verdict).
+
+**W35 (2026-11-03) — movements batch, commit `a714211b`.**
+`window35-2026-11-03/RECEIPT.md`. `citizen.lua` OVERWRITE (retires the old
+aid-range handler — temple reset), `rook_village.lua` NEW, `sewer_lever.lua`
+NEW, `lever_system.lua` EDIT (rat-bridge row removed only). Walkback
+(PARTIAL) and bridge_additem (FAILED) HELD — deployed in W36.
+
+**W36 (2026-11-03) — movements finale, commit `cc805e1c`.**
+`window36-2026-11-03/RECEIPT.md`. `walkback.lua` OVERWRITE + `bridge_additem.lua`
+NEW. Proof: bridge v2 2/2 throws, walkback bounce 5/5. (W43 later fixed the
+ground-move bug in this handler — see below.)
+
+**W40 (2026-11-03) — must-write batch, commit `cffcffa5`.**
+`window40-2026-11-03/RECEIPT.md`. 7 reward chests (prover-proven, exact
+wiki reward + storage): berserk_potion, braindeath, frost_dragon,
+lion_trophy, mastermind_potion, skeleton_decoration, kissing_a_pig
+(firlefanz_chest). 13 NPC quest files (see §1A-add W40). Merged id-127
+inkwell action (foolish_contract.lua — W39's duplicate-registration
+failure, 37 vs 36, structurally fixed: exactly one `:id(127)`). Storages
+patch. Boot gate 9/9 PASS. Census VERIFIED: Berserk Potion, Braindeath,
+Frost Dragon, Lion Trophy, Mastermind Potion, Skeleton Decoration.
+Census PARTIAL: Kissing a Pig, Machinery of War, Nomads Land, Top of the
+City (NPC/dialogue core proven, specific tasks unbuilt). W39 (same 21
+files + storages) was DEPLOYED then ROLLED BACK on the id-127 collision —
+live was never on the W39 file set.
+
+**W41 (2026-11-03) — key-reconciliation fix batch, commit `a475a968`.**
+`window41-2026-11-03/RECEIPT.md` (retask 2; retask 1 rolled back on a dup
+35-vs-36 miss — see RECEIPT-ROLLBACK.md). 18 files: demon_oak_gravestone,
+demon_oak_reward, ice_islands anthill/charm/cure/paint, wrath
+mission01/02/03/04/09/10/12, demon_oak_squares, a149_zao_wrath (NEW),
+barbarian_test (superseding fix), demon_oak (superseding fix),
+demon_oak_entrance (superseding fix). Boot gate 9/9 PASS. Census:
+Barbarian Test VERIFIED (13/13 full-chain fix proof). Demon Oak PARTIAL
+(axe gift, per-blow hits, squares, defeat proven; 44-blow fight not
+live-fired, gravestone/reward uids 1001/1002 are a map gap, enter branch
+VOID at level-120 gate). Wrath/Ice Islands remain WIRED-UNVERIFIED (no
+proof run).
+
+**W42 (2026-11-04) — waterfall map window.**
+`window42-2026-11-04/RECEIPT.md`. 3 changes: aid 50022 stamped on
+(32968,32629,7) cave entrance + (32967,32630,8) cave exit (1949 teleport
+items only) + branch handler `a149_poi.lua` deployed live (NEW-TO-LIVE).
+Map md5 → `a33aa83e`. Waterfall walk prover-proven 2026-11-04
+(`waterfall-walk-2026-11-04/`). Census: Waterfall VERIFIED.
+
+**W43 (2026-11-05) — bridge black-tile fix, commit `8616d366`.**
+`window43-2026-11-05/RECEIPT.md`. Ground guard in `bridge_additem.lua`
+`onAddItem`: return early when the moved item's id equals the tile's
+current ground id. Root cause (prover-proven, Jared was right): walking a
+452 bridge tile runs `tiles.lua` stepIn (452 → 453), `Game::transformItem`
+re-adds the ground, firing `onAddItem`, and the W36 handler moved the
+bridge's own ground to (32066,32192,7). Prover: 3 walks clean, throw +
+drop to DEST, bridge intact.
+
+**W44 (2026-11-05) — sewer/rat-bridge lever fix, commit `213c5765`.**
+`window44-2026-11-05/RECEIPT.md`. Down-state sides were 508/509 (7.4 ids,
+"strange carving" in 8.6 items.xml). Fix = Canary down-state, verified in
+this fork's items.xml: sides ground 352 + shallow-water 4634/4636, middle
+ground 4611 (decays to 4599 in 60 s); up-state 5770; levers 2772/2773.
+Prover-proven 5 pulls + relocate. Follow-up owed (not built): startup
+globalevent syncing levers to 2773 when the bridge is up (first pull after
+restart is a sync no-op) — see §6.
+
+**W45 (2026-11-05) — GM bridge bypass, commit `675504cc`.** See §1A-add W45.
+
+**W46 (2026-11-05) — `!aol` fix, commit `d66be25d`.**
+`window46-2026-11-05/RECEIPT.md`. AOL_ITEM_ID 2173 ("fence") → 3057
+("amulet of loss"). One-line change; live md5 `eaa9040d`. Found by the
+2026-11-05 item-id audit (lane 1) — worst live player-facing bug in the
+sweep.
+
+**W47 (2026-11-05) — Fix Batch 1 scripts, commit `237656a5`.**
+`window47-2026-11-05/RECEIPT.md`. 4 staged id fixes: floor_lever.lua
+(598→727 lava, 1284→5770 drawbridge, 387→389 stalagmites, 407→410 black
+marble), bright_sword_ring.lua (1026→1271 brick wall), hydra_egg.lua
+(4850→4839), p1p2_banshee_seals.lua (1988→2854 backpack). Barrel script,
+mirror/voc_levers, and void-tile map NOT deployed (held for the bulk map
+window — the map swap is live via W50; the barrel script deploy is still
+owed, see §5). Prover: barrel + ring end-to-end PASS; hydra/banshee PASS
+at id level.
+
+**W48 / W48-retry / W48-retry-2 / W49 — bulk map deploys FAILED, REVERTED.**
+`window48-2026-11-05/RECEIPT.md`, `window48-retry-2026-11-05/RECEIPT.md`,
+`window48-retry2-2026-11-05/RECEIPT.md`, `window49-2026-11-06/RECEIPT.md`.
+Bulk map `d8294877` (3,225 tiles) died 137 at 32–53% load on every attempt
+(4 attempts each in retry/retry-2; W49 cache-removal attempt also 137 at
+42%, 1,149,428 kB). Server reverted to the old map `a33aa83e` each time.
+These windows changed NOTHING live — recorded here so they are not
+re-attempted as if untried. Superseded by W50.
+
+**W50 (2026-11-07) — bulk map + fresh cache, THREE FILES TOGETHER — LIVE.**
+`window50-2026-11-07/RECEIPT.md`. World.otbm `d8294877` (bulk map, 3,225
+tiles, 3,589 ops) + World.tfsmc `cdd7b1cd` (fresh, built offline on the
+replica, 56,564,012 B) + World.houses.otbm `785073f2` (fresh, 1,898,133 B).
+ONLINE at 686,424 kB peak; counts 569/1814/3290; 0 ERROR; website 200;
+barrel tile (32614,32209,10) = [351, 2523]. Cache fingerprints verified
+BEFORE deploy (stored map fp = new map SHA-256). **W50 RULE for all future
+map deploys: NEVER deploy a map without its matching fresh cache** (a
+fingerprint mismatch = cache MISS = ~1,150 MB parse = host SIGKILL; see
+`window-staging/map-mechanism-2026-11-07/REPORT.md`). Bulk map contents
+now live: 5,999 auto-fixable tiles (multi-ref consensus), void tiles,
+Pits levers + floor tile, extra trapdoor (32619,32248,5) removed, coal
+basins (6), wall gaps (25 MAIN + 8 single-ref), barrel [351, 2523].
+Held from the bulk map: 271 blocked tiles, 224 no-op, 2 nested-artifact
+tiles, earth pattern 4415–4426 (KEEP — refs disagree), second trapdoor
+(32337,32210,5) (prover step-test owed).
+
+**W51 (2026-11-07) — rooking system, commit `880cc483`.** SYSTEM, not a
+quest — see "Systems deployed live" below.
+
+**W52 (2026-11-07) — Rookgaard tutorial core, commit `77d0d071`.**
+`rookgaard-tutorial-2026-11-07/RECEIPT.md`. Spawns Santiago/Carlos/Zirella
+(see §1A-add W52); storage unified to historical 50085–50098; quests.xml
+"The Beginning" startstorageid → 50087, missions → 50087/50092/50098;
+quest-log mission states added (Cockroach Plague 11, Collecting Wood 8,
+Hungry Tailor 8). Prover core 16/16 PASS. ~~**PARTIAL — NOT completable:**
+stalls at Santiago stage 2 (no code sets SantiagoNpcGreetStorage to 3;
+the chest/movement setter does not exist — aids 50058–50089 on NO map).~~
+**FIXED + PROVEN 2026-11-09/10, deploy owed:** source retrieved, not
+invented (Canary `quest_system1.lua`: chest UID 50080 + AID 2000 in
+Santiago's house holds coat 3562, sets 50086 → 3). Fix commit `8f0ed0ea`
+(local-only): tutorial block in BOTH aid-2000 handlers (`quests.lua` +
+`fathers_burden_corpses.lua` — first-wins registration race, see receipt);
+chest stamp verified in the current World.otbm (md5 `00dcc498…`, tile
+(32032,32276,5): id 7757 aid 2000 uid 50080, bag 2853 → coat 3562) —
+stamp survived the 2026-11-10 morning map surgery. Prover 14/14 PASS
+(`tools/prover/santiago_stage2_proof.py`, receipt
+`window-staging/tutorial-santiago-stage2-2026-11-09/RECEIPT.md`):
+greet → chest → coat → stage 4, 50086 persisted = 4. Still owed: push +
+deploy in a window (live untouched).
+Coat/legs/branch/meat/trading/bridge NOT end-to-end proven. Follow-up:
+retrieve the historical chest/movement source — do NOT invent it. See §6.
+
+**Rapier Quest — ALREADY SERVED, prover-proven 2026-11-07, no deploy.**
+`rapier-quest-2026-11-07/RECEIPT.md`. Chest is a box (2473) at
+(32099,32198,9), aid 2000, uid 64120, rapier 3272 inside (template,
+cloned, never consumed). Served by the generic `quests.lua` aid-2000
+handler; storage = 64120 (the uid), NOT 51042. Prover: first use "You
+have found a rapier.", second use "It is empty.", DB storage 64120 = 1,
+exactly 1 rapier. Census: era unknown-version, outside the firm 127 —
+not graded. (Supersedes the same-day "STOPPED: missing chest" verdict —
+the chest was never missing; uid 14042 is on NO 8.6 map, but the chest
+exists under uid 64120.)
+
+**Banshee reward modal (15043) — PROVEN end-to-end 2026-11-04, no deploy
+needed.** `quest-deep-program/` modal program. Chest (32202,31812,8): id
+15043, title `Banshee Quest Reward`, buttons Choose (1)/Cancel (2), 6
+choices exact (boots 3079, giant sword 3281, tower shield 3428, stealth
+ring 3049, stone skin amulet 3081, 100× platinum 3035). Proven via real
+OTC under `xvfb-run -a`. Answer (15043,1,1) DB-checked: storage 600515=1
+after clean logout, boots granted, sword absent. TFS persists
+storage/inventory only on logout. (Closes §5 item 3 Banshee open test.)
+
+**Asralius modal (15044) — PROVEN 2026-11-04 by direct module reuse.**
+Payload exact both legs: id 15044, title `Defeat`, 1 button OK, answer
+(15044,1,0). Leg 1: exp −10% exactly, Mission01 (43357)=1, DeathExp
+(52360) set, position (32100,32192,5). Leg 2: idempotent. **Asralius quest
+files remain UNCOMMITTED working-tree dirt** — see §6. Wooden sword absent
+from all 8.6-era data (Jared's call).
+
+### 4A-add2. SYSTEMS DEPLOYED LIVE (not quests, not NPCs)
+
+**Rooking system — W51, commit `880cc483`, live md5 `86c67ba656357c5cdd042f6574c8a362`.**
+`rooking-2026-11-07/RECEIPT.md`. Login-based XP check: XP < 1500 (level 6
+boundary) + not in Rookgaard + not GM → rooked (town 6, voc 0, XP 0,
+skills → 10, items removed, starter set given, teleported to Rookgaard
+temple (32097,32219,7)). Starter items (8.6 ids): jacket 3561, club 3270,
+backpack 2854, torch 2920 + red apple 3585 ×2. Prover 6/6 PASS. Datapack
+synced to monorepo `main` (`7a2d0dd8`).
+
+**MariaDB watchdog — installed 2026-11-06 (Jared approved).**
+`mariadb-watchdog-2026-11-06/RECEIPT.md`. Script
+`/home/marketin/mariadb-watchdog.sh` (md5 `6c88a88c690f5e092bf93c66d516a9a8`),
+cron `* * * * *`; pre-existing cron lines preserved (backup
+`/home/marketin/crontab.backup-pre-mariadb-watchdog`); full crontab now 7
+lines. Why: MariaDB died ~02:54 Nov 6 (host SIGKILL suspected) with no
+watchdog; TFS looped 1/139 for hours. Restart path NOT tested by killing
+live MariaDB. Open: DB port 3307 bound 0.0.0.0, probed by scanners;
+`/usr/local/mysql` disappearance (2026-11-04) still unexplained.
 
 **B-stamp pilot — CLOSED 2026-10-26, stamp-only queue is dead.**
 Source: `quest-deep-program/specs/b-stamp-triage-2026-10-26.md` +
@@ -1196,6 +1693,15 @@ split (batch 1 follows flat, per A149 singles action); all
 PACK-EVIDENCE positions map-check at proof; Zalamon door inert until
 its cross-quest gate is confirmed; Sea Serpent sighting resolution
 still owed.
+*Re-sync 2026-11-08: the 9 quests in this batch are now LIVE via windows
+(see §4A-add): Shattered Isles handlers W18, Children of the Revolution
+W25, Explorer Society item-uses W21/W22, Sea of Light pick branch W24
+(mission-3 file live since W6), Hot Cuisine cookbooks W23, New Frontier
+prison trap W19 + way-out/jail-exit W31 (beaver/vines/retreat/arena NOT
+live — W17 STOPPED), Sea Serpent bait + telescope W28, Koshei amulet
+return W29. Inukaya chest NOT live (no window deployed it). Census
+2026-11-08: Shattered Isles / Children / Sea of Light / Hot Cuisine /
+New Frontier / Sea Serpent / Koshei all PARTIAL; Inukaya MISSING.*
 
 **P0 batch 1 — WIRED-UNVERIFIED 2026-10-28, serving `c3d0134f` (3 files).**
 Source: `quest-deep-program/fast-quest/p0/` (audit re-check pass;
@@ -1227,6 +1733,21 @@ advance is not assumed live); Dreamer 9049 UNSOURCEABLE (do not
 implement); pumin key final confirmation via prover NPC dialogue.
 Census: NO tally change (P0 quests stay PARTIAL except Inquisition
 VERIFIED; VERIFIED 7/127 = 5.5% unchanged).
+*Re-sync 2026-11-08: P0 files remain BRANCH-ONLY — no window receipt
+names them deployed. Paradox re-port, Dreamer bazir/pumin, and the
+Annihilator setter are committed (`c3d0134f`) but NOT live. Census
+2026-11-08: Paradox Tower PARTIAL, Dreamer's Challenge PARTIAL,
+Annihilator PARTIAL, Inquisition VERIFIED. ~~Note (unreconciled): the
+census evidence for Annihilator says "completion storage
+AnnihilatorDone 600000 has no serving setter" — but P0 added that
+setter in the branch file; whether the setter is live was NOT verified
+in this re-sync (no window deployed P0). Do not upgrade the grade on
+the branch file alone.~~ **RECONCILED 2026-11-10 (receipt §1/§2): the
+setter is in the serving tree (`annihilator_reward.lua:45`, md5-identical
+repo ↔ prover) AND fired live in the pass2a proof (storages 30015/
+600000/10102 = 1 for all four players, run 3, 35/36) — the census
+evidence was stale, not the setter. Grade upgraded to VERIFIED in the
+2026-11-10 census fold-in; clean 36/36 re-run still owed as a residual.***
 
 ---
 
@@ -1234,6 +1755,100 @@ VERIFIED; VERIFIED 7/127 = 5.5% unchanged).
 
 Source: `client-test/linux-client/readiness/QUEST-DEEP-PROGRAM-2026-10-26.md`
 unless noted. Order is player impact first.
+
+### 5-0. CENSUS RE-RUN 2026-11-08 (source of truth for quest TODO)
+
+`quest-deep-program/wiki-census/census-table.json` + `QUEST-CENSUS-REPORT.md`
+(re-run 2026-11-08; was stale Oct 28: VERIFIED 7 / WIRED-UNVERIFIED 27 /
+PARTIAL 8 / MISSING 85). **Now: VERIFIED 24 / WIRED-UNVERIFIED 25 /
+PARTIAL 23 / MISSING 55 of 127 true 8.6 quests.** Verified + wired = 49
+(38.6%); verified + wired + partial = 72 (56.7%). 32 quests re-graded (17
+new VERIFIED, 15 new PARTIAL). Rapier Quest + The Beginning (tutorial) are
+NOT graded here — era unknown-version, outside the firm 127.
+
+**Update 2026-11-10:** VERIFIED 44 / WIRED-UNVERIFIED 13 / PARTIAL 22 /
+MISSING 48 of 127 — Annihilator PARTIAL → VERIFIED (pass2a run 3, 35/36;
+setter exists, receipt §2), Explorer Society MISSING → WIRED-UNVERIFIED
+(ported, receipt §7), Black Knight + Blood Herb MISSING →
+WIRED-UNVERIFIED (triage corrections, receipt §9.2), Isle of Evil
+evidence updated (completion re-run proven, receipt §8); census-table.json
++ report regenerated from build_census.py CUR (single source of truth;
+rebuild/verify scripts updated). Still owed: White Raven port, Black
+Knight kill creaturescript + quests.xml + stamps, Blood Herb turn-in fix
++ setter + quests.xml, Sam's backpack find spot + capacity cases,
+Annihilator clean 36/36 re-run, Pilgrimage F1–F4.
+
+**Update 2026-11-10 (quest driver, /i diagnosis — CORRECTS the 2026-11-09
+"/i BROKEN" verdict):** `/i` is NOT broken. Proved live on prover TFS:
+`/storage` + `/pos` reply; `/i 2472` grants (2472 = chest in the serving
+set); `/i 2160,10`, `/i 2148,5`, `/i 2671,5` grant nothing to inventory
+because in the SERVING item set (mateuzkl/monorepo OTB 7b6f1edf) those IDs
+are wooden railing / spikes / wolf trophy (non-pickupable) — the items land
+on the ground at the player's feet (client tile dump proved it).
+Instrumented /dbgi (removed after use): `isStackable()=false` for 2671,
+addItem returns a valid Item but getItemCount=0 in all three call shapes.
+Program rule: proofs must use SERVING item IDs, not OTG/Angelion 8.6 IDs
+(2671 ham / 2160 crystal coin / 2148 gold coin / 2472 magic plate armor is
+the 8.6 set; the serving set disagrees). Also: prover_lib
+`inspect_item`/`inspect_storage` call a nonexistent `/inspect` talkaction
+(always None) — use `/storage Prover,<key>` + DB reads instead. Isle
+items 18158/18197/10122 are ABSENT from the serving items.xml (9,955
+items). Evidence: tools/prover/slash_i_test{,3,4,5,6,7,8}_20261110.py;
+receipt goals/tibia-8-6-ot-server/hidden_files/quest-hourly-2026-11-10-slash-i.md.
+Prover infra 2026-11-10 11:14 EST: all three write paths OK; MariaDB 3311
+already listening; TFS restarted ×3 (pid 32925, SERVER ONLINE, login +
+/storage verified). Prover lock taken over by this run.
+
+**PARTIAL 22 (TODO — gaps stated; scripts live unless noted):**
+Children of the Revolution (Zalamon door + a149 lever puzzle + p1p2/display
+banked); Dreamer's Challenge (fireBugTeleport 2243, clockTile 9049, bazir
+50082/50083, pumin 50087 — no handler); Elemental Spheres (map stamps +
+sorc soils2 item 946 OTB flag owed); Fire Axe (vector proven, absolute
+location unproven, route-walk owed); Hot Cuisine (dish-cooking chain
+unproven); In Service of Yalahar (final reward chest uid 30091 absent from
+map); Kissing a Pig (NPC chain + chest proven; lawn/beard-burn, repair/burn/
+blackboard, hideout/casket, rooftop chase/Mission Two sewer unbuilt);
+Koshei the Deathless (switch + 162 stamp, bag + aid-40532 bookcase, chests
+3062/3064 banked); Machinery of War (Baxter dialogue proven; lawn task
+unbuilt); Nomads Land (Muhad dialogue + reward proven; hideout/casket
+unbuilt); Sea of Light (pick branch proven; rest not deployed); Thais
+Lighthouse (stair handler live; uid-25010 trigger absent map-wide, handler
+dormant); The Demon Oak (44-blow fight not live-fired, gravestone/reward uids
+1001/1002 map gap, enter branch VOID at level-120 gate); The Djinn War —
+Efreet Faction + Marid Faction (placements uid 8604 + 8501 absent); The
+Hidden City of Beregar (chest 32754 grant + Rehon hand-in proven; ore-wagon
+Batch 2 wired-unverified; full chain unproven); The Hunt for the Sea
+Serpent (dive/cave banked); The New Frontier (way-out + jail-exit proven;
+mission chain unproven); The Paradox Tower (reward triggers uids 15044–
+15047 absent); The Shattered Isles (plans/nest placement banked); Top of
+the City (Iriana + Jimmy proven; rooftop chase/Mission Two sewer unbuilt);
+What a Foolish (GO scope + disguise live; end-to-end + basket mission
+banked).
+
+**MISSING 48 (TODO — no serving script, stamp, or proof found):**
+Adorned UH Rune, Arito's Task, Barbarian Axe, Berserker Treasure,
+Blood Brothers, Darashia Dragon, Dark Armor, Double
+Hero, Dragon Tower, Edron Goblin, Elephant Tusk, Emperor's Cookies,
+Explorer Brooch, Fishing Box, Formorgar Mines, Iron Hammer, Lone
+Medusa, Mad Mage Room, Medusa Shield, Orc Fortress, Ornamented Shield,
+Panpipe, Pilgrimage of Ashes, Plate Armor, Poison Daggers, Ring,
+Shadows of Yalahar, Shaman Treasure, Silver Amulet, Sinatuki,
+Skull of Ratha, Stealth Ring, Steel Helmet, Strong
+Potions, The Blessed Stake, The Scatterbrained Sorcerer, The Spirit Will
+Get You, The White Raven Monastery, Time Ring, To Appease the Mighty, To
+Outfox a Fox, Tomes of Knowledge, Treasure Hunt, Treasure Island, Troll
+Cave, Vampire Hunter, Voodoo Doll, Wedding Ring. (Explorer Society is
+WIRED-UNVERIFIED since the 2026-11-10 port, Isle of Evil PARTIAL since
+the 2026-11-09/10 proofs, Black Knight + Blood Herb WIRED-UNVERIFIED
+since the 2026-11-10 triage corrections — all out of this list.)
+
+**WIRED-UNVERIFIED 13 (TODO — proof runs owed):** A Father's Burden,
+Against the Spider Cult, Alawar's Vault, An Interest In Botany,
+Barbarian Arena, Black Knight, Blood Herb, Formorgar Mines Hoist,
+Hydra Egg, Serpentine Tower, The Explorer Society, The Exterminator,
+Vampire Shield. Proof run owed in particular: Explorer Society (pass2f,
+against the 2026-11-10 port); Black Knight + Blood Herb need their fixes
+first (kill creaturescript + quests.xml; turn-in 2798→3734 + setter).
 
 1. **B-full starters — PACK DONE 2026-10-27, split outcome:**
    - War Golem machines (12 tiles): SPEC + OPS DONE. Spec `quest-deep-program/specs/war-golem-spec.md`; ops `quest-deep-program/war-golem-ops.json` (12 creates, our ids 8066–8069 "mysterious machine" — orts2 ids 8894–8897 are rusty armor/legs here, NOT copied verbatim; USEABLE clear; serving script untouched). Map-proven on the prover copy only (`verify_ops.py` PASS 12/12). WIRE PROOF DONE 2026-10-27 (proof resume window): runner `quest-deep-program/war_golem_run.sh` → log `quest-deep-program/war-golem-proof-run1.log`, 21 checks 0 FAIL — refusal-with-3-wheels (wheels kept, no click), activation + 4 CLICKs + exact 4-wheel deduction per group (2 groups), second-use silent no-op (no insert/refusal/click/deduction); boot gate 0 errors + session-log scan clean. 60-minute auto-disable timer NOT asserted (serving behaviour, out of scope). Deploy window must re-verify all 12 tiles on LIVE before applying the ops natively.
@@ -1305,9 +1920,14 @@ unless noted. Order is player impact first.
      `quest-deep-program/fast-quest/a149/PER-AID-TABLE.md`. Census quest grades
      UNCHANGED by this landing (unproven mechanisms, not verified quests).
 3. **Named tail:**
-   - Banshee reward chest uid 15043 — EXISTS on live at (32202,31812,8)
+   - ~~Banshee reward chest uid 15043 — EXISTS on live at (32202,31812,8)
      (2472 chest, full-position live-map scan 2026-10-26). Remaining work
-     is an in-game open test, NOT a map create (U3 resolved 2026-10-27).
+     is an in-game open test, NOT a map create (U3 resolved 2026-10-27).~~
+     **DONE 2026-11-04 — modal proven end-to-end via real OTC under xvfb:**
+     chest (32202,31812,8) id 15043, title `Banshee Quest Reward`, 6
+     choices exact; answer (15043,1,1) DB-checked: storage 600515=1 after
+     clean logout, boots granted, sword absent. Moved to §4A (see
+     §4A-add, Banshee modal). Struck per §8 rule 3, not deleted.
    - Djinn placements uid 8604 + 8501 (scripts already modern RevScript
      from the 2026-10-21 P3 pass — gap is PURELY map placement; tear step
      aid 5390 live).
@@ -1339,10 +1959,17 @@ unless noted. Order is player impact first.
    Vampire shield uid 15041 (genuinely absent — NEITHER aid nor uid exists
    on live); Annihilator lever aid 1940 (absent; the annihilator.lua uids
    ARE live); Barbarian Arena doors/rewards (uids 42357–42386, unbuilt tail);
-   demon_legs trio, formorgar_hoist, hydra_egg, demon_oak pair, thieves
-   fish_napping, wrath mission04, mintwallin pair, naginata_quest,
-   white_pearl, walkback movements. (Yalahar war_golem is counted under
+   demon_legs trio, formorgar_hoist, ~~hydra_egg~~, ~~demon_oak pair~~, thieves
+   fish_napping, ~~wrath mission04~~, mintwallin pair, naginata_quest,
+   white_pearl, ~~walkback movements~~. (Yalahar war_golem is counted under
    B-full starters above, not twice.)
+   *Re-sync 2026-11-08 (struck items moved, not deleted):* hydra_egg id fix
+   live W47 (4850→4839) — quest still WIRED-UNVERIFIED, no proof run.
+   Demon Oak scripts live W41 (axe/gravestone/reward/squares/entrance) —
+   quest PARTIAL (44-blow fight not live-fired, gravestone/reward uids
+   1001/1002 map gap, enter branch VOID). Wrath mission04 script live W41
+   (REPL) — quest WIRED-UNVERIFIED, no proof run. Walkback movements live
+   W36 (`walkback.lua` overwrite, bounce proven 5/5).
 6. **B-full + C by player impact, angelion-first, era-filtered.**
    Full lists: `tools/pack-coverage/cache/gaps.json` (B-full 2119, C 628).
    Scanner fixes owed before the B list is reusable: full-position baseline
@@ -1358,6 +1985,20 @@ unless noted. Order is player impact first.
    - 2-client party test on live (party CREDIT is prover-proven; the live
      two-client test is separate). 4-client lever proofs are an OWED gap
      class (prover does two-client today).
+   *Re-sync 2026-11-08 — closed since this list was written:* Banshee
+   reward modal proven end-to-end 2026-11-04 (see §4A-add); Asralius modal
+   proven 2026-11-04 (see §4A-add); Waterfall walk proven 2026-11-04
+   (`waterfall-walk-2026-11-04/`); premium gates proven both directions
+   2026-11-04 (true-free ProverFree, 25/29 legs — every premium-route
+   denial passed; 4 FAILs adjudicated benign; evidence
+   `quest-deep-program/truefree-2026-11-04/`). *Newly unblocked by W50:*
+   Pits lever end-to-end pull proof (levers 51940/51941/51932/51921/51922 +
+   floor tile (32910,32196,15) now live — pull proof owed). *Still owed:*
+   second trapdoor (32337,32210,5) prover step-test → remove if it behaves
+   as an extra entrance; ring follow-ups (1946-branch wall removal via
+   getItemById; 1207/1208 transforms; RING_ID 2166); barrel script deploy
+   (fix staged in `fix-batch-1/player-facing-ids/bright_sword_barrel.lua`;
+   map swap live and verified).
 
 ---
 
@@ -1422,11 +2063,122 @@ unless noted. Order is player impact first.
 - **Modern greet-gate mechanism — analysis incomplete.** revnpcsys
   events.lua: onStorageValue on greet node vs greet callback refusal.
 - **2-client busy behaviour — OWED gap class** (known, unproven).
-- **Branch spawn drift — close in a future window.** Live's
+- ~~**Branch spawn drift — close in a future window.** Live's
   world-spawn.xml carries VPS-only lines the branch lacks (9 Zalamon/Husky
   lines from the window-2 merge); window 3 deliberately preserved live's
   file. Reconcile branch vs live in a window with EXPLICIT spawn-file
-  handling — never overwrite live's file blindly.
+  handling — never overwrite live's file blindly.~~ **CLOSED W52
+  (2026-11-07, commit `77d0d071`):** the live spawn file was reconciled
+  onto the branch (md5 `b600a842` — branch file == live file, verified by
+  `git show 77d0d071:data/world/world-spawn.xml | md5sum`). The 3
+  live-only blocks (Spectulus NPC, The Collector monster, Sinclair NPC)
+  are carried forward in the branch file. Struck per §8 rule 3.
+
+### 6-add. BANKED JARED DECISIONS — STILL OPEN (2026-11-08 re-sync)
+
+Do NOT treat as approved. Do NOT ask overnight. Each needs Jared's call.
+
+- **29 boss raid-vs-world calls.** 29 boss-like monsters missing from live,
+  all tile-valid (newer-area comparison 2026-11-01): Brutus Bloodbeard,
+  Deadeye Devious, Demodras, 4 Overlords, Esmeralda, Glitterscale, Heoni,
+  Hide, Lethal Lissy, Leviathan, Lord of the Elements, Mooh'Tah Master,
+  Munster, Renegade Orc, Ron the Ripper, Shard of Corruption, Stonecracker,
+  The Bloodtusk, The Horned Fox, The Many, The Noxious Spawn, The Old
+  Widow, The Snapper, Thul, Tiquandas Revenge, Zevelon Duskbringer. Each
+  needs a raid-vs-world call. (6 regulars from the same comparison were
+  added in W12.)
+- **47 modern-only quests — HELD.** Canary adaptation inventory 2026-11-02:
+  47 modern-only quests (2014–2024) inventoried but NOT ported until Jared
+  calls the identity change. (23 port candidates + 35 reference-only + 9
+  era-unresolved are the rest of the 114 Canary quest dirs.)
+- **PR #18 (Highscores) — OPEN.** Merge = Jared's call.
+- **tibia-ui-kit push — BLOCKED on Jared's yes** (never answered — do NOT
+  push). Mini-client repo is local-only.
+- **Pilgrimage of Ashes — items decision owed.** 0/24 live-testable —
+  BLOCKED-BY-ITEMS + MAP-BLOCKED. Parent decision owed.
+- **SD-rune damage-type adjudication.** This fork's Sudden Death =
+  COMBAT_DEATHDAMAGE, not energy (real Tibia = energy). Adjudication owed.
+  Related: LMM/HMM/SD runes dealt 0 damage to PLAYER targets (root cause
+  unidentified).
+- **Spell decisions (Jared's).** Light Stone Shower / Lightest Missile dead
+  conjures; Wound Cleansing formula base (words fixed W9: `exura ico`; Cure
+  Curse keeps `exana mort`); variable party mana; engine monster-only spell
+  flag (proposed, not ruled).
+- **Asralius wooden sword + uncommitted Asralius files.** Wooden sword
+  absent from all 8.6-era data (Jared's call); Asralius quest files remain
+  UNCOMMITTED working-tree dirt (modal proven 2026-11-04, see §4A-add).
+- **IoD gold gate + cellar gear.** IoD: gold gate HELD (1000 vs 2000);
+  cellar gear = Jared's call. Full IoD loop needs live re-proof before
+  `/iod on` (flag LIVE default OFF).
+- **Seymour lines.** "Brilliant!…" dangle + placeholder paladin line are
+  Jared's fresh-writing calls (academy flow commented out W8).
+- **Chests 3062/3064 decision** (Koshei amulet-part chests still dead).
+- **mirror.lua:10** (edged 2633–2635 vs wall 2630–2632) — needs a call.
+- **voc_levers.lua:27-28** (no door at any gate tile) — needs a call.
+- **Ring one-shot-toggle design question.** Ring consumed on EVERY pull
+  (bright_sword_ring.lua) — design question, not a bug fix.
+- **43 DIFFERS area review** (newer-area comparison: 43 monster names
+  where Angelion differs from live — area-by-area review owed).
+- **Rookgaard fauna review** (owed).
+- **W11 12-position spawn-failure mechanism** (investigation owed before
+  any re-add of the 12 dropped entries).
+- **Soya source hunt** (Soya is spawnless until a source hunt finds its
+  true position — see §3).
+- **GM north-bridge live crossing confirmation** (Jared to test in game —
+  W45 fix reported, awaiting his in-game confirmation).
+- **Dalbrect "Carlin" text fix** (travel lands in Ghostlands (32205,31757,6),
+  NOT Carlin as the text says — label fix is a content call).
+- **Dwarven Armor cap-check wart** (already in §6 above — script checks
+  capacity >100 but the armor weighs 13000; still UNFIXED).
+- **Sewer lever first-pull fix** (script-level, NOT built): startup
+  globalevent syncing levers to 2773 when the bridge is up — no map change.
+  Prover-prove, then deploy in a script window.
+
+### 6-add2. EPERM-BLOCKED (VM file-write block, active 2026-11-08)
+
+Blocker: child-process file writes fail "Operation not permitted" (Python
+95 MB write → 0-byte file; `cp` 95 MB → EPERM; Node writeFileSync 95 MB →
+EPERM; git object writes fail in parent AND worker sessions). Small writes
+(3 bytes) still work. `muse.write`/`muse.edit`, bash direct writes, and
+read-only git still work. Retry protocol: after a VM restart/deployment
+lifts the block, re-test a plain write first (bash, Node, Python-with-byte-
+check), then run the queued work. Do NOT burn turns retrying while the block
+holds. These are BLOCKED, not TODO.
+
+- **Engine deploy W53 — tile.cpp fix, binary `477b5007`, UNPROVEN, NOT
+  deployed.** Source committed locally `461cff22` (NOT pushed — remote
+  `77d0d071`). Prover test blocked (MariaDB 3311 cannot start). Resume:
+  re-test writes → OLD-binary baseline run of
+  `tools/prover/alwaysontop_stack.py` → new binary in prover tree → expect
+  order flip + ring regression PASS → deploy W53 (backup, watchdog held,
+  death-gate, md5 verify, ONLINE 0 errors, website 200, watchdog
+  restored). Remove prover-only `stacktest.lua` after the test passes.
+- **Map fix deploy — 965,970 tiles / 1,071,781 ops / 1,967 pairs, DECIDED
+  APPLY (see §7).** Fix set = sweep's 974,772 MINUS weak pair 4609→4614
+  (8,802 tiles excluded). Deploy via W50 three-file method (stamp → fresh
+  cache on replica → verify fingerprints → deploy 3 files → verify live),
+  prover boot + spot-check gate first. Includes the named tiles:
+  (32098,32173,8) 1270 → 1276 (T-junction) and (32910,32083,9) 4397→4408,
+  4458→4469 (computed + byte-verified at offsets 68163411/68163415, stamps
+  ready in `map-variant-sweep-2026-11-08/`).
+- **MAP_CACHE_AND_SIGKILL.md commit — monorepo, NOT on GitHub.**
+  Written at monorepo `docs/MAP_CACHE_AND_SIGKILL.md` (6,006 bytes, branch
+  `fix/quest-counter`, HEAD `ad4dd5fa`). Commit + push deferred until the
+  block lifts: explicit pathspec `git add docs/MAP_CACHE_AND_SIGKILL.md &&
+  git commit ... -- docs/MAP_CACHE_AND_SIGKILL.md`, then push `origin
+  fix/quest-counter` (sshCommand route); verify log/ls-remote match.
+- **tile.cpp push — commit `461cff22` local-only.** Push deferred until
+  the block lifts (git object writes fail); verify remote tip matches
+  local after push. (The commit itself landed 2026-11-08; the push is
+  what is blocked.)
+- **Provider ticket v5 — READY, Jared to send.** File
+  `window-staging/host-kill-investigation-2026-11-05/PROVIDER-MESSAGE-v5.md`.
+  Withdraws the boot-kill ask entirely; keeps ONLY the runtime kills (Nov
+  5: 22 kills; Nov 7 20:53:38 +03; Nov 8 00:37:33, 10:47:10, 11:28:40 +03)
+  + RLIMIT_CPU raise. Patch's call (2026-11-07): SEND v5. Sending is
+  Jared's action (account holder, fills the bracketed name line) — NOT
+  yet confirmed sent. If another idle 137 lands, append its timestamp to
+  v5 first. v4 is DEAD (do NOT send); v1/v2/v3 superseded.
 
 ---
 
@@ -1458,6 +2210,83 @@ unblocks Fire Axe cross-pack consensus).
 items live in OTBM ITEM child nodes; TILE-prop items carry zero aids);
 coverage holes: XML bindings (angelion), `moveevent` vs `movevent`,
 config-table loops (`:aid(var)` + `[N] = {...}`).
+
+### 7-add. MAP-VARIANT SWEEP + BULK FIX DECISION (2026-11-08 re-sync)
+
+**Multi-ref program limitation (found 2026-11-08):** the program's learned
+translation + `name_differs` non-diff classification made same-name /
+wrong-ID variant defects INVISIBLE — 0 hits for all three Jared-flagged
+tiles in BOTH `auto_fixable.json` (5,999) and `review_queue.json`
+(941,953 rows). The translation was learned from co-occurrence, so it
+cannot distinguish legitimate lineage numbering from live systematically
+using the wrong variant; when live is wrong systematically, the learner
+records it as equivalence and normalizes the defect away. The 5,999 /
+941,953 results do NOT cover that category.
+
+**Map-variant sweep — ROOT CAUSE FOUND, 974,772 tiles (10.3% of map).**
+Source: `window-staging/map-variant-sweep-2026-11-08/RECEIPT.md`
+(`sweep.py`, `sweep_result.json` 113 MB, `live-bulk-tiles.tsv` — fresh dump
+9,422,130 tiles). Method: streaming 3-way merge (O(1) memory; in-memory
+version was SIGKILLed/OOM), live bulk map vs global860 + Angelion, NO
+translation normalization; flag iff both refs agree numerically, live
+differs, pair is same-name in our items.xml, ref id is a valid live id.
+**974,772 flagged tiles** — systematic ID-range offset, not individual
+errors. Top pairs: shallow water 4602→4613 (61,364), 4598→4609 (60,991);
+stone wall 376→374 (17,731), 375→373 (17,267) (−2); rocks 4394→4405
+(23,931), 4397→4408 (18,060); mountain 4457→4468 (23,444), 4458→4469
+(21,916); plus grass, debris, swamp, wooden floor. All +11 (or −2/−6).
+Frequency check decisive: live uses BOTH variants (4397 on 19,626 tiles AND
+4408 on 16,560; live 4598 count 81,093 exactly equals Angelion 4609 count
+81,093), refs use the "correct" variant almost exclusively. Flagged tiles
+ARE genuine wrong variants from an earlier map import/conversion — the
+exact import step is NOT identified (Jared: "Not even sure what caused this
+issue in the first place"). Wall check: **0 wall-flagged tiles** (live brick
+walls match refs everywhere after translation).
+Named tiles: (32098,32180,8) LEAVE ALONE (1280 correct; not flagged).
+(32910,32083,9) FIX 4397→4408, 4458→4469 — computed + byte-verified, stamps
+ready (`bulk_stamps.json` + `stamp_single.py` in the sweep receipt dir;
+offsets 68163411/68163415). (32098,32173,8): refs do NOT determine the fix
+(Angelion's 1025 translates to 1270, agrees with live; global860 absent).
+
+**Verify + decide — DECISIONS MADE 2026-11-08 (Jared delegated: "Reason and
+choose").** Source: `window-staging/map-verify-decide-2026-11-08/RECEIPT.md`.
+Cross-check (12 random tiles per pair, 252 total, seed 42): orts2 agrees on
+20/21 top pairs (uses refs' correct ID on 11–12/12 sampled tiles, live's ID
+on 0); 7.7 ground truth confirms the lineage error (live's wrong IDs had
+different 7.7 meanings: 4397=red carpet, 4458=rocks, 4598=sand); Avesta 7.4
+(Jared's addition, on disk at `research-inputs/Avesta/`) confirms terrain +
+stone walls decisively (374/373 not 376/375 on 12/12 tiles, as do d2-7.4,
+extracted-7.4, orts2) and does NOT contradict the sweep anywhere; no top
+pair is a mere 7.4/8.6 floor-look version difference. Zimbadev SILENT (its
+world.otbm covers none of the sampled tiles — different/custom map, not a
+contradiction). Klonera-10.98 not used (10.98 IDs are a different lineage).
+**DECISION (a): APPLY the bulk fix — 965,970 tiles / 1,071,781 ops / 1,967
+pairs**, via W50 method (prover boot + spot-check gate first) when EPERM
+lifts. Fix set = sweep's 974,772 MINUS the weak pair 4609→4614 shallow
+water (8,802 tiles excluded — orts2 was the only dissent, live=1 ref=6 on
+sampled tiles). **DECISION (b): (32098,32173,8) 1270 → 1276.** T-junction
+(walls N, S, W; opening E); 1270 is straight-vertical (N+S only); 1276 is
+the T-junction piece for N+S+W, proven by identical tile (32098,32169,8) =
+1276 with the exact same neighbor pattern (N=1270, S=1270, W=1271,
+E=empty); 1277 is the mirror T-junction (N+S+E). Brick-wall map: 1270 =
+straight vertical (N+S), 1271 = straight horizontal (E+W), 1276 =
+T-junction N+S+W, 1277 = T-junction N+S+E, 1280 = corner/turn. Deploy
+BLOCKED by EPERM (see §6-add2). **Patch chosen over a full re-conversion
+of the true map** (Jared asked 2026-11-08): the 965,970-tile fix IS the
+conversion as a diff — it makes our map match the true map on those tiles;
+a full re-conversion would reset all local edits (bulk map fixes, quest
+stamps, spawns, tutorial NPCs) and require another 7.4→8.6 ID translation —
+the step that caused the original +11 offset.
+
+**Review queue: 941,953 per-tile rows + 1,835 region aggregates (4,725,262
+tiles) — do NOT bulk-apply.** Mostly revision differences (global860 vs
+Angelion). Only revisit specific segments if Jared names an area or
+coal-basin/wall evidence points somewhere.
+
+**W50 RULE (standing, from the bulk-map deploy): NEVER deploy a map without
+its matching fresh cache.** Stamp the map → build fresh cache offline →
+verify fingerprints → deploy all three files together (backup first,
+watchdog held, 0 players, death-gate, revert ready).
 
 ---
 

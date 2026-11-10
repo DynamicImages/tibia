@@ -70,6 +70,19 @@ local function genericQuestChest(player, chest)
     for _, it in pairs(items) do
         player:addItemEx(it:clone(), true)
     end
+    -- Rookgaard tutorial: Santiago's chest (uid 50080) advances the
+    -- tutorial (Canary quest_system1.lua: tutorialIds[50080] = 5).
+    -- This MUST live here, not only in quests/quests.lua: this file's
+    -- aid-2000 registration wins (Actions::registerLuaEvent emplace is
+    -- first-wins; boot logs "Duplicate registered item with aid: 2000"),
+    -- so this copy is the handler that actually serves aid-2000 chests.
+    -- The chest is already stamped in World.otbm at (32032, 32276, 5):
+    -- id 7757, aid 2000, uid 50080, contains coat 3562. Keep in sync
+    -- with the same block in quests/quests.lua.
+    if questId == 50080 then
+        player:sendTutorial(5)
+        player:setStorageValue(Storage.Quest.U8_2.TheBeginningQuest.SantiagoNpcGreetStorage, 3)
+    end
     return true
 end
 

@@ -34,6 +34,14 @@ function action.onUse(player, chest, fromPosition, target, toPosition, isHotkey)
     for _, item in pairs(items) do
         player:addItemEx(item:clone(), true)
     end
+    -- Rookgaard tutorial: Santiago's chest (uid 50080) advances the
+    -- tutorial (Canary quest_system1.lua: tutorialIds[50080] = 5).
+    -- The chest itself is already stamped in World.otbm at
+    -- (32032, 32276, 5): id 7757, aid 2000, uid 50080, contains coat 3562.
+    if questId == 50080 then
+        player:sendTutorial(5)
+        player:setStorageValue(Storage.Quest.U8_2.TheBeginningQuest.SantiagoNpcGreetStorage, 3)
+    end
     return true
 end
 

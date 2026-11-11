@@ -1778,6 +1778,25 @@ Knight kill creaturescript + quests.xml + stamps, Blood Herb turn-in fix
 + setter + quests.xml, Sam's backpack find spot + capacity cases,
 Annihilator clean 36/36 re-run, Pilgrimage F1–F4.
 
+**Update 2026-11-10 (hourly driver, RECEIPT 16 fold-in):** VERIFIED 46 /
+WIRED-UNVERIFIED 11 / PARTIAL 23 / MISSING 47 of 127 — Blood Herb
+WIRED-UNVERIFIED → VERIFIED (probe_bh.py 10/10, receipt §4; residual:
+item 12617 teddy missing from items.xml, 30% branch fails silently),
+Black Knight WIRED-UNVERIFIED → VERIFIED (probe_bk.py, kill run 1 +
+chests run 2 9/10, receipt §5; residual: clean combined 10/10 re-run
+owed), White Raven MISSING → PARTIAL (probe_wr.py 16/18, receipt §6;
+doors blocked by map data — level-door items 1646/1648, map edit owed).
+The §9.2 triage claims (kill script "does not exist", turn-in "removes
+2798", "no accept setter") are superseded by the live proofs.
+Census-table.json + report regenerated from build_census.py CUR
+(verify-restore.py: row diffs []). Still owed: pass2f Explorer Society
+clean re-run — run 13 this run was KILLED by VM restart 3 (~22:52 UTC,
+/tmp log lost; blue turn-in passed in-run, red kill timed out again);
+stone-52-ask break; White Raven door map edit; Blood Herb teddy item
+12617; Sam's find spot + capacity cases; Annihilator clean 36/36
+re-run; Pilgrimage F1–F4. Receipt window-staging/quest-proofs-2026-11-10/
+RECEIPT.md §RECEIPT 17.
+
 **Update 2026-11-10 (quest driver, /i diagnosis — CORRECTS the 2026-11-09
 "/i BROKEN" verdict):** `/i` is NOT broken. Proved live on prover TFS:
 `/storage` + `/pos` reply; `/i 2472` grants (2472 = chest in the serving
@@ -1798,6 +1817,277 @@ receipt goals/tibia-8-6-ot-server/hidden_files/quest-hourly-2026-11-10-slash-i.m
 Prover infra 2026-11-10 11:14 EST: all three write paths OK; MariaDB 3311
 already listening; TFS restarted ×3 (pid 32925, SERVER ONLINE, login +
 /storage verified). Prover lock taken over by this run.
+
+**Update 2026-11-10 (hourly driver, RECEIPT 18 — pass2f run 14):** No grade
+change; census stays VERIFIED 46 / WIRED-UNVERIFIED 11 / PARTIAL 23 /
+MISSING 47 of 127. pass2f run 14: 148/180, chain proven through QL 52.
+Red kill FIXED (corpse 4991 at (32716,32704,7); freshest-pick summon_kill
++ TP-chase) and blue turn-in passed (talk() retry works) — run-12/13
+flake modes closed. Single root cause: stone-52-ask FAIL — the script
+asked Angus, but on the Angus-first path (SpectralStone 40630 = 1) the
+QL-52 branch lives on Mortimer ("The reports from Port Hope have already
+arrived..."); Angus's 52-branch needs SpectralStone == 2 (Mortimer-first
+path). Diagnosed from source (angus.lua:149-152 vs mortimer.lua:149-152;
+identical topic-32 yes-handlers → QL 53 + essence 4840), live-confirmed
+by run 14, fixed in pass2f_explorer_society.py (md5
+949b053815dfd4040c5f0d78c679eb5e) for run 15. No serving bug. All 30 other
+FAILs cascade from QL stuck at 52 (carvings, astral, Lurik, teleports,
+finals) + the documented powder-turnin skip (item 13974 absent) +
+restore-plat-back harness artifact (restore subtracts an ungranted +100
+plat; probe state clean). White Raven door fix spec READY: map edit
+(32171,31936,7) 1646→1642 (N-S wall) and (32169,31933,7) 1648→1644 (E-W
+wall) — orientation proven by full-map scan (1642 NS 5/5, 1644 EW 6/6);
+door_quest.lua entry already correct, no script change; re-probe with
+probe_wr.py after the edit. Map commit LAST with the coordinator.
+Infra: writes green, MariaDB 3311 up (pid 2381), TFS booted pid 22846
+then parked down, lock free. No VM restart this run. Receipt
+window-staging/quest-proofs-2026-11-10/RECEIPT.md §RECEIPT 18; full log
+pass2f-14.log (tee failed on a relative-path quirk — absolute paths for
+tee targets from now on).
+
+**Update 2026-11-10 (hourly driver, RECEIPT 19 — pass2f run 15):** No grade
+change; census stays VERIFIED 46 / WIRED-UNVERIFIED 11 / PARTIAL 23 /
+MISSING 47 of 127. pass2f run 15: 106/179, EXIT=1. Stone-52 Mortimer fix
+PROVEN (ask passed, QL 52 reached, carvings charged 54/55,
+astral-complete + astral-key-56 PASS) — the run-14 blocker is closed.
+Three new root causes, all diagnosed from source + live log, all fixed
+in pass2f_explorer_society.py (md5 9a080fa093b683d5d1699edf6772d3a1) for
+run 16, no serving change: (1) blue-butterfly KILL-TIMEOUT (stochastic
+flake — red passed same run at the same spot, blue passed run 14) cascaded
+QL 13–33 (46 checks); summon_kill now retries once on timeout.
+(2) stone-53-yes was a script expectation error — the yes-handler says
+two lines and say_and_wait returns the first ("Good, just take this
+spectral essence..."); the yes DID fire live (QL 53 + essence granted).
+(3) lurik-dragons-offer None — script talked from (32318,31133,7) but
+Lurik spawns at (32318,31135,7) (world-spawn.xml center 32319,31135 +
+offset -1,0), walkRadius 2; talk tile corrected to the spawn tile.
+Branch condition itself holds (AstralPortals 40644=56, QL=56; crystal
+lurik.lua is the serving file). Remaining FAILs are cascade + the
+documented powder skip + restore-plat-back harness artifact. Next lane:
+pass2f run 16. Isle of Evil re-run DONE 2026-11-10 20:14 (RECEIPT 20):
+chain 2→6 in order, Questline=15, QuestCounter=22, repeat no-farm; grade
+stays PARTIAL (item/map/setter gaps unchanged). Infra: writes green,
+MariaDB 3311 restarted (pid 2088), TFS booted pid 3854 then parked down
+clean, lock free. Receipt
+window-staging/quest-proofs-2026-11-10/RECEIPT.md §RECEIPT 19; full log
+pass2f-15.log.
+
+**Update 2026-11-10 (hourly driver, RECEIPT 22 — pass2f run 19):** No grade
+change; census stays VERIFIED 46 / WIRED-UNVERIFIED 11 / PARTIAL 23 /
+MISSING 47 of 127. pass2f run 19: 131/179. The LoginError killer of runs
+17+18 is SOLVED: two extra Prover logins mid-run kicked the running proof
+(engine `protocolgame.cpp:830-856` + prover `replaceKickOnLogin = true`
+kicks the OLD session with "You are already logged in / Someone is trying
+to access your account?"); set `replaceKickOnLogin = false` in the PROVER
+tree only (`prover-server/tree/config.lua:85`, live server keeps true),
+proven live 6/6 (second login rejected, running session survives,
+logout→re-login pattern still works). Run 19 ran clean through the blue
+butterfly (QL 14, no kick); red killed on attempt 3; plant chain 18→26
+all PASS. Single remaining root cause: ecto Ghost kill 0/3
+(KILL-NODAMAGE, hp=None) cascaded QL 46→62. The run-16 HP fail-fast
+aborts on "no HP drop" but `creature_hp` NEVER updates in the prover
+client, so it aborts on missing feedback, not missing damage — gated it
+on HP ever observed (`pass2f_explorer_society.py` md5
+`0195e14830dfff0714f0e865e5b122a2`, py_compile OK; old full-timeout loop
+killed the ghost in runs 14+15). Next lane: pass2f run 20 with the gated
+fail-fast; on clean, fold Explorer Society → VERIFIED (47). Infra: writes
+green, MariaDB 3311 up, TFS rebooted pid 15880 for the config then parked
+down clean, lock free. Receipt
+window-staging/quest-proofs-2026-11-10/RECEIPT.md §RECEIPT 22; full log
+pass2f-19.log.
+
+**Update 2026-11-11 (hourly driver, RECEIPT 23 — pass2f run 20 killed by the write block, MariaDB died too):** No grade
+change; census stays VERIFIED 46 / WIRED-UNVERIFIED 11 / PARTIAL 23 /
+MISSING 47 of 127. Run 20 died at ~102 s, 18 PASS / 0 FAIL, frozen at
+`angus-pickaxe-ask` — not a quest failure: the VM write block flipped
+mid-run (Python file writes 0-byte everywhere, bash + Node still OK) and
+killed the harness on its own log print (failed flush → traceback write
+fails the same way → silent exit 1, no trace; pass2f has no pass2a-style
+crash guard). Prover MariaDB 3311 died in the same window, ~7 min after
+a clean start (no shutdown line in its log — died without logging),
+leaving TFS DB-dead; TFS parked down clean (pid 9325), lock released,
+MariaDB left dead, no prover retry burned per the body rule. Prover's
+mid-chain state (QL=4 etc.) is unverified but harmless — pass2f
+self-resets before every run. Next lane: when Python writes lift AND
+3311 stays up, re-run pass2f piped through `tee` (Python→pipe writes
+succeed under the block; bash does the file write), and harden pass2f
+with the pass2a crash-path guard. Receipt
+window-staging/quest-proofs-2026-11-10/RECEIPT.md §RECEIPT 23; frozen
+log pass2f-20.log.
+
+**Update 2026-11-11 (hourly driver, RECEIPT 24 — no prover work, infra
+blocked, two verifications landed):** No grade change; census stays
+VERIFIED 46 / WIRED-UNVERIFIED 11 / PARTIAL 23 / MISSING 47 of 127.
+Infra re-test 02:14 EST: bash OK, Node OK, Python writes 0-byte (block
+back, Python form, same as 2026-11-11 ~00:21). Prover MariaDB 3311
+restart attempted once via prover-server/start-mysql.sh: process alive
+(pid 16010) and log says "ready for connections", but it is deaf — no
+mysql.sock / mysqld.pid files created, TCP 3311 connection refused, no
+3311 listener in ss. No prover retry burned per the body rule. Next
+lane unchanged: when Python writes lift AND 3311 stays up, re-run pass2f
+piped through `tee` (run 21). (1) pass2f HARDENED with the pass2a
+crash-path guard (RECEIPT 23's second half, done this run):
+`tools/prover/pass2f_explorer_society.py` md5
+a301c94fba843a62fd56c5c074854fdc — new `crash_restore()` (DB-only: delete
+ES_KEYS + ES_ITEMS, reset Prover to temple; NO coin math, the +100 plat
+may never have been granted) + `__main__` try/except → traceback +
+crash_restore() + exit 2; syntax verified via compile(), no file write.
+Uncommitted (commit ONLY MASTER-LIST.md per body). (2) Rookgaard
+tutorial stage-2 stamp VERIFIED in the serving map: OTBM scan
+(map-scans/otbm_scan.py, bbox 32030–32034/32274–32278/z5) of
+mateuzkl-86/data/world/World.otbm (95,444,483 B, Nov 10 13:49) shows
+tile (32032,32276,5): id 7757 aid 2000 uid 50080, bag 2853, coat 3562 —
+exactly as the quests.lua comment claims. Fix parts (a) map stamp and
+(b) quests.lua branch (commit 8f0ed0ea) are both in place; only the
+prover-test of the full tutorial flow + deploy in a window remain, both
+blocked on the dead prover DB. (Scan exit 120 unexplained, dump
+complete — 20/20 bbox tiles; stderr-to-file line lost to the same
+Python file-write failure that killed run 20.) MASTER-LIST-only commit
+attempted this run and FAILED: `git commit` → `fatal: unable to write
+loose object file: Operation not permitted` (git object writes EPERM);
+HEAD stays be22e1bd, changes staged, push not attempted — commit
+deferred per §8 rule 7, not skipped.
+
+**Update 2026-11-11 (hourly driver, RECEIPT 25 — no prover work, infra
+still blocked, Santiago fix verified by code read):** No grade change;
+census stays VERIFIED 46 / WIRED-UNVERIFIED 11 / PARTIAL 23 / MISSING
+47 of 127. Infra re-test 04:14 EST: bash OK, Node OK, Python writes
+0-byte (block back, Python form — third recurrence in ~4 h). Prover
+MariaDB 3311 restart attempted once via prover-server/start-mysql.sh:
+process alive (pid 15315) but spinning (R state, 2:41 CPU in ~2.5 min
+elapsed) — never created mysql.sock / mysqld.pid, no 3311 listener, no
+new log line since 06:15 UTC; SIGTERM did not stop it, SIGKILL did.
+No prover retry burned per the body rule. Git object writes still
+EPERM (`git hash-object -w` → `fatal: unable to write loose object
+file`), so the 30-file / 1894-insertion 2026-11-10 proof-run batch
+remains uncommitted; commit deferred per §8 rule 7, not skipped.
+census-table.json intact (44,793 B). Santiago stage-2 fix verified by
+code read (complements RECEIPT 24's map-stamp scan): commit 8f0ed0ea
+adds the `if questId == 50080 → sendTutorial(5) + set 50086 to 3`
+branch in BOTH chest handlers (fathers_burden_corpses.lua's
+genericQuestChest, which wins the aid-2000 registration, and
+quests.lua), matching Canary tutorialIds[50080] = 5. No `luac`/`lua`
+binary on PATH, so no local syntax check was possible on the changed
+Lua files. Next lane unchanged: when Python writes lift AND 3311 stays
+up, re-run pass2f (run 21, piped through `tee`) + prover-test the full
+tutorial flow, then deploy in a window.
+
+**Update 2026-11-11 (hourly driver, RECEIPT 26 — run 21 retrospective + run 22 SIGTERM-killed + KILL-NOVIEW fix):** No grade
+change; census stays VERIFIED 46 / WIRED-UNVERIFIED 11 / PARTIAL 23 /
+MISSING 47 of 127. Run 21 (05:14 run, unrecorded until now — 123/178,
+log pass2f-21.log) PROVED the run-19 gated fail-fast: Ghost killed
+(corpse 5993), ecto/dress/stone/astral/Lurik all PASS to QL 62; its only
+failures are the butterfly block (blue 0/3, red 0/3, QL stuck 12),
+plant/urn/bone/powder cascade, 4 carving checks (known client-pos
+artifact), and 3 downstream final-item checks. Explorer Society's gap is
+now precisely the butterfly block + its QL-gated tail (plant 18–26, urn
+27–29, bone 30–32, powder 33). Run 22 (06:17–06:41, this run) got no
+RESULT: SIGTERM at ~23.7 min, mid-astral (elven/memory/runes PASS,
+blue 0/3 again, red killed attempt 1 but chain desynced QL 12→13→14);
+pass2f-22.log is 0 bytes (`tee` EPERM at open in a flipped window —
+only record is the exec-captured stdout). Same minute, mariadbd 9276 +
+TFS 10059 died with no shutdown lines — mechanism unproven, hypothesis
+a ~27-min runtime reap of the run's process tree; run 23 must launch
+detached (nohup + setsid + disown) or keep the launcher in-turn. Fix
+applied (unproven, run 23 to verify): KILL-NOVIEW stale-view abort in
+`tools/prover/pass2f_explorer_society.py` (md5
+45f7956349e3fc6695b41e98b0d038a6, syntax via in-memory compile) —
+prover_client never removes creature entries and moves pos only on
+0x6D/tile updates, so a pos frozen 30 s with ≥4 casts and no HP ever
+observed means the butterfly fled out of view; abort and re-summon
+fresh. Ghost-safe by construction (it approaches, pos updates; a
+static in-view target dies in 1–2 hits) — run 23 must watch the ghost.
+Infra smoke test after the kill: MariaDB restarted + answers, Prover at
+(32665,32735,6), ES storage empty (chain progress never flushed);
+TFS booted pid 2006 SERVER ONLINE; both parked down clean (exact-pid
+SIGTERM; MariaDB "Shutdown complete"). Write block still flapping:
+Python 0-byte at 06:14, all three green at 06:42. No commits/pushes/
+deploys. Receipt window-staging/quest-proofs-2026-11-10/RECEIPT.md
+§RECEIPT 26 (RECEIPT.md 24/25 were never written — their content lives
+in §5-0 only; numbering kept in sync here).
+
+**Update 2026-11-11 (hourly driver, RECEIPT 27 — pass2f run 23 + KILL-SWEEP fix):** No grade
+change; census stays VERIFIED 46 / WIRED-UNVERIFIED 11 / PARTIAL 23 /
+MISSING 47 of 127. Run 23 (124/179, log pass2f-23.log, ~25 min, no mass
+death): infra healthy at start — all three write paths green, MariaDB
+3311 already listening (pid 4568, accounts=2, no restart needed), TFS
+booted pid 5423 SERVER ONLINE. Smoke-test login left a stale "already
+logged in" session and the first launch failed at login; a 60 s settle
+fixed it — lesson: skip the smoke login or wait 60 s before the harness
+logs in. KILL-NOVIEW fired as designed on all 3 blue attempts (14 casts
+each, tracked pos frozen at the summon point, HP never observed) but the
+kill still failed — the butterfly is never hit, not just slow to die.
+Red died on attempt 1 in the same run, same spot (corpse 4991); the
+chain desynced to QL 14 (turn-in answered the blue question) and the
+plant/urn/bone/powder tail stayed QL-gated. Ghost killed again on the
+normal path (KILL-NOVIEW ghost-safe as predicted); everything past the
+block passed to QL 62; carving 4 FAILs (known client-pos artifact);
+final pearls/4847/173 FAIL downstream of the block. Fix applied
+(unproven, run 24 to verify): KILL-SWEEP re-acquire in
+`tools/prover/pass2f_explorer_society.py` (md5
+e990f32f12588bafa2e8023672a9a0f3, syntax via in-memory compile) — when
+the tracked pos freezes 10 s with ≥4 casts and no HP ever observed, TP
+around the last known pos (radius 5, 8 points, one TP per 3 s) to bring
+the fled butterfly back into view; a 0x6D update unfreezes the pos and
+the TP-chase resumes; the 30 s KILL-NOVIEW abort still fires if a full
+sweep finds nothing. Blue's historical kill rate is ~2 in 15+ attempts
+— 3 attempts/run is luck, not a fix; the sweep attacks the mechanism
+(lost view). Parked clean (exact-pid SIGTERM TFS + MariaDB "Shutdown
+complete", lock released). No commits/pushes/deploys. Receipt
+window-staging/quest-proofs-2026-11-10/RECEIPT.md §RECEIPT 27.
+
+**Update 2026-11-11 (hourly driver, Pilgrimage F4 name map COMPLETE — no
+prover):** No grade change; census stays VERIFIED 46 / WIRED-UNVERIFIED
+11 / PARTIAL 23 / MISSING 47 of 127. Prover still blocked: Python writes
+0-byte (07:14 re-test), MariaDB 3311 start attempt died before logging
+(no listener, no process, no new log lines) — no prover retry burned.
+F4 name map finished: all 11 ids the F1 survey left open mapped by exact
+name + description + Canary usage (21401→19084 tears, 21245→18928
+tincture, 21247→18930 chalk, 21448→19132 candle-wax parchment,
+21417/21418/21419→19100/19101/19102 blood-vial trio by description,
+21449→19133 essence, 21249→18932 flute, 21446→19129 ashes,
+21476→19160 skull); every mapping confirmed by the id's use in Canary's
+own gravedigger scripts. Correction to the F1 survey: staged omrabas.lua
+DOES hold 21xxx literals — full sweep found 21452 nail case → 19136
+(Mission76 grant, same dialogue), previously missed. Bonus: map-placed
+brain 10576→9659 (Canary actions_brain.lua). Full table is now 25 ids,
+every 21xxx literal in the staged action script + omrabas + tomruk
+covered, none left unmapped. NOT applied this run (deliberate — renumber
+goes with the F1 import in one pass once the parent calls the era scope;
+git EPERM forbids committing half-applied dirt). Receipt
+window-staging/pilgrimage-f4-namemap-2026-11-11/RECEIPT.md.
+
+**Update 2026-11-11 (hourly driver, Blood Herb era fix — no prover):**
+No grade change; census stays VERIFIED 46 / WIRED-UNVERIFIED 11 /
+PARTIAL 23 / MISSING 47 of 127. Prover still blocked: Python writes
+0-byte (08:14 re-test), MariaDB 3311 dead — no prover retry burned.
+The RECEIPT 16 residual ("12617 torn teddy missing, 30% branch fails
+silently") was an ERA error, not a missing-item error: the torn teddy
+arrived in 9.40 (Bored Mini World Change, Updates/9.40), and 12617 in
+8.6 is the Broken Slicer (8.60 creature product, 1.40 oz, Draken Elite
+loot; OTG + Angelion agree). The probe had also read item identities
+off the modern/Canary table — on the prover (OTG) tree 3454 is a stone
+wall and 3734 has no XML row, while on the SERVING (Mateuzkl) table
+3734 IS the blood herb and 3454 IS the broom, so the live 70% branch
+was correct all along (legacy Wyda.lua's 2798→2324 matches the OTG
+table, not serving — legacy mirror, doesn't serve under crystal). Fix
+applied this run: 30% branch removed from wyda.lua in all three trees
+(monorepo/datapack, client-test/test-server, monorepo/engine/data),
+reward always the broom, luac-clean, zero code refs to 12617 /
+TornTeddyRand remain. Evidence corrected in build_census.py CUR +
+census-table.json (verify-restore.py row diffs [] — also folded in a
+pre-existing Isle of Evil sync slip: the 20:14 isle_proof4 run-2
+re-confirmation lived in the JSON only). Still owed: clean re-probe of
+the fixed wyda.lua; OTB patch for the 8.60 Zao products 12615–12617
+(Esrik shop + Draken loot dead on live; client ids 11659/11660/11661,
+Angelion + OTG OTBs agree); prover-tree sync question (prover
+items.xml/OTB are OTG's, serving is Mateuzkl's — probes must
+name-check items until synced). No deploy, no commit (no repo for
+branch fix/windows-x86-mariadb on this VM — tibia-server has no .git
+and no local repo contains 8f0ed0ea). Receipt
+window-staging/blood-herb-era-fix-2026-11-11/RECEIPT.md.
+
+**Update 2026-11-11 (hourly driver, RECEIPT 28 — infra recovery + /i confirmation + pass2f runs 24–25 + TP-ADJACENT fix):** No grade change; census stays VERIFIED 46 / WIRED-UNVERIFIED 11 / PARTIAL 23 / MISSING 47 of 127. Infra re-tested 10:14 EST: all three write paths green; MariaDB 3311 restarted (pid 11610, answers) + TFS booted (pid 11750, SERVER ONLINE, login OK). A runtime restart ~10:52 killed the whole prover stack mid-run-24 (no shutdown lines, same signature as run-22 SIGTERM); re-tested writes (green), restarted MariaDB (pid 1814) + TFS (pid 1847) and resumed as run 25 — no prover retry burned on a dead stack. `/i` RE-CONFIRMED working with prover-tree-correct IDs (extends the 2026-11-10 diagnosis): `/i 3043,10` (crystal coin) → DB SUM 10, nothing on the ground; `/i 3030,5` (small ruby) merged 10→15; `/i 2392,1` landed in inventory; nonsense name answers "no item". The old failures used serving/8.6 IDs on the prover tree, where 2147="holes" and 2160="wooden railing" (non-pickupable, dropped to ground by design). Prover-tree mappings verified: 3030 small ruby, 3043 crystal coin, 3031 gold, 3035 platinum, 3280 fire sword, 2392 small white pillow. WARNING: canary-src on disk shows a NEWER addItem binding (count items of subType size) that does NOT match the running binary (one stack of N, proved by the +5 merge) — do not "fix" create_item.lua from disk source. Probe state restored (3030=10, 3043=0, 2392=0); the two dropped "holes" stacks on the temple tile deflected run-24's login to (32368,32241,7) (login-pos-temple FAIL) and vanished on the TFS restart (run 25 login-pos-temple PASS). Run 24 (partial, killed by the restart, 66 PASS / 7 FAIL): KILL-SWEEP PROVEN — blue killed (corpse 4993) + turn-in passed, red killed (corpse 4991) + turn-in passed, QL 17; plant reached QL 25, then plant-rose-turnin None (flaky talk, run-12 class). Run 25 (132/180, log pass2f-25.log): blue fully PASS; red KILLED (corpse 4991, KILL-SWEEP fired) but kit-use FAILED 0/8 (QL stuck 15) → plant/urn/bone/powder tail all QL-gated FAIL; everything past the block PASSED to QL 62; carving 4 FAILs (known artifact); final pearls + 4847/173 FAIL (downstream); restore-*-clean PASS. Root cause of the red kit-use miss: after a sweep kill the player is up to 5 tiles from the corpse and walk_adjacent cannot path jungle; corpse decay ruled out (4991/4993 carry no decayTo/duration). Fix applied (unproven, run 26 to verify): TP-ADJACENT before butterfly kit-uses in `tools/prover/pass2f_explorer_society.py` (md5 d193277cde2528635d59f6af4f01165f, syntax via in-memory compile) — TP to cp+1 tile, walk_adjacent still runs as the 1-tile finisher. Parked clean (exact-pid SIGTERM TFS + MariaDB "Shutdown complete", lock released). Receipt window-staging/quest-proofs-2026-11-10/RECEIPT.md §RECEIPT 28.
 
 **PARTIAL 22 (TODO — gaps stated; scripts live unless noted):**
 Children of the Revolution (Zalamon door + a149 lever puzzle + p1p2/display
@@ -2096,6 +2386,16 @@ Do NOT treat as approved. Do NOT ask overnight. Each needs Jared's call.
   push). Mini-client repo is local-only.
 - **Pilgrimage of Ashes — items decision owed.** 0/24 live-testable —
   BLOCKED-BY-ITEMS + MAP-BLOCKED. Parent decision owed.
+  Update 2026-11-11 (quest driver, no prover — F1/F4 source survey,
+  receipt window-staging/pilgrimage-f1-source-survey-2026-11-11/RECEIPT.md):
+  all 40 missing ids exist in OTG and/or Canary (29 in our own
+  items.xml.bak); F4 mechanism RESOLVED — one item flow in two numberings
+  (action script pure OTG, omrabas.lua pure Canary; serving tree proven
+  Canary-numbered via 2148/2160/2671), so the renumber direction is the
+  action script → Canary (5 cross-boundary items + 2 internal pairs
+  mapped; ~11 id mappings left). Renumber NOT applied — it rides with the
+  F1 import once the parent calls era scope. F2/F3 still open (no spawns
+  in either pack).
 - **SD-rune damage-type adjudication.** This fork's Sudden Death =
   COMBAT_DEATHDAMAGE, not energy (real Tibia = energy). Adjudication owed.
   Related: LMM/HMM/SD runes dealt 0 damage to PLAYER targets (root cause

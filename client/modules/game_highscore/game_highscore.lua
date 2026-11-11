@@ -1,18 +1,9 @@
 local highscoreButton = nil
-local worldTypeRadioGroup = nil
 local currentPage = 0
 local countPages = 0
 
 local vocationArray = {}
 local Category = {}
-
-local tempFixworldType = {
-    {0, "Open Pvp"},
-    {1, "Optional Pvp"},
-    {2, "Hardcore Pvp"},
-    {3, "Retro Open Pvp"},
-    {4, "Retro Hardcore Pvp"}
-}
 
 local serverSide = {
     action = 0,
@@ -86,10 +77,6 @@ function highscoreController:onTerminate()
         highscoreButton = nil
     end
 
-    if worldTypeRadioGroup then
-        worldTypeRadioGroup:destroy()
-        worldTypeRadioGroup = nil
-    end
 end
 
 function onProcessHighscores(serverName, world, worldType, battlEye, vocations, categories, page, totalInPages,
@@ -98,18 +85,9 @@ function onProcessHighscores(serverName, world, worldType, battlEye, vocations, 
     Category = table.copy(categories)
     currentPage = page
     countPages = totalInPages
+    serverSide.world = serverName -- Current world only: requests send the current world.
     local ui = highscoreController.ui
     local uiFilters = ui.filters
-
-    if not uiFilters.PanelWorld.isFilled then
-        worldTypeRadioGroup = UIRadioGroup.create()
-        for _, temp in ipairs(tempFixworldType) do
-            local label = g_ui.createWidget("WorldType", uiFilters.PanelWorld)
-            label.text:setText(temp[2])
-            worldTypeRadioGroup:addWidget(label.enabled)
-        end
-        uiFilters.PanelWorld.isFilled = true
-    end
 
     local filterData = {
         {box = uiFilters.vocationBox, data = vocations, label = "All Vocations"},
@@ -126,16 +104,6 @@ function onProcessHighscores(serverName, world, worldType, battlEye, vocations, 
             end
             filter.box.isFilled = true
         end
-    end
-
-    if not uiFilters.BattlEyeBox.isFilled then
-        uiFilters.BattlEyeBox:addOption(battlEye)
-        uiFilters.BattlEyeBox.isFilled = true
-    end
-
-    if not uiFilters.gameWorldBox.isFilled then
-        uiFilters.gameWorldBox:addOption(world ~= "" and world or serverName)
-        uiFilters.gameWorldBox.isFilled = true
     end
 
     local isFirstPage = currentPage == 1
@@ -213,11 +181,10 @@ function createHighscores(list)
         row.rank:setText(entry[1] .. ".")
         row.name:setText(entry[2])
         row.voc:setText(entry[4] == 0 and "None" or getVocation(entry[4]))
-        row.world:setText(entry[5])
         row.level:setText(entry[6])
         row.points:setText(comma_value(entry[8]))
         if playerName:lower() == entry[2]:lower() then
-            for _, widget in pairs({"rank", "name", "voc", "world", "level", "points"}) do
+            for _, widget in pairs({"rank", "name", "voc", "level", "points"}) do
                 row[widget]:setColor("#60f860")
             end
         end

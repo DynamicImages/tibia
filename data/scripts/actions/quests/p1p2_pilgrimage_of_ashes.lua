@@ -481,6 +481,17 @@ estante:register()
 -- Klonera's own commented fallback (Mission73==1 -> Mission74=1). The
 -- "Teste" debug fallback is dropped: without Mission73 the use is a silent
 -- no-op and consumes nothing. Spawns a Chicken at the skull's old tile.
+-- FORCE FLAG (run54, 2026-11-12): createMonster(..., false, true).
+-- The skull tile (33015,32418,11) and all 8 neighbours have ground
+-- 101 earth / 373-382 stone wall, whose OTB entries are blockSolid +
+-- immovable (all three OTBs agree: serving, .bak, OTG, Angelion).
+-- Tile::queryAdd (src/tile.cpp:730-734) rejects creature placement on
+-- such ground even with FLAG_IGNOREBLOCKITEM, so the default call
+-- returns nil silently and no chicken ever appears (proven: pass2g
+-- run5 B12 + diags 2/3/5 all fired M74 with no chicken; /m Chicken
+-- one tile over landed on 354 muddy floor, flags 0x00, and worked).
+-- force=true is the engine's own bypass (map.placeCreature honours
+-- forceLogin) and keeps the exact Klonera position.
 local sacrifici = Action()
 function sacrifici.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	if player:getStorageValue(G.Mission73) == 1 and player:getStorageValue(G.Mission74) < 1 then
@@ -492,7 +503,7 @@ function sacrifici.onUse(player, item, fromPosition, target, toPosition, isHotke
 		player:say("The scroll burns to dust. The magic stutters. Omrabas' soul flees to his old hideaway.", TALKTYPE_MONSTER_SAY)
 		item:remove(1)
 		player:setStorageValue(G.Mission74, 1)
-		Game.createMonster("Chicken", Position(33015, 32418, 11))
+		Game.createMonster("Chicken", Position(33015, 32418, 11), false, true)
 	end
 	return true
 end

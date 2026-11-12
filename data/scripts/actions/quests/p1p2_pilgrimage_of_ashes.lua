@@ -10,7 +10,7 @@
 --   * Pack slop CLEANED, not copied: sacrifici.lua's "Teste" fallback and
 --     Portuguese comment dropped; statue.lua's commented-out 0.4 version
 --     dropped; pyramids2.lua's commented-out fromaid bind ignored (live bind
---     is itemid 21249 + target aids 4663-4667); estante.lua's 0.4 dialect
+--     is itemid 18932 + target aids 4663-4667); estante.lua's 0.4 dialect
 --     modernized and its raw key 157443 mapped to Bookcase (44285) -- see
 --     BOOKCASE NOTE below.
 --   * sacrifici.lua's LIVE Klonera branch is a no-op bug (checks Mission74==1
@@ -27,22 +27,10 @@
 --     (embrace, bless 6), Norf (spiritual, 5), Edala (suns, 4), Eremo
 --     (solitude, 2), Pydar (spark of the phoenix, 3) are all served.
 --
--- ITEM-GAP WARNING (read before proving): our items.xml tops out at id 11703
--- and contains NONE of the Klonera quest items below. Handlers bound to a
--- missing itemid never fire, and addItem of a missing id grants nothing, so
--- the item-blocked legs are DEAD CODE until the items exist in items.xml +
--- OTB (or 8.6-era equivalents are found by name -- none were found for
--- tallow/tincture/fragment/chalk/ashes; near matches only: ashes 2140/7349/
--- 7361, crumpled piece of paper 9188, scroll 2815, candle 8595/8596 -- none
--- adopted without proof). Missing ids: 21245, 21247, 21248, 21249, 21250,
--- 21251, 21394, 21395, 21401, 21402, 21403, 21406, 21407, 21417, 21418, 21419,
--- 21446, 21448, 21449, 21464, 21474, 21476, 21482, 21489, 10576, 9624.
--- Present in our items.xml: 2817 (parchment, flask target), 9625 (statue of
--- Fafnar, key transform target). The 21xxx range is beyond our 8.6 data, so
--- the era question is open: are Drefia quest items in the 8.6 client at all,
--- or post-8.6 content? Do NOT invent substitutes; the prover pass must
--- confirm dead bindings, and the parent decides (items.xml/OTB addition vs.
--- era scope) -- the mechanisms here are correct either way.
+-- F1+F4 APPLIED 2026-11-12: the 26 quest items below now exist in items.xml
+-- + items.otb (Canary numbering, restored from canary-src items.xml and
+-- items.otb.bak node bytes). Present in our items.xml: 2817 (parchment),
+-- 9624 (limestone railing), 9625 (statue of Fafnar).
 --
 -- PACK-EVIDENCE positions (Klonera 10.98 map; map check owed on OUR map):
 -- brain tiles (33025,32332,10) + (33020,32332,10), create (33022,32332,10);
@@ -70,7 +58,7 @@ function amforas.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 			player:setStorageValue(G.Mission06, 1)
 			player:say("You've got an amazing heart!", TALKTYPE_MONSTER_SAY)
 			fromPosition:sendMagicEffect(CONST_ME_HEARTS)
-			player:addItem(21394, 1)
+			player:addItem(19077, 1)
 		else
 			player:say("Keep it trying!", TALKTYPE_MONSTER_SAY)
 			fromPosition:sendMagicEffect(CONST_ME_POFF)
@@ -83,18 +71,18 @@ end
 amforas:aid(4630)
 amforas:register()
 
--- Mission 08 -> 09: brain (aid 4631). Both brain tiles must hold item 10576.
+-- Mission 08 -> 09: brain (aid 4631). Both brain tiles must hold item 9659.
 local brain = Action()
 function brain.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	if player:getStorageValue(G.Mission08) == 1 and player:getStorageValue(G.Mission09) < 1 then
 		local leftTile = Tile(Position(33025, 32332, 10))
 		local rightTile = Tile(Position(33020, 32332, 10))
-		if leftTile and rightTile and leftTile:getItemById(10576) and rightTile:getItemById(10576) then
+		if leftTile and rightTile and leftTile:getItemById(9659) and rightTile:getItemById(9659) then
 			player:setStorageValue(G.Mission09, 1)
 			player:say("<brzzl> <frzzp> <fsssh>", TALKTYPE_MONSTER_SAY)
-			leftTile:getItemById(10576):remove(1)
-			rightTile:getItemById(10576):remove(1)
-			Game.createItem(21395, 1, Position(33022, 32332, 10))
+			leftTile:getItemById(9659):remove(1)
+			rightTile:getItemById(9659):remove(1)
+			Game.createItem(19078, 1, Position(33022, 32332, 10))
 		else
 			player:say("No brains", TALKTYPE_MONSTER_SAY)
 		end
@@ -106,7 +94,7 @@ end
 brain:aid(4631)
 brain:register()
 
--- Mission 11 -> 12: flask (item 21402) on parchment (item 2817).
+-- Mission 11 -> 12: flask (item 19085) on parchment (item 2817).
 local flask = Action()
 function flask.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	if not target then
@@ -115,15 +103,15 @@ function flask.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	if player:getStorageValue(G.Mission11) == 1 and player:getStorageValue(G.Mission12) < 1 and target:getId() == 2817 then
 		player:setStorageValue(G.Mission12, 1)
 		player:say("Done! Report back to Omrabas.", TALKTYPE_MONSTER_SAY)
-		player:addItem(21403, 1)
+		player:addItem(19086, 1)
 		item:remove(1)
 	end
 	return true
 end
-flask:id(21402)
+flask:id(19085)
 flask:register()
 
--- Mission 14 -> 15: dragon tears (item 21401) on aid 4632. Costs 3 tears.
+-- Mission 14 -> 15: dragon tears (item 19084) on aid 4632. Costs 3 tears.
 local tears = Action()
 function tears.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	if not target then
@@ -136,10 +124,10 @@ function tears.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	end
 	return true
 end
-tears:id(21401)
+tears:id(19084)
 tears:register()
 
--- Mission 17 -> 19: bones (item 21407) on aid 4633. Grants hallowed bone.
+-- Mission 17 -> 19: bones (item 19090) on aid 4633. Grants hallowed bone.
 local bones = Action()
 function bones.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	if not target then
@@ -147,15 +135,15 @@ function bones.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	end
 	if player:getStorageValue(G.Mission17) == 1 and player:getStorageValue(G.Mission19) < 1 and target:getActionId() == 4633 then
 		player:setStorageValue(G.Mission19, 1)
-		player:addItem(21406, 1)
+		player:addItem(19089, 1)
 		item:remove(1)
 	end
 	return true
 end
-bones:id(21407)
+bones:id(19090)
 bones:register()
 
--- Mission 19 -> 20: hallowed bone (item 21406) on aid 4634.
+-- Mission 19 -> 20: hallowed bone (item 19089) on aid 4634.
 local hallowed = Action()
 function hallowed.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	if not target then
@@ -168,7 +156,7 @@ function hallowed.onUse(player, item, fromPosition, target, toPosition, isHotkey
 	end
 	return true
 end
-hallowed:id(21406)
+hallowed:id(19089)
 hallowed:register()
 
 -- Mission 20 -> 25: statue (aid 4636).
@@ -184,7 +172,7 @@ end
 statue:aid(4636)
 statue:register()
 
--- Mission 23 -> 24: blood tincture (item 21245) on aid 4635.
+-- Mission 23 -> 24: blood tincture (item 18928) on aid 4635.
 local tincture = Action()
 function tincture.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	if not target then
@@ -197,10 +185,10 @@ function tincture.onUse(player, item, fromPosition, target, toPosition, isHotkey
 	end
 	return true
 end
-tincture:id(21245)
+tincture:id(18928)
 tincture:register()
 
--- Mission 27 -> 28: chalk (item 21247) on aid 4637. Creates ashes 21446.
+-- Mission 27 -> 28: chalk (item 18930) on aid 4637. Creates ashes 19129.
 local chalk = Action()
 function chalk.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	if not target then
@@ -209,15 +197,15 @@ function chalk.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	if player:getStorageValue(G.Mission27) == 1 and player:getStorageValue(G.Mission28) < 1 and target:getActionId() == 4637 then
 		player:setStorageValue(G.Mission28, 1)
 		player:say("The flame wavers as it engulfs the chalk. Strange ashes appear beside it.", TALKTYPE_MONSTER_SAY)
-		Game.createItem(21446, 1, Position(32983, 32376, 11))
+		Game.createItem(19129, 1, Position(32983, 32376, 11))
 		item:remove(1)
 	end
 	return true
 end
-chalk:id(21247)
+chalk:id(18930)
 chalk:register()
 
--- Mission 28 -> 29: ashes (item 21446) on aid 4638.
+-- Mission 28 -> 29: ashes (item 19129) on aid 4638.
 local ashes = Action()
 function ashes.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	if not target then
@@ -230,10 +218,10 @@ function ashes.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	end
 	return true
 end
-ashes:id(21446)
+ashes:id(19129)
 ashes:register()
 
--- Mission 31: key (item 21482) on aid 4639. Transforms statue 9624 -> 9625.
+-- Mission 31: key (item 19166) on aid 4639. Transforms statue 9624 -> 9625.
 local key = Action()
 function key.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	if not target then
@@ -250,10 +238,10 @@ function key.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	end
 	return true
 end
-key:id(21482)
+key:id(19166)
 key:register()
 
--- Mission 31 -> 32: candles (item 21448) on aid 4640. Grants 3 tallow candles.
+-- Mission 31 -> 32: candles (item 19132) on aid 4640. Grants 3 tallow candles.
 local candles = Action()
 function candles.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	if not target then
@@ -262,15 +250,15 @@ function candles.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	if player:getStorageValue(G.Mission31) == 1 and player:getStorageValue(G.Mission32) < 1 and target:getActionId() == 4640 then
 		player:setStorageValue(G.Mission32, 1)
 		player:say("Reading the parchment, you identify three human tallow candles and pocket them.", TALKTYPE_MONSTER_SAY)
-		player:addItem(21248, 3)
+		player:addItem(18931, 3)
 		item:remove(1)
 	end
 	return true
 end
-candles:id(21448)
+candles:id(19132)
 candles:register()
 
--- Mission 32 -> 32a -> 32b -> 33: tallow candle (item 21248) used ON the
+-- Mission 32 -> 32a -> 32b -> 33: tallow candle (item 18931) used ON the
 -- monk statues (target aids 4641/4642/4643, in order). Bound by the USED
 -- itemid, not by the target aids (use-with fires the used item's action).
 local monkSteps = {
@@ -291,14 +279,14 @@ function monks.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	end
 	return true
 end
-monks:id(21248)
+monks:id(18931)
 monks:register()
 
--- Mission 36 -> 36a -> 37: blood vial (item 21417) used ON target aids
+-- Mission 36 -> 36a -> 37: blood vial (item 19100) used ON target aids
 -- 4644/4645. Bound by the USED itemid.
 local bloodSteps = {
-	[4644] = { from = G.Mission36, to = G.Mission36a, grant = 21418, text = "The blood in the vial is of a deep, ruby red." },
-	[4645] = { from = G.Mission36a, to = G.Mission37, grant = 21419, text = "The blood in the vial is of a strange colour, as if tainted." },
+	[4644] = { from = G.Mission36, to = G.Mission36a, grant = 19101, text = "The blood in the vial is of a deep, ruby red." },
+	[4645] = { from = G.Mission36a, to = G.Mission37, grant = 19102, text = "The blood in the vial is of a strange colour, as if tainted." },
 }
 local blood = Action()
 function blood.onUse(player, item, fromPosition, target, toPosition, isHotkey)
@@ -314,10 +302,10 @@ function blood.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	end
 	return true
 end
-blood:id(21417)
+blood:id(19100)
 blood:register()
 
--- Mission 38 -> 38a -> 38b -> 38c -> 39: pyramid (item 21449) used ON target
+-- Mission 38 -> 38a -> 38b -> 38c -> 39: pyramid (item 19133) used ON target
 -- aids 4646/4647/4648/4649 (in order). Bound by the USED itemid.
 local pyramidSteps = {
 	[4646] = { from = G.Mission38, to = G.Mission38a },
@@ -338,7 +326,7 @@ function pyramids.onUse(player, item, fromPosition, target, toPosition, isHotkey
 	end
 	return true
 end
-pyramids:id(21449)
+pyramids:id(19133)
 pyramids:register()
 
 -- Mission 39 -> 40: lever (aid 4650).
@@ -376,7 +364,7 @@ for aid, _ in pairs(inscriptionSteps) do
 	action:register()
 end
 
--- Mission 52 -> 53, and 53 -> 55: second key (item 21489) on aid 4661.
+-- Mission 52 -> 53, and 53 -> 55: second key (item 19173) on aid 4661.
 local key2 = Action()
 function key2.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	if not target then
@@ -398,7 +386,7 @@ function key2.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	end
 	return true
 end
-key2:id(21489)
+key2:id(19173)
 key2:register()
 
 -- Mission 53 -> 54 (+55): scroll (aid 4662).
@@ -415,7 +403,7 @@ end
 scroll:aid(4662)
 scroll:register()
 
--- Mission 59 -> 60: necromancer cape (item 21464, used on self).
+-- Mission 59 -> 60: necromancer cape (item 19148, used on self).
 local cape = Action()
 function cape.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	if player:getStorageValue(G.Mission59) == 1 and player:getStorageValue(G.Mission60) < 1 then
@@ -426,10 +414,10 @@ function cape.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	end
 	return true
 end
-cape:id(21464)
+cape:id(19148)
 cape:register()
 
--- Mission 61 -> 62 -> 63 -> 64 -> 65 -> 66: second pyramid (item 21249)
+-- Mission 61 -> 62 -> 63 -> 64 -> 65 -> 66: second pyramid (item 18932)
 -- used ON target aids 4663/4664/4665/4666/4667 (in order). Klonera's
 -- fromaid bind is commented out; the live bind is the used itemid +
 -- target aids. Bound by the USED itemid.
@@ -456,7 +444,7 @@ function pyramids2.onUse(player, item, fromPosition, target, toPosition, isHotke
 	end
 	return true
 end
-pyramids2:id(21249)
+pyramids2:id(18932)
 pyramids2:register()
 
 -- Mission 67 -> 68: box (uid 4663). Grants incantation fragment.
@@ -465,7 +453,7 @@ function caixa.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	if player:getStorageValue(G.Mission67) == 1 and player:getStorageValue(G.Mission68) < 1 then
 		player:setStorageValue(G.Mission68, 1)
 		player:say("You have found an incantation fragment.", TALKTYPE_MONSTER_SAY)
-		player:addItem(21250, 1)
+		player:addItem(18933, 1)
 	end
 	return true
 end
@@ -478,7 +466,7 @@ local estante = Action()
 function estante.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	if player:getStorageValue(G.Bookcase) < 1 then
 		player:setStorageValue(G.Bookcase, 1)
-		player:addItem(21474, 1)
+		player:addItem(19158, 1)
 		player:say("You have found a crumpled paper.", TALKTYPE_MONSTER_SAY)
 	else
 		player:say("You've picked up here.", TALKTYPE_MONSTER_SAY)
@@ -488,7 +476,7 @@ end
 estante:aid(4669)
 estante:register()
 
--- Mission 73 -> 74: sacrifice scroll (item 21251). Klonera's live branch is
+-- Mission 73 -> 74: sacrifice scroll (item 18934). Klonera's live branch is
 -- a no-op bug (checks Mission74==1, sets Mission74=1); this port adopts
 -- Klonera's own commented fallback (Mission73==1 -> Mission74=1). The
 -- "Teste" debug fallback is dropped: without Mission73 the use is a silent
@@ -497,7 +485,7 @@ local sacrifici = Action()
 function sacrifici.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	if player:getStorageValue(G.Mission73) == 1 and player:getStorageValue(G.Mission74) < 1 then
 		local skullTile = Tile(Position(33015, 32418, 11))
-		local skull = skullTile and skullTile:getItemById(21476)
+		local skull = skullTile and skullTile:getItemById(19160)
 		if skull then
 			skull:remove(1)
 		end
@@ -508,5 +496,5 @@ function sacrifici.onUse(player, item, fromPosition, target, toPosition, isHotke
 	end
 	return true
 end
-sacrifici:id(21251)
+sacrifici:id(18934)
 sacrifici:register()

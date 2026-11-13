@@ -79,14 +79,21 @@
 --   * froglever teleport (32754,31470,7) is PACK-EVIDENCE (Questlog map);
 --     map check owed on OUR map.
 --   * Door ids (8551-8555) are rain barrels/palisade/gate in 8.6, NOT
---     doors: the Isle door handlers are MAP-BLOCKED until the map's actual
---     door ids at the sealed positions are confirmed. The transform (+1)
---     is generic (works for any closed->open pair with open = closed+1);
---     only the already-open guards (8552/8554) are id-sensitive.
---   * Lever states (1945/1946) are "mill" in 8.6, NOT levers: froglever's
---     state checks use named locals (FROG_OFF/FROG_ON) so the prover fix
---     is a constant swap once the map's lever ids are known (candidates:
---     levers 8911-8914, 9125/9126; switches 2772/2773, 7886).
+--     doors -- RESOLVED 2026-11-13 (hourly driver, RECEIPT 73): the
+--     map's doors at the Questlog UID positions are real doors
+--     (7721 at the note door, 7723 at steam + punish doors), verified
+--     by OTBM dump of both maps at the same coordinates; the guards
+--     now check the open-door ids 7722/7724 and the +1 transform
+--     holds (7721->7722, 7723->7724). UIDs 2100/2101/2103/2105/2106
+--     stamped in the PROVER map this run (stamps JSON in the receipt
+--     dir); live-map deploy still owed in a window.
+--   * Lever states (1945/1946) are "mill" in 8.6, NOT levers -- RESOLVED
+--     2026-11-13 (hourly driver, RECEIPT 73): the map's lever at the
+--     Questlog position (32756,31469,6) is a 2772 switch (+2317 counter);
+--     FROG_OFF/FROG_ON are now 2772/2773. The teleport destination
+--     (32754,31470,7) is VOID in both maps (no tile at all) -- the
+--     prover test this run records what the engine actually does
+--     there; the pack's own behaviour, not a local invention.
 --   * The zimbadev Isle ENTRY stepin (fast-quest/p1p2/p2-isle-of-evil/) is
 --     a DIFFERENT pack and is NOT merged here (one numbering per quest,
 --     never mixed across packs). It stays unapplied in fast-quest/.
@@ -94,8 +101,13 @@
 local I = Storage.Quest.U8_5.TheIsleOfEvil
 
 -- Questlog lever states (froglever); see LEVER NOTE in the header.
-local FROG_OFF = 1945
-local FROG_ON = 1946
+-- REBOUND 2026-11-13 (hourly driver, RECEIPT 73): the map's lever at
+-- the Questlog position (32756,31469,6) is a 2772 switch, not a 1945
+-- mill (Questlog's own map has the mill there; ours has 2772 + 2317
+-- counter on the same tile, verified by OTBM dump). Switches pair
+-- 2772<->2773.
+local FROG_OFF = 2772
+local FROG_ON = 2773
 
 -- Corpse chain: corpse id -> {from, to, rewards, priorName}.
 -- from = required CorpseChain value; to = value after looting.
@@ -209,7 +221,13 @@ heatedPunisher:register()
 -- Note box (uid 2101): first use grants the note item + sets its text.
 -- Note item is 9204 ("old pirate poem") since 2026-11-12 (RECEIPT 63):
 -- Questlog's 10122 cannot enter inventory (OTB flags 0x2000).
--- This leg is MAP-BLOCKED only (no UID 2101 box on our map yet).
+-- RESOLVED 2026-11-13 (hourly driver, RECEIPT 73): the map's box at
+-- the Questlog position (32674,31989,14) is a 2469 box (aid 2000, uid
+-- 45102, containing blank paper 642) -- the 45102 stamp is orphaned
+-- (no handler binds uid 45102 anywhere; the legacy Rapanaio quest
+-- that minted the 451xx range is dead -- crystalserver Rapanaio
+-- serves instead). UID 2101 replaces 45102 in the PROVER map this
+-- run; live-map deploy still owed in a window.
 local NOTE_TEXT = "Eventually we reached an island that was thoroughly evil. It took all our courage and bravery to make our way through the dangerous territory to the dominating structure of the evil tower that loomed over the whole isle. We were well aware that the master of that tower had to be the epitome of evil and we had to enter his tower, regardless of the dangers involved. Only few had ever reached the isle and none of them had ever returned to tell the tale. But we were there and knew that it was our destiny to face the master of the isle. Retreat was not an option. We braved all the dangers that the isle seemed to throw against us and finally stood in front of the tower. Who would carry on our work if we failed? We knew if we did not stop the master of this isle, it might take decades until somebody else would find this isle and then it might be too late to stop the fiendish plot that threatened the whole world."
 local note = Action()
 function note.onUse(player, item, fromPosition, target, toPosition, isHotkey)
@@ -235,10 +253,14 @@ note:register()
 local SEALED_MESSAGE = "This door seems to be sealed against unwanted intruders."
 
 -- Note door (uid 2100): opens once Questline >= 1 (quest started).
+-- REBOUND 2026-11-13 (hourly driver, RECEIPT 73): the map's door at
+-- the Questlog position (32678,31990,14) is closed door 7721, not
+-- rain barrel 8551 -- so the already-open guard is 7722 (open door),
+-- not 8552. The +1 transform is unchanged (7721->7722).
 local notedoor = Action()
 function notedoor.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	if player:getStorageValue(I.Questline) >= 1 then
-		if item:getId() == 8552 then
+		if item:getId() == 7722 then
 			return false
 		end
 		item:transform(item:getId() + 1)
@@ -254,10 +276,13 @@ notedoor:register()
 -- Punish door (uid 2106): opens while the worm task is underway and the
 -- punish fee is unpaid (PunishFee == -1). NOTE: PunishFee is set nowhere
 -- in the Questlog files -- the fee-payment step is owed (see header).
+-- REBOUND 2026-11-13 (hourly driver, RECEIPT 73): the map's door at
+-- the Questlog position (32576,31923,12) is closed door 7723, not rain
+-- barrel 8553 -- already-open guard is 7724, not 8554.
 local punishdoor = Action()
 function punishdoor.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	if player:getStorageValue(I.RightWorm) >= 0 and player:getStorageValue(I.PunishFee) == -1 then
-		if item:getId() == 8554 then
+		if item:getId() == 7724 then
 			return false
 		end
 		item:transform(item:getId() + 1)
@@ -272,10 +297,13 @@ punishdoor:register()
 
 -- Steam door (uid 2105): opens once Questline >= 13; first passage through
 -- an unset counter sets QuestCounter = 20.
+-- REBOUND 2026-11-13 (hourly driver, RECEIPT 73): the map's door at
+-- the Questlog position (32681,31992,14) is closed door 7723, not rain
+-- barrel 8553 -- already-open guard is 7724, not 8554.
 local steamdoor = Action()
 function steamdoor.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	if player:getStorageValue(I.Questline) >= 13 then
-		if item:getId() == 8554 then
+		if item:getId() == 7724 then
 			return false
 		end
 		item:transform(item:getId() + 1)

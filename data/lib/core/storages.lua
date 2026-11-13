@@ -513,6 +513,10 @@ Storage = {
 				Passage = 10135,
 				Diary = 10136,
 				Door = 10137,
+				-- Abbot's permission (leak-flat key 62, cf. the
+				-- FamilyBrooch.Brooch = 9000 precedent): set by
+				-- Costello's "passage" grant, read by Captain Jack.
+				AbbotPermission = 62,
 			},
 			VoodooDoll = {},
 		},
@@ -1513,8 +1517,19 @@ Storage = {
 				},
 			},
 			LoneMedusa = 42503,
-			PilgrimageOfAshes = {},
-			ShadowsOfYalahar = {},
+			PilgrimageOfAshes = {
+				-- Pilgrimage of Ashes (8.50): 0 = not on pilgrimage,
+				-- 1 = on pilgrimage (started at a city guide).
+				Questline = 42511,
+			},
+			ShadowsOfYalahar = {
+				-- Hourly driver 2026-11-13 (RECEIPT 73): minted so the
+				-- crystalserver Scutty dialogue's availability gate can
+				-- evaluate; no other file consumes these yet. Free range
+				-- 42512-42550 (42511 is PilgrimageOfAshes.Questline).
+				Mission01 = 42516,
+				ResearchScutty = 42517,
+			},
 			TheIsleOfEvil = {
 				-- Port-queue 2026-10-30 (Questlog pack structure, OUR numbers).
 				-- Mirrors Questlog keys 1:1: Questline<-100000, NoteFlag<-100001,
@@ -1529,6 +1544,15 @@ Storage = {
 				CorpseChain = 42508,
 				PunishFee = 42509,
 				QuestCounter = 42510,
+				-- Hourly driver 2026-11-13 (RECEIPT 73): Scutty dialogue
+				-- keys (crystalserver/services/scutty.lua gates on all
+				-- four; none are set anywhere in the Questlog pack --
+				-- the Mission04=1 setter itself is still owed, see the
+				-- Scutty transcript task). Minted in the free 42512+ range.
+				Mission04 = 42512,
+				Mission04MustPay = 42513,
+				Mission04WormCount = 42514,
+				Door_04 = 42515,
 			},
 			TheLightbearer = {},
 			TheScatterbrainedSorcerer = {},

@@ -7719,6 +7719,7 @@
   </spawn>
   <spawn centerx="32189" centery="31957" centerz="6" radius="1">
     <npc name="Dalbrect2" x="1" y="0" z="6" spawntime="60"/>
+    <npc name="Captain Jack" x="0" y="0" z="6" spawntime="60"/>
   </spawn>
   <spawn centerx="32726" centery="31980" centerz="6" radius="4">
     <npc name="Wyda" x="-2" y="-4" z="6" spawntime="60"/>
@@ -66768,6 +66769,13 @@
 	</spawn>
 <spawn centerx="33168" centery="31809" centerz="6" radius="1">
 		<npc name="Rashid" x="0" y="0" z="6" spawntime="60" />
+	</spawn>
+	<!-- A Father's Burden: Tereban was spawnless (NPC file ported Batch 15,
+	     no spawn entry anywhere). Position from ORTS2 map-spawn.xml
+	     (33170,31807,6, radius 1); tile verified on the serving map
+	     2026-11-13 (ground 416 at (33170,31807,6)). Added run 71. -->
+	<spawn centerx="33170" centery="31807" centerz="6" radius="1">
+		<npc name="Tereban" x="0" y="0" z="6" spawntime="60" />
 	</spawn>
 <spawn centerx="32330" centery="31782" centerz="6" radius="1">
 		<npc name="Rashid" x="0" y="0" z="6" spawntime="60" />

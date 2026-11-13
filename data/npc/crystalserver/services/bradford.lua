@@ -47,8 +47,8 @@ npcType.onThink = function(npc, interval)
 end
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
-npcHandler:setMessage(MESSAGE_GREET, "Greetings, traveller Player.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Farewell, Player.")
+npcHandler:setMessage(MESSAGE_GREET, "Greetings, traveller |PLAYERNAME|.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Farewell, |PLAYERNAME|.")
 keywordHandler:addKeyword({ "carlin" }, StdModule.say, { npcHandler = npcHandler, text = "In Carlin the arts are held in high value. I'd love to visit that city one day. If I only wouldn't get seasick that easily." })
 keywordHandler:addKeyword({ "charlotta" }, StdModule.say, { npcHandler = npcHandler, text = "Charlotta is a healer who is knowledgeable about herbs and such. She's done many good things for the society." })
 keywordHandler:addKeyword({ "chondur" }, StdModule.say, { npcHandler = npcHandler, text = "Chondur is some reclusive sage that lives, hidden from disturbing people, on some remote but beautiful isle." })

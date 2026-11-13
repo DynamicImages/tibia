@@ -15,5 +15,5 @@ handler:setGreetKeywords({"hi"})
 handler:setFarewellKeywords({"bye"})
 
 local greet = handler:keyword(handler.greetWords)
-greet:setGreetResponse({"Hi, Player! Nice to meet you again. You already got your observer tapestry!"})
+greet:setGreetResponse({"Hi, |PLAYERNAME|! Nice to meet you again. You already got your observer tapestry!"})
 

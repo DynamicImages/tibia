@@ -25,7 +25,7 @@ local handler = NpcsHandler(npcType)
 handler:setGreetKeywords({"hi"})
 handler:setGreetResponse({"Hello! I've been expecting you."})
 handler:setFarewellKeywords({"bye"})
-handler:setFarewellResponse({"Keep up your good work, Player."})
+handler:setFarewellResponse({"Keep up your good work, |PLAYERNAME|."})
 
 local greet = handler:keyword(handler.greetWords)
 greet:setGreetResponse({"Hello! I've been expecting you."})

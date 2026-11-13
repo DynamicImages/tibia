@@ -225,7 +225,7 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setMessage(MESSAGE_GREET, "Greetings, traveller |PLAYERNAME|. Is there anything I can {do for you}?")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Bye, Player Bye.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Bye, |PLAYERNAME| Bye.")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 

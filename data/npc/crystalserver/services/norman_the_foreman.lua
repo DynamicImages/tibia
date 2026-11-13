@@ -51,7 +51,7 @@ end
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 npcHandler:setMessage(MESSAGE_GREET, "Hello friend. You lookin' for a job? I could use a hand here.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Godspeed to ye, Player!")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Godspeed to ye, |PLAYERNAME|!")
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

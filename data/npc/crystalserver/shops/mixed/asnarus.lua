@@ -51,7 +51,7 @@ npcType.onCloseChannel = function(npc, creature)
 end
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
-npcHandler:setMessage(MESSAGE_GREET, "Good day, Player. Ask me for a trade.")
+npcHandler:setMessage(MESSAGE_GREET, "Good day, |PLAYERNAME|. Ask me for a trade.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Bye.")
 keywordHandler:addKeyword({ "trade" }, StdModule.say, { npcHandler = npcHandler, text = "Sure, take a look. Or do you want to look merely at potions, runes or distance weapons?" })
 keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am called Asnarus." })

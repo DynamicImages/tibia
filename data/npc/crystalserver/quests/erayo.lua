@@ -128,7 +128,7 @@ local function onReleaseFocus(npc, creature)
 end
 
 npcHandler:setMessage(MESSAGE_GREET, "What the... I mean, of course I sensed you.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Watch your back, Player.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Watch your back, |PLAYERNAME|.")
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:setCallback(CALLBACK_REMOVE_INTERACTION, onReleaseFocus)

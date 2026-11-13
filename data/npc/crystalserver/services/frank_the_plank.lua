@@ -52,9 +52,9 @@ end
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 npcHandler:setMessage(MESSAGE_GREET, "Hello, friend! Norman told me someone would bring us supplies. Do you have a pathfinder kit with you?")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Bye, Player.")
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "Hello again, Player. Your job is done here for today. Thanks again and go back to Norman." })
-keywordHandler:addKeyword({ "mission" }, StdModule.say, { npcHandler = npcHandler, text = "Hello again, Player. Your job is done here for today. Thanks again and go back to Norman." })
+npcHandler:setMessage(MESSAGE_FAREWELL, "Bye, |PLAYERNAME|.")
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "Hello again, |PLAYERNAME|. Your job is done here for today. Thanks again and go back to Norman." })
+keywordHandler:addKeyword({ "mission" }, StdModule.say, { npcHandler = npcHandler, text = "Hello again, |PLAYERNAME|. Your job is done here for today. Thanks again and go back to Norman." })
 keywordHandler:addKeyword({ "venore" }, StdModule.say, { npcHandler = npcHandler, text = "Best place to live in. Thrivin' city. Best manufacturers of wood, famous for its 'haute cuisine' Venorean spice and has got the nicest shops with lots of frills for the lady while a man can enjoy a quiet game o' cards or dograces, if ya get my drift." })
 keywordHandler:addKeyword({ "dograces" }, StdModule.say, { npcHandler = npcHandler, text = "Our Venore's the only city with an official gambling license. Famous for its dog races throughout Tibia's lands! ... You'll find the races in the city centre. For a small fee, I can name ye the dog that's sure to win. <winks>" })
 keywordHandler:addKeyword({ "dog races" }, StdModule.say, { npcHandler = npcHandler, text = "Our Venore's the only city with an official gambling license. Famous for its dog races throughout Tibia's lands! ... You'll find the races in the city centre. For a small fee, I can name ye the dog that's sure to win. <winks>" })

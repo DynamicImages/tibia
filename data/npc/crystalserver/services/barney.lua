@@ -51,7 +51,7 @@ npcType.onCloseChannel = function(npc, creature)
 end
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
-npcHandler:setMessage(MESSAGE_GREET, "Hello, but would you be so kind not to dig here, Player? This is my spot!")
+npcHandler:setMessage(MESSAGE_GREET, "Hello, but would you be so kind not to dig here, |PLAYERNAME|? This is my spot!")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Yes, yes, bye already.")
 keywordHandler:addKeyword({ "cursed" }, StdModule.say, { npcHandler = npcHandler, text = "Listen, mate, the sun is shining, the sky is blue, and I really don't feel like talking about curses and ghosts." })
 keywordHandler:addKeyword({ "dig" }, StdModule.say, { npcHandler = npcHandler, text = "Yep, no treasure without digging. That's how it has always been and always will be." })

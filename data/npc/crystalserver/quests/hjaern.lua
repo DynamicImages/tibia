@@ -380,7 +380,7 @@ keywordHandler:addKeyword({ "support spells" }, StdModule.say, { npcHandler = np
 keywordHandler:addKeyword({ "spells" }, StdModule.say, { npcHandler = npcHandler, text = "I can teach you {Attack spells}, {Healing spells} and {Support spells}." })
 
 npcHandler:setMessage(MESSAGE_GREET, "Be greeted, |PLAYERNAME|. The {spiritual} world looks upon you and your deeds.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, Player")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, |PLAYERNAME|")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 

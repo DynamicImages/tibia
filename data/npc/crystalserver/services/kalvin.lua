@@ -51,8 +51,8 @@ npcType.onCloseChannel = function(npc, creature)
 end
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
-npcHandler:setMessage(MESSAGE_GREET, "Be greeted, player! If you need information about outfits, I'm your man.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, player.")
+npcHandler:setMessage(MESSAGE_GREET, "Be greeted, |PLAYERNAME|! If you need information about outfits, I'm your man.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, |PLAYERNAME|.")
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I'm an apprentice of Hugo. My current task is to inform everyone about our summer collection." })
 keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Kalvin." })
 keywordHandler:addKeyword({ "hugo" }, StdModule.say, { npcHandler = npcHandler, text = "I hope that one day I will have grand visions, too." })

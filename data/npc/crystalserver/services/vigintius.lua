@@ -51,7 +51,7 @@ npcType.onCloseChannel = function(npc, creature)
 end
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
-npcHandler:setMessage(MESSAGE_GREET, "Hi there, Player It's always a joy to follow your newest heroic deeds in Tibia.")
+npcHandler:setMessage(MESSAGE_GREET, "Hi there, |PLAYERNAME| It's always a joy to follow your newest heroic deeds in Tibia.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "You're already leaving? Well, enjoy the party then!")
 
 -- npcType registering the npcConfig table

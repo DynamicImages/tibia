@@ -76,7 +76,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		if player:getSex() == PLAYERSEX_MALE and not player:hasOutfit(130, 2) then
 			if MsgContains(message, "yes") then
 				if player:getItemCount(5903) == 1 then
-					npcHandler:say("I bow to you, player, and hereby grant you the right to wear Ferumbras' hat as accessory. Congratulations!", npc, creature)
+					npcHandler:say("I bow to you, |PLAYERNAME|, and hereby grant you the right to wear Ferumbras' hat as accessory. Congratulations!", npc, creature)
 					player:removeItem(5903, 1)
 					player:addOutfitAddon(130, 2) -- male mage addon
 					player:addOutfitAddon(141, 2) -- female summoner addon

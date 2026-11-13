@@ -69,7 +69,7 @@ keywordHandler:addKeyword({ "gambling" }, StdModule.say, { npcHandler = npcHandl
 keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "It's |TIME| right now." })
 
 npcHandler:setMessage(MESSAGE_GREET, "Salutation, |PLAYERNAME|!")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Fare thee well, Player.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Fare thee well, |PLAYERNAME|.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table

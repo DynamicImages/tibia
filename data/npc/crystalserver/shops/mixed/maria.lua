@@ -81,8 +81,8 @@ keywordHandler:addKeyword({ "food" }, StdModule.say, { npcHandler = npcHandler, 
 keywordHandler:addKeyword({ "drink" }, StdModule.say, { npcHandler = npcHandler, text = "Do you want beer, wine, lemonade, or water?" })
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
-npcHandler:setMessage(MESSAGE_GREET, "The Hard Rock Tavern greets you, Player.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, Player. Tell your friends about us and visit us again.")
+npcHandler:setMessage(MESSAGE_GREET, "The Hard Rock Tavern greets you, |PLAYERNAME|.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, |PLAYERNAME|. Tell your friends about us and visit us again.")
 
 npcConfig.shop = {
 	{ itemName = "bread", clientId = 3600, buy = 4 },

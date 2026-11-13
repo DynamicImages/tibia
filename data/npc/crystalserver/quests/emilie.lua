@@ -23,12 +23,12 @@ npcType:defaultBehavior()
 
 local handler = NpcsHandler(npcType)
 handler:setGreetKeywords({"hi"})
-handler:setGreetResponse({"Hello helpful citizen Player! Finally!"})
+handler:setGreetResponse({"Hello helpful citizen |PLAYERNAME|! Finally!"})
 handler:setFarewellKeywords({"bye"})
 handler:setFarewellResponse({"Goodbye, I really hope we can do this right in time this year."})
 
 local greet = handler:keyword(handler.greetWords)
-greet:setGreetResponse({"Hello helpful citizen Player! Finally!"})
+greet:setGreetResponse({"Hello helpful citizen |PLAYERNAME|! Finally!"})
 
 local name = greet:keyword("name")
 name:respond("I'm Emilie, proud representative of the Combined Magical Winterberry Society.")

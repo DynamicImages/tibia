@@ -73,7 +73,7 @@ keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler,
 keywordHandler:addKeyword({ "edron" }, StdModule.say, { npcHandler = npcHandler, text = "I was born in Thais, but my family moved to Edron among the first settlers." })
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
-npcHandler:setMessage(MESSAGE_GREET, "Hi there Player. You need food?")
+npcHandler:setMessage(MESSAGE_GREET, "Hi there |PLAYERNAME|. You need food?")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Bye.")
 
 npcConfig.shop = {

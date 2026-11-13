@@ -126,7 +126,7 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setMessage(MESSAGE_GREET, "Oh, hello |PLAYERNAME|. A visitor, how nice!")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Bye for now, Player.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Bye for now, |PLAYERNAME|.")
 
 keywordHandler:addKeyword({ "mermaid comb" }, StdModule.say, { npcHandler = npcHandler, text = "Sorry, I don't have a spare comb. I lost my favourite one when diving around in Calassa." })
 

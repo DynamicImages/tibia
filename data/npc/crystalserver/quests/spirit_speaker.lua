@@ -40,7 +40,7 @@ local god = greet:keyword("god")
 function god:callback(npc, player, message, handler)
     local queue = NpcTalkQueue(npc)
     queue:addToQueue(player, "Together they are one. Interesting, isn't it? Thought so.", 2000)
-    return true, "Zathroth is the god that controls the Ruthless Seven and he is the God of Destruction, Player. He is the evil half of one of the elder god. The other half is Uman the Wise. ..."
+    return true, "Zathroth is the god that controls the Ruthless Seven and he is the God of Destruction, |PLAYERNAME|. He is the evil half of one of the elder god. The other half is Uman the Wise. ..."
 end
 
 local havoc = greet:keyword("havoc")

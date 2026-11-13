@@ -91,7 +91,7 @@ keywordHandler:addKeyword({ "spell" }, StdModule.say, { npcHandler = npcHandler,
 npcHandler:setMessage(MESSAGE_FAREWELL, "Farewell.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Farewell.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
-npcHandler:setMessage(MESSAGE_GREET, "<mumbles> Greetings, brother Player. Sorry, I am a bit lost in my thoughts.")
+npcHandler:setMessage(MESSAGE_GREET, "<mumbles> Greetings, brother |PLAYERNAME|. Sorry, I am a bit lost in my thoughts.")
 
 -- npcType registering the npcConfig table
 

@@ -105,7 +105,7 @@ keywordHandler:addKeyword({ "go" }, StdModule.say, { npcHandler = npcHandler, te
 npcHandler:setMessage(MESSAGE_FAREWELL, "Bye.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Bye.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
-npcHandler:setMessage(MESSAGE_GREET, "Greetings, Player. If you want me to transport you to the other end of the city, feel free to ask me for a passage.")
+npcHandler:setMessage(MESSAGE_GREET, "Greetings, |PLAYERNAME|. If you want me to transport you to the other end of the city, feel free to ask me for a passage.")
 
 -- npcType registering the npcConfig table
 

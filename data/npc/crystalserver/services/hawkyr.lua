@@ -205,7 +205,7 @@ nodeLevels:addChildKeyword({ "8" }, StdModule.say, { npcHandler = npcHandler, on
 nodeLevels:addChildKeyword({ "1" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 1 I have {Arrow Call} for free and {Magic Patch} for free." })
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good hunting, Player. Farewell, Warlord of the arena, Hero of Svargrond!")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Good hunting, |PLAYERNAME|. Farewell, Warlord of the arena, Hero of Svargrond!")
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

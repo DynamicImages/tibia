@@ -132,7 +132,7 @@ npcHandler:setCallback(CALLBACK_REMOVE_INTERACTION, onReleaseFocus)
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:setMessage(MESSAGE_GREET, "Feel welcome in the lands of the children of the enlightened Daraman, |PLAYERNAME|.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "May your soul flourish, Player. May your soul flourish.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "May your soul flourish, |PLAYERNAME|. May your soul flourish.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "May your soul flourish")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 

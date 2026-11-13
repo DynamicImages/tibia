@@ -51,7 +51,7 @@ npcType.onCloseChannel = function(npc, creature)
 end
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
-npcHandler:setMessage(MESSAGE_GREET, "Greetings, Player! It's good to see you alive.")
+npcHandler:setMessage(MESSAGE_GREET, "Greetings, |PLAYERNAME|! It's good to see you alive.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Farewell!")
 keywordHandler:addKeyword({ "alive" }, StdModule.say, { npcHandler = npcHandler, text = "With the world in peril, everyone's life is at stake." })
 keywordHandler:addKeyword({ "peril" }, StdModule.say, { npcHandler = npcHandler, text = "The actions of Ferumbras and the sinister minions of the thing from beyond have shattered the world. The thing is worming its way into our reality and its workings will cause further damage." })

@@ -202,7 +202,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			if player:getItemCount(5883) < 40 then
 				npcHandler:say("No, no. That's not enough, I fear.", npc, creature)
 			else
-				npcHandler:say("Nice job, player. You see, I'm testing a new depilation cream. I guess if it works on ape fur it's good quality. Next, please bring me 35 holy orchids.", npc, creature)
+				npcHandler:say("Nice job, |PLAYERNAME|. You see, I'm testing a new depilation cream. I guess if it works on ape fur it's good quality. Next, please bring me 35 holy orchids.", npc, creature)
 				player:removeItem(5883, 40)
 				player:setStorageValue(Storage.Quest.U7_8.MageAndSummonerOutfits.AddonHatCloak, 4)
 				player:setStorageValue(Storage.Quest.U7_8.MageAndSummonerOutfits.MissionHatCloak, 4)

@@ -71,8 +71,8 @@ keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, 
 keywordHandler:addKeyword({ "book" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I offer different kind of books: brown, black and small books. Which book do you want?" })
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
-npcHandler:setMessage(MESSAGE_GREET, "Feel welcome, Player. If you are interested in paperware such as books or scrolls, ask me for a trade.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Bye, Player.")
+npcHandler:setMessage(MESSAGE_GREET, "Feel welcome, |PLAYERNAME|. If you are interested in paperware such as books or scrolls, ask me for a trade.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Bye, |PLAYERNAME|.")
 
 npcConfig.shop = {
 	{ itemName = "black book", clientId = 2838, buy = 15 },

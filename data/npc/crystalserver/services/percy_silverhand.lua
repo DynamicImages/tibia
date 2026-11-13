@@ -51,8 +51,8 @@ npcType.onCloseChannel = function(npc, creature)
 end
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
-npcHandler:setMessage(MESSAGE_GREET, "Although I can't recall having granted you an audience, be greeted, Player. But keep matters short, I am a busy man.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "You are dismissed, Player.")
+npcHandler:setMessage(MESSAGE_GREET, "Although I can't recall having granted you an audience, be greeted, |PLAYERNAME|. But keep matters short, I am a busy man.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "You are dismissed, |PLAYERNAME|.")
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

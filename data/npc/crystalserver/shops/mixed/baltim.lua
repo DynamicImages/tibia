@@ -58,7 +58,7 @@ keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, t
 keywordHandler:addKeyword({ "name" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = {
-		"I'm Baltim, not that it would be of your concern.20:31 Player: svargrond",
+		"I'm Baltim, not that it would be of your concern.",
 		"I hate that place and I would love to burn down that whole settlement.",
 	},
 })

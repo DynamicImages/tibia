@@ -38,7 +38,7 @@ handler:setFarewellKeywords({"bye"})
 handler:setFarewellResponse({"Good bye."})
 
 local greet = handler:keyword(handler.greetWords)
-greet:setGreetResponse({"Hi there Player. I guess you are here to assist me in my job!"})
+greet:setGreetResponse({"Hi there |PLAYERNAME|. I guess you are here to assist me in my job!"})
 
 local name = greet:keyword("name")
 name:respond("I am Brutus. Brutus the baker, that is.")

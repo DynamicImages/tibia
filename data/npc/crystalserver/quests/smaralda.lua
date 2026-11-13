@@ -23,12 +23,12 @@ npcType:defaultBehavior()
 
 local handler = NpcsHandler(npcType)
 handler:setGreetKeywords({"hi"})
-handler:setGreetResponse({"Welcome Player! Let us talk about fate."})
+handler:setGreetResponse({"Welcome |PLAYERNAME|! Let us talk about fate."})
 handler:setFarewellKeywords({"bye"})
-handler:setFarewellResponse({"Good bye, Player."})
+handler:setFarewellResponse({"Good bye, |PLAYERNAME|."})
 
 local greet = handler:keyword(handler.greetWords)
-greet:setGreetResponse({"Welcome Player! Let us talk about fate."})
+greet:setGreetResponse({"Welcome |PLAYERNAME|! Let us talk about fate."})
 
 local name = greet:keyword("name")
 name:respond("I am only known as Smaralda in these days.")

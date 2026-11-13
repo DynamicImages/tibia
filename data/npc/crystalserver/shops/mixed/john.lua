@@ -51,7 +51,7 @@ npcType.onCloseChannel = function(npc, creature)
 end
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
-npcHandler:setMessage(MESSAGE_GREET, "Welcome, welcome to Treasure Island, Player! Come, look and buy your souvenirs here!")
+npcHandler:setMessage(MESSAGE_GREET, "Welcome, welcome to Treasure Island, |PLAYERNAME|! Come, look and buy your souvenirs here!")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good luck finding a treasure!")
 keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I offer fishing rods, worms, shovels, picks, bags, ropes, backpacks, torches and even treasure maps! Ask me for a trade." })
 keywordHandler:addKeyword({ "buy" }, StdModule.say, { npcHandler = npcHandler, text = "I offer fishing rods, worms, shovels, picks, bags, ropes, backpacks, torches and even treasure maps! Ask me for a trade." })

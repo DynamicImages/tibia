@@ -9,12 +9,15 @@
 -- Translation map (Questlog -> ours):
 --   corpses 10319-10324: CANNOT port by id (in 8.6 they are wool, book of
 --     necromantic rituals, mammoth tusk, guardian boots, expedition
---     backpack; 10322 missing). Bound instead to OUR boss monsters' corpse
---     ids (data/monsters/quests/isle_of_evil/*.lua, monster.corpse):
---     Doctor Perhaps 18158, Dirtbeard 18197, Mephiles 6363, Boogey 8127,
---     Monstor 6335, Evil Mastermind 7256. Chain order + reward lists +
---     messages are Questlog's, verbatim (including the "You most loot"
---     typo -- Questlog's, preserved so a prover diff matches the pack).
+--     backpack; 10322 missing). Questlog's own names for them: 10319/10320
+--     "dead human", 10321 "dead braindeath", 10322 "dead juggernaut",
+--     10323 "slain diabolic imp", 10324 "slain reaper". Bound instead to
+--     the same-named items in OUR 8.6 set (data/monsters/quests/
+--     isle_of_evil/*.lua, monster.corpse): Doctor Perhaps 9402, Dirtbeard
+--     9403, Mephiles 6363, Boogey 8127, Monstor 6335, Evil Mastermind
+--     7256. Chain order + reward lists + messages are Questlog's,
+--     verbatim (including the "You most loot" typo -- Questlog's,
+--     preserved so a prover diff matches the pack).
 --   worm punisher 10152 -> 9234 ("worm punisher", name match).
 --   heated worm punisher 10119 -> 9201 ("heated worm punisher", name match).
 --   wrong worm 10114 -> 9196 ("drilling worm", name match -- Scutty's
@@ -28,12 +31,18 @@
 --   note item 10122 -> KEPT, ITEM-GAP: missing from our items.xml. The note
 --     leg is dead code until the item exists (or an 8.6 equivalent is
 --     found); no substitute invented.
---   corpse ids 18197 (Dirtbeard) + 18158 (Doctor Perhaps) -> ITEM-GAP:
---     ABSENT from our items.xml (the monster files declare them, but the
---     server cannot create a corpse with an unknown id). Chain steps 1-2
---     are therefore item-blocked; steps 3-6 are live (6363/8127/6335/7256
---     all exist: slain diabolic imp, slain reaper, dead juggernaut, dead
---     braindeath). This is a PRE-EXISTING tree gap, not a port error.
+--   corpse ids 18197 (Dirtbeard) + 18158 (Doctor Perhaps) -> REBOUND
+--     2026-11-12 (prover ITEMBLOCK, isle_proof4 rerun 2026-11-12 19:14):
+--     ABSENT from the 8.6 OTB (whole 18000-18300 block missing; real 8.6
+--     Tibia.dat max id 11802) -- they are Canary's "slain mad scientist"
+--     / "dead pirate corsair", post-8.6 items, so the server created no
+--     corpse at all. Rebound to unused 8.6 "dead human" container corpses
+--     with the same 10s decay as the other four quest corpses: 9402
+--     (Perhaps, ex-Questlog 10319) + 9403 (Dirtbeard, ex-Questlog 10320).
+--     Both verified unused as any monster corpse, present in the OTB, and
+--     unplaced on the map (tools/otbm_find_items.py). The base monsters
+--     (mad scientist 18158, pirate corsair 18194) carry the same post-8.6
+--     ids -- separate tree-wide gap, NOT fixed here.
 --   magic effects: Questlog's RAW NUMBERS kept (10, 31, 4, 6) -- the
 --     CONST_ME_* name mapping for these numbers was not verified, and a
 --     wrong name would change the visual. Numbers are exact.
@@ -78,8 +87,8 @@ local FROG_ON = 1946
 -- from = required CorpseChain value; to = value after looting.
 -- rewards: random pick, except the Mastermind (single item 10308).
 local corpseChain = {
-	[18158] = { from = -1, to = 1, rewards = { 10290, 10316, 10300, 10289 }, prior = nil }, -- Doctor Perhaps
-	[18197] = { from = 1, to = 2, rewards = { 10291, 10318, 10292, 10299 }, prior = "Doctor Perhaps" }, -- Dirtbeard
+	[9402] = { from = -1, to = 1, rewards = { 10290, 10316, 10300, 10289 }, prior = nil }, -- Doctor Perhaps
+	[9403] = { from = 1, to = 2, rewards = { 10291, 10318, 10292, 10299 }, prior = "Doctor Perhaps" }, -- Dirtbeard
 	[6363] = { from = 2, to = 3, rewards = { 10293, 10304, 10317, 10294 }, prior = "Dirtbeard" }, -- Mephiles
 	[8127] = { from = 3, to = 4, rewards = { 10296, 10302, 10301, 10295 }, prior = "Mephiles" }, -- Boogey
 	[6335] = { from = 4, to = 5, rewards = { 10298, 10303, 10297, 10313 }, prior = "Boogey" }, -- Monstor

@@ -22,7 +22,11 @@ monster.bosstiary = {
 monster.health = 475
 monster.maxHealth = 475
 monster.race = "blood"
-monster.corpse = 18158
+-- 9402 = "dead human" (unused 8.6 container corpse, 10s decay). 18158 was
+-- Canary's post-8.6 "slain mad scientist": absent from the 8.6 OTB (real
+-- 8.6 Tibia.dat max id 11802), so the server created no corpse at all.
+-- Questlog's own corpse for this boss was 10319, also "dead human".
+monster.corpse = 9402
 monster.speed = 100
 monster.manaCost = 0
 

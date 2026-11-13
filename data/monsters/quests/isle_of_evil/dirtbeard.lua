@@ -22,7 +22,11 @@ monster.bosstiary = {
 monster.health = 630
 monster.maxHealth = 630
 monster.race = "blood"
-monster.corpse = 18197
+-- 9403 = "dead human" (unused 8.6 container corpse, 10s decay). 18197 was
+-- Canary's post-8.6 "dead pirate corsair": absent from the 8.6 OTB (real
+-- 8.6 Tibia.dat max id 11802), so the server created no corpse at all.
+-- Questlog's own corpse for this boss was 10320, also "dead human".
+monster.corpse = 9403
 monster.speed = 150
 monster.manaCost = 0
 

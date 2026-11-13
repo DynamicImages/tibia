@@ -250,6 +250,16 @@ note:register()
 -- Gated doors. Shared shape (Questlog): gate passes -> if already open,
 -- return false (default walk-through); else transform +1 + teleport.
 -- Gate fails -> sealed message, return true (door stays shut).
+-- 2026-11-13 (hourly driver, RECEIPT 74): each handler also sets the
+-- door's own aid storage to 1 on a passing gate. The generic
+-- closing_door onStepIn gates stepping onto an OPEN quest door on
+-- storage(actionid); the Isle doors' aids (45101/45103/100) are orphaned
+-- (no quest ever sets them), so without the flag the teleport onto the
+-- just-opened door bounced the player to their login tile with the
+-- generic "The door seems to be sealed..." text -- the doors were
+-- unusable in real gameplay despite opening correctly. Per-player
+-- storage, so piggybacking stays blocked: a player without the flag
+-- still bounces off someone else's open door.
 local SEALED_MESSAGE = "This door seems to be sealed against unwanted intruders."
 
 -- Note door (uid 2100): opens once Questline >= 1 (quest started).
@@ -263,6 +273,7 @@ function notedoor.onUse(player, item, fromPosition, target, toPosition, isHotkey
 		if item:getId() == 7722 then
 			return false
 		end
+		player:setStorageValue(item.actionid, 1)
 		item:transform(item:getId() + 1)
 		player:teleportTo(toPosition)
 	else
@@ -285,6 +296,7 @@ function punishdoor.onUse(player, item, fromPosition, target, toPosition, isHotk
 		if item:getId() == 7724 then
 			return false
 		end
+		player:setStorageValue(item.actionid, 1)
 		item:transform(item:getId() + 1)
 		player:teleportTo(toPosition)
 	else
@@ -306,6 +318,7 @@ function steamdoor.onUse(player, item, fromPosition, target, toPosition, isHotke
 		if item:getId() == 7724 then
 			return false
 		end
+		player:setStorageValue(item.actionid, 1)
 		item:transform(item:getId() + 1)
 		player:teleportTo(toPosition)
 		if player:getStorageValue(I.QuestCounter) == -1 then

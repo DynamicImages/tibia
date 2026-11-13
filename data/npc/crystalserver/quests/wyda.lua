@@ -67,6 +67,14 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:setTopic(playerId, 1)
 		end
 	elseif MsgContains(message, "mission") or MsgContains(message, "quest") then
+		-- Blood Herb quest accept (2026-11-10 fix): nothing in Canary or
+		-- this tree ever set BloodHerbQuest to 1, so the "blood herb"
+		-- branch's == 1 turn-in gate was unreachable and the quest was
+		-- unwinnable. The mission ask IS the accept: set 1 (never reset
+		-- a completed 2).
+		if player:getStorageValue(Storage.BloodHerbQuest) < 1 then
+			player:setStorageValue(Storage.BloodHerbQuest, 1)
+		end
 		npcHandler:say({
 			"A quest? Well, if you're so keen on doing me a favour... Why don't you try to find a {blood herb}?",
 			"To be honest, I'm drowning in blood herbs by now.",
@@ -105,16 +113,16 @@ local function creatureSayCallback(npc, creature, type, message)
 			if player:removeItem(3734, 1) then
 				player:setStorageValue(Storage.BloodHerbQuest, 2)
 				player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
-				local TornTeddyRand = math.random(1, 100)
-				if TornTeddyRand <= 70 then
-					player:addItem(3454, 1) -- witchesbroom
-					npcHandler:say("Thank you -SOOO- much! No, I really mean it! Really! Here, let me give you a reward...", npc, creature)
-					npcHandler:setTopic(playerId, 0)
-				else
-					player:addItem(12617, 1) -- torn teddy
-					npcHandler:say("Thank you -SOOO- much! No, I really mean it! Really! Ah, you know what, you can have this old thing...", npc, creature)
-					npcHandler:setTopic(playerId, 0)
-				end
+				-- 2026-11-11 fix: 8.6 reward is the witch's broom ONLY.
+				-- The 70/30 torn-teddy lottery was modern (9.40 Bored Mini
+				-- World Change, TibiaWiki Updates/9.40); item 12617 is
+				-- absent from the 8.6 items.xml AND items.otb (max server
+				-- id 11703), and the 8.6-era pack (angelion Wyda.lua)
+				-- grants the broom with no lottery. addItem(12617)
+				-- failed silently (no reward on the 30% branch).
+				player:addItem(3454, 1) -- witchesbroom
+				npcHandler:say("Thank you -SOOO- much! No, I really mean it! Really! Here, let me give you a reward...", npc, creature)
+				npcHandler:setTopic(playerId, 0)
 			else
 				npcHandler:say("No, you don't have any...", npc, creature)
 				npcHandler:setTopic(playerId, 0)

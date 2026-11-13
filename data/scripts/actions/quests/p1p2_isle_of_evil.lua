@@ -69,9 +69,11 @@
 --     re-using Doctor Perhaps's corpse returns false (corpse opens
 --     normally), matching the other five.
 --   * punishdoor's gate key (Questlog 100006, ours PunishFee 42509) is set
---     NOWHERE in the Questlog files -- the gate is ported as written and
---     flagged; the fee-payment step that should set it is owed (Scutty
---     dialogue, not in this pack).
+--     NOWHERE in the Questlog files -- RESOLVED 2026-11-13 (hourly driver,
+--     RECEIPT 76): the fee becomes owed when a drilling worm is hit (this
+--     file, heated-punisher branch, PunishFee = 1 -- TibiaWiki spoiler
+--     "you'll need to pay Scutty a fee of 500 gp"), and Scutty's payment
+--     handler settles it back to -1 (services/scutty.lua, topic 3).
 --   * heatedwormpunisher arithmetic preserved exactly: RightWorm starts at
 --     -1, so the first hit moves it to 0 (animated "+0"); the ==5 branch
 --     is the 7th hit from -1 (or the 6th if Scutty pre-sets 0 -- Scutty's
@@ -200,6 +202,12 @@ function heatedPunisher.onUse(player, item, fromPosition, target, toPosition, is
 		player:say("You've got him! That was the last one you had to scare off. Report to Scutty about the worms.", TALKTYPE_MONSTER_SAY)
 		player:setStorageValue(I.RightWorm, rightWorm + 1)
 		player:setStorageValue(I.QuestCounter, 12)
+		-- Hourly driver 2026-11-13 (RECEIPT 76): the 6th scared worm is
+		-- the report-to-Scutty trigger -- Scutty's "mission" branch gates
+		-- the machine crate on Mission04 == 3 ("As soon as you have
+		-- scared away six of the carrion worms talk to me about the
+		-- worms and I'll give you that machine." -- TibiaWiki transcript).
+		player:setStorageValue(I.Mission04, 3)
 		player:addCondition(exhaust)
 		Game.sendAnimatedText("+" .. player:getStorageValue(I.RightWorm), toPosition, TEXTCOLOR_GREEN)
 		player:removeItem(9201, 1)
@@ -210,6 +218,12 @@ function heatedPunisher.onUse(player, item, fromPosition, target, toPosition, is
 		toPosition:sendMagicEffect(4)
 		player:say("Oh no! You have hit one of Scutty's precious drilling worms!", TALKTYPE_MONSTER_SAY)
 		player:setStorageValue(I.WrongWorm, 1)
+		-- Hourly driver 2026-11-13 (RECEIPT 76): hitting a drilling worm
+		-- is the moment the 500 gp fee becomes owed ("you'll need to pay
+		-- Scutty a fee of 500 gp" -- TibiaWiki spoiler). PunishFee = 1
+		-- closes the punish door (uid 2106 gates on PunishFee == -1)
+		-- until Scutty's payment handler settles it back to -1.
+		player:setStorageValue(I.PunishFee, 1)
 		Game.sendAnimatedText("-" .. player:getStorageValue(I.WrongWorm), toPosition, TEXTCOLOR_RED)
 		player:removeItem(9201, 1)
 	end

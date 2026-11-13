@@ -7451,6 +7451,14 @@
   <spawn centerx="32667" centery="31450" centerz="6" radius="3">
     <npc name="Rapanaio2" x="1" y="0" z="6" spawntime="60"/>
   </spawn>
+  <!-- Hourly driver 2026-11-13 (RECEIPT 76): Kazordoon mission-giver Rapanaio,
+       (32667, 31454, 6) from research-inputs/spawndata-86.json (real 8.6 server);
+       the NPC was spawnless, only the isle/boat variants spawned. Serves the
+       crystalserver missions 1-5 dialogue (quests/rapanaio.lua). Tile verified
+       present on World.otbm (tool-z 9 = game-z 6). -->
+  <spawn centerx="32667" centery="31454" centerz="6" radius="1">
+    <npc name="Rapanaio" x="0" y="0" z="6" spawntime="60"/>
+  </spawn>
   <spawn centerx="32943" centery="31451" centerz="6" radius="3">
     <monster name="Vampire Bride" x="-1" y="-2" z="6" spawntime="60"/>
     <monster name="Hellspawn" x="2" y="2" z="6" spawntime="60"/>

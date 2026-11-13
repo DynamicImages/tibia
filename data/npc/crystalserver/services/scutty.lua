@@ -50,10 +50,16 @@ npcType.onCloseChannel = function(npc, creature)
 end
 
 -- Quest dialogue ported from the upstream crystalserver Scutty (the only full source; classic is an empty stub).
--- SOFT-FAIL: our data/lib/core/storages.lua leaves Storage.Quest.U8_5.ShadowsOfYalahar and
--- Storage.Quest.U8_5.TheIsleOfEvil as empty tables, so the quest storage constants the dialogue gates on
--- do not exist in this datapack. Until they are defined, the gated branches answer with an in-character
--- refusal instead of indexing nil storages; the full dialogue activates unchanged once the constants exist.
+-- The storage keys this dialogue gates on were minted 2026-11-13 (hourly
+-- driver, RECEIPT 73: Mission04/Mission04MustPay/Mission04WormCount/Door_04
+-- 42512-42515, ShadowsOfYalahar Mission01/ResearchScutty 42516-42517), so
+-- scuttyQuestAvailable now evaluates true and the full dialogue is live.
+-- The setters that were still owed then are wired 2026-11-13 (RECEIPT 76):
+-- Mission04 = 1 is set by Rapanaio's mission-4 briefing (quests/rapanaio.lua),
+-- Mission04 = 3 by the 6th scared worm (actions/quests/p1p2_isle_of_evil.lua).
+-- Note the two counter families are parallel by pack: the crystal dialogue
+-- counts Mission04WormCount, the Questlog-pack punisher counts RightWorm
+-- (42507); the payment handler below resets both families.
 local scuttyShadows = Storage.Quest.U8_5.ShadowsOfYalahar
 local scuttyIsle = Storage.Quest.U8_5.TheIsleOfEvil
 local scuttyQuestAvailable = scuttyShadows.Mission01 ~= nil and scuttyShadows.ResearchScutty ~= nil
@@ -131,6 +137,16 @@ local function creatureSayCallback(npc, creature, type, message)
 			if player:removeMoney(500) then
 				player:setStorageValue(Storage.Quest.U8_5.TheIsleOfEvil.Mission04MustPay, 0)
 				player:setStorageValue(Storage.Quest.U8_5.TheIsleOfEvil.Mission04WormCount, 0)
+				-- Hourly driver 2026-11-13 (RECEIPT 76): the payment must
+				-- also settle the Questlog-pack side -- PunishFee back to
+				-- -1 (fee settled, punish door uid 2106 opens again),
+				-- WrongWorm back to -1 (the heated punisher refuses while
+				-- it is 1), RightWorm back to -1 (the spoiler: "restart
+				-- the task completely"). Without these the paid player
+				-- could neither re-enter the kennel nor use the punisher.
+				player:setStorageValue(Storage.Quest.U8_5.TheIsleOfEvil.PunishFee, -1)
+				player:setStorageValue(Storage.Quest.U8_5.TheIsleOfEvil.WrongWorm, -1)
+				player:setStorageValue(Storage.Quest.U8_5.TheIsleOfEvil.RightWorm, -1)
 				npcHandler:say("There we go. Now get back out there and be more careful with my drilling worms this time!", npc, creature)
 			else
 				npcHandler:say("You don't even have 500 gold on you...", npc, creature)

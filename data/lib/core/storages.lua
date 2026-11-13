@@ -1553,6 +1553,14 @@ Storage = {
 				Mission04MustPay = 42513,
 				Mission04WormCount = 42514,
 				Door_04 = 42515,
+				-- Hourly driver 2026-11-13 (RECEIPT 76): Rapanaio's
+				-- mission chain (TibiaWiki The Isle of Evil Quest
+				-- transcript, retrieved this run). -1 unstarted; 1-3
+				-- missions 1-3 underway; 4 machine briefing pending;
+				-- 5 machine fetch underway (Mission04=1 set); 6 crate
+				-- delivered, mission 5 briefing pending; 7 map fetch
+				-- underway (hand-in owed, mission 6 port). Next free 42519.
+				RapanaioMission = 42518,
 			},
 			TheLightbearer = {},
 			TheScatterbrainedSorcerer = {},

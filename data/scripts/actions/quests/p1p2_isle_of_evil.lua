@@ -28,9 +28,23 @@
 --   crucible hot 10160 -> 9244, off 10161 -> 9242 or 9243 (reasoned from
 --     decay: 9244 decays to 9242 in 30s = temporary hot state; 9242<->9243
 --     cycle 60s each = cold states. VERIFY-BY-MAP).
---   note item 10122 -> KEPT, ITEM-GAP: missing from our items.xml. The note
---     leg is dead code until the item exists (or an 8.6 equivalent is
---     found); no substitute invented.
+--   note item 10122 -> REBOUND 2026-11-12 (hourly driver, RECEIPT 63)
+--     to 9204 ("old pirate poem", same name + same default text).
+--     10122 CANNOT enter inventory: its OTB flags are 0x2000
+--     (AlwaysOnTop only, no PICKUPABLE bit) in all three 8.6 OTBs
+--     checked (ours, Questlog's, orts2's, karmia's) -- and the prover
+--     confirmed it live twice: /i 10122 creates the item but it drops
+--     on the ground, even with an empty inventory under cap. 10122 is
+--     also placed on our map 3x as a static item ((33285,31161,8),
+--     (33290,31163,8), (33291,31166,8)) -- it is a fixed paper, not
+--     the carryable note. The 10122 items.xml entry added this run
+--     was REVERTED (it asserted the wrong identity). 9204 is
+--     pickupable (OTB flags 0x60) in all three OTBs and already in our
+--     8.6 set with the identical name/text; the wiki confirms the poem
+--     (riddle text) is a Treasure Hunt item, while the Isle note's
+--     text (the expedition journal) is set by setText on grant, so
+--     the default text is overwritten either way. The note leg itself
+--     is still MAP-BLOCKED: no UID 2101 box on our map yet.
 --   corpse ids 18197 (Dirtbeard) + 18158 (Doctor Perhaps) -> REBOUND
 --     2026-11-12 (prover ITEMBLOCK, isle_proof4 rerun 2026-11-12 19:14):
 --     ABSENT from the 8.6 OTB (whole 18000-18300 block missing; real 8.6
@@ -193,15 +207,16 @@ heatedPunisher:id(9201)
 heatedPunisher:register()
 
 -- Note box (uid 2101): first use grants the note item + sets its text.
--- ITEM-GAP: 10122 is missing from our items.xml -- this leg is dead until
--- the item exists. No substitute invented.
+-- Note item is 9204 ("old pirate poem") since 2026-11-12 (RECEIPT 63):
+-- Questlog's 10122 cannot enter inventory (OTB flags 0x2000).
+-- This leg is MAP-BLOCKED only (no UID 2101 box on our map yet).
 local NOTE_TEXT = "Eventually we reached an island that was thoroughly evil. It took all our courage and bravery to make our way through the dangerous territory to the dominating structure of the evil tower that loomed over the whole isle. We were well aware that the master of that tower had to be the epitome of evil and we had to enter his tower, regardless of the dangers involved. Only few had ever reached the isle and none of them had ever returned to tell the tale. But we were there and knew that it was our destiny to face the master of the isle. Retreat was not an option. We braved all the dangers that the isle seemed to throw against us and finally stood in front of the tower. Who would carry on our work if we failed? We knew if we did not stop the master of this isle, it might take decades until somebody else would find this isle and then it might be too late to stop the fiendish plot that threatened the whole world."
 local note = Action()
 function note.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	if player:getStorageValue(I.NoteFlag) == -1 then
 		player:setStorageValue(I.NoteFlag, 1)
 		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have found isle of evil.")
-		local noteItem = player:addItem(10122, 1)
+		local noteItem = player:addItem(9204, 1) -- REBOUND 2026-11-12: 10122 is not pickupable (OTB 0x2000); 9204 same name/text, pickupable
 		if noteItem then
 			noteItem:setText(NOTE_TEXT)
 		end

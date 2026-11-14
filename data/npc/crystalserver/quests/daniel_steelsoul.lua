@@ -295,7 +295,12 @@ keywordHandler:addKeyword({ "kazordoon" }, StdModule.say, { npcHandler = npcHand
 keywordHandler:addKeyword({ "leader" }, StdModule.say, { npcHandler = npcHandler, text = "King Tibianus III is our wise and just leader." })
 keywordHandler:addKeyword({ "minotaur" }, StdModule.say, { npcHandler = npcHandler, text = "The minotaurs, though evil, were worthy opponents. After the treason of the man who is now known as Kaine Kinslayer, we lack the manpower to crush their cyclopean allies, too." })
 keywordHandler:addKeyword({ "mirabell" }, StdModule.say, { npcHandler = npcHandler, text = "I hardly find the time to visit the tavern." })
-keywordHandler:addKeyword({ "mission" }, StdModule.say, { npcHandler = npcHandler, text = "A life in bravery, honor, and piety should be every man's most important quest." })
+-- NOTE 2026-11-14 (hourly driver): the converter-added addKeyword for
+-- "mission" was REMOVED (it is not re-added below). NpcHandler runs
+-- keywords BEFORE the CALLBACK_MESSAGE_DEFAULT (npc.lua:806-811), so the
+-- generic keyword reply shadowed creatureSayCallback's "mission" branch
+-- (offer at storage < 1, turn-in at == 5) and the quest could never start
+-- or complete. "quest" keeps the same generic text.
 keywordHandler:addKeyword({ "monk" }, StdModule.say, { npcHandler = npcHandler, text = "We don't know if they came here or already hid in the ruins as we arrived. Maybe they seduced Kaine or Agaltha, maybe they were theirs for years." })
 keywordHandler:addKeyword({ "monster" }, StdModule.say, { npcHandler = npcHandler, text = "We cleansed the south of any major enemy, but watch out while travelling the north." })
 keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am Sir Daniel Steelsoul of the Sacred Order of Banor's Blood." })

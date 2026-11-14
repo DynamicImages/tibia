@@ -67,10 +67,19 @@ end
 --   The boat (Rapanaio2) and isle (Rapanaio1) variants live in their
 --   own crystal files; the legacy Rapanaioboat/Rapanaioisleofevil
 --   travel scripts are OTG pack files, NOT the transcript dialogue.
--- Setters this file owns (the gaps RECEIPTS 72-74 left open):
+-- Setters this file owns:
 --   * Questline (42504) = 1 on mission-1 acceptance ("quest started" --
 --     the note door uid 2100 gates on Questline >= 1). Increments 2-14
---     are unknown Questlog-pack values: NOT invented, still owed.
+--     mirror the Questlog pack's storage 100000 exactly (Questlog
+--     data/npc/scripts/Rapanaio.lua: accept -> 1, mission briefing ->
+--     2, rod grant -> 3, fish hand-in -> 4, rum briefing -> 5, rum
+--     hand-in -> 6, juice briefing -> 7, juice hand-in -> 8, machine
+--     briefing -> 9, crate hand-in -> 10, map briefing -> 11, map
+--     hand-in -> 12, vessel briefing -> 13; Rapanaio1.lua sets 14 on
+--     departure, corpses.lua sets 15 at the Mastermind use). The
+--     steam door uid 2105 already gates on Questline >= 13 and the
+--     note door on >= 1 (p1p2_isle_of_evil.lua), so these values are
+--     the ones the serving gates were written for.
 --   * Mission04 (42512) = 1 on the mission-4 briefing ("ask my old mate
 --     Scutty about one") -- the setter Scutty's "machine" branch gates on.
 -- Item ids (our 8.6 set, verified in items.xml): mechanical fishing rod
@@ -86,8 +95,10 @@ end
 --     driver, RECEIPT 84) -- map hand-in + mission-6 briefing here,
 --     the boat departure chain in rapanaio2.lua, mission 7 + the return
 --     trip in rapanaio1.lua, the King Tibianus card hand-in in
---     king_tibianus.lua. Questline increments 2-14 are still unknown
---     Questlog-pack values: NOT invented, still owed.
+--     king_tibianus.lua. Questline increments 2-14 are mirrored from
+--     the Questlog pack (see the setters note above); the only Questline
+--     value this file does NOT set is 14 (departure, rapanaio2.lua)
+--     and 15 (corpses.lua finale, p1p2_isle_of_evil.lua).
 --   * Re-travel to the isle after the return trip (RM == 12): the boat
 --     serves RM == 9 only; no transcript line documents a second
 --     departure, so none is invented.
@@ -137,6 +148,7 @@ local function creatureSayCallback(npc, creature, type, message)
 					"In which case you might feel a little tingle from a teency tiny electric shock. I can't tell what effect that might have on your health but you should probably be careful that you are not badly wounded while fishing.",
 					"Hm, thinking about it, perhaps those eels are part of the evil plan to thwart our efforts, who knows? So are you ready for that mission?",
 				}, npc, creature)
+				player:setStorageValue(I.Questline, 2) -- Questlog 100000 = 2 (mission-1 briefing)
 				npcHandler:setTopic(playerId, 2)
 			else
 				npcHandler:say("Have you caught the mechanical fish?", npc, creature)
@@ -149,9 +161,11 @@ local function creatureSayCallback(npc, creature, type, message)
 				"However, we will need some new fuel. 10 vials of rum exactly. ...",
 				"Remember it has to be vials because after we got drunk one of the lads wandered of with my funnel thinking it was hat. Only vials will fit into my machine.",
 			}, npc, creature)
+			player:setStorageValue(I.Questline, 5) -- Questlog 100000 = 5 (rum briefing)
 			npcHandler:setTopic(playerId, 4)
 		elseif mission == 3 then
 			npcHandler:say("Now that we have the rum, I still desperately need a vial of fruit juice to keep things going. Just get me one so we can proceed.", npc, creature)
+			player:setStorageValue(I.Questline, 7) -- Questlog 100000 = 7 (juice briefing)
 			npcHandler:setTopic(playerId, 5)
 		elseif mission == 4 then
 			npcHandler:say({
@@ -160,6 +174,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			}, npc, creature)
 			player:setStorageValue(I.Mission04, 1)
 			player:setStorageValue(I.RapanaioMission, 5)
+			player:setStorageValue(I.Questline, 9) -- Questlog 100000 = 9 (machine briefing; Scutty's "machine" branch gates on == 9 there)
 			npcHandler:setTopic(playerId, 0)
 		elseif mission == 5 then
 			npcHandler:say("Did you get the requested machine from Scutty?", npc, creature)
@@ -177,6 +192,7 @@ local function creatureSayCallback(npc, creature, type, message)
 				"Rest assured in the unfortunate case of your death, you will be avenged. Well, only in the unlikely case that you die while on this mission, of course.",
 			}, npc, creature)
 			player:setStorageValue(I.RapanaioMission, 7)
+			player:setStorageValue(I.Questline, 11) -- Questlog 100000 = 11 (map briefing)
 			npcHandler:setTopic(playerId, 0)
 		elseif mission == 7 then
 			npcHandler:say("So did you get that nautical map?", npc, creature)
@@ -191,6 +207,7 @@ local function creatureSayCallback(npc, creature, type, message)
 				"Meet me downstairs where you will learn more about our secret weapon.",
 			}, npc, creature)
 			player:setStorageValue(I.RapanaioMission, 9)
+			player:setStorageValue(I.Questline, 13) -- Questlog 100000 = 13 (vessel briefing; the steam door uid 2105 gates on >= 13)
 			npcHandler:setTopic(playerId, 0)
 		end
 		return true
@@ -208,11 +225,13 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("Great. Here is your fishing rod. Happy fishing. Don't return without the mechanical fish. Make sure you are not followed!", npc, creature)
 			player:addItem(9306, 1) -- mechanical fishing rod
 			player:addItem(953, 20) -- nails, bait (spoiler equipment list)
+			player:setStorageValue(I.Questline, 3) -- Questlog 100000 = 3 (rod granted; the fishing action gates on == 3)
 			npcHandler:setTopic(playerId, 0)
 		elseif topic == 3 then
 			if player:removeItem(9307, 1) then -- mechanical fish
 				npcHandler:say("Interesting, a most interesting construction. A marvel of science. While I try to figure out how it works you might as well continue with your next mission.", npc, creature)
 				player:setStorageValue(I.RapanaioMission, 2)
+				player:setStorageValue(I.Questline, 4) -- Questlog 100000 = 4 (fish handed in)
 				npcHandler:setTopic(playerId, 0)
 			else
 				npcHandler:say("Have you caught the mechanical fish?", npc, creature)
@@ -224,6 +243,7 @@ local function creatureSayCallback(npc, creature, type, message)
 					"But now let's talk about your next mission.",
 				}, npc, creature)
 				player:setStorageValue(I.RapanaioMission, 3)
+				player:setStorageValue(I.Questline, 6) -- Questlog 100000 = 6 (rum handed in)
 				npcHandler:setTopic(playerId, 0)
 			else
 				npcHandler:say("Do you have the rum .. erm the fuel with you?", npc, creature)
@@ -236,6 +256,7 @@ local function creatureSayCallback(npc, creature, type, message)
 					"I fear we hunters of evil must be content with the small pleasures life grants us. Now where were we? Oh, yes you are probably eager to learn about your next mission as part of our big plan!",
 				}, npc, creature)
 				player:setStorageValue(I.RapanaioMission, 4)
+				player:setStorageValue(I.Questline, 8) -- Questlog 100000 = 8 (juice handed in)
 				npcHandler:setTopic(playerId, 0)
 			else
 				npcHandler:say("So you have brought me a vial of fruit juice?", npc, creature)
@@ -244,6 +265,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			if player:removeItem(9390, 1) then -- machine crate
 				npcHandler:say("Ah, marvellous. That's the little beauty I was looking for. It will fit perfectly into my invention. Not much longer and we can start on our journey. However, I have another mission for you.", npc, creature)
 				player:setStorageValue(I.RapanaioMission, 6)
+				player:setStorageValue(I.Questline, 10) -- Questlog 100000 = 10 (crate handed in)
 				npcHandler:setTopic(playerId, 0)
 			else
 				npcHandler:say("Did you get the requested machine from Scutty?", npc, creature)
@@ -258,6 +280,7 @@ local function creatureSayCallback(npc, creature, type, message)
 					"On the other hand the forces of evil probably know all too well that I am cunning, so I have to surprise them with the unexpected! I'll just hide it in my beard! There we go. Now lets talk about our final mission.",
 				}, npc, creature)
 				player:setStorageValue(I.RapanaioMission, 8)
+				player:setStorageValue(I.Questline, 12) -- Questlog 100000 = 12 (map handed in)
 				npcHandler:setTopic(playerId, 0)
 			else
 				npcHandler:say("So did you get that nautical map?", npc, creature)

@@ -61,6 +61,9 @@ end
 -- chain (feel ready -> aware -> seriously -> absolutely sure -> honestly
 -- -> last chance -> time to depart -> really hope -> "So be it!"); the
 -- eighth yes teleports the player to the isle dock and sets RM == 10.
+-- Questline (42504) = 14 on the same departure (Questlog Rapanaio1.lua
+-- sets storage 100000 = 14 on its "So be it!" teleport); 15 is set by
+-- the Mastermind corpse use in p1p2_isle_of_evil.lua.
 -- Spawn: (32668, 31450, 6), next to the Kazordoon mission giver, from
 -- world-spawn.xml (real 8.6 server data) -- this NPC was served by the
 -- legacy OTG Rapanaioboat.lua travel script; the crystal file takes
@@ -132,6 +135,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		elseif topic == 8 then
 			npcHandler:say("So be it!", npc, creature)
 			player:setStorageValue(I.RapanaioMission, 10)
+			player:setStorageValue(I.Questline, 14) -- Questlog 100000 = 14 (departure; Questlog Rapanaio1.lua sets it on the same "So be it!" teleport)
 			npcHandler:setTopic(playerId, 0)
 			player:teleportTo(Position(32699, 31993, 14))
 			player:getPosition():sendMagicEffect(10)

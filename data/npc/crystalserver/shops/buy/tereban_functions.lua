@@ -176,6 +176,10 @@ function ParseTerebanSay(npc, creature, message, npcHandler)
 			player:setStorageValue(Storage.Quest.U8_6.AFathersBurden.QuestLog, 1)
 			player:setStorageValue(Storage.Quest.U8_6.AFathersBurden.Progress, 0)
 			player:setStorageValue(Storage.Quest.U8_6.AFathersBurden.Status, 1)
+			-- 2026-11-14 (hourly run 92): the RL sealed doors (aid 50203)
+			-- open iff this storage != -1; the serving accept never set it,
+			-- so an accepted player stayed locked out of all 8 quest rooms.
+			player:setStorageValue(Storage.Quest.U8_6.AFathersBurden.DoorKey, 1)
 			for i = 1, #storages do
 				player:setStorageValue(storages[i], 1)
 			end

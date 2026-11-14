@@ -127,7 +127,12 @@ function onUsePick(player, item, fromPosition, target, toPosition, isHotkey)
 
 	if table.contains(groundIds, ground.itemid) and ground.actionid ==
 		actionIds.pickHole then
-		ground:transform(392)
+		-- 2026-11-14 (hourly run 92): was 392. In OTG/Angelion 392 IS the
+		-- hole, but in this item set 392 = stalagmites (no floorchange) and
+		-- the hole is 394 (floorchange down, decayTo 354); Canary also
+		-- uses 394. Proven in-world: the pick made stalagmites at
+		-- (32162,31921,13) and the player could not descend.
+		ground:transform(394)
 		ground:decay()
 		toPosition:sendMagicEffect(CONST_ME_POFF)
 

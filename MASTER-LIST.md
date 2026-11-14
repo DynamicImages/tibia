@@ -2222,11 +2222,11 @@ WIRED-UNVERIFIED since the 2026-11-10 port, Isle of Evil PARTIAL since
 the 2026-11-09/10 proofs, Black Knight + Blood Herb WIRED-UNVERIFIED
 since the 2026-11-10 triage corrections — all out of this list.)
 
-**WIRED-UNVERIFIED ~~12~~ ~~11~~ ~~10~~ ~~9~~ ~~8~~ 7 (TODO — proof runs owed):** ~~A Father's Burden,~~ (PARTIAL 2026-11-13, RECEIPT 71 — crystal leg fixed + proven 10/10, 7 of 8 components still unwired),
+**WIRED-UNVERIFIED ~~12~~ ~~11~~ ~~10~~ ~~9~~ ~~8~~ ~~7~~ 6 (TODO — proof runs owed):** ~~A Father's Burden,~~ (PARTIAL 2026-11-13, RECEIPT 71 — crystal leg fixed + proven 10/10, 7 of 8 components still unwired),
 ~~Against the Spider Cult~~ (VERIFIED 2026-11-14, probe_spider_cult 37/37, run 105, commit 381c7113), An Interest In Botany,
 Barbarian Arena, ~~Black Knight~~ (VERIFIED 2026-11-10, re-probed 10/10 run 53), ~~Blood Herb~~ (VERIFIED 2026-11-10, re-probed 10/10 run 53), Formorgar Mines Hoist,
 Hydra Egg, ~~Pilgrimage of Ashes (ERA CORRECTION 2026-11-12, RECEIPT 58: real quest is the blessing quest — all five blessers wired, guides carry zero pilgrimage dialogue, discount unimplemented; pass2i flow proof owed; Gravedigger F2/F3/setters HELD)~~ (VERIFIED 2026-11-12, pass2i 114/114 runs 60 + 61b),
-Serpentine Tower, ~~The Explorer Society (VERIFIED 2026-11-12, pass2f 182/182)~~, The Exterminator,
+Serpentine Tower, ~~The Explorer Society (VERIFIED 2026-11-12, pass2f 182/182)~~, ~~The Exterminator~~ (VERIFIED 2026-11-14, probe_exterminator 27/27, run 106, commit 0aafa12f),
 Vampire Shield. Proof run owed in particular: Sam's/Inukaya capacity cases.
 
 1. **B-full starters — PACK DONE 2026-10-27, split outcome:**

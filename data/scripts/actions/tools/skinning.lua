@@ -126,6 +126,31 @@ local function getProductAmount(amount, bonuses)
 end
 
 function skinning.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	-- An Interest In Botany Quest (Canary data-otservbr-global
+	-- scripts/actions/tools/skinning.lua, retrieved not invented):
+	-- obsidian knife (5908) on the two rare Zao plants while carrying
+	-- Rabaz' Botany Almanach (11699). Plant 10735 advances Questline
+	-- (42964) 1 -> 2, plant 10697 advances 2 -> 3; Rabaz' turn-in
+	-- fires at 3. The old botany_sampling.lua (deleted with this fix)
+	-- targeted AIDs 15103/15104, used almanach 12655 (not in
+	-- items.xml) and a private counter 600525, so it could never meet
+	-- Rabaz' Questline-gated dialogue; it also registered id 5908,
+	-- conflicting with this file's skinning registration.
+	if item.itemid == 5908 and target and target:isItem() then
+		local targetId = target:getId()
+		local questline = Storage.Quest.U8_6.AnInterestInBotany.Questline
+		if targetId == 10735 and player:getItemCount(11699) > 0 and
+			player:getStorageValue(questline) == 1 then
+			player:say("The plant feels cold but dry and very soft. You streak the plant gently with your knife and put a fragment in the almanach.", TALKTYPE_MONSTER_SAY)
+			player:setStorageValue(questline, 2)
+			return true
+		elseif targetId == 10697 and player:getItemCount(11699) > 0 and
+			player:getStorageValue(questline) == 2 then
+			player:say("You cut a leaf from a branch and put it in the almanach. It smells strangely sweet and awfully bitter at the same time.", TALKTYPE_MONSTER_SAY)
+			player:setStorageValue(questline, 3)
+			return true
+		end
+	end
 	local skin = config[item.itemid][target.itemid]
 	if not skin then
 		player:sendCancelMessage(RETURNVALUE_NOTPOSSIBLE)

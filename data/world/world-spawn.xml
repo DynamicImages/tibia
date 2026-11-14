@@ -5073,6 +5073,15 @@
   <spawn centerx="33230" centery="31758" centerz="5" radius="1">
     <monster name="Wyvern" x="1" y="1" z="5" spawntime="60"/>
   </spawn>
+  <!-- A Father's Burden (hourly run 94): Heoni spawns in the sealed room
+       north of the quest door (33231,31756,5), up the ramp to z=4.
+       Room surveyed live (probe_fathers_spawns.py): centre (33232,31751,4)
+       walkable, radius 2 stays inside the room (x 33230-33234, y 31749-31753).
+       Wiki: "Go to a quest door and up the ramp, there you will need to kill
+       Heoni (it's like a Wyvern) and use his corpse." -->
+  <spawn centerx="33232" centery="31751" centerz="4" radius="2">
+    <monster name="Heoni" x="0" y="0" z="4" spawntime="60"/>
+  </spawn>
   <spawn centerx="33196" centery="31762" centerz="5" radius="1">
     <monster name="Wyvern" x="0" y="1" z="5" spawntime="60"/>
   </spawn>
@@ -49455,6 +49464,25 @@
   <spawn centerx="32245" centery="32138" centerz="9" radius="1">
     <monster name="Dragon" x="0" y="0" z="9" spawntime="65"/>
   </spawn>
+  <!-- A Father's Burden (hourly run 94, CORRECTED): Glitterscale spawns in
+       the sealed room west of the quest door (32234,32140,9), Greenshore
+       Dragon Lair. First centre (32227,32140,9) FAILED at startup: its
+       ground is 101 "earth", blockSolid (0x3) in ours + OTG + Angelion +
+       orts2 OTBs, so Tile::queryAdd refuses monster placement AND player
+       login there (the Venore-temple login fallback + the startup warning).
+       Room grid dump (dump_fathers_tileflags.py): the western block
+       x 32220-32227 is blockSolid ground (101/5711-5726) while the eastern
+       block x 32228-32235 is walkable dirt floor (351-355). Centre moved to
+       (32231,32140,9) (ground 354), radius 1 (x 32230-32232, y 32139-32141
+       all walkable). The western blockSolid floor is a MAP DEFECT (same
+       class as Alawar D1-D4); the room is still completable from the east,
+       but the west half is unwalkable; a per-tile ground fix is owed.
+       Wiki: "Find a thin corridor on the western part of the lair which leads
+       to a sealed door. Go in and kill Glitterscale, who has about the same
+       strength of a Dragon." -->
+  <spawn centerx="32231" centery="32140" centerz="9" radius="1">
+    <monster name="Glitterscale" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
   <spawn centerx="32382" centery="32138" centerz="9" radius="1">
     <monster name="Rotworm" x="0" y="0" z="9" spawntime="60"/>
     <monster name="Rotworm" x="-1" y="1" z="9" spawntime="60"/>
@@ -59624,6 +59652,22 @@
     <monster name="Dwarf Guard" x="-1" y="-3" z="12" spawntime="60"/>
     <monster name="Dwarf Guard" x="0" y="0" z="12" spawntime="60"/>
     <monster name="Dwarf Guard" x="-3" y="3" z="12" spawntime="60"/>
+  </spawn>
+  <!-- Hourly driver 2026-11-13 (RECEIPT 78): Scutty, technomancer,
+       (32575, 31912, 12). Two packs agree on the tile: Angelion
+       center (32575,31913,12) offset (0,-1); crystalserver-zimbadev
+       center (32574,31915,12) offset (0,0), 3 tiles apart, same room.
+       Angelion's tile taken (carries facing direction=2). TibiaWiki
+       (List of NPCs / Kazordoon NPCs / Technomancers): "Kazordoon,
+       near Talphion". Talphion sits at (32564,31895,12) in both packs,
+       and spawndata-86.json places the Kazordoon cluster (Duria, Sigurd,
+       Etzel, Jimbin, Brodrosch) in this same (326xx,319xx) frame, so the
+       pack tile is consistent with the wiki, not against it. Serves the
+       crystalserver missions 1-5 / machine dialogue
+       (services/scutty.lua). Tile verified open floor live on the prover
+       (both candidates /pos OK, ground 416). The NPC was spawnless. -->
+  <spawn centerx="32575" centery="31913" centerz="12" radius="1">
+    <npc name="Scutty" x="0" y="-1" z="12" spawntime="180" direction="2"/>
   </spawn>
   <spawn centerx="32519" centery="31920" centerz="12" radius="5">
     <monster name="Dwarf Guard" x="0" y="0" z="12" spawntime="60"/>

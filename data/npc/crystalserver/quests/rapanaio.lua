@@ -58,7 +58,15 @@ end
 --   -1 unstarted; 1 fishing rod / mechanical fish; 2 ten vials of rum;
 --   3 one vial of fruit juice; 4 machine briefing pending; 5 machine
 --   fetch underway (Mission04=1 set by the briefing); 6 crate delivered,
---   mission 5 briefing pending; 7 nautical map fetch underway.
+--   mission 5 briefing pending; 7 nautical map fetch underway;
+--   8 map handed in, mission-6 briefing pending; 9 mission-6 briefed,
+--   go downstairs to the boat (Rapanaio2); 10 departed, arrived on the
+--   isle; 11 mission-7 briefing given (fight to the lair); 12 returned
+--   to Kazordoon (quest done). States 8-12 ported 2026-11-13 (hourly
+--   driver, RECEIPT 84) from the same TibiaWiki transcript.
+--   The boat (Rapanaio2) and isle (Rapanaio1) variants live in their
+--   own crystal files; the legacy Rapanaioboat/Rapanaioisleofevil
+--   travel scripts are OTG pack files, NOT the transcript dialogue.
 -- Setters this file owns (the gaps RECEIPTS 72-74 left open):
 --   * Questline (42504) = 1 on mission-1 acceptance ("quest started" --
 --     the note door uid 2100 gates on Questline >= 1). Increments 2-14
@@ -74,10 +82,15 @@ end
 --   * The Yalahar-sewer fishing mechanic itself (rod + nails on water):
 --     the spoiler allows a market-bought mechanical fish, so the hand-in
 --     path works without it; the use-action is a separate mechanic.
---   * Mission 5 completion (nautical-map hand-in) + missions 6-7 (the
---     secret / the master): the map briefing is given verbatim, but the
---     hand-in is NOT consumed until the mission-6 port lands -- "yes" at
---     topic 7 re-asks rather than faking progress.
+--   * Mission 5 completion + missions 6-7: PORTED 2026-11-13 (hourly
+--     driver, RECEIPT 84) -- map hand-in + mission-6 briefing here,
+--     the boat departure chain in rapanaio2.lua, mission 7 + the return
+--     trip in rapanaio1.lua, the King Tibianus card hand-in in
+--     king_tibianus.lua. Questline increments 2-14 are still unknown
+--     Questlog-pack values: NOT invented, still owed.
+--   * Re-travel to the isle after the return trip (RM == 12): the boat
+--     serves RM == 9 only; no transcript line documents a second
+--     departure, so none is invented.
 --   * The old Mission-7 stub line ("Now that we have arrived...") is
 --     REMOVED from this file: it belongs to the isle/boat Rapanaio
 --     variants (Rapanaio1/Rapanaio2, legacy scripts), not the Kazordoon
@@ -166,11 +179,19 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:setStorageValue(I.RapanaioMission, 7)
 			npcHandler:setTopic(playerId, 0)
 		elseif mission == 7 then
-			-- Mission 5 completion (nautical-map hand-in) is OWED with the
-			-- mission-6 port: the map is NOT consumed here, and "yes" below
-			-- re-asks rather than faking progress.
 			npcHandler:say("So did you get that nautical map?", npc, creature)
 			npcHandler:setTopic(playerId, 7)
+		elseif mission == 8 then
+			-- Mission 6 (The Secret), Kazordoon half -- verbatim
+			-- transcript (TibiaWiki The Isle of Evil Quest, mission 6):
+			-- the vessel is finished; meet him downstairs (the boat
+			-- Rapanaio2) to learn about the secret weapon.
+			npcHandler:say({
+				"While you were getting the map I put the finishing touches on our vessel. The machine works fine and with the improvements I have made, it should enable us to brave the seas to reach our destination. ...",
+				"Meet me downstairs where you will learn more about our secret weapon.",
+			}, npc, creature)
+			player:setStorageValue(I.RapanaioMission, 9)
+			npcHandler:setTopic(playerId, 0)
 		end
 		return true
 	elseif MsgContains(message, "yes") then
@@ -228,9 +249,19 @@ local function creatureSayCallback(npc, creature, type, message)
 				npcHandler:say("Did you get the requested machine from Scutty?", npc, creature)
 			end
 		elseif topic == 7 then
-			-- Map hand-in OWED (see "mission" branch above): re-ask, do
-			-- not consume the map, do not advance the state.
-			npcHandler:say("So did you get that nautical map?", npc, creature)
+			-- Mission 5 completion (nautical-map hand-in) -- verbatim
+			-- transcript (TibiaWiki The Isle of Evil Quest, mission 5):
+			-- the map is consumed and the state advances to 8.
+			if player:removeItem(9308, 1) then -- nautical map
+				npcHandler:say({
+					"Hmm, what fine maps those explorers draw. Wouldn't it be a cunning idea to tattoo it on your back where evil would least expect to find it! I guess with a nail from my workshop and a bucket of old ship paint I could improvise that. ...",
+					"On the other hand the forces of evil probably know all too well that I am cunning, so I have to surprise them with the unexpected! I'll just hide it in my beard! There we go. Now lets talk about our final mission.",
+				}, npc, creature)
+				player:setStorageValue(I.RapanaioMission, 8)
+				npcHandler:setTopic(playerId, 0)
+			else
+				npcHandler:say("So did you get that nautical map?", npc, creature)
+			end
 		end
 		return true
 	elseif MsgContains(message, "no") then

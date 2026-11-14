@@ -67,6 +67,20 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("Indeed, indeed. Without the help of Thais, our allies stand no chance! Well, I'll send some money to support their cause.", npc, creature)
 			player:setStorageValue(TheNewFrontier.Mission05.KingTibianus, 3)
 		end
+	elseif MsgContains(message, "fan club membership card") then
+		-- Isle of Evil mission 7 (2026-11-13, hourly driver, RECEIPT 84):
+		-- the Fan Club Membership Card (9391) comes off the Evil
+		-- Mastermind's corpse; showing it earns 6666 XP + the Fan Doll
+		-- of King Tibianus (9389) (TibiaWiki The Isle of Evil Quest,
+		-- mission 7 spoiler + transcript, verbatim lines below).
+		if player:getItemCount(9391) > 0 and player:removeItem(9391, 1) then
+			npcHandler:say({
+				"Ah, A fan club premium membership card! You must be that intelligent fellow who wrote me all those flattering letters! Nice to finally meet my greatest admirer in person. Here, take this little token of appreciation. ...",
+				"And now if you will excuse me, I have to attend urgent affairs of state.",
+			}, npc, creature)
+			player:addExperience(6666, true)
+			player:addItem(9389, 1)
+		end
 	elseif (MsgContains(message, "outfit")) or (MsgContains(message, "addon")) then
 		npcHandler:say("In exchange for a truly generous donation, I will offer a special outfit. Do you want to make a donation?", npc, creature)
 		npcHandler:setTopic(playerId, 1)

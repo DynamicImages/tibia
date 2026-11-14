@@ -1,41 +1,31 @@
--- The Exterminator Quest: Padreia's special flask (8205)
--- Padreia gives you a Special Flask with highly intensified poison against
--- vermin. Use it on the slime pool water in the Carlin sewers to poison it;
--- per the wiki this updates the quest log. Return to Padreia afterwards.
--- (Note: this datapack's item for the flask is 8205; older lists cite 4828,
--- which is shallow water here.)
--- Registered on itemid 8205 in data/actions/actions.xml.
-
-local FLASK_ID = 8205
-
--- water tiles the poison can be poured on (shallow water range + water)
-local function isWater(id)
-    return (id >= 4828 and id <= 4831) or id == 493
-end
+-- The Exterminator Quest: Padreia's poison flask (135)
+-- Source: Canary data-otservbr-global/scripts/quests/others/actions_exterminator_flask.lua
+-- (retrieved 2026-11-14, not invented). Padreia grants item 135 and sets
+-- Storage.Quest.U8_1.TibiaTales.TheExterminator (41478) to 1; using the
+-- flask on the slime-pool tile (aid 4207, Carlin sewers (32306,31821,9) /
+-- (32306,31822,9), item 622) with storage == 1 sets it to 2 and transforms
+-- the flask into a vial (2874). Report back to Padreia for the reward (== 3).
+-- The previous version listened on 8205 (a stone wall in this items.xml)
+-- and used the unrelated PlayerStorageKeys.exterminator (600530), so the
+-- quest could never complete: Padreia grants 135, never 8205, and nothing
+-- ever set the turn-in storage to 2.
 
 local action = Action()
+
 function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
-    if item:getId() ~= FLASK_ID then
-        return false
-    end
+	if target and target:isItem() and target:getActionId() == 4207 then
+		if player:getStorageValue(Storage.Quest.U8_1.TibiaTales.TheExterminator) ~= 1 then
+			return false
+		end
 
-    if not target or not target:isItem() or not isWater(target:getId()) then
-        player:sendCancelMessage("Pour the poison into the slime pool water in the sewers.")
-        return true
-    end
+		player:setStorageValue(Storage.Quest.U8_1.TibiaTales.TheExterminator, 2)
+		item:transform(2874)
+		toPosition:sendMagicEffect(CONST_ME_GREEN_RINGS)
+		return true
+	end
 
-    if player:getStorageValue(PlayerStorageKeys.exterminator) >= 1 then
-        player:sendCancelMessage("The water is already poisoned.")
-        return true
-    end
-
-    item:remove(1)
-    player:setStorageValue(PlayerStorageKeys.exterminator, 1)
-    toPosition:sendMagicEffect(CONST_ME_GREEN_RINGS)
-    player:sendTextMessage(MESSAGE_EVENT_ADVANCE,
-        "You pour the poison into the water. The slimes will die off. Report back to Padreia.")
-    return true
+	return false
 end
 
-action:id(8205)
+action:id(135)
 action:register()

@@ -224,6 +224,15 @@ function heatedPunisher.onUse(player, item, fromPosition, target, toPosition, is
 		-- closes the punish door (uid 2106 gates on PunishFee == -1)
 		-- until Scutty's payment handler settles it back to -1.
 		player:setStorageValue(I.PunishFee, 1)
+		-- Hourly driver 2026-11-13 (RECEIPT 78): the crystal side of the
+		-- same fee -- Mission04MustPay = 1 is what Scutty's "mission"
+		-- branch gates the 500 gp payment prompt on (services/scutty.lua
+		-- topic 3), and NOTHING set it: the payment dialogue was
+		-- unreachable (a player who hit a drilling worm heard "Come back
+		-- after finish your task." forever at Mission04 == 2). The fee
+		-- is one debt on two counters; both must be set here and both
+		-- are settled by the payment handler.
+		player:setStorageValue(I.Mission04MustPay, 1)
 		Game.sendAnimatedText("-" .. player:getStorageValue(I.WrongWorm), toPosition, TEXTCOLOR_RED)
 		player:removeItem(9201, 1)
 	end

@@ -46,7 +46,16 @@ function talkaction.onSay(player, words, param)
 	if itemType:isStackable() then
 		result = player:addItem(itemType:getId(), count, true, subType)
 	else
-		result = player:addItem(itemType:getId(), subType, true, count)
+		-- Hourly driver 2026-11-13 (RECEIPT 78): the old call passed
+		-- (id, subType, true, count) -- count and subType swapped
+		-- against player:addItem(id, count, canDropOnMap, subType).
+		-- A fluid grant "/i 2874,10,27" therefore created 27 vials of
+		-- fluid 10 (lifefluid) instead of 10 vials of rum (fluid 27),
+		-- proven live (diag_vial_20261113: look "vial of lifefluid",
+		-- 27 DB rows of count 10). Same call shape as the stackable
+		-- branch now; "/i <id>,<n>" for a plain non-stackable still
+		-- grants n items (count semantics, as documented).
+		result = player:addItem(itemType:getId(), count, true, subType)
 	end
 
 	if result then

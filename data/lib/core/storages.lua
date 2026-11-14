@@ -1691,6 +1691,12 @@ Storage = {
 				Root = 42959,
 				Iron = 42960,
 				Scale = 42961,
+				-- 2026-11-14 (hourly run 92): RL door key. All 8 sealed doors on
+				-- the RL map carry aid 50203 (Angelion quests.xml startstorageid
+				-- 50203); doors.lua questDoor opens iff storage[50203] != -1.
+				-- Outside the 42951-43200 reservation on purpose: it is the
+				-- map's key, not a serving-flow key. Set on Tereban accept.
+				DoorKey = 50203,
 				Corpse = {
 					Scale = 42962,
 					Sinew = 42963,

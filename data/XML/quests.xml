@@ -201,6 +201,9 @@
 	<quest name="Sam's Old Backpack" startstorageid="40602" startstoragevalue="1">
 		<mission name="Dwarven Armor Quest" storageid="40602" startvalue="1" endvalue="3" description="" />
 	</quest>
+	<quest name="Shards of Ancient Winters" startstorageid="41271" startstoragevalue="1">
+		<mission name="Inukaya" storageid="41271" startvalue="1" endvalue="1" description="You have found a shard of ancient winters." />
+	</quest>
 	<quest name="Sea of Light" startstorageid="42616" startstoragevalue="1">
 		<mission name="Mission 1: The Plans" storageid="42617" startvalue="1" endvalue="4" description="" />
 		<mission name="Mission 2: The Collector" storageid="42618" startvalue="1" endvalue="3" description="" />
@@ -309,6 +312,10 @@
 		<mission name="Barbarian Test 2: The Bear Hugging" storageid="41176" startvalue="1" endvalue="2" description="" />
 		<mission name="Barbarian Test 3: The Mammoth Pushing" storageid="41177" startvalue="1" endvalue="2" description="" />
 		<mission name="The Honorary Barbarian" storageid="41174" startvalue="8" endvalue="8" description="" />
+	</quest>
+	<quest name="Formorgar Mines Hoist Quest" startstorageid="41309" startstoragevalue="1">
+		<mission name="The Map" storageid="41309" startvalue="1" endvalue="1" description="" />
+		<mission name="The Instructions" storageid="41310" startvalue="1" endvalue="1" description="" />
 	</quest>
 	<quest name="The Inquisition" startstorageid="41691" startstoragevalue="2">
 		<mission name="Mission 1: Interrogation" storageid="41692" startvalue="1" endvalue="7" description="" />
@@ -599,5 +606,12 @@
 	</quest>
 	<quest name="Torch Quest" startstorageid="64100" startstoragevalue="1">
 		<mission name="Torch Quest" storageid="64100" startvalue="1" endvalue="1" description="" />
+	</quest>
+	<quest name="Blood Herb" startstorageid="600007" startstoragevalue="1">
+		<mission name="Blood Herb" storageid="600007" startvalue="1" endvalue="2" description="Find a blood herb and bring it to Wyda." />
+	</quest>
+	<quest name="Black Knight" startstorageid="600523" startstoragevalue="1">
+		<mission name="The Villa Key" storageid="600523" startvalue="1" endvalue="2" description="You found the silver key to the Black Knight's villa in a dead tree." />
+		<mission name="The Black Knight" storageid="600523" startvalue="2" endvalue="3" description="You have slain the Black Knight." />
 	</quest>
 </quests>

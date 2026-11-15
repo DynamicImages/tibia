@@ -1,16 +1,22 @@
--- Dwarven Armor Quest: reward chest (uid 2503).
+-- Dwarven Armor Quest: reward chest (uid 9226).
 --
 -- Rewritten 2026-10-22 (orts2 assessment): the previous version used the
 -- dead 0.x API (onUse(cid, ...), doPlayer*, getPlayerStorageValue) and
 -- errored on TFS 1.8. Reward id translated from the pack's period
 -- server-id space to this datapack's live client-id space by item name:
 --   2503 'dwarven armor' -> 3397.
--- Storage uses the uid==storage convention (no storages.lua entry),
--- as in the original.
+-- UID corrected 2026-11-10 (receipt §5): 2503 is the dwarven-armor ITEM
+-- id, not the chest uid. orts2's quest-chest table (system_orts.lua,
+-- keyed by item.uid) binds the armor to uid 9226, and BOTH maps carry
+-- uid 9226 at (32455, 31968, 14) (orts2 item 1740, ours item 2472, both
+-- aid 2001) — no map stamp needed. The old :uid(2503) bind could never
+-- fire: no map tile carries uid 2503 anywhere (5 pack maps + ours
+-- scanned). Storage uses the uid==storage convention (no storages.lua
+-- entry), as in the original.
 
 local action = Action()
 function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
-	if item:getUniqueId() ~= 2503 then
+	if item:getUniqueId() ~= 9226 then
 		return false
 	end
 
@@ -42,5 +48,5 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	return true
 end
 
-action:uid(2503)
+action:uid(9226)
 action:register()

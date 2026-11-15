@@ -35,6 +35,19 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 		return true
 	end
 
+	-- Record passage on the door's own actionid: the generic
+	-- closing_door onStepIn gates quest-door tiles on
+	-- storage[actionid] ~= -1, and nothing else ever sets 42535.
+	-- Without this, the door opens for a permitted player but the
+	-- step onto its tile is refused ("The door seems to be sealed
+	-- against unwanted intruders.") and the player is teleported
+	-- back — the chest behind the door is unreachable on foot.
+	-- (Proven by hourly run 116: the mortal opened the door
+	-- 1644->1645 with 40603 staged, then the south step was
+	-- refused; pass2e never saw it because the god /pos'd past
+	-- the door, bypassing onStepIn.)
+	player:setStorageValue(DOOR_AID, 1)
+
 	if item:getId() == DOOR_CLOSED then
 		item:transform(DOOR_OPEN)
 	elseif item:getId() == DOOR_OPEN then

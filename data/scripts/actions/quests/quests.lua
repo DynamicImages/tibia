@@ -36,9 +36,11 @@ function action.onUse(player, chest, fromPosition, target, toPosition, isHotkey)
     end
     -- Rookgaard tutorial: Santiago's chest (uid 50080) advances the
     -- tutorial (Canary quest_system1.lua: tutorialIds[50080] = 5).
+    -- Flag-gated (config.lua rookgaardTutorialEnabled): OFF means the
+    -- chest is a plain quest chest — no tutorial popup, no storage advance.
     -- The chest itself is already stamped in World.otbm at
     -- (32032, 32276, 5): id 7757, aid 2000, uid 50080, contains coat 3562.
-    if questId == 50080 then
+    if questId == 50080 and configManager.getBoolean(configKeys.ROOKGAARD_TUTORIAL_ENABLED) then
         player:sendTutorial(5)
         player:setStorageValue(Storage.Quest.U8_2.TheBeginningQuest.SantiagoNpcGreetStorage, 3)
     end

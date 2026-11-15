@@ -63,6 +63,17 @@ local function greetCallback(npc, creature)
 	local player = Player(creature)
 	local playerId = player:getId()
 
+	-- Flag-gated (config.lua rookgaardTutorialEnabled, default true):
+	-- OFF means the tutorial quest is off — plain NPC, never advance
+	-- storage. No custom greet is set here: her post-tutorial line
+	-- (stage 8) addresses the player as "Isleth Eagonst" (a baked-in
+	-- leak-transcript name, also at carlos.lua stage 6) and is not
+	-- reused; the engine default greet ("Greetings, |PLAYERNAME|.")
+	-- applies instead.
+	if not configManager.getBoolean(configKeys.ROOKGAARD_TUTORIAL_ENABLED) then
+		return true
+	end
+
 	if player:getStorageValue(Storage.Quest.U8_2.TheBeginningQuest.ZirellaNpcGreetStorage) < 1 then
 		npcHandler:setMessage(MESSAGE_GREET, "Oh, heaven must have sent you! Could you please help me with a {quest}?")
 		storeTalkCid[playerId] = 0

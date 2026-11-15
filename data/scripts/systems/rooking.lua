@@ -30,7 +30,6 @@
 --   mainland town is never rooked.
 
 local config = {
-	enabled = true,
 	-- Characters below this XP threshold are rooked (level 6 = 1500 XP).
 	experienceThreshold = 1500,
 	-- Rookgaard town ID in this world map (verified from the live map).
@@ -143,7 +142,9 @@ end
 local rooking = CreatureEvent("Rooking")
 
 function rooking.onLogin(player)
-	if not config.enabled then
+	-- Flag-gated (config.lua rookingSystemEnabled, default true): OFF
+	-- means the whole system is off — no check, no rook.
+	if not configManager.getBoolean(configKeys.ROOKING_SYSTEM_ENABLED) then
 		return true
 	end
 

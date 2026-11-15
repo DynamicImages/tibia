@@ -3213,6 +3213,9 @@ void LuaScriptInterface::registerFunctions()
 	registerEnumIn("configKeys", ConfigManager::BOUNTY_TASKS_ENABLED);
 	registerEnumIn("configKeys", ConfigManager::WEEKLY_TASKS_ENABLED);
 	registerEnumIn("configKeys", ConfigManager::SOULPIT_SYSTEM_ENABLED);
+	registerEnumIn("configKeys", ConfigManager::ISLE_OF_DESTINY_ENABLED);
+	registerEnumIn("configKeys", ConfigManager::ROOKING_SYSTEM_ENABLED);
+	registerEnumIn("configKeys", ConfigManager::ROOKGAARD_TUTORIAL_ENABLED);
 	registerEnumIn("configKeys", ConfigManager::SOULSEALS_SYSTEM_ENABLED);
 	registerEnumIn("configKeys", ConfigManager::CLEAVE_SYSTEM_ENABLED);
 	registerEnumIn("configKeys", ConfigManager::RELOAD_COMMAND_ENABLED);

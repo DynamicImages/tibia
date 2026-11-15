@@ -82,6 +82,14 @@ local function greetCallback(npc, creature)
 	local player = Player(creature)
 	local playerId = player:getId()
 
+	-- Flag-gated (config.lua rookgaardTutorialEnabled, default true):
+	-- OFF means the tutorial quest is off — plain NPC, never advance
+	-- storage. Greet is the NPC's own post-tutorial line (stage 8).
+	if not configManager.getBoolean(configKeys.ROOKGAARD_TUTORIAL_ENABLED) then
+		npcHandler:setMessage(MESSAGE_GREET, "Hello again, |PLAYERNAME|! What are you still doing here? You should head over the bridge to Rookgaard village now!")
+		return true
+	end
+
 	if player:getStorageValue(Storage.Quest.U8_2.TheBeginningQuest.CarlosNpcGreetStorage) < 1 then
 		npcHandler:setMessage(MESSAGE_GREET, "Be greeted, |PLAYERNAME|! As a tailor and merchant I have to say - we need to do something about your {outfit}, shall we?")
 		player:setStorageValue(Storage.Quest.U8_2.TheBeginningQuest.CarlosNpcGreetStorage, 1)

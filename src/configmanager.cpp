@@ -487,6 +487,9 @@ bool ConfigManager::load()
 	booleans[Boolean::BOUNTY_TASKS_ENABLED] = getGlobalBoolean(L, "bountyTasksEnabled", false);
 	booleans[Boolean::WEEKLY_TASKS_ENABLED] = getGlobalBoolean(L, "weeklyTasksEnabled", false);
 	booleans[Boolean::SOULPIT_SYSTEM_ENABLED] = getGlobalBoolean(L, "soulpitSystemEnabled", false);
+	booleans[Boolean::ISLE_OF_DESTINY_ENABLED] = getGlobalBoolean(L, "isleOfDestinyEnabled", false);
+	booleans[Boolean::ROOKING_SYSTEM_ENABLED] = getGlobalBoolean(L, "rookingSystemEnabled", true);
+	booleans[Boolean::ROOKGAARD_TUTORIAL_ENABLED] = getGlobalBoolean(L, "rookgaardTutorialEnabled", true);
 	booleans[Boolean::SOULSEALS_SYSTEM_ENABLED] = getGlobalBoolean(L, "soulsealsSystemEnabled", false);
 
 	// Normalize: if task hunting is off, dependent features are also off

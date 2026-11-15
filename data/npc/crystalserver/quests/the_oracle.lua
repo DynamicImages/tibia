@@ -169,10 +169,11 @@ local function greetCallback(npc, creature)
 		return false
 	else
 		npcHandler:setMessage(MESSAGE_GREET, player:getName() .. ", ARE YOU PREPARED TO FACE YOUR DESTINY?")
-		-- Isle-of-Destiny flag read, greet time only (spec §3.1): the
-		-- flag changes nothing for a player already mid-conversation;
-		-- it affects the next greet. Exactly 1 = ON, anything else OFF.
-		iodEnabled[playerId] = getGlobalStorageValue(GlobalStorageKeys.isleOfDestinyEnabled) == 1
+		-- Isle-of-Destiny flag read, greet time only (config-flags spec):
+		-- the flag changes nothing for a player already mid-conversation;
+		-- it affects the next greet. Source is config.lua
+		-- (isleOfDestinyEnabled), not the old storage key 30062.
+		iodEnabled[playerId] = configManager.getBoolean(configKeys.ISLE_OF_DESTINY_ENABLED)
 	end
 	return true
 end

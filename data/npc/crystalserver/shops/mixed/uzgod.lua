@@ -26,7 +26,7 @@ npcConfig.flags = {
 npcConfig.voices = {
 	interval = 15000,
 	chance = 50,
-	{ text = "By the sons of fire! Best weapons in town!" },
+	{ text = "By the sons of fire! Best {weapons} in town!" },
 }
 
 local keywordHandler = KeywordHandler:new()
@@ -85,7 +85,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	-- the yes/no answers below can close it. Topic 16 is unused elsewhere
 	-- in this file (forge flow uses 1-9, obsidian uses 15).
 	if MsgContains(message, "excalibug") then
-		npcHandler:say("You want sell me excalibug for 1000 platinum coins and an enchanted armor?", npc, creature)
+		npcHandler:say("You want {sell} me excalibug for 1000 platinum coins and an enchanted {armor}?", npc, creature)
 		npcHandler:setTopic(playerId, 16)
 	end
 
@@ -96,7 +96,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		end
 	elseif MsgContains(message, "crimson sword") then
 		if player:getStorageValue(Storage.Quest.U8_1.TheTravellingTrader.Mission05) == 1 then
-			npcHandler:say("Me don't sell crimson sword.", npc, creature)
+			npcHandler:say("Me don't {sell} crimson sword.", npc, creature)
 			npcHandler:setTopic(playerId, 5)
 		end
 	elseif MsgContains(message, "forge") then
@@ -114,10 +114,10 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("Me order book quite full is. But telling you what: You getting me something me lost and Uzgod seeing that your pickaxe comes first. Jawoll! You interested?", npc, creature)
 			npcHandler:setTopic(playerId, 2)
 		elseif npcHandler:getTopic(playerId) == 2 then
-			npcHandler:say("Good good. You listening: Me was stolen valuable heirloom. Brooch from my family. Good thing is criminal was caught. Bad thing is, criminal now in dwarven prison of dwacatra is and must have taken brooch with him ...", npc, creature)
-			npcHandler:say("To get into dwacatra you having to get several keys. Each key opening way to other key until you get key to dwarven prison ...", npc, creature)
+			npcHandler:say("Good good. You listening: Me was stolen valuable heirloom. Brooch from my family. Good thing is criminal was caught. Bad thing is, criminal now in dwarven {prison} of dwacatra is and must have taken brooch with him ...", npc, creature)
+			npcHandler:say("To get into dwacatra you having to get several keys. Each key opening way to other key until you get key to dwarven {prison} ...", npc, creature)
 			npcHandler:say("Last key should be in the generals quarter near armory. Only General might have key to enter there too. But me not knowing how to enter Generals private room at barracks. You looking on your own ...", npc, creature)
-			npcHandler:say("When got key, then you going down to dwarven prison and getting me that brooch. Tell me that you got brooch when having it.", npc, creature)
+			npcHandler:say("When got key, then you going down to dwarven {prison} and getting me that brooch. Tell me that you got brooch when having it.", npc, creature)
 			npcHandler:setTopic(playerId, 0)
 			player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.JoiningTheExplorers, 2)
 			player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.DwacatraDoor, 1)
@@ -157,14 +157,14 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("Cheap but good quality? Impossible. Unless... you bring material. Three iron ores, 250 gold. Okay?", npc, creature)
 			npcHandler:setTopic(playerId, 9)
 		elseif npcHandler:getTopic(playerId) == 16 then
-			npcHandler:say("Me wouldn't sell it, too.", npc, creature)
+			npcHandler:say("Me wouldn't {sell} it, too.", npc, creature)
 			npcHandler:setTopic(playerId, 0)
 		end
 	end
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Hiho |PLAYERNAME|! Wanna weapon, eh?")
+npcHandler:setMessage(MESSAGE_GREET, "Hiho |PLAYERNAME|! Wanna {weapon}, eh?")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Guut bye. Coming back soon.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Guut bye. Coming back soon.")
 
@@ -174,28 +174,28 @@ npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 -- Classic dialogue ported from data/npc/scripts/Uzgod.lua (dialect-residual c4u):
 -- lore/category keywords only; the crystal shop and forge quest flows stand.
 keywordHandler:addKeyword({ "monster" }, StdModule.say, { npcHandler = npcHandler, text = "Me make often hunt on big nasties. Me small, but very big muscles me have, jawoll." })
-keywordHandler:addKeyword({ "dungeon" }, StdModule.say, { npcHandler = npcHandler, text = "We no dungeon need. We prison isle have." })
+keywordHandler:addKeyword({ "dungeon" }, StdModule.say, { npcHandler = npcHandler, text = "We no {dungeon} need. We {prison} isle have." })
 keywordHandler:addKeyword({ "prison" }, StdModule.say, { npcHandler = npcHandler, text = "Bad ones locked up there. Never come out again there, jawoll." })
-keywordHandler:addKeyword({ "weapon" }, StdModule.say, { npcHandler = npcHandler, text = "Me offer you light an' heavy weapons." })
-keywordHandler:addKeyword({ "helmet" }, StdModule.say, { npcHandler = npcHandler, text = "Me just sell weapons." })
-keywordHandler:addKeyword({ "shield" }, StdModule.say, { npcHandler = npcHandler, text = "Me just sell weapons." })
+keywordHandler:addKeyword({ "weapon" }, StdModule.say, { npcHandler = npcHandler, text = "Me {offer} you {light} an' {heavy} {weapons}." })
+keywordHandler:addKeyword({ "helmet" }, StdModule.say, { npcHandler = npcHandler, text = "Me just {sell} {weapons}." })
+keywordHandler:addKeyword({ "shield" }, StdModule.say, { npcHandler = npcHandler, text = "Me just {sell} {weapons}." })
 keywordHandler:addKeyword({ "mines" }, StdModule.say, { npcHandler = npcHandler, text = "Me hacking and smashing rocks as me was little dwarf, jawoll." })
 keywordHandler:addKeyword({ "thank" }, StdModule.say, { npcHandler = npcHandler, text = "Me enjoy doing that." })
 -- Leak uzgod.npc also answers "thanks" and "thank you" with this line;
 -- "thank" already substring-matches "thank you", so only "thanks" is new.
 keywordHandler:addKeyword({ "thanks" }, StdModule.say, { npcHandler = npcHandler, text = "Me enjoy doing that." })
 keywordHandler:addKeyword({ "light" }, StdModule.say, { npcHandler = npcHandler, text = "Me having clubs, daggers, spears, axes, swords, maces, rapiers, and sabres. What is your choice?" })
-keywordHandler:addKeyword({ "heavy" }, StdModule.say, { npcHandler = npcHandler, text = "Me having the best two handed swords in tibia. I also sell battle hammers. What is your choice?" })
-keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "Me offer you light an' heavy weapons." })
-keywordHandler:addKeyword({ "armor" }, StdModule.say, { npcHandler = npcHandler, text = "Me just sell weapons." })
-keywordHandler:addKeyword({ "shop" }, StdModule.say, { npcHandler = npcHandler, text = "Me a blacksmith is, an' weapons me sell. You want buy weapons?" })
+keywordHandler:addKeyword({ "heavy" }, StdModule.say, { npcHandler = npcHandler, text = "Me having the best two handed swords in tibia. I also {sell} battle hammers. What is your choice?" })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "Me {offer} you {light} an' {heavy} {weapons}." })
+keywordHandler:addKeyword({ "armor" }, StdModule.say, { npcHandler = npcHandler, text = "Me just {sell} {weapons}." })
+keywordHandler:addKeyword({ "shop" }, StdModule.say, { npcHandler = npcHandler, text = "Me a blacksmith is, an' {weapons} me {sell}. You want buy {weapons}?" })
 keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "Me is Uzgod Hammerslammer, son of Fire, from the Savage Axes. You can say you to me." })
-keywordHandler:addKeyword({ "help" }, StdModule.say, { npcHandler = npcHandler, text = "You can buy the weapons me maked or sell weapons you have, jawoll." })
-keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "What you need? Me just the weapons sell." })
-keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "What you need? Me just the weapons sell." })
-keywordHandler:addKeyword({ "legs" }, StdModule.say, { npcHandler = npcHandler, text = "Me just sell weapons." })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Time is |TIME| now." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "Me a blacksmith is, an' weapons me sell. You want buy weapons?" })
+keywordHandler:addKeyword({ "help" }, StdModule.say, { npcHandler = npcHandler, text = "You can buy the {weapons} me maked or {sell} {weapons} you have, jawoll." })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "What you need? Me just the {weapons} {sell}." })
+keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "What you need? Me just the {weapons} {sell}." })
+keywordHandler:addKeyword({ "legs" }, StdModule.say, { npcHandler = npcHandler, text = "Me just {sell} {weapons}." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "{Time} is |{TIME}| now." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "Me a blacksmith is, an' {weapons} me {sell}. You want buy {weapons}?" })
 
 -- Shop corrections (all three 8.6-era sources agree against the serving
 -- values; the modern fandom prices are what the serving values match, and

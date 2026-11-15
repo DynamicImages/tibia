@@ -51,21 +51,21 @@ end
 
 -- Classic dialogue ported from Tezila.lua (dialect-shadow sweep):
 -- the crystal file answered none of these; wording is the classic's own.
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am a jeweller. Maybe you want to have a look at my wonderful offers. I also exchange and deposit money." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am a jeweller. Maybe you want to have a look at my wonderful {offers}. I also exchange and deposit money." })
 keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am Tezila Gemcutter, daughter of Fire, from the Savage Axes." })
-keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I can sell you glittering gems, precious pearls or some ... uhm ... jolly jewels." })
-keywordHandler:addKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, text = "I can sell you glittering gems, precious pearls or some ... uhm ... jolly jewels." })
-keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "I can sell you glittering gems, precious pearls or some ... uhm ... jolly jewels." })
-keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "I can sell you glittering gems, precious pearls or some ... uhm ... jolly jewels." })
-keywordHandler:addKeyword({ "gem" }, StdModule.say, { npcHandler = npcHandler, text = "You can buy and sell small diamonds, sapphires, rubies, emeralds, and amethysts." })
-keywordHandler:addKeyword({ "pearl" }, StdModule.say, { npcHandler = npcHandler, text = "I have white and black pearls you can buy, but you can also sell me some." })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I can {sell} you glittering {gems}, precious {pearls} or some ... uhm ... jolly {jewels}." })
+keywordHandler:addKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, text = "I can {sell} you glittering {gems}, precious {pearls} or some ... uhm ... jolly {jewels}." })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "I can {sell} you glittering {gems}, precious {pearls} or some ... uhm ... jolly {jewels}." })
+keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "I can {sell} you glittering {gems}, precious {pearls} or some ... uhm ... jolly {jewels}." })
+keywordHandler:addKeyword({ "gem" }, StdModule.say, { npcHandler = npcHandler, text = "You can buy and {sell} small diamonds, sapphires, rubies, emeralds, and amethysts." })
+keywordHandler:addKeyword({ "pearl" }, StdModule.say, { npcHandler = npcHandler, text = "I have white and black {pearls} you can buy, but you can also {sell} me some." })
 keywordHandler:addKeyword({ "jewel" }, StdModule.say, { npcHandler = npcHandler, text = "You can purchase our fine dwarfish wares like wedding rings, golden amulets, and ruby necklaces." })
-keywordHandler:addKeyword({ "talon" }, StdModule.say, { npcHandler = npcHandler, text = "I am suspicious of these magic gems. Better you ask some mages about this." })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It's |TIME|." })
+keywordHandler:addKeyword({ "talon" }, StdModule.say, { npcHandler = npcHandler, text = "I am suspicious of these magic {gems}. Better you ask some mages about this." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It's |{TIME}|." })
 
 npcHandler:setMessage(MESSAGE_GREET, "Hiho, |PLAYERNAME|. Come in and look. But don't touch the exhibits, jawoll!")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "{Good} bye.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "{Good} bye.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {
@@ -153,12 +153,12 @@ npcType.onCheckItem = function(npc, player, clientId, subType) end
 npcConfig.voices = {
 	interval = 15000,
 	chance = 50,
-	{ text = "Gems and precious jewels! Also a nice investment for your money." },
-	{ text = "Interested in some gems? You can enchant them if you are a druid." },
+	{ text = "{Gems} and precious {jewels}! Also a nice investment for your money." },
+	{ text = "Interested in some {gems}? You can enchant them if you are a druid." },
 }
 
 -- npc-converter additions (add-only merge; per-line provenance in report.md)
-keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "I can sell you glittering gems, precious pearls or some ... uhm ... jolly jewels." })
-keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "I can sell you glittering gems, precious pearls or some ... uhm ... jolly jewels." })
-keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = "I can sell you glittering gems, precious pearls or some ... uhm ... jolly jewels." })
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "I can {sell} you glittering {gems}, precious {pearls} or some ... uhm ... jolly {jewels}." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "I can {sell} you glittering {gems}, precious {pearls} or some ... uhm ... jolly {jewels}." })
+keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = "I can {sell} you glittering {gems}, precious {pearls} or some ... uhm ... jolly {jewels}." })
 npcType:register(npcConfig)

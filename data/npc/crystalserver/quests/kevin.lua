@@ -70,7 +70,7 @@ local function creatureSayCallback(npc, creature, type, message)
 
 	if MsgContains(message, "mission") then
 		if player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission01) < 1 then
-			npcHandler:say("You are not a member of our guild yet! We have high standards for our members. To rise in our guild is a difficult but rewarding task. Are you interested in joining?", npc, creature)
+			npcHandler:say("You are not a member of our {guild} yet! We have high standards for our members. To rise in our {guild} is a difficult but rewarding task. Are you interested in joining?", npc, creature)
 			npcHandler:setTopic(playerId, 1)
 		elseif player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission01) == 5 then
 			npcHandler:say("So you have finally made it! I did not think that you would have it in you ... However: are you ready for another assignment?", npc, creature)
@@ -89,13 +89,13 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("Splendid, I knew we could trust you. I would like to ask for your help in another matter. Are you interested?", npc, creature)
 			npcHandler:setTopic(playerId, 16)
 		elseif player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission07) == 8 then
-			npcHandler:say("Once more you have impressed me! Are you willing to do another job?", npc, creature)
+			npcHandler:say("Once more you have impressed me! Are you willing to do another {job}?", npc, creature)
 			npcHandler:setTopic(playerId, 21)
 		elseif player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission06) >= 1 and player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission06) < 10 then
 			npcHandler:say("First you need to complete your current mission.", npc, creature)
 			npcHandler:setTopic(playerId, 0)
 		elseif player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission06) == 12 then
-			npcHandler:say("Excellent! Another job well done! Would you accept another mission?", npc, creature)
+			npcHandler:say("Excellent! Another {job} well done! Would you accept another mission?", npc, creature)
 			player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission06, 13)
 			npcHandler:setTopic(playerId, 28)
 		elseif player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission06) == 10 then
@@ -109,14 +109,14 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("You did it? I hope you did not catch a flu in the cold! Anyway, there's another mission for you. Are you interested?", npc, creature)
 			npcHandler:setTopic(playerId, 26)
 		elseif player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission10) == 2 then
-			npcHandler:say("You have delivered that letter? You are a true postofficer. All over the land bards shallpraise your name. There are no missions for you left right now.", npc, creature)
+			npcHandler:say("You have delivered that letter? You are a true postofficer. All over the land bards shallpraise your {name}. There are no missions for you left right now.", npc, creature)
 			player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission10, 3)
 			npcHandler:setTopic(playerId, 0)
 		elseif player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission10) == 3 and player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank) == 5 then
 			npcHandler:say("There are no missions for you left right now. You already have the title of Archpostman.", npc, creature)
 			npcHandler:setTopic(playerId, 0)
 		elseif player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission10) == 3 and player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank) == 4 then
-			npcHandler:say("There are no missions for you left right now. But you are worthy indeed. Do you want to advance in our guild?", npc, creature)
+			npcHandler:say("There are no missions for you left right now. But you are worthy indeed. Do you want to advance in our {guild}?", npc, creature)
 			npcHandler:setTopic(playerId, 27)
 		elseif player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission08) == 3 and player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank) == 3 then
 			npcHandler:say("So are you ready for another mission?", npc, creature)
@@ -128,10 +128,10 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("So are you ready for another mission?", npc, creature)
 			npcHandler:setTopic(playerId, 25)
 		elseif player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission07) < 1 and player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission06) == 13 and player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank) == 3 then
-			npcHandler:say("Excellent! Another job well done! Would you accept another mission?", npc, creature)
+			npcHandler:say("Excellent! Another {job} well done! Would you accept another mission?", npc, creature)
 			npcHandler:setTopic(playerId, 19)
 		elseif player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission07) >= 1 and player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission06) == 13 and player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank) == 2 then
-			npcHandler:say("Excellent! Another job well done! Would you accept another mission?", npc, creature)
+			npcHandler:say("Excellent! Another {job} well done! Would you accept another mission?", npc, creature)
 			npcHandler:setTopic(playerId, 28)
 		elseif player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission04) == 2 and player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank) == 2 then
 			npcHandler:say("You have made it! We have enough bones for the fund! You remind me of myself when I was young! Interested in another mission?", npc, creature)
@@ -155,7 +155,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission06, 3)
 			npcHandler:setTopic(playerId, 0)
 		elseif player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission06) == 4 then
-			npcHandler:say("The mail with Talphion's instructions just arived. I remember we asked Queen Eloise of Carlin for the perfect colours. Go there, ask her about the UNIFORMS and report back here.", npc, creature)
+			npcHandler:say("The {mail} with Talphion's instructions just arived. I remember we asked Queen Eloise of Carlin for the perfect colours. Go there, ask her about the UNIFORMS and report back here.", npc, creature)
 			player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission06, 5)
 			npcHandler:setTopic(playerId, 0)
 		elseif player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission06) == 6 then
@@ -168,16 +168,16 @@ local function creatureSayCallback(npc, creature, type, message)
 		end
 	elseif MsgContains(message, "advancement") then
 		if player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission04) == 2 and player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank) == 1 then
-			npcHandler:say("You are worthy indeed. Do you want to advance in our guild?", npc, creature)
+			npcHandler:say("You are worthy indeed. Do you want to advance in our {guild}?", npc, creature)
 			npcHandler:setTopic(playerId, 14)
 		elseif player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission06) == 13 and player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank) == 2 then
-			npcHandler:say("You are worthy indeed. Do you want to advance in our guild?", npc, creature)
+			npcHandler:say("You are worthy indeed. Do you want to advance in our {guild}?", npc, creature)
 			npcHandler:setTopic(playerId, 20)
 		elseif player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission08) == 3 and player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank) == 3 then
-			npcHandler:say("You are worthy indeed. Do you want to advance in our guild?", npc, creature)
+			npcHandler:say("You are worthy indeed. Do you want to advance in our {guild}?", npc, creature)
 			npcHandler:setTopic(playerId, 24)
 		elseif player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission10) == 3 and player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank) == 4 then
-			npcHandler:say("You are worthy indeed. Do you want to advance in our guild?", npc, creature)
+			npcHandler:say("You are worthy indeed. Do you want to advance in our {guild}?", npc, creature)
 			npcHandler:setTopic(playerId, 27)
 		end
 	elseif MsgContains(message, "yes") then
@@ -200,7 +200,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("Good! Finally, find the technomancer Brodrosch and travel with him to the Isle of Cormaya. After this passage report back to me here. Understood?", npc, creature)
 			npcHandler:setTopic(playerId, 7)
 		elseif npcHandler:getTopic(playerId) == 7 then
-			npcHandler:say("Ok, remember: the Tibian mail service puts trust in you! Don't fail and report back soon. Just tell me about your {mission}.", npc, creature)
+			npcHandler:say("Ok, remember: the Tibian {mail} service puts trust in you! Don't fail and report back soon. Just tell me about your {mission}.", npc, creature)
 			player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission01, 1)
 			npcHandler:setTopic(playerId, 0)
 		elseif npcHandler:getTopic(playerId) == 8 then
@@ -233,7 +233,7 @@ local function creatureSayCallback(npc, creature, type, message)
 				npcHandler:say("You don't have it...", npc, creature)
 			end
 		elseif npcHandler:getTopic(playerId) == 14 then
-			npcHandler:say("I grant you the title of postman. You are now a full member of our guild. Here have your own officers hat and wear it with pride.", npc, creature)
+			npcHandler:say("I grant you the title of postman. You are now a full member of our {guild}. Here have your own officers hat and wear it with pride.", npc, creature)
 			player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank, 2)
 			player:addItem(3576, 1)
 			npcHandler:setTopic(playerId, 15)
@@ -255,7 +255,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission07, 1)
 			npcHandler:setTopic(playerId, 0)
 		elseif npcHandler:getTopic(playerId) == 20 then
-			npcHandler:say("From now on it shall be known that you are a grand postman. You are now a privilegedmember until the end of days. Most captains around the world have an agreement with our guild to transport our privileged members, like you, for less gold.", npc, creature)
+			npcHandler:say("From now on it shall be known that you are a grand postman. You are now a privilegedmember until the end of days. Most captains around the world have an agreement with our {guild} to transport our privileged members, like you, for less gold.", npc, creature)
 			player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank, 3)
 			npcHandler:setTopic(playerId, 19)
 		elseif npcHandler:getTopic(playerId) == 21 then
@@ -274,7 +274,7 @@ local function creatureSayCallback(npc, creature, type, message)
 				npcHandler:setTopic(playerId, 28)
 			end
 		elseif npcHandler:getTopic(playerId) == 24 then
-			npcHandler:say("From now on you are a grand postman for special operations. You are an honoured member of our guild and earned the privilege of your own post horn. Here, take it.", npc, creature)
+			npcHandler:say("From now on you are a grand postman for special operations. You are an honoured member of our {guild} and earned the privilege of your own post horn. Here, take it.", npc, creature)
 			player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank, 4)
 			player:addItem(2957, 1)
 			npcHandler:setTopic(playerId, 0)
@@ -289,7 +289,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:addItem(3220, 1)
 			npcHandler:setTopic(playerId, 0)
 		elseif npcHandler:getTopic(playerId) == 27 then
-			npcHandler:say("I grant you the title of Archpostman. You are a legend in our guild. As privilege of your newly aquired status you are allowed to make use of certain mailboxes in dangerous areas. Just look out for them and you'll see.", npc, creature)
+			npcHandler:say("I grant you the title of Archpostman. You are a legend in our {guild}. As privilege of your newly aquired status you are allowed to make use of certain mailboxes in dangerous areas. Just look out for them and you'll see.", npc, creature)
 			player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank, 5)
 			player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Door, 1)
 			player:addAchievement("Archpostman")
@@ -304,17 +304,17 @@ end
 
 -- Lore dialogue (leak kevin.npc) + generic postman set (leak gen-post.ndb),
 -- same shape as the Dove port: 'mail' keyword with a 'yes' child, no catch-all child.
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Kevin. Kevin Postner, that is." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am the head of the Tibian Postmaster's Guild." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My {name} is Kevin. Kevin Postner, that is." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am the head of the Tibian {Postmaster}'s {Guild}." })
 keywordHandler:addKeyword({ "guild" }, StdModule.say, { npcHandler = npcHandler, text = "We are a powerful organisation that is vital part of Tibian society. It's a honour and a privilege to be a member." })
 keywordHandler:addKeyword({ "postmaster" }, StdModule.say, { npcHandler = npcHandler, text = "We are a powerful organisation that is vital part of Tibian society. It's a honour and a privilege to be a member." })
 keywordHandler:addKeyword({ "postmasters guild" }, StdModule.say, { npcHandler = npcHandler, text = "We are a powerful organisation that is vital part of Tibian society. It's a honour and a privilege to be a member." })
-keywordHandler:addKeyword({ "academy" }, StdModule.say, { npcHandler = npcHandler, text = "Ah, yes! One day I will found a postofficers academy. Perhaps with the help of our most able members. But rhats a task for another day." })
-keywordHandler:addKeyword({ "wally" }, StdModule.say, { npcHandler = npcHandler, text = "Wally is my right hand, so to say. He is the head to our guilds office branch." })
-keywordHandler:addKeyword({ "branch" }, StdModule.say, { npcHandler = npcHandler, text = "Well, thers the depot branch, the office brance, the delivery branch and some officers for special operations." })
+keywordHandler:addKeyword({ "academy" }, StdModule.say, { npcHandler = npcHandler, text = "Ah, yes! One day I will found a postofficers {academy}. Perhaps with the help of our most able members. But rhats a task for another day." })
+keywordHandler:addKeyword({ "wally" }, StdModule.say, { npcHandler = npcHandler, text = "{Wally} is my right hand, so to say. He is the head to our {guilds} office {branch}." })
+keywordHandler:addKeyword({ "branch" }, StdModule.say, { npcHandler = npcHandler, text = "Well, thers the depot {branch}, the office brance, the delivery {branch} and some officers for special operations." })
 
-local mailNode = keywordHandler:addKeyword({ "mail" }, StdModule.say, { npcHandler = npcHandler, text = "Our mail system is unique! And everyone can use it. Do you want to know more about it?" })
-mailNode:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "The Tibia Mail System enables you to send and receive letters and parcels. You can buy them here if you want." })
+local mailNode = keywordHandler:addKeyword({ "mail" }, StdModule.say, { npcHandler = npcHandler, text = "Our {mail} system is unique! And everyone can use it. Do you want to know more about it?" })
+mailNode:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "The Tibia {Mail} System enables you to send and receive letters and parcels. You can buy them here if you want." })
 keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I'm selling letters and parcels." })
 
 npcHandler:setMessage(MESSAGE_GREET, "Greetings |PLAYERNAME|, what brings you here?")

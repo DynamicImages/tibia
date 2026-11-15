@@ -26,7 +26,7 @@ npcConfig.flags = {
 npcConfig.voices = {
 	interval = 15000,
 	chance = 50,
-	{ text = "Teaching paladin spells! Just come to me!" },
+	{ text = "Teaching {paladin} {spells}! Just come to me!" },
 }
 
 local keywordHandler = KeywordHandler:new()
@@ -57,7 +57,7 @@ npcType.onCloseChannel = function(npc, creature)
 end
 
 -- Sniper Gloves
-keywordHandler:addKeyword({ "sniper gloves" }, StdModule.say, { npcHandler = npcHandler, text = "We are always looking for sniper gloves. They are supposed to raise accuracy. If you find a pair, bring them here. Maybe I can offer you a nice trade." }, function(player)
+keywordHandler:addKeyword({ "sniper gloves" }, StdModule.say, { npcHandler = npcHandler, text = "We are always looking for {sniper gloves}. They are supposed to raise accuracy. If you find a pair, bring them here. Maybe I can offer you a nice {trade}." }, function(player)
 	return player:getItemCount(5875) == 0
 end)
 
@@ -109,7 +109,7 @@ end, function(player)
 	player:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
 end)
 
-npcHandler:setMessage(MESSAGE_GREET, "Welcome to the Paladins, |PLAYERNAME|! What is your business here?")
+npcHandler:setMessage(MESSAGE_GREET, "Welcome to the {Paladins}, |PLAYERNAME|! What is your business here?")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Bye.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
@@ -164,47 +164,47 @@ node14:addChildKeyword({ "yes" }, StdModule.learnSpell, { npcHandler = npcHandle
 
 keywordHandler:addKeyword({ "spells" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "I can teach you {attack} spells, {healing} spells, {support} spells and spells for {runes}. What kind of spell do you wish to learn? I can also tell you which spells are available at your {level}.",
+	text = "I can teach you {attack} {spells}, {healing} {spells}, {support} {spells} and {spells} for {runes}. What kind of spell do you wish to learn? I can also tell you which {spells} are available at your {level}.",
 })
 
 keywordHandler:addKeyword({ "attack" }, StdModule.say, {
 	npcHandler = npcHandler,
 	onlyFocus = true,
-	text = "My attack spells is: {Lesser Ethereal Spear}.",
+	text = "My {attack} {spells} is: {Lesser Ethereal Spear}.",
 })
 
 keywordHandler:addKeyword({ "healing" }, StdModule.say, {
 	npcHandler = npcHandler,
 	onlyFocus = true,
-	text = "My healing spells are: {Cure Poison}, {Divine Healing}, {Intense Healing}, {Light Healing} and {Magic Patch}.",
+	text = "My {healing spells} are: {Cure Poison}, {Divine Healing}, {Intense Healing}, {Light Healing} and {Magic Patch}.",
 })
 
 keywordHandler:addKeyword({ "support" }, StdModule.say, {
 	npcHandler = npcHandler,
 	onlyFocus = true,
-	text = "My support spells are: {Arrow Call}, {Conjure Arrow}, {Conjure Explosive Arrow}, {Find Fiend}, {Find Person}, {Great Light} and {Light}.",
+	text = "My {support spells} are: {Arrow Call}, {Conjure Arrow}, {Conjure Explosive Arrow}, {Find Fiend}, {Find Person}, {Great Light} and {Light}.",
 })
 
 keywordHandler:addKeyword({ "runes" }, StdModule.say, {
 	npcHandler = npcHandler,
 	onlyFocus = true,
-	text = "My rune spells are: {Destroy Field} Rune.",
+	text = "My rune {spells} are: {Destroy Field} Rune.",
 })
 
 local nodeLevels = keywordHandler:addKeyword({ "level" }, StdModule.say, {
 	npcHandler = npcHandler,
 	onlyFocus = true,
-	text = "I have spells for level {1}, {8}, {10}, {13}, {17}, {20}, {25} and {35}.",
+	text = "I have {spells} for {level} {1}, {8}, {10}, {13}, {17}, {20}, {25} and {35}.",
 })
 
-nodeLevels:addChildKeyword({ "35" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 35 I have {Divine Healing} for 3000 gold." })
-nodeLevels:addChildKeyword({ "25" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 25 I have {Conjure Explosive Arrow} for 1000 gold and {Find Fiend} for 1000 gold." })
-nodeLevels:addChildKeyword({ "20" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 20 I have {Intense Healing} for 350 gold." })
-nodeLevels:addChildKeyword({ "17" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 17 I have {Destroy Field} Rune for 700 gold." })
-nodeLevels:addChildKeyword({ "13" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 13 I have {Conjure Arrow} for 450 gold and {Great Light} for 500 gold." })
-nodeLevels:addChildKeyword({ "10" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 10 I have {Cure Poison} for 150 gold." })
-nodeLevels:addChildKeyword({ "8" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 8 I have {Find Person} for 80 gold, {Light} for free and {Light Healing} for free." })
-nodeLevels:addChildKeyword({ "1" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 1 I have {Arrow Call} for free, {Lesser Ethereal Spear} for free and {Magic Patch} for free." })
+nodeLevels:addChildKeyword({ "35" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For {level} 35 I have {Divine Healing} for 3000 gold." })
+nodeLevels:addChildKeyword({ "25" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For {level} 25 I have {Conjure Explosive Arrow} for 1000 gold and {Find Fiend} for 1000 gold." })
+nodeLevels:addChildKeyword({ "20" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For {level} 20 I have {Intense Healing} for 350 gold." })
+nodeLevels:addChildKeyword({ "17" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For {level} 17 I have {Destroy Field} Rune for 700 gold." })
+nodeLevels:addChildKeyword({ "13" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For {level} 13 I have {Conjure Arrow} for 450 gold and {Great Light} for 500 gold." })
+nodeLevels:addChildKeyword({ "10" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For {level} 10 I have {Cure Poison} for 150 gold." })
+nodeLevels:addChildKeyword({ "8" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For {level} 8 I have {Find Person} for 80 gold, {Light} for free and {Light Healing} for free." })
+nodeLevels:addChildKeyword({ "1" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For {level} 1 I have {Arrow Call} for free, {Lesser Ethereal Spear} for free and {Magic Patch} for free." })
 
 -- On buy npc shop message
 npcType.onBuyItem = function(npc, player, itemId, subType, amount, ignore, inBackpacks, totalCost)
@@ -219,21 +219,21 @@ npcType.onCheckItem = function(npc, player, clientId, subType) end
 
 
 -- npc-converter additions (add-only merge; per-line provenance in report.md)
-keywordHandler:addKeyword({ "advantage" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The guild will help paladins to improve their skills. Besides we offer spells for our members." })
+keywordHandler:addKeyword({ "advantage" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The guild will help {paladins} to improve their {skills}. Besides we offer {spells} for our {members}." })
 keywordHandler:addKeyword({ "ghostlands" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Many tried to break that curse, but the evil there is so deep and overwhelmig there seems to be no hope." })
 keywordHandler:addKeyword({ "healing spells" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "In this category I have '{Cure Poison}', '{Divine Healing}', '{Intense Healing}' and '{Light Healing}'." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am the local leader of the paladins' guild. I am trainer and teacher to our members." })
-keywordHandler:addKeyword({ "magician" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Paladins learn to use most runes and can cast some usefull spells." })
-keywordHandler:addKeyword({ "member" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Paladins profit from their chosen vocation. It has many advantages to be a paladin." })
-keywordHandler:addKeyword({ "missile" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Paladins are missile fighters, unequaled in Tibia!" })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "My name is Legola. I am the head of the local paladins' guild." })
-keywordHandler:addKeyword({ "paladin" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Paladins are great warriors and able magicians. Besides we are deadly missile fighters. Many people in Tibia want to join us." })
-keywordHandler:addKeyword({ "profit" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The guild will help paladins to improve their skills. Besides we offer spells for our members." })
-keywordHandler:addKeyword({ "skill" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Paladins are great warriors and able magicians. Besides we are deadly missile fighters. Many people in Tibia want to join us." })
-keywordHandler:addKeyword({ "spellbook" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "In a spellbook, your spells are listed. There you will find the pronunciation of each spell. If you want to buy one, visit the magicians' shop in the south of Carlin." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am the local leader of the {paladins}' guild. I am trainer and teacher to our {members}." })
+keywordHandler:addKeyword({ "magician" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "{Paladins} learn to use most {runes} and can cast some usefull {spells}." })
+keywordHandler:addKeyword({ "member" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "{Paladins} {profit} from their chosen {vocation}. It has many {advantages} to be a {paladin}." })
+keywordHandler:addKeyword({ "missile" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "{Paladins} are {missile} fighters, unequaled in Tibia!" })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "My {name} is Legola. I am the head of the local {paladins}' guild." })
+keywordHandler:addKeyword({ "paladin" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "{Paladins} are great {warriors} and able {magicians}. Besides we are deadly {missile} fighters. Many people in Tibia want to join us." })
+keywordHandler:addKeyword({ "profit" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The guild will help {paladins} to improve their {skills}. Besides we offer {spells} for our {members}." })
+keywordHandler:addKeyword({ "skill" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "{Paladins} are great {warriors} and able {magicians}. Besides we are deadly {missile} fighters. Many people in Tibia want to join us." })
+keywordHandler:addKeyword({ "spellbook" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "In a {spellbook}, your {spells} are listed. There you will find the pronunciation of each spell. If you want to buy one, visit the {magicians}' shop in the south of Carlin." })
 keywordHandler:addKeyword({ "support spells" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "In this category I have '{Conjure Arrow}', '{Conjure Bolt}', '{Conjure Explosive Arrow}', '{Conjure Piercing Bolt}', '{Conjure Poisoned Arrow}', '{Conjure Sniper Arrow}', '{Destroy Field}', '{Find Person}', '{Great Light}' and '{Light}'." })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "It is |TIME|." })
-keywordHandler:addKeyword({ "vocation" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Your vocation is your profession. There are four vocations in Tibia: Paladins, knights, sorcerers, and druids." })
-keywordHandler:addKeyword({ "warrior" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Of course, we aren't as strong as knights, but no druid or sorcerer will ever defeat a paladin with a sword." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "It is |{TIME}|." })
+keywordHandler:addKeyword({ "vocation" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Your {vocation} is your profession. There are four {vocations} in Tibia: {Paladins}, knights, sorcerers, and druids." })
+keywordHandler:addKeyword({ "warrior" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Of course, we aren't as strong as knights, but no druid or sorcerer will ever defeat a {paladin} with a sword." })
 keywordHandler:addKeyword({ "woman" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "All guild leaders in Carlin are chosen for their wisdom, and so all are women." })
 npcType:register(npcConfig)

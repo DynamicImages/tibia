@@ -154,78 +154,78 @@ node34:addChildKeyword({ "yes" }, StdModule.learnSpell, { npcHandler = npcHandle
 
 keywordHandler:addKeyword({ "spells" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "I can teach you {attack} spells, {healing} spells, {support} spells and spells for {runes}. What kind of spell do you wish to learn? I can also tell you which spells are available at your {level}.",
+	text = "I can teach you {attack} {spells}, {healing} {spells}, {support} {spells} and {spells} for {runes}. What kind of spell do you wish to learn? I can also tell you which {spells} are available at your {level}.",
 })
 
 keywordHandler:addKeyword({ "attack" }, StdModule.say, {
 	npcHandler = npcHandler,
 	onlyFocus = true,
-	text = "My attack spells are: {Apprentice's Strike}, {Buzz}, {Creature Illusion}, {Energy Beam}, {Energy Wave}, {Explosion}, {Fire Wave}, {Great Energy Beam}, {Invisibility}, {Scorch} and {Summon Creature}.",
+	text = "My {attack spells} are: {Apprentice's Strike}, {Buzz}, {Creature Illusion}, {Energy Beam}, {Energy Wave}, {Explosion}, {Fire Wave}, {Great Energy Beam}, {Invisibility}, {Scorch} and {Summon Creature}.",
 })
 
 keywordHandler:addKeyword({ "healing" }, StdModule.say, {
 	npcHandler = npcHandler,
 	onlyFocus = true,
-	text = "My healing spells are: {Cure Poison}, {Intense Healing}, {Light Healing}, {Magic Patch} and {Ultimate Healing}.",
+	text = "My {healing spells} are: {Cure Poison}, {Intense Healing}, {Light Healing}, {Magic Patch} and {Ultimate Healing}.",
 })
 
 keywordHandler:addKeyword({ "support" }, StdModule.say, {
 	npcHandler = npcHandler,
 	onlyFocus = true,
-	text = "My support spells are: {Find Fiend}, {Find Person}, {Great Light}, {Light}, {Magic Shield}.",
+	text = "My {support spells} are: {Find Fiend}, {Find Person}, {Great Light}, {Light}, {Magic Shield}.",
 })
 
 keywordHandler:addKeyword({ "runes" }, StdModule.say, {
 	npcHandler = npcHandler,
 	onlyFocus = true,
-	text = "My rune spells are: {Destroy Field} Rune, {Energy Field} Rune, {Energy Wall} Rune, {Fire Bomb} Rune, {Fire Field} Rune, {Fire Wall} Rune, {Great Fireball} Rune, {Heavy Magic Missile} Rune, {Light Magic Missile} Rune, {Poison Field} Rune, {Poison Wall} Rune, {Stalagmite} Rune and {Sudden Death} Rune.",
+	text = "My rune {spells} are: {Destroy Field} Rune, {Energy Field} Rune, {Energy Wall} Rune, {Fire Bomb} Rune, {Fire Field} Rune, {Fire Wall} Rune, {Great Fireball} Rune, {Heavy Magic Missile} Rune, {Light Magic Missile} Rune, {Poison Field} Rune, {Poison Wall} Rune, {Stalagmite} Rune and {Sudden Death} Rune.",
 })
 
 local nodeLevels = keywordHandler:addKeyword({ "level" }, StdModule.say, {
 	npcHandler = npcHandler,
 	onlyFocus = true,
-	text = "I have spells for level {1}, {8}, {10}, {13}, {14}, {15}, {17}, {18}, {20}, {23}, {24}, {25}, {27}, {29}, {30}, {31}, {33}, {35}, {38}, {41} and {45}.",
+	text = "I have {spells} for {level} {1}, {8}, {10}, {13}, {14}, {15}, {17}, {18}, {20}, {23}, {24}, {25}, {27}, {29}, {30}, {31}, {33}, {35}, {38}, {41} and {45}.",
 })
 
-nodeLevels:addChildKeyword({ "45" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 45 I have {Sudden Death} Rune for 3000 gold." })
-nodeLevels:addChildKeyword({ "41" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 41 I have {Energy Wall} Rune for 2500 gold." })
-nodeLevels:addChildKeyword({ "38" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 38 I have {Energy Wave} for 2500 gold." })
-nodeLevels:addChildKeyword({ "35" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 35 I have {Invisibility} for 2000 gold." })
-nodeLevels:addChildKeyword({ "33" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 33 I have {Fire Wall} Rune for 2000 gold." })
-nodeLevels:addChildKeyword({ "31" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 31 I have {Explosion} for 1800 gold." })
-nodeLevels:addChildKeyword({ "30" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 30 I have {Great Fireball} Rune for 1200 gold and {Ultimate Healing} for 1000 gold." })
-nodeLevels:addChildKeyword({ "29" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 29 I have {Great Energy Beam} for 1800 gold and {Poison Wall} Rune for 1600 gold." })
-nodeLevels:addChildKeyword({ "27" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 27 I have {Fire Bomb} Rune for 1500 gold." })
-nodeLevels:addChildKeyword({ "25" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 25 I have {Find Fiend} for 1000 gold, {Heavy Magic Missile} Rune for 1500 gold and {Summon Creature} for 2000 gold." })
-nodeLevels:addChildKeyword({ "24" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 24 I have {Stalagmite} Rune for 1400 gold." })
-nodeLevels:addChildKeyword({ "23" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 23 I have {Creature Illusion} for 1000 gold and {Energy Beam} for 1000 gold." })
-nodeLevels:addChildKeyword({ "20" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 20 I have {Intense Healing} for 350 gold." })
-nodeLevels:addChildKeyword({ "18" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 18 I have {Energy Field} Rune for 700 gold and {Fire Wave} for 850 gold." })
-nodeLevels:addChildKeyword({ "17" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 17 I have {Destroy Field} Rune for 700 gold." })
-nodeLevels:addChildKeyword({ "15" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 15 I have {Fire Field} Rune for 500 gold and {Light Magic Missile} Rune for 500 gold." })
-nodeLevels:addChildKeyword({ "14" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 14 I have {Magic Shield} for 450 gold and {Poison Field} Rune for 300 gold." })
-nodeLevels:addChildKeyword({ "13" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 13 I have {Great Light} for 500 gold." })
-nodeLevels:addChildKeyword({ "10" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 10 I have {Cure Poison} for 150 gold." })
-nodeLevels:addChildKeyword({ "8" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 8 I have {Apprentice's Strike} for free, {Find Person} for 80 gold, {Light} for free and {Light Healing} for free." })
-nodeLevels:addChildKeyword({ "1" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 1 I have {Buzz} for free, {Magic Patch} for free and {Scorch} for free." })
+nodeLevels:addChildKeyword({ "45" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For {level} 45 I have {Sudden Death} Rune for 3000 gold." })
+nodeLevels:addChildKeyword({ "41" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For {level} 41 I have {Energy Wall} Rune for 2500 gold." })
+nodeLevels:addChildKeyword({ "38" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For {level} 38 I have {Energy Wave} for 2500 gold." })
+nodeLevels:addChildKeyword({ "35" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For {level} 35 I have {Invisibility} for 2000 gold." })
+nodeLevels:addChildKeyword({ "33" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For {level} 33 I have {Fire Wall} Rune for 2000 gold." })
+nodeLevels:addChildKeyword({ "31" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For {level} 31 I have {Explosion} for 1800 gold." })
+nodeLevels:addChildKeyword({ "30" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For {level} 30 I have {Great Fireball} Rune for 1200 gold and {Ultimate Healing} for 1000 gold." })
+nodeLevels:addChildKeyword({ "29" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For {level} 29 I have {Great Energy Beam} for 1800 gold and {Poison Wall} Rune for 1600 gold." })
+nodeLevels:addChildKeyword({ "27" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For {level} 27 I have {Fire Bomb} Rune for 1500 gold." })
+nodeLevels:addChildKeyword({ "25" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For {level} 25 I have {Find Fiend} for 1000 gold, {Heavy Magic Missile} Rune for 1500 gold and {Summon Creature} for 2000 gold." })
+nodeLevels:addChildKeyword({ "24" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For {level} 24 I have {Stalagmite} Rune for 1400 gold." })
+nodeLevels:addChildKeyword({ "23" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For {level} 23 I have {Creature Illusion} for 1000 gold and {Energy Beam} for 1000 gold." })
+nodeLevels:addChildKeyword({ "20" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For {level} 20 I have {Intense Healing} for 350 gold." })
+nodeLevels:addChildKeyword({ "18" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For {level} 18 I have {Energy Field} Rune for 700 gold and {Fire Wave} for 850 gold." })
+nodeLevels:addChildKeyword({ "17" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For {level} 17 I have {Destroy Field} Rune for 700 gold." })
+nodeLevels:addChildKeyword({ "15" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For {level} 15 I have {Fire Field} Rune for 500 gold and {Light Magic Missile} Rune for 500 gold." })
+nodeLevels:addChildKeyword({ "14" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For {level} 14 I have {Magic Shield} for 450 gold and {Poison Field} Rune for 300 gold." })
+nodeLevels:addChildKeyword({ "13" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For {level} 13 I have {Great Light} for 500 gold." })
+nodeLevels:addChildKeyword({ "10" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For {level} 10 I have {Cure Poison} for 150 gold." })
+nodeLevels:addChildKeyword({ "8" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For {level} 8 I have {Apprentice's Strike} for free, {Find Person} for 80 gold, {Light} for free and {Light Healing} for free." })
+nodeLevels:addChildKeyword({ "1" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For {level} 1 I have {Buzz} for free, {Magic Patch} for free and {Scorch} for free." })
 
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am the archsorcerer of Carlin. I keep the secrets of our order." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Lea." })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Time is a force we sorcerers will master one day." })
-keywordHandler:addKeyword({ "sorcerer" }, StdModule.say, { npcHandler = npcHandler, text = "Any sorcerer dedicates his whole life to the study of the arcane arts." })
-keywordHandler:addKeyword({ "power" }, StdModule.say, { npcHandler = npcHandler, text = "We sorcerers wield arcane powers beyond comprehension of men." })
-keywordHandler:addKeyword({ "arcane" }, StdModule.say, { npcHandler = npcHandler, text = "We sorcerers wield arcane powers beyond comprehension of men." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My {name} is Lea." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "{Time} is a force we {sorcerers} will master one day." })
+keywordHandler:addKeyword({ "sorcerer" }, StdModule.say, { npcHandler = npcHandler, text = "Any {sorcerer} dedicates his whole life to the study of the {arcane} arts." })
+keywordHandler:addKeyword({ "power" }, StdModule.say, { npcHandler = npcHandler, text = "We {sorcerers} wield {arcane} {powers} beyond comprehension of men." })
+keywordHandler:addKeyword({ "arcane" }, StdModule.say, { npcHandler = npcHandler, text = "We {sorcerers} wield {arcane} {powers} beyond comprehension of men." })
 
 
 -- npc-converter additions (add-only merge; per-line provenance in report.md)
 keywordHandler:addKeyword({ "attack spells" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "In this category I have '{Energy Beam}', '{Energy Wave}', '{Fire Wave}' and '{Great Energy Beam}'." })
 keywordHandler:addKeyword({ "healing spells" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "In this category I have '{Cure Poison}', '{Intense Healing}', '{Light Healing}' and '{Ultimate Healing}'." })
-keywordHandler:addKeyword({ "male" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Some tricks of sorcery are easy enough to be mastered even by males, but they'd better stick to cardtricks." })
+keywordHandler:addKeyword({ "male" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Some tricks of sorcery are easy enough to be mastered even by {males}, but they'd better stick to cardtricks." })
 keywordHandler:addKeyword({ "rod" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I'm sorry, I'm not having any of those anymore, but please ask Rachel downstairs, I think she got some." })
-keywordHandler:addKeyword({ "spellbook" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "A spellbook lists all your spells. There you can find the pronunciation of each spell. You can buy one at the magicians' shop." })
+keywordHandler:addKeyword({ "spellbook" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "A {spellbook} lists all your {spells}. There you can find the pronunciation of each spell. You can buy one at the magicians' shop." })
 keywordHandler:addKeyword({ "support spells" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "In this category I have '{Creature Illusion}', '{Destroy Field}', '{Energy Field}', '{Energy Wall}', '{Explosion}', '{Find Person}', '{Fire Bomb}', '{Fire Field}', '{Fire Wall}', '{Great Fireball}', '{Great Light}', '{Heavy Magic Missile}', '{Invisible}', '{Light}', '{Light Magic Missile}', '{Magic Shield}', '{Poison Field}', '{Poison Wall}', '{Stalagmite}', '{Sudden Death}' and '{Summon Creature}'." })
-keywordHandler:addKeyword({ "vocation" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Your vocation is your profession. There are four vocations in this world: Sorcerers, paladins, knights, and druids." })
-keywordHandler:addKeyword({ "wisdom" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You need great wisdom to cast spells of power." })
+keywordHandler:addKeyword({ "vocation" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Your {vocation} is your profession. There are four {vocations} in this world: {Sorcerers}, paladins, knights, and druids." })
+keywordHandler:addKeyword({ "wisdom" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You need great {wisdom} to cast {spells} of {power}." })
 -- First-wand present (leak lea.npc, GT verbatim): grant wand of vortex
 -- (3074) when the player carries none; otherwise keep the old refusal.
 local function creatureSayCallback(npc, creature, type, message)

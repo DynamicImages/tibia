@@ -56,7 +56,7 @@ npcConfig.flags = {
 npcConfig.voices = {
 	interval = 15000,
 	chance = 50,
-	{ text = "People of Thais, bring honour to your king by fighting in the orc war!" },
+	{ text = "People of Thais, bring honour to your {king} by fighting in the orc war!" },
 	{ text = "The orcs are preparing for war!!!" },
 	{ text = "Volunteer for the orc war!" },
 }
@@ -96,44 +96,44 @@ keywordHandler:addKeyword({ "fag" }, StdModule.say, { npcHandler = npcHandler, t
 keywordHandler:addKeyword({ "fuck" }, StdModule.say, { npcHandler = npcHandler, text = "Take this!" })
 keywordHandler:addKeyword({ "idiot" }, StdModule.say, { npcHandler = npcHandler, text = "Take this!" })
 keywordHandler:addKeyword({ "lunatic" }, StdModule.say, { npcHandler = npcHandler, text = "Take this!" })
-keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "It is rumoured that Ferumbras is planning a new attack on town." })
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "It is rumoured that Ferumbras is planning a {new} attack on town." })
 keywordHandler:addKeyword({ "shit" }, StdModule.say, { npcHandler = npcHandler, text = "Take this!" })
 keywordHandler:addKeyword({ "stupid" }, StdModule.say, { npcHandler = npcHandler, text = "Take this!" })
 keywordHandler:addKeyword({ "tyrant" }, StdModule.say, { npcHandler = npcHandler, text = "Take this!" })
-npcHandler:setMessage(MESSAGE_GREET, "LONG LIVE KING TIBIANUS!")
-npcHandler:setMessage(MESSAGE_FAREWELL, "LONG LIVE THE KING!")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "LONG LIVE THE KING!")
+npcHandler:setMessage(MESSAGE_GREET, "LONG LIVE {KING} TIBIANUS!")
+npcHandler:setMessage(MESSAGE_FAREWELL, "LONG LIVE THE {KING}!")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "LONG LIVE THE {KING}!")
 npcHandler:setMessage(MESSAGE_SENDTRADE, "Do you bring freshly killed rats for a bounty of 1 gold each? By the way, I also buy orc teeth and other stuff you ripped from their bloody corp... I mean... well, you know what I mean.")
 
 -- Classic dialogue ported from Baxter.lua (dialect-shadow sweep):
 -- the crystal file had no keyword dialogue at all; wording is the classic's own.
 keywordHandler:addKeyword({ "how are you" }, StdModule.say, { npcHandler = npcHandler, text = "I am healthy and vigilant." })
-keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, text = "It is rumoured that Ferumbras is planning a new attack on town." })
+keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, text = "It is rumoured that Ferumbras is planning a {new} attack on town." })
 keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "Visit Tibia's shopkeepers to buy their fine wares." })
-keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, text = "King Tibianus III is our wise and just leader!" })
-keywordHandler:addKeyword({ "leader" }, StdModule.say, { npcHandler = npcHandler, text = "King Tibianus III is our wise and just leader!" })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am a proud member of the king's army. It is my duty to guard the castle." })
-keywordHandler:addKeyword({ "dogs of war" }, StdModule.say, { npcHandler = npcHandler, text = "They are our main army." })
-keywordHandler:addKeyword({ "red guard" }, StdModule.say, { npcHandler = npcHandler, text = "They are our special forces. Some serve as cityguards, others as secret police." })
-keywordHandler:addKeyword({ "silver guard" }, StdModule.say, { npcHandler = npcHandler, text = "The best sorcerers, paladins, knights, or druids of our forces are choosen to serve as silver guards. They are the bodyguards of the king." })
+keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, text = "{King} Tibianus III is our wise and just {leader}!" })
+keywordHandler:addKeyword({ "leader" }, StdModule.say, { npcHandler = npcHandler, text = "{King} Tibianus III is our wise and just {leader}!" })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am a proud member of the {king}'s {army}. It is my duty to {guard} the {castle}." })
+keywordHandler:addKeyword({ "dogs of war" }, StdModule.say, { npcHandler = npcHandler, text = "They are our main {army}." })
+keywordHandler:addKeyword({ "red guard" }, StdModule.say, { npcHandler = npcHandler, text = "They are our special forces. Some serve as cityguards, others as {secret police}." })
+keywordHandler:addKeyword({ "silver guard" }, StdModule.say, { npcHandler = npcHandler, text = "The best sorcerers, paladins, knights, or druids of our forces are choosen to serve as silver {guards}. They are the bodyguards of the {king}." })
 keywordHandler:addKeyword({ "secret police" }, StdModule.say, { npcHandler = npcHandler, text = "Ask a higher offical about that." })
-keywordHandler:addKeyword({ "battlegroup" }, StdModule.say, { npcHandler = npcHandler, text = "There are the dogs of war, the red guards, and the silver guards." })
-keywordHandler:addKeyword({ "army" }, StdModule.say, { npcHandler = npcHandler, text = "Our brave army, which protects our city, consists of three battlegroups." })
-keywordHandler:addKeyword({ "guard" }, StdModule.say, { npcHandler = npcHandler, text = "Our brave army, which protects our city, consists of three battlegroups." })
-keywordHandler:addKeyword({ "castle" }, StdModule.say, { npcHandler = npcHandler, text = "His Royal Highness ordered the castle to be open for all his subjects" })
-keywordHandler:addKeyword({ "subject" }, StdModule.say, { npcHandler = npcHandler, text = "We all live under the benevolent guidance of our king." })
-keywordHandler:addKeyword({ "city" }, StdModule.say, { npcHandler = npcHandler, text = "Now that the king returned, we will clean the city from all scum." })
-keywordHandler:addKeyword({ "scum" }, StdModule.say, { npcHandler = npcHandler, text = "To much scum roams our streets in our days, the red guards will take care of them." })
-keywordHandler:addKeyword({ "stutch" }, StdModule.say, { npcHandler = npcHandler, text = "He is soldier in the silver guard." })
-keywordHandler:addKeyword({ "harsky" }, StdModule.say, { npcHandler = npcHandler, text = "He is soldier in the silver guard." })
+keywordHandler:addKeyword({ "battlegroup" }, StdModule.say, { npcHandler = npcHandler, text = "There are the {dogs of war}, the red {guards}, and the silver {guards}." })
+keywordHandler:addKeyword({ "army" }, StdModule.say, { npcHandler = npcHandler, text = "Our brave {army}, which protects our {city}, consists of three {battlegroups}." })
+keywordHandler:addKeyword({ "guard" }, StdModule.say, { npcHandler = npcHandler, text = "Our brave {army}, which protects our {city}, consists of three {battlegroups}." })
+keywordHandler:addKeyword({ "castle" }, StdModule.say, { npcHandler = npcHandler, text = "His Royal Highness ordered the {castle} to be open for all his {subjects}" })
+keywordHandler:addKeyword({ "subject" }, StdModule.say, { npcHandler = npcHandler, text = "We all live under the benevolent guidance of our {king}." })
+keywordHandler:addKeyword({ "city" }, StdModule.say, { npcHandler = npcHandler, text = "Now that the {king} returned, we will clean the {city} from all {scum}." })
+keywordHandler:addKeyword({ "scum" }, StdModule.say, { npcHandler = npcHandler, text = "To much {scum} roams our streets in our days, the red {guards} will take care of them." })
+keywordHandler:addKeyword({ "stutch" }, StdModule.say, { npcHandler = npcHandler, text = "He is soldier in the {silver guard}." })
+keywordHandler:addKeyword({ "harsky" }, StdModule.say, { npcHandler = npcHandler, text = "He is soldier in the {silver guard}." })
 keywordHandler:addKeyword({ "bozo" }, StdModule.say, { npcHandler = npcHandler, text = "The royal jester. I dont think he is funny." })
 keywordHandler:addKeyword({ "sam" }, StdModule.say, { npcHandler = npcHandler, text = "He is a fine blacksmith. Almost all our weapons are made by him." })
 keywordHandler:addKeyword({ "gorn" }, StdModule.say, { npcHandler = npcHandler, text = "An old friend of mine. He was once a great warrior and adventurer, now he is running a shop." })
-keywordHandler:addKeyword({ "benjamin" }, StdModule.say, { npcHandler = npcHandler, text = "He was one of the king's best generals, now he is a bit ...uhm... forgetful." })
-keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "Gorn and I searched for this weapon in the darkest corners of each dungeon, but found nothing." })
-keywordHandler:addKeyword({ "chester" }, StdModule.say, { npcHandler = npcHandler, text = "This man is paranoid, but I guess that is useful in his job." })
+keywordHandler:addKeyword({ "benjamin" }, StdModule.say, { npcHandler = npcHandler, text = "He was one of the {king}'s best generals, now he is a bit ...uhm... forgetful." })
+keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "{Gorn} and I searched for this weapon in the darkest corners of each dungeon, but found nothing." })
+keywordHandler:addKeyword({ "chester" }, StdModule.say, { npcHandler = npcHandler, text = "This man is paranoid, but I guess that is useful in his {job}." })
 keywordHandler:addKeyword({ "tbi" }, StdModule.say, { npcHandler = npcHandler, text = "There is almost nothing known about that organization." })
-keywordHandler:addKeyword({ "work" }, StdModule.say, { npcHandler = npcHandler, text = "We have a rat problem in the sewers. In the name of our glorious king I am paying 1 blinking piece of gold for every freshly killed rat you bring to me." })
+keywordHandler:addKeyword({ "work" }, StdModule.say, { npcHandler = npcHandler, text = "We have a rat problem in the sewers. In the name of our glorious {king} I am paying 1 blinking piece of gold for every freshly killed rat you bring to me." })
 -- "mission" and "quest" are handled in creatureSayCallback below
 -- (rat text + orc-war hook, per the transcript).
 
@@ -166,7 +166,7 @@ local function creatureSayCallback(npc, creature, type, message)
 
 	if MsgContains(message, "mission") or MsgContains(message, "quest") then
 		npcHandler:say({
-			"We've got a rat problem in the sewers. In the name of our glorious king, I'm paying 1 blinking piece of gold for every freshly killed rat you bring me. ...",
+			"We've got a rat problem in the sewers. In the name of our glorious {king}, I'm paying 1 blinking piece of gold for every freshly killed rat you bring me. ...",
 			"You seem strong! Do you want to help fighting the orcs? They prepare themselves for war! We need everyone who's capable of killing greenskins! Ask me about the orc war if you are interested.",
 		}, npc, creature)
 	elseif MsgContains(message, "orc war") then
@@ -201,9 +201,9 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:addExperience(RANK_BONUS[newRank])
 			npcHandler:say(RANK_PROMOTION_LINES[newRank], npc, creature)
 		elseif newRank > 0 then
-			npcHandler:say("Salutations " .. RANK_NAMES[newRank] .. " |PLAYERNAME|!! Keep up the good work! Here you go.", npc, creature)
+			npcHandler:say("Salutations " .. RANK_NAMES[newRank] .. " |PLAYERNAME|!! Keep up the good {work}! Here you go.", npc, creature)
 		else
-			npcHandler:say("Not bad, you will come a long way if you keep up the good work!", npc, creature)
+			npcHandler:say("Not bad, you will come a long way if you keep up the good {work}!", npc, creature)
 		end
 	elseif MsgContains(message, "war plans") then
 		local state = storageOrZero(player, War.WarPlansState)
@@ -211,7 +211,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:addExperience(1000)
 			player:setStorageValue(War.WarPlansState, 0)
 			player:setStorageValue(War.WarPlansCooldownUntil, os.time() + 3 * 24 * 3600)
-			npcHandler:say("Great job!! I have to discuss their plans with the king immediately. Keep it up!", npc, creature)
+			npcHandler:say("Great {job}!! I have to discuss their plans with the {king} immediately. Keep it up!", npc, creature)
 		elseif state == 1 then
 			npcHandler:say("The orcs are moving their troops. We need to know what they are up to! Go to the orc fortress. There should be some kind of blackboard somewhere. Study it and tell me their plans!", npc, creature)
 		else

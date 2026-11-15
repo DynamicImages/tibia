@@ -65,7 +65,7 @@ npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 npcConfig.voices = {
 	interval = 15000,
 	chance = 50,
-	{ text = "Leaving for Meluna Island soon!" },
+	{ text = "Leaving for {Meluna} Island soon!" },
 	{ text = "Passage for newly weds only." },
 }
 npcType:register(npcConfig)

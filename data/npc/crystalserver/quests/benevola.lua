@@ -26,7 +26,7 @@ npcConfig.flags = {
 npcConfig.voices = {
 	interval = 15000,
 	chance = 50,
-	{ text = "Nature is in pain." },
+	{ text = "{Nature} is in pain." },
 	{ text = "The weather is fine today." },
 	{ text = "I can hear the call of the forest." },
 }
@@ -60,24 +60,24 @@ end
 
 keywordHandler:addKeyword({ "job" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "I'm a preserver of nature. It's a sad thing, but as so many so-called intelligent beings tamper with nature's balance, it has become necessary to adjust things to maintain the balance.",
+	text = "I'm a preserver of {nature}. It's a sad thing, but as so many so-called intelligent beings tamper with {nature}'s {balance}, it has become necessary to adjust things to maintain the {balance}.",
 })
 
 keywordHandler:addKeyword({ "balance" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "The natural balance is a delicate thing. Greed is its greatest enemy. I do that little that I can do to preserve the balance.",
+	text = "The natural {balance} is a delicate thing. {Greed} is its greatest enemy. I do that little that I can do to preserve the {balance}.",
 })
 
 keywordHandler:addKeyword({ "nature" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Nature's balance sometimes seems like a myth or unreachable ideal. But we must do our part in keeping the balance because our intelligence gives us this responsibility.",
+	text = "{Nature}'s {balance} sometimes seems like a myth or unreachable ideal. But we must do our part in keeping the {balance} because our intelligence gives us this responsibility.",
 })
 
 keywordHandler:addKeyword({ "white deer" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = {
-		"There are many stories and legends about the white deer. For sure it is a magnificent beast but this might be its downfall.",
-		"Its majesty awakes the greed in the hearts of others and greed is balance's greatest enemy.",
+		"There are many stories and legends about the {white deer}. For sure it is a magnificent beast but this might be its downfall.",
+		"Its majesty awakes the {greed} in the hearts of others and {greed} is {balance}'s greatest enemy.",
 	},
 })
 
@@ -105,7 +105,7 @@ keywordHandler:addKeyword({ "alkestios" }, StdModule.say, {
 keywordHandler:addKeyword({ "elves" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = {
-		"Many have lost their touch to nature. They have given in to greed and the excuse of necessity.",
+		"Many have lost their touch to {nature}. They have given in to {greed} and the excuse of necessity.",
 		"Yet, some still know, at least deep in their hearts, what is the right thing to do. This is my hope.",
 	},
 })
@@ -130,7 +130,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		npcHandler:say({
 			"As long as many hungry wolves roam these woods, the deer population cannot recover. Therefore I've placed magical traps in the wilderness...",
 			"The traps will recognize any wolf and pacify it, shrinking the beast to a manageable size...",
-			"If you lure a {wolf} into a trap, bring the captured creature to me. I'll keep it in suspended animation until nature's balance is restored.",
+			"If you lure a {wolf} into a trap, bring the captured creature to me. I'll keep it in suspended animation until {nature}'s {balance} is restored.",
 			"Have you captured any wolves?",
 		}, npc, creature)
 		npcHandler:setTopic(playerId, 1)
@@ -142,7 +142,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			if player:getItemCount(12369) >= 1 then
 				local rand = math.random(100)
 				if rand >= 95 then
-					npcHandler:say("Excellent! The white deer will be safer thanks to your efforts.", npc, creature)
+					npcHandler:say("Excellent! The {white deer} will be safer thanks to your efforts.", npc, creature)
 					player:removeItem(12369, 1)
 					local raidName = "abdendriel.whitedeers"
 					if Raid.registry[raidName] then
@@ -155,7 +155,7 @@ local function creatureSayCallback(npc, creature, type, message)
 						end
 					end
 				else
-					npcHandler:say("Thank you for helping maintain the balance!", npc, creature)
+					npcHandler:say("Thank you for helping maintain the {balance}!", npc, creature)
 					player:removeItem(12369, 1)
 				end
 			else
@@ -174,7 +174,7 @@ end
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
-npcHandler:setMessage(MESSAGE_GREET, "Greetings. I hope you are here on a {mission} for nature!")
+npcHandler:setMessage(MESSAGE_GREET, "Greetings. I hope you are here on a {mission} for {nature}!")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye.")
 

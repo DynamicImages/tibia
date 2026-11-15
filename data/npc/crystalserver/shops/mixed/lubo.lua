@@ -75,7 +75,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:setTopic(playerId, 3)
 		elseif addonProgress == 2 then
 			if player:getStorageValue(Storage.Quest.U7_8.CitizenOutfits.AddonBackpackTimer) < os.time() then
-				npcHandler:say("Just in time! Your backpack is finished. Here you go, I hope you like it.", npc, creature)
+				npcHandler:say("Just in {time}! Your backpack is finished. Here you go, I hope you like it.", npc, creature)
 				player:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
 				player:setStorageValue(Storage.Quest.U7_8.CitizenOutfits.MissionBackpack, 0)
 				player:setStorageValue(Storage.Quest.U7_8.CitizenOutfits.AddonBackpack, 3)
@@ -125,13 +125,13 @@ local function creatureSayCallback(npc, creature, type, message)
 
 	-- The paradox tower quest
 	if MsgContains(message, "crunor's cottage") then
-		npcHandler:say("Ah yes, I remember my grandfather talking about that name. This house used to be an inn a long time ago. My family bought it from some of these flower guys.", npc, creature)
+		npcHandler:say("Ah yes, I remember my grandfather talking about that {name}. This house used to be an {inn} a long {time} ago. My family bought it from some of these {flower} guys.", npc, creature)
 		npcHandler:setTopic(playerId, 0)
 	elseif MsgContains(message, "flower guys") then
 		npcHandler:say("Oh, I mean druids of course. They sold the cottage to my family after some of them died in an accident or something like that.", npc, creature)
 		npcHandler:setTopic(playerId, 0)
 	elseif MsgContains(message, "accident") then
-		npcHandler:say("As far as I can remember the story, a pet escaped its stable behind the inn. It got somehow involved with powerful magic at a ritual and was transformed in some way.", npc, creature)
+		npcHandler:say("As far as I can remember the story, a {pet} escaped its stable behind the {inn}. It got somehow involved with powerful {magic} at a ritual and was transformed in some way.", npc, creature)
 		npcHandler:setTopic(playerId, 0)
 	elseif MsgContains(message, "stable") then
 		if player:getStorageValue(PlayerStorageKeys.paradoxTowerFearedHugo) == 3 then
@@ -144,30 +144,30 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling equipment for adventurers. If you need anything, let me know." })
-keywordHandler:addKeyword({ "dog" }, StdModule.say, { npcHandler = npcHandler, text = "This is Ruffy my dog, please don't do him any harm." })
-keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I sell torches, fishing rods, worms, ropes, water hoses, backpacks, apples, and maps." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am Lubo, the owner of this shop." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling {equipment} for adventurers. If you need anything, let me know." })
+keywordHandler:addKeyword({ "dog" }, StdModule.say, { npcHandler = npcHandler, text = "This is Ruffy my {dog}, please don't do him any harm." })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} torches, fishing rods, worms, ropes, water hoses, backpacks, apples, and {maps}." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am {Lubo}, the owner of this shop." })
 keywordHandler:addKeyword({ "maps" }, StdModule.say, { npcHandler = npcHandler, text = "Oh! I'm sorry, I sold the last one just five minutes ago." })
-keywordHandler:addKeyword({ "hat" }, StdModule.say, { npcHandler = npcHandler, text = "My hat? Hanna made this one for me." })
-keywordHandler:addKeyword({ "finger" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, you sure mean this old story about the mage Dago, who lost two fingers when he conjured a dragon." })
-keywordHandler:addKeyword({ "pet" }, StdModule.say, { npcHandler = npcHandler, text = "There are some strange stories about a magicians pet names. Ask Hoggle about it." })
+keywordHandler:addKeyword({ "hat" }, StdModule.say, { npcHandler = npcHandler, text = "My {hat}? Hanna made this one for me." })
+keywordHandler:addKeyword({ "finger" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, you sure mean this old story about the mage Dago, who lost two {fingers} when he conjured a dragon." })
+keywordHandler:addKeyword({ "pet" }, StdModule.say, { npcHandler = npcHandler, text = "There are some strange stories about a {magicians} {pet} {names}. Ask Hoggle about it." })
 
 -- Classic dialogue the crystal dropped, ported from data/npc/scripts/Lubo.lua.
-keywordHandler:addKeyword({ "lubo" }, StdModule.say, { npcHandler = npcHandler, text = "I am Lubo, the owner of this shop." })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It is exactly |TIME|." })
-keywordHandler:addKeyword({ "mountain" }, StdModule.say, { npcHandler = npcHandler, text = "It is said that once there lived a great magician on the top of this mountain." })
-keywordHandler:addKeyword({ "magician" }, StdModule.say, { npcHandler = npcHandler, text = "I don't remember his name, but it's said that his banner was the black eye." })
-keywordHandler:addKeyword({ "food" }, StdModule.say, { npcHandler = npcHandler, text = "I sell the best apples in Tibia." })
+keywordHandler:addKeyword({ "lubo" }, StdModule.say, { npcHandler = npcHandler, text = "I am {Lubo}, the owner of this shop." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It is exactly |{TIME}|." })
+keywordHandler:addKeyword({ "mountain" }, StdModule.say, { npcHandler = npcHandler, text = "It is said that once there lived a great {magician} on the top of this {mountain}." })
+keywordHandler:addKeyword({ "magician" }, StdModule.say, { npcHandler = npcHandler, text = "I don't remember his {name}, but it's said that his banner was the black eye." })
+keywordHandler:addKeyword({ "food" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} the best apples in Tibia." })
 keywordHandler:addKeyword({ "map" }, StdModule.say, { npcHandler = npcHandler, text = "Oh! I'm sorry, I sold the last one just five minutes ago." })
-keywordHandler:addKeyword({ "magic" }, StdModule.say, { npcHandler = npcHandler, text = "There's a lot of magic flowing in the mountain to the north." })
-keywordHandler:addKeyword({ "weapon" }, StdModule.say, { npcHandler = npcHandler, text = "If you want to buy weapons, you'll have to go to a town or city." })
-keywordHandler:addKeyword({ "inn" }, StdModule.say, { npcHandler = npcHandler, text = "Frodo runs a nice inn in the near town Thais." })
+keywordHandler:addKeyword({ "magic" }, StdModule.say, { npcHandler = npcHandler, text = "There's a lot of {magic} flowing in the {mountain} to the north." })
+keywordHandler:addKeyword({ "weapon" }, StdModule.say, { npcHandler = npcHandler, text = "If you want to buy {weapons}, you'll have to go to a town or city." })
+keywordHandler:addKeyword({ "inn" }, StdModule.say, { npcHandler = npcHandler, text = "Frodo runs a nice {inn} in the near town Thais." })
 keywordHandler:addKeyword({ "flower" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, I mean druids of course. They sold the cottage to my family after some of them died in an accident or something like that." })
-keywordHandler:addKeyword({ "equipment" }, StdModule.say, { npcHandler = npcHandler, text = "I sell torches, fishing rods, sixpacks of worms, ropes, water hoses, backpacks, apples, and maps." })
-keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = "I sell torches, fishing rods, sixpacks of worms, ropes, water hoses, backpacks, apples, and maps." })
-keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "I sell torches, fishing rods, sixpacks of worms, ropes, water hoses, backpacks, apples, and maps." })
-keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "I sell torches, fishing rods, sixpacks of worms, ropes, water hoses, backpacks, apples, and maps." })
+keywordHandler:addKeyword({ "equipment" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} torches, fishing rods, sixpacks of worms, ropes, water hoses, backpacks, apples, and {maps}." })
+keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} torches, fishing rods, sixpacks of worms, ropes, water hoses, backpacks, apples, and {maps}." })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} torches, fishing rods, sixpacks of worms, ropes, water hoses, backpacks, apples, and {maps}." })
+keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} torches, fishing rods, sixpacks of worms, ropes, water hoses, backpacks, apples, and {maps}." })
 
 npcHandler:setMessage(MESSAGE_GREET, "Welcome to my adventurer shop, |PLAYERNAME|! What do you need? Ask me for a {trade} to look at my wares.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, |PLAYERNAME|.")

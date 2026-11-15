@@ -60,7 +60,7 @@ end
 
 keywordHandler:addKeyword({ "help" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "I guess I could do this, yes. But I have to impose a condition. If you bring me ten sphinx {feathers} I will steal this ring for you.",
+	text = "I guess I could do this, yes. But I have to impose a condition. If you bring me ten sphinx {feathers} I will steal this {ring} for you.",
 }, function(player)
 	return player:getStorageValue(Storage.Kilmaresh.Fourth.Moe) == 1
 end, function(player)
@@ -69,7 +69,7 @@ end)
 
 keywordHandler:addKeyword({ "feathers" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Thank you! They look so pretty, I'm very pleased. Agreed, now I will steal the ring from the Ambassador of Rathleton. Just be patient, I have to wait for a good moment.",
+	text = "Thank you! They look so pretty, I'm very pleased. Agreed, now I will steal the {ring} from the Ambassador of Rathleton. Just be patient, I have to wait for a good moment.",
 }, function(player)
 	return player:getStorageValue(Storage.Kilmaresh.Fourth.Moe) == 2 and player:getItemById(31437, 10)
 end, function(player)
@@ -80,14 +80,14 @@ end)
 
 keywordHandler:addKeyword({ "feathers" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "If you bring me ten sphinx {feathers} I will steal this ring for you.",
+	text = "If you bring me ten sphinx {feathers} I will steal this {ring} for you.",
 }, function(player)
 	return player:getStorageValue(Storage.Kilmaresh.Fourth.Moe) == 2 and not player:getItemById(31437, 10)
 end)
 
 keywordHandler:addKeyword({ "ring" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "You're arriving at the right time. I have the ring you asked for. It was not too difficult. I just had to wait until the Ambassador left his residence and then I climbed in through the window. Here it is.",
+	text = "You're arriving at the right time. I have the {ring} you asked for. It was not too difficult. I just had to wait until the Ambassador left his residence and then I climbed in through the window. Here it is.",
 }, function(player)
 	return player:getStorageValue(Storage.Kilmaresh.Fourth.Moe) == 3 and player:getStorageValue(Storage.Kilmaresh.Fourth.MoeTimer) - os.time() <= 0
 end, function(player)
@@ -103,7 +103,7 @@ keywordHandler:addKeyword({ "ring" }, StdModule.say, {
 end)
 keywordHandler:addKeyword({ "lyre" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "I'm upset to accuse myself, the lyre is hidden in a tomb west of Kilmaresh.",
+	text = "I'm upset to accuse myself, the {lyre} is hidden in a tomb west of Kilmaresh.",
 }, function(player)
 	return player:getStorageValue(Storage.Kilmaresh.Thirteen.Lyre) == 1
 end, function(player)

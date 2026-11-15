@@ -80,7 +80,7 @@ local function creatureSayCallback(npc, creature, type, message)
 
 	if MsgContains(message, "pumin") then
 		if player:getStorageValue(Storage.Quest.U7_9.ThePitsOfInferno.ThronePumin) == 1 then
-			npcHandler:say("I'm not sure if you know what you are doing but anyway. Your name is?", npc, creature)
+			npcHandler:say("I'm not sure if you know what you are doing but anyway. Your {name} is?", npc, creature)
 			npcHandler:setTopic(playerId, 1)
 		end
 	elseif MsgContains(message, player:getName()) then
@@ -124,7 +124,7 @@ end
 -- Audit (Worker C, Phase 3): shared lore from s2ward Venore/Pits_of_Inferno/A_Dead_Bureaucrat.txt;
 -- quest callbacks, greet, farewell, voices untouched.
 keywordHandler:addKeyword({ "skeleton" }, StdModule.say, { npcHandler = npcHandler, text = "You wouldn't look any better if you worked 200 years without a break!" })
-keywordHandler:addKeyword({ "work" }, StdModule.say, { npcHandler = npcHandler, text = "I'm one of the lucky ones that have to work a SMALL eternity for Pumin.*SIGH*" })
+keywordHandler:addKeyword({ "work" }, StdModule.say, { npcHandler = npcHandler, text = "I'm one of the lucky ones that have to {work} a SMALL eternity for Pumin.*SIGH*" })
 keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "Sorry, I seem to have forgotten it" })
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I'm a bureaucrat who does not even find the time to eat. Just look how bony I am! *SIGH*" })
 keywordHandler:addKeyword({ "water" }, StdModule.say, { npcHandler = npcHandler, text = "Don't bother me with that worldly stuff." })

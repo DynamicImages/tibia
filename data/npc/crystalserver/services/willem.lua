@@ -28,8 +28,8 @@ npcConfig.flags = {
 npcConfig.voices = {
 	interval = 15000,
 	chance = 50,
-	{ text = "Be the hunter! Be a paladin!" },
-	{ text = "Paladins do it with their eyes closed!" },
+	{ text = "Be the hunter! Be a {paladin}!" },
+	{ text = "{Paladins} do it with their eyes closed!" },
 }
 
 local keywordHandler = KeywordHandler:new()
@@ -59,31 +59,31 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am Willem, prentice paladin to the honourable Narai." })
-keywordHandler:addKeyword({ "willem" }, StdModule.say, { npcHandler = npcHandler, text = "Yes? You have something to tell me? Or an apple?" })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am {Willem}, prentice {paladin} to the honourable {Narai}." })
+keywordHandler:addKeyword({ "willem" }, StdModule.say, { npcHandler = npcHandler, text = "Yes? You have something to tell me? Or an {apple}?" })
 keywordHandler:addKeyword({ "apple" }, StdModule.say, { npcHandler = npcHandler, text = {
-		"I love apples! An apple a day keeps the doctor away. ...",
-		"Of course, a bow and some arrows will keep him at a safe distance as well. Ahem. ...",
-		"Do you have an apple with you?",
+		"I love {apples}! An {apple} a day keeps the doctor away. ...",
+		"Of course, a {bow} and some arrows will keep him at a safe distance as well. Ahem. ...",
+		"Do you have an {apple} with you?",
 	} })
 keywordHandler:addKeyword({ "bow" }, StdModule.say, { npcHandler = npcHandler, text = {
 		"My favourite weapon. Unsurpassed in grace and beauty! ...",
-		"Spears and throwing stars are quite practical for hunting too, though. If you want to learn how to fight like a paladin, visit Shanoya. Second tent to the right, you can't miss it.",
+		"Spears and throwing stars are quite practical for hunting too, though. If you want to learn how to fight like a {paladin}, visit {Shanoya}. Second tent to the right, you can't miss it.",
 	} })
 keywordHandler:addKeyword({ "shanoya" }, StdModule.say, { npcHandler = npcHandler, text = "She is top of our class and our combat trainer. Formidable with the spear! You should see her. A true huntress." })
 keywordHandler:addKeyword({ "narai" }, StdModule.say, { npcHandler = npcHandler, text = {
-		"She is the paladin vocation trainer on the Island of Destiny. ...",
-		"Talk to her after the festival if you want to become a paladin, too!",
+		"She is the {paladin} vocation trainer on the Island of Destiny. ...",
+		"Talk to her after the festival if you want to become a {paladin}, too!",
 	} })
-keywordHandler:addKeyword({ "paladin" }, StdModule.say, { npcHandler = npcHandler, text = "The noblest of vocations. Roam the forests as a ranger! Hunt with the hunters! Slay unholy beasts!" })
-keywordHandler:addKeyword({ "ranger" }, StdModule.say, { npcHandler = npcHandler, text = "A paladin rank. Sneak gracefully through the forests of Tibia and shoot clumsy monsters with your bow from afar!" })
-keywordHandler:addKeyword({ "hunters" }, StdModule.say, { npcHandler = npcHandler, text = "A paladin rank. Sneak gracefully through the forests of Tibia and shoot clumsy monsters with your bow from afar!" })
-keywordHandler:addKeyword({ "unholy" }, StdModule.say, { npcHandler = npcHandler, text = "Undead creatures like mummies, ghouls or vampires. We paladins slay them with our unique gift of holy magic. But our primary weapon to hunt monsters is the bow or spear." })
-keywordHandler:addKeyword({ "magic" }, StdModule.say, { npcHandler = npcHandler, text = "We paladins exclusively use holy magic, to slay undead and unholy creatures. Sorcerers and druids use the other forms of magic." })
+keywordHandler:addKeyword({ "paladin" }, StdModule.say, { npcHandler = npcHandler, text = "The noblest of vocations. Roam the forests as a {ranger}! Hunt with the {hunters}! Slay {unholy} beasts!" })
+keywordHandler:addKeyword({ "ranger" }, StdModule.say, { npcHandler = npcHandler, text = "A {paladin} rank. Sneak gracefully through the forests of Tibia and shoot clumsy monsters with your {bow} from afar!" })
+keywordHandler:addKeyword({ "hunters" }, StdModule.say, { npcHandler = npcHandler, text = "A {paladin} rank. Sneak gracefully through the forests of Tibia and shoot clumsy monsters with your {bow} from afar!" })
+keywordHandler:addKeyword({ "unholy" }, StdModule.say, { npcHandler = npcHandler, text = "Undead creatures like mummies, ghouls or vampires. We {paladins} slay them with our unique gift of holy {magic}. But our primary weapon to hunt monsters is the {bow} or spear." })
+keywordHandler:addKeyword({ "magic" }, StdModule.say, { npcHandler = npcHandler, text = "We {paladins} exclusively use holy {magic}, to slay undead and {unholy} creatures. Sorcerers and druids use the other forms of {magic}." })
 
-npcHandler:setMessage(MESSAGE_GREET, "Hi there! You don't have an apple, by any chance?")
+npcHandler:setMessage(MESSAGE_GREET, "Hi there! You don't have an {apple}, by any chance?")
 
-npcHandler:setMessage(MESSAGE_FAREWELL, "Godspeed, and may we meet again as fellow rangers!")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Godspeed, and may we meet again as fellow {rangers}!")
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 

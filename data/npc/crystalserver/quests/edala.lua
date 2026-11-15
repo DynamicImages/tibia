@@ -77,7 +77,7 @@ end
 
 -- Fire of the Suns
 local blessKeyword = keywordHandler:addKeyword({ "suns" }, StdModule.say, { npcHandler = npcHandler, text = "Would you like to receive that protection for a sacrifice of |BLESSCOST| gold, child?" })
-blessKeyword:addChildKeyword({ "yes" }, StdModule.bless, { npcHandler = npcHandler, text = "So receive the fire of the suns, pilgrim.", cost = "|BLESSCOST|", bless = 4 })
+blessKeyword:addChildKeyword({ "yes" }, StdModule.bless, { npcHandler = npcHandler, text = "So receive the {fire} of the {suns}, pilgrim.", cost = "|BLESSCOST|", bless = 4 })
 blessKeyword:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "Fine. You are free to decline my offer.", reset = true })
 keywordHandler:addAliasKeyword({ "fire" })
 
@@ -95,7 +95,7 @@ addHealKeyword("You are burning. Let me quench those flames.", CONDITION_FIRE, C
 addHealKeyword("You are poisoned. Let me soothe your pain.", CONDITION_POISON, CONST_ME_MAGIC_RED)
 addHealKeyword("You are electrified, my child. Let me help you to stop trembling.", CONDITION_ENERGY, CONST_ME_MAGIC_GREEN)
 
-keywordHandler:addKeyword({ "heal" }, StdModule.say, { npcHandler = npcHandler, text = "You are hurt, my child. I will heal your wounds." }, function(player)
+keywordHandler:addKeyword({ "heal" }, StdModule.say, { npcHandler = npcHandler, text = "You are hurt, my child. I will {heal} your wounds." }, function(player)
 	return player:getHealth() < 40
 end, function(player)
 	local health = player:getHealth()
@@ -108,15 +108,15 @@ keywordHandler:addKeyword({ "heal" }, StdModule.say, { npcHandler = npcHandler, 
 
 -- Basic
 keywordHandler:addKeyword({ "pilgrimage" }, StdModule.say, { npcHandler = npcHandler, text = "Whenever you receive a lethal wound, your vital force is damaged and there is a chance that you lose some of your equipment. With every single of the five {blessings} you have, this damage and chance of loss will be reduced." })
-keywordHandler:addKeyword({ "blessings" }, StdModule.say, { npcHandler = npcHandler, text = "There are five blessings available in five sacred places: the {spiritual} shielding, the spark of the {phoenix}, the {embrace} of Tibia, the fire of the {suns} and the wisdom of {solitude}. Additionally, you can receive the {twist of fate} here." })
-keywordHandler:addKeyword({ "spiritual" }, StdModule.say, { npcHandler = npcHandler, text = "I see you received the spiritual shielding in the whiteflower temple south of Thais." }, function(player)
+keywordHandler:addKeyword({ "blessings" }, StdModule.say, { npcHandler = npcHandler, text = "There are five {blessings} available in five {sacred places}: the {spiritual} shielding, the {spark} of the {phoenix}, the {embrace} of Tibia, the {fire} of the {suns} and the {wisdom} of {solitude}. Additionally, you can receive the {twist of fate} here." })
+keywordHandler:addKeyword({ "spiritual" }, StdModule.say, { npcHandler = npcHandler, text = "I see you received the {spiritual} shielding in the whiteflower temple south of Thais." }, function(player)
 	return player:hasBlessing(5)
 end)
 keywordHandler:addAliasKeyword({ "shield" })
-keywordHandler:addKeyword({ "embrace" }, StdModule.say, { npcHandler = npcHandler, text = "I can sense that the druids north of Carlin have provided you with the Embrace of Tibia." }, function(player)
+keywordHandler:addKeyword({ "embrace" }, StdModule.say, { npcHandler = npcHandler, text = "I can sense that the druids north of Carlin have provided you with the {Embrace} of Tibia." }, function(player)
 	return player:hasBlessing(6)
 end)
-keywordHandler:addKeyword({ "phoenix" }, StdModule.say, { npcHandler = npcHandler, text = "I can sense that the spark of the phoenix already was given to you by the dwarven priests of earth and fire in Kazordoon." }, function(player)
+keywordHandler:addKeyword({ "phoenix" }, StdModule.say, { npcHandler = npcHandler, text = "I can sense that the {spark} of the {phoenix} already was given to you by the dwarven priests of earth and {fire} in Kazordoon." }, function(player)
 	return player:hasBlessing(3)
 end)
 keywordHandler:addAliasKeyword({ "spark" })
@@ -124,10 +124,10 @@ keywordHandler:addKeyword({ "solitude" }, StdModule.say, { npcHandler = npcHandl
 	return player:hasBlessing(2)
 end)
 keywordHandler:addAliasKeyword({ "wisdom" })
-keywordHandler:addKeyword({ "spiritual" }, StdModule.say, { npcHandler = npcHandler, text = "You can ask for the blessing of spiritual shielding in the whiteflower temple south of Thais." })
+keywordHandler:addKeyword({ "spiritual" }, StdModule.say, { npcHandler = npcHandler, text = "You can ask for the blessing of {spiritual} shielding in the whiteflower temple south of Thais." })
 keywordHandler:addAliasKeyword({ "shield" })
-keywordHandler:addKeyword({ "embrace" }, StdModule.say, { npcHandler = npcHandler, text = "The druids north of Carlin will provide you with the embrace of Tibia." })
-keywordHandler:addKeyword({ "phoenix" }, StdModule.say, { npcHandler = npcHandler, text = "The spark of the phoenix is given by the dwarven priests of earth and fire in Kazordoon." })
+keywordHandler:addKeyword({ "embrace" }, StdModule.say, { npcHandler = npcHandler, text = "The druids north of Carlin will provide you with the {embrace} of Tibia." })
+keywordHandler:addKeyword({ "phoenix" }, StdModule.say, { npcHandler = npcHandler, text = "The {spark} of the {phoenix} is given by the dwarven priests of earth and {fire} in Kazordoon." })
 keywordHandler:addAliasKeyword({ "spark" })
 keywordHandler:addKeyword({ "solitude" }, StdModule.say, { npcHandler = npcHandler, text = "Talk to the hermit Eremo on the isle of Cormaya about this blessing." })
 keywordHandler:addAliasKeyword({ "wisdom" })
@@ -135,17 +135,17 @@ keywordHandler:addAliasKeyword({ "wisdom" })
 -- Lore lines moved out of greetCallback (they were re-registered on every
 -- greet from inside the function body; now top-level, registered once).
 keywordHandler:addKeyword({ "abdaisim" }, StdModule.say, { npcHandler = npcHandler, text = "I don't consider me a member of any caste, and I don't want to talk about this matter." })
-keywordHandler:addKeyword({ "asha thrazi" }, StdModule.say, { npcHandler = npcHandler, text = "Asha Thrazi, traveller." })
+keywordHandler:addKeyword({ "asha thrazi" }, StdModule.say, { npcHandler = npcHandler, text = "{Asha Thrazi}, traveller." })
 keywordHandler:addKeyword({ "cenath" }, StdModule.say, { npcHandler = npcHandler, text = "I don't consider me a member of any caste, and I don't want to talk about this matter." })
-keywordHandler:addKeyword({ "crunor" }, StdModule.say, { npcHandler = npcHandler, text = "Crunor is great in his beauty." })
+keywordHandler:addKeyword({ "crunor" }, StdModule.say, { npcHandler = npcHandler, text = "{Crunor} is great in his beauty." })
 keywordHandler:addKeyword({ "deraisim" }, StdModule.say, { npcHandler = npcHandler, text = "I don't consider me a member of any caste, and I don't want to talk about this matter." })
-keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "It is true that this weapon brings great power. But you should not look for power. It is wisdom you really need." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am a mystic of the suns. I provide protective blessings for those in need." })
+keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "It is true that this weapon brings great power. But you should not look for power. It is {wisdom} you really need." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am a {mystic} of the {suns}. I provide protective {blessings} for those in need." })
 keywordHandler:addKeyword({ "kuridai" }, StdModule.say, { npcHandler = npcHandler, text = "I don't consider me a member of any caste, and I don't want to talk about this matter." })
-keywordHandler:addKeyword({ "mystic" }, StdModule.say, { npcHandler = npcHandler, text = "We mystics are philosophers and healers." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Edala, pilgrim." })
-keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, text = "News? I don't care about news." })
-keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "News? I don't care about news." })
+keywordHandler:addKeyword({ "mystic" }, StdModule.say, { npcHandler = npcHandler, text = "We {mystics} are philosophers and healers." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My {name} is Edala, pilgrim." })
+keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, text = "{News}? I don't care about {news}." })
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "{News}? I don't care about {news}." })
 keywordHandler:addKeyword({ "priyla" }, StdModule.say, { npcHandler = npcHandler, text = "The daughter of the stars is my patron." })
 keywordHandler:addKeyword({ "teshial" }, StdModule.say, { npcHandler = npcHandler, text = "I don't consider me a member of any caste, and I don't want to talk about this matter." })
 keywordHandler:addKeyword({ "sacred places" }, StdModule.say, { npcHandler = npcHandler, text = "Just ask my about the blessing you are interested in." })
@@ -153,12 +153,12 @@ keywordHandler:addKeyword({ "sacred places" }, StdModule.say, { npcHandler = npc
 -- Greeting message
 keywordHandler:addGreetKeyword({ "ashari" }, { npcHandler = npcHandler, text = "Greetings, |PLAYERNAME|." })
 --Farewell message
-keywordHandler:addFarewellKeyword({ "asgha thrazi" }, { npcHandler = npcHandler, text = "Asha Thrazi, |PLAYERNAME|." })
+keywordHandler:addFarewellKeyword({ "asgha thrazi" }, { npcHandler = npcHandler, text = "{Asha Thrazi}, |PLAYERNAME|." })
 
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
 
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Asha Thrazi, |PLAYERNAME|!")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Asha Thrazi, |PLAYERNAME|!")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "{Asha Thrazi}, |PLAYERNAME|!")
+npcHandler:setMessage(MESSAGE_FAREWELL, "{Asha Thrazi}, |PLAYERNAME|!")
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 

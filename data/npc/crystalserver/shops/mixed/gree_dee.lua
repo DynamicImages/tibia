@@ -50,16 +50,16 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Be greeted esteemed customer with a full purse!")
-npcHandler:setMessage(MESSAGE_FAREWELL, "You really should have bought some extra stuff, just in case.")
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I sell general equipment. Just ask me for a trade." })
-keywordHandler:addKeyword({ "customer" }, StdModule.say, { npcHandler = npcHandler, text = "I sell general equipment. Just ask me for a trade." })
+npcHandler:setMessage(MESSAGE_GREET, "Be greeted esteemed {customer} with a full purse!")
+npcHandler:setMessage(MESSAGE_FAREWELL, "You really should have bought some extra {stuff}, just in case.")
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I sell general equipment. Just ask me for a {trade}." })
+keywordHandler:addKeyword({ "customer" }, StdModule.say, { npcHandler = npcHandler, text = "I sell general equipment. Just ask me for a {trade}." })
 keywordHandler:addKeyword({ "trade" }, StdModule.say, { npcHandler = npcHandler, text = "You will not believe how cheap my items are." })
 keywordHandler:addKeyword({ "al dee" }, StdModule.say, { npcHandler = npcHandler, text = "My foolish brother thinks he'll get rich by selling equipment to some inexperienced paupers, but I know better!" })
-keywordHandler:addKeyword({ "buy" }, StdModule.say, { npcHandler = npcHandler, text = "Just ask me for a trade." })
-keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "Just ask me for a trade." })
-keywordHandler:addKeyword({ "stuff" }, StdModule.say, { npcHandler = npcHandler, text = "It's almost as if I were handing them out for free. Just ask me for a trade." })
-keywordHandler:addKeyword({ "wares" }, StdModule.say, { npcHandler = npcHandler, text = "It's almost as if I were handing them out for free. Just ask me for a trade." })
+keywordHandler:addKeyword({ "buy" }, StdModule.say, { npcHandler = npcHandler, text = "Just ask me for a {trade}." })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "Just ask me for a {trade}." })
+keywordHandler:addKeyword({ "stuff" }, StdModule.say, { npcHandler = npcHandler, text = "It's almost as if I were handing them out for free. Just ask me for a {trade}." })
+keywordHandler:addKeyword({ "wares" }, StdModule.say, { npcHandler = npcHandler, text = "It's almost as if I were handing them out for free. Just ask me for a {trade}." })
 keywordHandler:addKeyword({ "yalahar" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = {
@@ -68,16 +68,16 @@ keywordHandler:addKeyword({ "yalahar" }, StdModule.say, {
 	},
 })
 keywordHandler:addKeyword({ "vampire" }, StdModule.say, { npcHandler = npcHandler, text = "Uhm, unfortunately I just ran out of garlic necklaces. But I heard they help." })
-keywordHandler:addKeyword({ "cookie" }, StdModule.say, { npcHandler = npcHandler, text = "I'm not interested in trading my wares for cookies." })
+keywordHandler:addKeyword({ "cookie" }, StdModule.say, { npcHandler = npcHandler, text = "I'm not interested in trading my {wares} for {cookies}." })
 keywordHandler:addKeyword({ "alchemist quarter" }, StdModule.say, { npcHandler = npcHandler, text = "If they ever rebuild that city, I really hope to participate in this venture in some way." })
 keywordHandler:addKeyword({ "sunken quarter" }, StdModule.say, { npcHandler = npcHandler, text = "If you find some treasures down there, I might be interested in doing business with you." })
-keywordHandler:addKeyword({ "foreign quarter" }, StdModule.say, { npcHandler = npcHandler, text = "I tried to convince them of the quality of human wares, but without success." })
+keywordHandler:addKeyword({ "foreign quarter" }, StdModule.say, { npcHandler = npcHandler, text = "I tried to convince them of the quality of human {wares}, but without success." })
 keywordHandler:addKeyword({ "factory quarter" }, StdModule.say, { npcHandler = npcHandler, text = "I think the Yalahari should leave the factories inactive. They'd only ruin honest people's profit." })
 keywordHandler:addKeyword({ "magician quarter" }, StdModule.say, { npcHandler = npcHandler, text = "The surviving magicians there seem to rely on resources they get by themselves. What a shame!" })
 keywordHandler:addKeyword({ "arena quarter" }, StdModule.say, { npcHandler = npcHandler, text = "I wonder where these gladiators get their supplies from? I wouldn't mind to sell them some decent equipment." })
 keywordHandler:addKeyword({ "blood crystal" }, StdModule.say, { npcHandler = npcHandler, text = "If I had one, I could charge a fortune for it... <gets a dreamy look>" })
-keywordHandler:addKeyword({ "shop" }, StdModule.say, { npcHandler = npcHandler, text = "My shop will be famous soon enough. With all the dangers that are around this city, adventurers have to resupply constantly!" })
-npcHandler:setMessage(MESSAGE_WALKAWAY, "You really should have bought some extra stuff, just in case.")
+keywordHandler:addKeyword({ "shop" }, StdModule.say, { npcHandler = npcHandler, text = "My {shop} will be famous soon enough. With all the dangers that are around this city, adventurers have to resupply constantly!" })
+npcHandler:setMessage(MESSAGE_WALKAWAY, "You really should have bought some extra {stuff}, just in case.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {
@@ -132,7 +132,7 @@ npcType.onCheckItem = function(npc, player, clientId, subType) end
 npcConfig.voices = {
 	interval = 15000,
 	chance = 50,
-	{ text = "Come and buy at a cheap rate!" },
-	{ text = "Feel FREE to buy my ITEMS!" },
+	{ text = "Come and {buy} at a cheap rate!" },
+	{ text = "Feel FREE to {buy} my ITEMS!" },
 }
 npcType:register(npcConfig)

@@ -111,5 +111,5 @@ npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npc-converter additions (add-only merge; per-line provenance in report.md)
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "That's only my business, not yours." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is not of your concern." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My {name} is not of your concern." })
 npcType:register(npcConfig)

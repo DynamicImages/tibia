@@ -94,7 +94,7 @@ local function creatureSayCallback(npc, creature, type, message)
 				npcHandler:setTopic(playerId, 18)
 			else
 				npcHandler:say({
-					"I fine-tuned another set of devices. You are the lucky candidate to first lay eyes on some revolutionary new concepts. ...",
+					"I fine-tuned another set of {devices}. You are the lucky candidate to first lay eyes on some revolutionary new concepts. ...",
 					"Are you ready to help science once again?",
 				}, npc, creature)
 				npcHandler:setTopic(playerId, 12)
@@ -130,13 +130,13 @@ local function creatureSayCallback(npc, creature, type, message)
 		elseif player:getStorageValue(Storage.Quest.U8_54.SeaOfLight.Questline) == 3 then
 			local timeStorage = player:getStorageValue(Storage.Quest.U8_54.SeaOfLight.StudyTimer)
 			if timeStorage > os.time() then
-				npcHandler:say("It will take some time to work out the initial problem of the device. Come back when I've found the component needed to finish it. Alright, B connects to D and another two nails marked with S go... hmmm.", npc, creature)
+				npcHandler:say("It will take some time to work out the initial problem of the {device}. Come back when I've found the component needed to finish it. Alright, B connects to D and another two nails marked with S go... hmmm.", npc, creature)
 			elseif timeStorage > 0 and timeStorage < os.time() then
-				npcHandler:say("...connects to N942. Alright!! That's it! I just finished a prototype device! And it looks like I figured out the initial failure. A very special crystal is needed for the device to work. Aren't you as curious as me to know what went wrong?", npc, creature)
+				npcHandler:say("...connects to N942. Alright!! That's it! I just finished a prototype {device}! And it looks like I figured out the initial failure. A very special crystal is needed for the {device} to work. Aren't you as curious as me to know what went wrong?", npc, creature)
 				npcHandler:setTopic(playerId, 2)
 			end
 		elseif player:getStorageValue(Storage.Quest.U8_54.SeaOfLight.Questline) == 4 then
-			npcHandler:say("Did you enter the Lost Mines yet? They are west of Edron, close to the sea. You will also need a pick once you get to the crystal deposit.", npc, creature)
+			npcHandler:say("Did you enter the {Lost Mines} yet? They are west of Edron, close to the sea. You will also need a pick once you get to the crystal deposit.", npc, creature)
 		elseif player:getStorageValue(Storage.Quest.U8_54.SeaOfLight.Questline) == 5 then
 			if player:getItemCount(9697) == 0 then
 				npcHandler:say("Hm, so did you find a rare crystal? Show me... hey! That's not a rare crystal. What... where did you get that anyway? Please return to me with the right crystal.", npc, creature)
@@ -151,18 +151,18 @@ local function creatureSayCallback(npc, creature, type, message)
 			}, npc, creature)
 			npcHandler:setTopic(playerId, 0)
 		elseif player:getStorageValue(Storage.Quest.U8_54.SeaOfLight.Questline) == 6 then
-			npcHandler:say("Well, the only thing left to do would be to offer the crystal at the well of the collector. There must be a pedestal near the well, where you need to put your donation. Ha, do you think you could do that?", npc, creature)
+			npcHandler:say("Well, the only thing left to do would be to offer the crystal at the well of the {collector}. There must be a pedestal near the well, where you need to put your donation. Ha, do you think you could do that?", npc, creature)
 			npcHandler:setTopic(playerId, 5)
 		elseif player:getStorageValue(Storage.Quest.U8_54.SeaOfLight.Questline) == 7 then
-			npcHandler:say("Found the well yet? Look on one of the ice isles near Carlin. I'm perfectly sure that the well with the pedestal is located on one of them. And be careful with the carrying device, I only have this one prototype.", npc, creature)
+			npcHandler:say("Found the well yet? Look on one of the ice isles near Carlin. I'm perfectly sure that the well with the pedestal is located on one of them. And be careful with the carrying {device}, I only have this one prototype.", npc, creature)
 		elseif player:getStorageValue(Storage.Quest.U8_54.SeaOfLight.Questline) == 8 then
 			npcHandler:say("So have you found the well and entered the lair? I hope you can find the {mirror crystal} in there. It is the only way to finish the {Lightboat}.", npc, creature)
 		elseif player:getStorageValue(Storage.Quest.U8_54.SeaOfLight.Questline) == 9 then
 			if player:getItemCount(9699) == 0 then
-				npcHandler:say("Put the mirror crystal into the special carrying device I gave you and bring it directly to me.", npc, creature)
+				npcHandler:say("Put the {mirror crystal} into the special carrying {device} I gave you and bring it directly to me.", npc, creature)
 				return true
 			end
-			npcHandler:say("Do you have the mirror crystal? Unbelievable! Alright I will extract the crystal from the device myself, would you please give me the device with the crystal and step back?", npc, creature)
+			npcHandler:say("Do you have the {mirror crystal}? Unbelievable! Alright I will extract the crystal from the {device} myself, would you please give me the {device} with the crystal and step back?", npc, creature)
 			npcHandler:setTopic(playerId, 7)
 		elseif (player:getStorageValue(Storage.Quest.U8_54.SeaOfLight.Questline) == 10) and (player:getStorageValue(Storage.Quest.U8_7.JackFutureQuest.QuestLine) < 1) then
 			npcHandler:say("After the debacle with the crystal, I started focussing on other things. There are also some {tasks} that still need to be done. If you can spare the time to continue helping me, it shall not be to your disadvantage. So are you in for another mission?", npc, creature)
@@ -205,10 +205,10 @@ local function creatureSayCallback(npc, creature, type, message)
 			}, npc, creature)
 			npcHandler:setTopic(playerId, 0)
 		elseif npcHandler:getTopic(playerId) == 2 then
-			npcHandler:say("The device needs a special crystal. It's called {mirror crystal}. The inventor somehow damaged it - with fatal results. He had to give up, as no second crystal was left to try. I, however, know of another one... but are you up to the task?", npc, creature)
+			npcHandler:say("The {device} needs a special crystal. It's called {mirror crystal}. The inventor somehow damaged it - with fatal results. He had to give up, as no second crystal was left to try. I, however, know of another one... but are you up to the task?", npc, creature)
 			npcHandler:setTopic(playerId, 3)
 		elseif npcHandler:getTopic(playerId) == 3 then
-			npcHandler:say("One remaining mirror crystal is in the hands of a creature called the collector which collects all kinds of crystals. The only way to get access to its lair is to donate a very rare crystal to a secret well. I need you to get one, will you help me?", npc, creature)
+			npcHandler:say("One remaining {mirror crystal} is in the hands of a creature called the {collector} which collects all kinds of crystals. The only way to get access to its lair is to donate a very rare crystal to a secret well. I need you to get one, will you help me?", npc, creature)
 			npcHandler:setTopic(playerId, 4)
 		elseif npcHandler:getTopic(playerId) == 4 then
 			player:setStorageValue(Storage.Quest.U8_54.SeaOfLight.Questline, 4)
@@ -216,18 +216,18 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:setStorageValue(Storage.Quest.U8_54.SeaOfLight.Mission2, 1)
 			player:addMapMark(Position(33103, 31811, 7), MAPMARK_CROSS, "Lost Mines")
 			npcHandler:say({
-				"Alright, now listen. West of Edron, near the ocean, you'll find the Lost Mines. Go down there to recover one of its rare crystals. But beware, people say the mine workers who died there years ago in an horrible accident are still digging. ...",
+				"Alright, now listen. West of Edron, near the ocean, you'll find the {Lost Mines}. Go down there to recover one of its rare crystals. But beware, people say the mine workers who died there years ago in an horrible accident are still digging. ...",
 				"I will mark the location of the mines on your map. Be careful when entering these muddy depths and don't forget that you will need a pick to gather the crystals.",
 			}, npc, creature)
 			npcHandler:setTopic(playerId, 0)
 		elseif npcHandler:getTopic(playerId) == 5 then
-			npcHandler:say("Good, because if you wouldn't do it... listen, this well is on one of the isles near Carlin. There you offer the crystal. Once you get access to its lair, find the collector and... convince it to give you the mirror crystal. Understood?", npc, creature)
+			npcHandler:say("Good, because if you wouldn't do it... listen, this well is on one of the isles near Carlin. There you offer the crystal. Once you get access to its lair, find the {collector} and... convince it to give you the {mirror crystal}. Understood?", npc, creature)
 			npcHandler:setTopic(playerId, 6)
 		elseif npcHandler:getTopic(playerId) == 6 then
 			player:setStorageValue(Storage.Quest.U8_54.SeaOfLight.Questline, 7)
 			player:setStorageValue(Storage.Quest.U8_54.SeaOfLight.Mission3, 1)
 			player:addItem(9698, 1)
-			npcHandler:say("To collect the unbelievably rare, practically unique mirror crystal, you will need to use this special carrying device I developed. If you find the crystal, use it to store it and transport it safely to me. There is no second one.", npc, creature)
+			npcHandler:say("To collect the unbelievably rare, practically unique {mirror crystal}, you will need to use this special carrying {device} I developed. If you find the crystal, use it to store it and transport it safely to me. There is no second one.", npc, creature)
 			npcHandler:setTopic(playerId, 0)
 		elseif npcHandler:getTopic(playerId) == 7 then
 			if not player:removeItem(9699, 1) then
@@ -282,9 +282,9 @@ local function creatureSayCallback(npc, creature, type, message)
 		elseif npcHandler:getTopic(playerId) == 27 then
 			npcHandler:say({
 				"Very well, hmmm, but this one might get a bit - unpleasant. What? No no, not for you. Probably only for the person I want you to help me with. You know, I once had an {intern}. His name was {Jack}. ...",
-				"He was as eager as you to help me - quite a nice person, really. At the time he was still around I was working on a device to transport its user to any specified point in time - be it back or to the future if you know what I mean. ...",
+				"He was as eager as you to help me - quite a nice person, really. At the time he was still around I was working on a {device} to transport its user to any specified point in time - be it back or to the future if you know what I mean. ...",
 				"He was helping me quite a lot, no matter which task I applied to him. And one day we finally did it, our tempus machina was up and running. He was certainly all man of action when he actually stepped into the machine for our first run. ...",
-				"The device was designed for one person with enough room for some provisions and one or two books for reading if one would land in some drab solitude. You never know, you know? So we fired it up and yes, it actually worked! ...",
+				"The {device} was designed for one person with enough room for some provisions and one or two books for reading if one would land in some drab solitude. You never know, you know? So we fired it up and yes, it actually worked! ...",
 				"He completely disappeared right before my eyes! Eureka! Well ahem, there was but one tiny little problem. ...",
 				"As all magical calibration was done from my lab I never thought about adding some sort of control to its interior. In other words {Jack} has travelled in time, without any means to come back. ...",
 				"Sleepless days of intensive research, however, brought me to the conclusion that he was not actually travelling to the future, but to another {dimension}, {parallel} to ours. There is still a chance to rescue him - and you can help me. What do you say?",
@@ -293,7 +293,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		elseif npcHandler:getTopic(playerId) == 28 then
 			npcHandler:say({
 				"You know, in some way you remind me of {Jack}. Well, I am glad you are up to this task - we just have to get him back. I owe that to him and I owe it to science. Alright, now let me explain that whole {dimensional} problem. ...",
-				"The bad news is, using the device at that state was not a good idea. We effectively caused a magical distortion in the fabric of time, space and thus folded infinity - just a little. ...",
+				"The bad news is, using the {device} at that state was not a good idea. We effectively caused a magical distortion in the fabric of time, space and thus folded infinity - just a little. ...",
 				"The good news is that {Jack} is still on our world, and not even inconveniently far away. ...",
 				"Unfortunately in the current state of time, he was never interested in attending Edron Academy, he never looked for a job to finance his studies and of course has never been one of my interns. ...",
 				"Since he was in the magic sphere during the launch, the time fold only affected his own {dimensional} anchoring. ...",
@@ -365,7 +365,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		elseif npcHandler:getTopic(playerId) == 3 then
 			npcHandler:say("Alright, alright. You'll never find out the true secrets of life with such attitude, hm.", npc, creature)
 		elseif npcHandler:getTopic(playerId) == 4 then
-			npcHandler:say("Come on, this is our only chance to finish the Lightboat.", npc, creature)
+			npcHandler:say("Come on, this is our only chance to finish the {Lightboat}.", npc, creature)
 		elseif npcHandler:getTopic(playerId) == 5 then
 			npcHandler:say("Thought so. Well, no reason to be ashamed. I'll have to find help elsewhere now, though.", npc, creature)
 		elseif npcHandler:getTopic(playerId) == 6 then
@@ -389,7 +389,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say({
 				"You do? Well, the end of this story was that I had to leave the place. ...",
 				"I couldnt explore what lies below the stairs as there was an unpredictable stream. Diving into these waters would have been an uncontrollable risk, even with the means to survive without any air. ...",
-				"So I used the portable teleporting device I installed into my machine in case of an emergency and went home. I could only take the most important research documents with me and had to leave most of my equipment in the cave. ...",
+				"So I used the portable teleporting {device} I installed into my machine in case of an emergency and went home. I could only take the most important research documents with me and had to leave most of my equipment in the cave. ...",
 				"Of course I also left my final notes with the coordinates there. And for the life of me I cannot remember where I dug that stupid hole. ...",
 				"When I arrived at home I immediately started looking for a way to manoeuvre in these chaotic conditions once I rediscovered the lost entrance. I never remembered it, but it seems you found it as you indeed have my original notes. ...",
 				"Oh and just in case you want to complete what I have started - feel free to do so. Up to it?",
@@ -462,23 +462,23 @@ end
 
 keywordHandler:addKeyword({ "device" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "I heard of a device which would allow man to sail the sea of light. I call it the {Lightboat}, probably the most important invention in our history. And I will not rest until I have found a way to put the plan of its inventor into action.",
+	text = "I heard of a {device} which would allow man to sail the {sea of light}. I call it the {Lightboat}, probably the most important invention in our history. And I will not rest until I have found a way to put the plan of its inventor into action.",
 })
 keywordHandler:addKeyword({ "lightboat" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "I heard of a device which would allow man to sail the sea of light. I call it the {Lightboat}, probably the most important invention in our history. And I will not rest until I have found a way to put the plan of its inventor into action.",
+	text = "I heard of a {device} which would allow man to sail the {sea of light}. I call it the {Lightboat}, probably the most important invention in our history. And I will not rest until I have found a way to put the plan of its inventor into action.",
 })
 keywordHandler:addKeyword({ "magic device" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "I heard of a device which would allow man to sail the sea of light. I call it the {Lightboat}, probably the most important invention in our history. And I will not rest until I have found a way to put the plan of its inventor into action.",
+	text = "I heard of a {device} which would allow man to sail the {sea of light}. I call it the {Lightboat}, probably the most important invention in our history. And I will not rest until I have found a way to put the plan of its inventor into action.",
 })
 keywordHandler:addKeyword({ "sea of light" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "The sea of light is what I call the endless arrangement of shiny stars in the night sky. If we fail to complete the {magic device}, science will probably never uncover its secrets.",
+	text = "The {sea of light} is what I call the endless arrangement of shiny stars in the night sky. If we fail to complete the {magic device}, science will probably never uncover its secrets.",
 })
 keywordHandler:addKeyword({ "mirror crystal" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "I found the cause of the initial failure. A rare component, a mirror crystal was used to store magical energy. Miscalculations within the construction damaged this fragile power source. The unleashed energy must have been devastating.",
+	text = "I found the cause of the initial failure. A rare component, a {mirror crystal} was used to store magical energy. Miscalculations within the construction damaged this fragile power source. The unleashed energy must have been devastating.",
 })
 keywordHandler:addKeyword({ "lost mines" }, StdModule.say, {
 	npcHandler = npcHandler,

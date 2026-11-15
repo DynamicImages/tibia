@@ -61,7 +61,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		npc:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
 		player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
 		player:addCondition(condition)
-		npcHandler:say("Do not mention the name of the cursed one!", npc, creature)
+		npcHandler:say("Do not mention the {name} of the cursed one!", npc, creature)
 		npcHandler:removeInteraction(npc, creature)
 		npcHandler:resetNpc(creature)
 	elseif table.contains({ "fuck", "idiot", "asshole", "ass", "fag", "stupid", "tyrant", "shit", "lunatic", "retard", "sucker", "shut up", "ugly", "smell", "blow", "cock", "dick", "pussy", "vagina", "bitch", "nigger" }, message) then
@@ -74,7 +74,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	elseif MsgContains(message, "mission") then
 		if player:getStorageValue(Storage.Quest.U8_1.TibiaTales.AgainstTheSpiderCult) < 1 then
 			npcHandler:setTopic(playerId, 1)
-			npcHandler:say("Very good, we need heroes like you to go on a suici.....er....to earn respect of the authorities here AND in addition get a great reward for it. Are you interested in the job?", npc, creature)
+			npcHandler:say("Very good, we need heroes like you to go on a suici.....er....to earn respect of the authorities here AND in addition get a great reward for it. Are you interested in the {job}?", npc, creature)
 		elseif player:getStorageValue(Storage.Quest.U8_1.TibiaTales.AgainstTheSpiderCult) == 5 then
 			player:setStorageValue(Storage.Quest.U8_1.TibiaTales.AgainstTheSpiderCult, 6)
 			npcHandler:setTopic(playerId, 0)
@@ -117,13 +117,13 @@ local function creatureSayCallback(npc, creature, type, message)
 			end
 		elseif player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.CyclopsTask) == 0 then
 			if player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.CyclopsCount) >= 500 then
-				npcHandler:say("Very good job, |PLAYERNAME|. You've been a great help. Here's your reward!", npc, creature)
+				npcHandler:say("Very good {job}, |PLAYERNAME|. You've been a great help. Here's your reward!", npc, creature)
 				player:addExperience(3000, true)
 				player:addMoney(800)
 				player:setStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.CyclopsTask, 1)
 				return true
 			else
-				npcHandler:say("Your current task is to kill 500 cyclops. You have already killed " .. player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.CyclopsCount) .. " of them. Keep going!", npc, creature)
+				npcHandler:say("Your current task is to kill 500 {cyclops}. You have already killed " .. player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.CyclopsCount) .. " of them. Keep going!", npc, creature)
 				return true
 			end
 		end
@@ -135,7 +135,7 @@ local function creatureSayCallback(npc, creature, type, message)
 				}, npc, creature)
 				npcHandler:setTopic(playerId, 2)
 			elseif player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.TrollTask) == 1 and player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.GoblinTask) == 1 then
-				npcHandler:say("Currently there is no new task I could entrust you with. However, you can repeat killing {goblins} or {trolls}. Which would you prefer?", npc, creature)
+				npcHandler:say("Currently there is no {new} task I could entrust you with. However, you can repeat killing {goblins} or {trolls}. Which would you prefer?", npc, creature)
 				npcHandler:setTopic(playerId, 4)
 			elseif player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.TrollTask) == 1 then
 				npcHandler:say({
@@ -148,8 +148,8 @@ local function creatureSayCallback(npc, creature, type, message)
 		if player:getLevel() >= 30 and player:getLevel() < 60 then
 			if player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.CyclopsTask) < 0 or player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.CyclopsTask) == 1 then
 				npcHandler:say({
-					"We've successfully driven the minotaurs off this island, but the underground city of the cyclopes - Cyclopolis - is still standing. ...",
-					"We're always looking for adventurers who'd help us decimate the number of cyclopes. Will you assist the city of Edron by killing 500 of them?",
+					"We've successfully driven the {minotaurs} off this island, but the underground city of the cyclopes - Cyclopolis - is still standing. ...",
+					"We're always looking for adventurers who'd help us decimate the number of cyclopes. Will you assist the city of {Edron} by killing 500 of them?",
 				}, npc, creature)
 				npcHandler:setTopic(playerId, 6)
 				return true
@@ -157,7 +157,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		end
 		if player:getLevel() >= 20 and player:getLevel() < 40 then
 			if player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.RotwormTask) < 0 or player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.RotwormTask) == 1 then
-				npcHandler:say("Maybe you have noticed the numerous rotworms that burrowed under Edron. They're quite a pest. You look strong enough to be able to vanquish a few for us. Do you think you can kill 300 rotworms?", npc, creature)
+				npcHandler:say("Maybe you have noticed the numerous rotworms that burrowed under {Edron}. They're quite a pest. You look strong enough to be able to vanquish a few for us. Do you think you can kill 300 rotworms?", npc, creature)
 				npcHandler:setTopic(playerId, 5)
 				return true
 			end
@@ -184,7 +184,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:setStorageValue(Storage.Quest.U8_1.TibiaTales.DefaultStart, 1)
 			player:setStorageValue(Storage.Quest.U8_1.TibiaTales.AgainstTheSpiderCult, 1)
 			npcHandler:say({
-				"Very well, maybe you know that the orcs here in Edron learnt to raise giant spiders. It is going to become a serious threat. ...",
+				"Very well, maybe you know that the orcs here in {Edron} learnt to raise giant spiders. It is going to become a serious threat. ...",
 				"The mission is simple: go to the orcs and destroy all spider eggs that are hatched by the giant spider they have managed to catch. The orcs are located in the south of the western part of the island.",
 			}, npc, creature)
 		elseif npcHandler:getTopic(playerId) == 2 then
@@ -217,7 +217,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:setTopic(playerId, 0)
 		elseif npcHandler:getTopic(playerId) == 6 then
 			npcHandler:say({
-				"I'm impressed with your dedication and courage. I can't show you the exact location of cyclopolis on the map though. It is somewhere north of Edron city. ...",
+				"I'm impressed with your dedication and courage. I can't show you the exact location of cyclopolis on the map though. It is somewhere north of {Edron} city. ...",
 				"Exit the city and go through a mountain passage leading to the west, then keep on heading north. The entrance is marked by large, obelisk-like stones arranged in a circle. ...",
 				"You can kill normal cyclopes as well as drones and smiths to reach your goal. Good hunting!",
 			}, npc, creature)
@@ -231,19 +231,19 @@ local function creatureSayCallback(npc, creature, type, message)
 		end
 	elseif MsgContains(message, "no") then
 		if npcHandler:getTopic(playerId) == 2 then
-			npcHandler:say("Another option if you want to do a task for Edron would be to killing 150 goblins. Would that suit your taste better?", npc, creature)
+			npcHandler:say("Another option if you want to do a task for {Edron} would be to killing 150 goblins. Would that suit your taste better?", npc, creature)
 			npcHandler:setTopic(playerId, 3)
 		elseif npcHandler:getTopic(playerId) == 3 then
-			npcHandler:say("Another option if you want to do a task for Edron would be to repeat killing 100 trolls. Would that suit your taste better?", npc, creature)
+			npcHandler:say("Another option if you want to do a task for {Edron} would be to repeat killing 100 trolls. Would that suit your taste better?", npc, creature)
 			npcHandler:setTopic(playerId, 2)
 		elseif npcHandler:getTopic(playerId) == 5 and player:getLevel() >= 30 then
 			if player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.CyclopsTask) < 0 then
-				npcHandler:say("Another option if you want to do a task for Edron would be to killing 500 cyclops. Would that suit your taste better?", npc, creature)
+				npcHandler:say("Another option if you want to do a task for {Edron} would be to killing 500 {cyclops}. Would that suit your taste better?", npc, creature)
 				npcHandler:setTopic(playerId, 6)
 			end
 		elseif npcHandler:getTopic(playerId) == 6 and player:getLevel() < 40 then
 			if player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.RotwormTask) < 0 or player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.RotwormTask) == 1 then
-				npcHandler:say("Another option if you want to do a task for Edron would be to killing 300 rotworms. Would that suit your taste better?", npc, creature)
+				npcHandler:say("Another option if you want to do a task for {Edron} would be to killing 300 rotworms. Would that suit your taste better?", npc, creature)
 				npcHandler:setTopic(playerId, 5)
 			end
 		end
@@ -251,49 +251,49 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am the governor of this isle, Edron, and grandmaster of the Knights of Banor's Blood." })
-keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, text = "LONG LIVE THE KING!" })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am the governor of this isle, {Edron}, and grandmaster of the Knights of {Banor}'s Blood." })
+keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, text = "LONG LIVE THE {KING}!" })
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
 -- npc-converter additions (add-only merge; per-line provenance in report.md)
-keywordHandler:addKeyword({ "academy" }, StdModule.say, { npcHandler = npcHandler, text = "After the treason of Kaine, we observe these mages closely. If even a knight falls prey to the seduction of the forbidden ruins, no one can tell how easy some of these mystics might betray his people." })
-keywordHandler:addKeyword({ "agaltha" }, StdModule.say, { npcHandler = npcHandler, text = "She was beautiful but seemed cold hearted. She spoke little to me, prefered the company of Kaine." })
-keywordHandler:addKeyword({ "allies" }, StdModule.say, { npcHandler = npcHandler, text = "They live in an underground city, known as cyclopolis in the north of the isle. Constantly forging weapons for the servants of darkness." })
-keywordHandler:addKeyword({ "amanda" }, StdModule.say, { npcHandler = npcHandler, text = "I think this nun might be a bit young for this position, but I won't question the decisions of the church of Banor's Blood." })
-keywordHandler:addKeyword({ "armor" }, StdModule.say, { npcHandler = npcHandler, text = "Look for Willard, our local blacksmith." })
-keywordHandler:addKeyword({ "army" }, StdModule.say, { npcHandler = npcHandler, text = "The army protects the Thaian realm. The order of the Knights of Banor's Blood supports them with all our skills." })
-keywordHandler:addKeyword({ "banor" }, StdModule.say, { npcHandler = npcHandler, text = "His spirit and blood are within us. Honor this fact or be cast into hell." })
-keywordHandler:addKeyword({ "banors blood" }, StdModule.say, { npcHandler = npcHandler, text = "We believe that the blood of Banor runs through the veins of all humans. Therefore, we are responsible to live up to Banors standards and not to stain his legacy with sinful acts." })
-keywordHandler:addKeyword({ "benjamin" }, StdModule.say, { npcHandler = npcHandler, text = "He and his men fought against Ferumbras somewhere in the north of this isle, long before there were even plans of a colony. Only old Ben returned alive from the battle, but his mind was broken." })
-keywordHandler:addKeyword({ "bravery" }, StdModule.say, { npcHandler = npcHandler, text = "Only those who live a life of bravery, honor, and piety may join our sacred order." })
+keywordHandler:addKeyword({ "academy" }, StdModule.say, { npcHandler = npcHandler, text = "After the treason of {Kaine}, we observe these mages closely. If even a knight falls prey to the seduction of the forbidden {ruins}, no one can tell how easy some of these mystics might betray his people." })
+keywordHandler:addKeyword({ "agaltha" }, StdModule.say, { npcHandler = npcHandler, text = "She was beautiful but seemed cold hearted. She spoke little to me, prefered the company of {Kaine}." })
+keywordHandler:addKeyword({ "allies" }, StdModule.say, { npcHandler = npcHandler, text = "They live in an underground city, known as cyclopolis in the north of the isle. Constantly forging {weapons} for the servants of darkness." })
+keywordHandler:addKeyword({ "amanda" }, StdModule.say, { npcHandler = npcHandler, text = "I think this nun might be a bit young for this position, but I won't question the decisions of the church of {Banor}'s Blood." })
+keywordHandler:addKeyword({ "armor" }, StdModule.say, { npcHandler = npcHandler, text = "Look for {Willard}, our local blacksmith." })
+keywordHandler:addKeyword({ "army" }, StdModule.say, { npcHandler = npcHandler, text = "The {army} protects the Thaian realm. The order of the Knights of {Banor}'s Blood supports them with all our skills." })
+keywordHandler:addKeyword({ "banor" }, StdModule.say, { npcHandler = npcHandler, text = "His spirit and blood are within us. {Honor} this fact or be cast into hell." })
+keywordHandler:addKeyword({ "banors blood" }, StdModule.say, { npcHandler = npcHandler, text = "We believe that the blood of {Banor} runs through the veins of all humans. Therefore, we are responsible to live up to {Banors} standards and not to stain his legacy with sinful acts." })
+keywordHandler:addKeyword({ "benjamin" }, StdModule.say, { npcHandler = npcHandler, text = "He and his men fought against {Ferumbras} somewhere in the north of this isle, long before there were even plans of a {colony}. Only old Ben returned alive from the battle, but his mind was broken." })
+keywordHandler:addKeyword({ "bravery" }, StdModule.say, { npcHandler = npcHandler, text = "Only those who live a life of {bravery}, {honor}, and {piety} may {join} our sacred order." })
 keywordHandler:addKeyword({ "brog" }, StdModule.say, { npcHandler = npcHandler, text = "The rotten cyclopses whorship the raging giant of hell." })
 keywordHandler:addKeyword({ "carlin" }, StdModule.say, { npcHandler = npcHandler, text = "I belong to a sacred order and don't bother about mundane politics." })
-keywordHandler:addKeyword({ "castle" }, StdModule.say, { npcHandler = npcHandler, text = "The castle was built on elder foundations we found on this isle." })
-keywordHandler:addKeyword({ "colony" }, StdModule.say, { npcHandler = npcHandler, text = "With the Thaian army bound to other duties, our order was entrusted to secure the area. We defeated the evil minotaurs living right here and cleansed the isle of their unholy presence." })
-keywordHandler:addKeyword({ "cormaya" }, StdModule.say, { npcHandler = npcHandler, text = "It is a peaceful isle next to Edron with a nice village. There, you should visit the wonderful garden." })
-keywordHandler:addKeyword({ "cult" }, StdModule.say, { npcHandler = npcHandler, text = "We know only little about them. Kaine and his fallen knights were joined by criminal scum and remaining forces of darkness that escaped us. They were joined by some ominous dark monks." })
-keywordHandler:addKeyword({ "cyclop" }, StdModule.say, { npcHandler = npcHandler, text = "They live in an underground city, known as cyclopolis in the north of the isle. Constantly forging weapons for the servants of darkness." })
-keywordHandler:addKeyword({ "dwarf" }, StdModule.say, { npcHandler = npcHandler, text = "Now and then a dwarf comes to this isle. Most behave secretive about their reason to come here. As far as I can tell they are looking for some dwarfish artifact which was lost in ancient times." })
-keywordHandler:addKeyword({ "edron" }, StdModule.say, { npcHandler = npcHandler, text = "This isle is rumoured to have been the home of a powerful ancient race which became extinct before the corpsewars. It was up to King Tibianus III to reclaim it for humanity and to found this colony." })
-keywordHandler:addKeyword({ "enemies" }, StdModule.say, { npcHandler = npcHandler, text = "Evil challenges the forces of good in any shape. Be it the claws of vicious monsters or the seductive dark secrets of rotten power." })
-keywordHandler:addKeyword({ "enemy" }, StdModule.say, { npcHandler = npcHandler, text = "Evil challenges the forces of good in any shape. Be it the claws of vicious monsters or the seductive dark secrets of rotten power." })
-keywordHandler:addKeyword({ "eremo" }, StdModule.say, { npcHandler = npcHandler, text = "Eremo is a very wise man. I visit him sometimes on his little island near Edron. Just ask a fisherman for a passage." })
-keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "With this weapon in my hand, I would teach the servants of darkness the true meaning of the word fear." })
+keywordHandler:addKeyword({ "castle" }, StdModule.say, { npcHandler = npcHandler, text = "The {castle} was built on elder foundations we found on this isle." })
+keywordHandler:addKeyword({ "colony" }, StdModule.say, { npcHandler = npcHandler, text = "With the Thaian {army} bound to other duties, our order was entrusted to secure the area. We defeated the evil {minotaurs} living right here and cleansed the isle of their unholy presence." })
+keywordHandler:addKeyword({ "cormaya" }, StdModule.say, { npcHandler = npcHandler, text = "It is a peaceful isle next to {Edron} with a nice village. There, you should visit the wonderful garden." })
+keywordHandler:addKeyword({ "cult" }, StdModule.say, { npcHandler = npcHandler, text = "We know only little about them. {Kaine} and his fallen knights were joined by criminal scum and remaining forces of darkness that escaped us. They were joined by some ominous dark {monks}." })
+keywordHandler:addKeyword({ "cyclop" }, StdModule.say, { npcHandler = npcHandler, text = "They live in an underground city, known as cyclopolis in the north of the isle. Constantly forging {weapons} for the servants of darkness." })
+keywordHandler:addKeyword({ "dwarf" }, StdModule.say, { npcHandler = npcHandler, text = "Now and then a {dwarf} comes to this isle. Most behave secretive about their reason to come here. As far as I can tell they are looking for some dwarfish artifact which was lost in ancient times." })
+keywordHandler:addKeyword({ "edron" }, StdModule.say, { npcHandler = npcHandler, text = "This isle is rumoured to have been the home of a powerful ancient race which became extinct before the corpsewars. It was up to {King} Tibianus III to reclaim it for humanity and to found this {colony}." })
+keywordHandler:addKeyword({ "enemies" }, StdModule.say, { npcHandler = npcHandler, text = "Evil challenges the forces of good in any shape. Be it the claws of vicious {monsters} or the seductive dark secrets of rotten power." })
+keywordHandler:addKeyword({ "enemy" }, StdModule.say, { npcHandler = npcHandler, text = "Evil challenges the forces of good in any shape. Be it the claws of vicious {monsters} or the seductive dark secrets of rotten power." })
+keywordHandler:addKeyword({ "eremo" }, StdModule.say, { npcHandler = npcHandler, text = "{Eremo} is a very wise man. I visit him sometimes on his little island near {Edron}. Just ask a {fisherman} for a passage." })
+keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "With this {weapon} in my hand, I would teach the servants of darkness the true meaning of the word fear." })
 keywordHandler:addKeyword({ "falk" }, StdModule.say, { npcHandler = npcHandler, text = "A promising young fellow." })
-keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, text = "He searched something in the north of the isle years ago. Probably he needed something from the forbidden ruins. He was chased and fought by the troops of General Benjamin." })
-keywordHandler:addKeyword({ "fisherman" }, StdModule.say, { npcHandler = npcHandler, text = "Pemaret is a fisherman on Cormaya." })
+keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, text = "He searched something in the north of the isle years ago. Probably he needed something from the forbidden {ruins}. He was chased and fought by the troops of {General} {Benjamin}." })
+keywordHandler:addKeyword({ "fisherman" }, StdModule.say, { npcHandler = npcHandler, text = "Pemaret is a {fisherman} on {Cormaya}." })
 keywordHandler:addKeyword({ "general" }, StdModule.say, { npcHandler = npcHandler, text = "Harkath Bloodblade declined the governorship because he's needed more in Thais." })
-keywordHandler:addKeyword({ "god" }, StdModule.say, { npcHandler = npcHandler, text = "I worship Banor, the first champion of good!" })
-keywordHandler:addKeyword({ "guard" }, StdModule.say, { npcHandler = npcHandler, text = "The army protects the Thaian realm. The order of the Knights of Banor's Blood supports them with all our skills." })
-keywordHandler:addKeyword({ "honor" }, StdModule.say, { npcHandler = npcHandler, text = "Only those who live a life of bravery, honor, and piety may join our sacred order." })
+keywordHandler:addKeyword({ "god" }, StdModule.say, { npcHandler = npcHandler, text = "I worship {Banor}, the first champion of good!" })
+keywordHandler:addKeyword({ "guard" }, StdModule.say, { npcHandler = npcHandler, text = "The {army} protects the Thaian realm. The order of the Knights of {Banor}'s Blood supports them with all our skills." })
+keywordHandler:addKeyword({ "honor" }, StdModule.say, { npcHandler = npcHandler, text = "Only those who live a life of {bravery}, {honor}, and {piety} may {join} our sacred order." })
 keywordHandler:addKeyword({ "horn plenty" }, StdModule.say, { npcHandler = npcHandler, text = "I hardly find the time to visit the tavern." })
 keywordHandler:addKeyword({ "how are you" }, StdModule.say, { npcHandler = npcHandler, text = "I did not have much sleep lately, but I am fine." })
-keywordHandler:addKeyword({ "join" }, StdModule.say, { npcHandler = npcHandler, text = "You may join the order of Banor's blood if you prove your honor." })
-keywordHandler:addKeyword({ "kaine" }, StdModule.say, { npcHandler = npcHandler, text = "He was my second in command. After learning about the forbidden ruins, he, the priestess Agaltha, and their followers freed the criminals we brought here as workers and headed to the north." })
-keywordHandler:addKeyword({ "kazordoon" }, StdModule.say, { npcHandler = npcHandler, text = "Now and then a dwarf comes to this isle. Most behave secretive about their reason to come here. As far as I can tell they are looking for some dwarfish artifact which was lost in ancient times." })
-keywordHandler:addKeyword({ "leader" }, StdModule.say, { npcHandler = npcHandler, text = "King Tibianus III is our wise and just leader." })
-keywordHandler:addKeyword({ "minotaur" }, StdModule.say, { npcHandler = npcHandler, text = "The minotaurs, though evil, were worthy opponents. After the treason of the man who is now known as Kaine Kinslayer, we lack the manpower to crush their cyclopean allies, too." })
+keywordHandler:addKeyword({ "join" }, StdModule.say, { npcHandler = npcHandler, text = "You may {join} the order of {Banor}'s blood if you prove your {honor}." })
+keywordHandler:addKeyword({ "kaine" }, StdModule.say, { npcHandler = npcHandler, text = "He was my second in command. After learning about the forbidden {ruins}, he, the priestess {Agaltha}, and their followers freed the criminals we brought here as workers and headed to the north." })
+keywordHandler:addKeyword({ "kazordoon" }, StdModule.say, { npcHandler = npcHandler, text = "Now and then a {dwarf} comes to this isle. Most behave secretive about their reason to come here. As far as I can tell they are looking for some dwarfish artifact which was lost in ancient times." })
+keywordHandler:addKeyword({ "leader" }, StdModule.say, { npcHandler = npcHandler, text = "{King} Tibianus III is our wise and just {leader}." })
+keywordHandler:addKeyword({ "minotaur" }, StdModule.say, { npcHandler = npcHandler, text = "The {minotaurs}, though evil, were worthy opponents. After the treason of the man who is now known as {Kaine} Kinslayer, we lack the manpower to crush their cyclopean {allies}, too." })
 keywordHandler:addKeyword({ "mirabell" }, StdModule.say, { npcHandler = npcHandler, text = "I hardly find the time to visit the tavern." })
 -- NOTE 2026-11-14 (hourly driver): the converter-added addKeyword for
 -- "mission" was REMOVED (it is not re-added below). NpcHandler runs
@@ -301,19 +301,19 @@ keywordHandler:addKeyword({ "mirabell" }, StdModule.say, { npcHandler = npcHandl
 -- generic keyword reply shadowed creatureSayCallback's "mission" branch
 -- (offer at storage < 1, turn-in at == 5) and the quest could never start
 -- or complete. "quest" keeps the same generic text.
-keywordHandler:addKeyword({ "monk" }, StdModule.say, { npcHandler = npcHandler, text = "We don't know if they came here or already hid in the ruins as we arrived. Maybe they seduced Kaine or Agaltha, maybe they were theirs for years." })
-keywordHandler:addKeyword({ "monster" }, StdModule.say, { npcHandler = npcHandler, text = "We cleansed the south of any major enemy, but watch out while travelling the north." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am Sir Daniel Steelsoul of the Sacred Order of Banor's Blood." })
-keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, text = "Nothing new from the north." })
-keywordHandler:addKeyword({ "piety" }, StdModule.say, { npcHandler = npcHandler, text = "Only those who live a life of bravery, honor, and piety may join our sacred order." })
-keywordHandler:addKeyword({ "quest" }, StdModule.say, { npcHandler = npcHandler, text = "A life in bravery, honor, and piety should be every man's most important quest." })
-keywordHandler:addKeyword({ "ruins" }, StdModule.say, { npcHandler = npcHandler, text = "An ancient taboo forbids to enter the northern ruins." })
-keywordHandler:addKeyword({ "taboo" }, StdModule.say, { npcHandler = npcHandler, text = "We thought it was only superstition and no one bothered that Kaine and his friends went there to hunt servants of evil that might have hidden there. So we did not notice the dark cult they started." })
-keywordHandler:addKeyword({ "weapon" }, StdModule.say, { npcHandler = npcHandler, text = "Look for Willard, our local blacksmith." })
-keywordHandler:addKeyword({ "willard" }, StdModule.say, { npcHandler = npcHandler, text = "When he was young, Willard served in the royal army." })
+keywordHandler:addKeyword({ "monk" }, StdModule.say, { npcHandler = npcHandler, text = "We don't know if they came here or already hid in the {ruins} as we arrived. Maybe they seduced {Kaine} or {Agaltha}, maybe they were theirs for years." })
+keywordHandler:addKeyword({ "monster" }, StdModule.say, { npcHandler = npcHandler, text = "We cleansed the south of any major {enemy}, but watch out while travelling the north." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am Sir Daniel Steelsoul of the Sacred Order of {Banor}'s Blood." })
+keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, text = "Nothing {new} from the north." })
+keywordHandler:addKeyword({ "piety" }, StdModule.say, { npcHandler = npcHandler, text = "Only those who live a life of {bravery}, {honor}, and {piety} may {join} our sacred order." })
+keywordHandler:addKeyword({ "quest" }, StdModule.say, { npcHandler = npcHandler, text = "A life in {bravery}, {honor}, and {piety} should be every man's most important {quest}." })
+keywordHandler:addKeyword({ "ruins" }, StdModule.say, { npcHandler = npcHandler, text = "An ancient {taboo} forbids to enter the northern {ruins}." })
+keywordHandler:addKeyword({ "taboo" }, StdModule.say, { npcHandler = npcHandler, text = "We thought it was only superstition and no one bothered that {Kaine} and his friends went there to hunt servants of evil that might have hidden there. So we did not notice the dark {cult} they started." })
+keywordHandler:addKeyword({ "weapon" }, StdModule.say, { npcHandler = npcHandler, text = "Look for {Willard}, our local blacksmith." })
+keywordHandler:addKeyword({ "willard" }, StdModule.say, { npcHandler = npcHandler, text = "When he was young, {Willard} served in the royal {army}." })
 npcHandler:setMessage(MESSAGE_GREET, "Greetings and {Banor} be with you, |PLAYERNAME|!")
-npcHandler:setMessage(MESSAGE_FAREWELL, "PRAISE TO BANOR!")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "PRAISE TO BANOR!")
+npcHandler:setMessage(MESSAGE_FAREWELL, "PRAISE TO {BANOR}!")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "PRAISE TO {BANOR}!")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table

@@ -148,7 +148,7 @@ keywordHandler:addKeyword({ "job" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "tibia" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "That's where we are - the world of Tibia. \z
+	text = "That's where we are - the world of {Tibia}. \z
 		We're on a small island called {Dawnport}, not far from the coast of the Tibian {Mainland}, to be precise.",
 })
 keywordHandler:addKeyword({ "questing" }, StdModule.say, {
@@ -160,7 +160,7 @@ keywordHandler:addKeyword({ "questing" }, StdModule.say, {
 keywordHandler:addKeyword({ "people" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = "Well, the other fellows you see here, selling stuff and so forth. \z
-		Say a name and I'll tell you what I know of him or her.",
+		Say a {name} and I'll tell you what I know of him or her.",
 })
 keywordHandler:addKeyword({ "monsters" }, StdModule.say, {
 	npcHandler = npcHandler,
@@ -176,12 +176,12 @@ keywordHandler:addKeyword({ "garamond" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "tybald" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "I'm not sure that's his actual name, but I guess he has good reasons to stay incognito here. \z
-		In any case, he's a formidable fighter and knows usefull {spells} for knights and paladins.",
+	text = "I'm not sure that's his actual {name}, but I guess he has good reasons to stay incognito here. \z
+		In any case, he's a formidable fighter and knows usefull {spells} for {knights} and {paladins}.",
 })
 keywordHandler:addKeyword({ "richard" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Richard came here as a shipwrecked carpenter, and now sells {tools} and {food} to all adventurers. \z
+	text = "{Richard} came here as a shipwrecked carpenter, and now sells {tools} and {food} to all adventurers. \z
 		If you need a {rope} or {shovel}, {fishing rod} or some provisions for a hunt, you should trade with him!",
 })
 keywordHandler:addKeyword({ "menesto" }, StdModule.say, {
@@ -190,44 +190,44 @@ keywordHandler:addKeyword({ "menesto" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "knight" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Knights are close combat fighters, the toughest vocation of all. \z
+	text = "{Knights} are close combat fighters, the toughest vocation of all. \z
 		They usually wield melee weapons such as swords, axes or clubs.",
 })
 keywordHandler:addKeyword({ "druid" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Druids are nature magicians. \z
+	text = "{Druids} are nature magicians. \z
 		Their speciality is casting ice and earth magic, as well as providing healing for others.",
 })
 keywordHandler:addKeyword({ "paladin" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Paladins are well-trained distance fighters and can cast holy magic. \z
+	text = "{Paladins} are well-trained distance fighters and can cast holy magic. \z
 		You will usually see them wearing bows or crossbows.",
 })
 keywordHandler:addKeyword({ "sorcerer" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Sorcerers are elemental magicians. They have mastered fire, energy and death magic.",
+	text = "{Sorcerers} are elemental magicians. They have mastered fire, energy and death magic.",
 })
 keywordHandler:addKeyword({ "tools" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "In {Tibia}, you can use different tools with your environment, or for quests. \z
-		The most important tools are {rope} and {shovel}. \z
+	text = "In {Tibia}, you can use different {tools} with your environment, or for quests. \z
+		The most important {tools} are {rope} and {shovel}. \z
 		A {fishing rod}'s also good when you need to eat, and are near a river or the sea.",
 })
 keywordHandler:addKeyword({ "food" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Food is very important for your health and mana. \z
-		If you are hurt in a fight with a monster, select 'USE' on food such as cheese, ham or meat to eat it. \z
-		This will slowly refill your health and mana. Here at the outpost, you can buy food from {Richard}.",
+	text = "{Food} is very important for your health and mana. \z
+		If you are hurt in a fight with a monster, select 'USE' on {food} such as cheese, ham or meat to eat it. \z
+		This will slowly refill your health and mana. Here at the outpost, you can buy {food} from {Richard}.",
 })
 keywordHandler:addKeyword({ "fishing rod" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Use a fishing rod on a patch of water to see if you can catch fish! \z
+	text = "Use a {fishing rod} on a patch of water to see if you can catch fish! \z
 		Eating is essential in {Tibia} - if you don't eat when you're hungry, you won't regenerate health or mana. \z
 		So you should aways have some {food} with you.",
 })
 keywordHandler:addKeyword({ "key" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "I've seen that goblin Woblin sneaking around the place, and more than once he was eyeing the key suspiciously. ... \z
+	text = "I've seen that goblin Woblin sneaking around the place, and more than once he was eyeing the {key} suspiciously. ... \z
 		Woblin sometimes visits the outpost for a trade. Something of a loner, not like your usual goblin. ... \z
 		He lives in a cave somewhere to the west of the isle. On a map, that would be on the left-hand side.",
 })
@@ -243,35 +243,35 @@ local function creatureSayCallback(npc, creature, type, message)
 	if MsgContains(message, "portal") then
 		npcHandler:say({
 			"It seems to emanate a magical call or pulse that draws all sorts of creatures to it - no offense meant. \z
-					When we first found it, we were flabbergasted - we thought maybe a mad sorcerer had built it, \z
+					When we first found it, we were flabbergasted - we thought maybe a mad {sorcerer} had built it, \z
 					or a cult, to summon something evil. ...",
 			"But we didn't find any conclusive hints. \z
 					{Menesto} and a few others volunteered to guard the portal from the {monsters} of this isle. \z
 					You say you came through it from your world! Astounding. ...",
 			"You couldn't have chosen a better time. \z
-					We really need help against the monsters that swarm this island, and the whole world of {Tibia}. \z
+					We really need help against the {monsters} that swarm this island, and the whole world of {Tibia}. \z
 					If you're unsure on how to {help} exactly, I can give you directions.",
 		}, npc, creature, 10)
 	elseif MsgContains(message, "menesto") then
 		npcHandler:say({
 			"Hasn't been with us for very long. Very interested in all things mystical, \z
-					so Menesto was sent down to guard the strange crystal {portal} we found here. ...",
+					so {Menesto} was sent down to guard the strange crystal {portal} we found here. ...",
 			"... But of course, you met him. ... So it really is a portal, and you came through it \z
 					from another plane of existence! I never quite believed the tales of old, not really. \z
 					But now... it's wonderful, truly wonderful. ...",
 			"Well, if you have any questions as to THIS plane of existence, which we call {Tibia}, just ask me. \z
-					I can give directions, {hints}, you name it. <winks at you>",
+					I can give directions, {hints}, you {name} it. <winks at you>",
 		}, npc, creature, 10)
 	elseif MsgContains(message, "play") then
 		npcHandler:say({
 			"Our world {Tibia} is swarmed by many dangerous {monsters}, so {fighting} is something you will \z
-					have to learn and master quickly. You can fight as a {sorcerer}, druid, {paladin} or {knight}. ...",
-			"We need your help in keeping the monsters at bay - walk out of one of the four gates here, \z
-					and you will receive one of the four {vocations} and its gear to try out and fight monsters. ...",
+					have to learn and master quickly. You can fight as a {sorcerer}, {druid}, {paladin} or {knight}. ...",
+			"We need your help in keeping the {monsters} at bay - walk out of one of the four gates here, \z
+					and you will receive one of the four {vocations} and its gear to try out and fight {monsters}. ...",
 			"{Dawnport} is just a small, but dangerous island. You will have to reach level 8 at least and \z
 					choose your definite vocation before you can leave for the {mainland}. To reach level 8, you \z
-					will have to fight some monsters in order to progress. ... ",
-			"Fighting is essential in Tibia, and though Dawnport is quite safe in comparison to the mainland, \z
+					will have to fight some {monsters} in order to progress. ... ",
+			"Fighting is essential in {Tibia}, and though Dawnport is quite safe in comparison to the mainland, \z
 					be careful not to die, as {dying} HURTS. ...",
 			"If you have any other questions, tell me.",
 		}, npc, creature, 10)
@@ -290,14 +290,14 @@ local function creatureSayCallback(npc, creature, type, message)
 			"On an Optional PvP world, PvP is only possible if both players consent to it; \z
 					but on Open PvP or Hardcore PvP worlds, any player may always attack you, so be watchful. ...",
 			"A brown frame around a player indicates he or she is in a PvP situation. \z
-					A {skull} next to a player name means he or she attacked or killed another player. ...",
+					A {skull} next to a player {name} means he or she attacked or killed another player. ...",
 			"Here on {Dawnport}, PvP is not allowed inside the outpost, \z
 					and not possible until you have reached level 8 at least. If you have any other questions, tell me.",
 		}, npc, creature, 10)
 	elseif MsgContains(message, "players") then
 		npcHandler:say({
 			"To chat with other players, you can click on one of the chat channels and see who is posting in there. ...",
-			"If you want to message a specific player, right-click on his or her name and select \z
+			"If you want to message a specific player, right-click on his or her {name} and select \z
 					'Message to <player name>'. This will open up a chat channel where you can type in your message to him or her.",
 		}, npc, creature, 10)
 	elseif MsgContains(message, "npc") then
@@ -315,7 +315,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	elseif MsgContains(message, "spells") then
 		npcHandler:say({
 			"Every vocation has specific spells that can only be used if you have that vocation. \z
-					Sorcerers and druids of course rely heavily on spells, while knights only have a few at their disposal. ...",
+					{Sorcerers} and {druids} of course rely heavily on spells, while {knights} only have a few at their disposal. ...",
 			"As an adventurer in training, you have a few spells at your disposal at the beginning, \z
 					but more will become available as you progress. ...",
 			"Once you're level 8, new spells become available upstairs at the spell trainers {Garamond} and {Tybald}. \z
@@ -325,7 +325,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		npcHandler:say({
 			"Second best thing to a rope - a shovel will reveal secret entrances buried \z
 					under loose stone piles, or under sand, or earth... you will see! ...",
-			"Shovels can be bought at {Richard}'s, like the other equipment, or food. \z
+			"Shovels can be bought at {Richard}'s, like the other equipment, or {food}. \z
 					If you don't have the money yet, go out and kill some {monsters} outside - \z
 					and maybe you'll even find a shovel, who knows!",
 		}, npc, creature, 10)
@@ -346,7 +346,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	elseif MsgContains(message, "mainland") then
 		npcHandler:say({
 			"The mainland harbours the most ancient cities of {Tibia}, and many dangers and adventures as well. \z
-					When you have helped us defend {Dawnport}, and learned enough of the ways of Tibia to \z
+					When you have helped us defend {Dawnport}, and learned enough of the ways of {Tibia} to \z
 					reach level 8 at least, you should leave for the mainland. ...",
 			"There you can continue to battle evil - and believe me, there is much of that in our world, alas. <sigh> ...",
 			"Premium adventurers can also sail to the many islands that surround the mainland, which offer many more dangers \z
@@ -356,7 +356,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		npcHandler:say({
 			"Go through one of the open gates on this floor and you will be equipped with \z
 					training weapons and {spells} of a specific vocation. ...",
-			"There are four vocations in Tibia: {knight}, {druid}, {paladin} and {sorcerer}. \z
+			"There are four vocations in {Tibia}: {knight}, {druid}, {paladin} and {sorcerer}. \z
 					Each one has its unique abilities, strengths and weaknesses. \z
 					Just try them out to see which one suits you best. ...",
 			"We need your help in our battle. Fight {monsters} to gain experience and better {skills}, \z
@@ -434,8 +434,8 @@ local function creatureSayCallback(npc, creature, type, message)
 		}, npc, creature, 10)
 	elseif MsgContains(message, "morris") then
 		npcHandler:say({
-			"Ah, there are lots of stories about Morris. Likes to insist on the 'Mr'. Nobody knows his first name, \z
-					and the telling goes that he has gambled with a demon and lost his first name to him. ...",
+			"Ah, there are lots of stories about Morris. Likes to insist on the 'Mr'. Nobody knows his first {name}, \z
+					and the telling goes that he has gambled with a demon and lost his first {name} to him. ...",
 			"The demon is said to have set Morris free so he can reclaim him at the end of his life, \z
 					meanwhile having fun watching Morris struggle through hardship and adventures. ...",
 			"Anyway. One way or another, Morris picked us all up and gathered us here. \z
@@ -447,7 +447,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			"Not your level, but your skill with your weapon determines how much damage you make. \z
 					With a distance weapon like a bow, you {train} your distance {fighting} skill, \z
 					with a sword your sword fighting, etc. ...",
-			"Druids and sorcerers train their magic level by using their mana through {spells} and runes. \z
+			"{Druids} and {sorcerers} train their magic level by using their mana through {spells} and runes. \z
 					Their wand or rod damage is not affected by their magic level. If you have any other questions, tell me.",
 		}, npc, creature, 10)
 	elseif MsgContains(message, "rope") then
@@ -460,7 +460,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		}, npc, creature, 10)
 	elseif MsgContains(message, "oressa") then
 		npcHandler:say({
-			"Our local healer. Don't know why that druid girl decided she wanted the unsteady life of an \z
+			"Our local healer. Don't know why that {druid} girl decided she wanted the unsteady life of an \z
 					adventurer, but she's quite hardy, to tell the truth. I once saw her confront a polar bear.... \z
 					but I'm getting carried away. ...",
 			"If you need healing, go see her. Oressa can also help you decide if you want to \z
@@ -486,8 +486,8 @@ local function creatureSayCallback(npc, creature, type, message)
 	elseif MsgContains(message, "druid spells") then
 		npcHandler:say({
 			"Every vocation has specific {spells} that can only be used if you have that vocation. \z
-					Sorcerers and druids of course rely heavily on spells, \z
-					while knights only have a few at their disposal. ...",
+					{Sorcerers} and {druids} of course rely heavily on spells, \z
+					while {knights} only have a few at their disposal. ...",
 			"As an adventurer in training, you have a few spells at your disposal at the beginning, \z
 					but more will become available as you progress. ...",
 			"Once you're level 8, new spells become available upstairs at the spell trainers {Garamond} and {Tybald}. \z
@@ -497,7 +497,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		npcHandler:say({
 			"Go through one of the open gates on this floor and you will be equipped with \z
 					training weapons and {spells} of a specific vocation. ...",
-			"There are four {vocations} in Tibia: {knight}, {sorcerer}, {paladin} or {druid}. \z
+			"There are four {vocations} in {Tibia}: {knight}, {sorcerer}, {paladin} or {druid}. \z
 					Each one has its unique abilities, strengths and weaknesses. \z
 					Just try them out to see which one suits you best. ...",
 			"We need your help in our battle. \z

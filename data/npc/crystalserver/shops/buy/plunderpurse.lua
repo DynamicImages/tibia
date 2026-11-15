@@ -77,8 +77,8 @@ local function creatureSayCallback(npc, creature, type, message)
 	if MsgContains(message, "bank account") then
 		npcHandler:say({
 			"Every Adventurer has one. \z
-					The big advantage is that you can access your money in every branch of the World Bank! ...",
-			"Would you like to know more about the {basic} functions of your bank account, the {advanced} functions, \z
+					The big advantage is that you can access your money in every branch of the World {Bank}! ...",
+			"Would you like to know more about the {basic} {functions} of your {bank} account, the {advanced} {functions}, \z
 					or are you already bored, perhaps?",
 		}, npc, creature, 10)
 		npcHandler:setTopic(playerId, 0)
@@ -174,7 +174,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		if string.match(message, "%d+") then
 			count[playerId] = getMoneyCount(message)
 			if isValidMoney(count[playerId]) then
-				npcHandler:say("Are you sure you wish to withdraw " .. count[playerId] .. " gold from your bank account?", npc, creature)
+				npcHandler:say("Are you sure you wish to withdraw " .. count[playerId] .. " gold from your {bank} account?", npc, creature)
 				npcHandler:setTopic(playerId, 7)
 			else
 				npcHandler:say("There is not enough gold on your account.", npc, creature)
@@ -189,7 +189,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	elseif npcHandler:getTopic(playerId) == 6 then
 		count[playerId] = getMoneyCount(message)
 		if isValidMoney(count[playerId]) then
-			npcHandler:say("Are you sure you wish to withdraw " .. count[playerId] .. " gold from your bank account?", npc, creature)
+			npcHandler:say("Are you sure you wish to withdraw " .. count[playerId] .. " gold from your {bank} account?", npc, creature)
 			npcHandler:setTopic(playerId, 7)
 		else
 			npcHandler:say("There is not enough gold on your account.", npc, creature)
@@ -229,7 +229,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:setTopic(playerId, 0)
 		else
 			count[playerId] = getMoneyCount(message)
-			npcHandler:say("So you would like me to change " .. count[playerId] * 100 .. " of your gold \z
+			npcHandler:say("So you would like me to {change} " .. count[playerId] * 100 .. " of your gold \z
 				coins into " .. count[playerId] .. " platinum coins?", npc, creature)
 			npcHandler:setTopic(playerId, 15)
 		end
@@ -246,11 +246,11 @@ local function creatureSayCallback(npc, creature, type, message)
 		end
 		npcHandler:setTopic(playerId, 0)
 	elseif MsgContains(message, "change platinum") then
-		npcHandler:say("Would you like to change your platinum coins into gold or crystal?", npc, creature)
+		npcHandler:say("Would you like to {change} your platinum coins into gold or crystal?", npc, creature)
 		npcHandler:setTopic(playerId, 16)
 	elseif npcHandler:getTopic(playerId) == 16 then
 		if MsgContains(message, "gold") then
-			npcHandler:say("How many platinum coins would you like to change into gold?", npc, creature)
+			npcHandler:say("How many platinum coins would you like to {change} into gold?", npc, creature)
 			npcHandler:setTopic(playerId, 17)
 		elseif MsgContains(message, "crystal") then
 			npcHandler:say("How many crystal coins would you like to get?", npc, creature)
@@ -265,7 +265,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:setTopic(playerId, 0)
 		else
 			count[playerId] = getMoneyCount(message)
-			npcHandler:say("So you would like me to change " .. count[playerId] .. " of your platinum \z
+			npcHandler:say("So you would like me to {change} " .. count[playerId] .. " of your platinum \z
 				coins into " .. count[playerId] * 100 .. " gold coins for you?", npc, creature)
 			npcHandler:setTopic(playerId, 18)
 		end
@@ -287,7 +287,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:setTopic(playerId, 0)
 		else
 			count[playerId] = getMoneyCount(message)
-			npcHandler:say("So you would like me to change " .. count[playerId] * 100 .. " of your platinum coins \z
+			npcHandler:say("So you would like me to {change} " .. count[playerId] * 100 .. " of your platinum coins \z
 				into " .. count[playerId] .. " crystal coins for you?", npc, creature)
 			npcHandler:setTopic(playerId, 20)
 		end
@@ -304,7 +304,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		end
 		npcHandler:setTopic(playerId, 0)
 	elseif MsgContains(message, "change crystal") then
-		npcHandler:say("How many crystal coins would you like to change into platinum?", npc, creature)
+		npcHandler:say("How many crystal coins would you like to {change} into platinum?", npc, creature)
 		npcHandler:setTopic(playerId, 21)
 	elseif npcHandler:getTopic(playerId) == 21 then
 		if getMoneyCount(message) < 1 then
@@ -312,7 +312,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:setTopic(playerId, 0)
 		else
 			count[playerId] = getMoneyCount(message)
-			npcHandler:say("So you would like me to change " .. count[playerId] .. " of your crystal coins \z
+			npcHandler:say("So you would like me to {change} " .. count[playerId] .. " of your crystal coins \z
 				into " .. count[playerId] * 100 .. " platinum coins for you?", npc, creature)
 			npcHandler:setTopic(playerId, 22)
 		end
@@ -344,20 +344,20 @@ keywordHandler:addKeyword({ "change" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "bank" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "You can deposit and withdraw money from your bank account here.",
+	text = "You can deposit and withdraw money from your {bank} account here.",
 })
 keywordHandler:addKeyword({ "advanced" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Once you are on the Tibian mainland, you can access new functions of your bank account, \z
+	text = "Once you are on the Tibian {mainland}, you can access new {functions} of your {bank} account, \z
 			such as changing money, transferring money to other players safely or taking part in house auctions.",
 })
 keywordHandler:addKeyword({ "name" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Abram Plunderpurse, at your service. <bows>",
+	text = "Abram {Plunderpurse}, at your service. <bows>",
 })
 keywordHandler:addKeyword({ "functions" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Here on Dawnport, I run the bank. I keep any gold you deposit safe, \z
+	text = "Here on {Dawnport}, I run the {bank}. I keep any gold you deposit safe, \z
 			so you can't lose it when you're out fighting or dying, heh. \z
 			Ask me for your balance to learn how much money you've already saved",
 })
@@ -368,15 +368,15 @@ keywordHandler:addKeyword({ "rookgaard" }, StdModule.say, {
 keywordHandler:addKeyword({ "job" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = "Arr! I'm a pira... er, I mean <cough> <cough> ... clerk. Banking clerk. \z
-			That's what I am. You need somethin'? Bank business, p'raps?",
+			That's what I am. You need somethin'? {Bank} business, p'raps?",
 })
 keywordHandler:addKeyword({ "mainland" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = {
 		"Aye, Tibia is a vast world, my friend, with plenty of adventures, harbours, and loot! \z
-			The Mainland is open to everyone; but there are many beautiful islands and more cities to explore, \z
+			The {Mainland} is open to everyone; but there are many beautiful islands and more cities to explore, \z
 			if you have premium rights and can use a ship.",
-		"Once you have reached level 8 here on this isle, you can choose your definite vocation and leave for the Mainland.",
+		"Once you have reached level 8 here on this isle, you can choose your definite {vocation} and leave for the {Mainland}.",
 	},
 })
 keywordHandler:addKeyword({ "vocation" }, StdModule.say, {
@@ -385,7 +385,7 @@ keywordHandler:addKeyword({ "vocation" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "transfer" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "I'm afraid this service is not available to you until you reach the World mainland.",
+	text = "I'm afraid this service is not available to you until you reach the World {mainland}.",
 })
 keywordHandler:addKeyword({ "inigo" }, StdModule.say, {
 	npcHandler = npcHandler,
@@ -406,7 +406,7 @@ keywordHandler:addKeyword({ "garamond" }, StdModule.say, {
 keywordHandler:addKeyword({ "hamish" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = "Could've used his talent to brew up some more explosive runes back in the sea fight against... \z
-			ah well, you wouldn't know the name anyway. Gotta admit, his potions are good stuff.",
+			ah well, you wouldn't know the {name} anyway. Gotta admit, his potions are good stuff.",
 })
 keywordHandler:addKeyword({ "richard" }, StdModule.say, {
 	npcHandler = npcHandler,
@@ -416,23 +416,23 @@ keywordHandler:addKeyword({ "richard" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "mr morris" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "That's Mr Morris to you, friend. \z
-			Go get yourself a useful thing to do and ask him about a quest, will you.",
+	text = "That's {Mr Morris} to you, friend. \z
+			Go get yourself a useful thing to do and ask him about a {quest}, will you.",
 })
 keywordHandler:addKeyword({ "oressa" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = "Harrr, what a dame! Would like to buy her a pint one day. \z
 			<leers> Unless she kills me with one of her icy looks first. Anyway, decent healer. \z
-			Can help ya with choosing a vocation.",
+			Can help ya with choosing a {vocation}.",
 })
 keywordHandler:addKeyword({ "plunderpurse" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Aye, what about my name? You don't like it? Well, you don't have to wear it! \z
+	text = "Aye, what about my {name}? You don't like it? Well, you don't have to wear it! \z
 			And I am quite happy with that!",
 })
 keywordHandler:addKeyword({ "quest" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Not my line of trade, friend! Mr Morris next door will tell you what needs doin' around here.",
+	text = "Not my line of trade, friend! {Mr Morris} next door will tell you what needs doin' around here.",
 })
 keywordHandler:addKeyword({ "ser tybald" }, StdModule.say, {
 	npcHandler = npcHandler,
@@ -446,13 +446,13 @@ keywordHandler:addKeyword({ "wentworth" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "key" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "I'm a clerk now. I have better stuff to look after than just a simple key, friend.",
+	text = "I'm a clerk now. I have better stuff to look after than just a simple {key}, friend.",
 })
 
 npcHandler:setMessage(
 	MESSAGE_GREET,
 	"Welcome, young adventurer! Harr! {Deposit} your gold or {withdraw} \z
-	your money from your bank account. I can also explain the functions of your {bank} account to ya."
+	your money from your {bank} account. I can also explain the {functions} of your {bank} account to ya."
 )
 npcHandler:setMessage(MESSAGE_FAREWELL, "Have a nice day.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Have a nice day.")

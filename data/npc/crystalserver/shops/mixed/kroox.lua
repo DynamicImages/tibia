@@ -25,7 +25,7 @@ npcConfig.flags = {
 npcConfig.voices = {
 	interval = 15000,
 	chance = 50,
-	{ text = "By the sons of fire! Best weapons in town!" },
+	{ text = "By the sons of fire! Best {weapons} in town!" },
 }
 
 local keywordHandler = KeywordHandler:new()
@@ -66,7 +66,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	if MsgContains(message, "sam sent me") or MsgContains(message, "sam send me") then
 		if player:getStorageValue(Storage.Quest.U7_5.SamsOldBackpack.SamsOldBackpackNpc) == 1 then
 			npcHandler:say({
-				"Oh, so its you, he wrote me about? Sadly I have no dwarven armor in stock. But I give you the permission to retrive one from the mines. ...",
+				"Oh, so its you, he wrote me about? Sadly I have no dwarven {armor} in stock. But I give you the permission to retrive one from the {mines}. ...",
 				"The problem is, some giant spiders made the tunnels where the storage is their new home. Good luck.",
 			}, npc, creature)
 			player:setStorageValue(Storage.Quest.U7_5.SamsOldBackpack.SamsOldBackpackNpc, 2)
@@ -85,10 +85,10 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Welcome to Kroox Quality Armor, |PLAYERNAME|! Wanna take a look, ask me for a trade.")
+npcHandler:setMessage(MESSAGE_GREET, "Welcome to Kroox Quality {Armor}, |PLAYERNAME|! Wanna take a look, ask me for a {trade}.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye. Come back soon.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye. Come back soon.")
-npcHandler:setMessage(MESSAGE_SENDTRADE, "You look, you like, you buy!")
+npcHandler:setMessage(MESSAGE_SENDTRADE, "You look, you like, {you buy}!")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
@@ -96,28 +96,28 @@ npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 -- lore/category keywords only; 'shop' keeps the classic's LAST registration
 -- (his name line -- classic Kroox has no separate 'name' keyword).
 keywordHandler:addKeyword({ "monster" }, StdModule.say, { npcHandler = npcHandler, text = "You not be afraid, here you be save." })
-keywordHandler:addKeyword({ "dungeon" }, StdModule.say, { npcHandler = npcHandler, text = "Much fun you can have in dungeons. Much battle and much gold, jawoll!" })
-keywordHandler:addKeyword({ "you buy" }, StdModule.say, { npcHandler = npcHandler, text = "You want sell any armor?" })
-keywordHandler:addKeyword({ "weapon" }, StdModule.say, { npcHandler = npcHandler, text = "Ask in the shop next tunnel about that." })
-keywordHandler:addKeyword({ "helmet" }, StdModule.say, { npcHandler = npcHandler, text = "I sell chain helmets, brass helmets, iron helmets, and steel helmets. What you want?" })
-keywordHandler:addKeyword({ "shield" }, StdModule.say, { npcHandler = npcHandler, text = "I sell steel shields, dwarven shields, brass shields, and plate shields. What you want?" })
+keywordHandler:addKeyword({ "dungeon" }, StdModule.say, { npcHandler = npcHandler, text = "Much fun you can have in {dungeons}. Much battle and much gold, jawoll!" })
+keywordHandler:addKeyword({ "you buy" }, StdModule.say, { npcHandler = npcHandler, text = "You want {sell} any {armor}?" })
+keywordHandler:addKeyword({ "weapon" }, StdModule.say, { npcHandler = npcHandler, text = "Ask in the {shop} next tunnel about that." })
+keywordHandler:addKeyword({ "helmet" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} chain {helmets}, brass {helmets}, iron {helmets}, and steel {helmets}. What you want?" })
+keywordHandler:addKeyword({ "shield" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} steel {shields}, dwarven {shields}, brass {shields}, and plate {shields}. What you want?" })
 keywordHandler:addKeyword({ "dwarf" }, StdModule.say, { npcHandler = npcHandler, text = "We are proud fellows." })
-keywordHandler:addKeyword({ "mines" }, StdModule.say, { npcHandler = npcHandler, text = "Foreigners not welcome in mines. An evil basilisk rob our deeper mines." })
-keywordHandler:addKeyword({ "thank" }, StdModule.say, { npcHandler = npcHandler, text = "I you thank, too." })
-keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I offer armor, helmets, legs, and shields." })
-keywordHandler:addKeyword({ "armor" }, StdModule.say, { npcHandler = npcHandler, text = "I sell chain armor, brass armor, and plate armor. What you need?" })
-keywordHandler:addKeyword({ "shop" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Kroox Shieldbearer, son of Earth, from the Molten Rock." })
-keywordHandler:addKeyword({ "help" }, StdModule.say, { npcHandler = npcHandler, text = "I sell and buy all kinds of armor. Dwarfish are the best, jawoll!" })
-keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "What you need? I sell armor, helmets, shields, and legs." })
-keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "What you need? I sell armor, helmets, shields, and legs." })
-keywordHandler:addKeyword({ "legs" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling chain legs, and brass legs. What you need?" })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It's |TIME| now." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I sell best armor in land. My armor save you life. Better buy much." })
-keywordHandler:addKeyword({ "buy" }, StdModule.say, { npcHandler = npcHandler, text = "What you need? I sell armor, helmets, shields, and legs." })
+keywordHandler:addKeyword({ "mines" }, StdModule.say, { npcHandler = npcHandler, text = "Foreigners not welcome in {mines}. An evil basilisk rob our deeper {mines}." })
+keywordHandler:addKeyword({ "thank" }, StdModule.say, { npcHandler = npcHandler, text = "I you {thank}, too." })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I {offer} {armor}, {helmets}, {legs}, and {shields}." })
+keywordHandler:addKeyword({ "armor" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} chain {armor}, brass {armor}, and plate {armor}. What you need?" })
+keywordHandler:addKeyword({ "shop" }, StdModule.say, { npcHandler = npcHandler, text = "My {name} is Kroox Shieldbearer, son of Earth, from the Molten Rock." })
+keywordHandler:addKeyword({ "help" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} and {buy} all kinds of {armor}. Dwarfish are the best, jawoll!" })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "What you need? I {sell} {armor}, {helmets}, {shields}, and {legs}." })
+keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "What you need? I {sell} {armor}, {helmets}, {shields}, and {legs}." })
+keywordHandler:addKeyword({ "legs" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling chain {legs}, and brass {legs}. What you need?" })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It's |{TIME}| now." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} best {armor} in land. My {armor} save you life. Better {buy} much." })
+keywordHandler:addKeyword({ "buy" }, StdModule.say, { npcHandler = npcHandler, text = "What you need? I {sell} {armor}, {helmets}, {shields}, and {legs}." })
 -- Leak-only dialogue (kroox.npc): 'name' was folded into 'shop' by the classic port.
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Kroox Shieldbearer, son of Earth, from the Molten Rock." })
-keywordHandler:addKeyword({ "trousers" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling chain legs, and brass legs. What you need?" })
-keywordHandler:addKeyword({ "thanks" }, StdModule.say, { npcHandler = npcHandler, text = "I you thank, too." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My {name} is Kroox Shieldbearer, son of Earth, from the Molten Rock." })
+keywordHandler:addKeyword({ "trousers" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling chain {legs}, and brass {legs}. What you need?" })
+keywordHandler:addKeyword({ "thanks" }, StdModule.say, { npcHandler = npcHandler, text = "I you {thank}, too." })
 
 npcConfig.shop = {
 	{ itemName = "battle shield", clientId = 3413, sell = 95 },

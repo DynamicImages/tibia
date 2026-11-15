@@ -26,11 +26,11 @@ npcConfig.flags = {
 npcConfig.voices = {
 	interval = 15000,
 	chance = 50,
-	{ text = "I wish I could eat some salmon right now... best prepared in Liberty Bay style... yummy." },
+	{ text = "I wish I could eat some {salmon} right now... best prepared in Liberty Bay style... yummy." },
 	{ text = "Wow, I'm tired. I really should get some sleep... zzzz." },
-	{ text = "What was that word again in Orcish language... hmm." },
+	{ text = "What was that word again in Orcish {language}... hmm." },
 	{ text = "Hey you! Are you an adventurer, too?" },
-	{ text = "<sings> Stormy weathers, stormy weathers... stormy weathers on the sea!" },
+	{ text = "<sings> Stormy weathers, stormy weathers... stormy weathers on the {sea}!" },
 }
 
 local keywordHandler = KeywordHandler:new()
@@ -71,14 +71,14 @@ local function creatureSayCallback(npc, creature, type, message)
 	local addonProgress = player:getStorageValue(Storage.Quest.U7_8.CitizenOutfitsRook.AddonBackpackRook)
 	if MsgContains(message, "addon") or MsgContains(message, "outfit") or (addonProgress == 1 and MsgContains(message, "leather")) or ((addonProgress == 1 or addonProgress == 2) and MsgContains(message, "backpack")) then
 		if addonProgress < 1 then
-			npcHandler:say("Ah, you noticed my new accessory? Sorry, this one is not for sale. It's handmade from rare minotaur leather.", npc, creature)
+			npcHandler:say("Ah, you noticed my new accessory? Sorry, this one is not for sale. It's handmade from rare {minotaur} leather.", npc, creature)
 			npcHandler:setTopic(playerId, 1)
 		elseif addonProgress == 1 then
-			npcHandler:say("Ah, right, almost forgot about the backpack! Have you brought me 100 pieces of minotaur leather as requested?", npc, creature)
+			npcHandler:say("Ah, right, almost forgot about the backpack! Have you brought me 100 pieces of {minotaur} leather as requested?", npc, creature)
 			npcHandler:setTopic(playerId, 3)
 		elseif addonProgress == 2 then
 			if player:getStorageValue(Storage.Quest.U7_8.CitizenOutfitsRook.AddonBackpackRookTimer) < os.time() then
-				npcHandler:say("Just in time! Your backpack is finished. Here you go, I hope you like it.", npc, creature)
+				npcHandler:say("Just in {time}! Your backpack is finished. Here you go, I hope you like it.", npc, creature)
 				player:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
 				player:setStorageValue(Storage.OutfitQuest.Ref, math.min(0, player:getStorageValue(Storage.OutfitQuest.Ref) - 1))
 				player:setStorageValue(Storage.Quest.U7_8.CitizenOutfitsRook.MissionBackpackRook, 4)
@@ -96,7 +96,7 @@ local function creatureSayCallback(npc, creature, type, message)
 
 	if npcHandler:getTopic(playerId) == 1 then
 		if MsgContains(message, "backpack") or MsgContains(message, "minotaur") or MsgContains(message, "leather") then
-			npcHandler:say("Well, if you really like this backpack, I could make one for you, but minotaur leather is hard to come by these days. Are you willing to put some work into this?", npc, creature)
+			npcHandler:say("Well, if you really like this backpack, I could make one for you, but {minotaur} leather is hard to come by these days. Are you willing to put some work into this?", npc, creature)
 			npcHandler:setTopic(playerId, 2)
 		end
 	elseif npcHandler:getTopic(playerId) == 2 then
@@ -104,7 +104,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:setStorageValue(Storage.OutfitQuest.Ref, math.max(0, player:getStorageValue(Storage.OutfitQuest.Ref)) + 1)
 			player:setStorageValue(Storage.Quest.U7_8.CitizenOutfitsRook.AddonBackpackRook, 1)
 			player:setStorageValue(Storage.Quest.U7_8.CitizenOutfitsRook.MissionBackpackRook, 1)
-			npcHandler:say("Alright then, if you bring me 100 pieces of fine minotaur leather I will see what I can do for you. You probably have to kill really many minotaurs though... so good luck!", npc, creature)
+			npcHandler:say("Alright then, if you bring me 100 pieces of fine {minotaur} leather I will see what I can do for you. You probably have to kill really many {minotaurs} though... so good luck!", npc, creature)
 			npcHandler:removeInteraction(npc, creature)
 		else
 			npcHandler:say("Sorry, but I don't run a welfare office, you know... no pain, no gain.", npc, creature)
@@ -122,7 +122,7 @@ local function creatureSayCallback(npc, creature, type, message)
 				player:setStorageValue(Storage.Quest.U7_8.CitizenOutfitsRook.AddonBackpackRookTimer, os.time() + 2 * 60 * 60) --2 hours
 			end
 		else
-			npcHandler:say("I know, it's quite some work... don't lose heart, just keep killing minotaurs and you'll eventually get lucky. Would you rather like to buy a normal backpack for 10 gold?", npc, creature)
+			npcHandler:say("I know, it's quite some work... don't lose heart, just keep killing {minotaurs} and you'll eventually get lucky. Would you rather like to buy a normal backpack for 10 gold?", npc, creature)
 		end
 		npcHandler:setTopic(playerId, 0)
 	end
@@ -148,7 +148,7 @@ keywordHandler:addKeyword({ "adventure" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "sea" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "My voyage on the sea was exhausting. The weather was bad, the waves high and my raft quite simple. There's a certain excitement to it, though.",
+	text = "My voyage on the {sea} was exhausting. The weather was bad, the waves high and my {raft} quite simple. There's a certain excitement to it, though.",
 })
 keywordHandler:addKeyword({ "time" }, StdModule.say, {
 	npcHandler = npcHandler,
@@ -164,11 +164,11 @@ keywordHandler:addKeyword({ "information" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "dungeon" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "I had no time to explore the dungeons of this isle yet, but I've seen two big caves in the East, and there is a ruined tower to the north-west. Oh, and there're the {sewers}.",
+	text = "I had no {time} to {explore} the {dungeons} of this isle yet, but I've seen two big caves in the East, and there is a ruined tower to the north-west. Oh, and there're the {sewers}.",
 })
 keywordHandler:addKeyword({ "sewer" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "I like sewers. I made my very first battle experience in the sewers below {Thais}. The small sewer system of {Rookgaard} has some nasty rats to fight.",
+	text = "I like {sewers}. I made my very first battle experience in the {sewers} below {Thais}. The small {sewer} system of {Rookgaard} has some nasty rats to fight.",
 })
 keywordHandler:addKeyword({ "monster" }, StdModule.say, {
 	npcHandler = npcHandler,
@@ -180,23 +180,23 @@ keywordHandler:addKeyword({ "cyclops" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "minotaur" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "They are nasty monsters, particularly as they have distance fighters and mages in their clans. My {backpack} is handmade from minotaur leather.",
+	text = "They are nasty {monsters}, particularly as they have distance fighters and mages in their clans. My {backpack} is handmade from {minotaur} leather.",
 })
 keywordHandler:addKeyword({ "dragon" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Their breath is so hot! I had to cut my hair after my last encounter with a dragon because the ends were all burnt. That's what you gotta deal with as a female adventurer!",
+	text = "Their breath is so hot! I had to cut my hair after my last encounter with a {dragon} because the ends were all burnt. That's what you gotta deal with as a female adventurer!",
 })
 keywordHandler:addKeyword({ "raft" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "I left my raft at the south-eastern shore. I forgot my private {notebook} on it. If you could return it to me, I would be very grateful.",
+	text = "I left my {raft} at the south-eastern shore. I forgot my private {notebook} on it. If you could return it to me, I would be very grateful.",
 })
 keywordHandler:addKeyword({ "quest" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "I left my raft at the south-eastern shore. I forgot my private {notebook} on it. If you could return it to me, I would be very grateful.",
+	text = "I left my {raft} at the south-eastern shore. I forgot my private {notebook} on it. If you could return it to me, I would be very grateful.",
 })
 keywordHandler:addKeyword({ "mission" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "I left my raft at the south-eastern shore. I forgot my private {notebook} on it. If you could return it to me, I would be very grateful.",
+	text = "I left my {raft} at the south-eastern shore. I forgot my private {notebook} on it. If you could return it to me, I would be very grateful.",
 })
 keywordHandler:addKeyword({ "seymour" }, StdModule.say, {
 	npcHandler = npcHandler,
@@ -208,7 +208,7 @@ keywordHandler:addKeyword({ "academy" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "king" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "King Tibianus is the ruler of {Thais}. The island of {Rookgaard} belongs to his kingdom.",
+	text = "{King} Tibianus is the ruler of {Thais}. The island of {Rookgaard} belongs to his kingdom.",
 })
 keywordHandler:addKeyword({ "thais" }, StdModule.say, {
 	npcHandler = npcHandler,
@@ -216,19 +216,19 @@ keywordHandler:addKeyword({ "thais" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "weapon" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "The best weapons on this isle are just toothpicks compared with the weapons warriors wield on the {mainland}.",
+	text = "The best {weapons} on this isle are just toothpicks compared with the {weapons} warriors wield on the {mainland}.",
 })
 keywordHandler:addKeyword({ "magic" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Spells are only taught in the guildhalls of the mainland.",
+	text = "Spells are only taught in the guildhalls of the {mainland}.",
 })
 keywordHandler:addKeyword({ "tibia" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "I'm trying to explore each spot of Tibia, and one day I'll have seen it all.",
+	text = "I'm trying to {explore} each spot of {Tibia}, and one day I'll have seen it all.",
 })
 keywordHandler:addKeyword({ "castle" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "If you travel to Thais, you really should visit the marvelous castle there.",
+	text = "If you travel to {Thais}, you really should visit the marvelous {castle} there.",
 })
 keywordHandler:addKeyword({ "mainland" }, StdModule.say, {
 	npcHandler = npcHandler,
@@ -236,11 +236,11 @@ keywordHandler:addKeyword({ "mainland" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "tools" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "The most important tools you need are a {rope}, a {shovel} and maybe a {torch}.",
+	text = "The most important {tools} you need are a {rope}, a {shovel} and maybe a {torch}.",
 })
 keywordHandler:addKeyword({ "rope" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "One day I fell into a hole without having a rope. I was yelling for help for three whole days! Eventually a fisherman passed by and pulled me out with his own rope, lucky me.",
+	text = "One day I fell into a hole without having a {rope}. I was yelling for {help} for three whole days! Eventually a fisherman passed by and pulled me out with his own {rope}, lucky me.",
 })
 keywordHandler:addKeyword({ "shovel" }, StdModule.say, {
 	npcHandler = npcHandler,
@@ -248,15 +248,15 @@ keywordHandler:addKeyword({ "shovel" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "torch" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "You know, on mainland you will be able to cast magic spells which provide you with light. You won't really need torches anymore.",
+	text = "You know, on {mainland} you will be able to cast {magic} spells which provide you with light. You won't really need torches anymore.",
 })
 keywordHandler:addKeyword({ "bank" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "I have almost no money with me anyway, so no need to deposit any at the bank.",
+	text = "I have almost no money with me anyway, so no need to deposit any at the {bank}.",
 })
 keywordHandler:addKeyword({ "destiny" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "You will find your destiny. I'm sure it's something big and important.",
+	text = "You will find your {destiny}. I'm sure it's something big and important.",
 })
 keywordHandler:addKeyword({ "academy" }, StdModule.say, {
 	npcHandler = npcHandler,
@@ -268,7 +268,7 @@ keywordHandler:addKeyword({ "trade" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "premium" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "I wouldn't want to miss being a premium adventurer. Everything is so much easier!",
+	text = "I wouldn't want to miss being a {premium} adventurer. Everything is so much easier!",
 })
 
 -- Names
@@ -302,7 +302,7 @@ keywordHandler:addKeyword({ "lee'delle" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "oracle" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "The oracle is said to show you your {destiny} once you are level 8.",
+	text = "The {oracle} is said to show you your {destiny} once you are level 8.",
 })
 keywordHandler:addKeyword({ "norma" }, StdModule.say, {
 	npcHandler = npcHandler,
@@ -334,7 +334,7 @@ keywordHandler:addKeyword({ "cipfried" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "hyacinth" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Hyacinth is a great healer. He lives somewhere hidden on this isle.",
+	text = "{Hyacinth} is a great healer. He lives somewhere hidden on this isle.",
 })
 keywordHandler:addKeyword({ "obi" }, StdModule.say, {
 	npcHandler = npcHandler,
@@ -378,11 +378,11 @@ keywordHandler:addKeyword({ "food" }, StdModule.say, {
 })
 local salmonKeyword = keywordHandler:addKeyword({ "salmon" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Yeah! If you give me some salmon, I'll tell you another Orcish word. Okay?",
+	text = "Yeah! If you give me some {salmon}, I'll tell you another Orcish word. Okay?",
 })
 salmonKeyword:addChildKeyword({ "yes" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Thank you. Orcs call arrows 'pixo'.",
+	text = "Thank you. {Orcs} call arrows 'pixo'.",
 	reset = true,
 }, function(player)
 	return player:getItemCount(3579) > 0
@@ -391,7 +391,7 @@ end, function(player)
 end)
 salmonKeyword:addChildKeyword({ "yes" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "You don't have any salmon!",
+	text = "You don't have any {salmon}!",
 	reset = true,
 })
 salmonKeyword:addChildKeyword({ "" }, StdModule.say, {
@@ -403,7 +403,7 @@ salmonKeyword:addChildKeyword({ "" }, StdModule.say, {
 -- Logbook Quest
 local bookKeyword = keywordHandler:addKeyword({ "book" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Do you bring me my notebook?",
+	text = "Do you bring me my {notebook}?",
 })
 bookKeyword:addChildKeyword({ "yes" }, StdModule.say, {
 	npcHandler = npcHandler,
@@ -417,7 +417,7 @@ end, function(player)
 end)
 bookKeyword:addChildKeyword({ "yes" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Mhm, whatever you have there, it is not my notebook.",
+	text = "Mhm, whatever you have there, it is not my {notebook}.",
 	reset = true,
 })
 bookKeyword:addChildKeyword({ "" }, StdModule.say, {

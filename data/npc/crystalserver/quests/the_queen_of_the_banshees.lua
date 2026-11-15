@@ -74,7 +74,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		-- so the seal chain never advanced. In this elseif chain the
 		-- "seventh seal" branch above wins deterministically, and bare
 		-- "seal" keeps its guardian line.
-		npcHandler:say("I am the guardian of the {seventh} and final seal. The seal to open the last door before ... but perhaps it is better you see it with your own eyes.", npc, creature)
+		npcHandler:say("I am the {guardian} of the {seventh} and final seal. The seal to open the last door before ... but perhaps it is better you see it with your own eyes.", npc, creature)
 	elseif MsgContains(message, "kiss") and npcHandler:getTopic(playerId) == 7 then
 		if player:getStorageValue(PlayerStorageKeys.bansheeQuestKiss) < 1 then
 			npcHandler:say("Are you prepared to receive my kiss, even though this will mean that your death as well as a part of your soul will forever belong to me, my dear?", npc, creature)
@@ -101,7 +101,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	elseif MsgContains(message, "yes") then
 		if npcHandler:getTopic(playerId) == 1 then
 			if player:getStorageValue(PlayerStorageKeys.bansheeQuestSacrificeSeal) == 1 then
-				npcHandler:say("The Queen of the Banshee: Yessss, I can sense you have passed the seal of sacrifice. Have you passed any other seal yet?", npc, creature)
+				npcHandler:say("The Queen of the {Banshee}: Yessss, I can sense you have passed the seal of sacrifice. Have you passed any other seal yet?", npc, creature)
 				npcHandler:setTopic(playerId, 2)
 			else
 				npcHandler:say("You have not passed the seal of sacrifice yet. Return to me when you are better prepared.", npc, creature)
@@ -109,7 +109,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			end
 		elseif npcHandler:getTopic(playerId) == 2 then
 			if player:getStorageValue(PlayerStorageKeys.bansheeQuestHiddenSeal) == 1 then
-				npcHandler:say("The Queen of the Banshee: I sense you have passed the hidden seal as well. Have you passed any other seal yet?", npc, creature)
+				npcHandler:say("The Queen of the {Banshee}: I sense you have passed the hidden seal as well. Have you passed any other seal yet?", npc, creature)
 				npcHandler:setTopic(playerId, 3)
 			else
 				npcHandler:say("You have not found the hidden seal yet. Return when you are better prepared.", npc, creature)
@@ -117,7 +117,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			end
 		elseif npcHandler:getTopic(playerId) == 3 then
 			if player:getStorageValue(PlayerStorageKeys.bansheeQuestPlagueSeal) == 1 then
-				npcHandler:say("The Queen of the Banshee: Oh yes, you have braved the plague seal. Have you passed any other seal yet?", npc, creature)
+				npcHandler:say("The Queen of the {Banshee}: Oh yes, you have braved the plague seal. Have you passed any other seal yet?", npc, creature)
 				npcHandler:setTopic(playerId, 4)
 			else
 				npcHandler:say("You have not faced the plagueseal yet. Return to me when you are better prepared.", npc, creature)
@@ -125,7 +125,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			end
 		elseif npcHandler:getTopic(playerId) == 4 then
 			if player:getStorageValue(PlayerStorageKeys.bansheeQuestDemonrageSeal) == 1 then
-				npcHandler:say("The Queen of the Banshee: Ah, I can sense the power of the seal of demonrage burning in your heart. Have you passed any other seal yet?", npc, creature)
+				npcHandler:say("The Queen of the {Banshee}: Ah, I can sense the power of the seal of demonrage burning in your heart. Have you passed any other seal yet?", npc, creature)
 				npcHandler:setTopic(playerId, 5)
 			else
 				npcHandler:say("You are not filled with the fury of the imprisoned demon. Return when you are better prepared.", npc, creature)
@@ -133,7 +133,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			end
 		elseif npcHandler:getTopic(playerId) == 5 then
 			if player:getStorageValue(PlayerStorageKeys.bansheeQuestTruePathSeal) == 1 then
-				npcHandler:say("The Queen of the Banshee: So, you have managed to pass the seal of the true path. Have you passed any other seal yet?", npc, creature)
+				npcHandler:say("The Queen of the {Banshee}: So, you have managed to pass the seal of the true path. Have you passed any other seal yet?", npc, creature)
 				npcHandler:setTopic(playerId, 6)
 			else
 				npcHandler:say("You have not found your true path yet. Return when you are better prepared.", npc, creature)
@@ -141,7 +141,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			end
 		elseif npcHandler:getTopic(playerId) == 6 then
 			if player:getStorageValue(PlayerStorageKeys.bansheeQuestLogicSeal) == 1 then
-				npcHandler:say("The Queen of the Banshee: I see! You have mastered the seal of logic. You have made the sacrifice, you have seen the unseen, you possess fortitude, you have filled yourself with power and found your path. You may ask me for my {kiss} now.", npc, creature)
+				npcHandler:say("The Queen of the {Banshee}: I see! You have mastered the seal of logic. You have made the sacrifice, you have seen the unseen, you possess fortitude, you have filled yourself with power and found your path. You may ask me for my {kiss} now.", npc, creature)
 				npcHandler:setTopic(playerId, 7)
 			else
 				npcHandler:say("You have not found your true path yet. Return to meh when you are better prepared.", npc, creature)
@@ -204,11 +204,11 @@ keywordHandler:addKeyword({ "place" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "race" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "The race that built this edifice came to this place from the stars. They ran from an enemy even more horrible than themselves. But they carried the {seed} of their own destruction in them.",
+	text = "The {race} that built this edifice came to this {place} from the stars. They ran from an enemy even more horrible than themselves. But they carried the {seed} of their own destruction in them.",
 })
 keywordHandler:addKeyword({ "seed" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "This ancient race was annihilated by its own doings, that's all I know. Aeons have passed since then, but the sheer presence of this {complex} is still defiling and desecrating this area.",
+	text = "This ancient {race} was annihilated by its own doings, that's all I know. Aeons have passed since then, but the sheer presence of this {complex} is still defiling and desecrating this area.",
 })
 keywordHandler:addKeyword({ "complex" }, StdModule.say, {
 	npcHandler = npcHandler,
@@ -216,7 +216,7 @@ keywordHandler:addKeyword({ "complex" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "ghostlands" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "The place you know as the Ghostlands had a different name once ... and many names after. Too many to remember them all.",
+	text = "The {place} you know as the {Ghostlands} had a different {name} once ... and many {names} after. Too many to remember them all.",
 })
 keywordHandler:addKeyword({ "banshee" }, StdModule.say, {
 	npcHandler = npcHandler,
@@ -227,7 +227,7 @@ npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
 
 -- npc-converter additions (add-only merge; per-line provenance in report.md)
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "It is my curse to be the eternal guardian of this ancient place." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "It is my curse to be the eternal {guardian} of this ancient {place}." })
 -- NOTE: the converter-added "seal" keyword was removed here (2026-10-25 fix
 -- lane): it shadowed the "seventh seal" callback branch. Its text now
 -- lives in the callback's "seal" branch, after "seventh seal".

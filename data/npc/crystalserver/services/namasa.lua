@@ -86,12 +86,12 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "Kito." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "{Kito}." })
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "Ata naha? Djop?" })
-keywordHandler:addKeyword({ "lazaran" }, StdModule.say, { npcHandler = npcHandler, text = "Lazaran maka te ola!" })
-keywordHandler:addKeyword({ "ulala" }, StdModule.say, { npcHandler = npcHandler, text = "Eh, Ulala sola si." })
+keywordHandler:addKeyword({ "lazaran" }, StdModule.say, { npcHandler = npcHandler, text = "{Lazaran} maka te ola!" })
+keywordHandler:addKeyword({ "ulala" }, StdModule.say, { npcHandler = npcHandler, text = "Eh, {Ulala} sola si." })
 keywordHandler:addKeyword({ "tatak" }, StdModule.say, { npcHandler = npcHandler, text = "Ma lu anta." })
-keywordHandler:addKeyword({ "kito" }, StdModule.say, { npcHandler = npcHandler, text = "Eh, Kito... husu..." })
+keywordHandler:addKeyword({ "kito" }, StdModule.say, { npcHandler = npcHandler, text = "Eh, {Kito}... husu..." })
 keywordHandler:addKeyword({ "makao" }, StdModule.say, { npcHandler = npcHandler, text = "Si kema te." })
 
 npcHandler:setMessage(MESSAGE_GREET, "Kara me, um?")

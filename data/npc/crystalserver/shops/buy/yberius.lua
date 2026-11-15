@@ -53,13 +53,13 @@ end
 local blessKeyword = keywordHandler:addKeyword({ "twist of fate" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = {
-		"This is a special blessing I can bestow upon you once you have obtained at least one of the other blessings and which functions a bit differently. ...",
-		"It only works when you're killed by other adventurers, which means that at least half of the damage leading to your death was caused by others, not by monsters or the environment. ...",
-		"The {twist of fate} will not reduce the death penalty like the other blessings, but instead prevent you from losing your other blessings as well as the amulet of loss, should you wear one. It costs the same as the other blessings. ...",
-		"Would you like to receive that protection for a sacrifice of |PVPBLESSCOST| gold, child?",
+		"This is a special blessing I can bestow upon you once you have obtained at least one of the other {blessings} and which functions a bit differently. ...",
+		"It only works when you're killed by other adventurers, which means that at least half of the damage leading to your death was caused by others, not by {monsters} or the environment. ...",
+		"The {twist of fate} will not reduce the death penalty like the other {blessings}, but instead prevent you from losing your other {blessings} as well as the amulet of loss, should you wear one. It costs the same as the other {blessings}. ...",
+		"Would you like to receive that protection for a sacrifice of |PVPBLESSCOST| {gold}, child?",
 	},
 })
-blessKeyword:addChildKeyword({ "yes" }, StdModule.bless, { npcHandler = npcHandler, text = "So receive the protection of the twist of fate, pilgrim.", cost = "|PVPBLESSCOST|", bless = 1 })
+blessKeyword:addChildKeyword({ "yes" }, StdModule.bless, { npcHandler = npcHandler, text = "So receive the protection of the {twist of fate}, pilgrim.", cost = "|PVPBLESSCOST|", bless = 1 })
 blessKeyword:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "Fine. You are free to decline my offer.", reset = true })
 
 -- Adventurer Stone
@@ -76,7 +76,7 @@ stoneKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler
 end)
 stoneKeyword:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "No problem.", reset = true })
 
-local stoneKeyword = keywordHandler:addKeyword({ "adventurer stone" }, StdModule.say, { npcHandler = npcHandler, text = "Ah, you want to replace your adventurer's stone for 30 gold?" })
+local stoneKeyword = keywordHandler:addKeyword({ "adventurer stone" }, StdModule.say, { npcHandler = npcHandler, text = "Ah, you want to replace your adventurer's stone for 30 {gold}?" })
 stoneKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "Here you are. Take care.", reset = true }, function(player)
 	return player:getMoney() + player:getBankBalance() >= 30
 end, function(player)
@@ -84,18 +84,18 @@ end, function(player)
 		player:addItem(16277, 1)
 	end
 end)
-stoneKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "Sorry, you don't have enough money.", reset = true })
+stoneKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "Sorry, you don't have enough {money}.", reset = true })
 stoneKeyword:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "No problem.", reset = true })
 
 -- Wooden Stake
-keywordHandler:addKeyword({ "stake" }, StdModule.say, { npcHandler = npcHandler, text = "I think you have forgotten to bring your stake." }, function(player)
+keywordHandler:addKeyword({ "stake" }, StdModule.say, { npcHandler = npcHandler, text = "I think you have forgotten to bring your {stake}." }, function(player)
 	return player:getStorageValue(Storage.Quest.U7_8.FriendsAndTraders.TheBlessedStake) == 4 and player:getItemCount(5941) == 0
 end)
 
-local stakeKeyword = keywordHandler:addKeyword({ "stake" }, StdModule.say, { npcHandler = npcHandler, text = "Yes, I was informed what to do. Are you prepared to receive my line of the prayer?" }, function(player)
+local stakeKeyword = keywordHandler:addKeyword({ "stake" }, StdModule.say, { npcHandler = npcHandler, text = "Yes, I was informed {what} to do. Are you prepared to receive my line of the prayer?" }, function(player)
 	return player:getStorageValue(Storage.Quest.U7_8.FriendsAndTraders.TheBlessedStake) == 4
 end)
-stakeKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "So receive my prayer: 'Protection will be granted - from dangers at hand'. Now, bring your stake to Isimov in the dwarven settlement for the next line of the prayer. I will inform him what to do.", reset = true }, nil, function(player)
+stakeKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "So receive my prayer: 'Protection will be granted - from dangers at hand'. Now, bring your {stake} to Isimov in the dwarven settlement for the next line of the prayer. I will inform him {what} to do.", reset = true }, nil, function(player)
 	player:setStorageValue(Storage.Quest.U7_8.FriendsAndTraders.TheBlessedStake, 5)
 	player:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
 end)
@@ -107,7 +107,7 @@ end)
 keywordHandler:addKeyword({ "stake" }, StdModule.say, { npcHandler = npcHandler, text = "You already received my line of the prayer." }, function(player)
 	return player:getStorageValue(Storage.Quest.U7_8.FriendsAndTraders.TheBlessedStake) > 5
 end)
-keywordHandler:addKeyword({ "stake" }, StdModule.say, { npcHandler = npcHandler, text = "A blessed stake? That is a strange request. Maybe Quentin knows more, he is one of the oldest monks after all." })
+keywordHandler:addKeyword({ "stake" }, StdModule.say, { npcHandler = npcHandler, text = "A blessed {stake}? That is a strange request. Maybe Quentin knows more, he is one of the oldest monks after all." })
 
 -- Healing
 local function addHealKeyword(text, condition, effect)
@@ -123,7 +123,7 @@ addHealKeyword("You are burning. Let me quench those flames.", CONDITION_FIRE, C
 addHealKeyword("You are poisoned. Let me soothe your pain.", CONDITION_POISON, CONST_ME_MAGIC_RED)
 addHealKeyword("You are electrified, my child. Let me help you to stop trembling.", CONDITION_ENERGY, CONST_ME_MAGIC_GREEN)
 
-keywordHandler:addKeyword({ "heal" }, StdModule.say, { npcHandler = npcHandler, text = "You are hurt, my child. I will heal your wounds." }, function(player)
+keywordHandler:addKeyword({ "heal" }, StdModule.say, { npcHandler = npcHandler, text = "You are hurt, my child. I will {heal} your wounds." }, function(player)
 	return player:getHealth() < 40
 end, function(player)
 	local health = player:getHealth()
@@ -132,23 +132,23 @@ end, function(player)
 	end
 	player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
 end)
-keywordHandler:addKeyword({ "heal" }, StdModule.say, { npcHandler = npcHandler, text = "You aren't looking that bad. Sorry, I can't help you. But if you are looking for additional protection you should go on the {pilgrimage} of ashes or get the protection of the {twist of fate} here." })
+keywordHandler:addKeyword({ "heal" }, StdModule.say, { npcHandler = npcHandler, text = "You aren't looking that bad. Sorry, I can't {help} you. But if you are looking for additional protection you should go on the {pilgrimage} of ashes or get the protection of the {twist of fate} here." })
 
 -- Basic
-keywordHandler:addKeyword({ "pilgrimage" }, StdModule.say, { npcHandler = npcHandler, text = "Whenever you receive a lethal wound, your vital force is damaged and there is a chance that you lose some of your equipment. With every single of the five {blessings} you have, this damage and chance of loss will be reduced." })
-keywordHandler:addKeyword({ "blessings" }, StdModule.say, { npcHandler = npcHandler, text = "There are five blessings available in five sacred places: the {spiritual} shielding, the spark of the {phoenix}, the {embrace} of Tibia, the fire of the {suns} and the wisdom of {solitude}. Additionally, you can receive the {twist of fate} here." })
-keywordHandler:addKeyword({ "spiritual" }, StdModule.say, { npcHandler = npcHandler, text = "I see you received the spiritual shielding in the whiteflower temple south of Thais." }, function(player)
+keywordHandler:addKeyword({ "pilgrimage" }, StdModule.say, { npcHandler = npcHandler, text = "Whenever you receive a lethal wound, your vital force is damaged and there is a chance that you lose some of your {equipment}. With every single of the five {blessings} you have, this damage and chance of loss will be reduced." })
+keywordHandler:addKeyword({ "blessings" }, StdModule.say, { npcHandler = npcHandler, text = "There are five {blessings} available in five sacred places: the {spiritual} shielding, the {spark} of the {phoenix}, the {embrace} of {Tibia}, the {fire} of the {suns} and the {wisdom} of {solitude}. Additionally, you can receive the {twist of fate} here." })
+keywordHandler:addKeyword({ "spiritual" }, StdModule.say, { npcHandler = npcHandler, text = "I see you received the {spiritual} shielding in the whiteflower temple south of Thais." }, function(player)
 	return player:hasBlessing(5)
 end)
 keywordHandler:addAliasKeyword({ "shield" })
-keywordHandler:addKeyword({ "embrace" }, StdModule.say, { npcHandler = npcHandler, text = "I can sense that the druids north of Carlin have provided you with the Embrace of Tibia." }, function(player)
+keywordHandler:addKeyword({ "embrace" }, StdModule.say, { npcHandler = npcHandler, text = "I can sense that the druids north of Carlin have provided you with the {Embrace} of {Tibia}." }, function(player)
 	return player:hasBlessing(6)
 end)
-keywordHandler:addKeyword({ "suns" }, StdModule.say, { npcHandler = npcHandler, text = "I can see you received the blessing of the two suns in the suntower near Ab'Dendriel." }, function(player)
+keywordHandler:addKeyword({ "suns" }, StdModule.say, { npcHandler = npcHandler, text = "I can see you received the blessing of the two {suns} in the suntower near Ab'Dendriel." }, function(player)
 	return player:hasBlessing(4)
 end)
 keywordHandler:addAliasKeyword({ "fire" })
-keywordHandler:addKeyword({ "phoenix" }, StdModule.say, { npcHandler = npcHandler, text = "I can sense that the spark of the phoenix already was given to you by the dwarven priests of earth and fire in Kazordoon." }, function(player)
+keywordHandler:addKeyword({ "phoenix" }, StdModule.say, { npcHandler = npcHandler, text = "I can sense that the {spark} of the {phoenix} already was given to you by the dwarven priests of earth and {fire} in Kazordoon." }, function(player)
 	return player:hasBlessing(3)
 end)
 keywordHandler:addAliasKeyword({ "spark" })
@@ -156,67 +156,67 @@ keywordHandler:addKeyword({ "solitude" }, StdModule.say, { npcHandler = npcHandl
 	return player:hasBlessing(2)
 end)
 keywordHandler:addAliasKeyword({ "wisdom" })
-keywordHandler:addKeyword({ "spiritual" }, StdModule.say, { npcHandler = npcHandler, text = "You can ask for the blessing of spiritual shielding in the whiteflower temple south of Thais." })
+keywordHandler:addKeyword({ "spiritual" }, StdModule.say, { npcHandler = npcHandler, text = "You can ask for the blessing of {spiritual} shielding in the whiteflower temple south of Thais." })
 keywordHandler:addAliasKeyword({ "shield" })
-keywordHandler:addKeyword({ "embrace" }, StdModule.say, { npcHandler = npcHandler, text = "The druids north of Carlin will provide you with the embrace of Tibia." })
-keywordHandler:addKeyword({ "suns" }, StdModule.say, { npcHandler = npcHandler, text = "You can ask for the blessing of the two suns in the suntower near Ab'Dendriel." })
+keywordHandler:addKeyword({ "embrace" }, StdModule.say, { npcHandler = npcHandler, text = "The druids north of Carlin will provide you with the {embrace} of {Tibia}." })
+keywordHandler:addKeyword({ "suns" }, StdModule.say, { npcHandler = npcHandler, text = "You can ask for the blessing of the two {suns} in the suntower near Ab'Dendriel." })
 keywordHandler:addAliasKeyword({ "fire" })
-keywordHandler:addKeyword({ "phoenix" }, StdModule.say, { npcHandler = npcHandler, text = "The spark of the phoenix is given by the dwarven priests of earth and fire in Kazordoon." })
+keywordHandler:addKeyword({ "phoenix" }, StdModule.say, { npcHandler = npcHandler, text = "The {spark} of the {phoenix} is given by the dwarven priests of earth and {fire} in Kazordoon." })
 keywordHandler:addAliasKeyword({ "spark" })
 keywordHandler:addKeyword({ "solitude" }, StdModule.say, { npcHandler = npcHandler, text = "Talk to the hermit Eremo on the isle of Cormaya about this blessing." })
 keywordHandler:addAliasKeyword({ "wisdom" })
 
 -- Legacy dialogue (ported from Jiddo 7.7 Yberius)
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Job? I have no job. I just live for the gods of Tibia." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "My name is Yberius." })
-keywordHandler:addKeyword({ "god" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "They created Tibia and all life on it." })
-keywordHandler:addKeyword({ "life" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "On Tibia there are many forms of life. There are plants and people and monsters." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "{Job}? I have no {job}. I just live for the {gods} of {Tibia}." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "My {name} is Yberius." })
+keywordHandler:addKeyword({ "god" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "They created {Tibia} and all {life} on it." })
+keywordHandler:addKeyword({ "life" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "On {Tibia} there are many forms of {life}. There are {plants} and {people} and {monsters}." })
 keywordHandler:addKeyword({ "plant" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Just walk around, you will see grass, trees, and bushes." })
-keywordHandler:addKeyword({ "people" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am a simple monk. I just know Sam, Frodo, and Gorn. They all live in the main street to the north." })
+keywordHandler:addKeyword({ "people" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am a simple monk. I just know {Sam}, {Frodo}, and {Gorn}. They all live in the main street to the north." })
 keywordHandler:addKeyword({ "sam" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "He is our blacksmith. He sells weapons and armour." })
-keywordHandler:addKeyword({ "frodo" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "He is the owner of Frodo's Hut, the tavern north of this temple." })
-keywordHandler:addKeyword({ "gorn" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "He is selling equipment. If you still have no backpack you should go and ask him for one." })
+keywordHandler:addKeyword({ "frodo" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "He is the owner of {Frodo}'s Hut, the tavern north of this temple." })
+keywordHandler:addKeyword({ "gorn" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "He is selling {equipment}. If you still have no backpack you should go and ask him for one." })
 keywordHandler:addKeyword({ "elane" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "She is the leader of the local Paladins' guild." })
-keywordHandler:addKeyword({ "muriel" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Muriel is a famous sorcerer. She is the keeper of arcane secrets that are known only to few mortals." })
+keywordHandler:addKeyword({ "muriel" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "{Muriel} is a famous sorcerer. She is the keeper of arcane secrets that are known only to few mortals." })
 keywordHandler:addKeyword({ "gregor" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The leader of the Knights' guild is a man of few words." })
-keywordHandler:addKeyword({ "marvik" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I admire the healing skills of Marvik." })
+keywordHandler:addKeyword({ "marvik" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I admire the healing skills of {Marvik}." })
 keywordHandler:addKeyword({ "tibianus" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Our king resides in the castle to the west." })
-keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "That is where we are. The world of Tibia. Admire it's beauty." })
+keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "That is where we are. The world of {Tibia}. Admire it's beauty." })
 keywordHandler:addKeyword({ "lynda" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "She is a highly competent priest." })
 keywordHandler:addKeyword({ "harkath" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "A hard man but his heart is in the right right place." })
-keywordHandler:addKeyword({ "army" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I don't know much about the Tibian army. Ask general Harkath Bloodblade about that." })
+keywordHandler:addKeyword({ "army" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I don't know much about the Tibian {army}. Ask {general} {Harkath} Bloodblade about that." })
 keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Hush! Do not mention the Evil One in these walls." })
-keywordHandler:addKeyword({ "general" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Harkath Bloodblade is his name." })
+keywordHandler:addKeyword({ "general" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "{Harkath} Bloodblade is his {name}." })
 keywordHandler:addKeyword({ "bozo" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "He is the king's jester, but he believes himself to be the king of fools." })
 keywordHandler:addKeyword({ "baxter" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "He is the guard of the royal castle." })
-keywordHandler:addKeyword({ "oswald" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "This man is spreading horrible rumours all the time." })
-keywordHandler:addKeyword({ "sherry" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The McRonalds run the local farm." })
-keywordHandler:addKeyword({ "mcronald" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The McRonalds run the local farm." })
-keywordHandler:addKeyword({ "donald" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The McRonalds run the local farm." })
+keywordHandler:addKeyword({ "oswald" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "This man is spreading horrible rumours all the {time}." })
+keywordHandler:addKeyword({ "sherry" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The {McRonalds} run the local farm." })
+keywordHandler:addKeyword({ "mcronald" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The {McRonalds} run the local farm." })
+keywordHandler:addKeyword({ "donald" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The {McRonalds} run the local farm." })
 keywordHandler:addKeyword({ "lugri" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Please do not mention the fallen one." })
-keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Legends tell us that that Excalibug is a gift of the gods. Banor used in his battles.  They say it was passed on to one of his followers." })
-keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Sorry, I know nothing new. Please ask Frodo about that topic." })
-keywordHandler:addKeyword({ "monster" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "There are really too many of them in Tibia. But who am I to challenge the wisdom of the gods?" })
-keywordHandler:addKeyword({ "help" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "First you should try to get some gold to buy better equipment." })
-keywordHandler:addKeyword({ "task" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "First you should try to get some gold to buy better equipment." })
-keywordHandler:addKeyword({ "what" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "First you should try to get some gold to buy better equipment." })
-keywordHandler:addKeyword({ "gold" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "If you need money you should slay monsters and take their gold. Look for spiders and rats." })
-keywordHandler:addKeyword({ "money" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "If you need money you should slay monsters and take their gold. Look for spiders and rats." })
-keywordHandler:addKeyword({ "spider" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "There are spiders' nests beyond our city near Gorn's shop and at the McRonalds' farm in the east." })
-keywordHandler:addKeyword({ "rat" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "There are sewers underneath the city. They say these sewers are brimming with rats." })
-keywordHandler:addKeyword({ "sewer" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You can enter the sewers thorugh a sewer grate. But watch out. There are many rats. And don't forget to bring a torch." })
-keywordHandler:addKeyword({ "equipment" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "First you should buy a bag or backpack. That way your hands will be free to hold a weapon and a shield." })
-keywordHandler:addKeyword({ "fight" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Take a weapon into your hand and select a target. If you are wounded you should eat some food to heal your wounds." })
-keywordHandler:addKeyword({ "slay" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Take a weapon into your hand and select a target. If you are wounded you should eat some food to heal your wounds." })
-keywordHandler:addKeyword({ "eat" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "If you would like to heal your wounds you should eat some food. Frodo sells excellent meals. But if you are very weak you can also come to me. I will heal you." })
+keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Legends tell us that that {Excalibug} is a gift of the {gods}. Banor used in his battles.  They say it was passed on to one of his followers." })
+keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Sorry, I know nothing {new}. Please ask {Frodo} about that topic." })
+keywordHandler:addKeyword({ "monster" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "There are really too many of them in {Tibia}. But who am I to challenge the {wisdom} of the {gods}?" })
+keywordHandler:addKeyword({ "help" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "First you should try to get some {gold} to buy better {equipment}." })
+keywordHandler:addKeyword({ "task" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "First you should try to get some {gold} to buy better {equipment}." })
+keywordHandler:addKeyword({ "what" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "First you should try to get some {gold} to buy better {equipment}." })
+keywordHandler:addKeyword({ "gold" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "If you need {money} you should {slay} {monsters} and take their {gold}. Look for {spiders} and {rats}." })
+keywordHandler:addKeyword({ "money" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "If you need {money} you should {slay} {monsters} and take their {gold}. Look for {spiders} and {rats}." })
+keywordHandler:addKeyword({ "spider" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "There are {spiders}' nests beyond our city near {Gorn}'s shop and at the {McRonalds}' farm in the east." })
+keywordHandler:addKeyword({ "rat" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "There are {sewers} underneath the city. They say these {sewers} are brimming with {rats}." })
+keywordHandler:addKeyword({ "sewer" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You can enter the {sewers} thorugh a {sewer} grate. But watch out. There are many {rats}. And don't forget to bring a torch." })
+keywordHandler:addKeyword({ "equipment" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "First you should buy a bag or backpack. That way your hands will be free to hold a weapon and a {shield}." })
+keywordHandler:addKeyword({ "fight" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Take a weapon into your hand and select a target. If you are wounded you should {eat} some food to {heal} your wounds." })
+keywordHandler:addKeyword({ "slay" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Take a weapon into your hand and select a target. If you are wounded you should {eat} some food to {heal} your wounds." })
+keywordHandler:addKeyword({ "eat" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "If you would like to {heal} your wounds you should {eat} some food. {Frodo} sells excellent meals. But if you are very weak you can also come to me. I will {heal} you." })
 -- Coordinator fix-up (TibiaLegacy port, 2026-10-23): the legacy "bles" answer
 -- ("no more blessings avaliable on this world") is 7.7-era copy that contradicts
 -- this NPC's own working blessing sales on our server. Not ported.
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Now, it is |TIME|. Ask Shiantis for a watch, if you need one." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Now, it is |{TIME}|. Ask Shiantis for a watch, if you need one." })
 
 npcHandler:setMessage(MESSAGE_GREET, "Welcome, young |PLAYERNAME|! If you are heavily wounded or poisoned, I can {heal} you for free.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Remember: If you are heavily wounded or poisoned, I can heal you for free.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "May the gods bless you, |PLAYERNAME|!")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Remember: If you are heavily wounded or poisoned, I can {heal} you for free.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "May the {gods} bless you, |PLAYERNAME|!")
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 

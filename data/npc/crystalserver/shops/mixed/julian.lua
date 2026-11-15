@@ -50,21 +50,21 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I make instruments and sometimes I'm wandering through the lands of Tibia as a bard." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "My name is Julian." })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Sorry, I don't know what time it is." })
-keywordHandler:addKeyword({ "music" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Music is the food of love." })
-keywordHandler:addKeyword({ "bard" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Bards from all over the world come here to buy their instruments." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I make {instruments} and sometimes I'm wandering through the lands of Tibia as a {bard}." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "My {name} is Julian." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Sorry, I don't know what {time} it is." })
+keywordHandler:addKeyword({ "music" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "{Music} is the food of love." })
+keywordHandler:addKeyword({ "bard" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "{Bards} from all over the world come here to buy their {instruments}." })
 keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Here you can buy lyres, lutes, drums, and simple fanfares. I also have a piano and a harp." })
 keywordHandler:addKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Here you can buy lyres, lutes, drums, and simple fanfares. I also have a piano and a harp." })
 keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Here you can buy lyres, lutes, drums, and simple fanfares. I also have a piano and a harp." })
 keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Here you can buy lyres, lutes, drums, and simple fanfares. I also have a piano and a harp." })
 keywordHandler:addKeyword({ "instrument" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Here you can buy lyres, lutes, drums, and simple fanfares. I also have a piano and a harp." })
 
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "{Good} bye.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 npcHandler:setMessage(MESSAGE_GREET, "Be greeted, |PLAYERNAME|! May I help you?")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, |PLAYERNAME|.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "{Good} bye, |PLAYERNAME|.")
 
 npcConfig.shop = {
 	{ itemName = "drum", clientId = 14253, buy = 140 },
@@ -89,7 +89,7 @@ npcType.onCheckItem = function(npc, player, clientId, subType) end
 npcConfig.voices = {
 	interval = 15000,
 	chance = 50,
-	{ text = "A customer? That's music in my ears!" },
+	{ text = "A customer? That's {music} in my ears!" },
 }
 
 -- npc-converter additions (add-only merge; per-line provenance in report.md)

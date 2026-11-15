@@ -137,7 +137,7 @@ travelNode:addChildKeyword({ "no" }, StdModule.say, {
 
 keywordHandler:addKeyword({ "name" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "My name is Dalbrect Windtrouser, of the once proud Windtrouser family.",
+	text = "My {name} is Dalbrect Windtrouser, of the once proud Windtrouser family.",
 })
 keywordHandler:addKeyword({ "hut" }, StdModule.say, {
 	npcHandler = npcHandler,
@@ -145,16 +145,16 @@ keywordHandler:addKeyword({ "hut" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "legacy" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Once my family was once noble and wealthy, but {fate} turned against us and threw us into poverty.",
+	text = "Once my family was once noble and wealthy, but {fate} turned against us and threw us into {poverty}.",
 })
 keywordHandler:addKeyword({ "poverty" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "When Carlin tried to colonize the region now known as the ghostlands, \z
+	text = "When {Carlin} tried to colonize the region now known as the {ghostlands}, \z
 				my ancestors put their fortune in that {project}.",
 })
 keywordHandler:addKeyword({ "fate" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "When Carlin tried to colonize the region now known as the ghostlands, \z
+	text = "When {Carlin} tried to colonize the region now known as the {ghostlands}, \z
 				my ancestors put their fortune in that {project}.",
 })
 keywordHandler:addKeyword({ "ghostlands" }, StdModule.say, {
@@ -180,7 +180,7 @@ keywordHandler:addKeyword({ "need" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "ship" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "My ship is my only pride and joy.",
+	text = "My {ship} is my only pride and joy.",
 })
 
 npcHandler:setMessage(MESSAGE_GREET, "Be greeted, traveller |PLAYERNAME|. Welcome to my {hut}.")

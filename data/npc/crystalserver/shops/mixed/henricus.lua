@@ -83,7 +83,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	local totalBlessPrice = math.floor(inquisitionBlessingCost(player:getLevel()) * missing * 1.1)
 
 	if MsgContains(message, "inquisitor") then
-		npcHandler:say("The churches of the gods entrusted me with the enormous and responsible task to lead the inquisition. I leave the field work to inquisitors who I recruit from fitting people that cross my way.", npc, creature)
+		npcHandler:say("The churches of the {gods} entrusted me with the enormous and responsible task to lead the inquisition. I leave the field work to {inquisitors} who I recruit from fitting people that cross my way.", npc, creature)
 	elseif MsgContains(message, "join") then
 		if player:getStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.Questline) < 1 then
 			npcHandler:say("Do you want to join the inquisition?", npc, creature)
@@ -111,7 +111,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:setTopic(playerId, 2)
 		elseif player:getStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.Questline) == 1 then
 			npcHandler:say({
-				"Let's see if you are worthy. Take an inquisitor's field guide from the box in the back room. ...",
+				"Let's see if you are worthy. Take an {inquisitor}'s field guide from the box in the back room. ...",
 				"Follow the instructions in the guide to talk to the Thaian guards that protect the walls and gates of the city and test their loyalty. Then report to me about your {mission}.",
 			}, npc, creature)
 			player:setStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.Questline, 2)
@@ -137,9 +137,9 @@ local function creatureSayCallback(npc, creature, type, message)
 		elseif player:getStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.Questline) == 6 then
 			npcHandler:say({
 				"I think it's time to truly test your abilities. One of our allies has requested assistance. I think you are just the right person to help him ...",
-				"Storkus is an old and grumpy dwarf who works as a vampire hunter since many, many decades. He's quite successful but even hehas his limits. ...",
+				"Storkus is an old and grumpy {dwarf} who works as a vampire hunter since many, many decades. He's quite successful but even hehas his limits. ...",
 				"So occasionally, we send him help. In return he trains and tests our recruits. It's an advantageous agreement for both sides ...",
-				"You'll find him in his cave at the mountain outside of Kazordoon. He'll tell you about your next mission.",
+				"You'll find him in his cave at the mountain outside of {Kazordoon}. He'll tell you about your next mission.",
 			}, npc, creature)
 			player:setStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.Mission03, 1) -- The Inquisition Questlog- "Mission 3: Vampire Hunt"
 			npcHandler:setTopic(playerId, 0)
@@ -160,7 +160,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:setTopic(playerId, 5)
 		elseif player:getStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.Questline) == 14 then
 			npcHandler:say({
-				"You've handled heretics, witches, vampires and ghosts. Now be prepared to face the most evil creatures we are fighting - demons. Your new task is extremely simple, though far from easy. ...",
+				"You've handled heretics, witches, vampires and ghosts. Now be prepared to face the most evil creatures we are fighting - {demons}. Your new task is extremely simple, though far from easy. ...",
 				"Go and slay demonic creatures wherever you find them. Bring me 20 of their essences as a proof of your accomplishments.",
 			}, npc, creature)
 			player:setStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.Questline, 15)
@@ -169,7 +169,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		elseif player:getStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.Questline) == 15 then
 			if player:removeItem(6499, 20) then
 				npcHandler:say({
-					"You're indeed a dedicated protector of the true believers. Don't stop now. Kill as many of these creatures as you can. ...",
+					"You're indeed a dedicated protector of the true {believers}. Don't stop now. Kill as many of these creatures as you can. ...",
 					"I also have a reward for your great efforts. Talk to me about your {demon hunter outfit} anytime from now on. Afterwards, let's talk about the next mission that's awaiting you.",
 				}, npc, creature)
 				player:setStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.Questline, 16)
@@ -180,29 +180,29 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:setTopic(playerId, 0)
 		elseif player:getStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.Questline) == 17 then
 			npcHandler:say({
-				"We've got information about something very dangerous going on on the isle of Edron. The demons are preparing something there ...",
-				"Something that is a threat to all of us. Our investigators were able to acquire vital information before some of them were slain by a demon named Ungreez. ...",
-				"It'll be your task to take revenge and to kill that demon. You'll find him in the depths of Edron. Good luck.",
+				"We've got information about something very dangerous going on on the isle of Edron. The {demons} are preparing something there ...",
+				"Something that is a threat to all of us. Our investigators were able to acquire vital information before some of them were slain by a {demon} named Ungreez. ...",
+				"It'll be your task to take revenge and to kill that {demon}. You'll find him in the depths of Edron. Good luck.",
 			}, npc, creature)
 			player:setStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.Questline, 18)
 			player:setStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.Mission06, 1) -- The Inquisition Questlog- "Mission 6: The Demon Ungreez"
 			npcHandler:setTopic(playerId, 0)
 		elseif player:getStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.Questline) == 19 then
 			npcHandler:say({
-				"So the beast is finally dead! Thank the gods. At least some things work out in our favour ...",
+				"So the beast is finally dead! Thank the {gods}. At least some things work out in our favour ...",
 				"Our other operatives were not that lucky, though. But you will learn more about that in your next {mission}.",
 			}, npc, creature)
 			player:setStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.Questline, 20)
 			player:setStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.Mission06, 3) -- The Inquisition Questlog- "Mission 6: The Demon Ungreez"
 			npcHandler:setTopic(playerId, 0)
 		elseif player:getStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.Questline) == 20 then
-			npcHandler:say("Destroy the shadow nexus using this vial of holy water and kill all demon lords.", npc, creature)
+			npcHandler:say("Destroy the shadow nexus using this vial of holy water and kill all {demon} lords.", npc, creature)
 			player:setStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.Questline, 21)
 			player:setStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.Mission07, 1) -- The Inquisition Questlog- "Mission 7: The Shadow Nexus"
 			player:addItem(133, 1)
 			npcHandler:setTopic(playerId, 0)
 		elseif player:getStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.Questline) == 21 or player:getStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.Questline) == 22 then
-			npcHandler:say("Your current mission is to destroy the shadow nexus in the Demon Forge. Are you done with that mission?", npc, creature)
+			npcHandler:say("Your current mission is to destroy the shadow nexus in the {Demon} Forge. Are you done with that mission?", npc, creature)
 			npcHandler:setTopic(playerId, 6)
 		end
 	elseif MsgContains(message, "yes") then
@@ -249,8 +249,8 @@ local function creatureSayCallback(npc, creature, type, message)
 		elseif npcHandler:getTopic(playerId) == 6 then
 			if player:getStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.Questline) == 22 then
 				npcHandler:say({
-					"Incredible! You're a true defender of faith! I grant you the title of a High Inquisitor for your noble deeds. From now on you can obtain the blessing of the inquisition which makes the pilgrimage of ashes obsolete ...",
-					"The blessing of the inquisition will bestow upon you all available blessings for the price of 110000 gold. Also, don't forget to ask me about your {outfit} to receive the final addon as demon hunter.",
+					"Incredible! You're a true defender of faith! I grant you the title of a High {Inquisitor} for your noble deeds. From now on you can obtain the blessing of the inquisition which makes the pilgrimage of ashes obsolete ...",
+					"The blessing of the inquisition will bestow upon you all available blessings for the price of 110000 gold. Also, don't forget to ask me about your {outfit} to receive the final addon as {demon} hunter.",
 				}, npc, creature)
 				player:setStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.Questline, 23)
 				player:setStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.Mission07, 3) -- The Inquisition Questlog- "Mission 7: The Shadow Nexus"
@@ -263,7 +263,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			if missing == 0 then
 				npcHandler:say("You already have been blessed!", npc, creature)
 			elseif player:removeMoneyBank(totalBlessPrice) then
-				npcHandler:say("You have been blessed by all of five gods!, |PLAYERNAME|.", npc, creature)
+				npcHandler:say("You have been blessed by all of five {gods}!, |PLAYERNAME|.", npc, creature)
 				for b = 2, 6 do
 					if not player:hasBlessing(b) then
 						player:addBlessing(b)
@@ -299,7 +299,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		end
 	elseif MsgContains(message, "outfit") then
 		if player:getStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.Questline) == 16 then
-			npcHandler:say("Here is your demon hunter outfit. You deserve it. Unlock more addons by completing more missions.", npc, creature)
+			npcHandler:say("Here is your {demon} hunter outfit. You deserve it. Unlock more addons by completing more missions.", npc, creature)
 			player:setStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.Questline, 17)
 			player:setStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.Mission05, 3) -- The Inquisition Questlog- "Mission 5: Essential Gathering"
 			player:addOutfit(288, 0)
@@ -307,13 +307,13 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
 			npcHandler:setTopic(playerId, 0)
 		elseif player:getStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.Questline) >= 19 and player:getStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.Questline) <= 22 then
-			npcHandler:say("Here is your demon hunter outfit. You deserve it. Unlock more addons by completing more missions.!", npc, creature)
+			npcHandler:say("Here is your {demon} hunter outfit. You deserve it. Unlock more addons by completing more missions.!", npc, creature)
 			player:addOutfitAddon(288, 1)
 			player:addOutfitAddon(289, 1)
 			player:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
 			npcHandler:setTopic(playerId, 0)
 		elseif player:getStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.Questline) == 23 then
-			npcHandler:say("Here is the final addon for your demon hunter outfit. Congratulations!", npc, creature)
+			npcHandler:say("Here is the final addon for your {demon} hunter outfit. Congratulations!", npc, creature)
 			player:setStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.Questline, 24)
 			player:setStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.Mission07, 4) -- The Inquisition Questlog- "Mission 7: The Shadow Nexus"
 			player:setStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.RewardDoor, 1)
@@ -331,8 +331,8 @@ local function creatureSayCallback(npc, creature, type, message)
 		npcHandler:setTopic(playerId, 0)
 	elseif MsgContains(message, "king") then
 		npcHandler:say({
-			"The Thaian kings are crowned by a representative of the churches. This means they reign in the name of the gods of good and are part of the godly plan for humanity. ...",
-			"As nominal head of the church of Banor, the kings aren't only worldly but also spiritual authorities. ...",
+			"The Thaian kings are crowned by a representative of the churches. This means they reign in the {name} of the {gods} of good and are part of the godly plan for humanity. ...",
+			"As nominal head of the {church} of Banor, the kings aren't only worldly but also spiritual authorities. ...",
 			"The kings fund the inquisition and sometimes provide manpower in matters of utmost importance. The inquisition, in return, protects the realm from heretics and individuals that aim to undermine the holy reign of the kings.",
 		}, npc, creature)
 		npcHandler:setTopic(playerId, 0)
@@ -347,30 +347,30 @@ local function creatureSayCallback(npc, creature, type, message)
 		npcHandler:setTopic(playerId, 0)
 	elseif MsgContains(message, "uman") then
 		npcHandler:say({
-			"The church of Uman oversees the education of the masses as well as the doings of the sorcerer and druid guilds. It decides which lines of research are in accordance with the will of Uman and which are not. ...",
+			"The {church} of Uman oversees the education of the masses as well as the doings of the {sorcerer} and {druid} guilds. It decides which lines of research are in accordance with the will of Uman and which are not. ...",
 			"Concerned, the inquisition watches the attempts of these guilds to become more and more independent and to make own decisions. ...",
-			"Unfortunately, the sorcerer guild has become dangerously influential and so the hands of our priests are tied due to political matters ...",
-			"The druids lately claim that they are serving Crunor's will and not Uman's. Such heresy could only become possible with the independence of Carlin from the Thaian kingdom. ...",
-			"The spiritual centre of the druids switched to Carlin where they have much influence and cannot be supervised by the inquisition.",
+			"Unfortunately, the {sorcerer} guild has become dangerously influential and so the hands of our priests are tied due to political matters ...",
+			"The {druids} lately claim that they are serving {Crunor}'s will and not Uman's. Such heresy could only become possible with the independence of {Carlin} from the Thaian kingdom. ...",
+			"The spiritual centre of the {druids} switched to {Carlin} where they have much influence and cannot be supervised by the inquisition.",
 		}, npc, creature)
 		npcHandler:setTopic(playerId, 0)
 	elseif MsgContains(message, "fafnar") then
 		npcHandler:say({
 			"Fafnar is mostly worshipped by the peasants and farmers in rural areas. ...",
-			"The inquisition has a close eye on these activities. Simply people tend to mix local superstitions with the teachings of the gods. This again may lead to heretical subcults.",
+			"The inquisition has a close eye on these activities. Simply people tend to mix local superstitions with the teachings of the {gods}. This again may lead to heretical subcults.",
 		}, npc, creature)
 		npcHandler:setTopic(playerId, 0)
 	elseif MsgContains(message, "edron") then
 		npcHandler:say({
 			"Edron illustrates perfectly why the inquisition is needed and why we need more funds and manpower. ...",
-			"Our agents were on their way to investigate certain occurrences there when some faithless knights fled to some unholy ruins. ...",
+			"Our agents were on their way to investigate certain occurrences there when some faithless {knights} fled to some unholy ruins. ...",
 			"We were unable to wipe them out and the local order of knighthood was of little help. ...",
 			"It's almost sure that something dangerous is going on there, so we have to continue our efforts.",
 		}, npc, creature)
 		npcHandler:setTopic(playerId, 0)
 	elseif MsgContains(message, "ankrahmun") then
 		npcHandler:say({
-			"Even though they claim differently, this city is in the firm grip of Zathroth and his evil minions. Their whole twisted religion is a mockery of the teachings of our gods ...",
+			"Even though they claim differently, this city is in the firm grip of {Zathroth} and his evil minions. Their whole twisted religion is a mockery of the teachings of our {gods} ...",
 			"As soon as we have gathered the strength, we should crush this city once and for all.",
 		}, npc, creature)
 		npcHandler:setTopic(playerId, 0)
@@ -378,27 +378,27 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-keywordHandler:addKeyword({ "paladin" }, StdModule.say, { npcHandler = npcHandler, text = "It's a shame that only a few paladins still use their abilities to further the cause of the gods of good. Too many paladins have become selfish and greedy." })
-keywordHandler:addKeyword({ "knight" }, StdModule.say, { npcHandler = npcHandler, text = "Nowadays, most knights seem to have forgotten the noble cause to which all knights were bound in the past. Only a few have remained pious, serve the gods and follow their teachings." })
+keywordHandler:addKeyword({ "paladin" }, StdModule.say, { npcHandler = npcHandler, text = "It's a shame that only a few {paladins} still use their abilities to further the cause of the {gods} of good. Too many {paladins} have become selfish and greedy." })
+keywordHandler:addKeyword({ "knight" }, StdModule.say, { npcHandler = npcHandler, text = "Nowadays, most {knights} seem to have forgotten the noble cause to which all {knights} were bound in the past. Only a few have remained pious, serve the {gods} and follow their teachings." })
 keywordHandler:addKeyword({ "sorcerer" }, StdModule.say, { npcHandler = npcHandler, text = "Those who wield great power have to resist great temptations. We have the burden to eliminate all those who give in to the temptations." })
-keywordHandler:addKeyword({ "druid" }, StdModule.say, { npcHandler = npcHandler, text = "The druids here still follow the old rules. Sadly, the druids of Carlin have left the right path in the last years." })
-keywordHandler:addKeyword({ "dwarf" }, StdModule.say, { npcHandler = npcHandler, text = "The dwarfs are allied with Thais but follow their own obscure religion. Although dwarfs keep mostly to themselves, we have to observe this alliance closely." })
-keywordHandler:addKeyword({ "kazordoon" }, StdModule.say, { npcHandler = npcHandler, text = "The dwarfs are allied with Thais but follow their own obscure religion. Although dwarfs keep mostly to themselves, we have to observe this alliance closely." })
-keywordHandler:addKeyword({ "elves" }, StdModule.say, { npcHandler = npcHandler, text = "Those elves are hardly any more civilised than orcs. They can become a threat to mankind at any time." })
-keywordHandler:addKeyword({ "ab'dendriel" }, StdModule.say, { npcHandler = npcHandler, text = "Those elves are hardly any more civilised than orcs. They can become a threat to mankind at any time." })
-keywordHandler:addKeyword({ "venore" }, StdModule.say, { npcHandler = npcHandler, text = "Venore is somewhat difficult to handle. The merchants have a close eye on our activities in their city and our authority is limited there. However, we will use all of our influence to prevent a second Carlin." })
-keywordHandler:addKeyword({ "drefia" }, StdModule.say, { npcHandler = npcHandler, text = "Drefia used to be a city of sin and heresy, just like Carlin nowadays. One day, the gods decided to destroy this town and to erase all evil there." })
-keywordHandler:addKeyword({ "darashia" }, StdModule.say, { npcHandler = npcHandler, text = "Darashia is a godless town full of mislead fools. One day, it will surely share the fate of its sister town Drefia." })
-keywordHandler:addKeyword({ "demon" }, StdModule.say, { npcHandler = npcHandler, text = "Demons exist in many different shapes and levels of power. In general, they are servants of the dark gods and command great powers of destruction." })
-keywordHandler:addKeyword({ "carlin" }, StdModule.say, { npcHandler = npcHandler, text = "Carlin is a city of sin and heresy. After the reunion of Carlin with the kingdom, the inquisition will have much work to purify the city and its inhabitants." })
+keywordHandler:addKeyword({ "druid" }, StdModule.say, { npcHandler = npcHandler, text = "The {druids} here still follow the old rules. Sadly, the {druids} of {Carlin} have left the right path in the last years." })
+keywordHandler:addKeyword({ "dwarf" }, StdModule.say, { npcHandler = npcHandler, text = "The {dwarfs} are allied with Thais but follow their own obscure religion. Although {dwarfs} keep mostly to themselves, we have to observe this alliance closely." })
+keywordHandler:addKeyword({ "kazordoon" }, StdModule.say, { npcHandler = npcHandler, text = "The {dwarfs} are allied with Thais but follow their own obscure religion. Although {dwarfs} keep mostly to themselves, we have to observe this alliance closely." })
+keywordHandler:addKeyword({ "elves" }, StdModule.say, { npcHandler = npcHandler, text = "Those {elves} are hardly any more civilised than orcs. They can become a threat to mankind at any time." })
+keywordHandler:addKeyword({ "ab'dendriel" }, StdModule.say, { npcHandler = npcHandler, text = "Those {elves} are hardly any more civilised than orcs. They can become a threat to mankind at any time." })
+keywordHandler:addKeyword({ "venore" }, StdModule.say, { npcHandler = npcHandler, text = "{Venore} is somewhat difficult to handle. The merchants have a close eye on our activities in their city and our authority is limited there. However, we will use all of our influence to prevent a second {Carlin}." })
+keywordHandler:addKeyword({ "drefia" }, StdModule.say, { npcHandler = npcHandler, text = "{Drefia} used to be a city of sin and heresy, just like {Carlin} nowadays. One day, the {gods} decided to destroy this town and to erase all evil there." })
+keywordHandler:addKeyword({ "darashia" }, StdModule.say, { npcHandler = npcHandler, text = "{Darashia} is a godless town full of mislead fools. One day, it will surely share the fate of its sister town {Drefia}." })
+keywordHandler:addKeyword({ "demon" }, StdModule.say, { npcHandler = npcHandler, text = "{Demons} exist in many different shapes and levels of power. In general, they are servants of the dark {gods} and command great powers of destruction." })
+keywordHandler:addKeyword({ "carlin" }, StdModule.say, { npcHandler = npcHandler, text = "{Carlin} is a city of sin and heresy. After the reunion of {Carlin} with the kingdom, the inquisition will have much work to purify the city and its inhabitants." })
 keywordHandler:addKeyword({ "zathroth" }, StdModule.say, { npcHandler = npcHandler, text = "We can see his evil influence almost everywhere. Keep your eyes open or the dark one will lead you on the wrong way and destroy you." })
-keywordHandler:addKeyword({ "crunor" }, StdModule.say, { npcHandler = npcHandler, text = "The church of Crunor works closely together with the druid guild. This makes a cooperation sometimes difficult." })
-keywordHandler:addKeyword({ "gods" }, StdModule.say, { npcHandler = npcHandler, text = "We owe to the gods of good our creation and continuing existence. If it weren't for them, we would surely fall prey to the minions of the vile and dark gods." })
-keywordHandler:addKeyword({ "church" }, StdModule.say, { npcHandler = npcHandler, text = "The churches of the gods united to fight heresy and dark magic. They are the shield of the true believers, while the inquisition is the sword that fights all enemies of virtuousness." })
-keywordHandler:addKeyword({ "inquisitor" }, StdModule.say, { npcHandler = npcHandler, text = "The churches of the gods entrusted me with the enormous and responsible task to lead the inquisition. I leave the field work to inquisitors who I recruit from fitting people that cross my way." })
-keywordHandler:addKeyword({ "believer" }, StdModule.say, { npcHandler = npcHandler, text = "Belive on the gods and they will show you the path." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "By edict of the churches I'm the Lord Inquisitor." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I'm Henricus, the Lord Inquisitor." })
+keywordHandler:addKeyword({ "crunor" }, StdModule.say, { npcHandler = npcHandler, text = "The {church} of {Crunor} works closely together with the {druid} guild. This makes a cooperation sometimes difficult." })
+keywordHandler:addKeyword({ "gods" }, StdModule.say, { npcHandler = npcHandler, text = "We owe to the {gods} of good our creation and continuing existence. If it weren't for them, we would surely fall prey to the minions of the vile and dark {gods}." })
+keywordHandler:addKeyword({ "church" }, StdModule.say, { npcHandler = npcHandler, text = "The churches of the {gods} united to fight heresy and dark magic. They are the shield of the true {believers}, while the inquisition is the sword that fights all enemies of virtuousness." })
+keywordHandler:addKeyword({ "inquisitor" }, StdModule.say, { npcHandler = npcHandler, text = "The churches of the {gods} entrusted me with the enormous and responsible task to lead the inquisition. I leave the field work to {inquisitors} who I recruit from fitting people that cross my way." })
+keywordHandler:addKeyword({ "believer" }, StdModule.say, { npcHandler = npcHandler, text = "Belive on the {gods} and they will show you the path." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "By edict of the churches I'm the Lord {Inquisitor}." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I'm Henricus, the Lord {Inquisitor}." })
 
 npcHandler:setMessage(MESSAGE_GREET, "Greetings, fellow {believer} |PLAYERNAME|!")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Always be on guard, |PLAYERNAME|!")

@@ -26,7 +26,7 @@ npcConfig.flags = {
 npcConfig.voices = {
 	interval = 15000,
 	chance = 50,
-	{ text = "Hey there, adventurer! Need a little rest in my inn? Have some food!" },
+	{ text = "Hey there, adventurer! Need a little rest in my inn? Have some {food}!" },
 }
 
 local keywordHandler = KeywordHandler:new()
@@ -55,20 +55,20 @@ end
 npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I'm the keeper of the inn. You can buy food here." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "My name is Scott." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I'm the keeper of the inn. You can buy {food} here." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "My {name} is Scott." })
 keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Oh, I'm happy to live in this world full of thrilling things." })
-keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "It's the capital in the southwest of Tibia." })
-keywordHandler:addKeyword({ "carlin" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Sometimes I travel to Carlin and visit the market." })
+keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "It's the capital in the southwest of {Tibia}." })
+keywordHandler:addKeyword({ "carlin" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Sometimes I travel to {Carlin} and visit the market." })
 keywordHandler:addKeyword({ "queen" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "She is a strong and wise leader. We owe protection from evil monsters to her." })
 keywordHandler:addKeyword({ "senja" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "It's a peaceful island. Cold and lonesome but I like it." })
-keywordHandler:addKeyword({ "mage" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "It is said that there are some secrets to discover around the mage's castle." })
-keywordHandler:addKeyword({ "castle" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "It is said that there are some secrets to discover around the mage's castle." })
+keywordHandler:addKeyword({ "mage" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "It is said that there are some secrets to discover around the {mage}'s {castle}." })
+keywordHandler:addKeyword({ "castle" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "It is said that there are some secrets to discover around the {mage}'s {castle}." })
 keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You can get bread, cheese, ham, or meat." })
 keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You can get bread, cheese, ham, or meat." })
 keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You can get bread, cheese, ham, or meat." })
-keywordHandler:addKeyword({ "food" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Are you looking for food? I have bread, cheese, ham, and meat." })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "It is exactly |TIME|." })
+keywordHandler:addKeyword({ "food" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Are you looking for {food}? I have bread, cheese, ham, and meat." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "It is exactly |{TIME}|." })
 
 npcHandler:setMessage(MESSAGE_GREET, "Welcome to my little inn, |PLAYERNAME|.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "I hope to see you again.")

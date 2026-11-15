@@ -51,8 +51,8 @@ npcType.onCloseChannel = function(npc, creature)
 end
 
 keywordHandler:addKeyword({ "soldiers" }, StdModule.say, { npcHandler = npcHandler, text = "It was the elite of the whole army. They were called the Red Legion (also known as the bloody legion)." })
-keywordHandler:addKeyword({ "orcs" }, StdModule.say, { npcHandler = npcHandler, text = "The orcs attacked the workers from time to time and so they disturbed the WORKS on the city." })
-keywordHandler:addKeyword({ "cruelty" }, StdModule.say, { npcHandler = npcHandler, text = "The soldiers treated the workers like slaves." })
+keywordHandler:addKeyword({ "orcs" }, StdModule.say, { npcHandler = npcHandler, text = "The {orcs} attacked the workers from time to time and so they disturbed the WORKS on the city." })
+keywordHandler:addKeyword({ "cruelty" }, StdModule.say, { npcHandler = npcHandler, text = "The {soldiers} treated the workers like slaves." })
 keywordHandler:addKeyword({ "island" }, StdModule.say, { npcHandler = npcHandler, text = "The General of the Red Legion became very angry about these attacks and after some months he STROKE back!" })
 
 local function creatureSayCallback(npc, creature, type, message)
@@ -71,7 +71,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	elseif MsgContains(message, "city") then
 		npcHandler:say({
 			"The works on this new city began and the king sent his best ... <m>",
-			"... SOLDIERS to protect the workers from ORCS and to make them WORK HARDER.",
+			"... {SOLDIERS} to protect the workers from {ORCS} and to make them WORK HARDER.",
 		}, npc, creature)
 	elseif MsgContains(message, "works") then
 		npcHandler:say({
@@ -86,41 +86,41 @@ local function creatureSayCallback(npc, creature, type, message)
 	elseif MsgContains(message, "friends") then
 		npcHandler:say({
 			"The king's sister was pretty upset about the situation there but her brother ... <m>",
-			"... didn't want to do anything about this matter. So she made a PLAN to destroy the Red Legion for their CRUELTY forever.",
+			"... didn't want to do anything about this matter. So she made a PLAN to destroy the Red Legion for their {CRUELTY} forever.",
 		}, npc, creature)
 	elseif MsgContains(message, "plan") then
 		npcHandler:say({
 			"She ordered her loyal druids and hunters to disguise themselves ... <m>",
-			"... as orcs from the near ISLAND and to ATTACK the Red Legion by night over and over again.",
+			"... as {orcs} from the near {ISLAND} and to ATTACK the Red Legion by night over and over again.",
 		}, npc, creature)
 	elseif MsgContains(message, "stroke") then
 		npcHandler:say({
-			"Most of the Red Legion went to the island by night. The orcs ... <m>",
-			"... were not prepared and the Red Legion killed hundreds of orcs ... <m>",
+			"Most of the Red Legion went to the {island} by night. The {orcs} ... <m>",
+			"... were not prepared and the Red Legion killed hundreds of {orcs} ... <m>",
 			"... with nearly no loss. After they were satisfied they WALKED BACK to the castle.",
 		}, npc, creature)
 	elseif MsgContains(message, "walked back") then
 		npcHandler:say({
 			"It is said that the orcish shamans cursed the Red Legion. <m>",
-			"Nobody knows. But one third of the soldiers died by a disease on the way back. <m>",
-			"And the orcs wanted to take revenge, and after some days they stroke back! <m>",
-			"The orcs and many allied cyclopses and minotaurs from all ...<m>",
+			"Nobody knows. But one third of the {soldiers} died by a disease on the way back. <m>",
+			"And the {orcs} wanted to take revenge, and after some days they stroke back! <m>",
+			"The {orcs} and many allied cyclopses and minotaurs from all ...<m>",
 			"... over Tibia came to avenge their friends, and they killed nearly all ... <m>",
-			"... workers and soldiers in the castle. The HELP of the king's sister came too late.",
+			"... workers and {soldiers} in the castle. The HELP of the king's sister came too late.",
 		}, npc, creature)
 	elseif MsgContains(message, "help") then
 		npcHandler:say({
-			"She tried to rescue the workers but it was too late. The orcs ... <m>",
+			"She tried to rescue the workers but it was too late. The {orcs} ... <m>",
 			"... started immediately to attack her troops, too. Her royal troops ... <m>",
 			"... went back to the city. A TRICK saved the city from DESTRUCTION.",
 		}, npc, creature)
 	elseif MsgContains(message, "destruction") then
 		npcHandler:say({
-			"They used the same trick as against the Red Legion and the orcs ... <m>",
+			"They used the same trick as against the Red Legion and the {orcs} ... <m>",
 			"... started to fight their non-orcish-allies. After a bloody long fight ... <m>",
-			"... the orcs went back to their cities. The city of Carlin was rescued. <m>",
+			"... the {orcs} went back to their cities. The city of Carlin was rescued. <m>",
 			"Since then, a woman has always been ruling over Carlin and this statue ... <m>",
-			"... was made to remind us of their great tactics against the orcs ... <m>",
+			"... was made to remind us of their great tactics against the {orcs} ... <m>",
 			"... and the Red Legion. So that was the story of Carlin and these Fields of Glory. I hope you liked it. *He smiles*",
 		}, npc, creature)
 	end
@@ -132,11 +132,11 @@ npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye and take care of you!")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 -- Classic dialogue ported from Aneus.lua (dialect-shadow sweep):
 -- the crystal file answered none of these; wording is the classic's own.
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Aneus, the storyteller." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My {name} is Aneus, the {storyteller}." })
 keywordHandler:addKeyword({ "bruno" }, StdModule.say, { npcHandler = npcHandler, text = "I don't know much about him. I only know that he is selling fish in the village." })
 keywordHandler:addKeyword({ "marlene" }, StdModule.say, { npcHandler = npcHandler, text = "A lovely woman. But I give you a hint: Better keep away from her. *grin*" })
 keywordHandler:addKeyword({ "graubart" }, StdModule.say, { npcHandler = npcHandler, text = "I don't know much about him. But he sails much and has seen nearly the whole world." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I'm a storyteller." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I'm a {storyteller}." })
 keywordHandler:addKeyword({ "storyteller" }, StdModule.say, { npcHandler = npcHandler, text = "Well, if you wish I can tell you the story about this place here. The story about the Fields of Glory!" })
 
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye and take care!")

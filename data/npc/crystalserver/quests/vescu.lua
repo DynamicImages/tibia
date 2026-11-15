@@ -74,13 +74,13 @@ local config = {
 	["vampire dust"] = { storageValue = 5, text = { "Have you collected 20 ounces of vampire d-dust? <hicks>", "Don't you think vampires have something - <hicks> - romantic about them? I think you need a b-blessed steak though to turn them into d-dust.", "Tha-thank you. Trolls are good for something a-after all. Bring me the 10 ounces of {demon dust} now. <hicks>" }, itemId = 5905, count = 20 },
 	["10 demon dust"] = {
 		storageValue = 6,
-		text = { "Have you slain enough d-demons to gather 10 ounces of demon dust? <hicks>", "I like d-demons. They are just as pretty as flamingos. But you need a blessed stake or something to get demon dust. <hicks>", "G-great. You're a reeeal k-killer like me, eh? I think I'll g-give you something fun when the potion is complete. But first, b-bring me {warrior's sweat}." },
+		text = { "Have you slain enough d-demons to gather 10 ounces of demon dust? <hicks>", "I like d-demons. They are just as pretty as {flamingos}. But you need a blessed stake or something to get demon dust. <hicks>", "G-great. You're a reeeal k-killer like me, eh? I think I'll g-give you something fun when the potion is complete. But first, b-bring me {warrior's sweat}." },
 		itemId = 5906,
 		count = 10,
 	},
 	["demon dust"] = {
 		storageValue = 6,
-		text = { "Have you slain enough d-demons to gather 10 ounces of demon dust? <hicks>", "I like d-demons. They are just as pretty as flamingos. But you need a blessed stake or something to get demon dust. <hicks>", "G-great. You're a reeeal k-killer like me, eh? I think I'll g-give you something fun when the potion is complete. But first, b-bring me {warrior's sweat}." },
+		text = { "Have you slain enough d-demons to gather 10 ounces of demon dust? <hicks>", "I like d-demons. They are just as pretty as {flamingos}. But you need a blessed stake or something to get demon dust. <hicks>", "G-great. You're a reeeal k-killer like me, eh? I think I'll g-give you something fun when the potion is complete. But first, b-bring me {warrior's sweat}." },
 		itemId = 5906,
 		count = 10,
 	},
@@ -205,12 +205,12 @@ npcHandler:setCallback(CALLBACK_REMOVE_INTERACTION, onReleaseFocus)
 -- (dialect-shadow sweep): his signature drunk chain, dropped by the
 -- crystal port. 'sober' is NOT ported — the crystal callback above
 -- already answers it. The Assassin potion chain stays untouched.
-keywordHandler:addKeyword({ "booze" }, StdModule.say, { npcHandler = npcHandler, text = "Did I say booze? I meant, {flamingo}. <hicks> Pink birds are kinda cool, don't you think? Especially on a painting." })
+keywordHandler:addKeyword({ "booze" }, StdModule.say, { npcHandler = npcHandler, text = "Did I say {booze}? I meant, {flamingo}. <hicks> Pink birds are kinda cool, don't you think? Especially on a painting." })
 keywordHandler:addKeyword({ "flamingo" }, StdModule.say, { npcHandler = npcHandler, text = "You have to enjoy the word. Like, {flayyyminnngoooo}. Say it with me. <hicks>" })
 keywordHandler:addKeyword({ "flayyyminnngoooo" }, StdModule.say, { npcHandler = npcHandler, text = "Yes, you got it! Hahaha, we understand each other. Good {job}. <hicks>" })
-keywordHandler:addKeyword({ "addon" }, StdModule.say, { npcHandler = npcHandler, text = "I can give you a <hicks> scar as an addon. Nyahahah." })
+keywordHandler:addKeyword({ "addon" }, StdModule.say, { npcHandler = npcHandler, text = "I can give you a <hicks> scar as an {addon}. Nyahahah." })
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I'm a killer! Yeshindeed! A masterful assassin. I prefer that too 'Peekay'. <hicks>" })
-keywordHandler:addKeyword({ "outfit" }, StdModule.say, { npcHandler = npcHandler, text = "O-outfit? You already have a t-troll outfit. That's good enough for you. <hicks>" })
+keywordHandler:addKeyword({ "outfit" }, StdModule.say, { npcHandler = npcHandler, text = "O-{outfit}? You already have a t-troll {outfit}. That's good enough for you. <hicks>" })
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 

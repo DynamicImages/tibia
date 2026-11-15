@@ -26,7 +26,7 @@ npcConfig.flags = {
 npcConfig.voices = {
 	interval = 15000,
 	chance = 50,
-	{ text = "Passage to Edron." },
+	{ text = "Passage to {Edron}." },
 }
 
 local keywordHandler = KeywordHandler:new()

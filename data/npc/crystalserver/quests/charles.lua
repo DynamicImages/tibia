@@ -26,9 +26,9 @@ npcConfig.flags = {
 npcConfig.voices = {
 	interval = 15000,
 	chance = 50,
-	{ text = "Passages to Thais, Darashia, Edron, Venore, Ankrahmun, Liberty Bay and Yalahar." },
-	{ text = "Passages to Thais, Darashia, Edron, Venore, Ankrahmun, Liberty Bay, Oramond and Yalahar." },
-	{ text = "Ahoy. Where can I sail you today?" },
+	{ text = "{Passages} to {Thais}, {Darashia}, {Edron}, {Venore}, {Ankrahmun}, {Liberty Bay} and {Yalahar}." },
+	{ text = "{Passages} to {Thais}, {Darashia}, {Edron}, {Venore}, {Ankrahmun}, {Liberty Bay}, Oramond and {Yalahar}." },
+	{ text = "Ahoy. Where can I {sail} you today?" },
 }
 
 local keywordHandler = KeywordHandler:new()
@@ -82,12 +82,12 @@ local function creatureSayCallback(npc, creature, type, message)
 
 	if MsgContains(message, "shortcut") and player:getStorageValue(Storage.Quest.U11_80.TheSecretLibrary.SmallIslands.Questline) >= 1 then
 		npcHandler:say({
-			"This passage is shorter and costs less gold - but on the other hand it is also a bit riskier. On this route there are frequent tempests and the severe winds may blow a passenger over board. ...",
-			"Few ship captains would sail this route. But if you want to take the risk, I can bring you to Thais, Edron, Liberty Bay or Yalahar for less gold than usual. Interested?",
+			"This {passage} is shorter and costs less gold - but on the other hand it is also a bit riskier. On this route there are frequent tempests and the severe winds may blow a {passenger} over board. ...",
+			"Few ship {captains} would {sail} this route. But if you want to take the risk, I can bring you to {Thais}, {Edron}, {Liberty Bay} or {Yalahar} for less gold than usual. Interested?",
 		}, npc, creature)
 		npcHandler:setTopic(playerId, 5)
 	elseif MsgContains(message, "yes") and npcHandler:getTopic(playerId) == 5 then
-		npcHandler:say("Do you seek a shortcut passage to {Thais} for 100 gold, to {Edron} for 90 gold, to {Liberty Bay} for 20 gold or to {Yalahar} for 200 gold?", npc, creature)
+		npcHandler:say("Do you seek a shortcut {passage} to {Thais} for 100 gold, to {Edron} for 90 gold, to {Liberty Bay} for 20 gold or to {Yalahar} for 200 gold?", npc, creature)
 		npcHandler:setTopic(playerId, 6)
 	elseif npcHandler:getTopic(playerId) == 6 then
 		local travelTo = shortcuts[message:lower()]
@@ -103,7 +103,7 @@ local function creatureSayCallback(npc, creature, type, message)
 						player:setStorageValue(Storage.Quest.U11_80.TheSecretLibrary.SmallIslands.Questline, 2)
 					end
 				end
-				npcHandler:say("Set the sails and good luck to us!", npc, creature)
+				npcHandler:say("Set the {sails} and good luck to us!", npc, creature)
 				player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
 				return true
 			else
@@ -113,11 +113,11 @@ local function creatureSayCallback(npc, creature, type, message)
 	else
 		local function addTravelKeyword(keyword, cost, destination, condition)
 			if condition then
-				keywordHandler:addKeyword({ keyword }, StdModule.say, { npcHandler = npcHandler, text = "I'm sorry but I don't sail there." }, condition)
+				keywordHandler:addKeyword({ keyword }, StdModule.say, { npcHandler = npcHandler, text = "I'm sorry but I don't {sail} there." }, condition)
 			end
-			local travelKeyword = keywordHandler:addKeyword({ keyword }, StdModule.say, { npcHandler = npcHandler, text = "Do you seek a passage to " .. keyword:titleCase() .. " for |TRAVELCOST|?", cost = cost, discount = "postman" })
+			local travelKeyword = keywordHandler:addKeyword({ keyword }, StdModule.say, { npcHandler = npcHandler, text = "Do you seek a {passage} to " .. keyword:titleCase() .. " for |TRAVELCOST|?", cost = cost, discount = "postman" })
 			travelKeyword:addChildKeyword({ "yes" }, StdModule.travel, { npcHandler = npcHandler, premium = false, cost = cost, discount = "postman", destination = destination })
-			travelKeyword:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, text = "We would like to serve you some time.", reset = true })
+			travelKeyword:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, text = "We would like to serve you some {time}.", reset = true })
 		end
 		addTravelKeyword("edron", 150, Position(33173, 31764, 6))
 		addTravelKeyword("venore", 160, Position(32954, 32022, 6))
@@ -135,32 +135,32 @@ end
 keywordHandler:addKeyword({ "kick" }, StdModule.kick, { npcHandler = npcHandler, destination = { Position(32535, 32792, 6), Position(32536, 32778, 6) } })
 keywordHandler:addKeyword({ "sail" }, StdModule.say, { npcHandler = npcHandler, text = "Where do you want to go - {Thais}, {Darashia}, {Venore}, {Liberty Bay}, {Ankrahmun}, {Yalahar} or {Edron?}" })
 keywordHandler:addKeyword({ "passage" }, StdModule.say, { npcHandler = npcHandler, text = "Where do you want to go - {Thais}, {Darashia}, {Venore}, {Liberty Bay}, {Ankrahmun}, {Yalahar} or {Edron?}" })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "Im the captain of the Poodle, the proudest ship on all oceans." })
-keywordHandler:addKeyword({ "captain" }, StdModule.say, { npcHandler = npcHandler, text = "I am the captain of this ship." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "Im the {captain} of the Poodle, the proudest ship on all oceans." })
+keywordHandler:addKeyword({ "captain" }, StdModule.say, { npcHandler = npcHandler, text = "I am the {captain} of this ship." })
 keywordHandler:addKeyword({ "port hope" }, StdModule.say, { npcHandler = npcHandler, text = "That's where we are." })
 keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "It's Charles." })
 keywordHandler:addKeyword({ "svargrond" }, StdModule.say, { npcHandler = npcHandler, text = "I'm sorry, but we don't serve the routes to the Ice Islands." })
 
 
 -- npc-converter additions (add-only merge; per-line provenance in report.md)
-keywordHandler:addKeyword({ "ab'dendriel" }, StdModule.say, { npcHandler = npcHandler, text = "My visits there were interesting and I learnt a lot about the elves and their city. I can only recommend a visit there and if it is only to admire the amazing architectural style in which the city was built." })
-keywordHandler:addKeyword({ "apes" }, StdModule.say, { npcHandler = npcHandler, text = "I would love to catch a living exemplar and bring it to Thais so the king could see it." })
+keywordHandler:addKeyword({ "ab'dendriel" }, StdModule.say, { npcHandler = npcHandler, text = "My visits there were interesting and I learnt a lot about the {elves} and their city. I can only recommend a visit there and if it is only to admire the amazing architectural style in which the city was built." })
+keywordHandler:addKeyword({ "apes" }, StdModule.say, { npcHandler = npcHandler, text = "I would love to catch a living exemplar and bring it to {Thais} so the {king} could see it." })
 keywordHandler:addKeyword({ "darama" }, StdModule.say, { npcHandler = npcHandler, text = "I sailed around the whole continent once and I have seen many of its wonders. For sure there are more waiting to be discovered." })
 keywordHandler:addKeyword({ "dwarfs" }, StdModule.say, { npcHandler = npcHandler, text = "It's fun to see a seasoned dwarven fighter turnining into a shivering green something as soon as we get a mild breeze on sea." })
 keywordHandler:addKeyword({ "dwarves" }, StdModule.say, { npcHandler = npcHandler, text = "It's fun to see a seasoned dwarven fighter turnining into a shivering green something as soon as we get a mild breeze on sea." })
 keywordHandler:addKeyword({ "dworcs" }, StdModule.say, { npcHandler = npcHandler, text = "They attacked us when we set our feet on the south shore of the continent. They are poison using savages, nothing more." })
-keywordHandler:addKeyword({ "elfs" }, StdModule.say, { npcHandler = npcHandler, text = "Elves are very special creatures. They keep in touch with nature almost like druids. Although I don't really understand their way of life, I think we could learn one or two things of them." })
-keywordHandler:addKeyword({ "elves" }, StdModule.say, { npcHandler = npcHandler, text = "Elves are very special creatures. They keep in touch with nature almost like druids. Although I don't really understand their way of life, I think we could learn one or two things of them." })
+keywordHandler:addKeyword({ "elfs" }, StdModule.say, { npcHandler = npcHandler, text = "{Elves} are very special creatures. They keep in touch with nature almost like druids. Although I don't really understand their way of life, I think we could learn one or two things of them." })
+keywordHandler:addKeyword({ "elves" }, StdModule.say, { npcHandler = npcHandler, text = "{Elves} are very special creatures. They keep in touch with nature almost like druids. Although I don't really understand their way of life, I think we could learn one or two things of them." })
 keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "You better ask some knight about it." })
 keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, text = "He is that for the land what giant sea serpents are for the sea." })
-keywordHandler:addKeyword({ "jungle" }, StdModule.say, { npcHandler = npcHandler, text = "It's a fascinating forest, full of exotic life. If it weren't for my duties, I would spend some time just exploring this jungle." })
-keywordHandler:addKeyword({ "kazordoon" }, StdModule.say, { npcHandler = npcHandler, text = "An inland town of dwarves, somewhere in the middle of nowhere." })
+keywordHandler:addKeyword({ "jungle" }, StdModule.say, { npcHandler = npcHandler, text = "It's a fascinating forest, full of exotic life. If it weren't for my duties, I would spend some {time} just exploring this {jungle}." })
+keywordHandler:addKeyword({ "kazordoon" }, StdModule.say, { npcHandler = npcHandler, text = "An inland town of {dwarves}, somewhere in the middle of nowhere." })
 keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, text = "His majesty himself was present at the day the Poodle was launched." })
-keywordHandler:addKeyword({ "lizard" }, StdModule.say, { npcHandler = npcHandler, text = "They have a small settlement in the southeast of the jungle next to the coast. It looks somewhat primitive but there is evidence it was erected only recently." })
+keywordHandler:addKeyword({ "lizard" }, StdModule.say, { npcHandler = npcHandler, text = "They have a small settlement in the southeast of the {jungle} next to the coast. It looks somewhat primitive but there is evidence it was erected only recently." })
 keywordHandler:addKeyword({ "passenger" }, StdModule.say, { npcHandler = npcHandler, text = "We would like to welcome you on board." })
 keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "We live in a fascinating world with even more fascinating oceans. And all its major harbours are known to me." })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It is precisely |TIME|." })
-npcHandler:setMessage(MESSAGE_GREET, "Ahoy. Where can I sail you today?")
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It is precisely |{TIME}|." })
+npcHandler:setMessage(MESSAGE_GREET, "Ahoy. Where can I {sail} you today?")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Bye.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Bye.")
 

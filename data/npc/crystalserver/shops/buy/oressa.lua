@@ -27,10 +27,10 @@ npcConfig.voices = {
 	interval = 15000,
 	chance = 50,
 	{
-		text = "You can't take it all with you - sell your Dawnport things before \z
+		text = "You can't take it all with you - sell your {Dawnport} things before \z
 		you receive the gear of your definite vocation!",
 	},
-	{ text = "Leave all Dawnport things behind you and choose your destiny!" },
+	{ text = "Leave all {Dawnport} things behind you and choose your destiny!" },
 	{ text = "Come to me if you need healing!" },
 	{ text = "Choose your vocation and explore the mainland!" },
 	{ text = "Talk to me to choose your definite vocation! Become a knight, paladin, druid or sorcerer!" },
@@ -80,7 +80,7 @@ keywordHandler:addKeyword({ "job" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "doors" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Behind each of those doors, the equipment and skills of one vocation lies - \z
+	text = "Behind each of those {doors}, the equipment and skills of one vocation lies - \z
 		sorcerer, paladin, knight or druid. ...",
 	"When you have reached level 8, you can choose your definite vocation. You have to talk to me to receive it, \z
 		and then you may open one of the doors, take up your vocation's gear, and leave the island. But be aware: ...",
@@ -90,7 +90,7 @@ keywordHandler:addKeyword({ "doors" }, StdModule.say, {
 keywordHandler:addKeyword({ "inigo" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = "He has seen much, and likes to help the younger ones. If you have questions about what to do, \z
-			or whom to ask for anything, go to Inigo.",
+			or whom to ask for anything, go to {Inigo}.",
 })
 keywordHandler:addKeyword({ "richard" }, StdModule.say, {
 	npcHandler = npcHandler,
@@ -126,7 +126,7 @@ keywordHandler:addKeyword({ "rookgaard" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "key" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "I believe it has been lost. You should ask Mr Morris or some of the others about it.",
+	text = "I believe it has been lost. You should ask Mr {Morris} or some of the others about it.",
 })
 
 --From topic of vocation to topic of the "yes" message (choosing vocation)
@@ -258,7 +258,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		-- Druid
 	elseif MsgContains(message, "heal") and npcHandler:getTopic(playerId) == 4 then
 		npcHandler:say({
-			"Then you should learn the ways of the druids, healers and powerful masters of natural magic. ...",
+			"Then you should learn the ways of the druids, {healers} and powerful masters of natural magic. ...",
 			"Druids can heal their friends and allies, but they can also cast powerful ice and earth magic \z
 					to kill their enemies. They can do a little energy, fire or death damage as well. ...",
 			"Druids cannot take much damage or carry many items, but they deal \z
@@ -412,7 +412,7 @@ local function greetCallback(npc, creature)
 	else
 		npcHandler:setMessage(
 			MESSAGE_GREET,
-			"Welcome to the temple of Dawnport, child. \z
+			"Welcome to the temple of {Dawnport}, child. \z
 												If you need {healing}, I can help you. Ask me about a {vocation} if you need counsel."
 		)
 	end

@@ -71,7 +71,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:addItem(902, 1)
 			player:setStorageValue(Storage.Quest.U7_8.MarlinTrophy, 1)
 		else
-			npcHandler:say("You don't have the fish.", npc, creature)
+			npcHandler:say("You don't have the {fish}.", npc, creature)
 		end
 		npcHandler:setTopic(playerId, 0)
 	end
@@ -96,19 +96,19 @@ addTravelKeyword("eremo", "Oh, you know the good old sage Eremo. I can bring you
 keywordHandler:addKeyword({ "kick" }, StdModule.kick, { npcHandler = npcHandler, destination = { Position(33293, 31957, 6), Position(33294, 31955, 6), Position(33294, 31958, 6) } })
 
 -- Basic
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I'm a fisherman and I take along people to Edron. You can also buy some fresh fish." })
-keywordHandler:addKeyword({ "captain" }, StdModule.say, { npcHandler = npcHandler, text = "I'm a fisherman and I take along people to Edron. You can also buy some fresh fish." })
-keywordHandler:addKeyword({ "fish" }, StdModule.say, { npcHandler = npcHandler, text = "My fish is of the finest quality you could find. Ask me for a trade to check for yourself." })
-keywordHandler:addKeyword({ "cormaya" }, StdModule.say, { npcHandler = npcHandler, text = "It's a lovely and peaceful isle. Did you already visit the nice sandy beach?" })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Pemaret, the fisherman." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I'm a fisherman and I take along people to {Edron}. You can also buy some fresh {fish}." })
+keywordHandler:addKeyword({ "captain" }, StdModule.say, { npcHandler = npcHandler, text = "I'm a fisherman and I take along people to {Edron}. You can also buy some fresh {fish}." })
+keywordHandler:addKeyword({ "fish" }, StdModule.say, { npcHandler = npcHandler, text = "My {fish} is of the finest quality you could find. Ask me for a {trade} to check for yourself." })
+keywordHandler:addKeyword({ "cormaya" }, StdModule.say, { npcHandler = npcHandler, text = "It's a lovely and peaceful {isle}. Did you already visit the nice sandy {beach}?" })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My {name} is Pemaret, the fisherman." })
 
 
 -- npc-converter additions (add-only merge; per-line provenance in report.md)
-keywordHandler:addKeyword({ "beach" }, StdModule.say, { npcHandler = npcHandler, text = "There is a nice sandy beach in the west of Cormaya." })
-keywordHandler:addKeyword({ "isle" }, StdModule.say, { npcHandler = npcHandler, text = "It's a lovely and peaceful isle. Did you already visit the nice sandy beach?" })
-keywordHandler:addKeyword({ "sea" }, StdModule.say, { npcHandler = npcHandler, text = "I love to sail on the seas of Tibia." })
-keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "I love to sail on the seas of Tibia." })
-npcHandler:setMessage(MESSAGE_GREET, "Greetings, young man. Looking for a passage or some fish, |PLAYERNAME|?")
+keywordHandler:addKeyword({ "beach" }, StdModule.say, { npcHandler = npcHandler, text = "There is a nice sandy {beach} in the west of {Cormaya}." })
+keywordHandler:addKeyword({ "isle" }, StdModule.say, { npcHandler = npcHandler, text = "It's a lovely and peaceful {isle}. Did you already visit the nice sandy {beach}?" })
+keywordHandler:addKeyword({ "sea" }, StdModule.say, { npcHandler = npcHandler, text = "I love to sail on the {seas} of {Tibia}." })
+keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "I love to sail on the {seas} of {Tibia}." })
+npcHandler:setMessage(MESSAGE_GREET, "Greetings, young man. Looking for a passage or some {fish}, |PLAYERNAME|?")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, |PLAYERNAME|.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye.")
 

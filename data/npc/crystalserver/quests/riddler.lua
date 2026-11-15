@@ -78,7 +78,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		npcHandler:say(
 			"FOOL! Now you're doomed! But well ... \z
 			So be it! Let's start out with the Seal of Knowledge and the first question: \z
-			What name did the necromant king choose for himself?",
+			What {name} did the necromant king choose for himself?",
 			npc,
 			creature
 		)
@@ -106,7 +106,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		npcHandler:say("As you wish, foolish one! Here is my first question: It's lighter then a feather but no living creature can hold it for ten minutes?", npc, creature)
 		npcHandler:setTopic(playerId, 7)
 	elseif MsgContains(message, "breath") and npcHandler:getTopic(playerId) == 7 then
-		npcHandler:say("That was an easy one. Let's try the second: If you name it, you break it.", npc, creature)
+		npcHandler:say("That was an easy one. Let's try the second: If you {name} it, you break it.", npc, creature)
 		npcHandler:setTopic(playerId, 8)
 	elseif MsgContains(message, "silence") and npcHandler:getTopic(playerId) == 8 then
 		npcHandler:say(
@@ -188,7 +188,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
 		end
 	elseif npcHandler:getTopic(playerId) == 5 then
-		npcHandler:say("WRONG! Next time get your own answers. To hell with thee, cheater Sischfried!", npc, creature)
+		npcHandler:say("WRONG! Next {time} get your own answers. To hell with thee, cheater Sischfried!", npc, creature)
 		player:teleportTo({ x = 32725, y = 31589, z = 12 })
 		player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
 	elseif npcHandler:getTopic(playerId) >= 1 then
@@ -208,18 +208,18 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-keywordHandler:addKeyword({ "paradox" }, StdModule.say, { npcHandler = npcHandler, text = "This tower, of course, silly one. It holds my {master'}s {treasure}." })
+keywordHandler:addKeyword({ "paradox" }, StdModule.say, { npcHandler = npcHandler, text = "This {tower}, of course, silly one. It holds my {master'}s {treasure}." })
 keywordHandler:addAliasKeyword({ "tower" })
 
-keywordHandler:addKeyword({ "master" }, StdModule.say, { npcHandler = npcHandler, text = "His name is none of your business" })
-keywordHandler:addKeyword({ "treasure" }, StdModule.say, { npcHandler = npcHandler, text = "I am guarding the treasures of the tower. Only those who pass the {test} of the three sigils may pass." })
+keywordHandler:addKeyword({ "master" }, StdModule.say, { npcHandler = npcHandler, text = "His {name} is none of your business" })
+keywordHandler:addKeyword({ "treasure" }, StdModule.say, { npcHandler = npcHandler, text = "I am guarding the {treasures} of the {tower}. Only those who pass the {test} of the three {sigils} may pass." })
 keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am known as the riddler. That is all you need to know." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am the guardian of the paradox tower." })
-keywordHandler:addKeyword({ "key" }, StdModule.say, { npcHandler = npcHandler, text = "The key of this tower! You will never find it! A malicious plant spirit is guarding it!." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am the guardian of the {paradox} {tower}." })
+keywordHandler:addKeyword({ "key" }, StdModule.say, { npcHandler = npcHandler, text = "The {key} of this {tower}! You will never find it! A malicious plant spirit is guarding it!." })
 -- Leak-only dialogue (riddler.npc): quiz mechanics above are the proven port and stay untouched.
 keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It is the age of the talon." })
-keywordHandler:addKeyword({ "guard" }, StdModule.say, { npcHandler = npcHandler, text = "I am guarding the treasures of the tower. Only those who pass the {test} of the three sigils may pass." })
-keywordHandler:addKeyword({ "sigil" }, StdModule.say, { npcHandler = npcHandler, text = "I am guarding the treasures of the tower. Only those who pass the {test} of the three sigils may pass." })
+keywordHandler:addKeyword({ "guard" }, StdModule.say, { npcHandler = npcHandler, text = "I am guarding the {treasures} of the {tower}. Only those who pass the {test} of the three {sigils} may pass." })
+keywordHandler:addKeyword({ "sigil" }, StdModule.say, { npcHandler = npcHandler, text = "I am guarding the {treasures} of the {tower}. Only those who pass the {test} of the three {sigils} may pass." })
 keywordHandler:addAliasKeyword({ "door" })
 
 npcHandler:setMessage(MESSAGE_GREET, "|PLAYERNAME| HEHEHEHE! Another fool visits the {tower}! Excellent!")

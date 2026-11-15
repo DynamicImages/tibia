@@ -55,7 +55,7 @@ local function greetCallback(npc, creature)
 	if Player(creature):getStorageValue(Storage.Quest.U7_6.TheApeCity.Questline) < 12 then
 		npcHandler:setMessage(MESSAGE_GREET, "Oh! Hello! Hello! Did not notice!")
 	else
-		npcHandler:setMessage(MESSAGE_GREET, "Be greeted, friend of the ape people. If you want to {trade}, just ask for my offers. If you are injured, ask for healing.")
+		npcHandler:setMessage(MESSAGE_GREET, "Be greeted, friend of the {ape people}. If you want to {trade}, just ask for my offers. If you are injured, ask for healing.")
 	end
 	return true
 end
@@ -80,7 +80,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	local questProgress = player:getStorageValue(Storage.Quest.U7_6.TheApeCity.Questline)
 	if MsgContains(message, "mission") then
 		if questProgress < 1 then
-			npcHandler:say("These are dire times for our people. Problems plenty are in this times. But me people not grant trust easy. Are you willing to prove you friend of ape people?", npc, creature)
+			npcHandler:say("These are dire {times} for our people. Problems plenty are in this {times}. But me people not grant trust easy. Are you willing to prove you friend of {ape people}?", npc, creature)
 			npcHandler:setTopic(playerId, 1)
 		elseif questProgress == 1 then
 			if player:getStorageValue(Storage.Quest.U7_6.WhisperMoss) == 1 then
@@ -99,16 +99,16 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("You brought me that cough syrup from human healer me asked for?", npc, creature)
 			npcHandler:setTopic(playerId, 4)
 		elseif questProgress == 4 then
-			npcHandler:say("Little ape should be healthy soon. Me so happy is. Thank you again! But me suspect we in more trouble than we thought. Will you help us again?", npc, creature)
+			npcHandler:say("Little ape should be healthy soon. Me so happy is. Thank you again! But me suspect we in more trouble than we thought. Will you {help} us again?", npc, creature)
 			npcHandler:setTopic(playerId, 5)
 		elseif questProgress == 5 then
 			npcHandler:say("You got scroll from lizard village in south east?", npc, creature)
 			npcHandler:setTopic(playerId, 7)
 		elseif questProgress == 6 then
 			npcHandler:say({
-				"Ah yes that scroll. Sadly me not could read it yet. But the holy banana me insight gave! In dreams Hairycles saw where to find solution. ...",
+				"Ah yes that scroll. Sadly me not could read it yet. But the {holy} {banana} me insight gave! In dreams Hairycles saw where to find solution. ...",
 				"Me saw a stone with lizard signs and other signs at once. If you read signs and tell Hairycles, me will know how to read signs. ...",
-				"You go east to big desert. In desert there city. East of city under sand hidden tomb is. You will have to dig until you find it, so take shovel. ...",
+				"You go east to big desert. In desert there {city}. East of {city} under sand hidden tomb is. You will have to dig until you find it, so take shovel. ...",
 				"Go down in tomb until come to big level and then go down another. There you find a stone with signs between two huge red stones. ...",
 				"Read it and return to me. Are you up to that challenge?",
 			}, npc, creature)
@@ -122,9 +122,9 @@ local function creatureSayCallback(npc, creature, type, message)
 			end
 		elseif questProgress == 8 then
 			npcHandler:say({
-				"So much there is to do for Hairycles to prepare charm that will protect all ape people. ...",
-				"You can help more. To create charm of life me need mighty token of life! Best is egg of a regenerating beast as a hydra is. ...",
-				"Bring me egg of hydra please. You may find it in lair of Hydra at little lake south east of our lovely city Banuta! You think you can do?",
+				"So much there is to do for Hairycles to prepare charm that will protect all {ape people}. ...",
+				"You can {help} more. To create charm of life me need mighty token of life! Best is egg of a regenerating beast as a hydra is. ...",
+				"Bring me egg of hydra please. You may find it in lair of Hydra at little lake south east of our lovely {city} Banuta! You think you can do?",
 			}, npc, creature)
 			npcHandler:setTopic(playerId, 10)
 		elseif questProgress == 9 then
@@ -132,8 +132,8 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:setTopic(playerId, 11)
 		elseif questProgress == 10 then
 			npcHandler:say({
-				"Last ingredient for charm of life is thing to lure magic. Only thing me know like that is mushroom called witches' cap. Me was told it be found in isle called Fibula, where humans live. ...",
-				"Hidden under Fibula is a secret dungeon. There you will find witches' cap. Are you willing to go there for good ape people?",
+				"Last ingredient for charm of life is thing to lure {magic}. Only thing me know like that is mushroom called witches' cap. Me was told it be found in isle called Fibula, where humans live. ...",
+				"Hidden under Fibula is a secret dungeon. There you will find witches' cap. Are you willing to go there for good {ape people}?",
 			}, npc, creature)
 			npcHandler:setTopic(playerId, 12)
 		elseif questProgress == 11 then
@@ -143,33 +143,33 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say({
 				"Mighty life charm is protecting us now! But my people are still in danger. Danger from within. ...",
 				"Some of my people try to mimic lizards to become strong. Like lizards did before, this cult drinks strange fluid that lizards left when fled. ...",
-				"Under the city still the underground temple of lizards is. There you find casks with red fluid. Take crowbar and destroy three of them to stop this madness. Are you willing to do that?",
+				"Under the {city} still the underground temple of lizards is. There you find casks with red fluid. Take crowbar and destroy three of them to stop this madness. Are you willing to do that?",
 			}, npc, creature)
 			npcHandler:setTopic(playerId, 14)
 		elseif questProgress == 13 then
 			if player:getStorageValue(Storage.Quest.U7_6.TheApeCity.Casks) == 3 then
-				npcHandler:say("You do please Hairycles again, friend. Me hope madness will not spread further now. Perhaps you are ready for other mission.", npc, creature)
+				npcHandler:say("You do please Hairycles again, friend. Me hope madness will not spread further now. Perhaps you are ready for other {mission}.", npc, creature)
 				player:setStorageValue(Storage.Quest.U7_6.TheApeCity.Questline, 14)
 			else
 				npcHandler:say("Please destroy three casks in the complex beneath Banuta, so my people will come to senses again.", npc, creature)
 			end
 		elseif questProgress == 14 then
 			npcHandler:say({
-				"Now that the false cult was stopped, we need to strengthen the spirit of my people. We need a symbol of our faith that ape people can see and touch. ...",
-				"Since you have proven a friend of the ape people I will grant you permission to enter the forbidden land. ...",
-				"To enter the forbidden land in the north-east of the jungle, look for a cave in the mountains east of it. There you will find the blind prophet. ...",
+				"Now that the false cult was stopped, we need to strengthen the spirit of my people. We need a symbol of our faith that {ape people} can see and touch. ...",
+				"Since you have proven a friend of the {ape people} I will grant you permission to enter the forbidden land. ...",
+				"To enter the forbidden land in the north-east of the {jungle}, look for a cave in the mountains east of it. There you will find the blind prophet. ...",
 				"Tell him Hairycles you sent and he will grant you entrance. ...",
-				"Forbidden land is home of Bong. Holy giant ape big as mountain. Don't annoy him in any way but look for a hair of holy ape. ...",
+				"Forbidden land is home of Bong. {Holy} giant ape big as mountain. Don't annoy him in any way but look for a hair of {holy} ape. ...",
 				"You might find at places he has been, should be easy to see them since Bong is big. ...",
-				"Return a hair of the holy ape to me. Will you do this for Hairycles?",
+				"Return a hair of the {holy} ape to me. Will you do this for Hairycles?",
 			}, npc, creature)
 			npcHandler:setTopic(playerId, 15)
 		elseif questProgress == 15 then
 			if player:getStorageValue(Storage.Quest.U7_6.TheApeCity.HolyApeHair) == 1 then
-				npcHandler:say("You brought hair of holy ape?", npc, creature)
+				npcHandler:say("You brought hair of {holy} ape?", npc, creature)
 				npcHandler:setTopic(playerId, 16)
 			else
-				npcHandler:say("Get a hair of holy ape from forbidden land in east. Speak with blind prophet in cave.", npc, creature)
+				npcHandler:say("Get a hair of {holy} ape from forbidden land in east. Speak with blind prophet in cave.", npc, creature)
 			end
 		elseif questProgress == 16 then
 			npcHandler:say({
@@ -182,8 +182,8 @@ local function creatureSayCallback(npc, creature, type, message)
 		elseif questProgress == 17 then
 			if player:getStorageValue(Storage.Quest.U7_6.TheApeCity.SnakeDestroyer) == 1 then
 				npcHandler:say({
-					"Finally my people are safe! You have done incredible good for ape people and one day even me brethren will recognise that. ...",
-					"I wish I could speak for all when me call you true friend but my people need time to get accustomed to change. ...",
+					"Finally my people are safe! You have done incredible good for {ape people} and one day even me brethren will recognise that. ...",
+					"I wish I could speak for all when me call you true friend but my people need {time} to get accustomed to change. ...",
 					"Let us hope one day whole Banuta will greet you as a friend. Perhaps you want to check me offers for special friends... or shamanic powers.",
 				}, npc, creature)
 				player:setStorageValue(Storage.Quest.U7_6.TheApeCity.Questline, 18)
@@ -192,7 +192,7 @@ local function creatureSayCallback(npc, creature, type, message)
 				npcHandler:say("Me know its much me asked for but go into the deepest catacombs under Banuta and destroy the monument of the serpent god.", npc, creature)
 			end
 		else
-			npcHandler:say("No more missions await you right now, friend. Perhaps you want to check me offers for special friends... or shamanic powers.", npc, creature)
+			npcHandler:say("No more {missions} await you right now, friend. Perhaps you want to check me offers for special friends... or shamanic powers.", npc, creature)
 		end
 	elseif MsgContains(message, "background") then
 		if questProgress == 1 and player:getStorageValue(Storage.Quest.U7_6.WhisperMoss) ~= 1 then
@@ -201,7 +201,7 @@ local function creatureSayCallback(npc, creature, type, message)
 				"Me sure to make cure so strong to drive away all plague. But to create great cure me need powerful components ...",
 				"Me need whisper moss. Whisper moss growing south of human settlement is. Problem is, evil little dworcs harvest all whisper moss immediately ...",
 				"Me know they hoard some in their underground lair. My people raided dworcs often before humans came. So we know the moss is hidden in east of upper level of dworc lair ...",
-				"You go there and take good moss from evil dworcs. Talk with me about mission when having moss.",
+				"You go there and take good moss from evil dworcs. Talk with me about {mission} when having moss.",
 			}, npc, creature)
 		end
 	elseif MsgContains(message, "cookie") then
@@ -212,7 +212,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	elseif MsgContains(message, "outfit") or MsgContains(message, "shamanic") then
 		if questProgress == 18 then
 			if player:getStorageValue(Storage.Quest.U7_6.TheApeCity.ShamanOutfit) ~= 1 then
-				npcHandler:say("Me truly proud of you, friend. You learn many about plants, charms and ape people. Me want grant you shamanic power now. You ready?", npc, creature)
+				npcHandler:say("Me truly proud of you, friend. You learn many about plants, charms and {ape people}. Me want grant you shamanic power now. You ready?", npc, creature)
 				npcHandler:setTopic(playerId, 18)
 			else
 				npcHandler:say("You already are shaman and doctor. Me proud of you.", npc, creature)
@@ -239,7 +239,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		end
 	elseif npcHandler:getTopic(playerId) == 1 then
 		if MsgContains(message, "yes") then
-			npcHandler:say("To become friend of ape people a long and difficult way is. We do not trust easy but help is needed. Will you listen to story of Hairycles?", npc, creature)
+			npcHandler:say("To become friend of {ape people} a long and difficult way is. We do not trust easy but {help} is needed. Will you listen to story of Hairycles?", npc, creature)
 			npcHandler:setTopic(playerId, 2)
 		elseif MsgContains(message, "no") then
 			npcHandler:say("Hairycles sad is now. But perhaps you will change mind one day.", npc, creature)
@@ -252,7 +252,7 @@ local function creatureSayCallback(npc, creature, type, message)
 				"Me sure to make cure so strong to drive away all plague. But to create great cure me need powerful components ...",
 				"Me need whisper moss. Whisper moss growing south of human settlement is. Problem is, evil little dworcs harvest all whisper moss immediately ...",
 				"Me know they hoard some in their underground lair. My people raided dworcs often before humans came. So we know the moss is hidden in east of upper level of dworc lair ...",
-				"You go there and take good moss from evil dworcs. Talk with me about mission when having moss.",
+				"You go there and take good moss from evil dworcs. Talk with me about {mission} when having moss.",
 			}, npc, creature)
 			player:setStorageValue(Storage.Quest.U7_6.TheApeCity.Started, 1)
 			player:setStorageValue(Storage.Quest.U7_6.TheApeCity.Questline, 1)
@@ -272,10 +272,10 @@ local function creatureSayCallback(npc, creature, type, message)
 				return true
 			end
 
-			npcHandler:say("Ah yes! That's it. Thank you for bringing mighty whisper moss to Hairycles. It will help but still much is to be done. Just ask for other mission if you ready.", npc, creature)
+			npcHandler:say("Ah yes! That's it. Thank you for bringing mighty whisper moss to Hairycles. It will {help} but still much is to be done. Just ask for other {mission} if you ready.", npc, creature)
 			player:setStorageValue(Storage.Quest.U7_6.TheApeCity.Questline, 2)
 		elseif MsgContains(message, "no") then
-			npcHandler:say("Strange being you are! Our people need help!", npc, creature)
+			npcHandler:say("Strange being you are! Our people need {help}!", npc, creature)
 		end
 		npcHandler:setTopic(playerId, 0)
 	elseif npcHandler:getTopic(playerId) == 4 then
@@ -285,7 +285,7 @@ local function creatureSayCallback(npc, creature, type, message)
 				return true
 			end
 
-			npcHandler:say("You so good! Brought syrup to me! Thank you, will prepare cure now. Just ask for {mission} if you want help again.", npc, creature)
+			npcHandler:say("You so good! Brought syrup to me! Thank you, will prepare cure now. Just ask for {mission} if you want {help} again.", npc, creature)
 			player:setStorageValue(Storage.Quest.U7_6.TheApeCity.Questline, 4)
 		elseif MsgContains(message, "no") then
 			npcHandler:say("Please hurry, urgent it is!", npc, creature)
@@ -294,9 +294,9 @@ local function creatureSayCallback(npc, creature, type, message)
 	elseif npcHandler:getTopic(playerId) == 5 then
 		if MsgContains(message, "yes") then
 			npcHandler:say({
-				"So listen, please. Plague was not ordinary plague. That's why Hairycles could not heal at first. It is new curse of evil lizard people ...",
+				"So listen, please. Plague was not ordinary plague. That's why Hairycles could not {heal} at first. It is new curse of evil lizard people ...",
 				"I think curse on little one was only a try. We have to be prepared for big strike ...",
-				"Me need papers of lizard magician! For sure you find it in his hut in their dwelling. It's south east of jungle. Go look there please! Are you willing to go?",
+				"Me need papers of lizard magician! For sure you find it in his hut in their dwelling. It's south east of {jungle}. Go look there please! Are you willing to go?",
 			}, npc, creature)
 			npcHandler:setTopic(playerId, 6)
 		elseif MsgContains(message, "no") then
@@ -308,7 +308,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		end
 	elseif npcHandler:getTopic(playerId) == 6 then
 		if MsgContains(message, "yes") then
-			npcHandler:say("Good thing that is! Report about your mission when have scroll.", npc, creature)
+			npcHandler:say("Good thing that is! Report about your {mission} when have scroll.", npc, creature)
 			player:setStorageValue(Storage.Quest.U7_6.TheApeCity.Questline, 5)
 			player:setStorageValue(Storage.Quest.U7_6.TheApeCity.ChorDoor, 1)
 		elseif MsgContains(message, "no") then
@@ -322,22 +322,22 @@ local function creatureSayCallback(npc, creature, type, message)
 		if MsgContains(message, "yes") then
 			if not player:removeItem(4831, 1) then
 				if player:getStorageValue(Storage.Quest.U7_6.OldParchment) == 1 then
-					npcHandler:say("That's bad news. If you lost it, only way to get other is to kill holy serpents. But you can't go there so you must ask adventurers who can.", npc, creature)
+					npcHandler:say("That's bad news. If you lost it, only way to get other is to kill {holy} serpents. But you can't go there so you must ask adventurers who can.", npc, creature)
 				else
 					npcHandler:say("No! That not scroll me looking for. Silly hairless ape you are. Go to village of lizards and get it there on your own!", npc, creature)
 				end
 				return true
 			end
 
-			npcHandler:say("You brought scroll with lizard text? Good! I will see what text tells me! Come back when ready for other mission.", npc, creature)
+			npcHandler:say("You brought scroll with lizard text? Good! I will see what text tells me! Come back when ready for other {mission}.", npc, creature)
 			player:setStorageValue(Storage.Quest.U7_6.TheApeCity.Questline, 6)
 		elseif MsgContains(message, "no") then
-			npcHandler:say("That's bad news. If you lost it, only way to get other is to kill holy serpents. But you can't go there so you must ask adventurers who can.", npc, creature)
+			npcHandler:say("That's bad news. If you lost it, only way to get other is to kill {holy} serpents. But you can't go there so you must ask adventurers who can.", npc, creature)
 		end
 		npcHandler:setTopic(playerId, 0)
 	elseif npcHandler:getTopic(playerId) == 8 then
 		if MsgContains(message, "yes") then
-			npcHandler:say("Good thing that is! Report about mission when you have read those signs.", npc, creature)
+			npcHandler:say("Good thing that is! Report about {mission} when you have read those signs.", npc, creature)
 			player:setStorageValue(Storage.Quest.U7_6.TheApeCity.Questline, 7)
 		elseif MsgContains(message, "no") then
 			npcHandler:say("Me sad. Me expected better from you!", npc, creature)
@@ -348,7 +348,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		npcHandler:setTopic(playerId, 0)
 	elseif npcHandler:getTopic(playerId) == 9 then
 		if MsgContains(message, "yes") then
-			npcHandler:say("Oh, so clear is all now! Easy it will be to read the signs now! Soon we will know what to do! Thank you again! Ask for mission if you feel ready.", npc, creature)
+			npcHandler:say("Oh, so clear is all now! Easy it will be to read the signs now! Soon we will know what to do! Thank you again! Ask for {mission} if you feel ready.", npc, creature)
 			player:setStorageValue(Storage.Quest.U7_6.TheApeCity.Questline, 8)
 			player:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
 		elseif MsgContains(message, "no") then
@@ -419,7 +419,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		npcHandler:setTopic(playerId, 0)
 	elseif npcHandler:getTopic(playerId) == 15 then
 		if MsgContains(message, "yes") then
-			npcHandler:say("Hairycles proud of you. Go and find holy hair. Good luck, friend.", npc, creature)
+			npcHandler:say("Hairycles proud of you. Go and find {holy} hair. Good luck, friend.", npc, creature)
 			player:setStorageValue(Storage.Quest.U7_6.TheApeCity.Questline, 15)
 		elseif MsgContains(message, "no") then
 			npcHandler:say("Me sad. Please reconsider.", npc, creature)
@@ -433,7 +433,7 @@ local function creatureSayCallback(npc, creature, type, message)
 				return true
 			end
 
-			npcHandler:say("Incredible! You got a hair of holy Bong! This will raise the spirit of my people. You are truly a friend. But one last mission awaits you.", npc, creature)
+			npcHandler:say("Incredible! You got a hair of {holy} Bong! This will raise the spirit of my people. You are truly a friend. But one last {mission} awaits you.", npc, creature)
 			player:setStorageValue(Storage.Quest.U7_6.TheApeCity.Questline, 16)
 		elseif MsgContains(message, "no") then
 			npcHandler:say("You no have hair. You lost it? Go and look again.", npc, creature)
@@ -441,7 +441,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		npcHandler:setTopic(playerId, 0)
 	elseif npcHandler:getTopic(playerId) == 17 then
 		if MsgContains(message, "yes") then
-			npcHandler:say("Hairycles sure you will make it. Just use hammer on all that looks like snake or lizard. Tell Hairycles if you succeed with mission.", npc, creature)
+			npcHandler:say("Hairycles sure you will make it. Just use hammer on all that looks like snake or lizard. Tell Hairycles if you succeed with {mission}.", npc, creature)
 			player:setStorageValue(Storage.Quest.U7_6.TheApeCity.Questline, 17)
 			player:addItem(4835, 1)
 		elseif MsgContains(message, "no") then
@@ -450,7 +450,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		npcHandler:setTopic(playerId, 0)
 	elseif npcHandler:getTopic(playerId) == 18 then
 		if MsgContains(message, "yes") then
-			npcHandler:say("Friend of the ape people! Take my gift and become me apprentice! Here is shaman clothing for you!", npc, creature)
+			npcHandler:say("Friend of the {ape people}! Take my gift and become me apprentice! Here is shaman clothing for you!", npc, creature)
 			player:addOutfit(154)
 			player:addOutfit(158)
 			player:setStorageValue(Storage.Quest.U7_6.TheApeCity.ShamanOutfit, 1)
@@ -484,15 +484,15 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-keywordHandler:addKeyword({ "busy" }, StdModule.say, { npcHandler = npcHandler, text = "Me great {wizard}. Me great doctor of {ape people}. Me know many plants. Me old and me have seen many things." })
-keywordHandler:addKeyword({ "wizard" }, StdModule.say, { npcHandler = npcHandler, text = "We see many things and learning quick. Merlkin magic learn quick, quick. We just watch and learn. Sometimes we try and learn." })
-keywordHandler:addKeyword({ "things" }, StdModule.say, { npcHandler = npcHandler, text = "Things not good now. Need helper to do {mission} for me people." })
-keywordHandler:addKeyword({ "ape people" }, StdModule.say, { npcHandler = npcHandler, text = "We be {kongra}, {sibang} and {merlkin}. Strange hairless ape people live in city called Port Hope." })
-keywordHandler:addKeyword({ "kongra" }, StdModule.say, { npcHandler = npcHandler, text = "Kongra verry strong. Kongra verry angry verry fast. Take care when kongra comes. Better climb on highest tree." })
-keywordHandler:addKeyword({ "sibang" }, StdModule.say, { npcHandler = npcHandler, text = "Sibang verry fast and funny. Sibang good gather food. Sibang know {jungle} well." })
-keywordHandler:addKeyword({ "merlkin" }, StdModule.say, { npcHandler = npcHandler, text = "Merlkin we are. Merlkin verry wise, merlkin learn many things quick. Teach other apes things a lot. Making {heal} and making {magic}." })
-keywordHandler:addKeyword({ "magic" }, StdModule.say, { npcHandler = npcHandler, text = "We see many things and learning quick. Merlkin magic learn quick, quick. We just watch and learn. Sometimes we try and learn." })
-keywordHandler:addKeyword({ "jungle" }, StdModule.say, { npcHandler = npcHandler, text = "Jungle is dangerous. Jungle also provides us food. Take care when in jungle and safe you be." })
+keywordHandler:addKeyword({ "busy" }, StdModule.say, { npcHandler = npcHandler, text = "Me great {wizard}. Me great doctor of {ape people}. Me know many plants. Me old and me have seen many {things}." })
+keywordHandler:addKeyword({ "wizard" }, StdModule.say, { npcHandler = npcHandler, text = "We see many {things} and learning quick. {Merlkin} {magic} learn quick, quick. We just watch and learn. Sometimes we try and learn." })
+keywordHandler:addKeyword({ "things" }, StdModule.say, { npcHandler = npcHandler, text = "{Things} not good now. Need helper to do {mission} for me people." })
+keywordHandler:addKeyword({ "ape people" }, StdModule.say, { npcHandler = npcHandler, text = "We be {kongra}, {sibang} and {merlkin}. Strange hairless {ape people} live in {city} called {Port Hope}." })
+keywordHandler:addKeyword({ "kongra" }, StdModule.say, { npcHandler = npcHandler, text = "{Kongra} verry strong. {Kongra} verry angry verry fast. Take care when {kongra} comes. Better climb on highest tree." })
+keywordHandler:addKeyword({ "sibang" }, StdModule.say, { npcHandler = npcHandler, text = "{Sibang} verry fast and funny. {Sibang} good gather food. {Sibang} know {jungle} well." })
+keywordHandler:addKeyword({ "merlkin" }, StdModule.say, { npcHandler = npcHandler, text = "{Merlkin} we are. {Merlkin} verry wise, {merlkin} learn many {things} quick. Teach other apes {things} a lot. Making {heal} and making {magic}." })
+keywordHandler:addKeyword({ "magic" }, StdModule.say, { npcHandler = npcHandler, text = "We see many {things} and learning quick. {Merlkin} {magic} learn quick, quick. We just watch and learn. Sometimes we try and learn." })
+keywordHandler:addKeyword({ "jungle" }, StdModule.say, { npcHandler = npcHandler, text = "{Jungle} is dangerous. {Jungle} also provides us food. Take care when in {jungle} and safe you be." })
 
 local function onTradeRequest(npc, creature)
 	if Player(creature):getStorageValue(Storage.Quest.U7_6.TheApeCity.Questline) < 18 then
@@ -509,49 +509,49 @@ npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 -- the crystal file answered none of these; wording is the classic's own.
 keywordHandler:addKeyword({ "how are you" }, StdModule.say, { npcHandler = npcHandler, text = 'Me fine, me fine.' })
 keywordHandler:addKeyword({ "advice" }, StdModule.say, { npcHandler = npcHandler, text = 'You stay away from other apes. We not like foreigners. Especially with so little hair.' })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = 'Me great wizard. Me great doctor. Me know many plants. Me old and me have seen many things.' })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = 'Me great {wizard}. Me great doctor. Me know many plants. Me old and me have seen many {things}.' })
 keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = 'Me is Hairycles.' })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = 'You look to suns or moon and time you know.' })
-keywordHandler:addKeyword({ "help" }, StdModule.say, { npcHandler = npcHandler, text = 'Me not help you can. Other apes would get mad at me.' })
-keywordHandler:addKeyword({ "city" }, StdModule.say, { npcHandler = npcHandler, text = 'City now our is. Chasing away evil snakemen.' })
-keywordHandler:addKeyword({ "snakemen" }, StdModule.say, { npcHandler = npcHandler, text = 'Evil snakemen mean to apes and making them work and holding them captive since apes can think. But then Spartaky came.' })
-keywordHandler:addKeyword({ "spartaky" }, StdModule.say, { npcHandler = npcHandler, text = 'He great ape was. He fled to jungle, taught other apes of snakemen secrets. Came back with other apes and together we chased snake people away. Made city our home.' })
-keywordHandler:addKeyword({ "port hope" }, StdModule.say, { npcHandler = npcHandler, text = 'Strange hairless ape people there live. We go and get funny things from strange people.' })
-keywordHandler:addKeyword({ "weapon" }, StdModule.say, { npcHandler = npcHandler, text = 'We weapons not need much. Take what is around we do. Tools we more need.' })
-keywordHandler:addKeyword({ "tools" }, StdModule.say, { npcHandler = npcHandler, text = 'Lot of tools snakemen left when run away. But tools go break. New tools we get where we find. Like taking banana.' })
-keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = 'Me know Tibia is all we see.' })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = 'You look to suns or moon and {time} you know.' })
+keywordHandler:addKeyword({ "help" }, StdModule.say, { npcHandler = npcHandler, text = 'Me not {help} you can. Other apes would get mad at me.' })
+keywordHandler:addKeyword({ "city" }, StdModule.say, { npcHandler = npcHandler, text = '{City} now our is. Chasing away evil {snakemen}.' })
+keywordHandler:addKeyword({ "snakemen" }, StdModule.say, { npcHandler = npcHandler, text = 'Evil {snakemen} mean to apes and making them work and holding them captive since apes can think. But then {Spartaky} came.' })
+keywordHandler:addKeyword({ "spartaky" }, StdModule.say, { npcHandler = npcHandler, text = 'He great ape was. He fled to {jungle}, taught other apes of {snakemen} secrets. Came back with other apes and together we chased snake people away. Made {city} our home.' })
+keywordHandler:addKeyword({ "port hope" }, StdModule.say, { npcHandler = npcHandler, text = 'Strange hairless {ape people} there live. We go and get funny {things} from strange people.' })
+keywordHandler:addKeyword({ "weapon" }, StdModule.say, { npcHandler = npcHandler, text = 'We {weapons} not need much. Take what is around we do. {Tools} we more need.' })
+keywordHandler:addKeyword({ "tools" }, StdModule.say, { npcHandler = npcHandler, text = 'Lot of {tools} {snakemen} left when run away. But {tools} go break. New {tools} we get where we find. Like taking {banana}.' })
+keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = 'Me know {Tibia} is all we see.' })
 keywordHandler:addKeyword({ "heal" }, StdModule.say, { npcHandler = npcHandler, text = 'You look for food and rest.' })
-keywordHandler:addKeyword({ "heal$ QuestValue(293)>11 BurningYou are burning. Me will help you." }, StdModule.say, { npcHandler = npcHandler, text = 'You are burning. Me will help you.' })
-keywordHandler:addKeyword({ "heal$ QuestValue(293)>11 Poison>You are poisoned. Me will help you." }, StdModule.say, { npcHandler = npcHandler, text = 'You are poisoned. Me will help you.' })
-keywordHandler:addKeyword({ "heal$ QuestValue(293)>11 HP<50" }, StdModule.say, { npcHandler = npcHandler, text = 'You are looking really bad. Let Hairycles heal wounds.' })
+keywordHandler:addKeyword({ "heal$ QuestValue(293)>11 BurningYou are burning. Me will help you." }, StdModule.say, { npcHandler = npcHandler, text = 'You are burning. Me will {help} you.' })
+keywordHandler:addKeyword({ "heal$ QuestValue(293)>11 Poison>You are poisoned. Me will help you." }, StdModule.say, { npcHandler = npcHandler, text = 'You are poisoned. Me will {help} you.' })
+keywordHandler:addKeyword({ "heal$ QuestValue(293)>11 HP<50" }, StdModule.say, { npcHandler = npcHandler, text = 'You are looking really bad. Let Hairycles {heal} wounds.' })
 keywordHandler:addKeyword({ "offers QuestValue(293)<11" }, StdModule.say, { npcHandler = npcHandler, text = 'Me nothing have to offer you now. Perhaps ask later, when we know better.' })
-keywordHandler:addKeyword({ "banana" }, StdModule.say, { npcHandler = npcHandler, text = 'Banana is good. Is magic fruit. Banana makes happy. Banana means life. Banana is everything.' })
-keywordHandler:addKeyword({ "language" }, StdModule.say, { npcHandler = npcHandler, text = 'Strange hairless ape in loincloth came here. Zantar his name was. Brought many banana. We him liked. He here lived. Taught Hairycles funny language.' })
-keywordHandler:addKeyword({ "mission" }, StdModule.say, { npcHandler = npcHandler, text = 'These are dire times for our people. Problems plenty are in this times. But me people not grant trust easy. Are you willing to prove you friend of ape people?' })
+keywordHandler:addKeyword({ "banana" }, StdModule.say, { npcHandler = npcHandler, text = '{Banana} is good. Is {magic} fruit. {Banana} makes happy. {Banana} means life. {Banana} is everything.' })
+keywordHandler:addKeyword({ "language" }, StdModule.say, { npcHandler = npcHandler, text = 'Strange hairless ape in loincloth came here. Zantar his {name} was. Brought many {banana}. We him liked. He here lived. Taught Hairycles funny {language}.' })
+keywordHandler:addKeyword({ "mission" }, StdModule.say, { npcHandler = npcHandler, text = 'These are dire {times} for our people. Problems plenty are in this {times}. But me people not grant trust easy. Are you willing to prove you friend of {ape people}?' })
 keywordHandler:addKeyword({ "no " }, StdModule.say, { npcHandler = npcHandler, text = 'Me sad. Please reconsider.' })
-keywordHandler:addKeyword({ "yes " }, StdModule.say, { npcHandler = npcHandler, text = 'Hairycles sure you will make it. Just use hammer on all that looks like snake or lizard. Tell Hairycles if you succeed with mission.' })
+keywordHandler:addKeyword({ "yes " }, StdModule.say, { npcHandler = npcHandler, text = 'Hairycles sure you will make it. Just use hammer on all that looks like snake or lizard. Tell Hairycles if you succeed with {mission}.' })
 keywordHandler:addKeyword({ "mission QuestValue(293)=1 " }, StdModule.say, { npcHandler = npcHandler, text = 'Please hurry. Bring me whisper moss from dworc lair. Make sure it is from dworc lair! Take it yourself only! If you need to hear background of all again, ask Hairycles for background.' })
 keywordHandler:addKeyword({ "background QuestValue(293)=1" }, StdModule.say, { npcHandler = npcHandler, text = 'So listen, little ape was struck by plague. Hairycles not does know what plague it is. That is strange. Hairycles should know. But Hairycles learnt lots and lots ...' })
-keywordHandler:addKeyword({ "yes Count(Type)>=Amount " }, StdModule.say, { npcHandler = npcHandler, text = 'Ah yes! That\'s it. Thank you for bringing mighty whisper moss to Hairycles. It will help but still much is to be done. Just ask for other mission if you ready.' })
+keywordHandler:addKeyword({ "yes Count(Type)>=Amount " }, StdModule.say, { npcHandler = npcHandler, text = 'Ah yes! That\'s it. Thank you for bringing mighty whisper moss to Hairycles. It will {help} but still much is to be done. Just ask for other {mission} if you ready.' })
 keywordHandler:addKeyword({ "mission QuestValue(293)=2" }, StdModule.say, { npcHandler = npcHandler, text = 'Whisper moss strong is, but me need liquid that humans have to make it work ...' })
-keywordHandler:addKeyword({ "mission QuestValue(293)=4" }, StdModule.say, { npcHandler = npcHandler, text = 'Little ape should be healthy soon. Me so happy is. Thank you again! But me suspect we in more trouble than we thought. Will you help us again?' })
-keywordHandler:addKeyword({ "holy " }, StdModule.say, { npcHandler = npcHandler, text = 'Ugly beasts that are holy to lizard people. Only found in ancient temple under Banuta. But me can not allow you to go there.' })
-keywordHandler:addKeyword({ "mission QuestValue(293)=6" }, StdModule.say, { npcHandler = npcHandler, text = 'Ah yes that scroll. Sadly me not could read it yet. But the holy banana me insight gave! In dreams Hairycles saw where to find solution ...' })
+keywordHandler:addKeyword({ "mission QuestValue(293)=4" }, StdModule.say, { npcHandler = npcHandler, text = 'Little ape should be healthy soon. Me so happy is. Thank you again! But me suspect we in more trouble than we thought. Will you {help} us again?' })
+keywordHandler:addKeyword({ "holy " }, StdModule.say, { npcHandler = npcHandler, text = 'Ugly beasts that are {holy} to lizard people. Only found in ancient temple under Banuta. But me can not allow you to go there.' })
+keywordHandler:addKeyword({ "mission QuestValue(293)=6" }, StdModule.say, { npcHandler = npcHandler, text = 'Ah yes that scroll. Sadly me not could read it yet. But the {holy} {banana} me insight gave! In dreams Hairycles saw where to find solution ...' })
 keywordHandler:addKeyword({ "mission QuestValue(293)=7 " }, StdModule.say, { npcHandler = npcHandler, text = 'Ah yes, you read the signs in tomb? Good! May me look into your mind to see what you saw?' })
-keywordHandler:addKeyword({ "mission QuestValue(293)=8" }, StdModule.say, { npcHandler = npcHandler, text = 'So much there is to do for Hairycles to prepare charm that will protect all ape people ...' })
-keywordHandler:addKeyword({ "mission QuestValue(293)=10" }, StdModule.say, { npcHandler = npcHandler, text = 'Last ingredient for charm of life is thing to lure magic. Only thing me know like that is mushroom called witches\' cap. Me was told it be found in isle called Fibula, where humans live ...' })
+keywordHandler:addKeyword({ "mission QuestValue(293)=8" }, StdModule.say, { npcHandler = npcHandler, text = 'So much there is to do for Hairycles to prepare charm that will protect all {ape people} ...' })
+keywordHandler:addKeyword({ "mission QuestValue(293)=10" }, StdModule.say, { npcHandler = npcHandler, text = 'Last ingredient for charm of life is thing to lure {magic}. Only thing me know like that is mushroom called witches\' cap. Me was told it be found in isle called Fibula, where humans live ...' })
 keywordHandler:addKeyword({ "mission QuestValue(293)=12" }, StdModule.say, { npcHandler = npcHandler, text = 'Mighty life charm is protecting us now! But my people are still in danger. Danger from within ...' })
 keywordHandler:addKeyword({ "mission QuestValue(293)=13 QuestPlease destroy three casks in the complex beneath Banuta", "so my people will come to senses again." }, StdModule.say, { npcHandler = npcHandler, text = 'Please destroy three casks in the complex beneath Banuta, so my people will come to senses again.' })
-keywordHandler:addKeyword({ "mission QuestValue(293)=13 QuestYou do please Hairycles again", "friend. Me hope madness will not spread further now. Perhaps you are ready for other mission." }, StdModule.say, { npcHandler = npcHandler, text = 'You do please Hairycles again, friend. Me hope madness will not spread further now. Perhaps you are ready for other mission.' })
-keywordHandler:addKeyword({ "mission QuestValue(293)=14" }, StdModule.say, { npcHandler = npcHandler, text = 'Now that the false cult was stopped, we need to strengthen the spirit of my people. We need a symbol of our faith that ape people can see and touch ...' })
-keywordHandler:addKeyword({ "mission QuestValue(293)=15 QuestGet a hair of holy ape from forbidden land in east. Speak with blind prophet in cave." }, StdModule.say, { npcHandler = npcHandler, text = 'Get a hair of holy ape from forbidden land in east. Speak with blind prophet in cave.' })
+keywordHandler:addKeyword({ "mission QuestValue(293)=13 QuestYou do please Hairycles again", "friend. Me hope madness will not spread further now. Perhaps you are ready for other mission." }, StdModule.say, { npcHandler = npcHandler, text = 'You do please Hairycles again, friend. Me hope madness will not spread further now. Perhaps you are ready for other {mission}.' })
+keywordHandler:addKeyword({ "mission QuestValue(293)=14" }, StdModule.say, { npcHandler = npcHandler, text = 'Now that the false cult was stopped, we need to strengthen the spirit of my people. We need a symbol of our faith that {ape people} can see and touch ...' })
+keywordHandler:addKeyword({ "mission QuestValue(293)=15 QuestGet a hair of holy ape from forbidden land in east. Speak with blind prophet in cave." }, StdModule.say, { npcHandler = npcHandler, text = 'Get a hair of {holy} ape from forbidden land in east. Speak with blind prophet in cave.' })
 keywordHandler:addKeyword({ "mission QuestValue(293)=16" }, StdModule.say, { npcHandler = npcHandler, text = 'You have proven yourself a friend, me will grant you permission to enter the deepest catacombs under Banuta which we have sealed in the past ...' })
 keywordHandler:addKeyword({ "mission QuestValue(293)=17 QuestMe know its much me asked for but go into the deepest catacombs under Banuta and destroy the monument of the serpent god." }, StdModule.say, { npcHandler = npcHandler, text = 'Me know its much me asked for but go into the deepest catacombs under Banuta and destroy the monument of the serpent god.' })
-keywordHandler:addKeyword({ "mission QuestValue(293)=17 QuestFinally my people are safe! You have done incredible good for ape people and one day even me brethren will recognise that ..." }, StdModule.say, { npcHandler = npcHandler, text = 'Finally my people are safe! You have done incredible good for ape people and one day even me brethren will recognise that ...' })
-keywordHandler:addKeyword({ "mission QuestValue(293)=18" }, StdModule.say, { npcHandler = npcHandler, text = 'No more missions await you right now, friend. Perhaps you want to check me offers for special friends.' })
-keywordHandler:addKeyword({ "offer QuestValue(293)>11 QuestVaMe offer tasty bananas." }, StdModule.say, { npcHandler = npcHandler, text = 'Me offer tasty bananas.' })
-keywordHandler:addKeyword({ "offer QuestValue(293)>17" }, StdModule.say, { npcHandler = npcHandler, text = 'Me offer tasty bananas. Me also sell statues of holy apes of wisdom. Statue of no talking, statue of no hearing, statue of no seeing.' })
-keywordHandler:addKeyword({ "statue QuestValue(293)>17" }, StdModule.say, { npcHandler = npcHandler, text = 'Me sell statues of holy apes of wisdom. Statue of no speaking, statue of no hearing, statue of no seeing.' })
+keywordHandler:addKeyword({ "mission QuestValue(293)=17 QuestFinally my people are safe! You have done incredible good for ape people and one day even me brethren will recognise that ..." }, StdModule.say, { npcHandler = npcHandler, text = 'Finally my people are safe! You have done incredible good for {ape people} and one day even me brethren will recognise that ...' })
+keywordHandler:addKeyword({ "mission QuestValue(293)=18" }, StdModule.say, { npcHandler = npcHandler, text = 'No more {missions} await you right now, friend. Perhaps you want to check me offers for special friends.' })
+keywordHandler:addKeyword({ "offer QuestValue(293)>11 QuestVaMe offer tasty bananas." }, StdModule.say, { npcHandler = npcHandler, text = 'Me offer tasty {bananas}.' })
+keywordHandler:addKeyword({ "offer QuestValue(293)>17" }, StdModule.say, { npcHandler = npcHandler, text = 'Me offer tasty {bananas}. Me also sell statues of {holy} apes of wisdom. Statue of no talking, statue of no hearing, statue of no seeing.' })
+keywordHandler:addKeyword({ "statue QuestValue(293)>17" }, StdModule.say, { npcHandler = npcHandler, text = 'Me sell statues of {holy} apes of wisdom. Statue of no speaking, statue of no hearing, statue of no seeing.' })
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 

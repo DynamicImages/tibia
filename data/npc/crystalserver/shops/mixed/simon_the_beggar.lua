@@ -41,7 +41,7 @@ npcConfig.voices = {
 	interval = 15000,
 	chance = 50,
 	{ text = "Alms! Alms for the poor!" },
-	{ text = "Sir, Ma'am, have a gold coin to spare?" },
+	{ text = "Sir, Ma'am, have a {gold} coin to spare?" },
 	{ text = "I need help! Please help me!" },
 }
 
@@ -89,7 +89,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			end
 		end
 	elseif MsgContains(message, "100 ape fur") then
-		npcHandler:say("Have you brought me the 100 pieces of ape fur and 20000 gold pieces?", npc, creature)
+		npcHandler:say("Have you brought me the 100 pieces of ape fur and 20000 {gold} pieces?", npc, creature)
 		npcHandler:setTopic(playerId, 3)
 	elseif MsgContains(message, "beard") then
 		if player:getSex() == PLAYERSEX_MALE then
@@ -137,7 +137,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			if player:getSex() == PLAYERSEX_MALE then
 				npcHandler:say({
 					"I can mix a secret potion which will increase your facial hair growth enormously. I call it 'Instabeard'. However, it requires certain ingredients. ...",
-					"For the small fee of 20000 gold pieces I will help you mix this potion. Just bring me 100 pieces of ape fur, which are necessary to create this potion. ...",
+					"For the small fee of 20000 {gold} pieces I will help you mix this potion. Just bring me 100 pieces of ape fur, which are necessary to create this potion. ...",
 					"Do we have a deal?",
 				}, npc, creature)
 				npcHandler:setTopic(playerId, 2)
@@ -145,7 +145,7 @@ local function creatureSayCallback(npc, creature, type, message)
 				npcHandler:say({
 					"I can mix a secret potion which increases facial hair growth enormously. I call it 'Instabeard'. However, I fear it works only for men. ...",
 					"Even if it worked on girls, I'd rather not be responsible for you ruining your pretty face. I have an idea though. If you help me brew one of these potions, I will sell something nice to you. ...",
-					"I still have a pretty gypsy dress and a pearl necklace somewhere, which you could wear instead of this ragged skirt. For the small fee of 20000 gold pieces, it'd be yours. ...",
+					"I still have a pretty gypsy dress and a pearl necklace somewhere, which you could wear instead of this ragged skirt. For the small fee of 20000 {gold} pieces, it'd be yours. ...",
 					"You only have to bring me 100 pieces of ape fur, so I can brew the potion. Do we have a deal?",
 				}, npc, creature)
 				npcHandler:setTopic(playerId, 2)
@@ -190,7 +190,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	elseif MsgContains(message, "yes") then
 		if npcHandler:getTopic(playerId) == 5 then
 			npcHandler:say({
-				"When I was wandering around in Tibia, I lost my favourite staff somewhere in the northern ruins in Edron. ...",
+				"When I was wandering around in {Tibia}, I lost my favourite staff somewhere in the northern ruins in Edron. ...",
 				"Uh, don't ask me what I was doing there... sort of a pilgrimage. Well anyway, if you could bring that staff back to me, I promise I'll give you my current one. ...",
 				"What do you say?",
 			}, npc, creature)
@@ -235,7 +235,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:setTopic(playerId, 8)
 		end
 	elseif MsgContains(message, "help") then
-		npcHandler:say("I need gold. Can you spare 100 gold pieces for me?", npc, creature)
+		npcHandler:say("I need {gold}. Can you spare 100 {gold} pieces for me?", npc, creature)
 		npcHandler:setTopic(playerId, 9)
 	elseif MsgContains(message, "yes") then
 		if npcHandler:getTopic(playerId) == 8 then
@@ -263,7 +263,7 @@ local function creatureSayCallback(npc, creature, type, message)
 				npcHandler:setTopic(playerId, 0)
 				return true
 			end
-			npcHandler:say("Thank you very much. Can you spare 500 more gold pieces for me? I will give you a nice hint.", npc, creature)
+			npcHandler:say("Thank you very much. Can you spare 500 more {gold} pieces for me? I will give you a nice hint.", npc, creature)
 			npcHandler:setTopic(playerId, 10)
 		elseif npcHandler:getTopic(playerId) == 10 then
 			if not player:removeMoneyBank(500) then
@@ -272,13 +272,13 @@ local function creatureSayCallback(npc, creature, type, message)
 				return true
 			end
 			npcHandler:say({
-				"That's great! I have stolen something from Dermot.",
-				"You can buy it for 200 gold. Do you want to buy it?",
+				"That's great! I have stolen something from {Dermot}.",
+				"You can buy it for 200 {gold}. Do you want to buy it?",
 			}, npc, creature)
 			npcHandler:setTopic(playerId, 11)
 		elseif npcHandler:getTopic(playerId) == 11 then
 			if not player:removeMoneyBank(200) then
-				npcHandler:say("Pah! I said 200 gold. You don't have that much.", npc, creature)
+				npcHandler:say("Pah! I said 200 {gold}. You don't have that much.", npc, creature)
 				npcHandler:setTopic(playerId, 0)
 				return true
 			end
@@ -286,7 +286,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			if key then
 				key:setActionId(3940)
 			end
-			npcHandler:say("Now you own the hot key.", npc, creature)
+			npcHandler:say("Now you own the hot {key}.", npc, creature)
 			npcHandler:setTopic(playerId, 0)
 		end
 	end
@@ -314,27 +314,27 @@ end
 
 
 -- npc-converter additions (add-only merge; per-line provenance in report.md)
-keywordHandler:addKeyword({ "beggar" }, StdModule.say, { npcHandler = npcHandler, text = "I have no gold and no job, so I am a beggar." })
-keywordHandler:addKeyword({ "dermot" }, StdModule.say, { npcHandler = npcHandler, text = "The magistrate of the village. I heard he is selling something for the Fibula Dungeon." })
-keywordHandler:addKeyword({ "dungeon" }, StdModule.say, { npcHandler = npcHandler, text = "I heard a lot about the Fibula Dungeon. But I never was there." })
-keywordHandler:addKeyword({ "fibula" }, StdModule.say, { npcHandler = npcHandler, text = "I hate Fibula. Too many wolves are here." })
-keywordHandler:addKeyword({ "flute" }, StdModule.say, { npcHandler = npcHandler, text = "Har, har. The stupid Dermot lost his flute. I know that some minotaurs have it in their treasure room." })
-keywordHandler:addKeyword({ "giant spider" }, StdModule.say, { npcHandler = npcHandler, text = "I know that terrible monster. It killed the fishers on the isle to the north" })
-keywordHandler:addKeyword({ "gold" }, StdModule.say, { npcHandler = npcHandler, text = "I need gold. I love gold. I need help." })
-keywordHandler:addKeyword({ "jetty" }, StdModule.say, { npcHandler = npcHandler, text = "I hate this jetty. I have never seen a ship here." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I have no job. I am a beggar." })
-keywordHandler:addKeyword({ "key" }, StdModule.say, { npcHandler = npcHandler, text = "Key? There are a lot of keys. Please change the topic." })
-keywordHandler:addKeyword({ "mino" }, StdModule.say, { npcHandler = npcHandler, text = "Very rich monsters. But they are too strong for me. However, there are even stronger monsters." })
-keywordHandler:addKeyword({ "minotaurs" }, StdModule.say, { npcHandler = npcHandler, text = "Very rich monsters. But they are too strong for me. However there are even strongers monsters." })
-keywordHandler:addKeyword({ "monster" }, StdModule.say, { npcHandler = npcHandler, text = "The strongest monster I know is the giant spider." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Simon. I am a very poor man." })
-keywordHandler:addKeyword({ "ship" }, StdModule.say, { npcHandler = npcHandler, text = "There is a large sea-monster outside. I think there is no gritty captain to sail in this quarter." })
-keywordHandler:addKeyword({ "shovel" }, StdModule.say, { npcHandler = npcHandler, text = "Do you want to buy a shovel for 50 {gold}? Ask me for a trade." })
-keywordHandler:addKeyword({ "simon" }, StdModule.say, { npcHandler = npcHandler, text = "I am Simon. The poorest human all over the continent." })
-keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "Hehe, do you have a shovel? I can sell you a shovel if you want to return to Tibia." })
-keywordHandler:addKeyword({ "timur" }, StdModule.say, { npcHandler = npcHandler, text = "I hate Timur. He is too expensive. But sometimes I find maces and hatchets. Timur is buying these items." })
+keywordHandler:addKeyword({ "beggar" }, StdModule.say, { npcHandler = npcHandler, text = "I have no {gold} and no {job}, so I am a {beggar}." })
+keywordHandler:addKeyword({ "dermot" }, StdModule.say, { npcHandler = npcHandler, text = "The magistrate of the {village}. I heard he is selling something for the {Fibula} {Dungeon}." })
+keywordHandler:addKeyword({ "dungeon" }, StdModule.say, { npcHandler = npcHandler, text = "I heard a lot about the {Fibula} {Dungeon}. But I never was there." })
+keywordHandler:addKeyword({ "fibula" }, StdModule.say, { npcHandler = npcHandler, text = "I hate {Fibula}. Too many wolves are here." })
+keywordHandler:addKeyword({ "flute" }, StdModule.say, { npcHandler = npcHandler, text = "Har, har. The stupid {Dermot} lost his {flute}. I know that some {minotaurs} have it in their {treasure} room." })
+keywordHandler:addKeyword({ "giant spider" }, StdModule.say, { npcHandler = npcHandler, text = "I know that terrible {monster}. It killed the fishers on the isle to the north" })
+keywordHandler:addKeyword({ "gold" }, StdModule.say, { npcHandler = npcHandler, text = "I need {gold}. I love {gold}. I need help." })
+keywordHandler:addKeyword({ "jetty" }, StdModule.say, { npcHandler = npcHandler, text = "I hate this {jetty}. I have never seen a {ship} here." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I have no {job}. I am a {beggar}." })
+keywordHandler:addKeyword({ "key" }, StdModule.say, { npcHandler = npcHandler, text = "{Key}? There are a lot of {keys}. Please change the topic." })
+keywordHandler:addKeyword({ "mino" }, StdModule.say, { npcHandler = npcHandler, text = "Very rich {monsters}. But they are too strong for me. However, there are even stronger {monsters}." })
+keywordHandler:addKeyword({ "minotaurs" }, StdModule.say, { npcHandler = npcHandler, text = "Very rich {monsters}. But they are too strong for me. However there are even strongers {monsters}." })
+keywordHandler:addKeyword({ "monster" }, StdModule.say, { npcHandler = npcHandler, text = "The strongest {monster} I know is the {giant spider}." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My {name} is {Simon}. I am a very poor man." })
+keywordHandler:addKeyword({ "ship" }, StdModule.say, { npcHandler = npcHandler, text = "There is a large sea-{monster} outside. I think there is no gritty captain to sail in this quarter." })
+keywordHandler:addKeyword({ "shovel" }, StdModule.say, { npcHandler = npcHandler, text = "Do you want to buy a {shovel} for 50 {gold}? Ask me for a {trade}." })
+keywordHandler:addKeyword({ "simon" }, StdModule.say, { npcHandler = npcHandler, text = "I am {Simon}. The poorest human all over the continent." })
+keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "Hehe, do you have a {shovel}? I can sell you a {shovel} if you want to return to {Tibia}." })
+keywordHandler:addKeyword({ "timur" }, StdModule.say, { npcHandler = npcHandler, text = "I hate {Timur}. He is too expensive. But sometimes I find maces and hatchets. {Timur} is buying these items." })
 keywordHandler:addKeyword({ "treasure" }, StdModule.say, { npcHandler = npcHandler, text = "I know there are two rooms. And I know you can pass only the first door. The second door can't be opened." })
-keywordHandler:addKeyword({ "village" }, StdModule.say, { npcHandler = npcHandler, text = "To the north is the village Fibula. A very small village." })
+keywordHandler:addKeyword({ "village" }, StdModule.say, { npcHandler = npcHandler, text = "To the north is the {village} {Fibula}. A very small {village}." })
 keywordHandler:addKeyword({ "wolf" }, StdModule.say, { npcHandler = npcHandler, text = "Please kill them ... ALL." })
 npcHandler:setMessage(MESSAGE_GREET, "Hello |PLAYERNAME|. I am a poor man. Please help me.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Have a nice day.")

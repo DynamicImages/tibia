@@ -170,7 +170,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			if player:removeItem(8772, 1) then
 				player:addItem(8773, 1)
 				player:setStorageValue(JimmyMission, 3)
-				npcHandler:say("Good job my friend, and thank you for your help. Here, take Iriana's chest. Maybe we'll meet again |PLAYERNAME|. Good bye.", npc, creature)
+				npcHandler:say("Good {job} my friend, and thank you for your help. Here, take Iriana's chest. Maybe we'll meet again |PLAYERNAME|. Good bye.", npc, creature)
 			else
 				npcHandler:say("Get me a crate of food out of his stock and bring it to me. Ask me about the {quest} when you have it.", npc, creature)
 			end
@@ -192,7 +192,7 @@ keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, t
 keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "People call me Jimmy Swiftfinger." })
 keywordHandler:addKeyword({ "ninja" }, StdModule.say, { npcHandler = npcHandler, text = "What's that? Never heard of it." })
 keywordHandler:addKeyword({ "yalahar" }, StdModule.say, { npcHandler = npcHandler, text = "This city is a huge jail with its keepers in the middle. I've never seen its former brilliance so I rather see it in a negative light." })
-keywordHandler:addKeyword({ "dwarf" }, StdModule.say, { npcHandler = npcHandler, text = "Some dwarfs live in Yalahar but they are not very talkative. I have no clue where they came from." })
+keywordHandler:addKeyword({ "dwarf" }, StdModule.say, { npcHandler = npcHandler, text = "Some {dwarfs} live in {Yalahar} but they are not very talkative. I have no clue where they came from." })
 keywordHandler:addKeyword({ "beregar" }, StdModule.say, { npcHandler = npcHandler, text = "Never heard of that." })
 keywordHandler:addKeyword({ "mistrock" }, StdModule.say, { npcHandler = npcHandler, text = "This island is weird. It's definitely no ordinary mist that covers the island most of the days. To me it looks more like....steam from a chimney." })
 keywordHandler:addKeyword({ "fenrock" }, StdModule.say, { npcHandler = npcHandler, text = "I've never been there because there is no reason to go. It is cold and the island is small and meagre." })
@@ -205,10 +205,10 @@ keywordHandler:addKeyword({ "sunken quarter" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = {
 		"A smart person like you has surely seen that most of the city has grown larger than the island it was built on. The Yalahari built metal construction to enlarge the city. ...",
-		"Well, in the case of the sunken quarter, it didn't work out. The whole quarter broke away and sunk into the sea.",
+		"Well, in the case of the {sunken quarter}, it didn't work out. The whole quarter broke away and sunk into the sea.",
 	},
 })
-keywordHandler:addKeyword({ "foreigner quarter" }, StdModule.say, { npcHandler = npcHandler, text = "The foreigner quarter is almost as shabby as the trade quarter. Be careful there or you might get in trouble." })
+keywordHandler:addKeyword({ "foreigner quarter" }, StdModule.say, { npcHandler = npcHandler, text = "The {foreigner quarter} is almost as shabby as the trade quarter. Be careful there or you might get in trouble." })
 keywordHandler:addKeyword({ "arena quarter" }, StdModule.say, { npcHandler = npcHandler, text = "I like the zoo quarter. I often go there and watch the animals. One advice, though: Stay away from the arena! The gladiators there are always up for a fight and there are rumours about some very strong undead gladiators deep down under the arena." })
 
 -- npcType registering the npcConfig table

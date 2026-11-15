@@ -29,7 +29,7 @@ local npcHandler = NpcHandler:new(keywordHandler)
 npcConfig.voices = {
 	interval = 15000,
 	chance = 50,
-	{ text = "Passages to Edron, Darashia, Thais and Venore." },
+	{ text = "{Passages} to {Edron}, {Darashia}, {Thais} and {Venore}." },
 }
 
 local keywordHandler = KeywordHandler:new()
@@ -61,7 +61,7 @@ end
 
 -- Travel
 local function addTravelKeyword(keyword, cost, destination)
-	local travelKeyword = keywordHandler:addKeyword({ keyword }, StdModule.say, { npcHandler = npcHandler, text = "Do you seek a passage to " .. keyword:titleCase() .. " for |TRAVELCOST|?", cost = cost, discount = "postman" })
+	local travelKeyword = keywordHandler:addKeyword({ keyword }, StdModule.say, { npcHandler = npcHandler, text = "Do you seek a {passage} to " .. keyword:titleCase() .. " for |TRAVELCOST|?", cost = cost, discount = "postman" })
 	travelKeyword:addChildKeyword({ "yes" }, StdModule.travel, { npcHandler = npcHandler, premium = true, cost = cost, discount = "postman", destination = destination })
 	travelKeyword:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, text = "We would like to serve you some time.", reset = true })
 end
@@ -72,7 +72,7 @@ addTravelKeyword("darashia", 120, Position(33289, 32481, 6)) -- {x = 33289, y = 
 addTravelKeyword("thais", 130, Position(32310, 32210, 6)) --
 
 -- Darashia
-local travelNode = keywordHandler:addKeyword({ "darashia" }, StdModule.say, { npcHandler = npcHandler, text = "Do you seek a passage to Darashia for |TRAVELCOST|?", cost = 0, discount = "postman" })
+local travelNode = keywordHandler:addKeyword({ "darashia" }, StdModule.say, { npcHandler = npcHandler, text = "Do you seek a {passage} to {Darashia} for |TRAVELCOST|?", cost = 0, discount = "postman" })
 local childTravelNode = travelNode:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "I warn you! This route is haunted by a ghostship. Do you really want to go there?" })
 childTravelNode:addChildKeyword({ "yes" }, StdModule.travel, {
 	npcHandler = npcHandler,
@@ -92,10 +92,10 @@ keywordHandler:addKeyword({ "kick" }, StdModule.kick, { npcHandler = npcHandler,
 -- Basic
 keywordHandler:addKeyword({ "sail" }, StdModule.say, { npcHandler = npcHandler, text = "Where do you want to go? To {Edron}, {Darashia} or {Venore}?" })
 keywordHandler:addKeyword({ "passage" }, StdModule.say, { npcHandler = npcHandler, text = "Where do you want to go? To {Edron}, {Darashia} or {Venore}?" })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am the captain of this ship." })
-keywordHandler:addKeyword({ "captain" }, StdModule.say, { npcHandler = npcHandler, text = "I am the captain of this ship." })
-keywordHandler:addKeyword({ "venore" }, StdModule.say, { npcHandler = npcHandler, text = "This is Venore. Where do you want to go?" })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Captain Pelagia from the Royal Tibia Line." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am the {captain} of this ship." })
+keywordHandler:addKeyword({ "captain" }, StdModule.say, { npcHandler = npcHandler, text = "I am the {captain} of this ship." })
+keywordHandler:addKeyword({ "venore" }, StdModule.say, { npcHandler = npcHandler, text = "This is {Venore}. Where do you want to go?" })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My {name} is {Captain} Pelagia from the Royal Tibia Line." })
 
 npcHandler:setMessage(MESSAGE_GREET, "Welcome on board, |PLAYERNAME|. Where can I {sail} you today?")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye. Recommend us if you were satisfied with our service.")

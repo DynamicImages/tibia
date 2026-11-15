@@ -52,36 +52,36 @@ end
 
 -- Classic dialogue ported from Maria.lua (dialect-shadow sweep):
 -- the crystal file answered none of these; wording is the classic's own.
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am running this upper part of the Hard Rock Tavern." })
-keywordHandler:addKeyword({ "tavern" }, StdModule.say, { npcHandler = npcHandler, text = "I am running this upper part of the Hard Rock Tavern." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am running this {upper part} of the Hard Rock {Tavern}." })
+keywordHandler:addKeyword({ "tavern" }, StdModule.say, { npcHandler = npcHandler, text = "I am running this {upper part} of the Hard Rock {Tavern}." })
 keywordHandler:addKeyword({ "strange fellow" }, StdModule.say, { npcHandler = npcHandler, text = "I don't know him. He seems very nervous and hes always fumbling around with this suspicious hat." })
 keywordHandler:addKeyword({ "david" }, StdModule.say, { npcHandler = npcHandler, text = "I am sorry but I don't know him personaly. I heared he entertained people here long before I moved to Venore." })
 keywordHandler:addKeyword({ "brassacres" }, StdModule.say, { npcHandler = npcHandler, text = "I am sorry but I don't know him personaly. I heared he entertained people here long before I moved to Venore." })
-keywordHandler:addKeyword({ "upper part" }, StdModule.say, { npcHandler = npcHandler, text = "Yes, that's here. Below is the Pit Tavern for those fighters that use the pits." })
+keywordHandler:addKeyword({ "upper part" }, StdModule.say, { npcHandler = npcHandler, text = "Yes, that's here. Below is the Pit {Tavern} for those fighters that use the {pits}." })
 keywordHandler:addKeyword({ "pits" }, StdModule.say, { npcHandler = npcHandler, text = "Well, they do a lot of fighting down there." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am Maria." })
-keywordHandler:addKeyword({ "maria" }, StdModule.say, { npcHandler = npcHandler, text = "Yes, I am Maria, Maria Corona." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am {Maria}." })
+keywordHandler:addKeyword({ "maria" }, StdModule.say, { npcHandler = npcHandler, text = "Yes, I am {Maria}, {Maria} Corona." })
 keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Don't be that hasty." })
-keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, text = "In Venore, everyone is a king ... until he runs out of luck or money." })
-keywordHandler:addKeyword({ "tibianus" }, StdModule.say, { npcHandler = npcHandler, text = "In Venore, everyone is a king ... until he runs out of luck or money." })
+keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, text = "In Venore, everyone is a {king} ... until he runs out of luck or money." })
+keywordHandler:addKeyword({ "tibianus" }, StdModule.say, { npcHandler = npcHandler, text = "In Venore, everyone is a {king} ... until he runs out of luck or money." })
 keywordHandler:addKeyword({ "army" }, StdModule.say, { npcHandler = npcHandler, text = "Good fighters need good entertainment. That's what they get here." })
 keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, text = "I think he's more a Thaian problem." })
 keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "I'd rather have a stainless steel cooking pan than such a knife." })
 keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, text = "It's a shame that this lousy city is the heart of the kingdom." })
-keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "In the long run it's money that rules everything in Tibia." })
+keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "In the long run it's money that rules everything in {Tibia}." })
 keywordHandler:addKeyword({ "carlin" }, StdModule.say, { npcHandler = npcHandler, text = "As far as the merchants say it's economically unimportant." })
 keywordHandler:addKeyword({ "amazon" }, StdModule.say, { npcHandler = npcHandler, text = "I can only hope those wild women don't scare away more customers than come here in order to fight against them." })
-keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, text = "Bah, only the usual swampelves stories." })
-keywordHandler:addKeyword({ "rumo" }, StdModule.say, { npcHandler = npcHandler, text = "Bah, only the usual swampelves stories." })
+keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, text = "Bah, only the usual {swampelves} stories." })
+keywordHandler:addKeyword({ "rumo" }, StdModule.say, { npcHandler = npcHandler, text = "Bah, only the usual {swampelves} stories." })
 keywordHandler:addKeyword({ "swampelves" }, StdModule.say, { npcHandler = npcHandler, text = "Well there's a hidden city called Shadowthorn of those warlike elves in the swamps. They are not amused of civilisation at their doorsteps and have been plotting against Venore for years." })
-keywordHandler:addKeyword({ "buy" }, StdModule.say, { npcHandler = npcHandler, text = "Food and drinks as much as you can pay for." })
-keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "Food and drinks as much as you can pay for." })
-keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "Food and drinks as much as you can pay for." })
+keywordHandler:addKeyword({ "buy" }, StdModule.say, { npcHandler = npcHandler, text = "{Food} and {drinks} as much as you can pay for." })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "{Food} and {drinks} as much as you can pay for." })
+keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "{Food} and {drinks} as much as you can pay for." })
 keywordHandler:addKeyword({ "food" }, StdModule.say, { npcHandler = npcHandler, text = "We offer cookies, bread, cheese, ham, and meat, as well as eggs and tomatoes." })
 keywordHandler:addKeyword({ "drink" }, StdModule.say, { npcHandler = npcHandler, text = "Do you want beer, wine, lemonade, or water?" })
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
-npcHandler:setMessage(MESSAGE_GREET, "The Hard Rock Tavern greets you, |PLAYERNAME|.")
+npcHandler:setMessage(MESSAGE_GREET, "The Hard Rock {Tavern} greets you, |PLAYERNAME|.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, |PLAYERNAME|. Tell your friends about us and visit us again.")
 
 npcConfig.shop = {
@@ -113,12 +113,12 @@ npcType.onCheckItem = function(npc, player, clientId, subType) end
 npcConfig.voices = {
 	interval = 15000,
 	chance = 50,
-	{ text = "Hello, hello! Put your feet up and relax in the Hard Rock Tavern." },
+	{ text = "Hello, hello! Put your feet up and relax in the Hard Rock {Tavern}." },
 }
 
 -- npc-converter additions (add-only merge; per-line provenance in report.md)
-keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "Food and drinks as much as you can pay for." })
-keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "Food and drinks as much as you can pay for." })
-keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "Bah, only the usual swampelves stories." })
-keywordHandler:addKeyword({ "rumors" }, StdModule.say, { npcHandler = npcHandler, text = "Bah, only the usual swampelves stories." })
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "{Food} and {drinks} as much as you can pay for." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "{Food} and {drinks} as much as you can pay for." })
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "Bah, only the usual {swampelves} stories." })
+keywordHandler:addKeyword({ "rumors" }, StdModule.say, { npcHandler = npcHandler, text = "Bah, only the usual {swampelves} stories." })
 npcType:register(npcConfig)

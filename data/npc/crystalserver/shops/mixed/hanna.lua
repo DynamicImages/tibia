@@ -26,7 +26,7 @@ npcConfig.flags = {
 npcConfig.voices = {
 	interval = 15000,
 	chance = 50,
-	{ text = "Gems and jewellery! Best prices in town!" },
+	{ text = "{Gems} and jewellery! Best prices in town!" },
 }
 
 local keywordHandler = KeywordHandler:new()
@@ -96,7 +96,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			elseif player:getItemCount(5902) < 50 then
 				npcHandler:say("Sorry, but you don't have enough honeycombs.", npc, creature)
 			else
-				npcHandler:say("Great job! That must have taken a lot of work. Okay, you put it like this... then glue like this... here!", npc, creature)
+				npcHandler:say("Great {job}! That must have taken a lot of work. Okay, you put it like this... then glue like this... here!", npc, creature)
 				player:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
 				player:removeItem(3374, 1)
 				player:removeItem(5902, 50)
@@ -107,7 +107,7 @@ local function creatureSayCallback(npc, creature, type, message)
 				player:setStorageValue(Storage.Quest.U7_8.CitizenOutfits.AddonHat, 2)
 			end
 		else
-			npcHandler:say("Maybe another time.", npc, creature)
+			npcHandler:say("Maybe another {time}.", npc, creature)
 		end
 		npcHandler:setTopic(playerId, 0)
 	end
@@ -115,24 +115,24 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am a jeweler. Maybe you want to have a look at my wonderful offers." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am a jeweler. Maybe you want to have a look at my wonderful {offers}." })
 keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am Hanna." })
 -- Classic dialogue ported from data/npc/scripts/Hanna.lua (dialect-residual c4u):
 -- jeweller talk; 'job'/'name' already answered above. Crystal gem shop
 -- and the Citizen Outfits hat addon flow stand.
-keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you various gems, pearls or some wonderful jewels." })
-keywordHandler:addKeyword({ "pearl" }, StdModule.say, { npcHandler = npcHandler, text = "There are white and black pearls you can buy or sell." })
-keywordHandler:addKeyword({ "talon" }, StdModule.say, { npcHandler = npcHandler, text = "I don't trade or work with these magic gems. It's better you ask a mage about this." })
-keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you various gems, pearls or some wonderful jewels." })
-keywordHandler:addKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you various gems, pearls or some wonderful jewels." })
-keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you various gems, pearls or some wonderful jewels." })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I can {offer} you various {gems}, {pearls} or some wonderful jewels." })
+keywordHandler:addKeyword({ "pearl" }, StdModule.say, { npcHandler = npcHandler, text = "There are white and black {pearls} you can buy or {sell}." })
+keywordHandler:addKeyword({ "talon" }, StdModule.say, { npcHandler = npcHandler, text = "I don't {trade} or work with these magic {gems}. It's better you ask a mage about this." })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "I can {offer} you various {gems}, {pearls} or some wonderful jewels." })
+keywordHandler:addKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, text = "I can {offer} you various {gems}, {pearls} or some wonderful jewels." })
+keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "I can {offer} you various {gems}, {pearls} or some wonderful jewels." })
 keywordHandler:addKeyword({ "jewl" }, StdModule.say, { npcHandler = npcHandler, text = "Currently you can purchase wedding rings, golden amulets, and ruby necklaces." })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Currently it is |TIME|." })
-keywordHandler:addKeyword({ "gem" }, StdModule.say, { npcHandler = npcHandler, text = "You can buy and sell small diamonds, sapphires, rubies, emeralds, and amethysts." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Currently it is |{TIME}|." })
+keywordHandler:addKeyword({ "gem" }, StdModule.say, { npcHandler = npcHandler, text = "You can buy and {sell} small diamonds, sapphires, rubies, emeralds, and amethysts." })
 
-npcHandler:setMessage(MESSAGE_GREET, "Oh, please come in, |PLAYERNAME|. What do you need? Have a look at my wonderful {offers} in gems and jewellery.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye.")
+npcHandler:setMessage(MESSAGE_GREET, "Oh, please come in, |PLAYERNAME|. What do you need? Have a look at my wonderful {offers} in {gems} and jewellery.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "{Good} bye.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "{Good} bye.")
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)

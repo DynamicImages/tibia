@@ -28,8 +28,8 @@ npcConfig.voices = {
 	chance = 50,
 	{ text = "I'm informed about the status the world is in. If you have questions, let me know." },
 	{ text = "Need some help finding your way through Liberty Bay? Let me assist you." },
-	{ text = "Free escort to the depot for newcomers!" },
-	{ text = "Hello, is this your first visit to Liberty Bay? I can show you around the town." },
+	{ text = "Free escort to the {depot} for newcomers!" },
+	{ text = "Hello, is this your first visit to Liberty Bay? I can show you around the {town}." },
 }
 
 local keywordHandler = KeywordHandler:new()
@@ -89,7 +89,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		-- only re-asked the marks question and armed topic 1, so the
 		-- natural hi -> yes -> walk away delivered zero marks.)
 		npcHandler:say({
-			"Currently, I can tell you all about the town, its temple, the bank, shops, spell trainers and the depot, as well as about the world status.",
+			"Currently, I can tell you all about the {town}, its {temple}, the {bank}, {shops}, spell trainers and the {depot}, as well as about the world status.",
 			"Here you go.",
 		}, npc, creature)
 		local mark
@@ -107,22 +107,22 @@ local function creatureSayCallback(npc, creature, type, message)
 		end
 		npcHandler:setTopic(playerId, 0)
 	elseif MsgContains(message, "no") and npcHandler:getTopic(playerId) >= 1 then
-		npcHandler:say("Well, nothing wrong about exploring the town on your own. Let me know if you need something!", npc, creature)
+		npcHandler:say("Well, nothing wrong about exploring the {town} on your own. Let me know if you need something!", npc, creature)
 		npcHandler:setTopic(playerId, 0)
 	end
 	return true
 end
 
-keywordHandler:addKeyword({ "information" }, StdModule.say, { npcHandler = npcHandler, text = "Currently, I can tell you all about the town, its temple, the bank, shops, spell trainers and the depot, as well as about the world status." })
-keywordHandler:addKeyword({ "temple" }, StdModule.say, { npcHandler = npcHandler, text = "The temple is just north west of the depot. You can't miss it." })
-keywordHandler:addKeyword({ "bank" }, StdModule.say, { npcHandler = npcHandler, text = "Jefrey, our bank clerk, can be found inside the depot. Easy to find." })
+keywordHandler:addKeyword({ "information" }, StdModule.say, { npcHandler = npcHandler, text = "Currently, I can tell you all about the {town}, its {temple}, the {bank}, {shops}, spell trainers and the {depot}, as well as about the world status." })
+keywordHandler:addKeyword({ "temple" }, StdModule.say, { npcHandler = npcHandler, text = "The {temple} is just north west of the {depot}. You can't miss it." })
+keywordHandler:addKeyword({ "bank" }, StdModule.say, { npcHandler = npcHandler, text = "Jefrey, our {bank} clerk, can be found inside the {depot}. Easy to find." })
 keywordHandler:addKeyword({ "shops" }, StdModule.say, { npcHandler = npcHandler, text = "You can buy weapons, armor, tools, gems, magical equipment, furniture and food here." })
-keywordHandler:addKeyword({ "depot" }, StdModule.say, { npcHandler = npcHandler, text = "The depot is a place where you can safely store your belongings. You are also protected against attacks there. I escort newcomers there." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "Well, I'm a guide. I can mark important locations on your map and give you some information about the town. I do this for free, but I'm always happy about a small donation if you can spare some money." })
-keywordHandler:addKeyword({ "town" }, StdModule.say, { npcHandler = npcHandler, text = "This city has three main districts - a noble district, a merchant district and the slums. The class difference is clearly visible here. Most shops are in the merchant district. There are also large sugarcane plantations." })
+keywordHandler:addKeyword({ "depot" }, StdModule.say, { npcHandler = npcHandler, text = "The {depot} is a place where you can safely store your belongings. You are also protected against attacks there. I escort newcomers there." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "Well, I'm a guide. I can mark important locations on your map and give you some {information} about the {town}. I do this for free, but I'm always happy about a small donation if you can spare some money." })
+keywordHandler:addKeyword({ "town" }, StdModule.say, { npcHandler = npcHandler, text = "This city has three main districts - a noble district, a merchant district and the slums. The class difference is clearly visible here. Most {shops} are in the merchant district. There are also large sugarcane plantations." })
 keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I'm Davina. Glad to help you today." })
 
-npcHandler:setMessage(MESSAGE_GREET, "Hello there, |PLAYERNAME| and welcome to Liberty Bay! Would you like some information and a map guide?")
+npcHandler:setMessage(MESSAGE_GREET, "Hello there, |PLAYERNAME| and welcome to Liberty Bay! Would you like some {information} and a map guide?")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye and enjoy your stay in Liberty Bay, |PLAYERNAME|")
 

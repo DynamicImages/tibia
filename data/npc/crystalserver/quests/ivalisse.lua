@@ -67,7 +67,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	elseif MsgContains(message, "imbuing") or MsgContains(message, "imbuements") then
 		npcHandler:say({
 			"The astral Shapers had many ways to shape and refine weapons and equipment. They built shrines dedicated to this world's energies, focussing it and utilising it like a tool to enhance objects. ...",
-			"They called this process imbuing and perfected it throughout time. Remains of these shrines are scattered all over Tibia. ...",
+			"They called this process imbuing and perfected it throughout {time}. Remains of these shrines are scattered all over Tibia. ...",
 			"If you truly want to master this art, you will need to visit the various ancient sites related to the original Shaper imbuements. There is one for each element and we know of at least one other besides these. ...",
 			"The discovery of the foundations of this very temple we are standing in, was the key to access their legacy. It is now the center of all our efforts in getting closer to the astral predecessors. ...",
 			"They found ways to connect various sites with a system of gates, all concentrating energy to allow travel to far away places. The more we learn, the more we can restore of these ancient gateways. ...",
@@ -78,10 +78,10 @@ local function creatureSayCallback(npc, creature, type, message)
 	elseif MsgContains(message, "father") and npcHandler:getTopic(playerId) == 1 then
 		if player:getStorageValue(Storage.Quest.U8_54.TheNewFrontier.Questline) == 29 then
 			npcHandler:say({
-				"Papa- my father has recently started an adventure on his own. His name is Silus; he is a member of the Edron academy. ...",
+				"Papa- my father has recently started an adventure on his own. His {name} is {Silus}; he is a member of the Edron academy. ...",
 				"Ever since he joined what he called a 'special research division', he went on and on about Zao and how venturing there would help him get ahead. ...",
 				"You must know he lives for science, especially concerning faraway lands and cultures. He talked about the importance of practical field studies but, frankly, he isn't particularly cut out for that. ...",
-				"I know he has to focus to get his research done right now, and I simply cannot leave my duties in the temple. You seem like a person who travels a lot; would you be willing to help me?",
+				"I know he has to focus to get his research done right now, and I simply cannot leave my {duties} in the temple. You seem like a person who travels a lot; would you be willing to help me?",
 			}, npc, creature)
 			npcHandler:setTopic(playerId, 2)
 		elseif player:getStorageValue(Storage.Quest.U11_02.ForgottenKnowledge.Ivalisse) == 1 or player:getStorageValue(Storage.Quest.U11_02.ForgottenKnowledge.Chalice) == 1 then
@@ -89,7 +89,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:setTopic(playerId, 0)
 		elseif player:getStorageValue(Storage.Quest.U11_02.ForgottenKnowledge.DragonkingKilled) >= 1 and player:getStorageValue(Storage.Quest.U11_02.ForgottenKnowledge.Ivalisse) < 1 then
 			npcHandler:say({
-				"What? You're telling me you found father? How is he? What did papa say? A chalice? As a disguise? The whole time? ...",
+				"What? You're telling me you found father? How is he? What did papa say? A chalice? As a disguise? The whole {time}? ...",
 				"Well, I am not as much surprised as I am happy to hear that he's alright. You know, after the incident with the duck and the umbrella—it doesn't get to me that easily anymore. ...",
 				"Thank you very much for doing all this for me; I will be forever grateful. I have nothing to repay you with, but you are already blessed to have been able to lay eyes on the sacred Shaper ruins.",
 			}, npc, creature)
@@ -130,8 +130,8 @@ npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 -- Don't forget npcHandler = npcHandler in the parameters. It is required for all StdModule functions!
 keywordHandler:addKeyword({ "silus" }, StdModule.say, { npcHandler = npcHandler, text = "My {father}, can you tell me if he's alright?" })
 keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, text = "Alright then, you are very welcome to explore the temple!" })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Ivalisse." })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "There is always time to make a change." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My {name} is Ivalisse." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "There is always {time} to make a change." })
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "Besides my various {duties} in the temple, I also take care of visitors. Well, I would but right now I can't get my mind of how my {father}'s doing. I am sorry." })
 keywordHandler:addKeyword({ "duties" }, StdModule.say, { npcHandler = npcHandler, text = " I help linking the portals of this temple to other ancient sites of the {Astral Shapers}." })
 keywordHandler:addKeyword({ "duties" }, StdModule.say, { npcHandler = npcHandler, text = " I help linking the portals of this temple to other ancient sites of the {Astral Shapers}." })

@@ -88,7 +88,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		if npcHandler:getTopic(playerId) == 3 then
 			npcHandler:say({
 				"This... person... makes me want to... say something bad... must... control myself. <sweats> I really don't know what to do anymore. ...",
-				"I wonder if Ajax has an idea. Could you ask him about Gelagos?",
+				"I wonder if Ajax has an idea. Could you ask him about {Gelagos}?",
 			}, npc, creature)
 			npcHandler:setTopic(playerId, 4)
 		end

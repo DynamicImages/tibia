@@ -47,36 +47,36 @@ end
 
 keywordHandler:addKeyword({ "business" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "I am the leader of the Kuridai and the Az'irel of Ab'Dendriel. \z
-				Humans would call it {sheriff}, executioner, or avenger.",
+	text = "I am the leader of the {Kuridai} and the Az'irel of Ab'Dendriel. \z
+				{Humans} would call it {sheriff}, {executioner}, or {avenger}.",
 })
 keywordHandler:addKeyword({ "sheriff" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Sometimes people get imprisoned for some time. \z
-				True criminals will be cast out and for committing the worst crimes offenders are thrown into the hellgate.",
+	text = "Sometimes people get imprisoned for some {time}. \z
+				True criminals will be cast out and for committing the worst crimes offenders are thrown into the {hellgate}.",
 })
 keywordHandler:addKeyword({ "executioner" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Sometimes people get imprisoned for some time. \z
-				True criminals will be cast out and for committing the worst crimes offenders are thrown into the hellgate.",
+	text = "Sometimes people get imprisoned for some {time}. \z
+				True criminals will be cast out and for committing the worst crimes offenders are thrown into the {hellgate}.",
 })
 keywordHandler:addKeyword({ "avenger" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Sometimes people get imprisoned for some time. \z
-				True criminals will be cast out and for committing the worst crimes offenders are thrown into the hellgate.",
+	text = "Sometimes people get imprisoned for some {time}. \z
+				True criminals will be cast out and for committing the worst crimes offenders are thrown into the {hellgate}.",
 })
 keywordHandler:addKeyword({ "hellgate" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = "It was here among other structures, like the depot tower, before our people came here. \z
-				It's secured by a sealed door.",
+				It's secured by a {sealed} {door}.",
 })
 keywordHandler:addKeyword({ "sealed" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "For safety we keep the door to the hellgate locked all times. I have the {keys} to open it when needed.",
+	text = "For safety we keep the {door} to the {hellgate} locked all {times}. I have the {keys} to open it when needed.",
 })
 keywordHandler:addKeyword({ "door" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "For safety we keep the door to the hellgate locked all times. I have the {keys} to open it when needed.",
+	text = "For safety we keep the {door} to the {hellgate} locked all {times}. I have the {keys} to open it when needed.",
 })
 keywordHandler:addKeyword({ "name" }, StdModule.say, {
 	npcHandler = npcHandler,
@@ -92,7 +92,7 @@ keywordHandler:addKeyword({ "king" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "magic" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "I mastered some battle spells.",
+	text = "I mastered some battle {spells}.",
 })
 keywordHandler:addKeyword({ "time" }, StdModule.say, {
 	npcHandler = npcHandler,
@@ -100,23 +100,23 @@ keywordHandler:addKeyword({ "time" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "eloise" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "A human weakling, not much more.",
+	text = "A {human} weakling, not much more.",
 })
 keywordHandler:addKeyword({ "tibianus" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "A human weakling, not much more.",
+	text = "A {human} weakling, not much more.",
 })
 keywordHandler:addKeyword({ "druid" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Druidic magic is too peaceful for my taste.",
+	text = "Druidic {magic} is too peaceful for my taste.",
 })
 keywordHandler:addKeyword({ "sorcerer" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "I have seen human sorcerers doing some impressive things ... before they died.",
+	text = "I have seen {human} {sorcerers} doing some impressive things ... before they died.",
 })
 keywordHandler:addKeyword({ "dwarfs" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "We might use the shelter earth and hills provide us, but their obsession for metal is a waste of time.",
+	text = "We might use the shelter earth and hills provide us, but their obsession for metal is a waste of {time}.",
 })
 keywordHandler:addKeyword({ "trolls" }, StdModule.say, {
 	npcHandler = npcHandler,
@@ -133,12 +133,12 @@ keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "elves" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "My people are divided in castes in these times, until they comprehend \z
-				that only the way of the Kuridai can save us all.",
+	text = "My people are divided in castes in these {times}, until they comprehend \z
+				that only the way of the {Kuridai} can save us all.",
 })
 keywordHandler:addKeyword({ "cenath" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Arrogant bastards, but they wield quite powerful magic.",
+	text = "Arrogant bastards, but they wield quite powerful {magic}.",
 })
 keywordHandler:addKeyword({ "teshial" }, StdModule.say, {
 	npcHandler = npcHandler,
@@ -158,7 +158,7 @@ keywordHandler:addKeyword({ "carlin" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "venore" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "The merchants of venore provide us with some useful goods. \z
+	text = "The merchants of {venore} provide us with some useful goods. \z
 				Still I an convinced that they get more out of our bargain then we do.",
 })
 keywordHandler:addKeyword({ "thais" }, StdModule.say, {
@@ -171,38 +171,38 @@ keywordHandler:addKeyword({ "carlin" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "offer" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "I offer hardly anything except for knowledge of {spells}.",
+	text = "I {offer} hardly anything except for knowledge of {spells}.",
 })
 keywordHandler:addKeyword({ "buy" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "I offer hardly anything except for knowledge of {spells}.",
+	text = "I {offer} hardly anything except for knowledge of {spells}.",
 })
 keywordHandler:addKeyword({ "sell" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "I offer hardly anything except for knowledge of {spells}.",
+	text = "I {offer} hardly anything except for knowledge of {spells}.",
 })
 
 -- Spell teacher (ported from classic Elathriel.lua: druid spells,
 -- vocation 2; crystal node/learnSpell form mirrored from Azalea/Padreia)
-local node1 = keywordHandler:addKeyword({ "avalanche" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to learn {Avalanche} Rune spell for 1200 gold?" })
+local node1 = keywordHandler:addKeyword({ "avalanche" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to learn {Avalanche} Rune {spell} for 1200 gold?" })
 node1:addChildKeyword({ "yes" }, StdModule.learnSpell, { npcHandler = npcHandler, premium = false, spellName = "avalanche rune", vocation = { 2, 6 }, price = 1200, level = 30 })
 
-local node2 = keywordHandler:addKeyword({ "explosion" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to learn {Explosion} Rune spell for 1800 gold?" })
+local node2 = keywordHandler:addKeyword({ "explosion" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to learn {Explosion} Rune {spell} for 1800 gold?" })
 node2:addChildKeyword({ "yes" }, StdModule.learnSpell, { npcHandler = npcHandler, premium = false, spellName = "explosion rune", vocation = { 1, 2, 5, 6 }, price = 1800, level = 31 })
 
-local node3 = keywordHandler:addKeyword({ "heavy magic missile" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to learn {Heavy Magic Missile} Rune spell for 1500 gold?" })
+local node3 = keywordHandler:addKeyword({ "heavy magic missile" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to learn {Heavy Magic Missile} Rune {spell} for 1500 gold?" })
 node3:addChildKeyword({ "yes" }, StdModule.learnSpell, { npcHandler = npcHandler, premium = false, spellName = "heavy magic missile rune", vocation = { 1, 2, 5, 6 }, price = 1500, level = 25 })
 
-local node4 = keywordHandler:addKeyword({ "ice wave" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to learn {ice wave} magic spell for 850 gold?" })
+local node4 = keywordHandler:addKeyword({ "ice wave" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to learn {ice wave} {magic} {spell} for 850 gold?" })
 node4:addChildKeyword({ "yes" }, StdModule.learnSpell, { npcHandler = npcHandler, premium = false, spellName = "ice wave", vocation = { 2, 6 }, price = 850, level = 18 })
 
-local node5 = keywordHandler:addKeyword({ "light magic missile" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to learn {Light Magic Missile} Rune spell for 500 gold?" })
+local node5 = keywordHandler:addKeyword({ "light magic missile" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to learn {Light Magic Missile} Rune {spell} for 500 gold?" })
 node5:addChildKeyword({ "yes" }, StdModule.learnSpell, { npcHandler = npcHandler, premium = false, spellName = "light magic missile rune", vocation = { 1, 2, 5, 6 }, price = 500, level = 15 })
 
-local node6 = keywordHandler:addKeyword({ "stalagmite" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to learn {Stalagmite} Rune spell for 1400 gold?" })
+local node6 = keywordHandler:addKeyword({ "stalagmite" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to learn {Stalagmite} Rune {spell} for 1400 gold?" })
 node6:addChildKeyword({ "yes" }, StdModule.learnSpell, { npcHandler = npcHandler, premium = false, spellName = "stalagmite rune", vocation = { 1, 2, 5, 6 }, price = 1400, level = 24 })
 
-local node7 = keywordHandler:addKeyword({ "terra wave" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to learn {terra wave} magic spell for 2500 gold?" })
+local node7 = keywordHandler:addKeyword({ "terra wave" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to learn {terra wave} {magic} {spell} for 2500 gold?" })
 node7:addChildKeyword({ "yes" }, StdModule.learnSpell, { npcHandler = npcHandler, premium = false, spellName = "terra wave", vocation = { 2, 6 }, price = 2500, level = 38 })
 keywordHandler:addKeyword({ "attack spells" }, StdModule.say, { npcHandler = npcHandler, text = "In this category I have '{Ice Wave}' and '{Terra Wave}'." })
 keywordHandler:addKeyword({ "support spells" }, StdModule.say, { npcHandler = npcHandler, text = "In this category I have '{Avalanche}', '{Explosion}', '{Heavy Magic Missile}', '{Light Magic Missile}' and '{Stalagmite}'." })
@@ -218,7 +218,7 @@ local function creatureSayCallback(npc, creature, type, message)
 
 	if MsgContains(message, "key") then
 		npcHandler:say(
-			"If you are that curious, do you want to buy a key for 5000 gold? \z
+			"If you are that curious, do you want to {buy} a key for 5000 gold? \z
 						Don't blame me if you get sucked in.",
 			npc,
 			creature
@@ -257,31 +257,31 @@ keywordHandler:addGreetKeyword({ "ashari" }, {
 --Farewell message
 keywordHandler:addFarewellKeyword({ "asgha thrazi" }, {
 	npcHandler = npcHandler,
-	text = "Asha Thrazi, |PLAYERNAME|.",
+	text = "{Asha Thrazi}, |PLAYERNAME|.",
 })
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
 
 -- npc-converter additions (add-only merge; per-line provenance in report.md)
-keywordHandler:addKeyword({ "abdaisim" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Even more undecided then the deraisim." })
-keywordHandler:addKeyword({ "asha thrazi" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Asha Thrazi, stranger." })
-keywordHandler:addKeyword({ "crunor" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I have no use for the treething. I worship Mortiur, the ravager, of course." })
-keywordHandler:addKeyword({ "dwarf" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "We might use the shelter earth and hills provide us, but their obsession for metal is a waste of time." })
+keywordHandler:addKeyword({ "abdaisim" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Even more undecided then the {deraisim}." })
+keywordHandler:addKeyword({ "asha thrazi" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "{Asha Thrazi}, stranger." })
+keywordHandler:addKeyword({ "crunor" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I have no use for the treething. I worship {Mortiur}, the ravager, of course." })
+keywordHandler:addKeyword({ "dwarf" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "We might use the shelter earth and hills provide us, but their obsession for metal is a waste of {time}." })
 keywordHandler:addKeyword({ "human" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "They are useful ... and better stay useful." })
 keywordHandler:addKeyword({ "humans" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "They are useful ... and better stay useful." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am the leader of the Kuridai and the Az'irel of Ab'dendriel. Humans would call it sheriff, executioner, or avenger." })
-keywordHandler:addKeyword({ "mortiur" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The celestial paladin of revenge. He was one of the greatest elven wariors of all times." })
-keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "News are confidential and not your business." })
-keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "News are confidential and not your business." })
-keywordHandler:addKeyword({ "olrik" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "This human is too unimportant to be even mentioned." })
-keywordHandler:addKeyword({ "roderick" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "He is tolerated here as the spokesman of the thaian king." })
-keywordHandler:addKeyword({ "spell" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I teach the spells 'Light Magic Missile', 'Heavy Magic Missile', 'Fireball', 'Great Fireball', 'Fire Bomb', and 'Explosion'." })
-keywordHandler:addKeyword({ "spellbook" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I don't sell such stuff." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am the leader of the {Kuridai} and the Az'irel of Ab'dendriel. {Humans} would call it {sheriff}, {executioner}, or {avenger}." })
+keywordHandler:addKeyword({ "mortiur" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The celestial paladin of revenge. He was one of the greatest elven wariors of all {times}." })
+keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "{News} are confidential and not your {business}." })
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "{News} are confidential and not your {business}." })
+keywordHandler:addKeyword({ "olrik" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "This {human} is too unimportant to be even mentioned." })
+keywordHandler:addKeyword({ "roderick" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "He is tolerated here as the spokesman of the thaian {king}." })
+keywordHandler:addKeyword({ "spell" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I teach the {spells} '{Light Magic Missile}', '{Heavy Magic Missile}', 'Fireball', 'Great Fireball', 'Fire Bomb', and '{Explosion}'." })
+keywordHandler:addKeyword({ "spellbook" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I don't {sell} such stuff." })
 keywordHandler:addKeyword({ "troll" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Like all inferior races they can be at least used for something good. The other castes are just jealous about our use of them." })
 npcHandler:setMessage(MESSAGE_GREET, "Be greeted |PLAYERNAME|. What is your {business} near the {hellgate}?")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Asha Thrazi, stranger!")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Asha Thrazi, stranger!")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "{Asha Thrazi}, stranger!")
+npcHandler:setMessage(MESSAGE_FAREWELL, "{Asha Thrazi}, stranger!")
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 

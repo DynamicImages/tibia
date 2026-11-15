@@ -48,9 +48,9 @@ npcConfig.voices = {
 	interval = 15000,
 	chance = 50,
 	{ text = "Ah, what the heck.Make sure you know what you want before you bug me." },
-	{ text = "Buying and selling food!" },
+	{ text = "Buying and selling {food}!" },
 	{ text = "Make sure you know what you want before you bug me." },
-	{ text = "You, over there! Stop sniffing around my farm! Either trade with me or leave!" },
+	{ text = "You, over there! Stop sniffing around my farm! Either {trade} with me or leave!" },
 	{ text = "Ah, what the heck." },
 }
 
@@ -84,7 +84,7 @@ end
 -- Basic keywords
 keywordHandler:addKeyword({ "offer" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Haven't they taught you anything at school? Ask for a {trade} if you want to trade.",
+	text = "Haven't they taught you anything at school? Ask for a {trade} if you want to {trade}.",
 })
 keywordHandler:addAliasKeyword({ "sell" })
 keywordHandler:addAliasKeyword({ "buy" })
@@ -92,7 +92,7 @@ keywordHandler:addAliasKeyword({ "food" })
 
 keywordHandler:addKeyword({ "information" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Help yourself. Or ask the other {citizens}, I don't have time for that.",
+	text = "{Help} yourself. Or ask the other {citizens}, I don't have {time} for that.",
 })
 keywordHandler:addAliasKeyword({ "help" })
 keywordHandler:addAliasKeyword({ "hint" })
@@ -103,19 +103,19 @@ keywordHandler:addKeyword({ "how", "are", "you" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "name" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Willie.",
+	text = "{Willie}.",
 })
 keywordHandler:addKeyword({ "job" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "I'm a farmer and a cook.",
+	text = "I'm a farmer and a {cook}.",
 })
 keywordHandler:addKeyword({ "cook" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "I try out old and new {recipes}. You can sell all {food} to me.",
+	text = "I try out old and new {recipes}. You can {sell} all {food} to me.",
 })
 keywordHandler:addKeyword({ "recipe" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "I'd love to try a banana pie but I lack the {bananas}. If you get me one, I'll reward you.",
+	text = "I'd love to try a {banana} pie but I lack the {bananas}. If you get me one, I'll reward you.",
 })
 keywordHandler:addKeyword({ "citizen" }, StdModule.say, {
 	npcHandler = npcHandler,
@@ -131,7 +131,7 @@ keywordHandler:addKeyword({ "tibia" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "spell" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "I know how to spell.",
+	text = "I know how to {spell}.",
 })
 keywordHandler:addKeyword({ "magic" }, StdModule.say, {
 	npcHandler = npcHandler,
@@ -139,7 +139,7 @@ keywordHandler:addKeyword({ "magic" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "weapon" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "I'm not in the weapon business, so stop disturbing me.",
+	text = "I'm not in the {weapon} business, so stop disturbing me.",
 })
 keywordHandler:addKeyword({ "king" }, StdModule.say, {
 	npcHandler = npcHandler,
@@ -155,15 +155,15 @@ keywordHandler:addKeyword({ "sewer" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "dungeon" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "I've got no time for your dungeon nonsense.",
+	text = "I've got no {time} for your {dungeon} nonsense.",
 })
 keywordHandler:addKeyword({ "rat" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "My cousin {Billy} cooks rat stew. Yuck! Can you imagine that?",
+	text = "My cousin {Billy} {cooks} {rat} stew. Yuck! Can you imagine that?",
 })
 keywordHandler:addKeyword({ "monster" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Are you afraid of monsters? I bet even the sight of a {rat} would let your knees tremble. Hahaha.",
+	text = "Are you afraid of {monsters}? I bet even the sight of a {rat} would let your knees tremble. Hahaha.",
 })
 keywordHandler:addKeyword({ "time" }, StdModule.say, {
 	npcHandler = npcHandler,
@@ -185,7 +185,7 @@ keywordHandler:addKeyword({ "amber" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "billy" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Don't ever mention his name again! He can't even {cook}!",
+	text = "Don't ever mention his {name} again! He can't even {cook}!",
 })
 keywordHandler:addKeyword({ "cipfried" }, StdModule.say, {
 	npcHandler = npcHandler,
@@ -205,7 +205,7 @@ keywordHandler:addKeyword({ "hyacinth" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "lee'delle" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "She thinks she owns this island with her underpriced offers.",
+	text = "She thinks she owns this island with her underpriced {offers}.",
 })
 keywordHandler:addKeyword({ "lily" }, StdModule.say, {
 	npcHandler = npcHandler,
@@ -217,7 +217,7 @@ keywordHandler:addKeyword({ "loui" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "norma" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "About time we got a bar here.",
+	text = "About {time} we got a bar here.",
 })
 keywordHandler:addKeyword({ "obi" }, StdModule.say, {
 	npcHandler = npcHandler,
@@ -233,7 +233,7 @@ keywordHandler:addKeyword({ "paulie" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "santiago" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "If he wants to sacrifice all his free time for beginners, fine with me. Then they don't disturb me.",
+	text = "If he wants to sacrifice all his free {time} for beginners, fine with me. Then they don't disturb me.",
 })
 keywordHandler:addKeyword({ "seymour" }, StdModule.say, {
 	npcHandler = npcHandler,
@@ -259,11 +259,11 @@ keywordHandler:addKeyword({ "zirella" }, StdModule.say, {
 -- Studded Shield Quest
 local bananaKeyword = keywordHandler:addKeyword({ "banana" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Have you found a banana for me?",
+	text = "Have you found a {banana} for me?",
 })
 bananaKeyword:addChildKeyword({ "yes" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "A banana! Great. Here, take this shield, I don't need it anyway.",
+	text = "A {banana}! Great. Here, take this shield, I don't need it anyway.",
 	reset = true,
 }, function(player)
 	return player:getItemCount(3587) > 0

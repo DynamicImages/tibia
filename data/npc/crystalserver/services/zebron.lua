@@ -91,7 +91,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	if MsgContains(message, "kiss") then
 		npcHandler:say("Ah, love is the most exciting game of all. I've learnt a few tricks of this game, too and I might share them with someone worthy.", npc, creature)
 	elseif MsgContains(message, "worthy") then
-		npcHandler:say("If you want to learn my kissing secrets, you will have to beat me in a game of dice first! Your bet is 25 gold a game, beat me 3 times in a row and I will tell you all my littlesecrets. Are you interested?", npc, creature)
+		npcHandler:say("If you want to learn my kissing secrets, you will have to beat me in a game of dice first! Your bet is 25 gold a game, beat me 3 {times} in a row and I will tell you all my littlesecrets. Are you interested?", npc, creature)
 		zebronStreak[playerId] = 0
 		npcHandler:setTopic(playerId, 10)
 	elseif MsgContains(message, "yes") then
@@ -104,12 +104,12 @@ local function creatureSayCallback(npc, creature, type, message)
 			if playerRoll > zebronRoll then
 				zebronStreak[playerId] = (zebronStreak[playerId] or 0) + 1
 				if zebronStreak[playerId] >= 3 then
-					npcHandler:say("You win with " .. playerRoll .. " over " .. zebronRoll .. ". I'm mildly impressed. You've beaten me 3 times in a row, so what? Oh well, now listen to my secrets: <whisper> <whisper> <whisper>. Interesting,isn't it?", npc, creature)
+					npcHandler:say("You win with " .. playerRoll .. " over " .. zebronRoll .. ". I'm mildly impressed. You've beaten me 3 {times} in a row, so what? Oh well, now listen to my secrets: <whisper> <whisper> <whisper>. Interesting,isn't it?", npc, creature)
 					player:setStorageValue(Storage.Quest.U8_1.KissingAPig.Zebron, 1)
 					zebronStreak[playerId] = 0
 					npcHandler:setTopic(playerId, 0)
 				else
-					npcHandler:say("You win with " .. playerRoll .. " over " .. zebronRoll .. ". You'll keep your 25 gold this time. Are you ready for another game?", npc, creature)
+					npcHandler:say("You win with " .. playerRoll .. " over " .. zebronRoll .. ". You'll keep your 25 gold this {time}. Are you ready for another game?", npc, creature)
 				end
 			else
 				zebronStreak[playerId] = 0
@@ -148,7 +148,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		end
 	elseif MsgContains(message, "money") then
 		if npcHandler:getTopic(playerId) == 2 then
-			npcHandler:say("I thought so. Okay, I will roll a dice. If it shows 6, you will get five times your bet. How much do you want to bet?", npc, creature)
+			npcHandler:say("I thought so. Okay, I will roll a dice. If it shows 6, you will get five {times} your bet. How much do you want to bet?", npc, creature)
 			npcHandler:setTopic(playerId, 3)
 		end
 	elseif MsgContains(message, "dice") then
@@ -194,21 +194,21 @@ npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Oh, I am just sitting around here and gamble now and then." })
 keywordHandler:addKeyword({ "tavern" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "It's a fine place to be around, isn't it?" })
 keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am known as Zebron." })
-keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Ah, our beloved king! Bless him for the gambling licence of Venore." })
-keywordHandler:addKeyword({ "tibianus" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Ah, our beloved king! Bless him for the gambling licence of Venore." })
-keywordHandler:addKeyword({ "licence" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I don't care much for that law stuff, but as far as I know those Venore merchants got a royal gambling licence for the city." })
-keywordHandler:addKeyword({ "venore" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Aaaah, Venore, Venore, what a wonderful town. Especially for someone with love for gambling like me." })
-keywordHandler:addKeyword({ "army" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Hehe, they spent a good part of their salary here in the tavern." })
+keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Ah, our beloved {king}! Bless him for the gambling {licence} of {Venore}." })
+keywordHandler:addKeyword({ "tibianus" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Ah, our beloved {king}! Bless him for the gambling {licence} of {Venore}." })
+keywordHandler:addKeyword({ "licence" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I don't care much for that law stuff, but as far as I know those {Venore} merchants got a royal gambling {licence} for the city." })
+keywordHandler:addKeyword({ "venore" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Aaaah, {Venore}, {Venore}, what a wonderful town. Especially for someone with love for gambling like me." })
+keywordHandler:addKeyword({ "army" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Hehe, they spent a good part of their salary here in the {tavern}." })
 keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I would not bet that anyone will ever find it." })
-keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Thais is a bit too conservative for me." })
+keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "{Thais} is a bit too conservative for me." })
 keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "What would I need more than that what I can get right here?" })
-keywordHandler:addKeyword({ "carlin" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Carlin, the beerless ... what a shame." })
-keywordHandler:addKeyword({ "hugo" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I had a cousin named hugo, why do you ask?" })
-keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Bah, always the same chitchat. Swampelves this and amazons that ... blah blah." })
-keywordHandler:addKeyword({ "rumo" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Bah, always the same chitchat. Swampelves this and amazons that ... blah blah." })
-keywordHandler:addKeyword({ "swamp" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Bah, always the same chitchat. Swampelves this and amazons that ... blah blah." })
-keywordHandler:addKeyword({ "amazon" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Bah, always the same chitchat. Swampelves this and amazons that ... blah blah." })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "It is exactly |TIME|." })
+keywordHandler:addKeyword({ "carlin" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "{Carlin}, the beerless ... what a shame." })
+keywordHandler:addKeyword({ "hugo" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I had a cousin named {hugo}, why do you ask?" })
+keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Bah, always the same chitchat. Swampelves this and {amazons} that ... blah blah." })
+keywordHandler:addKeyword({ "rumo" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Bah, always the same chitchat. Swampelves this and {amazons} that ... blah blah." })
+keywordHandler:addKeyword({ "swamp" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Bah, always the same chitchat. Swampelves this and {amazons} that ... blah blah." })
+keywordHandler:addKeyword({ "amazon" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Bah, always the same chitchat. Swampelves this and {amazons} that ... blah blah." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "It is exactly |{TIME}|." })
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 

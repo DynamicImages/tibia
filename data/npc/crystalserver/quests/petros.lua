@@ -58,13 +58,13 @@ local function addTravelKeyword(keyword, cost, destination, condition)
 	if condition then
 		keywordHandler:addKeyword({ keyword }, StdModule.say, {
 			npcHandler = npcHandler,
-			text = "I'm sorry but I don't sail there.",
+			text = "I'm sorry but I don't {sail} there.",
 		}, condition)
 	end
 
 	local travelKeyword = keywordHandler:addKeyword({ keyword }, StdModule.say, {
 		npcHandler = npcHandler,
-		text = "Do you seek a passage to " .. keyword:titleCase() .. " for |TRAVELCOST|?",
+		text = "Do you seek a {passage} to " .. keyword:titleCase() .. " for |TRAVELCOST|?",
 		cost = cost,
 		discount = "postman",
 	})
@@ -78,7 +78,7 @@ local function addTravelKeyword(keyword, cost, destination, condition)
 	travelKeyword:addChildKeyword({ "yes" }, StdModule.travel, {
 		npcHandler = npcHandler,
 		premium = false,
-		text = "Set the sails!",
+		text = "Set the {sails}!",
 		cost = cost,
 		discount = "postman",
 		destination = destination,
@@ -114,7 +114,7 @@ keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, 
 
 
 -- npc-converter additions (add-only merge; per-line provenance in report.md)
-keywordHandler:addKeyword({ "ghost" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, I don't believe in ghosts." })
+keywordHandler:addKeyword({ "ghost" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, I don't believe in {ghosts}." })
 npcHandler:setMessage(MESSAGE_GREET, "Welcome on board, |PLAYERNAME|. Where can I {sail} you today?")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Bye.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Bye")

@@ -50,17 +50,17 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
-keywordHandler:addKeyword({ "flower" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I sell flower bowls, honey flowers, potted flowers and indoor plants." })
+keywordHandler:addKeyword({ "flower" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I {sell} {flower} bowls, honey {flowers}, potted {flowers} and indoor plants." })
 keywordHandler:addKeyword({ "rose" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "That's me. I am not for sale. <giggles>" })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Here you may buy some of the most beautiful flowers." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Here you may buy some of the most beautiful {flowers}." })
 keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Sorry, I have no watch on me." })
 keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You mean my specials, don't you?" })
-keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am selling beautiful flowers here." })
-keywordHandler:addKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am selling beautiful flowers here." })
-keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am selling beautiful flowers here." })
-keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am selling beautiful flowers here." })
-keywordHandler:addKeyword({ "furniture" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am selling beautiful flowers here." })
-keywordHandler:addKeyword({ "equipment" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am selling beautiful flowers here." })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am selling beautiful {flowers} here." })
+keywordHandler:addKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am selling beautiful {flowers} here." })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am selling beautiful {flowers} here." })
+keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am selling beautiful {flowers} here." })
+keywordHandler:addKeyword({ "furniture" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am selling beautiful {flowers} here." })
+keywordHandler:addKeyword({ "equipment" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am selling beautiful {flowers} here." })
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -96,7 +96,7 @@ end
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 npcHandler:setMessage(MESSAGE_GREET, "Welcome to Crunor's finest warehouse, Simula.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "{Good} bye.")
 
 npcConfig.shop = {
 	{ itemName = "exotic flowers", clientId = 2988, buy = 300 },

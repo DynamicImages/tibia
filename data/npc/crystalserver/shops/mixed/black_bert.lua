@@ -198,7 +198,7 @@ end
 npcHandler:setMessage(MESSAGE_GREET, "Hi there, |PLAYERNAME|! You look like you are eager to {trade}!")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Bye, |PLAYERNAME|")
 keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "Hey, I'm Black Bert." })
-keywordHandler:addKeyword({ "eclesius" }, StdModule.say, { npcHandler = npcHandler, text = "I know no Eclesius." })
+keywordHandler:addKeyword({ "eclesius" }, StdModule.say, { npcHandler = npcHandler, text = "I know no {Eclesius}." })
 keywordHandler:addKeyword({ "first dragon" }, StdModule.say, { npcHandler = npcHandler, text = "It's told that some hero killed him and absorbed his power." })
 keywordHandler:addKeyword({ "trade" }, StdModule.say, { npcHandler = npcHandler, text = "Here, but pssst. And remember, no guarantee that you're able to use it. YOU have to know what you're buying there." })
 

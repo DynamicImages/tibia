@@ -21,7 +21,7 @@ npcConfig.flags = {
 npcConfig.voices = {
 	interval = 15000,
 	chance = 50,
-	{ text = "Passage to Cormaya! Unforgettable steamboat ride!" },
+	{ text = "{Passage} to {Cormaya}! Unforgettable steamboat ride!" },
 }
 
 local keywordHandler = KeywordHandler:new()
@@ -66,7 +66,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			return true
 		end
 
-		npcHandler:say("Do you want to purchase a weekly ticket for the ore wagons? With it you can travel freely and swiftly through Kazordoon for one week. 250 gold only. Deal?", npc, creature)
+		npcHandler:say("Do you want to purchase a weekly ticket for the ore wagons? With it you can travel freely and swiftly through {Kazordoon} for one week. 250 gold only. Deal?", npc, creature)
 		npcHandler:setTopic(playerId, 1)
 	elseif MsgContains(message, "yes") and npcHandler:getTopic(playerId) > 0 then
 		local player = Player(creature)
@@ -95,8 +95,8 @@ local function addTravelKeyword(keyword, text, cost, discount, destination, cond
 			npcHandler = npcHandler,
 			text = {
 				"Well, you might be just the hero they need there. To tell you the truth, some our most reliable ore mines have started to run low. ...",
-				"This is why we developed new steamship technologies to be able to further explore and cartograph the great subterraneous rivers. Our brothers have established a base on a continent far, far away. ...",
-				"We call that the far, far away base. But since it will hopefully become a flourishing mine one day, most of us started to call it {Farmine}. The dwarfs there could really use some help right now.",
+				"This is why we developed new {steamship} technologies to be able to further explore and cartograph the great subterraneous rivers. Our brothers have established a base on a continent far, far away. ...",
+				"We call that the far, far away base. But since it will hopefully become a flourishing mine one day, most of us started to call it {Farmine}. The {dwarfs} there could really use some help right now.",
 			},
 		}, condition, action)
 	end
@@ -133,31 +133,31 @@ keywordHandler:addKeyword({ "passage" }, StdModule.say, { npcHandler = npcHandle
 -- Classic dialogue ported from data/npc/scripts/Brodrosch.lua (dialect-residual
 -- sweep): the crystal file answered none of these; wording is the classic's own.
 -- "steamship" is registered before "ship" (substring matching).
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "Look at my blackened beard? I'm the steamship captain!" })
-keywordHandler:addKeyword({ "work" }, StdModule.say, { npcHandler = npcHandler, text = "Look at my blackened beard? I'm the steamship captain!" })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "Look at my blackened beard? I'm the {steamship} {captain}!" })
+keywordHandler:addKeyword({ "work" }, StdModule.say, { npcHandler = npcHandler, text = "Look at my blackened beard? I'm the {steamship} {captain}!" })
 keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am Brodrosch Steamtrousers, son of the machine, of the Molten Rock." })
-keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "Tibia? Just don't ask." })
-keywordHandler:addKeyword({ "steamship" }, StdModule.say, { npcHandler = npcHandler, text = "This is a great ship. Ha! It works without wind but with fire, and it travels not on the ocean but beneath the earth!" })
-keywordHandler:addKeyword({ "ship" }, StdModule.say, { npcHandler = npcHandler, text = "This is a great ship. Ha! It works without wind but with fire, and it travels not on the ocean but beneath the earth!" })
-keywordHandler:addKeyword({ "captain" }, StdModule.say, { npcHandler = npcHandler, text = "Of course, I am the captain. But I am also a technomancer." })
-keywordHandler:addKeyword({ "technomancer" }, StdModule.say, { npcHandler = npcHandler, text = "Being a technomancer is a privilege few dwarfs have. We form earth and fire through powerful technology into tools. Also, we are great inventors." })
-keywordHandler:addKeyword({ "inventors" }, StdModule.say, { npcHandler = npcHandler, text = "Yes. There could have been thousands of our inventions, if they wouldn't explode all the time..." })
-keywordHandler:addKeyword({ "inventions" }, StdModule.say, { npcHandler = npcHandler, text = "Yes. There could have been thousands of our inventions, if they wouldn't explode all the time..." })
+keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "{Tibia}? Just don't ask." })
+keywordHandler:addKeyword({ "steamship" }, StdModule.say, { npcHandler = npcHandler, text = "This is a great {ship}. Ha! It {works} without wind but with fire, and it travels not on the ocean but beneath the earth!" })
+keywordHandler:addKeyword({ "ship" }, StdModule.say, { npcHandler = npcHandler, text = "This is a great {ship}. Ha! It {works} without wind but with fire, and it travels not on the ocean but beneath the earth!" })
+keywordHandler:addKeyword({ "captain" }, StdModule.say, { npcHandler = npcHandler, text = "Of course, I am the {captain}. But I am also a {technomancer}." })
+keywordHandler:addKeyword({ "technomancer" }, StdModule.say, { npcHandler = npcHandler, text = "Being a {technomancer} is a privilege few {dwarfs} have. We form earth and fire through powerful technology into tools. Also, we are great {inventors}." })
+keywordHandler:addKeyword({ "inventors" }, StdModule.say, { npcHandler = npcHandler, text = "Yes. There could have been thousands of our {inventions}, if they wouldn't explode all the time..." })
+keywordHandler:addKeyword({ "inventions" }, StdModule.say, { npcHandler = npcHandler, text = "Yes. There could have been thousands of our {inventions}, if they wouldn't explode all the time..." })
 keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "This is not a shop, damn it!" })
 keywordHandler:addKeyword({ "buy" }, StdModule.say, { npcHandler = npcHandler, text = "This is not a shop, damn it!" })
-keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, text = "This is a steamship that travels only subterreneanly. No way to get on that risky ocean. Kazordoon - Cormaya only." })
-keywordHandler:addKeyword({ "ab'dendriel" }, StdModule.say, { npcHandler = npcHandler, text = "This is a steamship that travels only subterreneanly. No way to get on that risky ocean. Kazordoon - Cormaya only." })
-keywordHandler:addKeyword({ "carlin" }, StdModule.say, { npcHandler = npcHandler, text = "This is a steamship that travels only subterreneanly. No way to get on that risky ocean. Kazordoon - Cormaya only." })
-keywordHandler:addKeyword({ "venore" }, StdModule.say, { npcHandler = npcHandler, text = "This is a steamship that travels only subterreneanly. No way to get on that risky ocean. Kazordoon - Cormaya only." })
-keywordHandler:addKeyword({ "senja" }, StdModule.say, { npcHandler = npcHandler, text = "This is a steamship that travels only subterreneanly. No way to get on that risky ocean. Kazordoon - Cormaya only." })
-keywordHandler:addKeyword({ "vega" }, StdModule.say, { npcHandler = npcHandler, text = "This is a steamship that travels only subterreneanly. No way to get on that risky ocean. Kazordoon - Cormaya only." })
-keywordHandler:addKeyword({ "ice" }, StdModule.say, { npcHandler = npcHandler, text = "This is a steamship that travels only subterreneanly. No way to get on that risky ocean. Kazordoon - Cormaya only." })
-keywordHandler:addKeyword({ "darashia" }, StdModule.say, { npcHandler = npcHandler, text = "This is a steamship that travels only subterreneanly. No way to get on that risky ocean. Kazordoon - Cormaya only." })
-keywordHandler:addKeyword({ "darama" }, StdModule.say, { npcHandler = npcHandler, text = "This is a steamship that travels only subterreneanly. No way to get on that risky ocean. Kazordoon - Cormaya only." })
-keywordHandler:addKeyword({ "kazordoon" }, StdModule.say, { npcHandler = npcHandler, text = "Hey, we ARE at Kazordoon! Must be the cavemadness..." })
+keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, text = "This is a {steamship} that travels only subterreneanly. No way to get on that risky ocean. {Kazordoon} - {Cormaya} only." })
+keywordHandler:addKeyword({ "ab'dendriel" }, StdModule.say, { npcHandler = npcHandler, text = "This is a {steamship} that travels only subterreneanly. No way to get on that risky ocean. {Kazordoon} - {Cormaya} only." })
+keywordHandler:addKeyword({ "carlin" }, StdModule.say, { npcHandler = npcHandler, text = "This is a {steamship} that travels only subterreneanly. No way to get on that risky ocean. {Kazordoon} - {Cormaya} only." })
+keywordHandler:addKeyword({ "venore" }, StdModule.say, { npcHandler = npcHandler, text = "This is a {steamship} that travels only subterreneanly. No way to get on that risky ocean. {Kazordoon} - {Cormaya} only." })
+keywordHandler:addKeyword({ "senja" }, StdModule.say, { npcHandler = npcHandler, text = "This is a {steamship} that travels only subterreneanly. No way to get on that risky ocean. {Kazordoon} - {Cormaya} only." })
+keywordHandler:addKeyword({ "vega" }, StdModule.say, { npcHandler = npcHandler, text = "This is a {steamship} that travels only subterreneanly. No way to get on that risky ocean. {Kazordoon} - {Cormaya} only." })
+keywordHandler:addKeyword({ "ice" }, StdModule.say, { npcHandler = npcHandler, text = "This is a {steamship} that travels only subterreneanly. No way to get on that risky ocean. {Kazordoon} - {Cormaya} only." })
+keywordHandler:addKeyword({ "darashia" }, StdModule.say, { npcHandler = npcHandler, text = "This is a {steamship} that travels only subterreneanly. No way to get on that risky ocean. {Kazordoon} - {Cormaya} only." })
+keywordHandler:addKeyword({ "darama" }, StdModule.say, { npcHandler = npcHandler, text = "This is a {steamship} that travels only subterreneanly. No way to get on that risky ocean. {Kazordoon} - {Cormaya} only." })
+keywordHandler:addKeyword({ "kazordoon" }, StdModule.say, { npcHandler = npcHandler, text = "Hey, we ARE at {Kazordoon}! Must be the cavemadness..." })
 keywordHandler:addKeyword({ "beer" }, StdModule.say, { npcHandler = npcHandler, text = "Sometimes being drunk means seeing two rivers. I survive by steering right between them." })
-keywordHandler:addKeyword({ "dwarf" }, StdModule.say, { npcHandler = npcHandler, text = "Deep inside, we're all dwarfs." })
-keywordHandler:addKeyword({ "gurbasch" }, StdModule.say, { npcHandler = npcHandler, text = "Ah, my brother in Cormaya. He can take you back." })
+keywordHandler:addKeyword({ "dwarf" }, StdModule.say, { npcHandler = npcHandler, text = "Deep inside, we're all {dwarfs}." })
+keywordHandler:addKeyword({ "gurbasch" }, StdModule.say, { npcHandler = npcHandler, text = "Ah, my brother in {Cormaya}. He can take you back." })
 
 npcHandler:setMessage(MESSAGE_GREET, "Welcome, |PLAYERNAME|! May earth protect you on the rocky grounds. If you need a {passage}, I can help you.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")

@@ -26,7 +26,7 @@ npcConfig.flags = {
 npcConfig.voices = {
 	interval = 15000,
 	chance = 50,
-	{ text = "Feel the wind in your hair during one of my carpet rides!" },
+	{ text = "Feel the wind in your hair during one of my carpet {rides}!" },
 }
 
 local keywordHandler = KeywordHandler:new()
@@ -91,36 +91,36 @@ addTravelKeyword("kazor", "Do you seek a ride to Kazordoon for |TRAVELCOST|?", 7
 -- Basic
 keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am known as Uzon Ibn Kalith." })
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am a licensed Darashian carpet pilot. I can bring you to {Darashia}, {Kazordoon}, {Svargrond} or {Edron}." })
-keywordHandler:addKeyword({ "caliph" }, StdModule.say, { npcHandler = npcHandler, text = "The caliph welcomes travellers to his land." })
-keywordHandler:addKeyword({ "kazzan" }, StdModule.say, { npcHandler = npcHandler, text = "The caliph welcomes travellers to his land." })
-keywordHandler:addKeyword({ "daraman" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, there is so much to tell about Daraman. You better travel to Darama to learn about his teachings." })
-keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, text = "I would never transport this one." })
-keywordHandler:addKeyword({ "drefia" }, StdModule.say, { npcHandler = npcHandler, text = "So you heard about haunted Drefia? Many adventures travel there to test their skills against the undead: vampires, mummies, and ghosts." })
-keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "Some people claim it is hidden somewhere under the endless sands of the devourer desert in Darama." })
-keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, text = "Thais is noisy and overcrowded. That's why I like Darashia more." })
-keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "I have seen almost every place on the continent." })
+keywordHandler:addKeyword({ "caliph" }, StdModule.say, { npcHandler = npcHandler, text = "The {caliph} welcomes travellers to his land." })
+keywordHandler:addKeyword({ "kazzan" }, StdModule.say, { npcHandler = npcHandler, text = "The {caliph} welcomes travellers to his land." })
+keywordHandler:addKeyword({ "daraman" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, there is so much to tell about {Daraman}. You better travel to {Darama} to learn about his teachings." })
+keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, text = "I would never {transport} this one." })
+keywordHandler:addKeyword({ "drefia" }, StdModule.say, { npcHandler = npcHandler, text = "So you heard about haunted {Drefia}? Many adventures travel there to test their skills against the undead: vampires, mummies, and ghosts." })
+keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "Some people claim it is hidden somewhere under the endless sands of the devourer desert in {Darama}." })
+keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, text = "{Thais} is noisy and overcrowded. That's why I like {Darashia} more." })
+keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "I have seen almost every place on the {continent}." })
 keywordHandler:addKeyword({ "continent" }, StdModule.say, { npcHandler = npcHandler, text = "I could retell the tales of my travels for hours. Sadly another flight is scheduled soon." })
-keywordHandler:addKeyword({ "carlin" }, StdModule.say, { npcHandler = npcHandler, text = "Just another Thais but with women to lead them." })
-keywordHandler:addKeyword({ "flying" }, StdModule.say, { npcHandler = npcHandler, text = "You can buy flying carpets only in Darashia." })
-keywordHandler:addKeyword({ "fly" }, StdModule.say, { npcHandler = npcHandler, text = "I transport travellers to the continent of Darama for a small fee. So many want to see the wonders of the desert and learn the secrets of Darama." })
-keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, text = "I heard too many news to recall them all." })
-keywordHandler:addKeyword({ "rumors" }, StdModule.say, { npcHandler = npcHandler, text = "I heard too many news to recall them all." })
-keywordHandler:addKeyword({ "passage" }, StdModule.say, { npcHandler = npcHandler, text = "I can fly you to {Darashia} on Darama, {Kazordoon}, {Svargrond}, {Farmine} or {Edron} if you like. Where do you want to go?" })
-keywordHandler:addKeyword({ "transport" }, StdModule.say, { npcHandler = npcHandler, text = "I can fly you to {Darashia} on Darama, {Kazordoon}, {Svargrond} or {Edron} if you like. Where do you want to go?" })
-keywordHandler:addKeyword({ "ride" }, StdModule.say, { npcHandler = npcHandler, text = "I can fly you to {Darashia} on Darama, {Kazordoon}, {Svargrond} or {Edron} if you like. Where do you want to go?" })
-keywordHandler:addKeyword({ "trip" }, StdModule.say, { npcHandler = npcHandler, text = "I can fly you to {Darashia} on Darama, {Kazordoon}, {Svargrond} or {Edron} if you like. Where do you want to go?" })
+keywordHandler:addKeyword({ "carlin" }, StdModule.say, { npcHandler = npcHandler, text = "Just another {Thais} but with women to lead them." })
+keywordHandler:addKeyword({ "flying" }, StdModule.say, { npcHandler = npcHandler, text = "You can buy {flying} carpets only in {Darashia}." })
+keywordHandler:addKeyword({ "fly" }, StdModule.say, { npcHandler = npcHandler, text = "I {transport} travellers to the {continent} of {Darama} for a small fee. So many want to see the wonders of the desert and learn the secrets of {Darama}." })
+keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, text = "I heard too many {news} to recall them all." })
+keywordHandler:addKeyword({ "rumors" }, StdModule.say, { npcHandler = npcHandler, text = "I heard too many {news} to recall them all." })
+keywordHandler:addKeyword({ "passage" }, StdModule.say, { npcHandler = npcHandler, text = "I can {fly} you to {Darashia} on {Darama}, {Kazordoon}, {Svargrond}, {Farmine} or {Edron} if you like. Where do you want to go?" })
+keywordHandler:addKeyword({ "transport" }, StdModule.say, { npcHandler = npcHandler, text = "I can {fly} you to {Darashia} on {Darama}, {Kazordoon}, {Svargrond} or {Edron} if you like. Where do you want to go?" })
+keywordHandler:addKeyword({ "ride" }, StdModule.say, { npcHandler = npcHandler, text = "I can {fly} you to {Darashia} on {Darama}, {Kazordoon}, {Svargrond} or {Edron} if you like. Where do you want to go?" })
+keywordHandler:addKeyword({ "trip" }, StdModule.say, { npcHandler = npcHandler, text = "I can {fly} you to {Darashia} on {Darama}, {Kazordoon}, {Svargrond} or {Edron} if you like. Where do you want to go?" })
 -- Classic text restored: the crystal hardcoded a frozen clock
 -- ("It's 3:42 pm right now."); the classic uses the |TIME| substitution.
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It's |TIME| right now. The next flight is scheduled soon." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It's |{TIME}| right now. The next flight is scheduled soon." })
 
 
 -- npc-converter additions (add-only merge; per-line provenance in report.md)
-keywordHandler:addKeyword({ "derfia" }, StdModule.say, { npcHandler = npcHandler, text = "So you heared about haunted Drefia? Many adventures travel there to test their skills against the undead: vampires, mummies, and ghosts." })
-keywordHandler:addKeyword({ "flying carpet" }, StdModule.say, { npcHandler = npcHandler, text = "You can buy flying carpets only in Darashia." })
-keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "I heard too many news to recall them all." })
-npcHandler:setMessage(MESSAGE_GREET, "Daraman's blessings, traveller |PLAYERNAME|.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Daraman's blessings")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Daraman's blessings")
+keywordHandler:addKeyword({ "derfia" }, StdModule.say, { npcHandler = npcHandler, text = "So you heared about haunted {Drefia}? Many adventures travel there to test their skills against the undead: vampires, mummies, and ghosts." })
+keywordHandler:addKeyword({ "flying carpet" }, StdModule.say, { npcHandler = npcHandler, text = "You can buy {flying} carpets only in {Darashia}." })
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "I heard too many {news} to recall them all." })
+npcHandler:setMessage(MESSAGE_GREET, "{Daraman}'s blessings, traveller |PLAYERNAME|.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "{Daraman}'s blessings")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "{Daraman}'s blessings")
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 

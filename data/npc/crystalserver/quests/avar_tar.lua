@@ -57,8 +57,8 @@ local function creatureSayCallback(npc, creature, type, message)
 		if MsgContains(message, "outfit") then
 			npcHandler:say({
 				"I'm tired of all these young unskilled wannabe heroes. Every Tibian can show his skills or actions by wearing a special outfit. To prove oneself worthy of the demon outfit, this is how it goes: ...",
-				"The base outfit will be granted for completing the annihilator quest, which isn't much of a challenge nowadays, in my opinion. Anyway ...",
-				"The shield however will only be granted to those adventurers who have finished the demon helmet quest. ...",
+				"The base outfit will be granted for completing the annihilator {quest}, which isn't much of a challenge nowadays, in my opinion. Anyway ...",
+				"The shield however will only be granted to those adventurers who have finished the demon helmet {quest}. ...",
 				"Well, the helmet is for those who really are tenacious and have hunted down all 6666 demons and finished the demon oak as well. ...",
 				"Are you interested?",
 			}, npc, creature)
@@ -104,7 +104,7 @@ local function creatureSayCallback(npc, creature, type, message)
 				player:setStorageValue(Storage.Quest.U7_24.TheAnnihilator.Reward, 2)
 				npcHandler:say("Receive the base outfit, |PLAYERNAME|.", npc, creature)
 			else
-				npcHandler:say("You need to complete annihilator quest first, |PLAYERNAME|.", npc, creature)
+				npcHandler:say("You need to complete annihilator {quest} first, |PLAYERNAME|.", npc, creature)
 				npcHandler:setTopic(playerId, 2)
 			end
 		elseif MsgContains(message, "shield") then
@@ -115,7 +115,7 @@ local function creatureSayCallback(npc, creature, type, message)
 				player:setStorageValue(Storage.Quest.U6_4.DemonHelmet.Rewards.DemonHelmet, 2)
 				npcHandler:say("Receive the shield, |PLAYERNAME|.", npc, creature)
 			else
-				npcHandler:say("The shield will only be granted to those adventurers who have finished the demon helmet quest, |PLAYERNAME|.", npc, creature)
+				npcHandler:say("The shield will only be granted to those adventurers who have finished the demon helmet {quest}, |PLAYERNAME|.", npc, creature)
 				npcHandler:setTopic(playerId, 2)
 			end
 		elseif MsgContains(message, "helmet") then
@@ -140,14 +140,14 @@ end
 -- order): otherwise "tibianus" would match the "tibia" node first.
 keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am Avar Tar, slayer of monsters, saviour of princesses, and defender of the weak." })
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am a professional hero." })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "It's |TIME| right now." })
-keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am on a quest for the Thaian king ... as usual, of course." })
-keywordHandler:addKeyword({ "tibianus" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am on a quest for the Thaian king ... as usual, of course." })
-keywordHandler:addKeyword({ "quest" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am on a quest for the Thaian king ... as usual, of course." })
-keywordHandler:addKeyword({ "army" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Where the army fails a hero like me is needed." })
-keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I fought him serveral times, sometimes he killed me, sometimes I killed him, I would say we are even right now, but I am getting better and more powerful each day." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "It's |{TIME}| right now." })
+keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am on a {quest} for the Thaian {king} ... as usual, of course." })
+keywordHandler:addKeyword({ "tibianus" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am on a {quest} for the Thaian {king} ... as usual, of course." })
+keywordHandler:addKeyword({ "quest" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am on a {quest} for the Thaian {king} ... as usual, of course." })
+keywordHandler:addKeyword({ "army" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Where the {army} fails a hero like me is needed." })
+keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I fought him serveral {times}, sometimes he killed me, sometimes I killed him, I would say we are even right now, but I am getting better and more powerful each day." })
 keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am sure it's hidden in a vault of the Nightmare Knights beneath the Plains of Havoc. I plan an expedition to go there and rout out the Ruthless Seven, but I have to save the world first." })
-keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "If I had the time I would restore peace in this once proud city, but there's too much to do before I can start that quest." })
+keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "If I had the {time} I would restore peace in this once proud city, but there's too much to do before I can start that {quest}." })
 keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I've seen it all and done it all ... at least twice." })
 keywordHandler:addKeyword({ "carlin" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I saved the women there once or twice." })
 keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "There is a great evil lurking beneath this isle ... and beneath the Plains of Havoc and in the ancient necropolis and beneath the Ghostlands ... well everywhere basically." })

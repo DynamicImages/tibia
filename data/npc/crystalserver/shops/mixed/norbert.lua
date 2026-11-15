@@ -52,9 +52,9 @@ end
 
 keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am Norbert." })
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am a salesperson here, but one day I might become a tailor, or a supermodel perhaps!" })
-keywordHandler:addKeyword({ "xelor" }, StdModule.say, { npcHandler = npcHandler, text = "Xelor, the dwarf of the chromancers guild, makes the most stylish watches in all the land." })
-keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, text = "Even the king of Thais, blessed be his name, can't buy a better wardrobe then ours." })
-keywordHandler:addKeyword({ "tibianus" }, StdModule.say, { npcHandler = npcHandler, text = "Even the king of Thais, blessed be his name, can't buy a better wardrobe then ours." })
+keywordHandler:addKeyword({ "xelor" }, StdModule.say, { npcHandler = npcHandler, text = "{Xelor}, the dwarf of the chromancers guild, makes the most stylish watches in all the land." })
+keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, text = "Even the {king} of {Thais}, blessed be his {name}, can't buy a better wardrobe then ours." })
+keywordHandler:addKeyword({ "tibianus" }, StdModule.say, { npcHandler = npcHandler, text = "Even the {king} of {Thais}, blessed be his {name}, can't buy a better wardrobe then ours." })
 keywordHandler:addKeyword({ "army" }, StdModule.say, { npcHandler = npcHandler, text = "I don't think they dress that well." })
 keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, text = "Those evil mages dress so ugly." })
 keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "I fear such a weapon will ruin a silk shirt with one blow." })
@@ -65,12 +65,12 @@ keywordHandler:addKeyword({ "hugo" }, StdModule.say, { npcHandler = npcHandler, 
 keywordHandler:addKeyword({ "chief" }, StdModule.say, { npcHandler = npcHandler, text = "He's our boss, a great tailor and designer." })
 keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, text = "I heared the colour of the next season will be orange." })
 keywordHandler:addKeyword({ "rumo" }, StdModule.say, { npcHandler = npcHandler, text = "I heared the colour of the next season will be orange." })
-keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I sell very stylish clothes indeed." })
-keywordHandler:addKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, text = "I sell very stylish clothes indeed." })
-keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "I sell very stylish clothes indeed." })
-keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "I sell very stylish clothes indeed." })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} very stylish {clothes} indeed." })
+keywordHandler:addKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} very stylish {clothes} indeed." })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} very stylish {clothes} indeed." })
+keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} very stylish {clothes} indeed." })
 keywordHandler:addKeyword({ "clothes" }, StdModule.say, { npcHandler = npcHandler, text = "I have wonderful jackets, coats, lovely doublets, even warlike leather armor, and impressive studded armor." })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Now it's |TIME|. Did you notice this is a xelor watch I am wearing?" })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Now it's |{TIME}|. Did you notice this is a {xelor} watch I am wearing?" })
 
 npcHandler:setMessage(MESSAGE_FAREWELL, "Bye, bye.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Bye, bye.")
@@ -100,13 +100,13 @@ npcType.onCheckItem = function(npc, player, clientId, subType) end
 npcConfig.voices = {
 	interval = 15000,
 	chance = 50,
-	{ text = "Wonderful and stylish clothes! Come and buy!" },
+	{ text = "Wonderful and stylish {clothes}! Come and buy!" },
 }
 
 -- npc-converter additions (add-only merge; per-line provenance in report.md)
-keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "I sell very stylish clothes indeed." })
-keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "I sell very stylish clothes indeed." })
-keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = "I sell very stylish clothes indeed." })
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} very stylish {clothes} indeed." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} very stylish {clothes} indeed." })
+keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} very stylish {clothes} indeed." })
 keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "I heared the colour of the next season will be orange." })
 keywordHandler:addKeyword({ "rumor" }, StdModule.say, { npcHandler = npcHandler, text = "I heared the colour of the next season will be orange." })
 keywordHandler:addKeyword({ "rumour" }, StdModule.say, { npcHandler = npcHandler, text = "I heared the colour of the next season will be orange." })

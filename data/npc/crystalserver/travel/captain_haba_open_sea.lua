@@ -57,7 +57,7 @@ local function greetCallback(npc, creature)
 	if player:getStorageValue(Storage.Quest.U8_2.TheHuntForTheSeaSerpent.QuestLine) == 1 then
 		npcHandler:setMessage(MESSAGE_GREET, "Wha'd ya want? Ask me 'bout the {instructions} if you don't know what to do! If you wanna head back to {Svargrond}, let me know.")
 	elseif player:getStorageValue(Storage.Quest.U8_2.TheHuntForTheSeaSerpent.QuestLine) == 2 then
-		npcHandler:setMessage(MESSAGE_GREET, "You found the spot |PLAYERNAME|!! Grab yourself a helmet of the deep and go explore the {caves} down there.")
+		npcHandler:setMessage(MESSAGE_GREET, "You found the spot |PLAYERNAME|!! Grab yourself a helmet of the deep and {go} explore the {caves} down there.")
 	end
 	return true
 end
@@ -95,8 +95,8 @@ local function creatureSayCallback(npc, creature, type, message)
 	local randomMessagesResult
 	if MsgContains(message, "instructions") then
 		npcHandler:say({
-			"A'right, first of all you need a bait which isn't for free, though. I sell them for 50 gold each. Use the bait on the crane over there when you see something in the telescope. ...",
-			"Then go up to the lookout and check the telescope for a sight of the sea serpent. ...",
+			"A'right, first of all you need a {bait} which isn't for free, though. I sell them for 50 gold each. Use the {bait} on the crane over there when you see something in the telescope. ...",
+			"Then {go} up to the lookout and check the telescope for a sight of the sea serpent. ...",
 			"If you see it in front of ya, get down at once. And what d'ya gonna say to me?",
 		}, npc, creature)
 		npcHandler:setTopic(playerId, 1)
@@ -109,7 +109,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	elseif npcHandler:getTopic(playerId) == 1 and message:lower() ~= "starboard" then
 		npcHandler:say({
 			"Ya gotta learn a lot! The correct command would be STARBOARD side. ...",
-			"After you told me about the direction, put a bait on the crane again and go up to the lookout! That would be all sailor, let's go hunt down the sea serpent!!",
+			"After you told me about the direction, put a {bait} on the crane again and {go} up to the lookout! That would be all sailor, let's {go} hunt down the sea serpent!!",
 		}, npc, creature)
 		npcHandler:setTopic(playerId, 0)
 	elseif MsgContains(message:lower(), "straight") then
@@ -167,13 +167,13 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 --Basic
-keywordHandler:addKeyword({ "caves" }, StdModule.say, { npcHandler = npcHandler, text = "I'd go by myself and tear that beast's heart out if I were younger. I hope ya can do that for me. Now go and good luck to ya!" })
+keywordHandler:addKeyword({ "caves" }, StdModule.say, { npcHandler = npcHandler, text = "I'd {go} by myself and tear that beast's heart out if I were younger. I hope ya can do that for me. Now {go} and good luck to ya!" })
 keywordHandler:addKeyword({ "wares" }, StdModule.say, { npcHandler = npcHandler, text = "Ya're a coward, aren't ya? Prove that I'm wrong and get your lazy bones up to the lookout!!" })
 keywordHandler:addAliasKeyword({ "go" })
-keywordHandler:addKeyword({ "bait" }, StdModule.say, { npcHandler = npcHandler, text = "Just ask me for a trade if you need a bait." })
-keywordHandler:addKeyword({ "test" }, StdModule.say, { npcHandler = npcHandler, text = "I can give ya a challenge to test if ya have the guts to be a real sailor. Go up to the lookout and remain there for 24 hours during a storm! Harharhar!" })
+keywordHandler:addKeyword({ "bait" }, StdModule.say, { npcHandler = npcHandler, text = "Just ask me for a {trade} if you need a {bait}." })
+keywordHandler:addKeyword({ "test" }, StdModule.say, { npcHandler = npcHandler, text = "I can give ya a challenge to {test} if ya have the guts to be a real sailor. {Go} up to the lookout and remain there for 24 hours during a storm! Harharhar!" })
 
-npcHandler:setMessage(MESSAGE_SENDTRADE, "Here ya go! Use it on the crane when you see the monster. Then refill it every time you use the telescope.")
+npcHandler:setMessage(MESSAGE_SENDTRADE, "Here ya {go}! Use it on the crane when you see the monster. Then refill it every time you use the telescope.")
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)

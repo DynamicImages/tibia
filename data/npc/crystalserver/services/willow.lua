@@ -28,8 +28,8 @@ npcConfig.flags = {
 npcConfig.voices = {
 	interval = 15000,
 	chance = 50,
-	{ text = "Make runes, not death!" },
-	{ text = "Druids rock!" },
+	{ text = "Make {runes}, not death!" },
+	{ text = "{Druids} rock!" },
 }
 
 local keywordHandler = KeywordHandler:new()
@@ -59,53 +59,53 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am Willow, a fellowcraft druid of the sage Yandur." })
-keywordHandler:addKeyword({ "willow" }, StdModule.say, { npcHandler = npcHandler, text = "I am called that because it is my favourite tree. A gentle creature is the willow tree, and the wind sings in its boughs." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am {Willow}, a fellowcraft druid of the sage {Yandur}." })
+keywordHandler:addKeyword({ "willow" }, StdModule.say, { npcHandler = npcHandler, text = "I am called that because it is my favourite tree. A gentle creature is the {willow} tree, and the wind sings in its boughs." })
 keywordHandler:addKeyword({ "yandur" }, StdModule.say, { npcHandler = npcHandler, text = {
 		"Our beloved master. He is the druid vocation trainer on the Island of Destiny. ...",
 		"Go visit him straight after the festival if you know your destiny is to be a druid.",
 	} })
 keywordHandler:addKeyword({ "tylius" }, StdModule.say, { npcHandler = npcHandler, text = {
-		"A young sorcerer-to-be. I heard he's gifted in the use of magic weapons, like staves and rods. ...",
-		"He's in the northwestern tent, and will show you how to use these weapons, if you wish to learn. We druids use them too, if need be.",
+		"A young sorcerer-to-be. I heard he's gifted in the use of {magic} weapons, like staves and rods. ...",
+		"He's in the northwestern tent, and will show you how to use these weapons, if you wish to learn. We {druids} use them too, if need be.",
 	} })
-keywordHandler:addKeyword({ "shanoya" }, StdModule.say, { npcHandler = npcHandler, text = "A fine huntress, and a nemesis to the undead. Go see her if you wish to learn how paladins fight." })
+keywordHandler:addKeyword({ "shanoya" }, StdModule.say, { npcHandler = npcHandler, text = "A fine huntress, and a nemesis to the undead. Go see her if you wish to learn how {paladins} fight." })
 keywordHandler:addKeyword({ "neill" }, StdModule.say, { npcHandler = npcHandler, text = "A brave soul, who saw many hardships. Retired now, I believe. I wish him peace." })
-keywordHandler:addKeyword({ "ula" }, StdModule.say, { npcHandler = npcHandler, text = "Another young sorcerer apprentice. Swooning for Tylius and indeed, for any good-looking young magician." })
+keywordHandler:addKeyword({ "ula" }, StdModule.say, { npcHandler = npcHandler, text = "Another young sorcerer apprentice. Swooning for {Tylius} and indeed, for any good-looking young magician." })
 keywordHandler:addKeyword({ "salbra" }, StdModule.say, { npcHandler = npcHandler, text = {
-		"She is wise in the craft. A master of spells and runes, and a gentle teacher to all young initiates. ...",
-		"Go see her in her tent northeast from here to learn about the different ways of magic.",
+		"She is wise in the craft. A master of {spells} and {runes}, and a gentle teacher to all young initiates. ...",
+		"Go see her in her tent northeast from here to learn about the different ways of {magic}.",
 	} })
 keywordHandler:addKeyword({ "nature" }, StdModule.say, { npcHandler = npcHandler, text = {
-		"Mother Nature is our element, the element of the druids. ...",
-		"If you want to learn how to use the magical forces of nature, and not just use a crude weapon, talk to Salbra. She will teach you the use of runes and spells.",
+		"Mother {Nature} is our element, the element of the {druids}. ...",
+		"If you want to learn how to use the magical forces of {nature}, and not just use a crude weapon, talk to {Salbra}. She will teach you the use of {runes} and {spells}.",
 	} })
 keywordHandler:addKeyword({ "druids" }, StdModule.say, { npcHandler = npcHandler, text = {
-		"We are healers, and versed in the use of ice and earth magic. We seek the balance of things. ...",
-		"Salbra will teach you how to use spells and runes, should you wish to learn the ways of magic.",
+		"We are healers, and versed in the use of ice and earth {magic}. We seek the balance of things. ...",
+		"{Salbra} will teach you how to use {spells} and {runes}, should you wish to learn the ways of {magic}.",
 	} })
 keywordHandler:addKeyword({ "sorcerers" }, StdModule.say, { npcHandler = npcHandler, text = {
-		"Our dark brothers in the magic arts. ...",
-		"Where we rely on nature's magic to defend ourselves and heal our friends, they cast fire, death and energy spells to wound their foes. ...",
-		"Go visit Tylius in the northwestern tent if you wish to learn more.",
+		"Our dark brothers in the {magic} arts. ...",
+		"Where we rely on {nature}'s {magic} to defend ourselves and heal our friends, they cast fire, death and energy {spells} to wound their foes. ...",
+		"Go visit {Tylius} in the northwestern tent if you wish to learn more.",
 	} })
 keywordHandler:addKeyword({ "paladins" }, StdModule.say, { npcHandler = npcHandler, text = {
 		"Hunters, skilled with bow and spear. ...",
-		"Their magic is different from ours. It is for slaying the unholy, the undead. ...",
-		"Go visit Shanoya in the northern tent if you wish to learn how to hunt with spear or bow.",
+		"Their {magic} is different from ours. It is for slaying the unholy, the undead. ...",
+		"Go visit {Shanoya} in the northern tent if you wish to learn how to hunt with spear or bow.",
 	} })
 keywordHandler:addKeyword({ "spells" }, StdModule.say, { npcHandler = npcHandler, text = {
-		"Spells are words of wisdom and power that perform magic in the world. ...",
-		"Salbra will tell you how to learn them.",
+		"{Spells} are words of wisdom and power that perform {magic} in the world. ...",
+		"{Salbra} will tell you how to learn them.",
 	} })
 keywordHandler:addKeyword({ "runes" }, StdModule.say, { npcHandler = npcHandler, text = {
-		"Runes are stones that store spells. ...",
+		"{Runes} are stones that store {spells}. ...",
 		"Each rune can hold only one spell and can be used only once. ...",
-		"Salbra will tell you how to make spell runes, if you wish to learn.",
+		"{Salbra} will tell you how to make spell {runes}, if you wish to learn.",
 	} })
-keywordHandler:addKeyword({ "magic" }, StdModule.say, { npcHandler = npcHandler, text = "We druids have the unique gift of healing our allies. Unlike sorcerers, who use fire, death and energy magic. And only the strong paladins use holy magic, to slay undead creatures." })
+keywordHandler:addKeyword({ "magic" }, StdModule.say, { npcHandler = npcHandler, text = "We {druids} have the unique gift of healing our allies. Unlike {sorcerers}, who use fire, death and energy {magic}. And only the strong {paladins} use holy {magic}, to slay undead creatures." })
 
-npcHandler:setMessage(MESSAGE_GREET, "Hi there, friend. Follow the path of nature!")
+npcHandler:setMessage(MESSAGE_GREET, "Hi there, friend. Follow the path of {nature}!")
 
 npcHandler:setMessage(MESSAGE_FAREWELL, "Be well.")
 

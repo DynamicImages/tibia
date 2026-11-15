@@ -64,7 +64,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:setTopic(playerId, 1)
 		end
 	elseif MsgContains(message, "key") or MsgContains(message, "door") then
-		npcHandler:say("Do you want to buy the dungeon key for 2000 gold?", npc, creature)
+		npcHandler:say("Do you want to buy the {dungeon} key for 2000 gold?", npc, creature)
 		npcHandler:setTopic(playerId, 2)
 	elseif MsgContains(message, "yes") then
 		if npcHandler:getTopic(playerId) == 1 then
@@ -89,19 +89,19 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am the magistrate of this isle." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am the {magistrate} of this isle." })
 keywordHandler:addKeyword({ "magistrate" }, StdModule.say, { npcHandler = npcHandler, text = "Thats me." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am Dermot, the magistrate of this isle." })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Time is not important on Fibula." })
-keywordHandler:addKeyword({ "fibula" }, StdModule.say, { npcHandler = npcHandler, text = "You are at Fibula. This isle is not very dangerous. Just the wolves bother outside the village." })
-keywordHandler:addKeyword({ "dungeon" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, my god. In the dungeon of Fibula are a lot of monsters. That's why we have sealed it with a solid door." })
-keywordHandler:addKeyword({ "monsters" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, my god. In the dungeon of Fibula are a lot of monsters. That's why we have sealed it with a solid door." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am {Dermot}, the {magistrate} of this isle." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "{Time} is not important on {Fibula}." })
+keywordHandler:addKeyword({ "fibula" }, StdModule.say, { npcHandler = npcHandler, text = "You are at {Fibula}. This isle is not very dangerous. Just the wolves bother outside the village." })
+keywordHandler:addKeyword({ "dungeon" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, my god. In the {dungeon} of {Fibula} are a lot of {monsters}. That's why we have sealed it with a solid door." })
+keywordHandler:addKeyword({ "monsters" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, my god. In the {dungeon} of {Fibula} are a lot of {monsters}. That's why we have sealed it with a solid door." })
 
 
 -- npc-converter additions (add-only merge; per-line provenance in report.md)
-keywordHandler:addKeyword({ "dermot" }, StdModule.say, { npcHandler = npcHandler, text = "I am the magistrate of this isle." })
-keywordHandler:addKeyword({ "dungeon sewer monster" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, my god. In the dungeon of Fibula are a lot of monsters. That's why we have sealed it with a solid door." })
-keywordHandler:addKeyword({ "monster" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, my god. In the dungeon of Fibula are a lot of monsters. That's why we have sealed it with a solid door." })
+keywordHandler:addKeyword({ "dermot" }, StdModule.say, { npcHandler = npcHandler, text = "I am the {magistrate} of this isle." })
+keywordHandler:addKeyword({ "dungeon sewer monster" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, my god. In the {dungeon} of {Fibula} are a lot of {monsters}. That's why we have sealed it with a solid door." })
+keywordHandler:addKeyword({ "monster" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, my god. In the {dungeon} of {Fibula} are a lot of {monsters}. That's why we have sealed it with a solid door." })
 npcHandler:setMessage(MESSAGE_GREET, "Hello, traveller |PLAYERNAME|. How can I help you?")
 npcHandler:setMessage(MESSAGE_FAREWELL, "See you again.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "See you again.")
@@ -109,12 +109,12 @@ npcHandler:setMessage(MESSAGE_WALKAWAY, "See you again.")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 -- Classic keywords the crystal dropped, ported from
 -- data/npc/scripts/Dermot.lua.
-keywordHandler:addKeyword({ "equipment" }, StdModule.say, { npcHandler = npcHandler, text = 'I am not selling equipment. You\'ll have to visit Timur.' })
+keywordHandler:addKeyword({ "equipment" }, StdModule.say, { npcHandler = npcHandler, text = 'I am not selling {equipment}. You\'ll have to visit {Timur}.' })
 keywordHandler:addKeyword({ "timur" }, StdModule.say, { npcHandler = npcHandler, text = 'He is the salesman in this village. ' })
-keywordHandler:addKeyword({ "wolf" }, StdModule.say, { npcHandler = npcHandler, text = 'There are a lot of wolves outside the townwall. They disturb our farmers.' })
-keywordHandler:addKeyword({ "farmer" }, StdModule.say, { npcHandler = npcHandler, text = 'The inhabitants of Fibula live on fishing, farming, and hunting.' })
-keywordHandler:addKeyword({ "entrance" }, StdModule.say, { npcHandler = npcHandler, text = 'The entrance is near here.' })
-keywordHandler:addKeyword({ "sewer" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, my god. In the dungeon of Fibula are a lot of monsters. That's why we have sealed it with a solid door." })
+keywordHandler:addKeyword({ "wolf" }, StdModule.say, { npcHandler = npcHandler, text = 'There are a lot of wolves outside the townwall. They disturb our {farmers}.' })
+keywordHandler:addKeyword({ "farmer" }, StdModule.say, { npcHandler = npcHandler, text = 'The inhabitants of {Fibula} live on fishing, farming, and hunting.' })
+keywordHandler:addKeyword({ "entrance" }, StdModule.say, { npcHandler = npcHandler, text = 'The {entrance} is near here.' })
+keywordHandler:addKeyword({ "sewer" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, my god. In the {dungeon} of {Fibula} are a lot of {monsters}. That's why we have sealed it with a solid door." })
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 

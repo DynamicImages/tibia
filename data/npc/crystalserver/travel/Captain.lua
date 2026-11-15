@@ -62,7 +62,7 @@ end
 -- that does not exist in this world; the offers were removed 2026-10-23
 -- (fares charged, rides silently failed). See readiness/VOID-DESTINATIONS.md.
 -- No bare "Captain" spawn exists; the type is kept for its dialogue.
-keywordHandler:addKeyword({"captain"}, StdModule.say, {npcHandler = npcHandler, text = "I am the captain of this sailing-ship."})
+keywordHandler:addKeyword({"captain"}, StdModule.say, {npcHandler = npcHandler, text = "I am the {captain} of this sailing-ship."})
 
 npcHandler:setMessage(MESSAGE_GREET, "Welcome on board, |PLAYERNAME|.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Farewell, |PLAYERNAME|.")

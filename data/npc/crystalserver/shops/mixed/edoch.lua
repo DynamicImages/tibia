@@ -58,20 +58,20 @@ keywordHandler:addKeyword({ "sell bow" }, StdModule.say, { npcHandler = npcHandl
 keywordHandler:addKeyword({ "sell crossbow" }, StdModule.say, { npcHandler = npcHandler, text = "I don't buy used crossbows." })
 keywordHandler:addKeyword({ "ammunition" }, StdModule.say, { npcHandler = npcHandler, text = "Do you need arrows for a bow, or bolts for a crossbow?" })
 keywordHandler:addKeyword({ "ammo" }, StdModule.say, { npcHandler = npcHandler, text = "Do you need arrows for a bow, or bolts for a crossbow?" })
-keywordHandler:addKeyword({ "fletcher" }, StdModule.say, { npcHandler = npcHandler, text = "I am nothing but a humble fletcher. I am selling bows, crossbows, and ammunition. Do you need any of these?" })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am nothing but a humble fletcher. I am selling bows, crossbows, and ammunition. Do you need any of these?" })
+keywordHandler:addKeyword({ "fletcher" }, StdModule.say, { npcHandler = npcHandler, text = "I am nothing but a humble {fletcher}. I am selling bows, crossbows, and {ammunition}. Do you need any of these?" })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am nothing but a humble {fletcher}. I am selling bows, crossbows, and {ammunition}. Do you need any of these?" })
 keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am Edoch Ibn Ibrach." })
 keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "You surely can buy a watch somewhere on this bazaar." })
 keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "The world is vast and dangerous. Better prepare yourself with a bow before you travel out there." })
 keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, text = "I was there once to learn about their ways. Needless to say I was horrified and returned to Darashia as soon as possible." })
-keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling bows, crossbows, and ammunition. Do you need anything?" })
-keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling bows, crossbows, and ammunition. Do you need anything?" })
-keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling bows, crossbows, and ammunition. Do you need anything?" })
-keywordHandler:addKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling bows, crossbows, and ammunition. Do you need anything?" })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling bows, crossbows, and {ammunition}. Do you need anything?" })
+keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling bows, crossbows, and {ammunition}. Do you need anything?" })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling bows, crossbows, and {ammunition}. Do you need anything?" })
+keywordHandler:addKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling bows, crossbows, and {ammunition}. Do you need anything?" })
 
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Daraman's blessings, traveller.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
-npcHandler:setMessage(MESSAGE_GREET, "Daraman's blessings, |PLAYERNAME|. If you need distance weapons or ammunition, let me know.")
+npcHandler:setMessage(MESSAGE_GREET, "Daraman's blessings, |PLAYERNAME|. If you need distance weapons or {ammunition}, let me know.")
 
 npcConfig.shop = {
 	{ itemName = "arrow", clientId = 3447, buy = 3 },
@@ -116,9 +116,9 @@ npcType.onCheckItem = function(npc, player, clientId, subType) end
 npcConfig.voices = {
 	interval = 15000,
 	chance = 50,
-	{ text = "Have you run out of ammunition? Come to my store." },
+	{ text = "Have you run out of {ammunition}? Come to my store." },
 }
 
 -- npc-converter additions (add-only merge; per-line provenance in report.md)
-keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling bows, crossbows, and ammunition. Do you need anything?" })
+keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling bows, crossbows, and {ammunition}. Do you need anything?" })
 npcType:register(npcConfig)

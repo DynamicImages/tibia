@@ -101,15 +101,15 @@ local function creatureSayCallback(npc, creature, type, message)
 				end
 			end, 500)
 		else
-			npcHandler:say("You aren't looking that bad. Sorry, I can't help you. But if you are looking for additional protection you should go on the pilgrimage of ashes.", npc, creature)
+			npcHandler:say("You aren't looking that bad. Sorry, I can't help you. But if you are looking for additional protection you should go on the {pilgrimage} of {ashes}.", npc, creature)
 		end
 	end
 
 	if MsgContains(message, "angelina") then
 		if player:getStorageValue(Storage.Quest.U7_8.MageAndSummonerOutfits.AddonWand) == 1 then
 			npcHandler:say({
-				"Angelina had been imprisoned? My, these are horrible news, but I am so glad to hear that she is safe now. ...",
-				"I will happily carry out her wish and reward you, but I fear I need some important ingredients for my blessing spell first. ...",
+				"Angelina had been imprisoned? My, these are horrible {news}, but I am so glad to hear that she is safe now. ...",
+				"I will happily carry out her wish and reward you, but I fear I need some important ingredients for my {blessing} spell first. ...",
 				"Will you gather them for me?",
 			}, npc, creature)
 			npcHandler:setTopic(playerId, 1)
@@ -156,7 +156,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		if npcHandler:getTopic(playerId) == 10 then
 			if player:removeItem(7372, 1) then
 				npcHandler:say({
-					"Oh, that is marvellous. Thank you very much. You know, I just LOVE ice cream! Of course it can't be compared to the love to the gods ...",
+					"Oh, that is marvellous. Thank you very much. You know, I just LOVE ice cream! Of course it can't be compared to the love to the {gods} ...",
 					"To truly love is pure happiness of heart and soul. <She tells you much about pure love and devotion. You learn a lot for life.>",
 				}, npc, creature)
 				player:setStorageValue(Storage.Quest.U8_1.KissingAPig.Lynda, 1)
@@ -170,9 +170,9 @@ local function creatureSayCallback(npc, creature, type, message)
 				"I need a snakebite rod, a moonlight rod, a necrotic rod, a terra rod and a hailstorm rod. Then, I need a wand of vortex, a wand of dragonbreath ...",
 				"... a wand of decay, a wand of cosmic energy and a wand of inferno. Please bring them all at once so that their energy will be balanced. ...",
 				"Secondly, I need 10 ounces of magic sulphur. It can absorb the elemental energy of all the wands and rods and bind it to something else. ...",
-				"Next, I will need a soul stone. These can be used as a vessel for energy, evil as well as good. They are rarely used nowaday though. ...",
-				"Lastly, I need a lot of holy energy. I can extract it from ankhs, but only a small amount each time. I will need about 20 ankhs. ...",
-				"Did you understand everything I told you and will help me with my blessing?",
+				"Next, I will need a soul stone. These can be used as a vessel for energy, {evil} as well as {good}. They are rarely used nowaday though. ...",
+				"Lastly, I need a lot of holy energy. I can extract it from ankhs, but only a small amount each {time}. I will need about 20 ankhs. ...",
+				"Did you understand everything I told you and will help me with my {blessing}?",
 			}, npc, creature)
 			npcHandler:setTopic(playerId, 2)
 		elseif npcHandler:getTopic(playerId) == 2 then
@@ -197,7 +197,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			end
 		elseif npcHandler:getTopic(playerId) == 4 then
 			if player:removeItem(5904, 10) then
-				npcHandler:say("Very good. I will immediately start to prepare the ritual and extract the elemental energy from the wands and rods. Please bring me the Necromancer's soul stone now.", npc, creature)
+				npcHandler:say("Very {good}. I will immediately start to prepare the ritual and extract the elemental energy from the wands and rods. Please bring me the Necromancer's soul stone now.", npc, creature)
 				player:setStorageValue(Storage.Quest.U7_8.MageAndSummonerOutfits.AddonWand, 4)
 				npcHandler:setTopic(playerId, 0)
 			end
@@ -225,27 +225,27 @@ local function tryEngage(npc, creature, message, keywords, parameters, node)
 	if playerStatus == MARRIED_STATUS then -- check if the player is already married
 		npcHandler:say("You are already married to {" .. player:getName() .. "}.", npc, creature)
 	elseif playerStatus == PROPOSED_STATUS then --check if the player already made a proposal to some1 else
-		npcHandler:say("You already made a wedding proposal to {" .. player:getName() .. "}. You can always remove the proposal by saying {remove} proposal.", npc, creature)
+		npcHandler:say("You already made a wedding proposal to {" .. player:getName() .. "}. You can always {remove} the proposal by saying {remove} proposal.", npc, creature)
 	else
 		local candidate = getPlayerGUIDByName(message)
 		if candidate == 0 then -- check if there is actually a player called like this
-			npcHandler:say("A player with this name does not exist.", npc, creature)
+			npcHandler:say("A player with this {name} does not exist.", npc, creature)
 		elseif candidate == player:getGuid() then -- if it's himself, cannot marry
-			npcHandler:say("You REALLY want to marry yourself? c'mon, be serious.", npc, creature)
+			npcHandler:say("You REALLY want to {marry} yourself? c'mon, be serious.", npc, creature)
 		else
 			if player:getItemCount(ITEM_WEDDING_RING) == 0 or player:getItemCount(9586) == 0 then -- check for items (wedding ring and outfit box)
-				npcHandler:say("As I said, you need a wedding ring and the wedding outfit box in order to marry.", npc, creature)
+				npcHandler:say("As I said, you need a wedding ring and the wedding outfit box in order to {marry}.", npc, creature)
 			else
 				local candidateStatus = getPlayerMarriageStatus(candidate)
 				local candidateSpouse = getPlayerSpouse(candidate)
 				if candidateStatus == MARRIED_STATUS then -- if the player you want to marry is already married and to whom
 					npcHandler:say("{" .. getPlayerNameById(candidate) .. "} is already married to {" .. getPlayerNameById(candidateSpouse) .. "}.", npc, creature)
 				elseif candidateStatus == PROPACCEPT_STATUS then -- if the player you want to marry is already going to marry some1 else
-					npcHandler:say("{" .. getPlayerNameById(candidate) .. "} is already engaged to {" .. getPlayerNameById(candidateSpouse) .. "} and they will going to marry soon.", npc, creature)
+					npcHandler:say("{" .. getPlayerNameById(candidate) .. "} is already engaged to {" .. getPlayerNameById(candidateSpouse) .. "} and they will going to {marry} soon.", npc, creature)
 				elseif candidateStatus == PROPOSED_STATUS then -- if he/she already made a proposal to some1
 					if candidateSpouse == player:getGuid() then -- if this someone is you.
 						-- if this some1 is not you
-						npcHandler:say("Since both of you are willing to marry, I accept to celebrate your marriage, go prepare yourself, and tell me when you are ready for the {celebration}", npc, creature)
+						npcHandler:say("Since both of you are willing to {marry}, I accept to celebrate your marriage, go prepare yourself, and tell me when you are ready for the {celebration}", npc, creature)
 						player:removeItem(ITEM_WEDDING_RING, 1)
 						player:removeItem(9586, 1) -- wedding outfit box
 						player:addOutfit(329) --Wife
@@ -286,9 +286,9 @@ local function confirmWedding(npc, creature, message, keywords, parameters, node
 		local itemAttribute = Item(doPlayerAddItem(creature, ITEM_ENGRAVED_WEDDING_RING, 1))
 		npcHandler:say({
 			"Dear friends and family, we are gathered here today to witness and celebrate the union of " .. getPlayerNameById(candidate) .. " and " .. player:getName() .. " in marriage.",
-			"Through their time together, they have come to realize that their personal dreams, hopes, and goals are more attainable and more meaningful through the combined effort and mutual support provided in love, commitment, and family;",
-			"and so they have decided to live together as husband and wife. And now, by the power vested in me by the Gods of Tibia, I hereby pronounce you husband and wife.",
-			"*After a whispered blessing opens an hand towards " .. player:getName() .. "* Take these two engraved wedding rings and give one of them to your spouse.",
+			"Through their {time} together, they have come to realize that their personal dreams, hopes, and goals are more attainable and more meaningful through the combined effort and mutual support provided in love, commitment, and family;",
+			"and so they have decided to live together as husband and wife. And now, by the power vested in me by the {Gods} of {Tibia}, I hereby pronounce you husband and wife.",
+			"*After a whispered {blessing} opens an hand towards " .. player:getName() .. "* Take these two engraved wedding rings and give one of them to your spouse.",
 			"You may now kiss your bride.",
 			npc,
 			creature,
@@ -308,7 +308,7 @@ local function confirmRemoveEngage(npc, creature, message, keywords, parameters,
 	local playerStatus = getPlayerMarriageStatus(player:getGuid())
 	local playerSpouse = getPlayerSpouse(player:getGuid())
 	if playerStatus == PROPOSED_STATUS then
-		npcHandler:say("Are you sure you want to remove your wedding proposal with {" .. getPlayerNameById(playerSpouse) .. "}?", npc, creature)
+		npcHandler:say("Are you sure you want to {remove} your wedding proposal with {" .. getPlayerNameById(playerSpouse) .. "}?", npc, creature)
 		node:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, moveup = 3, text = "Ok, let's keep it then." })
 
 		local function removeEngage(creature, message, keywords, parameters, node)
@@ -332,7 +332,7 @@ local function confirmDivorce(npc, creature, message, keywords, parameters, node
 	local playerStatus = getPlayerMarriageStatus(player:getGuid())
 	local playerSpouse = getPlayerSpouse(player:getGuid())
 	if playerStatus == MARRIED_STATUS then
-		npcHandler:say("Are you sure you want to divorce of {" .. getPlayerNameById(playerSpouse) .. "}?", npc, creature)
+		npcHandler:say("Are you sure you want to {divorce} of {" .. getPlayerNameById(playerSpouse) .. "}?", npc, creature)
 		node:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, moveup = 3, text = "Great! Marriages should be an eternal commitment." })
 
 		local function divorce(creature, message, keywords, parameters, node)
@@ -347,7 +347,7 @@ local function confirmDivorce(npc, creature, message, keywords, parameters, node
 		end
 		node:addChildKeyword({ "yes" }, divorce, { moveup = 3, text = "Ok, you are now divorced of {" .. getPlayerNameById(playerSpouse) .. "}. Think better next time after marrying someone." })
 	else
-		npcHandler:say("You aren't married to get a divorce.", npc, creature)
+		npcHandler:say("You aren't married to get a {divorce}.", npc, creature)
 		keywordHandler:moveUp(player, 2)
 	end
 	return true
@@ -355,12 +355,12 @@ end
 
 local node1 = keywordHandler:addKeyword({ "marry" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to get married? Make sure you have a wedding ring and the wedding outfit box with you." })
 node1:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, moveup = 1, text = "That's fine." })
-local node2 = node1:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "And who would you like to marry?" })
+local node2 = node1:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "And who would you like to {marry}?" })
 node2:addChildKeyword({ "[%w]" }, tryEngage, {})
 
-local node3 = keywordHandler:addKeyword({ "celebration" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Is your soulmate and friends here with you for the celebration?" })
+local node3 = keywordHandler:addKeyword({ "celebration" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Is your soulmate and friends here with you for the {celebration}?" })
 node3:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, moveup = 1, text = "Then go bring them here!" })
-local node4 = node3:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Good, let's {begin} then!" }) --, confirmWedding, {})
+local node4 = node3:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "{Good}, let's {begin} then!" }) --, confirmWedding, {})
 node4:addChildKeyword({ "begin" }, confirmWedding, {})
 
 keywordHandler:addKeyword({ "remove" }, confirmRemoveEngage, {})
@@ -401,10 +401,10 @@ addLoreKeyword({ "excalibug" }, "This fabled weapon was lost in ancient times. I
 
 -- The gods (leak lynda.npc: "god" opens the topic, "good"/"evil" list the pantheon;
 -- the god names themselves answer unconditionally, as in the legacy script).
-local godNode = keywordHandler:addKeyword({ "god" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The gods of good guard us and guide us, the gods of evil want to destroy us and steal our souls!" })
+local godNode = keywordHandler:addKeyword({ "god" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The {gods} of {good} guard us and guide us, the {gods} of {evil} want to destroy us and steal our souls!" })
 keywordHandler:addAliasKeyword({ "gods" })
-godNode:addChildKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The gods we call the good ones are Fardos, Uman, the Elements, Suon, Crunor, Nornur, Bastesh, Kirok, Toth, and Banor.", reset = true })
-godNode:addChildKeyword({ "evil" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The gods we call the evil ones are Zathroth, Fafnar, Brog, Urgith, and the Archdemons!", reset = true })
+godNode:addChildKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The {gods} we call the {good} ones are {Fardos}, {Uman}, the Elements, {Suon}, {Crunor}, {Nornur}, {Bastesh}, {Kirok}, {Toth}, and {Banor}.", reset = true })
+godNode:addChildKeyword({ "evil" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The {gods} we call the {evil} ones are {Zathroth}, {Fafnar}, {Brog}, {Urgith}, and the {Archdemons}!", reset = true })
 addLoreKeyword({ "fardos" }, "Fardos is the creator, the great obsever. He is our caretaker.")
 addLoreKeyword({ "uman" }, "Uman is the positive aspect of magic. He brings us the secrets of the arcane arts.")
 addLoreKeyword({ "suon" }, "Suon is the lifebringing sun. He observes the creation with love.")
@@ -448,13 +448,13 @@ keywordHandler:addAliasKeyword({ "solitude" })
 
 -- Donation (leak lynda.npc Topic=1, price 15 gold).
 local function addDonationKeyword(word)
-	local node = keywordHandler:addKeyword({ word }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Do you want to make a donation?" })
-	node:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "May the gods bless you!", reset = true }, function(player)
+	local node = keywordHandler:addKeyword({ word }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Do you want to make a {donation}?" })
+	node:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "May the {gods} bless you!", reset = true }, function(player)
 		return player:getMoney() >= 15
 	end, function(player)
 		player:removeMoney(15)
 	end)
-	node:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Dont be ashamed, but you lack the gold.", reset = true })
+	node:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Dont be ashamed, but you lack the {gold}.", reset = true })
 	node:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "As you wish.", reset = true })
 end
 addDonationKeyword("donation")
@@ -462,16 +462,16 @@ addDonationKeyword("gold")
 addDonationKeyword("money")
 
 -- Confession (leak lynda.npc Topic=3/4).
-local sinNode = keywordHandler:addKeyword({ "sin" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Do you whish to confess your sins?" })
+local sinNode = keywordHandler:addKeyword({ "sin" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Do you whish to confess your {sins}?" })
 keywordHandler:addAliasKeyword({ "sins" })
 local sinYesNode = sinNode:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "So tell me what shadows your soul, my child." })
 sinYesNode:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Meditate on that and pray for your soul.", reset = true })
 sinNode:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "As you wish.", reset = true })
 
-npcHandler:setMessage(MESSAGE_GREET, "Welcome in the name of the gods, pilgrim |PLAYERNAME|!")
+npcHandler:setMessage(MESSAGE_GREET, "Welcome in the {name} of the {gods}, {pilgrim} |PLAYERNAME|!")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Be careful on your journeys.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Be careful on your journeys.")
-npcHandler:setMessage(MESSAGE_IDLETIMEOUT, "May the gods be with you!")
+npcHandler:setMessage(MESSAGE_IDLETIMEOUT, "May the {gods} be with you!")
 npcHandler:setMessage(MESSAGE_ALREADYFOCUSED, "|PLAYERNAME|! Please be patient, my child.")
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

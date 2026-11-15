@@ -167,7 +167,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		end
 	elseif npcHandler:getTopic(playerId) == 1 and MsgContains(message, "yes") then
 		player:setStorageValue(Storage.Quest.U8_2.ElementalSpheres.QuestLine, 1)
-		npcHandler:say("Good, don't waste time! Come back here when you have the elemental object!", npc, creature)
+		npcHandler:say("Good, don't waste {time}! Come back here when you have the elemental object!", npc, creature)
 		npcHandler:setTopic(playerId, 0)
 	end
 	return true
@@ -176,8 +176,8 @@ end
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "How dare you asking me this?!? I'm Arkulius - Master of Elements, the HEADMASTER of this academy!!" })
 keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I'm Arkulius - Master of Elements, the headmaster of this academy." })
 keywordHandler:addKeyword({ "help" }, StdModule.say, { npcHandler = npcHandler, text = "I have better things to do than helping you. See that ice statue over there? My dear friend Alverus needs to be revived!" })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Time is an illusion and completely irrelevant to me." })
-keywordHandler:addKeyword({ "weapon" }, StdModule.say, { npcHandler = npcHandler, text = "Weapons are for those people who aren't able to use their heads or better what's INSIDE their heads. No offence <coughs>." }) -- < Knight; FIXME !!!
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "{Time} is an illusion and completely irrelevant to me." })
+keywordHandler:addKeyword({ "weapon" }, StdModule.say, { npcHandler = npcHandler, text = "{Weapons} are for those people who aren't able to use their heads or better what's INSIDE their heads. No offence <coughs>." }) -- < Knight; FIXME !!!
 keywordHandler:addKeyword({ "pits of inferno" }, StdModule.say, { npcHandler = npcHandler, text = "Yeye, I believe you almost feel like home among all those brainless creatures!" })
 
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye and please stay away, okay?")

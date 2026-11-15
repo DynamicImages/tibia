@@ -154,7 +154,7 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-npcHandler:setMessage(MESSAGE_GREET, "Welcome to the magic emporium, child. Ask me for a trade if you need {runes}, {wands}, or spellbooks.")
+npcHandler:setMessage(MESSAGE_GREET, "Welcome to the magic emporium, child. Ask me for a {trade} if you need {runes}, {wands}, or spellbooks.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Take care, child.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Ah, the impetuosity of youth.")
 npcHandler:setMessage(MESSAGE_SENDTRADE, "Choose wisely! Or maybe you want to look only at " .. GetFormattedShopCategoryNames(itemsTable) .. ".")

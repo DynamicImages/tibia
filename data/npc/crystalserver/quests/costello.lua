@@ -72,7 +72,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	elseif MsgContains(message, "holy water") then
 		local cStorage = player:getStorageValue(Storage.Quest.U8_1.RestInHallowedGround.Questline)
 		if cStorage == 1 then
-			npcHandler:say("Who are you to demand holy water from the White Raven Monastery? Who sent you??", npc, creature)
+			npcHandler:say("Who are you to demand holy water from the {White Raven} Monastery? Who sent you??", npc, creature)
 			npcHandler:setTopic(playerId, 3)
 		elseif cStorage == 2 then
 			npcHandler:say("I already filled your vial with holy water.", npc, creature)
@@ -113,13 +113,13 @@ local function creatureSayCallback(npc, creature, type, message)
 				return true
 			end
 
-			npcHandler:say("By the gods! This is brother Fugio's handwriting and what I read is horrible indeed! You have done our order a great favour by giving this diary to me! Take this blessed Ankh. May it protect you in even your darkest hours.", npc, creature)
+			npcHandler:say("By the {gods}! This is brother Fugio's handwriting and what I read is horrible indeed! You have done our order a great favour by giving this diary to me! Take this blessed Ankh. May it protect you in even your darkest hours.", npc, creature)
 			player:addItem(3214, 1)
 			player:setStorageValue(Storage.Quest.U7_24.TheWhiteRavenMonastery.Diary, 2)
 		end
 	elseif npcHandler:getTopic(playerId) == 3 then
 		if not MsgContains(message, "amanda") then
-			npcHandler:say("I never heard that name and you won't get holy water for some stranger.", npc, creature)
+			npcHandler:say("I never heard that {name} and you won't get holy water for some stranger.", npc, creature)
 			npcHandler:setTopic(playerId, 0)
 			return true
 		end
@@ -135,27 +135,27 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am the abbot of the white raven monastery on the isle of the kings." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Costello." })
-keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "That is the name of our world and its major continent." })
-keywordHandler:addKeyword({ "god" }, StdModule.say, { npcHandler = npcHandler, text = "They created Tibia and all life on it." })
-keywordHandler:addKeyword({ "life" }, StdModule.say, { npcHandler = npcHandler, text = "On Tibia there are many forms of life. Plants, the citizens, and monsters." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am the abbot of the {white raven} monastery on the {isle} of the {kings}." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My {name} is Costello." })
+keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "That is the {name} of our world and its major continent." })
+keywordHandler:addKeyword({ "god" }, StdModule.say, { npcHandler = npcHandler, text = "They created {Tibia} and all {life} on it." })
+keywordHandler:addKeyword({ "life" }, StdModule.say, { npcHandler = npcHandler, text = "On {Tibia} there are many forms of {life}. {Plants}, the citizens, and {monsters}." })
 keywordHandler:addKeyword({ "plant" }, StdModule.say, { npcHandler = npcHandler, text = "Just walk around, you will see grass, trees, and bushes." })
-keywordHandler:addKeyword({ "white raven" }, StdModule.say, { npcHandler = npcHandler, text = "The legends tell us of a white raven which lead the ship of the first monk of our order here. He discovered this isle and the caves beneath it." })
-keywordHandler:addKeyword({ "caves" }, StdModule.say, { npcHandler = npcHandler, text = "Anselm, the first of our order, discovered them while looking for a suitable burial place for his king." })
+keywordHandler:addKeyword({ "white raven" }, StdModule.say, { npcHandler = npcHandler, text = "The legends tell us of a {white raven} which lead the ship of the first monk of our order here. He discovered this {isle} and the {caves} beneath it." })
+keywordHandler:addKeyword({ "caves" }, StdModule.say, { npcHandler = npcHandler, text = "{Anselm}, the first of our order, discovered them while looking for a suitable burial place for his {king}." })
 keywordHandler:addKeyword({ "anselm" }, StdModule.say, { npcHandler = npcHandler, text = "He was a humble and pious man, and he was chosen by the royal family of thais to find a resting place for their dead." })
-keywordHandler:addKeyword({ "isle" }, StdModule.say, { npcHandler = npcHandler, text = "We founded our monastery to guard the royal tombs and to gather wisdom and knowledge." })
+keywordHandler:addKeyword({ "isle" }, StdModule.say, { npcHandler = npcHandler, text = "We founded our monastery to guard the royal {tombs} and to gather {wisdom} and knowledge." })
 keywordHandler:addKeyword({ "wisdom" }, StdModule.say, { npcHandler = npcHandler, text = "You are allowed to enter the library upstairs. Stay there and don't go upstairs, because that area is reserved for members of our order." })
-keywordHandler:addKeyword({ "tibianus" }, StdModule.say, { npcHandler = npcHandler, text = "One day every Tibianus ends up here." })
-keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, text = "The bygone leaders of the Thaian empire rest beneath this monastery in tombs and crypts." })
-keywordHandler:addKeyword({ "tomb" }, StdModule.say, { npcHandler = npcHandler, text = "The tombs and crypts of the Thaian lineage are well protected deep beneath our abbey, although ... but surely this will not interest you." })
-keywordHandler:addKeyword({ "although" }, StdModule.say, { npcHandler = npcHandler, text = "In my dreams the dead are talking to me about torment and disturbance. But I might be imagining things." })
+keywordHandler:addKeyword({ "tibianus" }, StdModule.say, { npcHandler = npcHandler, text = "One day every {Tibianus} ends up here." })
+keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, text = "The bygone leaders of the Thaian empire rest beneath this monastery in {tombs} and crypts." })
+keywordHandler:addKeyword({ "tomb" }, StdModule.say, { npcHandler = npcHandler, text = "The {tombs} and crypts of the Thaian lineage are well protected deep beneath our abbey, {although} ... but surely this will not interest you." })
+keywordHandler:addKeyword({ "although" }, StdModule.say, { npcHandler = npcHandler, text = "In my dreams the dead are talking to me about torment and disturbance. But I might be {imagining} things." })
 keywordHandler:addKeyword({ "imagining" }, StdModule.say, { npcHandler = npcHandler, text = "Brother Fugio, the only one of our order who is allowed to enter the crypts, assures me everything is all right." })
 keywordHandler:addKeyword({ "passage" }, StdModule.say, { npcHandler = npcHandler, text = "You should not be here at all and I won't allow anyone to transport you from or to this isle." })
 keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, text = "Don't mention this servant of evil here." })
 keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "Sadly we have only little knowledge on this topic." })
 keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "Sorry, we rarely hear anything new here." })
-keywordHandler:addKeyword({ "monster" }, StdModule.say, { npcHandler = npcHandler, text = "There are really too many of them in Tibia. But who are we to question the wisdom of the gods?" })
+keywordHandler:addKeyword({ "monster" }, StdModule.say, { npcHandler = npcHandler, text = "There are really too many of them in {Tibia}. But who are we to question the {wisdom} of the {gods}?" })
 
 npcHandler:setMessage(MESSAGE_GREET, "Welcome, |PLAYERNAME|! Feel free to tell me what has brought you here.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye. Come back soon.")

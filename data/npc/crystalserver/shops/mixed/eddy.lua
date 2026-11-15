@@ -26,7 +26,7 @@ npcConfig.flags = {
 npcConfig.voices = {
 	interval = 15000,
 	chance = 50,
-	{ text = "Have you moved to a new home? I'm the specialist for equipping it." },
+	{ text = "Have you moved to a {new} home? I'm the specialist for equipping it." },
 }
 
 local keywordHandler = KeywordHandler:new()
@@ -60,39 +60,39 @@ keywordHandler:addKeyword({ "furniture" }, StdModule.say, { npcHandler = npcHand
 
 
 -- npc-converter additions (add-only merge; per-line provenance in report.md)
-keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "I sell statues, tables, chairs, flowers, pillows, pottery, instruments, decoration, tapestries and containers." })
-keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "I sell statues, tables, chairs, flowers, pillows, pottery, instruments, decoration, tapestries and containers." })
-keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = "I sell statues, tables, chairs, flowers, pillows, pottery, instruments, decoration, tapestries and containers." })
-keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "You mean my specials, don't you?" })
-npcHandler:setMessage(MESSAGE_GREET, "Hello |PLAYERNAME|! Do you need some equipment for your house?")
-npcHandler:setMessage(MESSAGE_SENDTRADE, "Have a look. Most furniture comes in handy kits. Just use them in your house to assemble the furniture. Do you want to see only a certain {type} of furniture?")
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} {statues}, {tables}, {chairs}, {flowers}, {pillows}, {pottery}, {instruments}, {decoration}, {tapestries} and {containers}." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} {statues}, {tables}, {chairs}, {flowers}, {pillows}, {pottery}, {instruments}, {decoration}, {tapestries} and {containers}." })
+keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} {statues}, {tables}, {chairs}, {flowers}, {pillows}, {pottery}, {instruments}, {decoration}, {tapestries} and {containers}." })
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "You mean my {specials}, don't you?" })
+npcHandler:setMessage(MESSAGE_GREET, "Hello |PLAYERNAME|! Do you need some {equipment} for your house?")
+npcHandler:setMessage(MESSAGE_SENDTRADE, "Have a look. Most {furniture} comes in handy kits. Just use them in your house to assemble the {furniture}. Do you want to see only a certain {type} of {furniture}?")
 
 -- Classic category dialogue ported from data/npc/scripts/Eddy.lua
 -- (the crystal Eddy had only a 'furniture' keyword).
-keywordHandler:addKeyword({ "statue" }, StdModule.say, { npcHandler = npcHandler, text = "I sell knight, goblin and minotaur statues." })
-keywordHandler:addKeyword({ "table" }, StdModule.say, { npcHandler = npcHandler, text = "I sell big, small, small round and square tables." })
-keywordHandler:addKeyword({ "chair" }, StdModule.say, { npcHandler = npcHandler, text = "I sell wooden, sofa, red cushioned and green cushioned chairs." })
-keywordHandler:addKeyword({ "flower" }, StdModule.say, { npcHandler = npcHandler, text = "I sell flower bowls, honey flowers, potted flowers and indoor plants." })
-keywordHandler:addKeyword({ "pillow" }, StdModule.say, { npcHandler = npcHandler, text = "I sell small purple, green, red, blue, orange, turqoise and white pillows. and round blue, red, purple and turqoise pillows. and square blue, red, green and yellow pillows. and also heart pillows." })
-keywordHandler:addKeyword({ "instruments" }, StdModule.say, { npcHandler = npcHandler, text = "I sell harp and piano." })
-keywordHandler:addKeyword({ "pottery" }, StdModule.say, { npcHandler = npcHandler, text = "I sell vase, coal basin, amphora and large amphora." })
-keywordHandler:addKeyword({ "decoration" }, StdModule.say, { npcHandler = npcHandler, text = "I sell coal basin, water pipe, birdcage, globe, pendulum clock, table lamp, rocking horse, globe and cuckoo clock." })
-keywordHandler:addKeyword({ "tapestry" }, StdModule.say, { npcHandler = npcHandler, text = "I sell green, yellow, orange, red, blue and white tapestry." })
-keywordHandler:addKeyword({ "tapestries" }, StdModule.say, { npcHandler = npcHandler, text = "I sell green, yellow, orange, red, blue and white tapestry." })
+keywordHandler:addKeyword({ "statue" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} knight, goblin and minotaur {statues}." })
+keywordHandler:addKeyword({ "table" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} big, small, small round and square {tables}." })
+keywordHandler:addKeyword({ "chair" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} wooden, sofa, red cushioned and green cushioned {chairs}." })
+keywordHandler:addKeyword({ "flower" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} {flower} bowls, honey {flowers}, potted {flowers} and indoor plants." })
+keywordHandler:addKeyword({ "pillow" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} small purple, green, red, blue, orange, turqoise and white {pillows}. and round blue, red, purple and turqoise {pillows}. and square blue, red, green and yellow {pillows}. and also heart {pillows}." })
+keywordHandler:addKeyword({ "instruments" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} harp and piano." })
+keywordHandler:addKeyword({ "pottery" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} vase, coal basin, amphora and large amphora." })
+keywordHandler:addKeyword({ "decoration" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} coal basin, water pipe, birdcage, globe, pendulum clock, {table} lamp, rocking horse, globe and cuckoo clock." })
+keywordHandler:addKeyword({ "tapestry" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} green, yellow, orange, red, blue and white {tapestry}." })
+keywordHandler:addKeyword({ "tapestries" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} green, yellow, orange, red, blue and white {tapestry}." })
 keywordHandler:addKeyword({ "container" }, StdModule.say, { npcHandler = npcHandler, text = "I seel wooden drawer, dresser, locker, large trunk, box, chest, crate, barrel and trough." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Eddy. I sell furniture." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "Have you moved to a new home? I'm the specialist for equipping it." })
-keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, text = "You mean my specials, don't you?" })
-keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I sell statues, tables, chairs, flowers, pillows, pottery, instruments, decoration, tapestries and containers." })
-keywordHandler:addKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, text = "I sell statues, tables, chairs, flowers, pillows, pottery, instruments, decoration, tapestries and containers." })
-keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "I sell statues, tables, chairs, flowers, pillows, pottery, instruments, decoration, tapestries and containers." })
-keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "I sell statues, tables, chairs, flowers, pillows, pottery, instruments, decoration, tapestries and containers." })
-keywordHandler:addKeyword({ "equipment" }, StdModule.say, { npcHandler = npcHandler, text = "I sell statues, tables, chairs, flowers, pillows, pottery, instruments, decoration, tapestries and containers." })
-keywordHandler:addKeyword({ "special" }, StdModule.say, { npcHandler = npcHandler, text = "My offers are permanently extraordinary cheap." })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It is |TIME|. Do you need a clock for your house?" })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My {name} is Eddy. I {sell} {furniture}." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "Have you moved to a {new} home? I'm the specialist for equipping it." })
+keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, text = "You mean my {specials}, don't you?" })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} {statues}, {tables}, {chairs}, {flowers}, {pillows}, {pottery}, {instruments}, {decoration}, {tapestries} and {containers}." })
+keywordHandler:addKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} {statues}, {tables}, {chairs}, {flowers}, {pillows}, {pottery}, {instruments}, {decoration}, {tapestries} and {containers}." })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} {statues}, {tables}, {chairs}, {flowers}, {pillows}, {pottery}, {instruments}, {decoration}, {tapestries} and {containers}." })
+keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} {statues}, {tables}, {chairs}, {flowers}, {pillows}, {pottery}, {instruments}, {decoration}, {tapestries} and {containers}." })
+keywordHandler:addKeyword({ "equipment" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} {statues}, {tables}, {chairs}, {flowers}, {pillows}, {pottery}, {instruments}, {decoration}, {tapestries} and {containers}." })
+keywordHandler:addKeyword({ "special" }, StdModule.say, { npcHandler = npcHandler, text = "My {offers} are permanently extraordinary cheap." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It is |{TIME}|. Do you need a clock for your house?" })
 
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "{Good} bye.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "{Good} bye.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {

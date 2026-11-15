@@ -127,7 +127,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	if MsgContains(message, "token") or MsgContains(message, "tokens") then
 		npcHandler:say("If you have any {silver} tokens with you, let's have a look! Maybe I can offer you something in exchange.", npc, creature)
 	elseif MsgContains(message, "information") then
-		npcHandler:say("With pleasure. <bows> I trade {token}s. There are several ways to obtain the {token}s I am interested in - killing certain bosses, for example. In exchange for a certain amount of tokens, I can offer you some first-class items.", npc, creature)
+		npcHandler:say("With pleasure. <bows> I {trade} {token}s. There are several ways to obtain the {token}s I am interested in - killing certain bosses, for example. In exchange for a certain amount of tokens, I can offer you some first-class items.", npc, creature)
 	elseif MsgContains(message, "talk") then
 		npcHandler:say({ "Why, certainly! I'm always up for some small talk. ...", "The weather continues just fine here, don't you think? Just the day for a little walk around the town! ...", "Actually, I haven't been around much yet, but I'm looking forward to exploring the city once I've finished trading {token}s." }, npc, creature)
 	elseif MsgContains(message, "silver") then
@@ -209,7 +209,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Blessings, |PLAYERNAME|! How may I be of service? Do you wish to trade some {token}s, or would you like some {information} or {talk}? Should I {enchant} certain items for you?")
+npcHandler:setMessage(MESSAGE_GREET, "Blessings, |PLAYERNAME|! How may I be of service? Do you wish to {trade} some {token}s, or would you like some {information} or {talk}? Should I {enchant} certain items for you?")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Make your own destiny, |PLAYERNAME|.")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)

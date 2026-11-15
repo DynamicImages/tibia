@@ -65,15 +65,15 @@ local function addBuyableKeyword(keywords, itemid, amount, price, text)
 end
 
 -- Greeting and Farewell
-keywordHandler:addGreetKeyword({ "charach" }, { npcHandler = npcHandler, text = "Ikem Charach maruk." })
+keywordHandler:addGreetKeyword({ "charach" }, { npcHandler = npcHandler, text = "{Ikem} Charach maruk." })
 keywordHandler:addFarewellKeyword({ "futchi" }, { npcHandler = npcHandler, text = "Futchi!" })
 
 keywordHandler:addKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, onlyUnfocus = true, text = "Buta humak!" })
 
-keywordHandler:addKeyword({ "ikem goshak" }, StdModule.say, { npcHandler = npcHandler, text = "Ikem pashak porak, bata, dora. Ba goshak maruk?" })
-keywordHandler:addKeyword({ "goshak porak" }, StdModule.say, { npcHandler = npcHandler, text = "Ikem pashak charcha, burka, burka bata, hakhak. Ba goshak maruk?" })
-keywordHandler:addKeyword({ "goshak bata" }, StdModule.say, { npcHandler = npcHandler, text = "Ikem pashak aka bora, tulak bora, grofa. Ba goshak maruk?" })
-keywordHandler:addKeyword({ "goshak dora" }, StdModule.say, { npcHandler = npcHandler, text = "Ikem pashak donga. Ba goshak maruk?" })
+keywordHandler:addKeyword({ "ikem goshak" }, StdModule.say, { npcHandler = npcHandler, text = "{Ikem} pashak porak, bata, dora. Ba {goshak} maruk?" })
+keywordHandler:addKeyword({ "goshak porak" }, StdModule.say, { npcHandler = npcHandler, text = "{Ikem} pashak {charcha}, {burka}, {burka bata}, {hakhak}. Ba {goshak} maruk?" })
+keywordHandler:addKeyword({ "goshak bata" }, StdModule.say, { npcHandler = npcHandler, text = "{Ikem} pashak aka {bora}, {tulak bora}, {grofa}. Ba {goshak} maruk?" })
+keywordHandler:addKeyword({ "goshak dora" }, StdModule.say, { npcHandler = npcHandler, text = "{Ikem} pashak {donga}. Ba {goshak} maruk?" })
 
 -- Bow
 addBuyableKeyword("batuk", 3350, 1, 400, "Ahhhh, maruk, goshak batuk?")
@@ -101,15 +101,15 @@ addBuyableKeyword("hakhak", 3276, 1, 85, "Maruk goshak ta?")
 
 
 -- npc-converter additions (add-only merge; per-line provenance in report.md)
-keywordHandler:addKeyword({ "ikem" }, StdModule.say, { npcHandler = npcHandler, text = "Ikem pashak porak, bata, dora. Ba goshak maruk?" })
+keywordHandler:addKeyword({ "ikem" }, StdModule.say, { npcHandler = npcHandler, text = "{Ikem} pashak porak, bata, dora. Ba {goshak} maruk?" })
 keywordHandler:addKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, text = "huh?" })
 keywordHandler:addKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "huh?" })
-keywordHandler:addKeyword({ "goshak" }, StdModule.say, { npcHandler = npcHandler, text = "Ikem pashak charcha, burka, burka bata, hakhak. Ba goshak maruk?" })
+keywordHandler:addKeyword({ "goshak" }, StdModule.say, { npcHandler = npcHandler, text = "{Ikem} pashak {charcha}, {burka}, {burka bata}, {hakhak}. Ba {goshak} maruk?" })
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Futchi.")
 
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
 
-npcHandler:setMessage(MESSAGE_GREET, "Ikem Charach maruk.")
+npcHandler:setMessage(MESSAGE_GREET, "{Ikem} Charach maruk.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Futchi!")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 

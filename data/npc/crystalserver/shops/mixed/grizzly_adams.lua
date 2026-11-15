@@ -742,7 +742,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		if player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.PawAndFurRank) < 0 and player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.Points) >= 10 and player:getLevel() >= 6 then -- to Huntsman Rank
 			npcHandler:say({
 				"You gained 10 points! Let me promote you to the first rank: 'Huntsman'. Congratulations! ...",
-				"If you find any trophies - either monster heads or other parts of monsters that you don't need - feel free to ask me for a trade.",
+				"If you find any trophies - either monster heads or other parts of monsters that you don't need - feel free to ask me for a {trade}.",
 			}, npc, creature)
 			player:setStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.PawAndFurRank, 0)
 		elseif player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.PawAndFurRank) == 0 and player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.Points) >= 20 and player:getLevel() >= 6 then -- to Ranger Rank

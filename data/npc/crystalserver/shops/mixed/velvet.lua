@@ -26,7 +26,7 @@ npcConfig.flags = {
 npcConfig.voices = {
 	interval = 15000,
 	chance = 50,
-	{ text = "Silky smooth pillows and tapestries! No home is perfect without them!" },
+	{ text = "Silky smooth {pillows} and {tapestries}! No home is perfect without them!" },
 }
 
 local keywordHandler = KeywordHandler:new()
@@ -56,20 +56,20 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
-keywordHandler:addKeyword({ "tapestry" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I sell green, yellow, orange, red, blue and white tapestry." })
-keywordHandler:addKeyword({ "tapestries" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I sell green, yellow, orange, red, blue and white tapestry." })
-keywordHandler:addKeyword({ "pillow" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I sell small purple, green, red, blue, orange, turqoise and white pillows. and round blue, red, purple and turqoise pillows. and square blue, red, green and yellow pillows. and also heart pillows." })
+keywordHandler:addKeyword({ "tapestry" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I {sell} green, yellow, orange, red, blue and white {tapestry}." })
+keywordHandler:addKeyword({ "tapestries" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I {sell} green, yellow, orange, red, blue and white {tapestry}." })
+keywordHandler:addKeyword({ "pillow" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I {sell} small purple, green, red, blue, orange, turqoise and white {pillows}. and round blue, red, purple and turqoise {pillows}. and square blue, red, green and yellow {pillows}. and also heart {pillows}." })
 keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am Velvet. How can I help you?" })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I'm working here in this shop. Are you interested in any of our goods?" })
-keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I sell pillows and tapestries." })
-keywordHandler:addKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I sell pillows and tapestries." })
-keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I sell pillows and tapestries." })
-keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I sell pillows and tapestries." })
-keywordHandler:addKeyword({ "furniture" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I sell pillows and tapestries." })
-keywordHandler:addKeyword({ "equipment" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I sell pillows and tapestries." })
-keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I sell pillows and tapestries." })
-keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I sell pillows and tapestries." })
-keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I sell pillows and tapestries." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I'm working here in this shop. Are you interested in any of our {goods}?" })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I {sell} {pillows} and {tapestries}." })
+keywordHandler:addKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I {sell} {pillows} and {tapestries}." })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I {sell} {pillows} and {tapestries}." })
+keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I {sell} {pillows} and {tapestries}." })
+keywordHandler:addKeyword({ "furniture" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I {sell} {pillows} and {tapestries}." })
+keywordHandler:addKeyword({ "equipment" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I {sell} {pillows} and {tapestries}." })
+keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I {sell} {pillows} and {tapestries}." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I {sell} {pillows} and {tapestries}." })
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I {sell} {pillows} and {tapestries}." })
 
 -- Real-Tibia time answer (leak velvet.npc), gendered like the original.
 local function timeCallback(cid, message, keywords, parameters, node)
@@ -83,9 +83,9 @@ local function timeCallback(cid, message, keywords, parameters, node)
 end
 keywordHandler:addKeyword({ "time" }, timeCallback, { npcHandler = npcHandler, onlyFocus = true })
 
-npcHandler:setMessage(MESSAGE_GREET, "Welcome to our pillow and tapestry shop, |PLAYERNAME|!")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, |PLAYERNAME|.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye.")
+npcHandler:setMessage(MESSAGE_GREET, "Welcome to our {pillow} and {tapestry} shop, |PLAYERNAME|!")
+npcHandler:setMessage(MESSAGE_FAREWELL, "{Good} bye, |PLAYERNAME|.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "{Good} bye.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {

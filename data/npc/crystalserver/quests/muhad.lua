@@ -88,7 +88,7 @@ end
 keywordHandler:addKeyword({ "here" }, StdModule.say, { npcHandler = npcHandler, text = "I am the leader of the true sons of {Daraman}." })
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am the leader of the true sons of {Daraman}." })
 keywordHandler:addKeyword({ "daraman" }, StdModule.say, { npcHandler = npcHandler, text = "This is our home - the land of the desert." })
-keywordHandler:addKeyword({ "{Ankrahmun}" }, StdModule.say, { npcHandler = npcHandler, text = "We will fight that city until we get back what belongs to us." })
+keywordHandler:addKeyword({ "{Ankrahmun}" }, StdModule.say, { npcHandler = npcHandler, text = "We will fight that {city} until we get back what belongs to us." })
 keywordHandler:addKeyword({ "darashia" }, StdModule.say, { npcHandler = npcHandler, text = "We avoid these places you call cities." })
 keywordHandler:addKeyword({ "city" }, StdModule.say, { npcHandler = npcHandler, text = "I would go crazy living in a cage like that." })
 keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "We have nothing that would be of value for you." })
@@ -157,7 +157,7 @@ local function creatureSayCallback(npc, creature, type, message)
 				"I appreciate your will to help the sons of the desert. Recently a bunch of thieves have stolen something very valuable from us. It is a secret the true sons kept for aeons and I am not allowed to tell you about it. ...",
 				"All we know about the thieves is that they have their hideout somewhere in {Ankrahmun}. We managed to catch one of them and he told us that there is a pillar in {Ankrahmun} with a hidden mechanism. ...",
 				"If you press the eye of the hawk symbol a secret passage will appear that leads to their hideout. Once inside you have to look for a small casket. ...",
-				"Try to sneak in undetectedly and bring back our treasure as soon as you obtain it. May Daraman hold his protective hand over you on your mission. I wish you good luck. ...",
+				"Try to sneak in undetectedly and bring back our treasure as soon as you obtain it. May {Daraman} hold his protective hand over you on your mission. I wish you good luck. ...",
 				"One last thing before you leave. Take the path behind me and you will get out of our hideout unharmed.",
 			}, npc, creature)
 			player:setStorageValue(Storage.Quest.U8_1.TibiaTales.AritosTask, 2)
@@ -170,8 +170,8 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setMessage(MESSAGE_GREET, "Be greeted, foreigner under the sun of Darama. What brings you {here}?")
-npcHandler:setMessage(MESSAGE_FAREWELL, "May Daraman be with you on your travels.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "May Daraman be with you on your travels.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "May {Daraman} be with you on your travels.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "May {Daraman} be with you on your travels.")
 
 local function greetCallback(npc, creature)
 	local player = Player(creature)
@@ -188,7 +188,7 @@ npcHandler:setCallback(CALLBACK_GREET, greetCallback)
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 -- Classic dialogue ported from Muhad.lua (dialect-shadow sweep):
 -- the crystal file answered none of these; wording is the classic's own.
-keywordHandler:addKeyword({ "ankrahmun" }, StdModule.say, { npcHandler = npcHandler, text = 'We will fight that city until we get back what belongs to us.' })
+keywordHandler:addKeyword({ "ankrahmun" }, StdModule.say, { npcHandler = npcHandler, text = 'We will fight that {city} until we get back what belongs to us.' })
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 

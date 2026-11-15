@@ -26,7 +26,7 @@ npcConfig.flags = {
 npcConfig.voices = {
 	interval = 15000,
 	chance = 50,
-	{ text = "Selling general goods and paperware! Come to my shop!" },
+	{ text = "Selling general {goods} and paperware! Come to my shop!" },
 }
 
 local keywordHandler = KeywordHandler:new()
@@ -90,29 +90,29 @@ end
 keywordHandler:addKeyword({ "tibianus" }, StdModule.say, { npcHandler = npcHandler, text = "I have seen him once. What a handsome man he is." })
 keywordHandler:addKeyword({ "equipment" }, StdModule.say, { npcHandler = npcHandler, text = "My inventory is large, just have a look at the blackboard." })
 keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "A myth like the screwdriver of Kurik or the endless vial of manafluid." })
-keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, text = "I vaguely remember that name." })
-keywordHandler:addKeyword({ "carlin" }, StdModule.say, { npcHandler = npcHandler, text = "Though they rebelled against our king it's said that the city is very lovely." })
+keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, text = "I vaguely remember that {name}." })
+keywordHandler:addKeyword({ "carlin" }, StdModule.say, { npcHandler = npcHandler, text = "Though they rebelled against our {king} it's said that the city is very lovely." })
 keywordHandler:addKeyword({ "edron" }, StdModule.say, { npcHandler = npcHandler, text = "It's the best place to live at." })
 keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, text = "We are no longer in need to be supplied from there." })
 keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "I don't like travelling much. I prefer to live in the safety of our city." })
 keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "My inventory is large, just have a look at the blackboard." })
 keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am called Beatrice." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "My job is to sell all kind of useful equipment." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "My {job} is to {sell} all kind of useful {equipment}." })
 keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, text = "I have seen him once. What a handsome man he is." })
 keywordHandler:addKeyword({ "army" }, StdModule.say, { npcHandler = npcHandler, text = "I supply them with some basic stuff." })
 keywordHandler:addKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, text = "My inventory is large, just have a look at the blackboard." })
 keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "My inventory is large, just have a look at the blackboard." })
 keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "My inventory is large, just have a look at the blackboard." })
-keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, text = "There are always rumors about the dangers in the far north of Edron." })
-keywordHandler:addKeyword({ "rumo" }, StdModule.say, { npcHandler = npcHandler, text = "There are always rumors about the dangers in the far north of Edron." })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It's |TIME| right now." })
+keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, text = "There are always {rumors} about the dangers in the far north of {Edron}." })
+keywordHandler:addKeyword({ "rumo" }, StdModule.say, { npcHandler = npcHandler, text = "There are always {rumors} about the dangers in the far north of {Edron}." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It's |{TIME}| right now." })
 -- Full-phrase forms from the leaked beatrice.npc (goods / do you sell /
 -- do you have / news / rumors); the fragment keys above stay untouched.
 keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = "My inventory is large, just have a look at the blackboard." })
 keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "My inventory is large, just have a look at the blackboard." })
 keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "My inventory is large, just have a look at the blackboard." })
-keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "There are always rumors about the dangers in the far north of Edron." })
-keywordHandler:addKeyword({ "rumors" }, StdModule.say, { npcHandler = npcHandler, text = "There are always rumors about the dangers in the far north of Edron." })
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "There are always {rumors} about the dangers in the far north of {Edron}." })
+keywordHandler:addKeyword({ "rumors" }, StdModule.say, { npcHandler = npcHandler, text = "There are always {rumors} about the dangers in the far north of {Edron}." })
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:setMessage(MESSAGE_GREET, "Hello, hiho, and ashari |PLAYERNAME|.")
@@ -120,7 +120,7 @@ npcHandler:setMessage(MESSAGE_FAREWELL, "See you later, |PLAYERNAME|.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "See you later, |PLAYERNAME|.")
 npcHandler:setMessage(MESSAGE_IDLETIMEOUT, "See you later.")
 npcHandler:setMessage(MESSAGE_ALREADYFOCUSED, "You're next, |PLAYERNAME|.")
-npcHandler:setMessage(MESSAGE_DECLINE, "Maybe next time.")
+npcHandler:setMessage(MESSAGE_DECLINE, "Maybe next {time}.")
 npcHandler:setMessage(MESSAGE_NEEDMONEY, "Come back, when you have enough money.")
 npcHandler:setMessage(MESSAGE_SENDTRADE, "Of course, just browse through my wares.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)

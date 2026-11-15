@@ -71,7 +71,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	elseif MsgContains(message, "yes") then
 		if npcHandler:getTopic(playerId) == 1 then
 			npcHandler:say({
-				"Listen, um... I know that Ishina has been wanting a comb for a long time... not just any comb, but a mermaid's comb. She said it prevents split ends... or something. ...",
+				"Listen, um... I know that Ishina has been wanting a comb for a long {time}... not just any comb, but a mermaid's comb. She said it prevents split ends... or something. ...",
 				"Do you think you could get one for me so I can give it to her? I really would appreciate it.",
 			}, npc, creature)
 			npcHandler:setTopic(playerId, 2)
@@ -92,7 +92,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:setStorageValue(Storage.Quest.U7_8.OrientalOutfits.FirstOrientalAddon, 2)
 			player:addOutfitAddon(146, 1) --male addon
 			player:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
-			npcHandler:say("Yeah! That's it! I can't wait to give it to her! Oh - but first, I'll fulfil my promise: Here is your scimitar! Thanks again!", npc, creature)
+			npcHandler:say("Yeah! That's it! I can't wait to give it to her! Oh - but first, I'll fulfil my promise: Here is your scimitar! {Thanks} again!", npc, creature)
 			npcHandler:setTopic(playerId, 0)
 		end
 	elseif MsgContains(message, "no") and npcHandler:getTopic(playerId) ~= 0 then
@@ -102,34 +102,34 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-keywordHandler:addKeyword({ "weapons" }, StdModule.say, { npcHandler = npcHandler, text = "I sell the finest weapons in town. If you'd like to see my offers, ask me for a {trade}." })
+keywordHandler:addKeyword({ "weapons" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} the finest {weapons} in town. If you'd like to see my {offers}, ask me for a {trade}." })
 -- Lore dialogue ported from the leak (habdel.npc) via the classic script:
 -- the serving file answered only "weapons".
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I sell weapons that are as lethal as the bite of the desertlion and as quick as the sandwasp." })
-keywordHandler:addKeyword({ "shop" }, StdModule.say, { npcHandler = npcHandler, text = "I sell weapons that are as lethal as the bite of the desertlion and as quick as the sandwasp." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Habdel Ibn Haqui." })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Don't worry, there is enough time left to finish our deal." })
-keywordHandler:addKeyword({ "help" }, StdModule.say, { npcHandler = npcHandler, text = "I sell and buy weapons. Just ask what you need or tell me what you offer." })
-keywordHandler:addKeyword({ "monster" }, StdModule.say, { npcHandler = npcHandler, text = "With my weapons you have to fear the monsters no longer and you will brave any danger or dungeon!" })
-keywordHandler:addKeyword({ "dungeon" }, StdModule.say, { npcHandler = npcHandler, text = "With my weapons you have to fear the monsters no longer and you will brave any danger or dungeon!" })
-keywordHandler:addKeyword({ "drefia" }, StdModule.say, { npcHandler = npcHandler, text = "Even the undead will fall a second time for the weapons you buy from me." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} {weapons} that are as lethal as the bite of the desertlion and as quick as the sandwasp." })
+keywordHandler:addKeyword({ "shop" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} {weapons} that are as lethal as the bite of the desertlion and as quick as the sandwasp." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My {name} is Habdel Ibn Haqui." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Don't worry, there is enough {time} left to finish our deal." })
+keywordHandler:addKeyword({ "help" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} and buy {weapons}. Just ask what you need or tell me what you {offer}." })
+keywordHandler:addKeyword({ "monster" }, StdModule.say, { npcHandler = npcHandler, text = "With my {weapons} you have to fear the {monsters} no longer and you will brave any danger or {dungeon}!" })
+keywordHandler:addKeyword({ "dungeon" }, StdModule.say, { npcHandler = npcHandler, text = "With my {weapons} you have to fear the {monsters} no longer and you will brave any danger or {dungeon}!" })
+keywordHandler:addKeyword({ "drefia" }, StdModule.say, { npcHandler = npcHandler, text = "Even the undead will fall a second {time} for the {weapons} you buy from me." })
 keywordHandler:addKeyword({ "thank" }, StdModule.say, { npcHandler = npcHandler, text = "You are welcome." })
 keywordHandler:addKeyword({ "thanks" }, StdModule.say, { npcHandler = npcHandler, text = "You are welcome." })
-keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "Which of my powerful weapons do you need?" })
-keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "Which of my powerful weapons do you need?" })
-keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "My offers are light and heavy weapons." })
-keywordHandler:addKeyword({ "weapon" }, StdModule.say, { npcHandler = npcHandler, text = "My offers are light and heavy weapons." })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "Which of my powerful {weapons} do you need?" })
+keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "Which of my powerful {weapons} do you need?" })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "My {offers} are {light} and {heavy} {weapons}." })
+keywordHandler:addKeyword({ "weapon" }, StdModule.say, { npcHandler = npcHandler, text = "My {offers} are {light} and {heavy} {weapons}." })
 keywordHandler:addKeyword({ "light" }, StdModule.say, { npcHandler = npcHandler, text = "I have clubs, daggers, spears, swords, maces, rapiers, morning stars, and sabres. What's your choice?" })
 keywordHandler:addKeyword({ "light weapon" }, StdModule.say, { npcHandler = npcHandler, text = "I have clubs, daggers, spears, swords, maces, rapiers, morning stars, and sabres. What's your choice?" })
-keywordHandler:addKeyword({ "heavy" }, StdModule.say, { npcHandler = npcHandler, text = "I have the best two handed swords in Tibia. I also sell battle hammers and battle axes. What's your choice?" })
-keywordHandler:addKeyword({ "heavy weapon" }, StdModule.say, { npcHandler = npcHandler, text = "I have the best two handed swords in Tibia. I also sell battle hammers and battle axes. What's your choice?" })
-keywordHandler:addKeyword({ "armor" }, StdModule.say, { npcHandler = npcHandler, text = "I sell only weapons. For armor, ask Azil in the other shop." })
-keywordHandler:addKeyword({ "shield" }, StdModule.say, { npcHandler = npcHandler, text = "I sell only weapons. For armor, ask Azil in the other shop." })
-keywordHandler:addKeyword({ "helmet" }, StdModule.say, { npcHandler = npcHandler, text = "I sell only weapons. For armor, ask Azil in the other shop." })
-keywordHandler:addKeyword({ "trousers" }, StdModule.say, { npcHandler = npcHandler, text = "I sell only weapons. For armor, ask Azil in the other shop." })
-keywordHandler:addKeyword({ "legs" }, StdModule.say, { npcHandler = npcHandler, text = "I sell only weapons. For armor, ask Azil in the other shop." })
+keywordHandler:addKeyword({ "heavy" }, StdModule.say, { npcHandler = npcHandler, text = "I have the best two handed swords in Tibia. I also {sell} battle hammers and battle axes. What's your choice?" })
+keywordHandler:addKeyword({ "heavy weapon" }, StdModule.say, { npcHandler = npcHandler, text = "I have the best two handed swords in Tibia. I also {sell} battle hammers and battle axes. What's your choice?" })
+keywordHandler:addKeyword({ "armor" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} only {weapons}. For {armor}, ask Azil in the other {shop}." })
+keywordHandler:addKeyword({ "shield" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} only {weapons}. For {armor}, ask Azil in the other {shop}." })
+keywordHandler:addKeyword({ "helmet" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} only {weapons}. For {armor}, ask Azil in the other {shop}." })
+keywordHandler:addKeyword({ "trousers" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} only {weapons}. For {armor}, ask Azil in the other {shop}." })
+keywordHandler:addKeyword({ "legs" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} only {weapons}. For {armor}, ask Azil in the other {shop}." })
 
-npcHandler:setMessage(MESSAGE_GREET, "Welcome |PLAYERNAME|! See the fine {weapons} I sell.")
+npcHandler:setMessage(MESSAGE_GREET, "Welcome |PLAYERNAME|! See the fine {weapons} I {sell}.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye. Come back soon.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye. Come back soon.")
 

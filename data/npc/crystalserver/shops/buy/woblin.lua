@@ -62,12 +62,12 @@ local function creatureSayCallback(npc, creature, type, message)
 
 	if MsgContains(message, "precious") then
 		if player:getStorageValue(Storage.Quest.U10_55.Dawnport.TheDormKey) < 1 then
-			npcHandler:say("Me not give key! Key my precious now!", npc, creature)
+			npcHandler:say("Me not give {key}! {Key} my precious now!", npc, creature)
 			npcHandler:setTopic(playerId, 0)
 		end
 		if player:getStorageValue(Storage.Quest.U10_55.Dawnport.TheDormKey) == 1 then
 			npcHandler:say(
-				"Me not give key! Key my precious now! \z
+				"Me not give {key}! {Key} my precious now! \z
 				By old goblin law all that one has in his pockets for two days is family heirloom! \z
 				Me no part with my precious ... hm unless you provide Woblin with some {reward}!",
 				npc,
@@ -76,7 +76,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:setTopic(playerId, 1)
 		end
 		if player:getStorageValue(Storage.Quest.U10_55.Dawnport.TheDormKey) >= 4 then
-			npcHandler:say("You can keep lousy key! Didn't like it anymore anyway.", npc, creature)
+			npcHandler:say("You can keep lousy {key}! Didn't like it anymore anyway.", npc, creature)
 			npcHandler:setTopic(playerId, 0)
 		end
 	end
@@ -85,7 +85,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		if npcHandler:getTopic(playerId) == 1 then
 			npcHandler:say(
 				"Me good angler but one fish eludes me since many many weeks. I call fish ''Old Nasty''. \z
-				You might catch him in this cave, in that pond there. Bring me {Old Nasty} and I'll give you key!",
+				You might catch him in this cave, in that pond there. Bring me {Old Nasty} and I'll give you {key}!",
 				npc,
 				creature
 			)
@@ -105,7 +105,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		if npcHandler:getTopic(playerId) == 2 then
 			if player:getItemCount(21402) >= 1 then
 				if player:removeItem(21402, 1) then
-					npcHandler:say("You did it! That's my old arch enemy! Here take lousy key. Didn't like it anymore anyway.", npc, creature)
+					npcHandler:say("You did it! That's my old arch enemy! Here take lousy {key}. Didn't like it anymore anyway.", npc, creature)
 					local TheDormKey = player:addItem(21392, 1)
 					TheDormKey:setActionId(103)
 					player:setStorageValue(Storage.Quest.U10_55.Dawnport.TheDormKey, 4)
@@ -131,7 +131,7 @@ keywordHandler:addKeyword({ "minotaur" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "troll" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Me not like trolls. Big furry stinky trolls!",
+	text = "Me not like {trolls}. Big furry stinky {trolls}!",
 })
 keywordHandler:addKeyword({ "dwarf" }, StdModule.say, {
 	npcHandler = npcHandler,
@@ -147,7 +147,7 @@ keywordHandler:addKeyword({ "cyclops" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "quest" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "What you on quest for? Go leave Woblin alone with {precious}.",
+	text = "What you on {quest} for? Go leave Woblin alone with {precious}.",
 })
 keywordHandler:addKeyword({ "help" }, StdModule.say, {
 	npcHandler = npcHandler,
@@ -155,15 +155,15 @@ keywordHandler:addKeyword({ "help" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "trade" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Me not trade! Goods my precious now! By old goblin law all that one has in his pockets for two days is family heirloom! Me no part with my goods ... hm unless you provide Woblin with some {reward}!",
+	text = "Me not {trade}! Goods my precious now! By old goblin law all that one has in his pockets for two days is family heirloom! Me no part with my goods ... hm unless you provide Woblin with some {reward}!",
 })
 keywordHandler:addKeyword({ "offer" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Me not trade! Goods my precious now! By old goblin law all that one has in his pockets for two days is family heirloom! Me no part with my goods ... hm unless you provide Woblin with some {reward}!",
+	text = "Me not {trade}! Goods my precious now! By old goblin law all that one has in his pockets for two days is family heirloom! Me no part with my goods ... hm unless you provide Woblin with some {reward}!",
 })
 keywordHandler:addKeyword({ "key" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Me not give key! Key my precious now! By old goblin law all that one has in his pockets for two days is family heirloom! Me no part with my precious ... hm unless you provide Woblin with some reward!",
+	text = "Me not give {key}! {Key} my precious now! By old goblin law all that one has in his pockets for two days is family heirloom! Me no part with my precious ... hm unless you provide Woblin with some reward!",
 })
 
 npcHandler:setMessage(MESSAGE_GREET, "Hi there human!")

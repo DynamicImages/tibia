@@ -84,12 +84,12 @@ addTravelKeyword("svargrond", "Svargrond", 60, Position(32253, 31097, 4))
 
 
 -- npc-converter additions (add-only merge; per-line provenance in report.md)
-keywordHandler:addKeyword({ "femur" }, StdModule.say, { npcHandler = npcHandler, text = "You are probably talking about the FEMOR hills." })
+keywordHandler:addKeyword({ "femur" }, StdModule.say, { npcHandler = npcHandler, text = "You are probably talking about the {FEMOR hills}." })
 keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "Pino at your service." })
 keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "What a wonderful world. Especially if you look down on it." })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It's |TIME| right now." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It's |{TIME}| right now." })
 npcHandler:setMessage(MESSAGE_GREET, "Greetings, traveller |PLAYERNAME|. Where do you want me to {fly} you?")
-keywordHandler:addKeyword({ "fly" }, StdModule.say, { npcHandler = npcHandler, text = "I can fly you to {Darashia}, {Svargrond}, {Kazordoon}, {Zao} or {Femor Hills} if you like. Where do you want to go?" })
+keywordHandler:addKeyword({ "fly" }, StdModule.say, { npcHandler = npcHandler, text = "I can {fly} you to {Darashia}, {Svargrond}, {Kazordoon}, {Zao} or {Femor Hills} if you like. Where do you want to go?" })
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye!")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye!")
 

@@ -94,7 +94,7 @@ keywordHandler:addKeyword({ "mission" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = {
 		"It seems that he destroyed every visible evidence of his treason. That's very unfortunate and I see only one remaining possibility: You need to see the {Ambassador}'s memories. ...",
-		"But there is only one way to achieve this: You have to find a Ring of {Secret Thoughts}. Legend has it that a monstrous being called {Urmahlullu} has such a ring. If the myths are true you can find this creature in a subterranean tomb south of Issavi.",
+		"But there is only one way to achieve this: You have to find a {Ring} of {Secret Thoughts}. Legend has it that a monstrous being called {Urmahlullu} has such a {ring}. If the myths are true you can find this creature in a subterranean tomb south of Issavi.",
 	},
 }, function(player)
 	return player:getStorageValue(Storage.Kilmaresh.Second.Investigating) == 5
@@ -114,7 +114,7 @@ end)
 
 keywordHandler:addKeyword({ "ring" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "You found the Ring of {Secret Thoughts}! Well done! Now give it to the {Ambassador} as a present. He's a peacock and will accept such a precious gift for sure. As soon as he wears it, his memories will be stored in the ring.",
+	text = "You found the {Ring} of {Secret Thoughts}! Well done! Now give it to the {Ambassador} as a present. He's a peacock and will accept such a precious gift for sure. As soon as he wears it, his memories will be stored in the {ring}.",
 }, function(player)
 	return player:getStorageValue(Storage.Kilmaresh.Third.Recovering) == 1 and player:getItemById(31263, true)
 end, function(player)
@@ -123,7 +123,7 @@ end)
 
 keywordHandler:addKeyword({ "ring" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "You don't have the ring I need.",
+	text = "You don't have the {ring} I need.",
 }, function(player)
 	return player:getStorageValue(Storage.Kilmaresh.Third.Recovering) == 1
 end)

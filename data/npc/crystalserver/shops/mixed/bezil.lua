@@ -25,7 +25,7 @@ npcConfig.flags = {
 npcConfig.voices = {
 	interval = 120000,
 	chance = 50,
-	{ text = "General equipment and all sorts of goods. Visit my store!" },
+	{ text = "General {equipment} and all sorts of {goods}. Visit my store!" },
 }
 
 local keywordHandler = KeywordHandler:new()
@@ -57,35 +57,35 @@ end
 
 -- Classic dialogue ported from Bezil.lua (dialect-shadow sweep):
 -- the crystal file answered none of these; wording is the classic's own.
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "We sell equipment of all kinds. Is there anything you need?" })
-keywordHandler:addKeyword({ "equipment" }, StdModule.say, { npcHandler = npcHandler, text = "We sell shovels, picks, scythes, bags, ropes, backpacks, cups, scrolls, documents, parchments, and watches. We also sell lightsources." })
-keywordHandler:addKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, text = "Let me see ... we have shovels, picks, scythes, bags, ropes, backpacks, scrolls, watches, some lightsources, fishing rods, worms and other stuff." })
-keywordHandler:addKeyword({ "light" }, StdModule.say, { npcHandler = npcHandler, text = "We sell torches, candlesticks, candelabra, and oil." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am Bezil Coinbiter, daughter of Earth, of the Molten Rocks. I and my bro' Nezil are selling stuff, ye' know?" })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "We {sell} {equipment} of all kinds. Is there anything you need?" })
+keywordHandler:addKeyword({ "equipment" }, StdModule.say, { npcHandler = npcHandler, text = "We {sell} shovels, picks, scythes, bags, ropes, backpacks, cups, scrolls, documents, parchments, and watches. We also {sell} lightsources." })
+keywordHandler:addKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, text = "Let me see ... we have shovels, picks, scythes, bags, ropes, backpacks, scrolls, watches, some lightsources, fishing rods, worms and other {stuff}." })
+keywordHandler:addKeyword({ "light" }, StdModule.say, { npcHandler = npcHandler, text = "We {sell} torches, candlesticks, candelabra, and oil." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am Bezil Coinbiter, daughter of Earth, of the Molten Rocks. I and my bro' {Nezil} are selling {stuff}, ye' know?" })
 keywordHandler:addKeyword({ "nezil" }, StdModule.say, { npcHandler = npcHandler, text = "He's my bro'." })
 keywordHandler:addKeyword({ "food" }, StdModule.say, { npcHandler = npcHandler, text = "Sorry, visit the Jolly Axeman Tavern for that." })
 keywordHandler:addKeyword({ "stuff" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, things like crowbars, water hoses, presents, buckets, bottles, and the like." })
 keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, things like crowbars, water hoses, presents, buckets, bottles, and the like." })
 keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, things like crowbars, water hoses, presents, buckets, bottles, and the like." })
 keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, things like crowbars, water hoses, presents, buckets, bottles, and the like." })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "I think it's about |TIME|. If you'd bought a watch you'd know for sure." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "I think it's about |{TIME}|. If you'd bought a watch you'd know for sure." })
 
 -- Ported from leak bezil.npc + classic Bezil.lua/.xml (FULL BEHAVIOUR Wave 2):
 -- greet/farewell, goods/do-you-sell lines and the vial deposit (leak Topic=4).
 -- Item ids verified by name in data/items/items.xml: vial 2874, empty potion flask 283/284/285.
-npcHandler:setMessage(MESSAGE_GREET, "Hiho, Bezil at your service, |PLAYERNAME|. We sell {equipment} of all kinds.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, |PLAYERNAME|.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye, |PLAYERNAME|.")
-npcHandler:setMessage(MESSAGE_IDLETIMEOUT, "Good bye.")
+npcHandler:setMessage(MESSAGE_GREET, "Hiho, Bezil at your service, |PLAYERNAME|. We {sell} {equipment} of all kinds.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "{Good} bye, |PLAYERNAME|.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "{Good} bye, |PLAYERNAME|.")
+npcHandler:setMessage(MESSAGE_IDLETIMEOUT, "{Good} bye.")
 npcHandler:setMessage(MESSAGE_ALREADYFOCUSED, "Hey, I am busy. I'll be with you in a minute, |PLAYERNAME|.")
 npcHandler:setMessage(MESSAGE_NEEDMONEY, "Nice joke, pauper!")
 
-keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = "Let me see ... we have shovels, picks, scythes, bags, ropes, backpacks, scrolls, watches, some lightsources, fishing rods, worms and other stuff." })
+keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = "Let me see ... we have shovels, picks, scythes, bags, ropes, backpacks, scrolls, watches, some lightsources, fishing rods, worms and other {stuff}." })
 keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, things like crowbars, water hoses, presents, buckets, bottles, and the like." })
 keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, things like crowbars, water hoses, presents, buckets, bottles, and the like." })
 
 local function addDepositKeyword(word)
-	local node = keywordHandler:addKeyword({ word }, StdModule.say, { npcHandler = npcHandler, text = "I will give you 5 gold for every empty vial. Ok?" })
+	local node = keywordHandler:addKeyword({ word }, StdModule.say, { npcHandler = npcHandler, text = "I will give you 5 gold for every empty {vial}. Ok?" })
 	node:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "Here you are.", reset = true }, function(player)
 		return player:getItemCount(2874) + player:getItemCount(283) + player:getItemCount(284) + player:getItemCount(285) > 0
 	end, function(player)
@@ -96,7 +96,7 @@ local function addDepositKeyword(word)
 		player:removeItem(285, player:getItemCount(285))
 		player:addMoney(count * 5)
 	end)
-	node:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "You don't have any empty vials.", reset = true })
+	node:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "You don't have any empty {vials}.", reset = true })
 	node:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "Hmm, but please keep our town litter free.", reset = true })
 end
 addDepositKeyword("deposit")

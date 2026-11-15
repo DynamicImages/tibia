@@ -61,20 +61,20 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Neill McNeill of the clan of the McNeills." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I'm a the gatekeeper and knight combat trainer here at the Festival of Initiates." })
-keywordHandler:addKeyword({ "knight" }, StdModule.say, { npcHandler = npcHandler, text = "The noblest vocation of them all. No-one can best us with sword or shield!" })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My {name} is Neill McNeill of the clan of the McNeills." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I'm a the gatekeeper and {knight} combat trainer here at the Festival of Initiates." })
+keywordHandler:addKeyword({ "knight" }, StdModule.say, { npcHandler = npcHandler, text = "The noblest {vocation} of them all. No-one can best us with sword or shield!" })
 keywordHandler:addKeyword({ "vocation" }, StdModule.say, { npcHandler = npcHandler, text = {
-		"It is what you choose to be in Tibia - it is your 'profession', and your destiny. Be it knight or sorcerer, druid or paladin: a vocation is a way of living and a style of fighting. ...",
-		"Choose your vocation well, for it will be a choice never to be revoked.",
+		"It is what you choose to be in Tibia - it is your 'profession', and your destiny. Be it {knight} or sorcerer, druid or paladin: a {vocation} is a way of living and a style of fighting. ...",
+		"Choose your {vocation} well, for it will be a choice never to be revoked.",
 	} })
 keywordHandler:addKeyword({ "tell" }, StdModule.say, { npcHandler = npcHandler, text = {
-		"Right. So. As you will have to choose your vocation soon, this festival will help you decide by showing you each vocation's unique style and techniques. ...",
-		"In each tent, a combat trainer will show you his vocation's special fighting technique. So you can find out which vocation suits you best! ...",
-		"Don't worry, it's all for fun, just to show you the principle, and won't hurt. In this tent, it's melee combat, how we knights fight: up close and personal. Grab a shield if you need one from the box by the entrance. Have at it!",
+		"Right. So. As you will have to choose your {vocation} soon, this festival will help you decide by showing you each {vocation}'s unique style and techniques. ...",
+		"In each tent, a combat trainer will show you his {vocation}'s special fighting technique. So you can find out which {vocation} suits you best! ...",
+		"Don't worry, it's all for fun, just to show you the principle, and won't hurt. In this tent, it's melee combat, how we {knights} fight: up close and personal. Grab a shield if you need one from the box by the entrance. Have at it!",
 	} })
 
-npcHandler:setMessage(MESSAGE_GREET, "Hello there! Having fun, I see. Just proceed to the other combat training tents or to a vocation trainer if you're certain about your destiny.")
+npcHandler:setMessage(MESSAGE_GREET, "Hello there! Having fun, I see. Just proceed to the other combat training tents or to a {vocation} trainer if you're certain about your destiny.")
 
 npcHandler:setMessage(MESSAGE_FAREWELL, "May your sword always be sharp.")
 

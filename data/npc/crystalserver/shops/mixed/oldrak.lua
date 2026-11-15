@@ -64,31 +64,31 @@ end
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I guard this humble temple as a monument for the order of the {nightmare knights}." })
 keywordHandler:addAliasKeyword({ "visitors" })
 
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Oldrak." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My {name} is Oldrak." })
 keywordHandler:addKeyword({ "monster" }, StdModule.say, { npcHandler = npcHandler, text = "These plains are not safe for ordinary travellers. It will take heroes to survive here." })
-keywordHandler:addKeyword({ "help" }, StdModule.say, { npcHandler = npcHandler, text = "I can't help you, sorry!" })
-keywordHandler:addKeyword({ "goshnar" }, StdModule.say, { npcHandler = npcHandler, text = "The greatest necromant who ever cursed our land with the steps of his feet. He was defeated by the nightmare knights." })
-keywordHandler:addKeyword({ "nightmare" }, StdModule.say, { npcHandler = npcHandler, text = "This ancient order was created by a circle of wise humans who were called 'The {Dreamers}'. The order became {extinct} a long time ago." })
-keywordHandler:addKeyword({ "extinct" }, StdModule.say, { npcHandler = npcHandler, text = "Many perished in their battles against evil, some went mad, not able to stand their nightmares any longer. Others were seduced by the darkness." })
+keywordHandler:addKeyword({ "help" }, StdModule.say, { npcHandler = npcHandler, text = "I can't {help} you, sorry!" })
+keywordHandler:addKeyword({ "goshnar" }, StdModule.say, { npcHandler = npcHandler, text = "The greatest {necromant} who ever cursed our land with the steps of his feet. He was defeated by the {nightmare knights}." })
+keywordHandler:addKeyword({ "nightmare" }, StdModule.say, { npcHandler = npcHandler, text = "This ancient order was created by a circle of wise humans who were called 'The {Dreamers}'. The order became {extinct} a long {time} ago." })
+keywordHandler:addKeyword({ "extinct" }, StdModule.say, { npcHandler = npcHandler, text = "Many perished in their battles against evil, some went mad, not able to stand their {nightmares} any longer. Others were seduced by the darkness." })
 keywordHandler:addKeyword({ "dreamers" }, StdModule.say, { npcHandler = npcHandler, text = "They learned the ancient art of {dreamwalking} from some elves they befriended." })
 keywordHandler:addKeyword({ "dreamwalking" }, StdModule.say, { npcHandler = npcHandler, text = "While the dreamwalkers of the elves experienenced the brightest dreams of pleasure, the humans strangely had dreams of {dark omen}." })
 keywordHandler:addKeyword({ "omen" }, StdModule.say, { npcHandler = npcHandler, text = "They dreamed of doom, destruction, talked to dead, tormented souls, and gained unwanted insight into the {schemes of darkness}." })
-keywordHandler:addKeyword({ "schemes of darkness" }, StdModule.say, { npcHandler = npcHandler, text = "They figured out how to interpret their dark dreams and so could foresee the plans of the dark gods and their minions." })
-keywordHandler:addKeyword({ "plan" }, StdModule.say, { npcHandler = npcHandler, text = "Using this knowledge they formed an order to thwart these plans, and because they battled their nightmares as brave as knights, they named their order accordingly." })
-keywordHandler:addKeyword({ "necromant" }, StdModule.say, { npcHandler = npcHandler, text = "It is rumoured to open the entrance to the pits of inferno, also called the nightmare pits. Even if I knew about this secret I wouldn't tell you." })
+keywordHandler:addKeyword({ "schemes of darkness" }, StdModule.say, { npcHandler = npcHandler, text = "They figured out how to interpret their dark dreams and so could foresee the {plans} of the dark {gods} and their minions." })
+keywordHandler:addKeyword({ "plan" }, StdModule.say, { npcHandler = npcHandler, text = "Using this knowledge they formed an order to thwart these {plans}, and because they battled their {nightmares} as brave as knights, they named their order accordingly." })
+keywordHandler:addKeyword({ "necromant" }, StdModule.say, { npcHandler = npcHandler, text = "It is rumoured to open the entrance to the pits of inferno, also called the {nightmare} pits. Even if I knew about this secret I wouldn't tell you." })
 keywordHandler:addKeyword({ "havok" }, StdModule.say, { npcHandler = npcHandler, text = "Before the battles raged across them, they were called the fair plains." })
-keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "That's where we are. The world of Tibia." })
-keywordHandler:addKeyword({ "god" }, StdModule.say, { npcHandler = npcHandler, text = "They created Tibia and all life on it ... and unlife, too." })
-keywordHandler:addKeyword({ "unlife" }, StdModule.say, { npcHandler = npcHandler, text = "Beware the foul undead!" })
-keywordHandler:addKeyword({ "undead" }, StdModule.say, { npcHandler = npcHandler, text = "Beware the foul undead!" })
-keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "A weapon of myth and legend. It was lost in ancient times ... perhaps lost forever." })
-keywordHandler:addKeyword({ "yenny the gentle" }, StdModule.say, { npcHandler = npcHandler, text = "Yenny, known as the Gentle, was one of most powerfull magicwielders in ancient times and known throughout the world for her mercy and kindness." })
-keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you the holy tible for a small fee." })
-keywordHandler:addKeyword({ "trade" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you the holy tible for a small fee." })
-keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you the holy tible for a small fee." })
-keywordHandler:addKeyword({ "buy" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you the holy tible for a small fee." })
-keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you the holy tible for a small fee." })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Now, it is |TIME|." })
+keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "That's where we are. The world of {Tibia}." })
+keywordHandler:addKeyword({ "god" }, StdModule.say, { npcHandler = npcHandler, text = "They created {Tibia} and all life on it ... and {unlife}, too." })
+keywordHandler:addKeyword({ "unlife" }, StdModule.say, { npcHandler = npcHandler, text = "Beware the foul {undead}!" })
+keywordHandler:addKeyword({ "undead" }, StdModule.say, { npcHandler = npcHandler, text = "Beware the foul {undead}!" })
+keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "A weapon of myth and legend. It was lost in ancient {times} ... perhaps lost forever." })
+keywordHandler:addKeyword({ "yenny the gentle" }, StdModule.say, { npcHandler = npcHandler, text = "Yenny, known as the Gentle, was one of most powerfull magicwielders in ancient {times} and known throughout the world for her mercy and kindness." })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I can {offer} you the holy tible for a small fee." })
+keywordHandler:addKeyword({ "trade" }, StdModule.say, { npcHandler = npcHandler, text = "I can {offer} you the holy tible for a small fee." })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "I can {offer} you the holy tible for a small fee." })
+keywordHandler:addKeyword({ "buy" }, StdModule.say, { npcHandler = npcHandler, text = "I can {offer} you the holy tible for a small fee." })
+keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "I can {offer} you the holy tible for a small fee." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Now, it is |{TIME}|." })
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -108,7 +108,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		elseif player:getStorageValue(Storage.Quest.U8_2.TheDemonOak.Done) == 1 then
 			npcHandler:say({
 				"You chopped down the demon oak?!? Unbelievable!! Let's hope it doesn't come back. As long as evil is still existent in the soil of the plains, it won't be over. Still, the demons suffered a setback, that's for sure. ...",
-				"For your brave action, I tell you a secret which has been kept for many many years. There is an old house south of the location where you found the demon oak. There should be a grave with the name 'Yesim Adeit' somewhere close by. ...",
+				"For your brave action, I tell you a secret which has been kept for many many years. There is an old house south of the location where you found the demon oak. There should be a grave with the {name} 'Yesim Adeit' somewhere close by. ...",
 				"It belongs to a Daramian nobleman named 'Teme Saiyid'. I knew him well and he told me -almost augured- that someone will come who is worthy to obtain his treasure. I'm sure this 'someone' is you. Good luck in finding it!",
 			}, npc, creature)
 			player:setStorageValue(Storage.Quest.U8_2.TheDemonOak.Done, 2)
@@ -116,7 +116,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	elseif MsgContains(message, "yes") and npcHandler:getTopic(playerId) == 1 then
 		player:setStorageValue(Storage.Quest.U8_2.TheDemonOak.Progress, 1)
 		if player:getStorageValue(Storage.Quest.U8_2.TheDemonOak.Progress) == 1 then
-			npcHandler:say("A demon oak?!? <mumbles some blessings> May the gods be on our side. You'll need a {hallowed axe} to harm that tree. Bring me a simple {axe} and I'll prepare it for you.", npc, creature)
+			npcHandler:say("A demon oak?!? <mumbles some blessings> May the {gods} be on our side. You'll need a {hallowed axe} to harm that tree. Bring me a simple {axe} and I'll prepare it for you.", npc, creature)
 			player:setStorageValue(Storage.Quest.U8_2.TheDemonOak.Progress, 2)
 			npcHandler:setTopic(playerId, 0)
 		else
@@ -149,7 +149,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			end
 		end
 	elseif MsgContains(message, "no") and npcHandler:getTopic(playerId) == 1 then
-		npcHandler:say("What a pity! Let me know when you managed to get in there. Maybe I can help you when we know what we are dealing with.", npc, creature)
+		npcHandler:say("What a pity! Let me know when you managed to get in there. Maybe I can {help} you when we know what we are dealing with.", npc, creature)
 		npcHandler:setTopic(playerId, 0)
 	elseif MsgContains(message, "no") and npcHandler:getTopic(playerId) == 2 then
 		npcHandler:say("No then.", npc, creature)
@@ -167,19 +167,19 @@ local function creatureSayCallback(npc, creature, type, message)
 			-- Questlog: The Feared Hugo (Zoltan)
 			player:setStorageValue(PlayerStorageKeys.paradoxTowerFearedHugo, 1)
 		end
-		npcHandler:say("There are many tales about the fearsome Hugo. It's said it's an abnormality, accidentally created by Yenny the Gentle. It's half demon, half something else and people say it's still alive after all these years.", npc, creature)
+		npcHandler:say("There are many tales about the fearsome Hugo. It's said it's an abnormality, accidentally created by {Yenny the Gentle}. It's half demon, half something else and people say it's still alive after all these years.", npc, creature)
 		npcHandler:setTopic(playerId, 0)
 	elseif MsgContains(message, "yenny the gentle") then
-		npcHandler:say("Yenny, known as the Gentle, was one of the most powerful wielders of magic in ancient times. She was known throughout the world for her mercy and kindness.", npc, creature)
+		npcHandler:say("Yenny, known as the Gentle, was one of the most powerful wielders of magic in ancient {times}. She was known throughout the world for her mercy and kindness.", npc, creature)
 		npcHandler:setTopic(playerId, 0)
 	end
 
 	if MsgContains(message, "holy") or MsgContains(message, "tible") then
 		if player:getStorageValue(Storage.Quest.U7_9.ThePitsOfInferno.ChestTible) == 1 then
-			npcHandler:say("Would you like to buy a The Holy Tible for 1000 gold?", npc, creature)
+			npcHandler:say("Would you like to {buy} a The Holy Tible for 1000 gold?", npc, creature)
 			npcHandler:setTopic(playerId, 3)
 		else
-			npcHandler:say("You need to complete the quest for the book first before you can buy The Holy Tible.", npc, creature)
+			npcHandler:say("You need to complete the quest for the book first before you can {buy} The Holy Tible.", npc, creature)
 		end
 	elseif MsgContains(message, "yes") and npcHandler:getTopic(playerId) == 3 then
 		if player:removeMoney(1000) then
@@ -198,17 +198,17 @@ end
 npcConfig.voices = {
 	interval = 15000,
 	chance = 50,
-	{ text = "Beware of the undead approaching this temple!" },
+	{ text = "Beware of the {undead} approaching this temple!" },
 }
 
 -- npc-converter additions (add-only merge; per-line provenance in report.md)
-keywordHandler:addKeyword({ "dark omen" }, StdModule.say, { npcHandler = npcHandler, text = "They dreamed of doom, destruction, talked to dead, tormented souls, and gained unwanted insight into the schemes of darkness." })
-keywordHandler:addKeyword({ "necromant nectar" }, StdModule.say, { npcHandler = npcHandler, text = "It is rumoured to open the entrance to the pits of inferno, also called the nightmare pits. Even if I knew about this secret I wouldn't tell you." })
-keywordHandler:addKeyword({ "nightmare knights" }, StdModule.say, { npcHandler = npcHandler, text = "This ancient order was created by a circle of wise humans who were called 'the dreamers'. The order became extinct a long time ago." })
+keywordHandler:addKeyword({ "dark omen" }, StdModule.say, { npcHandler = npcHandler, text = "They dreamed of doom, destruction, talked to dead, tormented souls, and gained unwanted insight into the {schemes of darkness}." })
+keywordHandler:addKeyword({ "necromant nectar" }, StdModule.say, { npcHandler = npcHandler, text = "It is rumoured to open the entrance to the pits of inferno, also called the {nightmare} pits. Even if I knew about this secret I wouldn't tell you." })
+keywordHandler:addKeyword({ "nightmare knights" }, StdModule.say, { npcHandler = npcHandler, text = "This ancient order was created by a circle of wise humans who were called 'the {dreamers}'. The order became {extinct} a long {time} ago." })
 keywordHandler:addKeyword({ "plains havok" }, StdModule.say, { npcHandler = npcHandler, text = "Before the battles raged across them, they were called the fair plains." })
-keywordHandler:addKeyword({ "plan dark" }, StdModule.say, { npcHandler = npcHandler, text = "Using this knowledge they formed an order to thwart these plans, and because they battled their nightmares as brave as knights, they named their order accordingly." })
-keywordHandler:addKeyword({ "schemes" }, StdModule.say, { npcHandler = npcHandler, text = "They figured out how to interpret their dark dreams and so could foresee the plans of the dark gods and their minions." })
-keywordHandler:addKeyword({ "schemes darkness" }, StdModule.say, { npcHandler = npcHandler, text = "They figured out how to interpret their dark dreams and so could foresee the plans of the dark gods and their minions." })
+keywordHandler:addKeyword({ "plan dark" }, StdModule.say, { npcHandler = npcHandler, text = "Using this knowledge they formed an order to thwart these {plans}, and because they battled their {nightmares} as brave as knights, they named their order accordingly." })
+keywordHandler:addKeyword({ "schemes" }, StdModule.say, { npcHandler = npcHandler, text = "They figured out how to interpret their dark dreams and so could foresee the {plans} of the dark {gods} and their minions." })
+keywordHandler:addKeyword({ "schemes darkness" }, StdModule.say, { npcHandler = npcHandler, text = "They figured out how to interpret their dark dreams and so could foresee the {plans} of the dark {gods} and their minions." })
 npcHandler:setMessage(MESSAGE_GREET, "Welcome |PLAYERNAME|! Only rarely I can welcome {visitors} these days.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Take care, it's dangerous out there.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good Bye, |PLAYERNAME|")

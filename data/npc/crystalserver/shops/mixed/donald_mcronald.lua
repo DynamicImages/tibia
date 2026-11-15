@@ -53,7 +53,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	end
 
 	if MsgContains(message, "spider") then
-		npcHandler:say("I will give you 2 gold for every spider you bring me. But not a rotten spider that was already dead for some time. Do you have any with you?", npc, creature)
+		npcHandler:say("I will give you 2 gold for every spider you bring me. But not a rotten spider that was already dead for some {time}. Do you have any with you?", npc, creature)
 		npcHandler:setTopic(playerId, 2)
 	elseif MsgContains(message, "yes") and npcHandler:getTopic(playerId) == 2 then
 		local count = player:getItemCount(3988)
@@ -98,15 +98,15 @@ end
 -- (dialect-residual sweep): the crystal file answered none of these;
 -- wording is the classic's own. "crops" is registered before "crop"
 -- (substring matching).
-keywordHandler:addKeyword({ "weather" }, StdModule.say, { npcHandler = npcHandler, text = "Weather is good enough to work on the fields." })
-keywordHandler:addKeyword({ "crops" }, StdModule.say, { npcHandler = npcHandler, text = "I take care of our crops" })
+keywordHandler:addKeyword({ "weather" }, StdModule.say, { npcHandler = npcHandler, text = "{Weather} is good enough to work on the {fields}." })
+keywordHandler:addKeyword({ "crops" }, StdModule.say, { npcHandler = npcHandler, text = "I take care of our {crops}" })
 keywordHandler:addKeyword({ "crop" }, StdModule.say, { npcHandler = npcHandler, text = "It is hard to grow but worth the effort." })
-keywordHandler:addKeyword({ "field" }, StdModule.say, { npcHandler = npcHandler, text = "My fields are enchanted by the druids and the wheat grows very quickly." })
-keywordHandler:addKeyword({ "city" }, StdModule.say, { npcHandler = npcHandler, text = "The city is to the north." })
+keywordHandler:addKeyword({ "field" }, StdModule.say, { npcHandler = npcHandler, text = "My {fields} are enchanted by the druids and the wheat grows very quickly." })
+keywordHandler:addKeyword({ "city" }, StdModule.say, { npcHandler = npcHandler, text = "The {city} is to the north." })
 keywordHandler:addKeyword({ "mill" }, StdModule.say, { npcHandler = npcHandler, text = "I somtimes have to bring the wheat there." })
 keywordHandler:addKeyword({ "spooked" }, StdModule.say, { npcHandler = npcHandler, text = "I dont know." })
-keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, text = "King Tibianus is our king." })
-keywordHandler:addKeyword({ "frodo" }, StdModule.say, { npcHandler = npcHandler, text = "Frodo? He is a friend of mine." })
+keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, text = "{King} Tibianus is our {king}." })
+keywordHandler:addKeyword({ "frodo" }, StdModule.say, { npcHandler = npcHandler, text = "{Frodo}? He is a friend of mine." })
 keywordHandler:addKeyword({ "oswald" }, StdModule.say, { npcHandler = npcHandler, text = "He ignores us and we ignore him." })
 keywordHandler:addKeyword({ "bloodblade" }, StdModule.say, { npcHandler = npcHandler, text = "A general in the army." })
 keywordHandler:addKeyword({ "elane" }, StdModule.say, { npcHandler = npcHandler, text = "Too noble to care about us." })
@@ -117,8 +117,8 @@ keywordHandler:addKeyword({ "lynda" }, StdModule.say, { npcHandler = npcHandler,
 keywordHandler:addKeyword({ "buy" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you wheat, cheese, carrots, and corncobs." })
 keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you wheat, cheese, carrots, and corncobs." })
 keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you wheat, cheese, carrots, and corncobs." })
-keywordHandler:addKeyword({ "food" }, StdModule.say, { npcHandler = npcHandler, text = "Are you looking for food? I have wheat, cheese, carrots, and corn to sell. If you want to sell bread, talk to my wife, Sherry." })
-keywordHandler:addKeyword({ "bread" }, StdModule.say, { npcHandler = npcHandler, text = "If you want to sell bread, talk to my wife, Sherry." })
+keywordHandler:addKeyword({ "food" }, StdModule.say, { npcHandler = npcHandler, text = "Are you looking for {food}? I have wheat, cheese, carrots, and corn to {sell}. If you want to {sell} {bread}, talk to my {wife}, Sherry." })
+keywordHandler:addKeyword({ "bread" }, StdModule.say, { npcHandler = npcHandler, text = "If you want to {sell} {bread}, talk to my {wife}, Sherry." })
 
 -- Leak additions (don.npc): the serving file had none of these. Each
 -- vocation-variant line is registered BEFORE its generic line: a failed
@@ -127,16 +127,16 @@ keywordHandler:addKeyword({ "bread" }, StdModule.say, { npcHandler = npcHandler,
 -- Note the classic layer's copy-paste bug is NOT ported: classic answers
 -- "time" with the name line and leaves "name" unanswered; the leak keeps
 -- name and time distinct, and the leak wins.
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "My wife and I run this farm as good as we can." }, isDruid)
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I run a farm, what else?!" })
-keywordHandler:addKeyword({ "wife" }, StdModule.say, { npcHandler = npcHandler, text = "Sherry is my beloved wife." }, isDruid)
-keywordHandler:addKeyword({ "wife" }, StdModule.say, { npcHandler = npcHandler, text = "Sherry is my wife." })
-keywordHandler:addKeyword({ "donald" }, StdModule.say, { npcHandler = npcHandler, text = "I was named Donald, like my grandfather." }, isDruid)
-keywordHandler:addKeyword({ "donald" }, StdModule.say, { npcHandler = npcHandler, text = "I am Donald." })
-keywordHandler:addKeyword({ "farm" }, StdModule.say, { npcHandler = npcHandler, text = "It's a hard but rewarding task to run this farm." }, isDruid)
-keywordHandler:addKeyword({ "farm" }, StdModule.say, { npcHandler = npcHandler, text = "It is my farm, yes." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Donald McRonald, noble druid." }, isDruid)
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "Donald McRonald." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "My {wife} and I run this {farm} as good as we can." }, isDruid)
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I run a {farm}, what else?!" })
+keywordHandler:addKeyword({ "wife" }, StdModule.say, { npcHandler = npcHandler, text = "Sherry is my beloved {wife}." }, isDruid)
+keywordHandler:addKeyword({ "wife" }, StdModule.say, { npcHandler = npcHandler, text = "Sherry is my {wife}." })
+keywordHandler:addKeyword({ "donald" }, StdModule.say, { npcHandler = npcHandler, text = "I was named {Donald}, like my grandfather." }, isDruid)
+keywordHandler:addKeyword({ "donald" }, StdModule.say, { npcHandler = npcHandler, text = "I am {Donald}." })
+keywordHandler:addKeyword({ "farm" }, StdModule.say, { npcHandler = npcHandler, text = "It's a hard but rewarding task to run this {farm}." }, isDruid)
+keywordHandler:addKeyword({ "farm" }, StdModule.say, { npcHandler = npcHandler, text = "It is my {farm}, yes." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My {name} is {Donald} McRonald, noble druid." }, isDruid)
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "{Donald} McRonald." })
 keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Unfortunately I can't help you with that, noble druid." }, isDruid)
 keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Who cares?" })
 keywordHandler:addKeyword({ "muriel" }, StdModule.say, { npcHandler = npcHandler, text = "I dont trust sorcerers like you." }, isSorcerer)

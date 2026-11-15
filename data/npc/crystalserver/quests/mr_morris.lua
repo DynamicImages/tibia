@@ -26,7 +26,7 @@ npcConfig.flags = {
 npcConfig.voices = {
 	interval = 15000,
 	chance = 50,
-	{ text = "I have a quest that needs doing. Interested?" },
+	{ text = "I have a {quest} that needs doing. Interested?" },
 	{ text = "Hmmm. Interesting. If only someone could help investigate this." },
 	{ text = "There's a task for an intrepid adventurer open! Any volunteers?" },
 	{ text = "Hey, you. Yes, you. I could use your help." },
@@ -118,7 +118,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	elseif MsgContains(message, "herbs") then
 		if player:getStorageValue(Storage.Quest.U10_55.Dawnport.TheRareHerb) < 1 then
 			npcHandler:say(
-				"Some of those salamanders have crawled into Oressa's herb garden and munched all her Dawnfire herbs. \z
+				"Some of those salamanders have crawled into {Oressa}'s herb garden and munched all her Dawnfire herbs. \z
 				Would you get some fresh herbs?",
 				npc,
 				creature
@@ -228,12 +228,12 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say({
 				"Mountain trolls are worse than magpies, stealing everything that's not nailed down. \z
 						Lately, they have raided our ship and made off with most of the Captain's rum stock!",
-				"I will reward you if you kill 20 mountain trolls. Would you do that?",
+				"I will reward you if you {kill} 20 mountain trolls. Would you do that?",
 			}, npc, creature, 10)
 			npcHandler:setTopic(playerId, 6)
 		elseif player:getStorageValue(Storage.Quest.U10_55.Dawnport.MorriskTroll) == 1 then
 			if player:getStorageValue(Storage.Quest.U10_55.Dawnport.MorrisTrollCount) >= 20 then
-				npcHandler:say("Ah, very good job. That should put a crimp in their activities. Here's your reward.", npc, creature)
+				npcHandler:say("Ah, very good {job}. That should put a crimp in their activities. Here's your reward.", npc, creature)
 				player:setStorageValue(14898, 1)
 				player:setStorageValue(Storage.Quest.U10_55.Dawnport.MorriskTroll, 2)
 				player:addItem(3031, 50)
@@ -246,12 +246,12 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say({
 				"Footmen of the muglex clan are worse than magpies, stealing everything that's not nailed down. \z
 						Lately, they have raided our ship and made off with most of the Captain's rum stock!",
-				"I will reward you if you kill 20 muglex clan footmen. Would you do that?",
+				"I will reward you if you {kill} 20 muglex clan footmen. Would you do that?",
 			}, npc, creature, 10)
 			npcHandler:setTopic(playerId, 7)
 		elseif player:getStorageValue(Storage.Quest.U10_55.Dawnport.MorrisGoblin) == 1 then
 			if player:getStorageValue(Storage.Quest.U10_55.Dawnport.MorrisGoblinCount) >= 20 then
-				npcHandler:say("Ah, very good job. That should put a crimp in their activities. Here's your reward.", npc, creature)
+				npcHandler:say("Ah, very good {job}. That should put a crimp in their activities. Here's your reward.", npc, creature)
 				player:setStorageValue(14899, 1)
 				player:setStorageValue(Storage.Quest.U10_55.Dawnport.MorrisGoblin, 2)
 				player:addItem(3031, 50)
@@ -264,12 +264,12 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say({
 				"Minotaur bruisers are worse than magpies, stealing everything that's not nailed down. \z
 						Lately, they have raided our ship and made off with most of the Captain's rum stock!",
-				"I will reward you if you kill 20 minotaur bruisers. Would you do that?",
+				"I will reward you if you {kill} 20 minotaur bruisers. Would you do that?",
 			}, npc, creature, 10)
 			npcHandler:setTopic(playerId, 8)
 		elseif player:getStorageValue(Storage.Quest.U10_55.Dawnport.MorrisMinos) == 1 then
 			if player:getStorageValue(Storage.Quest.U10_55.Dawnport.MorrisMinosCount) >= 20 then
-				npcHandler:say("Ah, very good job. That should put a crimp in their activities. Here's your reward.", npc, creature)
+				npcHandler:say("Ah, very good {job}. That should put a crimp in their activities. Here's your reward.", npc, creature)
 				player:setStorageValue(14900, 1)
 				player:setStorageValue(Storage.Quest.U10_55.Dawnport.MorrisMinos, 2)
 				player:addItem(3031, 50)
@@ -287,12 +287,12 @@ end
 keywordHandler:addKeyword({ "quest" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = "Hm. Well, you look like you want to take a look at the unknown yourself. \z
-			I might have a job for you. Choose what you would like to do - {fetch} some things, or {kill} some monsters.",
+			I might have a {job} for you. Choose what you would like to do - {fetch} some things, or {kill} some monsters.",
 })
 keywordHandler:addKeyword({ "mission" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = "Hm. Well, you look like you want to take a look at the unknown yourself. \z
-			I might have a job for you. Choose what you would like to do - {fetch} some things, or {kill} some monsters.",
+			I might have a {job} for you. Choose what you would like to do - {fetch} some things, or {kill} some monsters.",
 })
 keywordHandler:addKeyword({ "fetch" }, StdModule.say, {
 	npcHandler = npcHandler,
@@ -307,7 +307,7 @@ keywordHandler:addKeyword({ "kill" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "name" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Mr Morris will do.",
+	text = "{Mr Morris} will do.",
 })
 keywordHandler:addKeyword({ "job" }, StdModule.say, {
 	npcHandler = npcHandler,
@@ -317,7 +317,7 @@ keywordHandler:addKeyword({ "job" }, StdModule.say, {
 keywordHandler:addKeyword({ "dawnport" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = "Ah, that old story of how it was named? I spread it around. \z
-			Can't remember really what its origins are. Interesting archeological findings here, though.",
+			Can't remember really what its origins are. Interesting {archeological} findings here, though.",
 })
 keywordHandler:addKeyword({ "secrets of dawnport" }, StdModule.say, {
 	npcHandler = npcHandler,
@@ -326,7 +326,7 @@ keywordHandler:addKeyword({ "secrets of dawnport" }, StdModule.say, {
 			we don't know for sure yet... The portal deep down in the caves, resonating with magical energy where you came \z
 			through, can maybe bring something else into this world as well. \z
 			So it must be carefully guarded while we investigate the island for more clues... \z
-			There are some very interesting archeological findings here on the island throughout. \z
+			There are some very interesting {archeological} findings here on the island throughout. \z
 			Seems the island has drawn some cults here, but why they are gone now, no one knows.",
 })
 keywordHandler:addKeyword({ "archeological" }, StdModule.say, {
@@ -350,7 +350,7 @@ keywordHandler:addKeyword({ "garamond" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "hamish" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Ah, good old Hamish. A real wizard with potions. \z
+	text = "Ah, good old {Hamish}. A real wizard with potions. \z
 			Will supply you with very useful magic equipment for hunting.",
 })
 keywordHandler:addKeyword({ "mr morris" }, StdModule.say, {
@@ -364,11 +364,11 @@ keywordHandler:addKeyword({ "oressa" }, StdModule.say, {
 keywordHandler:addKeyword({ "plunderpurse" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = "Well, for him it's always been just a question of ''Your gold or your life'' - gold it is nowadays. \z
-			You can stash your loose change at ol' Abram, but make sure to withdraw it once you leave Dawnport!",
+			You can stash your loose change at ol' Abram, but make sure to withdraw it once you leave {Dawnport}!",
 })
 keywordHandler:addKeyword({ "inigo" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Ran across Inigo a few times on some remote islands, years and years ago. \z
+	text = "Ran across {Inigo} a few times on some remote islands, years and years ago. \z
 			Talked him into coming along here, and he seems to enjoy helping newcomers find their way. \z
 			Passing his knowledge on to the next generation.",
 })

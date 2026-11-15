@@ -42,7 +42,7 @@ local function creatureSayCallback(cid, type, msg)
 	end
 	local player = Player(cid)
 	if msgcontains(msg, "bank account") then
-		npcHandler:say("Would you like to know more about the {basic} functions of your bank account, the {advanced} functions, or are you already bored, perhaps?", cid)
+		npcHandler:say("Would you like to know more about the {basic} {functions} of your bank account, the {advanced} {functions}, or are you already bored, perhaps?", cid)
 		npcHandler.topic[cid] = topicList.NONE
 		return true
 	elseif msgcontains(msg, "balance") then
@@ -112,7 +112,7 @@ local function creatureSayCallback(cid, type, msg)
 		if msgcontains(msg, "yes") then
 			if player:getMoney() >= tonumber(count[cid]) then
 				player:depositMoney(count[cid])
-				npcHandler:say("Alright, we have added the amount of " .. count[cid] .. " gold to your {balance}. You can {withdraw} your money anytime you want to.", cid)
+				npcHandler:say("Alright, we have added the amount of " .. count[cid] .. " gold to your {balance}. You can {withdraw} your {money} anytime you want to.", cid)
 			else
 				npcHandler:say("You do not have enough gold.", cid)
 			end
@@ -160,7 +160,7 @@ local function creatureSayCallback(cid, type, msg)
 			end
 			npcHandler.topic[cid] = topicList.NONE
 		elseif msgcontains(msg, "no") then
-			npcHandler:say("The customer is king! Come back anytime you want to if you wish to {withdraw} your money.", cid)
+			npcHandler:say("The customer is king! Come back anytime you want to if you wish to {withdraw} your {money}.", cid)
 			npcHandler.topic[cid] = topicList.NONE
 		end
 		return true
@@ -210,7 +210,7 @@ local function creatureSayCallback(cid, type, msg)
 				-- Immediate topicList.TRANSFER_PLAYER_WHO simulation
 				transfer[cid] = getPlayerDatabaseInfo(receiver)
 				if player:getName() == transfer[cid].name then
-					npcHandler:say("Why would you want to transfer money to yourself? You already have it!", cid)
+					npcHandler:say("Why would you want to transfer {money} to yourself? You already have it!", cid)
 					npcHandler.topic[cid] = topicList.NONE
 					return true
 				end
@@ -270,7 +270,7 @@ local function creatureSayCallback(cid, type, msg)
 	elseif npcHandler.topic[cid] == topicList.TRANSFER_PLAYER_CONSENT then
 		if msgcontains(msg, "yes") then
 			if not player:transferMoneyTo(transfer[cid], count[cid]) then
-				npcHandler:say("You cannot transfer money to this account.", cid)
+				npcHandler:say("You cannot transfer {money} to this account.", cid)
 			else
 				npcHandler:say("Very well. You have transfered " .. count[cid] .. " gold to " .. transfer[cid].name ..".", cid)
 				transfer[cid] = nil
@@ -323,7 +323,7 @@ local function creatureSayCallback(cid, type, msg)
 				npcHandler:say("Sorry, you do not have enough gold coins.", cid)
 			end
 		else
-			npcHandler:say("Well, can I help you with something else?", cid)
+			npcHandler:say("Well, can I {help} you with something else?", cid)
 		end
 		npcHandler.topic[cid] = topicList.NONE
 	elseif npcHandler.topic[cid] == topicList.CHANGE_PLATINUM_GOLD_OR_CRYSTAL then
@@ -334,7 +334,7 @@ local function creatureSayCallback(cid, type, msg)
 			npcHandler:say("How many crystal coins would you like to get?", cid)
 			npcHandler.topic[cid] = topicList.CHANGE_PLATINUM_CRYSTAL
 		else
-			npcHandler:say("Well, can I help you with something else?", cid)
+			npcHandler:say("Well, can I {help} you with something else?", cid)
 			npcHandler.topic[cid] = topicList.NONE
 		end
 	elseif npcHandler.topic[cid] == topicList.CHANGE_PLATINUM_GOLD then
@@ -359,7 +359,7 @@ local function creatureSayCallback(cid, type, msg)
 				npcHandler:say("Whoah, hold on, you have no room in your inventory to carry all those coins. I don't want you to drop it on the floor, maybe come back with a cart!", cid)
 			end
 		else
-			npcHandler:say("Well, can I help you with something else?", cid)
+			npcHandler:say("Well, can I {help} you with something else?", cid)
 		end
 		npcHandler.topic[cid] = topicList.NONE
 	elseif npcHandler.topic[cid] == topicList.CHANGE_PLATINUM_CRYSTAL then
@@ -380,7 +380,7 @@ local function creatureSayCallback(cid, type, msg)
 				npcHandler:say("Sorry, you do not have enough platinum coins.", cid)
 			end
 		else
-			npcHandler:say("Well, can I help you with something else?", cid)
+			npcHandler:say("Well, can I {help} you with something else?", cid)
 		end
 		npcHandler.topic[cid] = topicList.NONE
 	elseif npcHandler.topic[cid] == topicList.CHANGE_CRYSTAL_PLATINUM then
@@ -405,7 +405,7 @@ local function creatureSayCallback(cid, type, msg)
 				npcHandler:say("Whoah, hold on, you have no room in your inventory to carry all those coins. I don't want you to drop it on the floor, maybe come back with a cart!", cid)
 			end
 		else
-			npcHandler:say("Well, can I help you with something else?", cid)
+			npcHandler:say("Well, can I {help} you with something else?", cid)
 		end
 		npcHandler.topic[cid] = topicList.NONE
 	end
@@ -414,7 +414,7 @@ end
 
 keywordHandler:addKeyword({"money"}, StdModule.say,{
 	npcHandler = npcHandler,
-	text = "We can {change} money for you. You can also access your {bank account}."
+	text = "We can {change} {money} for you. You can also access your {bank account}."
 })
 keywordHandler:addKeyword({"advanced"}, StdModule.say, {
 	npcHandler = npcHandler,
@@ -422,24 +422,24 @@ keywordHandler:addKeyword({"advanced"}, StdModule.say, {
 })
 keywordHandler:addKeyword({"help"}, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "You can check the {balance} of your bank account, {deposit} money or {withdraw} it. You can {transfer} money to other characters, provided that they have a vocation, or {change} the coins in your inventory."
+	text = "You can check the {balance} of your bank account, {deposit} {money} or {withdraw} it. You can {transfer} {money} to other characters, provided that they have a vocation, or {change} the coins in your inventory."
 })
 keywordHandler:addAliasKeyword({'functions'})
 keywordHandler:addAliasKeyword({'basic'})
 keywordHandler:addKeyword({"job"}, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "I work in this bank. I can {change} money for you and help you with your {bank account}."
+	text = "I work in this bank. I can {change} {money} for you and {help} you with your {bank account}."
 })
 keywordHandler:addKeyword({"rent"}, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Once you have acquired a house the rent will be charged automatically from your {bank account} every month."
+	text = "Once you have acquired a house the {rent} will be charged automatically from your {bank account} every month."
 })
 keywordHandler:addKeyword({"market"}, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "If you buy an item from the market, the required gold will be deducted from your bank account automatically. On the other hand, money you earn for selling items via the market will be added to your account. It's easy!"
+	text = "If you buy an item from the {market}, the required gold will be deducted from your bank account automatically. On the other hand, {money} you earn for selling items via the {market} will be added to your account. It's easy!"
 })
 
-npcHandler:setMessage(MESSAGE_GREET, "Welcome to the bank, |PLAYERNAME|! Need some help with your {bank account}?")
+npcHandler:setMessage(MESSAGE_GREET, "Welcome to the bank, |PLAYERNAME|! Need some {help} with your {bank account}?")
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:addModule(FocusModule:new())

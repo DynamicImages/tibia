@@ -68,7 +68,7 @@ local function creatureSayCallback(npc, creature, type, message)
 				npcHandler:say({
 					"As much as I dislike admiting it. I need help. WE need help. See, when we arrived in this part of the world, we quickly realised that we can't linger here while keeping our true forms. We need to take over animals, plants or stones. ...",
 					"And we had to hurry. Some of my siblings were luckier than us and had the chance to take over animals like deer, birds or squirrels. We had to choose stones and now we are stuck here. ...",
-					"I don't know for how long and with this issue you can't help us. I'm afriad. But there is something else, a trifle compared to our main problem. Nonetheless, it is annoying. ...",
+					"I don't know for how long and with this issue you can't help us. I'm afriad. But there is something else, a trifle compared to our main {problem}. Nonetheless, it is annoying. ...",
 					"As for myself I'm fine but my sisters and brothers surrounding us are not. Their backs are itching terribly and we don't have arms and hands to scratch ourselves. Would you help us and scratch my siblings' backs to bring them some relief?",
 				}, npc, creature)
 				npcHandler:setTopic(playerId, 1)
@@ -94,9 +94,9 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name doesn't concern you." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My {name} doesn't concern you." })
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "Well, that's a rather stupid question." })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Time is a peculiar concept. I never understood it." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "{Time} is a peculiar concept. I never understood it." })
 keywordHandler:addKeyword({ "fae" }, StdModule.say, { npcHandler = npcHandler, text = "Do I look like an encyclopaedia to you? Go do your own research." })
 keywordHandler:addKeyword({ "elves" }, StdModule.say, { npcHandler = npcHandler, text = "They are inhabiting {Ab'Dendriel} and live in close touch with nature." })
 keywordHandler:addKeyword({ "ab'dendriel" }, StdModule.say, { npcHandler = npcHandler, text = "It's a place full of life, huge trees, lush plants and various animals." })
@@ -104,7 +104,7 @@ keywordHandler:addKeyword({ "kazordoon" }, StdModule.say, { npcHandler = npcHand
 keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, text = "It's a place full of stone buildings and people." })
 keywordHandler:addKeyword({ "carlin" }, StdModule.say, { npcHandler = npcHandler, text = "It's a place full of stone buildings and people." })
 keywordHandler:addKeyword({ "venore" }, StdModule.say, { npcHandler = npcHandler, text = "It's a place full of stone buildings and people." })
-keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "This is the world we are living in - a quite annoying place at times." })
+keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "This is the world we are living in - a quite annoying place at {times}." })
 keywordHandler:addKeyword({ "problem" }, StdModule.say, { npcHandler = npcHandler, text = "The ground is far too cold for my liking. But I guess you can't help me with that." })
 
 npcHandler:setMessage(MESSAGE_GREET, "Please don't bother me, human being. I have my own {problems}.")

@@ -48,13 +48,13 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I'm too unimportant to mention my name." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I'm a gnomish archeologist and I am overseeing this part of our operation." })
-keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "The biggest news is waiting just around the corner so to say." })
-keywordHandler:addKeyword({ "operation" }, StdModule.say, { npcHandler = npcHandler, text = "In this tunnel awaits one of the greatest discoveries in gnomish archaeology." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I'm too unimportant to mention my {name}." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I'm a gnomish archeologist and I am overseeing this part of our {operation}." })
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "The biggest {news} is waiting just around the corner so to say." })
+keywordHandler:addKeyword({ "operation" }, StdModule.say, { npcHandler = npcHandler, text = "In this tunnel awaits one of the greatest discoveries in gnomish {archaeology}." })
 keywordHandler:addKeyword({ "archaeology" }, StdModule.say, { npcHandler = npcHandler, text = {"Our devices hint at some artificial structure in the depths of this cave. ...", "And there is a source of strange energy emissions in that structure. ...", "Sadly fires are constantly blocking our way. There is a way through the fires as they are waxing and waning, but it is still dangerous. ...", "There is gnomish heat protection technology, yet it is expensive and restricted. ...", "Unless we can prove that it's worth the effort, we won't get the protection we need for a safe exploration. ...", "We need you to verify that there is indeed an ancient structure and some device in this cave. ...", "Don't worry, if you get caught in the heat you'll be retrieved to safety. Yet you will have to make it through that tunnel at some point."} })
 
-npcHandler:setMessage(MESSAGE_GREET, "Hello! Good you are here to assist in our operation!")
+npcHandler:setMessage(MESSAGE_GREET, "Hello! Good you are here to assist in our {operation}!")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye.")
 

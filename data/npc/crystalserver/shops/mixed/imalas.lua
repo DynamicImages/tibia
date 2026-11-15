@@ -50,12 +50,12 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
-keywordHandler:addKeyword({ "food" }, StdModule.say, { npcHandler = npcHandler, text = "I offer quite a lot of food. Ask me for a {trade} if you're hungry" })
+keywordHandler:addKeyword({ "food" }, StdModule.say, { npcHandler = npcHandler, text = "I {offer} quite a lot of {food}. Ask me for a {trade} if you're hungry" })
 
 -- Classic dialogue ported from Imalas.lua (dialect-shadow sweep):
 -- the crystal file answered only "food"; wording is the classic's own.
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I'm a shopkeeper. You can buy food here." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Imalas." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I'm a shopkeeper. You can buy {food} here." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My {name} is Imalas." })
 keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Sorry, I have no watch." })
 keywordHandler:addKeyword({ "ghostlands" }, StdModule.say, { npcHandler = npcHandler, text = "Sorry I know nothing more then it has to be a horrible place and that scares me enough." })
 keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "Just have a look at my blackboard." })
@@ -67,7 +67,7 @@ keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, 
 npcConfig.voices = {
 	interval = 15000,
 	chance = 50,
-	{ text = "Fresh food! Finest quality!" },
+	{ text = "Fresh {food}! Finest quality!" },
 }
 
 -- npc-converter additions (add-only merge; per-line provenance in report.md)
@@ -75,9 +75,9 @@ keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHa
 keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "Just have a look at my blackboard." })
 keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = "Just have a look at my blackboard." })
 npcHandler:setMessage(MESSAGE_GREET, "Hello |PLAYERNAME|! What do you need? If it's {food}, you've come to the right place.")
-npcHandler:setMessage(MESSAGE_SENDTRADE, "Yep, take a good look.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye.")
+npcHandler:setMessage(MESSAGE_SENDTRADE, "Yep, take a {good} look.")
+npcHandler:setMessage(MESSAGE_FAREWELL, "{Good} bye.")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "{Good} bye.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {

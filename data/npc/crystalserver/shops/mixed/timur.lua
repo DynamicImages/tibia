@@ -26,8 +26,8 @@ npcConfig.flags = {
 npcConfig.voices = {
 	interval = 15000,
 	chance = 50,
-	{ text = "Equipment and general goods!" },
-	{ text = "Selling ammunition and buying bows and crossbows!" },
+	{ text = "{Equipment} and general {goods}!" },
+	{ text = "Selling {ammunition} and buying {bows} and {crossbows}!" },
 }
 
 local keywordHandler = KeywordHandler:new()
@@ -59,35 +59,35 @@ end
 
 
 -- npc-converter additions (add-only merge; per-line provenance in report.md)
-keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "I sell torches, scrolls, documents, parchments, ropes, fishing rods, sixpacks of worms, arrows, bolts, and a nice helmet." })
-keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "I sell torches, scrolls, documents, parchments, ropes, fishing rods, sixpacks of worms, arrows, bolts, and a nice helmet." })
-keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = "I sell torches, scrolls, documents, parchments, ropes, fishing rods, sixpacks of worms, arrows, bolts, and a nice helmet." })
-keywordHandler:addKeyword({ "worm" }, StdModule.say, { npcHandler = npcHandler, text = "I sell worms only in sixpacks for 5 gold each, how many sixpacks of worms do you want to buy?" })
-keywordHandler:addKeyword({ "worms" }, StdModule.say, { npcHandler = npcHandler, text = "I sell worms only in sixpacks for 5 gold each, how many sixpacks of worms do you want to buy?" })
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} torches, scrolls, documents, parchments, ropes, fishing rods, sixpacks of {worms}, arrows, bolts, and a nice {helmet}." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} torches, scrolls, documents, parchments, ropes, fishing rods, sixpacks of {worms}, arrows, bolts, and a nice {helmet}." })
+keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} torches, scrolls, documents, parchments, ropes, fishing rods, sixpacks of {worms}, arrows, bolts, and a nice {helmet}." })
+keywordHandler:addKeyword({ "worm" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} {worms} only in sixpacks for 5 gold each, how many sixpacks of {worms} do you want to buy?" })
+keywordHandler:addKeyword({ "worms" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} {worms} only in sixpacks for 5 gold each, how many sixpacks of {worms} do you want to buy?" })
 npcHandler:setMessage(MESSAGE_GREET, "Welcome to my little shop, adventurer! First read my blackboards.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Bye, bye.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Bye, bye.")
 -- Classic dialogue ported from data/npc/scripts/Timur.lua: the
 -- crystal Timur had a shop and a greeting but no keywords at all.
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling equipment. Do you want something?" })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am Timur. Sorry, I have not much equipment for sale. The business is running low." })
-keywordHandler:addKeyword({ "timur" }, StdModule.say, { npcHandler = npcHandler, text = "I am Timur. Sorry, I have not much equipment for sale. The business is running low." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling {equipment}. Do you want something?" })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am {Timur}. Sorry, I have not much {equipment} for sale. The business is running low." })
+keywordHandler:addKeyword({ "timur" }, StdModule.say, { npcHandler = npcHandler, text = "I am {Timur}. Sorry, I have not much {equipment} for sale. The business is running low." })
 keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "I am sorry, I have no watch." })
-keywordHandler:addKeyword({ "fibula" }, StdModule.say, { npcHandler = npcHandler, text = "It's a very nice isle. But we don't have enough weapons to defeat the many wolves." })
+keywordHandler:addKeyword({ "fibula" }, StdModule.say, { npcHandler = npcHandler, text = "It's a very nice isle. But we don't have enough {weapons} to defeat the many {wolves}." })
 keywordHandler:addKeyword({ "wolves" }, StdModule.say, { npcHandler = npcHandler, text = "They are everywhere around the village." })
 keywordHandler:addKeyword({ "wolf" }, StdModule.say, { npcHandler = npcHandler, text = "They are everywhere around the village." })
-keywordHandler:addKeyword({ "helmet" }, StdModule.say, { npcHandler = npcHandler, text = "I can sell you a viking helmet in a very good quality." })
-keywordHandler:addKeyword({ "food" }, StdModule.say, { npcHandler = npcHandler, text = "If you are looking for food, buy a rod and go fishing." })
-keywordHandler:addKeyword({ "weapon" }, StdModule.say, { npcHandler = npcHandler, text = "At the moment I have no weapons to offer. Weapons are very rare on this isle, so I have to buy a few." })
-keywordHandler:addKeyword({ "crossbow" }, StdModule.say, { npcHandler = npcHandler, text = "We have too few crossbows on this isle for our hunters." })
-keywordHandler:addKeyword({ "bow" }, StdModule.say, { npcHandler = npcHandler, text = "We have too few bows on this isle for our hunters." })
-keywordHandler:addKeyword({ "fluid" }, StdModule.say, { npcHandler = npcHandler, text = "The magic shops have a monopole on fluids now... argl!" })
-keywordHandler:addKeyword({ "magic" }, StdModule.say, { npcHandler = npcHandler, text = "The magic shops have a monopole on fluids now... argl!" })
-keywordHandler:addKeyword({ "equipment" }, StdModule.say, { npcHandler = npcHandler, text = "I sell torches, scrolls, documents, parchments, ropes, fishing rods, worms, arrows, bolts, and a nice helmet." })
-keywordHandler:addKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, text = "I sell torches, scrolls, documents, parchments, ropes, fishing rods, worms, arrows, bolts, and a nice helmet." })
-keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "I sell torches, scrolls, documents, parchments, ropes, fishing rods, worms, arrows, bolts, and a nice helmet." })
-keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "I sell torches, scrolls, documents, parchments, ropes, fishing rods, worms, arrows, bolts, and a nice helmet." })
-keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I sell torches, scrolls, documents, parchments, ropes, fishing rods, worms, arrows, bolts, and a nice helmet." })
+keywordHandler:addKeyword({ "helmet" }, StdModule.say, { npcHandler = npcHandler, text = "I can {sell} you a viking {helmet} in a very {good} quality." })
+keywordHandler:addKeyword({ "food" }, StdModule.say, { npcHandler = npcHandler, text = "If you are looking for {food}, buy a rod and go fishing." })
+keywordHandler:addKeyword({ "weapon" }, StdModule.say, { npcHandler = npcHandler, text = "At the moment I have no {weapons} to {offer}. {Weapons} are very rare on this isle, so I have to buy a few." })
+keywordHandler:addKeyword({ "crossbow" }, StdModule.say, { npcHandler = npcHandler, text = "We have too few {crossbows} on this isle for our hunters." })
+keywordHandler:addKeyword({ "bow" }, StdModule.say, { npcHandler = npcHandler, text = "We have too few {bows} on this isle for our hunters." })
+keywordHandler:addKeyword({ "fluid" }, StdModule.say, { npcHandler = npcHandler, text = "The {magic} shops have a monopole on {fluids} now... argl!" })
+keywordHandler:addKeyword({ "magic" }, StdModule.say, { npcHandler = npcHandler, text = "The {magic} shops have a monopole on {fluids} now... argl!" })
+keywordHandler:addKeyword({ "equipment" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} torches, scrolls, documents, parchments, ropes, fishing rods, {worms}, arrows, bolts, and a nice {helmet}." })
+keywordHandler:addKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} torches, scrolls, documents, parchments, ropes, fishing rods, {worms}, arrows, bolts, and a nice {helmet}." })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} torches, scrolls, documents, parchments, ropes, fishing rods, {worms}, arrows, bolts, and a nice {helmet}." })
+keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} torches, scrolls, documents, parchments, ropes, fishing rods, {worms}, arrows, bolts, and a nice {helmet}." })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} torches, scrolls, documents, parchments, ropes, fishing rods, {worms}, arrows, bolts, and a nice {helmet}." })
 keywordHandler:addKeyword({ "ammo" }, StdModule.say, { npcHandler = npcHandler, text = "I have arrows and bolts in this shop." })
 keywordHandler:addKeyword({ "ammunition" }, StdModule.say, { npcHandler = npcHandler, text = "I have arrows and bolts in this shop." })
 

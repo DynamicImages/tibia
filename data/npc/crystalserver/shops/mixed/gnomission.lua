@@ -72,8 +72,8 @@ local function creatureSayCallback(npc, creature, type, message)
 	elseif MsgContains(message, "heroes") then
 		if npcHandler:getTopic(playerId) == 2 then
 			npcHandler:say({
-				"You can trade special spoils of war to get a permission to use the war teleporters to the area of the corresponding boss without need of mission crystals. ...",
-				"Which one would you like to trade: the deathstrike's {snippet}, gnomevil's {hat} or the abyssador {lash}?",
+				"You can {trade} special spoils of war to get a permission to use the war teleporters to the area of the corresponding boss without need of mission crystals. ...",
+				"Which one would you like to {trade}: the deathstrike's {snippet}, gnomevil's {hat} or the abyssador {lash}?",
 			}, npc, creature)
 			npcHandler:setTopic(playerId, 3)
 		end
@@ -163,7 +163,7 @@ npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye!")
 
 local function onTradeRequest(npc, creature)
 	if Player(creature):getStorageValue(Storage.Quest.U9_60.BigfootsBurden.BossKills) < 20 then
-		npcHandler:say("Only if you have killed 20 of our major enemies in the warzones I am allowed to trade with you.", npc, creature)
+		npcHandler:say("Only if you have killed 20 of our major enemies in the warzones I am allowed to {trade} with you.", npc, creature)
 		return false
 	end
 	return true

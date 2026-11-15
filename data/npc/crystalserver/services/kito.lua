@@ -89,11 +89,11 @@ end
 
 keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "Kito." })
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "Hunt. Ungh ungh." })
-keywordHandler:addKeyword({ "lazaran" }, StdModule.say, { npcHandler = npcHandler, text = "Ungh! Ungh!! Lazaran!" })
-keywordHandler:addKeyword({ "ulala" }, StdModule.say, { npcHandler = npcHandler, text = "Ulala me ka meraza" })
+keywordHandler:addKeyword({ "lazaran" }, StdModule.say, { npcHandler = npcHandler, text = "Ungh! Ungh!! {Lazaran}!" })
+keywordHandler:addKeyword({ "ulala" }, StdModule.say, { npcHandler = npcHandler, text = "{Ulala} me ka meraza" })
 keywordHandler:addKeyword({ "tatak" }, StdModule.say, { npcHandler = npcHandler, text = "Ki teka sora." })
-keywordHandler:addKeyword({ "namasa" }, StdModule.say, { npcHandler = npcHandler, text = "Ooooh, Namasa! Ugha!" })
-keywordHandler:addKeyword({ "makao" }, StdModule.say, { npcHandler = npcHandler, text = "Hmmmm grrr... Makao ne lak tat." })
+keywordHandler:addKeyword({ "namasa" }, StdModule.say, { npcHandler = npcHandler, text = "Ooooh, {Namasa}! Ugha!" })
+keywordHandler:addKeyword({ "makao" }, StdModule.say, { npcHandler = npcHandler, text = "Hmmmm grrr... {Makao} ne lak tat." })
 
 npcHandler:setMessage(MESSAGE_GREET, "Ugha.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Gud hunt.")

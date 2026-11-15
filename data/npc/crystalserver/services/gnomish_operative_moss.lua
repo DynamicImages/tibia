@@ -51,11 +51,11 @@ npcType.onCloseChannel = function(npc, creature)
 end
 
 keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "Let's keep our relation on a professional level." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I'm a gnomisch archeologist and I am overseeing this part of our operation." })
-keywordHandler:addKeyword({ "operation" }, StdModule.say, { npcHandler = npcHandler, text = "While we did our excavation here we have run into some minor issues." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I'm a gnomisch archeologist and I am overseeing this part of our {operation}." })
+keywordHandler:addKeyword({ "operation" }, StdModule.say, { npcHandler = npcHandler, text = "While we did our excavation here we have run into some minor {issues}." })
 keywordHandler:addKeyword({ "issues" }, StdModule.say, { npcHandler = npcHandler, text = {"Oh, well, there are the raging beasts that pass through the cave for some odd reason, you really wouldn't want to get run over by one or step into their -uhm- leftovers ...", "And then there are the sulphur holes, their stench can make even a grown gnome be rebuffed. ...", "The stalagmites are just a minor inconvenience in comparison. ...", "However before all that commotion started in the cave we located an obviously artificial flame in the far north. ...", "It isn't harmful. As far as we can tell the energy it provides seems quite useful. ...", "So I need you to retrieve three samples of the flame energy and donate them to the extractor apparatus here. ...", "Yet any disturbance you might get hit with, will discharge the flames energy and you'll have to recharge yourself. ...", "Of course I'd do it personally but ... the apparatus here requires my attendance and you are more expen... I mean you can extend your legs wider."} })
 
-npcHandler:setMessage(MESSAGE_GREET, "Ah, there you are. I hope we can continue the operation.")
+npcHandler:setMessage(MESSAGE_GREET, "Ah, there you are. I hope we can continue the {operation}.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye.")
 

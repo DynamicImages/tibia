@@ -63,7 +63,7 @@ end
 
 npcHandler:setMessage(MESSAGE_GREET, "Ahoy, matey! Lookin' for a {passage}, eh.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "Me name is Hawkhurst 'm Lord. At ye services and so on." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "Me {name} is Hawkhurst 'm Lord. At ye services and so on." })
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "Are ye' looking for a passage ain't ye'? A very special one perhaps?" })
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye.")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)

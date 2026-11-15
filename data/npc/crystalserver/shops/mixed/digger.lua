@@ -50,24 +50,24 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "They call me Digger, that fine with me." })
-keywordHandler:addKeyword({ "frans" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I think the FRANS is bugged." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "They call me {Digger}, that fine with me." })
+keywordHandler:addKeyword({ "frans" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I think the {FRANS} is bugged." })
 keywordHandler:addKeyword({ "digger" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "So what?" })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am selling some potions." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am selling some {potions}." })
 keywordHandler:addKeyword({ "sorcerer" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The way of the magicwielder is the only way to true power." })
 keywordHandler:addKeyword({ "druid" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The way of the magicwielder is the only way to true power." })
-keywordHandler:addKeyword({ "magic" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "This is the magic market. Just have a look around." })
-keywordHandler:addKeyword({ "market" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "This is the magic market. Just have a look around." })
+keywordHandler:addKeyword({ "magic" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "This is the {magic} {market}. Just have a look around." })
+keywordHandler:addKeyword({ "market" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "This is the {magic} {market}. Just have a look around." })
 keywordHandler:addKeyword({ "vladruc" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Better don't cross the master!" })
 keywordHandler:addKeyword({ "urghain" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Better don't cross the master!" })
 keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "An upstart of minor skills and great ambitions." })
 keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Just a knights' legend." })
-keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You may be interested in my life and mana fluids." })
-keywordHandler:addKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You may be interested in my life and mana fluids." })
-keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You may be interested in my life and mana fluids." })
-keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You may be interested in my life and mana fluids." })
-keywordHandler:addKeyword({ "potion" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You may be interested in my life and mana fluids." })
-keywordHandler:addKeyword({ "fluid" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You may be interested in my life and mana fluids." })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You may be interested in my life and mana {fluids}." })
+keywordHandler:addKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You may be interested in my life and mana {fluids}." })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You may be interested in my life and mana {fluids}." })
+keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You may be interested in my life and mana {fluids}." })
+keywordHandler:addKeyword({ "potion" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You may be interested in my life and mana {fluids}." })
+keywordHandler:addKeyword({ "fluid" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You may be interested in my life and mana {fluids}." })
 
 npcHandler:setMessage(MESSAGE_GREET, "Oh, |PLAYERNAME| is that you? You look inconveniently healthy.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Bye.")
@@ -105,13 +105,13 @@ npcType.onCheckItem = function(npc, player, clientId, subType) end
 npcConfig.voices = {
 	interval = 15000,
 	chance = 50,
-	{ text = "Selling potions for humans and poison for undead creatures." },
+	{ text = "Selling {potions} for humans and poison for undead creatures." },
 }
 
 -- npc-converter additions (add-only merge; per-line provenance in report.md)
-keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You may be interested in my life and mana fluids." })
-keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You may be interested in my life and mana fluids." })
-keywordHandler:addKeyword({ "flask" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You may be interested in my life and mana fluids." })
-keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You may be interested in my life and mana fluids." })
-keywordHandler:addKeyword({ "vial" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You may be interested in my life and mana fluids." })
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You may be interested in my life and mana {fluids}." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You may be interested in my life and mana {fluids}." })
+keywordHandler:addKeyword({ "flask" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You may be interested in my life and mana {fluids}." })
+keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You may be interested in my life and mana {fluids}." })
+keywordHandler:addKeyword({ "vial" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You may be interested in my life and mana {fluids}." })
 npcType:register(npcConfig)

@@ -26,10 +26,10 @@ npcConfig.flags = {
 npcConfig.voices = {
 	interval = 15000,
 	chance = 50,
-	{ text = "No smuggling aboard this ship! Only 20 pieces of any creature product allowed!" },
-	{ text = "No fear! The Sea Cat will ship you safely to the mainland!" },
-	{ text = "All aboard! Prepare to sail!" },
-	{ text = "Come hell or high water, we'll reach any port I sail you to!" },
+	{ text = "No smuggling aboard this {ship}! Only 20 pieces of any creature product allowed!" },
+	{ text = "No fear! The Sea Cat will {ship} you safely to the {mainland}!" },
+	{ text = "All aboard! Prepare to {sail}!" },
+	{ text = "Come hell or high water, we'll reach any port I {sail} you to!" },
 	{ text = "This island is too small. I need sea water around me." },
 }
 
@@ -227,7 +227,7 @@ local function donationHandler(npc, creature, message, keywords, parameters, nod
 	local playerId = player:getId()
 
 	if (parameters.confirm ~= true) and (parameters.decline ~= true) then
-		npcHandler:say("So you want to donate " .. (player:getMoney() - npcConfig.moneyToNeedDonation) .. " gold coins? \z
+		npcHandler:say("So you want to {donate} " .. (player:getMoney() - npcConfig.moneyToNeedDonation) .. " gold coins? \z
 			The little kiddies are going to appreciate it.", npc, creature)
 	elseif parameters.confirm == true then
 		if player:getMoney() > npcConfig.moneyToNeedDonation then
@@ -261,14 +261,14 @@ local function townTravelHandler(npc, creature, message, keywords, parameters, n
 		local town = towns[parameters.townId]
 		if town.canBeSailed == false then
 			if player:isPremium() then
-				npcHandler:say("What? Whatever that is, it's not a port I sail to. " .. townNames.premium .. "?", npc, creature)
+				npcHandler:say("What? Whatever that is, it's not a port I {sail} to. " .. townNames.premium .. "?", npc, creature)
 			else
-				npcHandler:say("What? Whatever that is, it's not a port I sail to. " .. townNames.free .. "?", npc, creature)
+				npcHandler:say("What? Whatever that is, it's not a port I {sail} to. " .. townNames.free .. "?", npc, creature)
 			end
 		elseif town.isPremium == true and not player:isPremium() then
 			npcHandler:say(
-				"Negative, can't bring you there without a premium account. \z
-				You should be glad you get to travel by ship - usually that's a premium service too, you know.",
+				"Negative, can't bring you there without a {premium} account. \z
+				You should be glad you get to {travel} by {ship} - usually that's a {premium} service too, you know.",
 				npc,
 				creature
 			)
@@ -301,9 +301,9 @@ local function townTravelHandler(npc, creature, message, keywords, parameters, n
 		npcHandler:removeInteraction(npc, creature)
 	elseif parameters.decline == true then
 		if player:isPremium() then
-			npcHandler:say("Changed your mind? Which city do you want to head to, " .. townNames.premium .. "?", npc, creature)
+			npcHandler:say("Changed your mind? Which {city} do you want to head to, " .. townNames.premium .. "?", npc, creature)
 		else
-			npcHandler:say("Changed your mind? Which city do you want to head to, " .. townNames.free .. "?", npc, creature)
+			npcHandler:say("Changed your mind? Which {city} do you want to head to, " .. townNames.free .. "?", npc, creature)
 		end
 		npcHandler.keywordHandler:moveUp(creature, 1)
 	elseif (parameters.sailableTowns == true) and parameters.text then
@@ -326,8 +326,8 @@ keywordHandler:addKeyword({ "job" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "ship" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "She's pretty, isn't she? Will ship you safely to any port. Though a young landlubber such as you should \z
-	consider to travel to Thais first. The travel is for free. Just once though! You have to ask for a {passage}.",
+	text = "She's pretty, isn't she? Will {ship} you safely to any port. Though a young landlubber such as you should \z
+	consider to {travel} to Thais first. The {travel} is for free. Just once though! You have to ask for a {passage}.",
 })
 keywordHandler:addKeyword({ "mainland" }, StdModule.say, {
 	npcHandler = npcHandler,
@@ -336,20 +336,20 @@ keywordHandler:addKeyword({ "mainland" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "rookgaard" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "That old place? Sorry, I don't sail there, no loot to be had.",
+	text = "That old place? Sorry, I don't {sail} there, no loot to be had.",
 })
 keywordHandler:addKeyword({ "adventurers guild" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = {
-		"Those fellows help still green adventurers like you, so you learn the lay of the Tibian Mainlands. \z
+		"Those fellows help still green adventurers like you, so you learn the lay of the Tibian {Mainlands}. \z
 		With the adventurer's stone you can reach their guild hall from all major temples. ...",
-		"I recommend you travel there as soon as possible.",
+		"I recommend you {travel} there as soon as possible.",
 	},
 })
 keywordHandler:addKeyword({ "premium" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = "Some regions in the world can't be accessed by everyone. Gotta pay, you know? \z
-	If you spend some real cash for premium time, I can bring you to much more challenging locations.",
+	If you spend some real cash for {premium} time, I can bring you to much more challenging locations.",
 })
 keywordHandler:addKeyword({ "tibia" }, StdModule.say, {
 	npcHandler = npcHandler,
@@ -358,7 +358,7 @@ keywordHandler:addKeyword({ "tibia" }, StdModule.say, {
 -- Main topic nodes
 local readyNode = keywordHandler:addKeyword({ "yes" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Good. Got all you want to take to the mainland, {yes}? Gear, limbs, loot?",
+	text = "Good. Got all you want to take to the {mainland}, {yes}? Gear, limbs, loot?",
 })
 local notReadyNode = keywordHandler:addKeyword({ "no" }, StdModule.say, {
 	npcHandler = npcHandler,
@@ -370,9 +370,9 @@ local defaultTownNode = readyNode:addChildKeyword({ "yes" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = {
 		"Quick learner, good answer. For inexperienced newcomers, \z
-		I'd recommend the city of {" .. towns[defaultTown].name .. "}. Great place to start! ...",
+		I'd recommend the {city} of {" .. towns[defaultTown].name .. "}. Great place to start! ...",
 		"Though I can tell you about the other main Tibian {cities} too, if you wish. \z
-		So, ready to set sail for {" .. towns[defaultTown].name .. "}?",
+		So, ready to set {sail} for {" .. towns[defaultTown].name .. "}?",
 	},
 })
 readyNode:addChildKeyword({ "no" }, StdModule.say, {
@@ -407,7 +407,7 @@ keywordHandler:addAliasKeyword({ "city" })
 -- Sail topic nodes
 local sailNode = keywordHandler:addKeyword({ "sail" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "So, you've decided on your new home city? Which one will it be?",
+	text = "So, you've decided on your new home {city}? Which one will it be?",
 })
 local confirmNode = KeywordNode:new({ "yes" }, townTravelHandler, { confirm = true })
 local declineNode = KeywordNode:new({ "no" }, townTravelHandler, { decline = true })
@@ -447,7 +447,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	-- Handle other words for nodes while still handling (bye, farewell) keywords
 	if #currentNode.children == 0 then
 		npcHandler:say(
-			"Kid, listen. Answering with a clear {yes} or {no} will get you much further in Tibia. \z
+			"Kid, listen. Answering with a clear {yes} or {no} will get you much further in {Tibia}. \z
 			Most people are not as sharp-eared as I am. Got that?",
 			npc,
 			creature
@@ -455,7 +455,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	elseif currentNode == readyNode then
 		npcHandler:say("Errr... was that a foreign language? Could you just answer with a clear {yes} or {no}?", npc, creature)
 	elseif currentNode == notReadyNode then
-		npcHandler:say("Aw, come on! Talk to me in human words! {Yes}, {no}, or mention a city's name, that kind of stuff.", npc, creature)
+		npcHandler:say("Aw, come on! Talk to me in human words! {Yes}, {no}, or mention a {city}'s {name}, that kind of stuff.", npc, creature)
 	end
 	return true
 end

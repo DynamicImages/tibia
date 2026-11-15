@@ -90,7 +90,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:setTopic(playerId, 0)
 		elseif npcHandler:getTopic(playerId) == 3 then
 			if player:removeItem(5901, 30) then
-				npcHandler:say("Excellent! Now we can leave this godforsaken place. Thank you for your help. Should you ever want to return to this island, ask me for a passage to Goroma.", npc, creature)
+				npcHandler:say("Excellent! Now we can leave this godforsaken place. Thank you for your help. Should you ever want to return to this island, ask me for a passage to {Goroma}.", npc, creature)
 				player:setStorageValue(Storage.Quest.U7_8.TheShatteredIsles.Shipwrecked, 2)
 				player:setStorageValue(Storage.Quest.U7_8.TheShatteredIsles.AccessToGoroma, 1)
 				npcHandler:setTopic(playerId, 0)
@@ -108,10 +108,10 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Jack Fate from the Royal Tibia Line." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I'm the captain of this - well, wreck. Argh." })
-keywordHandler:addKeyword({ "captain" }, StdModule.say, { npcHandler = npcHandler, text = "I'm the captain of this - well, wreck. Argh" })
-keywordHandler:addKeyword({ "goroma" }, StdModule.say, { npcHandler = npcHandler, text = "This is where we are... the volcano island Goroma. There are many rumours about this place." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My {name} is Jack Fate from the Royal Tibia Line." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I'm the {captain} of this - well, wreck. Argh." })
+keywordHandler:addKeyword({ "captain" }, StdModule.say, { npcHandler = npcHandler, text = "I'm the {captain} of this - well, wreck. Argh" })
+keywordHandler:addKeyword({ "goroma" }, StdModule.say, { npcHandler = npcHandler, text = "This is where we are... the volcano island {Goroma}. There are many rumours about this place." })
 
 npcHandler:setMessage(MESSAGE_GREET, "Hello, Sir |PLAYERNAME|. Where can I {sail} you today?")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")

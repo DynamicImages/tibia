@@ -126,19 +126,19 @@ local function creatureSayCallback(npc, creature, type, message)
 	elseif MsgContains(message, "invention") then
 		npcHandler:say({
 			"Being powerful creatures themselves, dragons had no need for inventions. ...",
-			"However, now that times have changed and the pressure increases, even my kin might slowly start to change in order to {adapt}.",
+			"However, now that {times} have changed and the pressure increases, even my kin might slowly start to change in order to {adapt}.",
 		}, npc, creature)
 		npcHandler:setTopic(playerId, 0)
 	elseif MsgContains(message, "adapt") then
 		npcHandler:say({
 			"Well, surely some of my kin might whine and complain as they always do. ...",
-			"You have no idea how backwards thinking some dragons can be. A few are even still idealising the times before the {mists}.",
+			"You have no idea how backwards thinking some dragons can be. A few are even still idealising the {times} before the {mists}.",
 		}, npc, creature)
 		npcHandler:setTopic(playerId, 0)
 	elseif MsgContains(message, "finer") then
 		npcHandler:say({
 			"The definition of finer things is different for a dragon than for a human. ...",
-			"A young dragon appreciates diving into a lava pool, while an old dragon just can't stand to get rid of the {lava} afterwards and prefers bathing in boiling water.",
+			"A young dragon appreciates diving into a {lava} pool, while an old dragon just can't stand to get rid of the {lava} afterwards and prefers bathing in boiling water.",
 		}, npc, creature)
 		npcHandler:setTopic(playerId, 0)
 	end
@@ -149,12 +149,12 @@ end
 npcHandler:setMessage(MESSAGE_GREET, "Hello, my sparring buddy. We should have another fight sometimes. I think you may have earned a little reward.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, |PLAYERNAME|. Take care.")
 
-keywordHandler:addKeyword({ "times" }, StdModule.say, { npcHandler = npcHandler, text = "Times have changed <sigh>. In the past dragons were feared and respected. Only the {demons} rivalled our notoriety." })
-keywordHandler:addKeyword({ "demons" }, StdModule.say, { npcHandler = npcHandler, text = "Those upstarts! I wonder why would anyone care about them. They lack our style. For them it is all about brute force and showing-off." })
+keywordHandler:addKeyword({ "times" }, StdModule.say, { npcHandler = npcHandler, text = "{Times} have changed <sigh>. In the past dragons were feared and respected. Only the {demons} rivalled our notoriety." })
+keywordHandler:addKeyword({ "demons" }, StdModule.say, { npcHandler = npcHandler, text = "Those upstarts! I wonder why would anyone care about them. They lack our {style}. For them it is all about brute force and showing-off." })
 keywordHandler:addKeyword({ "style" }, StdModule.say, { npcHandler = npcHandler, text = "Breathing fire is an art! Instead of setting everything on fire, you exhale a cone of fire to give a worthy opponent a chance to avoid it." })
 keywordHandler:addKeyword({ "humans" }, StdModule.say, { npcHandler = npcHandler, text = "Your lives are so short and meaningless and yet you are here! And as a race you even have your own history and remember things with the help of {books}, which amazes me." })
 keywordHandler:addKeyword({ "concept" }, StdModule.say, { npcHandler = npcHandler, text = "I like the idea of books so much that I acquired a human servant to record my memoirs. You find a copy somewhere in my lair." })
-keywordHandler:addKeyword({ "lava" }, StdModule.say, { npcHandler = npcHandler, text = "Lava is only fun as long as it doesn't harden - then it turns into an annoyance." })
+keywordHandler:addKeyword({ "lava" }, StdModule.say, { npcHandler = npcHandler, text = "{Lava} is only fun as long as it doesn't harden - then it turns into an annoyance." })
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)

@@ -54,7 +54,7 @@ local function greetCallback(npc, player)
 	if player:getStorageValue(Storage.Quest.U8_1.TibiaTales.AritosTask) == 2 then
 		npcHandler:setMessage(MESSAGE_GREET, "Thank god you are back!! Did you find....err...what we were talking about??")
 	else
-		npcHandler:setMessage(MESSAGE_GREET, "Be mourned, pilgrim in flesh. Be mourned in my tavern.")
+		npcHandler:setMessage(MESSAGE_GREET, "Be mourned, pilgrim in flesh. Be mourned in my {tavern}.")
 	end
 
 	return true
@@ -74,7 +74,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	if MsgContains(message, "nomads") then
 		if AritosTask <= 0 and player:getItemCount(7533) > 0 then
 			npcHandler:say({
-				"What?? My name on a deathlist which you retrieved from a nomad?? Show me!! ...",
+				"What?? My {name} on a deathlist which you retrieved from a nomad?? Show me!! ...",
 				"Oh my god! They found me! You must help me! Please !!!! Are you willing to do that?",
 			}, npc, creature)
 			npcHandler:setTopic(playerId, 1)
@@ -84,7 +84,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		local topic = npcHandler:getTopic(playerId)
 		if topic == 1 then
 			npcHandler:say({
-				"Thank you thousand times! Well, I think I start telling you what I think they are after...",
+				"Thank you thousand {times}! Well, I think I start telling you what I think they are after...",
 				"You have to know, I was one of them before I opened that shop here. Sure they fear about their hideout being revealed by me. Please go to the north, there is a small cave in the mountains with a rock in the middle. ...",
 				"If you stand in front of it, place a scimitar - which is the weapon of the nomads - left of you and make a sacrifice to the earth by pouring some water on the floor to your right. ...",
 				"The entrance to their hideout will be revealed in front of you. I don't know who is in charge there right now but please tell him that I won't spoil their secret...",
@@ -100,7 +100,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		end
 		-- Check if the message contains "Acquitted" and topic is 2
 	elseif MsgContains(message, "Acquitted") and npcHandler:getTopic(playerId) == 2 then
-		npcHandler:say("These are great news!! Thank you for your help! I don't have much, but without you I wouldn't have anything so please take this as a reward.", npc, creature)
+		npcHandler:say("These are great {news}!! Thank you for your help! I don't have much, but without you I wouldn't have anything so please take this as a reward.", npc, creature)
 		player:setStorageValue(Storage.Quest.U8_1.TibiaTales.AritosTask, 3)
 		player:addItem(3035, 100)
 	end
@@ -116,7 +116,7 @@ npcConfig.voices = {
 
 npcHandler:setMessage(MESSAGE_FAREWELL, "Do visit us again.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Do visit us again.")
-npcHandler:setMessage(MESSAGE_SENDTRADE, "Sure, browse through my offers.")
+npcHandler:setMessage(MESSAGE_SENDTRADE, "Sure, browse through my {offers}.")
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
@@ -133,51 +133,51 @@ npcHandler:setCallback(CALLBACK_GREET, greetCallback)
 -- Proven second layer this also fixes: at storage == 2, "akh'rah uthun"
 -- used to answer the original "uthun" line (boot registration beat the
 -- greet-time node); now the top-level long phrase wins outright.
-keywordHandler:addKeyword({ "akh'rah uthun" }, StdModule.say, { npcHandler = npcHandler, text = "The Akh'rah Uthun is what constitutes our self." })
-keywordHandler:addKeyword({ "akh" }, StdModule.say, { npcHandler = npcHandler, text = "The Akh is our body, both in death and in life." })
-keywordHandler:addKeyword({ "ascension" }, StdModule.say, { npcHandler = npcHandler, text = "For us mortals ascension is but a distant dream." })
-keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you bread, cheese, ham or meat." })
-keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you bread, cheese, ham or meat." })
+keywordHandler:addKeyword({ "akh'rah uthun" }, StdModule.say, { npcHandler = npcHandler, text = "The {Akh}'{rah} {Uthun} is what constitutes our self." })
+keywordHandler:addKeyword({ "akh" }, StdModule.say, { npcHandler = npcHandler, text = "The {Akh} is our body, both in death and in life." })
+keywordHandler:addKeyword({ "ascension" }, StdModule.say, { npcHandler = npcHandler, text = "For us mortals {ascension} is but a distant dream." })
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "I can {offer} you bread, cheese, ham or meat." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "I can {offer} you bread, cheese, ham or meat." })
 keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "I've heard some blasphemous adventurers have excavated one of the ancient burial sites in the desert." })
 keywordHandler:addKeyword({ "rumors" }, StdModule.say, { npcHandler = npcHandler, text = "I've heard some blasphemous adventurers have excavated one of the ancient burial sites in the desert." })
-keywordHandler:addKeyword({ "undead" }, StdModule.say, { npcHandler = npcHandler, text = "Undeath is a blessing." })
-keywordHandler:addKeyword({ "undeath" }, StdModule.say, { npcHandler = npcHandler, text = "Undeath is a blessing." })
+keywordHandler:addKeyword({ "undead" }, StdModule.say, { npcHandler = npcHandler, text = "{Undeath} is a blessing." })
+keywordHandler:addKeyword({ "undeath" }, StdModule.say, { npcHandler = npcHandler, text = "{Undeath} is a blessing." })
 
 -- Classic dialogue ported from Arito.lua (dialect-residual c1a):
 -- the crystal file answered none of these; wording is the classic's own.
-keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, text = "This servant of evil won't even dare to enter our city and to call the wrath of our pharaoh upon him." })
-keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "Our pharaoh does not have any use for such a weapon. Powerful though it may be, it is nothing compared to his divine power." })
-keywordHandler:addKeyword({ "ankrahmun" }, StdModule.say, { npcHandler = npcHandler, text = "Our city is a marvel. It is the envy of the whole world." })
-keywordHandler:addKeyword({ "arkhothep" }, StdModule.say, { npcHandler = npcHandler, text = "Our pharaoh is our father, shepherd and teacher." })
-keywordHandler:addKeyword({ "mortality" }, StdModule.say, { npcHandler = npcHandler, text = "Mortality keeps us from finding our way to ascension." })
+keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, text = "This servant of evil won't even dare to enter our {city} and to call the wrath of our {pharaoh} upon him." })
+keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "Our {pharaoh} does not have any use for such a weapon. Powerful though it may be, it is nothing compared to his divine power." })
+keywordHandler:addKeyword({ "ankrahmun" }, StdModule.say, { npcHandler = npcHandler, text = "Our {city} is a marvel. It is the envy of the whole world." })
+keywordHandler:addKeyword({ "arkhothep" }, StdModule.say, { npcHandler = npcHandler, text = "Our {pharaoh} is our father, shepherd and teacher." })
+keywordHandler:addKeyword({ "mortality" }, StdModule.say, { npcHandler = npcHandler, text = "{Mortality} keeps us from finding our way to {ascension}." })
 keywordHandler:addKeyword({ "tibianus" }, StdModule.say, { npcHandler = npcHandler, text = "A foolish king who resides over foolish mortals." })
-keywordHandler:addKeyword({ "darashia" }, StdModule.say, { npcHandler = npcHandler, text = "A city of the lost." })
-keywordHandler:addKeyword({ "pharaoh" }, StdModule.say, { npcHandler = npcHandler, text = "Our pharaoh is our father, shepherd and teacher." })
+keywordHandler:addKeyword({ "darashia" }, StdModule.say, { npcHandler = npcHandler, text = "A {city} of the lost." })
+keywordHandler:addKeyword({ "pharaoh" }, StdModule.say, { npcHandler = npcHandler, text = "Our {pharaoh} is our father, shepherd and teacher." })
 keywordHandler:addKeyword({ "daraman" }, StdModule.say, { npcHandler = npcHandler, text = "I know little about his heretic teachings." })
-keywordHandler:addKeyword({ "tavern" }, StdModule.say, { npcHandler = npcHandler, text = "This tavern is called the 'Old Scarab's Shell'." })
-keywordHandler:addKeyword({ "carlin" }, StdModule.say, { npcHandler = npcHandler, text = "Carlin is the twin sister of Thais. Another city that has not found the true path yet." })
-keywordHandler:addKeyword({ "darama" }, StdModule.say, { npcHandler = npcHandler, text = "This is our continent. Ankrahmun is its biggest and most marvelous city." })
-keywordHandler:addKeyword({ "palace" }, StdModule.say, { npcHandler = npcHandler, text = "The residence of our beloved pharaoh can be found to the south of the arena." })
-keywordHandler:addKeyword({ "temple" }, StdModule.say, { npcHandler = npcHandler, text = "The temple is to the east, not far from the shore." })
-keywordHandler:addKeyword({ "arena" }, StdModule.say, { npcHandler = npcHandler, text = "The arena is located close to the centre of Ankrahmun." })
-keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, text = "Thais is the capital of an insolent realm. Its people embrace life without understanding the alternative." })
+keywordHandler:addKeyword({ "tavern" }, StdModule.say, { npcHandler = npcHandler, text = "This {tavern} is called the 'Old Scarab's Shell'." })
+keywordHandler:addKeyword({ "carlin" }, StdModule.say, { npcHandler = npcHandler, text = "{Carlin} is the twin sister of {Thais}. Another {city} that has not found the true path yet." })
+keywordHandler:addKeyword({ "darama" }, StdModule.say, { npcHandler = npcHandler, text = "This is our continent. {Ankrahmun} is its biggest and most marvelous {city}." })
+keywordHandler:addKeyword({ "palace" }, StdModule.say, { npcHandler = npcHandler, text = "The residence of our beloved {pharaoh} can be found to the south of the {arena}." })
+keywordHandler:addKeyword({ "temple" }, StdModule.say, { npcHandler = npcHandler, text = "The {temple} is to the east, not far from the shore." })
+keywordHandler:addKeyword({ "arena" }, StdModule.say, { npcHandler = npcHandler, text = "The {arena} is located close to the centre of {Ankrahmun}." })
+keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, text = "{Thais} is the capital of an insolent realm. Its people embrace life without understanding the alternative." })
 keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "Why, this is our world of course." })
 keywordHandler:addKeyword({ "rumor" }, StdModule.say, { npcHandler = npcHandler, text = "I've heard some blasphemous adventurers have excavated one of the ancient burial sites in the desert." })
-keywordHandler:addKeyword({ "undea" }, StdModule.say, { npcHandler = npcHandler, text = "Undeath is a blessing." })
-keywordHandler:addKeyword({ "uthun" }, StdModule.say, { npcHandler = npcHandler, text = "The Uthun is what we learn and remember." })
-keywordHandler:addKeyword({ "mourn" }, StdModule.say, { npcHandler = npcHandler, text = "Mortality is a curse. That is why mortals have to be mourned." })
-keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you bread, cheese, ham or meat." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Arito." })
-keywordHandler:addKeyword({ "army" }, StdModule.say, { npcHandler = npcHandler, text = "Our army is strong and unyielding." })
-keywordHandler:addKeyword({ "city" }, StdModule.say, { npcHandler = npcHandler, text = "Our city is a marvel. It is the envy of the whole world." })
-keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you bread, cheese, ham or meat." })
-keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you bread, cheese, ham or meat." })
-keywordHandler:addKeyword({ "food" }, StdModule.say, { npcHandler = npcHandler, text = "Looking for food? I have lemonade, wine, water, bread, cheese, ham, meat and fish." })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It is exactly |TIME|." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am the owner of this tavern." })
+keywordHandler:addKeyword({ "undea" }, StdModule.say, { npcHandler = npcHandler, text = "{Undeath} is a blessing." })
+keywordHandler:addKeyword({ "uthun" }, StdModule.say, { npcHandler = npcHandler, text = "The {Uthun} is what we learn and remember." })
+keywordHandler:addKeyword({ "mourn" }, StdModule.say, { npcHandler = npcHandler, text = "{Mortality} is a curse. That is why mortals have to be mourned." })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I can {offer} you bread, cheese, ham or meat." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My {name} is Arito." })
+keywordHandler:addKeyword({ "army" }, StdModule.say, { npcHandler = npcHandler, text = "Our {army} is strong and unyielding." })
+keywordHandler:addKeyword({ "city" }, StdModule.say, { npcHandler = npcHandler, text = "Our {city} is a marvel. It is the envy of the whole world." })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "I can {offer} you bread, cheese, ham or meat." })
+keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "I can {offer} you bread, cheese, ham or meat." })
+keywordHandler:addKeyword({ "food" }, StdModule.say, { npcHandler = npcHandler, text = "Looking for {food}? I have lemonade, wine, water, bread, cheese, ham, meat and fish." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It is exactly |{TIME}|." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am the owner of this {tavern}." })
 keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, text = "I've heard some blasphemous adventurers have excavated one of the ancient burial sites in the desert." })
-keywordHandler:addKeyword({ "rah" }, StdModule.say, { npcHandler = npcHandler, text = "The Rah is our lifeforce. It is the source of our inner light." })
-keywordHandler:addKeyword({ "buy" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you bread, cheese, ham or meat." })
+keywordHandler:addKeyword({ "rah" }, StdModule.say, { npcHandler = npcHandler, text = "The {Rah} is our lifeforce. It is the source of our inner light." })
+keywordHandler:addKeyword({ "buy" }, StdModule.say, { npcHandler = npcHandler, text = "I can {offer} you bread, cheese, ham or meat." })
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 

@@ -98,7 +98,7 @@ local function creatureSayCallback(npc, creature, type, message)
 				"You'll disguise yourself as the dwarven ambassador and sell that fool the old dwarven bridge, south of Kazordoon. ...",
 				"Well, actually it is a bit more complicated than that. Firstly, you'll have to get forged documents. Ask around in the criminal camp to find a forger. ...",
 				"Secondly, you'll need a disguise. Percybald in Carlin is an eccentric actor that might help you with that. ...",
-				"As soon as you got both things, travel to Venore and find the merchant Nurik. Trade the false documents for the famous painting of Mina Losa and bring it to me.",
+				"As soon as you got both things, travel to Venore and find the merchant Nurik. {Trade} the false documents for the famous painting of Mina Losa and bring it to me.",
 			}, npc, creature)
 		elseif player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission04) == 7 then
 			npcHandler:say("Have you finished your mission?", npc, creature)
@@ -149,7 +149,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		if npcHandler:getTopic(playerId) == 1 then
 			player:setStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Questline, 1)
 			npcHandler:say({
-				"Excellent. You'll learn this trade from scratch. Our operations cover many fields of work. Some aren't even illegal. ...",
+				"Excellent. You'll learn this {trade} from scratch. Our operations cover many fields of work. Some aren't even illegal. ...",
 				"Well, as long as you don't get caught at least. Ask me for a mission whenever you're ready.",
 			}, npc, creature)
 			npcHandler:setTopic(playerId, 0)
@@ -213,7 +213,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:setStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Questline, 9)
 			player:setStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Door, 1)
 			npcHandler:say({
-				"Once again you've finished your job, and I'll keep my promise. From now on, you can trade with old Black Bert somewhere upstairs to get access to certain items that mightbe of value to someone like you. ...",
+				"Once again you've finished your job, and I'll keep my promise. From now on, you can {trade} with old Black Bert somewhere upstairs to get access to certain items that mightbe of value to someone like you. ...",
 				"If you like, you can also enter the room to the left and pick one item of your choice.",
 			}, npc, creature)
 			npcHandler:setTopic(playerId, 0)
@@ -224,7 +224,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:setTopic(playerId, 1)
 		end
 	elseif MsgContains(message, "lock pick") then
-		npcHandler:say("Yes, I sell lock picks. Ask me for a trade.", npc, creature)
+		npcHandler:say("Yes, I sell lock picks. Ask me for a {trade}.", npc, creature)
 	end
 	return true
 end

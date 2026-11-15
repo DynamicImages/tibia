@@ -51,40 +51,40 @@ npcType.onCloseChannel = function(npc, creature)
 end
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
-npcHandler:setMessage(MESSAGE_GREET, "Good day, |PLAYERNAME|. Ask me for a trade.")
+npcHandler:setMessage(MESSAGE_GREET, "Good day, |PLAYERNAME|. Ask me for a {trade}.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Bye.")
-keywordHandler:addKeyword({ "trade" }, StdModule.say, { npcHandler = npcHandler, text = "Sure, take a look. Or do you want to look merely at potions, runes or distance weapons?" })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am called Asnarus." })
-keywordHandler:addKeyword({ "asnarus" }, StdModule.say, { npcHandler = npcHandler, text = "That is my name." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am bound by my word to serve here as a trader. I will provide this service faithful for 111 years, as I vowed." })
-keywordHandler:addKeyword({ "word" }, StdModule.say, { npcHandler = npcHandler, text = "I lost a game of chess to the chief inquisitor Henricus. By my word I am now bound to a service of 111 years." })
-keywordHandler:addKeyword({ "years" }, StdModule.say, { npcHandler = npcHandler, text = "We Djinn are ageless and ancient. What is hundreds of years to me would be at most something about an hour for you, so I don't care much." })
+keywordHandler:addKeyword({ "trade" }, StdModule.say, { npcHandler = npcHandler, text = "Sure, take a look. Or do you want to look merely at {potions}, runes or distance weapons?" })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am called {Asnarus}." })
+keywordHandler:addKeyword({ "asnarus" }, StdModule.say, { npcHandler = npcHandler, text = "That is my {name}." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am bound by my {word} to serve here as a trader. I will provide this service faithful for 111 {years}, as I vowed." })
+keywordHandler:addKeyword({ "word" }, StdModule.say, { npcHandler = npcHandler, text = "I lost a game of chess to the chief inquisitor Henricus. By my {word} I am now bound to a service of 111 {years}." })
+keywordHandler:addKeyword({ "years" }, StdModule.say, { npcHandler = npcHandler, text = "We {Djinn} are ageless and ancient. What is hundreds of {years} to me would be at most something about an hour for you, so I don't care much." })
 keywordHandler:addKeyword({ "djinn" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = {
-		"We are a powerful embodiment of magic. We are so different from you humans that it's often hard to understand each other. Not that we'd care much. ...",
-		"Your puny, little ambitions are of little concern to us. Everything you strive to accomplish will be blown away like sand before the desert wind in a blink of a Djinn's eye. ...",
-		"Therefore we are as patient as we are wise. You humans, though, are nothing but a curiosity, and nothing that will endure like us.",
+		"We are a powerful embodiment of magic. We are so different from you {humans} that it's often hard to understand each other. Not that we'd care much. ...",
+		"Your puny, little ambitions are of little concern to us. Everything you strive to accomplish will be blown away like sand before the desert wind in a blink of a {Djinn}'s eye. ...",
+		"Therefore we are as patient as we are wise. You {humans}, though, are nothing but a curiosity, and nothing that will endure like us.",
 	},
 })
-keywordHandler:addKeyword({ "humans" }, StdModule.say, { npcHandler = npcHandler, text = "Humans are so weak and fragile, so disconnected from the true world, which is magic and its flow. The most powerful of you may wield strong spells of destruction, yet they are still not connected to magic as we are." })
-keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "A myth of humans to strive to be more than human, by the use of tools that bestow godly powers to them." })
-keywordHandler:addKeyword({ "dream" }, StdModule.say, { npcHandler = npcHandler, text = "We Djinn do not dream as you mortals do. Therefore I don't fear to sleep; not that I need any sleep at all." })
-keywordHandler:addKeyword({ "demon" }, StdModule.say, { npcHandler = npcHandler, text = "Fierce beasts, no better than the Efreet. You humans do well to fight them. They are vile and despicable, and I don't mind to be of some assistance in that fight, offering my service." })
+keywordHandler:addKeyword({ "humans" }, StdModule.say, { npcHandler = npcHandler, text = "{Humans} are so weak and fragile, so disconnected from the true world, which is magic and its flow. The most powerful of you may wield strong spells of destruction, yet they are still not connected to magic as we are." })
+keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "A myth of {humans} to strive to be more than human, by the use of tools that bestow godly powers to them." })
+keywordHandler:addKeyword({ "dream" }, StdModule.say, { npcHandler = npcHandler, text = "We {Djinn} do not {dream} as you mortals do. Therefore I don't fear to sleep; not that I need any sleep at all." })
+keywordHandler:addKeyword({ "demon" }, StdModule.say, { npcHandler = npcHandler, text = "Fierce beasts, no better than the {Efreet}. You {humans} do well to fight them. They are vile and despicable, and I don't mind to be of some assistance in that fight, offering my service." })
 keywordHandler:addKeyword({ "efreet" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = {
-		"They are our bane and shame. Unless they see the light and begin to walk the right path, they are no better than the vile demons; yet they could be so much more. ...",
-		"It's to be blamed on us Djinn that we still fail to save our brethren from their evil ways.",
+		"They are our bane and shame. Unless they see the light and begin to walk the right path, they are no better than the vile {demons}; yet they could be so much more. ...",
+		"It's to be blamed on us {Djinn} that we still fail to save our brethren from their evil ways.",
 	},
 })
-keywordHandler:addKeyword({ "inquisition" }, StdModule.say, { npcHandler = npcHandler, text = "An overly ambitious and childish undertaking to try to purge the world of evil. But even the least of us must play their part in the war against evil, even you humans." })
-keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, text = "An upstart human, pretending to be an efreet. Disgusting, but nothing more." })
+keywordHandler:addKeyword({ "inquisition" }, StdModule.say, { npcHandler = npcHandler, text = "An overly ambitious and childish undertaking to try to purge the world of evil. But even the least of us must play their part in the war against evil, even you {humans}." })
+keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, text = "An upstart human, pretending to be an {efreet}. Disgusting, but nothing more." })
 keywordHandler:addKeyword({ "daraman" }, StdModule.say, { npcHandler = npcHandler, text = "The prophet was surely more than a mere mortal. I sometimes meditate on his true nature. It's a pleasant enigma even to my mind." })
-keywordHandler:addKeyword({ "potion" }, StdModule.say, { npcHandler = npcHandler, text = "We offer health, spirit and mana potions in up to four sizes: normal, strong, great and ultimate. Ask me for a trade to see my offers." })
-keywordHandler:addKeyword({ "isle" }, StdModule.say, { npcHandler = npcHandler, text = "I never even heard about this place. I doubt any Djinn was aware that it existed, which is odd and disturbing. It is a place of evil for sure, even if it was not what the inquisition expected." })
-keywordHandler:addKeyword({ "fluid" }, StdModule.say, { npcHandler = npcHandler, text = "Sorry, we removed the old life and mana fluids from our assortment. However, we offer health, spirit and mana potions in up to four sizes, just ask me for a trade." })
-keywordHandler:addKeyword({ "deposit" }, StdModule.say, { npcHandler = npcHandler, text = "Well, you could ask me for a trade to deposit your flasks, but you can also do it old style. I will pay you 5 gold for every empty vial and potion flask. Ok?" })
+keywordHandler:addKeyword({ "potion" }, StdModule.say, { npcHandler = npcHandler, text = "We offer health, spirit and mana {potions} in up to four sizes: normal, strong, great and ultimate. Ask me for a {trade} to see my offers." })
+keywordHandler:addKeyword({ "isle" }, StdModule.say, { npcHandler = npcHandler, text = "I never even heard about this place. I doubt any {Djinn} was aware that it existed, which is odd and disturbing. It is a place of evil for sure, even if it was not what the {inquisition} expected." })
+keywordHandler:addKeyword({ "fluid" }, StdModule.say, { npcHandler = npcHandler, text = "Sorry, we removed the old life and mana {fluids} from our assortment. However, we offer health, spirit and mana {potions} in up to four sizes, just ask me for a {trade}." })
+keywordHandler:addKeyword({ "deposit" }, StdModule.say, { npcHandler = npcHandler, text = "Well, you could ask me for a {trade} to {deposit} your flasks, but you can also do it old style. I will pay you 5 gold for every empty vial and {potion} flask. Ok?" })
 
 npcConfig.shop = {
 	{ itemName = "animate dead rune", clientId = 3203, buy = 375 },

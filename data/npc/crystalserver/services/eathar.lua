@@ -51,13 +51,13 @@ npcType.onCloseChannel = function(npc, creature)
 end
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
-npcHandler:setMessage(MESSAGE_GREET, "Greetings, I advise you to stay inside the plant unless you feel prepared to face the danger outside!")
+npcHandler:setMessage(MESSAGE_GREET, "Greetings, I advise you to stay inside the plant unless you feel prepared to face the {danger} outside!")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye!")
 keywordHandler:addKeyword({ "danger" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = {
 		"It seems our plant causes the some local wildlife of the underground to go mad for some odd reason. We have no idea what's happening but the attacks of the beasts are undeniable. ...",
-		"The worst part is, that even creatures formerly unknown in this area, burrow their way to the plant. And some of these creatures are HUGE, I tell you",
+		"The worst part is, that even creatures formerly unknown in this area, {burrow} their way to the plant. And some of these creatures are {HUGE}, I tell you",
 	},
 })
 keywordHandler:addKeyword({ "burrow" }, StdModule.say, { npcHandler = npcHandler, text = "The whole area is undermined by a web of old and new tunnels. When such a tunnel opens, the best thing is to destroy it quickly, to keep it from allowing more and more creatures entrance." })

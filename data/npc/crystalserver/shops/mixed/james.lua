@@ -53,13 +53,13 @@ end
 -- Classic dialogue ported from James.lua (dialect-shadow sweep):
 -- the crystal file answered none of these; wording is the classic's own.
 keywordHandler:addKeyword({ "how are you" }, StdModule.say, { npcHandler = npcHandler, text = "Fine, thanks." })
-keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "I sell some food." })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "I {sell} some food." })
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am a humble farmer." })
 keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "James." })
 keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "I am too poor to afford a watch." })
-keywordHandler:addKeyword({ "help" }, StdModule.say, { npcHandler = npcHandler, text = "Sorry, can't offer you any help." })
-keywordHandler:addKeyword({ "monster" }, StdModule.say, { npcHandler = npcHandler, text = "There are dangerous monsters and renegade knights in the northwest behind the river and the mountain." })
-keywordHandler:addKeyword({ "dungeon" }, StdModule.say, { npcHandler = npcHandler, text = "I stay away from dungeons as far as I can." })
+keywordHandler:addKeyword({ "help" }, StdModule.say, { npcHandler = npcHandler, text = "Sorry, can't offer you any {help}." })
+keywordHandler:addKeyword({ "monster" }, StdModule.say, { npcHandler = npcHandler, text = "There are dangerous {monsters} and renegade knights in the northwest behind the river and the mountain." })
+keywordHandler:addKeyword({ "dungeon" }, StdModule.say, { npcHandler = npcHandler, text = "I stay away from {dungeons} as far as I can." })
 keywordHandler:addKeyword({ "god" }, StdModule.say, { npcHandler = npcHandler, text = "May Crunor bless our harvests." })
 keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, text = "I never saw him in person." })
 keywordHandler:addKeyword({ "daniel" }, StdModule.say, { npcHandler = npcHandler, text = "A brave warrior as far as a farmer like me can tell." })
@@ -69,8 +69,8 @@ keywordHandler:addKeyword({ "magic" }, StdModule.say, { npcHandler = npcHandler,
 keywordHandler:addKeyword({ "weapon" }, StdModule.say, { npcHandler = npcHandler, text = "I am nothing but a humble farmer and know nothing about that." })
 keywordHandler:addKeyword({ "spell" }, StdModule.say, { npcHandler = npcHandler, text = "I am nothing but a humble farmer and know nothing about that." })
 keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "If I were you, I would stay here." })
-keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, text = "I was born in Thais, but my family moved to Edron among the first settlers." })
-keywordHandler:addKeyword({ "edron" }, StdModule.say, { npcHandler = npcHandler, text = "I was born in Thais, but my family moved to Edron among the first settlers." })
+keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, text = "I was born in {Thais}, but my family moved to {Edron} among the first settlers." })
+keywordHandler:addKeyword({ "edron" }, StdModule.say, { npcHandler = npcHandler, text = "I was born in {Thais}, but my family moved to {Edron} among the first settlers." })
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 npcHandler:setMessage(MESSAGE_GREET, "Hi there |PLAYERNAME|. You need food?")

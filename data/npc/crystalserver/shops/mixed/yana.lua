@@ -224,7 +224,7 @@ local function creatureSayCallback(npc, creature, type, message)
 					npcHandler:say("There it is.", npc, creature)
 					npcHandler:setTopic(playerId, 0)
 				else
-					npcHandler:say("I'm sorry but it seems you don't have enough " .. ItemType(npc:getCurrency()):getPluralName():lower() .. " ..? yet. Bring me " .. products[answerType[playerId]][answerLevel[playerId]].value .. " of them and we'll make a trade.", npc, creature)
+					npcHandler:say("I'm sorry but it seems you don't have enough " .. ItemType(npc:getCurrency()):getPluralName():lower() .. " ..? yet. Bring me " .. products[answerType[playerId]][answerLevel[playerId]].value .. " of them and we'll make a {trade}.", npc, creature)
 				end
 			else
 				npcHandler:say("You don't have enough capacity. You must have " .. neededCap .. " oz.", npc, creature)

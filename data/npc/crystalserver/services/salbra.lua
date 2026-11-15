@@ -61,7 +61,7 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Salbra de Ungua." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My {name} is Salbra de Ungua." })
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am a runes and spells teacher. I used to be a druidic docent at the magic academy in Edron, but I decided to retire and help here at the festival." })
 
 npcHandler:setMessage(MESSAGE_FAREWELL, "Goodbye.")

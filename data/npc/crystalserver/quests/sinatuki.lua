@@ -49,7 +49,7 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
-keywordHandler:addKeyword({ "Chuqua" }, StdModule.say, { npcHandler = npcHandler, text = "Chuqua jamjam!! Tiyopa Sinatuki?" })
+keywordHandler:addKeyword({ "Chuqua" }, StdModule.say, { npcHandler = npcHandler, text = "{Chuqua} jamjam!! Tiyopa Sinatuki?" })
 
 local fishsID = { 7158, 7159 }
 
@@ -62,12 +62,12 @@ local function creatureSayCallback(npc, creature, type, message)
 				if player:getItemCount(fishsID[i]) >= 100 then
 					player:removeItem(fishsID[i], 100)
 					player:addItem(7290, 5)
-					npcHandler:say("Jinuma, suvituka siq chuqua!! Nguraka, nguraka! <happily takes the food from you and gives you five glimmering crystals>", npc, creature)
+					npcHandler:say("Jinuma, suvituka siq {chuqua}!! Nguraka, nguraka! <happily takes the food from you and gives you five glimmering crystals>", npc, creature)
 					break
 				elseif player:getItemCount(fishsID[i]) >= 99 then
 					player:removeItem(fishsID[i], 99)
 					player:addItem(7290, 5)
-					npcHandler:say("Jinuma, suvituka siq chuqua!! Nguraka, nguraka! <happily takes the food from you>", npc, creature)
+					npcHandler:say("Jinuma, suvituka siq {chuqua}!! Nguraka, nguraka! <happily takes the food from you>", npc, creature)
 					break
 				else
 					npcHandler:say("Kisavuta! <giggles>", npc, creature)

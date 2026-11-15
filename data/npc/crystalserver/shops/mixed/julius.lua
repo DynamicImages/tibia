@@ -71,7 +71,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	-- MISSION 01: GAINING TRUST
 	if MsgContains(message, "mission") or MsgContains(message, "note") or MsgContains(message, "vampire") then
 		if player:getStorageValue(Storage.Quest.U8_4.BloodBrothers.QuestLine) < 0 then
-			npcHandler:say("Our nightly blood-sucking visitors put the inhabitants of Yalahar in constant danger. The worst thing is that anyone in this city could be a vampire. Maybe an outsider like you could help us. Would you try?", npc, creature)
+			npcHandler:say("Our nightly blood-sucking visitors put the inhabitants of {Yalahar} in constant danger. The worst thing is that anyone in this city could be a vampire. Maybe an outsider like you could help us. Would you try?", npc, creature)
 			npcHandler:setTopic(playerId, 1)
 		elseif player:getStorageValue(Storage.Quest.U8_4.BloodBrothers.Mission01) == 1 then
 			local neckItem = player:getSlotItem(CONST_SLOT_NECKLACE)
@@ -95,7 +95,7 @@ local function creatureSayCallback(npc, creature, type, message)
 
 		-- MISSION 02: BAD EGGS
 		elseif player:getStorageValue(Storage.Quest.U8_4.BloodBrothers.Mission02) == 1 then
-			npcHandler:say("Are you back with confirmed names of possible vampires?", npc, creature)
+			npcHandler:say("Are you back with confirmed {names} of possible vampires?", npc, creature)
 			npcHandler:setTopic(playerId, 7)
 		elseif player:getStorageValue(Storage.Quest.U8_4.BloodBrothers.Mission02) == 2 and player:getStorageValue(Storage.Quest.U8_4.BloodBrothers.Mission03) < 0 then
 			npcHandler:say({
@@ -193,10 +193,10 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:setTopic(playerId, 0)
 		elseif npcHandler:getTopic(playerId) == 8 then
 			if player:getStorageValue(Storage.Quest.U8_4.BloodBrothers.Cookies.Armenius) == 1 then
-				npcHandler:say("Ahh, I always thought something was suspicious about him. Noted down! Any other name?", npc, creature)
+				npcHandler:say("Ahh, I always thought something was suspicious about him. Noted down! Any other {name}?", npc, creature)
 				player:setStorageValue(Storage.Quest.U8_4.BloodBrothers.Cookies.Armenius, 2)
 			elseif player:getStorageValue(Storage.Quest.U8_4.BloodBrothers.Cookies.Armenius) == 2 then
-				npcHandler:say("You already reported that name. Any new ones?", npc, creature)
+				npcHandler:say("You already reported that {name}. Any new ones?", npc, creature)
 			else
 				npcHandler:say("Hm. You don't look so sure about that one. You should not report suspects that you did not confirm yourself! Any others?", npc, creature)
 			end
@@ -204,10 +204,10 @@ local function creatureSayCallback(npc, creature, type, message)
 	elseif MsgContains(message, "maris") then
 		if npcHandler:getTopic(playerId) == 8 then
 			if player:getStorageValue(Storage.Quest.U8_4.BloodBrothers.Cookies.Maris) == 1 then
-				npcHandler:say("He really doesn't look like the man of the sea he pretends to be, does he? Noted down! Any other name?", npc, creature)
+				npcHandler:say("He really doesn't look like the man of the sea he pretends to be, does he? Noted down! Any other {name}?", npc, creature)
 				player:setStorageValue(Storage.Quest.U8_4.BloodBrothers.Cookies.Maris, 2)
 			elseif player:getStorageValue(Storage.Quest.U8_4.BloodBrothers.Cookies.Maris) == 2 then
-				npcHandler:say("You already reported that name. Any new ones?", npc, creature)
+				npcHandler:say("You already reported that {name}. Any new ones?", npc, creature)
 			else
 				npcHandler:say("Hm. You don't look so sure about that one. You should not report suspects that you did not confirm yourself! Any others?", npc, creature)
 			end
@@ -215,10 +215,10 @@ local function creatureSayCallback(npc, creature, type, message)
 	elseif MsgContains(message, "ortheus") then
 		if npcHandler:getTopic(playerId) == 8 then
 			if player:getStorageValue(Storage.Quest.U8_4.BloodBrothers.Cookies.Ortheus) == 1 then
-				npcHandler:say("I always thought that there is not really a poor beggar hidden under those ragged clothes. Noted down! Any other name?", npc, creature)
+				npcHandler:say("I always thought that there is not really a poor beggar hidden under those ragged clothes. Noted down! Any other {name}?", npc, creature)
 				player:setStorageValue(Storage.Quest.U8_4.BloodBrothers.Cookies.Ortheus, 2)
 			elseif player:getStorageValue(Storage.Quest.U8_4.BloodBrothers.Cookies.Ortheus) == 2 then
-				npcHandler:say("You already reported that name. Any new ones?", npc, creature)
+				npcHandler:say("You already reported that {name}. Any new ones?", npc, creature)
 			else
 				npcHandler:say("Hm. You don't look so sure about that one. You should not report suspects that you did not confirm yourself! Any others?", npc, creature)
 			end
@@ -226,10 +226,10 @@ local function creatureSayCallback(npc, creature, type, message)
 	elseif MsgContains(message, "serafin") then
 		if npcHandler:getTopic(playerId) == 8 then
 			if player:getStorageValue(Storage.Quest.U8_4.BloodBrothers.Cookies.Serafin) == 1 then
-				npcHandler:say("Nice angelic name for a vampire. But he didn't escape your attention, well done. Noted down! Any other name?", npc, creature)
+				npcHandler:say("Nice angelic {name} for a vampire. But he didn't escape your attention, well done. Noted down! Any other {name}?", npc, creature)
 				player:setStorageValue(Storage.Quest.U8_4.BloodBrothers.Cookies.Serafin, 2)
 			elseif player:getStorageValue(Storage.Quest.U8_4.BloodBrothers.Cookies.Serafin) == 2 then
-				npcHandler:say("You already reported that name. Any new ones?", npc, creature)
+				npcHandler:say("You already reported that {name}. Any new ones?", npc, creature)
 			else
 				npcHandler:say("Hm. You don't look so sure about that one. You should not report suspects that you did not confirm yourself! Any others?", npc, creature)
 			end
@@ -237,10 +237,10 @@ local function creatureSayCallback(npc, creature, type, message)
 	elseif MsgContains(message, "lisander") then
 		if npcHandler:getTopic(playerId) == 8 then
 			if player:getStorageValue(Storage.Quest.U8_4.BloodBrothers.Cookies.Lisander) == 1 then
-				npcHandler:say("Yes, that pale skin and those black eyes speak volumes. Noted down! Any other name?", npc, creature)
+				npcHandler:say("Yes, that pale skin and those black eyes speak volumes. Noted down! Any other {name}?", npc, creature)
 				player:setStorageValue(Storage.Quest.U8_4.BloodBrothers.Cookies.Lisander, 2)
 			elseif player:getStorageValue(Storage.Quest.U8_4.BloodBrothers.Cookies.Lisander) == 2 then
-				npcHandler:say("You already reported that name. Any new ones?", npc, creature)
+				npcHandler:say("You already reported that {name}. Any new ones?", npc, creature)
 			else
 				npcHandler:say("Hm. You don't look so sure about that one. You should not report suspects that you did not confirm yourself! Any others?", npc, creature)
 			end
@@ -260,15 +260,15 @@ local function creatureSayCallback(npc, creature, type, message)
 				"As I already told you, anyone in this city could really be a vampire, even the most unsuspicious citizen. I want you to find that brood. ...",
 				"You can possibly identify the vampires by using a trick with hidden garlic, but better put it into something unsuspicious, like... cookies maybe! ...",
 				"Just bake a few by using holy water on flour, then use that holy water dough on garlic, use the garlic dough on a baking tray and finally place the tray on an oven. Then just play little girl scout and distribute some cookies to the citizens. ...",
-				"Watch their reaction! If it's suspicious, write down the name and let me know. Then we'll work something out against them. Agreed?",
+				"Watch their reaction! If it's suspicious, write down the {name} and let me know. Then we'll work something out against them. Agreed?",
 			}, npc, creature)
 			npcHandler:setTopic(playerId, 6)
 		elseif npcHandler:getTopic(playerId) == 6 then
-			npcHandler:say("Fine. Good luck! Talk to me again about your mission once you have confirmed the names of five suspects.", npc, creature)
+			npcHandler:say("Fine. Good luck! Talk to me again about your mission once you have confirmed the {names} of five suspects.", npc, creature)
 			player:setStorageValue(Storage.Quest.U8_4.BloodBrothers.Mission02, 1)
 			npcHandler:setTopic(playerId, 0)
 		elseif npcHandler:getTopic(playerId) == 7 then
-			npcHandler:say("Alright, wait a moment. Tell me one name at a time so I can note them down carefully. Who is a suspect?", npc, creature)
+			npcHandler:say("Alright, wait a moment. Tell me one {name} at a {time} so I can note them down carefully. Who is a suspect?", npc, creature)
 			npcHandler:setTopic(playerId, 8)
 		elseif npcHandler:getTopic(playerId) == 9 then
 			npcHandler:say({
@@ -309,7 +309,7 @@ local function creatureSayCallback(npc, creature, type, message)
 				"Good, now listen to what I've thought of. From what I've heard, there's a strong magic barrier blocking the entrance to the castle. ...",
 				"If we could somehow redirect or focus that energy somewhere else, it might be possible to pass that door. I heard of a rare stone called 'blood crystal'. ...",
 				"It is said to have the power to store magic energy. If you could find such a stone we might be able to charge it with energy that will attract the dark power floating around the castle. ...",
-				"Unfortunately I have no idea where to look for a blood crystal. I think you might have to ask around in Yalahar, maybe someone knows where you could find one. Can you do that?",
+				"Unfortunately I have no idea where to look for a blood crystal. I think you might have to ask around in {Yalahar}, maybe someone knows where you could find one. Can you do that?",
 			}, npc, creature)
 			player:setStorageValue(Storage.Quest.U8_4.BloodBrothers.Mission05, 1)
 			npcHandler:setTopic(playerId, 20)
@@ -327,7 +327,7 @@ local function creatureSayCallback(npc, creature, type, message)
 				player:setStorageValue(Storage.Quest.U8_4.BloodBrothers.Mission05, 2)
 				npcHandler:setTopic(playerId, 22)
 			else
-				npcHandler:say("You haven't found a blood crystal yet. Keep looking around Yalahar.", npc, creature)
+				npcHandler:say("You haven't found a blood crystal yet. Keep looking around {Yalahar}.", npc, creature)
 				npcHandler:setTopic(playerId, 0)
 			end
 		elseif npcHandler:getTopic(playerId) == 22 then
@@ -336,12 +336,12 @@ local function creatureSayCallback(npc, creature, type, message)
 		elseif npcHandler:getTopic(playerId) == 23 then
 			npcHandler:say({
 				"Very good, now don't lose that precious crystal! I doubt you'll be able to get another one. While you've been on the road, I wasn't lazy either. ...",
-				"I have good news and bad news. Which do you want to hear first?",
+				"I have good {news} and bad {news}. Which do you want to hear first?",
 			}, npc, creature)
 			npcHandler:setTopic(playerId, 24)
 		elseif npcHandler:getTopic(playerId) == 24 then
 			npcHandler:say({
-				"Well, in that case I'll tell you the good news first. I figured out how you can get into the castle using that blood crystal, quite easy actually. ...",
+				"Well, in that case I'll tell you the good {news} first. I figured out how you can get into the castle using that blood crystal, quite easy actually. ...",
 				"The bad thing is, you can't do it alone, but you need three more people who are also in possession of a charged blood crystal. ...",
 				"The four of you have to stand on special spots around the castle. Unfortunately, in my books it doesn't say where exactly, but it mentions strange symbols. ...",
 				"Once all four of you are standing on those spots holding a crystal, each of you will attract the castle's dark energy and get attuned to it. ...",
@@ -374,8 +374,8 @@ local function creatureSayCallback(npc, creature, type, message)
 			if player:getStorageValue(Storage.Quest.U8_4.BloodBrothers.CastleBook) == 1 and player:getItemCount(9191) >= 1 then
 				player:removeItem(9191, 1)
 				npcHandler:say({
-					"Thank you so much, I'll grant you a small bonus for that. Let me take a closer look, hmm. There are a lot of pages missing... but that last page is kind of disturbing. ...",
-					"The name on the front page says 'Marziel'... and it seems that his brothers and himself have something to do with this place. ...",
+					"{Thank} you so much, I'll grant you a small bonus for that. Let me take a closer look, hmm. There are a lot of pages missing... but that last page is kind of disturbing. ...",
+					"The {name} on the front page says 'Marziel'... and it seems that his brothers and himself have something to do with this place. ...",
 					"There are a lot of missing pages... I wonder what happened after March 30th? Listen, should you stumble across any more pages, please bring them to me for a small reward. I'd really like to figure this out. ...",
 					"Apart from that, I guess to meet the brothers, you have to explore the castle even more. Maybe you can find another open door somewhere and look where - or who - it leads to?",
 				}, npc, creature)
@@ -409,8 +409,8 @@ local function creatureSayCallback(npc, creature, type, message)
 			if player:getStorageValue(Storage.Quest.U8_4.BloodBrothers.LersatioDead) == 2 and player:getItemCount(9634) >= 1 then
 				player:removeItem(9634, 1)
 				npcHandler:say({
-					"You are definitely one of the bravest and craziest adventurers I ever met. Each time you prove to me that there is no task too dangerous for you. ...",
-					"There are only two brothers left now, and I can feel that their grasp on Yalahar is getting weaker. We cannot stop now but have to finish what we started. ...",
+					"You are definitely one of the bravest and craziest adventurers I ever met. Each {time} you prove to me that there is no task too dangerous for you. ...",
+					"There are only two brothers left now, and I can feel that their grasp on {Yalahar} is getting weaker. We cannot stop now but have to finish what we started. ...",
 					"See if you can slip into another tower of the castle and climb up to the room of the third brother. Since Arthei is their master, I guess Marziel is who we are going for now. ...",
 					"The author of that diary... writing down the cursed story of his life. I hope he will rest in peace. Good luck.",
 				}, npc, creature)
@@ -441,7 +441,7 @@ local function creatureSayCallback(npc, creature, type, message)
 				player:removeItem(9636, 1)
 				npcHandler:say({
 					"So you really managed to defeat all four of the brothers. Unbelievable. As reward for your deeds, I'll grant you a special crest. ...",
-					"I won't reveal what it does, but I'm sure you'll find out for yourself. Thank you very much for your help, I think the city is much safer now.",
+					"I won't reveal what it does, but I'm sure you'll find out for yourself. {Thank} you very much for your help, I think the city is much safer now.",
 				}, npc, creature)
 				player:addItem(9955, 1)
 				player:setStorageValue(Storage.Quest.U8_4.BloodBrothers.Mission10, 1)
@@ -472,7 +472,7 @@ local function creatureSayCallback(npc, creature, type, message)
 					npcHandler:say("You don't seem to have the next page with you.", npc, creature)
 				end
 			else
-				npcHandler:say("I think we have pieced together the whole story already. Thank you!", npc, creature)
+				npcHandler:say("I think we have pieced together the whole story already. {Thank} you!", npc, creature)
 			end
 			npcHandler:setTopic(playerId, 0)
 		end
@@ -485,11 +485,11 @@ local function creatureSayCallback(npc, creature, type, message)
 				and player:getStorageValue(Storage.Quest.U8_4.BloodBrothers.Cookies.Maris) == 2
 				and player:getStorageValue(Storage.Quest.U8_4.BloodBrothers.Cookies.Armenius) == 2
 			then
-				npcHandler:say("I guess Armenius, Lisander, Maris, Ortheus and Serafin are all the names we can get for now. Let me think for a moment what we are going to do, talk to me about your mission again later.", npc, creature)
+				npcHandler:say("I guess Armenius, Lisander, Maris, Ortheus and Serafin are all the {names} we can get for now. Let me think for a moment what we are going to do, talk to me about your mission again later.", npc, creature)
 				player:setStorageValue(Storage.Quest.U8_4.BloodBrothers.Mission02, 2)
 				npcHandler:setTopic(playerId, 0)
 			else
-				npcHandler:say("No, no, I was asking for one of the names.", npc, creature)
+				npcHandler:say("No, no, I was asking for one of the {names}.", npc, creature)
 			end
 		end
 	end
@@ -499,12 +499,12 @@ end
 
 keywordHandler:addKeyword({ "distracted" }, StdModule.say, { npcHandler = npcHandler, text = "I come from a family of {vampire} hunters, but to be honest, I'm more into the theoretic part and strategic planning." })
 keywordHandler:addAliasKeyword({ "job" })
-keywordHandler:addKeyword({ "yalahar" }, StdModule.say, { npcHandler = npcHandler, text = "A better name would be Gomorrah, if you ask me." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Julius." })
-keywordHandler:addKeyword({ "storkus" }, StdModule.say, { npcHandler = npcHandler, text = "Storkus? Oh yes, I know him. A long time ago we used to hunt together... sometimes." })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It's about time you showed the vampires that they should never bother the citizens again." })
+keywordHandler:addKeyword({ "yalahar" }, StdModule.say, { npcHandler = npcHandler, text = "A better {name} would be Gomorrah, if you ask me." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My {name} is Julius." })
+keywordHandler:addKeyword({ "storkus" }, StdModule.say, { npcHandler = npcHandler, text = "{Storkus}? Oh yes, I know him. A long {time} ago we used to hunt together... sometimes." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It's about {time} you showed the vampires that they should never bother the citizens again." })
 keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "Another vampire raid last night. But then again, that's nothing new." })
-keywordHandler:addKeyword({ "thank" }, StdModule.say, { npcHandler = npcHandler, text = "Well, I should be the one to thank you I guess." })
+keywordHandler:addKeyword({ "thank" }, StdModule.say, { npcHandler = npcHandler, text = "Well, I should be the one to {thank} you I guess." })
 
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, |PLAYERNAME|. Never trust anyone.")
 npcHandler:setMessage(MESSAGE_SENDTRADE, "I'll reward you for every pair of vampire teeth you bring me.")

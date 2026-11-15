@@ -50,7 +50,7 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Welcome, |PLAYERNAME|! I trade with distance weapons and ammunition. If you are interested, just ask me for a trade.")
+npcHandler:setMessage(MESSAGE_GREET, "Welcome, |PLAYERNAME|! I {trade} with distance weapons and ammunition. If you are interested, just ask me for a {trade}.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "See you later!")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 

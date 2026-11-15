@@ -71,7 +71,7 @@ keywordHandler:addKeyword(
 		npcHandler = npcHandler,
 		text = {
 			"Do you smell this? It's the smell of fire... the fire of a forge. Many people searched this rock here for a hidden path, but they haven't found anything. ...",
-			"I'd search on Fenrock if I were you. Even though there's snow on the surface, it's still warm underground. There are often caves under fresh lava streams.",
+			"I'd search on {Fenrock} if I were you. Even though there's snow on the surface, it's still warm underground. There are often caves under fresh lava streams.",
 		},
 	},
 	nil,
@@ -83,8 +83,8 @@ keywordHandler:addKeyword(
 )
 keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I can take you to {Yalahar} or {Fenrock}!" })
 keywordHandler:addKeyword({ "passage" }, StdModule.say, { npcHandler = npcHandler, text = "I can take you to {Yalahar} or {Fenrock}!" })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am Maris, Captain of this ship." })
-keywordHandler:addKeyword({ "captain" }, StdModule.say, { npcHandler = npcHandler, text = "I am Maris, Captain of this ship." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am Maris, {Captain} of this ship." })
+keywordHandler:addKeyword({ "captain" }, StdModule.say, { npcHandler = npcHandler, text = "I am Maris, {Captain} of this ship." })
 
 npcHandler:setMessage(MESSAGE_GREET, "Oh, you're still alive. Hello, |PLAYERNAME|.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Yeah, bye or whatever.")

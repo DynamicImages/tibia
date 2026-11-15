@@ -226,7 +226,7 @@ local function creatureSayCallback(npc, creature, type, message)
 				"Well, to be honest it doesn't say much about humans in this book. However, it seems that the humans on this continent used to live in the steppe. ...",
 				"In the great war against dragons and lizards, they didn't stand the slightest chance due to lack of equipment and well, let's face it, intelligence. The other races were superior in every way. ...",
 				"They were driven back into the mountains and survived by growing mushrooms, collecting herbs and probably hunting smaller animals. Today, the orcs pose a major threat to them, so I guess they need every help they can possibly get. ...",
-				"Anyway! The humans seem to make a so-called 'great hunt' now and then, and for that they play war instruments. If you're interested in drums or a didgeridoo and want to trade, let me know. I've recreated a few, they don't actually sound bad!",
+				"Anyway! The humans seem to make a so-called 'great hunt' now and then, and for that they play war instruments. If you're interested in drums or a didgeridoo and want to {trade}, let me know. I've recreated a few, they don't actually sound bad!",
 			}, npc, creature)
 			npcHandler:setTopic(playerId, 0)
 		end
@@ -382,7 +382,7 @@ local function onTradeRequest(npc, creature)
 	local playerId = player:getId()
 
 	if player:getStorageValue(TheNewFrontier.TomeofKnowledge) < 6 then
-		npcHandler:say("Sorry, I don't have items to trade now.", npc, creature)
+		npcHandler:say("Sorry, I don't have items to {trade} now.", npc, creature)
 		return false
 	end
 

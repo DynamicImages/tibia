@@ -107,11 +107,11 @@ keywordHandler:addKeyword({ "passage" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "job" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "I am the captain of this ship.",
+	text = "I am the {captain} of this ship.",
 })
 keywordHandler:addKeyword({ "captain" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "I am the captain of this ship.",
+	text = "I am the {captain} of this ship.",
 })
 
 npcHandler:setMessage(MESSAGE_GREET, "Greetings, daring adventurer. If you need a {passage}, let me know.")

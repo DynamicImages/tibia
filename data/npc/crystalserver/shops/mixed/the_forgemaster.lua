@@ -168,7 +168,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		npcHandler:say("You can forge you base Inferniarch Weapons into better versions.", npc, creature)
 	elseif MsgContains(message, "exchange") then
 		npc:openShopWindow(creature)
-		npcHandler:say({ "Here's the deal, " .. player:getName() .. ". you can trade some items if you have a lot of Tibia Tokens!" }, npc, creature)
+		npcHandler:say({ "Here's the deal, " .. player:getName() .. ". you can {trade} some items if you have a lot of Tibia Tokens!" }, npc, creature)
 	elseif MsgContains(message, "craft") then
 		npcHandler:say({
 			"If you have the ingredients, I can channel the ancient demonic power of this place into {fist}s, {sword}s, {club}s, {axe}s {bow}s, {crossbow}s, {wand}s and {rod}s.",

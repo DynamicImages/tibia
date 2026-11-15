@@ -80,7 +80,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		}, npc, creature)
 		player:setStorageValue(Storage.Quest.U10_10.TheGravediggerOfDrefia.Mission71, 1)
 	else
-		npcHandler:say("...continue with your mission...", npc, creature)
+		npcHandler:say("...continue with your {mission}...", npc, creature)
 	end
 end
 

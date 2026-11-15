@@ -104,7 +104,7 @@ local function creatureSayCallback(npc, creature, type, message)
 
 	if MsgContains(message, "shapers") then
 		npcHandler:say({
-			"The {Shapers} were an advanced civilisation, well versed in art, construction, language and exploration of our world in their time. ...",
+			"The {Shapers} were an advanced civilisation, well versed in art, construction, language and exploration of our world in their {time}. ...",
 			"The foundations of this {temple} are testament to their genius and advanced understanding of complex problems. They were master craftsmen and excelled in magic.",
 		}, npc, creature)
 	end
@@ -288,7 +288,7 @@ npcHandler:setMessage(MESSAGE_WALKAWAY, "Oh... farewell, child.")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
 keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am Albinius, a worshipper of the {Astral Shapers}." })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Precisely time." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Precisely {time}." })
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I find ways to unveil the secrets of the stars. Judging by this question, I doubt you follow my weekly publications concerning this research." })
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)

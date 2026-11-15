@@ -51,7 +51,7 @@ npcType.onCloseChannel = function(npc, creature)
 end
 
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I'm merely a humble druid like so many others here. I may not be the most talented of healers, but I am gifted with a special atunement to the elements." })
-keywordHandler:addKeyword({ "nature" }, StdModule.say, { npcHandler = npcHandler, text = "For me, nature is the harmony of the elements. This harmony can be disturbed by certain events, but nature always finds its way back to harmony in the end." })
+keywordHandler:addKeyword({ "nature" }, StdModule.say, { npcHandler = npcHandler, text = "For me, {nature} is the harmony of the elements. This harmony can be disturbed by certain events, but {nature} always finds its way back to harmony in the end." })
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -75,7 +75,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			"It also helps me to express and understand something for which our language has no appropriate expression. ...",
 			"You know, we are so dependent on words that we can't think about concepts when we don't have words for them. ...",
 			"I sometimes think words have become just as much of a hindrance as a help. ...",
-			"Perhaps we would fare better if only we forgot words and dealt purely in feelings. Then perhaps all of us could hear the wonderful melody of nature.",
+			"Perhaps we would fare better if only we forgot words and dealt purely in feelings. Then perhaps all of us could hear the wonderful melody of {nature}.",
 		}, npc, creature)
 	end
 	return true

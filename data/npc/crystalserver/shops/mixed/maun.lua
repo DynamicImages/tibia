@@ -51,34 +51,34 @@ npcType.onCloseChannel = function(npc, creature)
 end
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
-npcHandler:setMessage(MESSAGE_GREET, "Yes? Here to trade? I may have just the supplies you're looking for.")
+npcHandler:setMessage(MESSAGE_GREET, "Yes? Here to {trade}? I may have just the {supplies} you're looking for.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Yes, yes. Of course.")
-keywordHandler:addKeyword({ "roshamuul" }, StdModule.say, { npcHandler = npcHandler, text = "The very place we are stuck in right now. It's dark, it's wretched. Gods protect us. So, are you here to trade or what? I got supplies, runes, potions and ammunition." })
-keywordHandler:addKeyword({ "trade" }, StdModule.say, { npcHandler = npcHandler, text = "Alright, there you go. All the tools and supplies you will need on this dark island." })
+keywordHandler:addKeyword({ "roshamuul" }, StdModule.say, { npcHandler = npcHandler, text = "The very place we are stuck in right now. It's dark, it's wretched. {Gods} protect us. So, are you here to {trade} or what? I got {supplies}, {runes}, potions and {ammunition}." })
+keywordHandler:addKeyword({ "trade" }, StdModule.say, { npcHandler = npcHandler, text = "Alright, there you go. All the tools and {supplies} you will need on this dark island." })
 keywordHandler:addKeyword({ "supplies" }, StdModule.say, { npcHandler = npcHandler, text = "Alright, there you go. All the tools you will need on this dark island." })
-keywordHandler:addKeyword({ "ammunition" }, StdModule.say, { npcHandler = npcHandler, text = "Alright, there you go. Stock up your ammunition." })
-keywordHandler:addKeyword({ "runes" }, StdModule.say, { npcHandler = npcHandler, text = "Alright, there you go. All the runes I got." })
+keywordHandler:addKeyword({ "ammunition" }, StdModule.say, { npcHandler = npcHandler, text = "Alright, there you go. Stock up your {ammunition}." })
+keywordHandler:addKeyword({ "runes" }, StdModule.say, { npcHandler = npcHandler, text = "Alright, there you go. All the {runes} I got." })
 keywordHandler:addKeyword({ "isles" }, StdModule.say, { npcHandler = npcHandler, text = "I guess we have not even seen half the horrors lying in wait for us here. Be prepared for the worst and may faith be your shield." })
 keywordHandler:addKeyword({ "bucket" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = {
-		"Well, somehow our harbourmaster who was in charge of the supplies for our trip, did not manage to pack the right... things. ...",
-		"We are stuck on a lot of buckets, tools and some, well, mouthpieces for some musical instrument, I guess horns or trumpets or something. Go figure.",
+		"Well, somehow our harbourmaster who was in charge of the {supplies} for our trip, did not manage to pack the right... things. ...",
+		"We are stuck on a lot of {buckets}, tools and some, well, mouthpieces for some musical instrument, I guess horns or trumpets or something. Go figure.",
 	},
 })
-keywordHandler:addKeyword({ "gods" }, StdModule.say, { npcHandler = npcHandler, text = "Gods be praised. They are our armour and shield, sustainance and shelter. In their light and wisdom we thrive." })
-keywordHandler:addKeyword({ "book" }, StdModule.say, { npcHandler = npcHandler, text = "What good are books for anyway? If it's not already in the holy scriptures, it's probably heresy and should not be read at all. If it is already in the holy scriptures, we wouldn't need to have another book about it." })
+keywordHandler:addKeyword({ "gods" }, StdModule.say, { npcHandler = npcHandler, text = "{Gods} be praised. They are our armour and shield, sustainance and shelter. In their light and wisdom we thrive." })
+keywordHandler:addKeyword({ "book" }, StdModule.say, { npcHandler = npcHandler, text = "What good are {books} for anyway? If it's not already in the holy scriptures, it's probably heresy and should not be read at all. If it is already in the holy scriptures, we wouldn't need to have another {book} about it." })
 keywordHandler:addKeyword({ "demon" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = {
-		"Demons are thankfully easy enemies to spot. A far greater danger though, is the demon in your chest that eats your heart. ...",
-		"Fear, doubt, selfishness are the enemies that you should truly fear. A demon can only torture and kill your body - those feelings, however, they will destroy your very soul.",
+		"{Demons} are thankfully easy enemies to spot. A far greater danger though, is the {demon} in your chest that eats your heart. ...",
+		"Fear, doubt, selfishness are the enemies that you should truly fear. A {demon} can only torture and kill your body - those feelings, however, they will destroy your very soul.",
 	},
 })
-keywordHandler:addKeyword({ "dream" }, StdModule.say, { npcHandler = npcHandler, text = "Neither demon nor dreams will shake my will." })
-keywordHandler:addKeyword({ "nightmare" }, StdModule.say, { npcHandler = npcHandler, text = "The nightmares are only a desperate measure to sever us from divine guidance. Pray, be true in your believes and no nightmare will frighten you." })
-keywordHandler:addKeyword({ "henricus" }, StdModule.say, { npcHandler = npcHandler, text = "A great man, surely blessed by the gods. And it is our blessing to have him amongst us." })
-keywordHandler:addKeyword({ "inquisition" }, StdModule.say, { npcHandler = npcHandler, text = "The inquisition is an old and traditional organisation, pre-dating even mankind itself. We owe it to those that came before us to give our best in honour of their memory." })
+keywordHandler:addKeyword({ "dream" }, StdModule.say, { npcHandler = npcHandler, text = "Neither {demon} nor {dreams} will shake my will." })
+keywordHandler:addKeyword({ "nightmare" }, StdModule.say, { npcHandler = npcHandler, text = "The {nightmares} are only a desperate measure to sever us from divine guidance. Pray, be true in your believes and no {nightmare} will frighten you." })
+keywordHandler:addKeyword({ "henricus" }, StdModule.say, { npcHandler = npcHandler, text = "A great man, surely blessed by the {gods}. And it is our blessing to have him amongst us." })
+keywordHandler:addKeyword({ "inquisition" }, StdModule.say, { npcHandler = npcHandler, text = "The {inquisition} is an old and traditional organisation, pre-dating even mankind itself. We owe it to those that came before us to give our best in honour of their memory." })
 
 npcConfig.shop = {
 	{ itemName = "animate dead rune", clientId = 3203, buy = 375 },

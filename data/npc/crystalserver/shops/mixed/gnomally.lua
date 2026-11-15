@@ -120,13 +120,13 @@ local function creatureSayCallback(npc, creature, type, message)
 		}, npc, creature)
 	elseif config[message] then
 		local itemType = ItemType(config[message].itemid)
-		npcHandler:say(string.format("Do you want to trade %s %s for %d %s tokens?", (itemType:getArticle() ~= "" and itemType:getArticle() or ""), itemType:getName(), config[message].token.count, config[message].token.type), npc, creature)
+		npcHandler:say(string.format("Do you want to {trade} %s %s for %d %s tokens?", (itemType:getArticle() ~= "" and itemType:getArticle() or ""), itemType:getName(), config[message].token.count, config[message].token.type), npc, creature)
 		npcHandler:setTopic(playerId, 1)
 		topic[playerId] = message
 	elseif MsgContains(message, "relations") then
 		local player = Player(creature)
 		if player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.QuestLine) >= 25 then
-			npcHandler:say("Our relations improve with every mission you undertake on our behalf. Another way to improve your relations with us gnomes is to trade in minor crystal tokens. ...", npc, creature)
+			npcHandler:say("Our relations improve with every mission you undertake on our behalf. Another way to improve your relations with us gnomes is to {trade} in minor crystal tokens. ...", npc, creature)
 			npcHandler:say("Your renown amongst us gnomes is currently {" .. math.max(0, player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.Rank)) .. "}. Do you want to improve your standing by sacrificing tokens? One token will raise your renown by 5 points. ", npc, creature)
 			npcHandler:setTopic(playerId, 2)
 		else
@@ -135,7 +135,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	elseif npcHandler:getTopic(playerId) == 3 then
 		local amount = getMoneyCount(message)
 		if amount > 0 then
-			npcHandler:say("Do you really want to trade " .. amount .. " minor tokens for " .. amount * 5 .. " renown?", npc, creature)
+			npcHandler:say("Do you really want to {trade} " .. amount .. " minor tokens for " .. amount * 5 .. " renown?", npc, creature)
 			renown[playerId] = amount
 			npcHandler:setTopic(playerId, 4)
 		end
@@ -169,7 +169,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("Here have one of our " .. item:getPluralName() .. ".", npc, creature)
 			npcHandler:setTopic(playerId, 0)
 		elseif npcHandler:getTopic(playerId) == 2 then
-			npcHandler:say("How many tokens do you want to trade?", npc, creature)
+			npcHandler:say("How many tokens do you want to {trade}?", npc, creature)
 			npcHandler:setTopic(playerId, 3)
 		elseif npcHandler:getTopic(playerId) == 4 then
 			local player = Player(creature)
@@ -198,7 +198,7 @@ local function onReleaseFocus(npc, creature)
 	topic[playerId], renown[playerId] = nil, nil
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Oh, hello! I'm the gnome-human relations assistant. I am here for you to trade your tokens for {equipment}, resupply you with mission {items} and talk to you about your {relations} to us gnomes! ...")
+npcHandler:setMessage(MESSAGE_GREET, "Oh, hello! I'm the gnome-human relations assistant. I am here for you to {trade} your tokens for {equipment}, resupply you with mission {items} and talk to you about your {relations} to us gnomes! ...")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye and come again.")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:setCallback(CALLBACK_REMOVE_INTERACTION, onReleaseFocus)

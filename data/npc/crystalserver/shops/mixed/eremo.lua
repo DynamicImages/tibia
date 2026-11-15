@@ -78,13 +78,13 @@ local blessKeyword = keywordHandler:addKeyword({ "solitude" }, StdModule.say, {
 })
 blessKeyword:addChildKeyword({ "yes" }, StdModule.bless, {
 	npcHandler = npcHandler,
-	text = "So receive the wisdom of solitude, pilgrim.",
+	text = "So receive the {wisdom} of {solitude}, pilgrim.",
 	cost = "|BLESSCOST|",
 	bless = 2,
 })
 blessKeyword:addChildKeyword({ "" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Fine. You are free to decline my offer.",
+	text = "Fine. You are free to decline my {offer}.",
 	reset = true,
 })
 keywordHandler:addAliasKeyword({ "wisdom" })
@@ -108,7 +108,7 @@ addHealKeyword("You are electrified, my child. Let me help you to stop trembling
 
 keywordHandler:addKeyword({ "heal" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "You are hurt, my child. I will heal your wounds.",
+	text = "You are hurt, my child. I will {heal} your wounds.",
 }, function(player)
 	return player:getHealth() < 40
 end, function(player)
@@ -127,7 +127,7 @@ keywordHandler:addKeyword({ "heal" }, StdModule.say, {
 -- Teleport back
 local teleportKeyword = keywordHandler:addKeyword({ "cormaya" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Should I teleport you back to Pemaret?",
+	text = "Should I teleport you {back} to {Pemaret}?",
 })
 teleportKeyword:addChildKeyword({ "yes" }, StdModule.travel, {
 	npcHandler = npcHandler,
@@ -160,20 +160,20 @@ keywordHandler:addKeyword({ "blessings" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "spiritual" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "I see you received the spiritual shielding in the whiteflower temple south of Thais.",
+	text = "I see you received the {spiritual} shielding in the whiteflower temple south of Thais.",
 }, function(player)
 	return player:hasBlessing(5)
 end)
 keywordHandler:addAliasKeyword({ "shield" })
 keywordHandler:addKeyword({ "embrace" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "I can sense that the druids north of Carlin have provided you with the Embrace of Tibia.",
+	text = "I can sense that the druids north of Carlin have provided you with the {Embrace} of {Tibia}.",
 }, function(player)
 	return player:hasBlessing(6)
 end)
 keywordHandler:addKeyword({ "suns" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "I can see you received the blessing of the two suns in the suntower near Ab'Dendriel.",
+	text = "I can see you received the blessing of the two {suns} in the suntower near Ab'Dendriel.",
 }, function(player)
 	return player:hasBlessing(4)
 end)
@@ -188,21 +188,21 @@ end)
 keywordHandler:addAliasKeyword({ "spark" })
 keywordHandler:addKeyword({ "spiritual" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "You can ask for the blessing of spiritual shielding in the whiteflower temple south of Thais.",
+	text = "You can ask for the blessing of {spiritual} shielding in the whiteflower temple south of Thais.",
 })
 keywordHandler:addAliasKeyword({ "shield" })
 keywordHandler:addKeyword({ "embrace" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "The druids north of Carlin will provide you with the embrace of Tibia.",
+	text = "The druids north of Carlin will provide you with the {embrace} of {Tibia}.",
 })
 keywordHandler:addKeyword({ "suns" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "You can ask for the blessing of the two suns in the suntower near Ab'Dendriel.",
+	text = "You can ask for the blessing of the two {suns} in the suntower near Ab'Dendriel.",
 })
 keywordHandler:addAliasKeyword({ "fire" })
 keywordHandler:addKeyword({ "phoenix" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "The spark of the phoenix is given by the dwarven priests of earth and fire in Kazordoon.",
+	text = "The {spark} of the {phoenix} is given by the dwarven priests of earth and {fire} in Kazordoon.",
 })
 keywordHandler:addAliasKeyword({ "spark" })
 keywordHandler:addKeyword({ "job" }, StdModule.say, {
@@ -212,7 +212,7 @@ keywordHandler:addKeyword({ "job" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "name" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "I am Eremo, an old man who has seen many things.",
+	text = "I am Eremo, an old man who has seen many {things}.",
 })
 
 
@@ -221,16 +221,16 @@ keywordHandler:addKeyword({ "adventure" }, StdModule.say, { npcHandler = npcHand
 keywordHandler:addKeyword({ "amulet of life" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I've collected quite a few protection amulets, and some amulets of loss as well. Also, I'm interested in buying broken amulets." })
 keywordHandler:addKeyword({ "back" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am sorry but this spell is only for royal paladins." })
 keywordHandler:addKeyword({ "edron" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am sorry but this spell is only for royal paladins." })
-keywordHandler:addKeyword({ "garden" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I have retired from my adventures to this place." })
-keywordHandler:addKeyword({ "island" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I have retired from my adventures to this place." })
-keywordHandler:addKeyword({ "isle" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I have retired from my adventures to this place." })
-keywordHandler:addKeyword({ "magic" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I teach some spells, provide one of the five blessings, and sell some amulets." })
-keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I teach some spells, provide one of the five blessings, and sell some amulets." })
+keywordHandler:addKeyword({ "garden" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I have retired from my {adventures} to this place." })
+keywordHandler:addKeyword({ "island" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I have retired from my {adventures} to this place." })
+keywordHandler:addKeyword({ "isle" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I have retired from my {adventures} to this place." })
+keywordHandler:addKeyword({ "magic" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I teach some {spells}, provide one of the five {blessings}, and sell some amulets." })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I teach some {spells}, provide one of the five {blessings}, and sell some amulets." })
 keywordHandler:addKeyword({ "pemaret" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am sorry but this spell is only for royal paladins." })
 keywordHandler:addKeyword({ "support spells" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "In this category I have '{Challenge}', '{Conjure Power Bolt}', '{Enchant Staff}' and '{Wild Growth}'." })
 keywordHandler:addKeyword({ "thing" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I explored dungeons, I walked through deserts, I sailed on the seas and climbed up on many a mountain." })
-keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "A great world full of magic and wonder." })
-npcHandler:setMessage(MESSAGE_GREET, "Welcome to my little garden, adventurer |PLAYERNAME|!")
+keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "A great world full of {magic} and wonder." })
+npcHandler:setMessage(MESSAGE_GREET, "Welcome to my little {garden}, adventurer |PLAYERNAME|!")
 npcHandler:setMessage(MESSAGE_FAREWELL, "It was a pleasure to help you, |PLAYERNAME|.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "It was a pleasure to help you, |PLAYERNAME|.")
 
@@ -254,50 +254,50 @@ end
 -- On check npc shop message (look item)
 npcType.onCheckItem = function(npc, player, clientId, subType) end
 
-local node1 = keywordHandler:addKeyword({ "conjure wand of darkness" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to learn {conjure wand of darkness} magic spell for 5000 gold?" })
+local node1 = keywordHandler:addKeyword({ "conjure wand of darkness" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to learn {conjure wand of darkness} {magic} spell for 5000 gold?" })
 node1:addChildKeyword({ "yes" }, StdModule.learnSpell, { npcHandler = npcHandler, premium = false, spellName = "conjure wand of darkness", vocation = { 1, 5 }, price = 5000, level = 41 })
 
-local node2 = keywordHandler:addKeyword({ "divine dazzle" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to learn {divine dazzle} magic spell for 250000 gold?" })
+local node2 = keywordHandler:addKeyword({ "divine dazzle" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to learn {divine dazzle} {magic} spell for 250000 gold?" })
 node2:addChildKeyword({ "yes" }, StdModule.learnSpell, { npcHandler = npcHandler, premium = false, spellName = "divine dazzle", vocation = { 3, 7 }, price = 250000, level = 250 })
 
 local node3 = keywordHandler:addKeyword({ "wild growth rune" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to learn {Wild Growth} Rune spell for 2000 gold?" })
 node3:addChildKeyword({ "yes" }, StdModule.learnSpell, { npcHandler = npcHandler, premium = false, spellName = "wild growth rune", vocation = { 2, 6 }, price = 2000, level = 27 })
 
-local node4 = keywordHandler:addKeyword({ "challenge" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to learn {challenge} magic spell for 2000 gold?" })
+local node4 = keywordHandler:addKeyword({ "challenge" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to learn {challenge} {magic} spell for 2000 gold?" })
 node4:addChildKeyword({ "yes" }, StdModule.learnSpell, { npcHandler = npcHandler, premium = false, spellName = "challenge", vocation = { 4, 8 }, price = 2000, level = 20 })
 
 keywordHandler:addKeyword({ "spells" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "I can teach you {attack} spells, {support} spells and spells for {runes}. What kind of spell do you wish to learn? I can also tell you which spells are available at your {level}.",
+	text = "I can teach you {attack} {spells}, {support} {spells} and {spells} for {runes}. What kind of spell do you wish to learn? I can also tell you which {spells} are available at your {level}.",
 })
 
 keywordHandler:addKeyword({ "attack" }, StdModule.say, {
 	npcHandler = npcHandler,
 	onlyFocus = true,
-	text = "My attack spells are: {Divine Dazzle}.",
+	text = "My {attack} {spells} are: {Divine Dazzle}.",
 })
 
 keywordHandler:addKeyword({ "support" }, StdModule.say, {
 	npcHandler = npcHandler,
 	onlyFocus = true,
-	text = "My support spells are: {Challenge} and {Conjure Wand of Darkness}.",
+	text = "My {support spells} are: {Challenge} and {Conjure Wand of Darkness}.",
 })
 
 keywordHandler:addKeyword({ "runes" }, StdModule.say, {
 	npcHandler = npcHandler,
 	onlyFocus = true,
-	text = "My rune spells are: {Wild Growth} Rune.",
+	text = "My rune {spells} are: {Wild Growth} Rune.",
 })
 
 local nodeLevels = keywordHandler:addKeyword({ "level" }, StdModule.say, {
 	npcHandler = npcHandler,
 	onlyFocus = true,
-	text = "I have spells for level {20}, {27}, {41} and {250}.",
+	text = "I have {spells} for {level} {20}, {27}, {41} and {250}.",
 })
 
-nodeLevels:addChildKeyword({ "250" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 250 I have {Divine Dazzle} for 250000 gold." })
-nodeLevels:addChildKeyword({ "41" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 41 I have {Conjure Wand of Darkness} for 5000 gold." })
-nodeLevels:addChildKeyword({ "27" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 27 I have {Wild Growth} Rune for 2000 gold." })
-nodeLevels:addChildKeyword({ "20" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 20 I have {Challenge} for 2000 gold." })
+nodeLevels:addChildKeyword({ "250" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For {level} 250 I have {Divine Dazzle} for 250000 gold." })
+nodeLevels:addChildKeyword({ "41" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For {level} 41 I have {Conjure Wand of Darkness} for 5000 gold." })
+nodeLevels:addChildKeyword({ "27" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For {level} 27 I have {Wild Growth} Rune for 2000 gold." })
+nodeLevels:addChildKeyword({ "20" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For {level} 20 I have {Challenge} for 2000 gold." })
 
 npcType:register(npcConfig)

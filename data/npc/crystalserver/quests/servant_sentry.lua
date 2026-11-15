@@ -53,7 +53,7 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
-keywordHandler:addKeyword({ "master" }, StdModule.say, { npcHandler = npcHandler, text = "Our. Master. Is. Gone. You. Can. Not. Visit. Him! We. Stand. {Sentry}!" })
+keywordHandler:addKeyword({ "master" }, StdModule.say, { npcHandler = npcHandler, text = "Our. {Master}. Is. Gone. You. Can. Not. Visit. Him! We. Stand. {Sentry}!" })
 keywordHandler:addKeyword({ "sentry" }, StdModule.say, { npcHandler = npcHandler, text = "{Master}. Conducted. Experiments. Great. Problems. You. Must. Go!" })
 keywordHandler:addKeyword({ "slime" }, StdModule.say, { npcHandler = npcHandler, text = "{Slime}. Dangerous. We. Have. It. Under. Control. ... We. Will. Stand. {Sentry}." }, function(player)
 	return player:getStorageValue(Storage.Quest.U9_1.TheirMastersVoiceWorldChange.SlimeGobblerReceived) == 1
@@ -84,14 +84,14 @@ local function creatureSayCallback(npc, creature, type, message)
 		if npcHandler:getTopic(playerId) == 1 then
 			player:setStorageValue(Storage.Quest.U9_1.TheirMastersVoiceWorldChange.SlimeGobblerReceived, 1)
 			player:addItem(12077, 1)
-			npcHandler:say("Then. Take. This. Gobbler. Always. Hungry. Eats. Slime. Fungus. Go.", npc, creature)
+			npcHandler:say("Then. Take. This. Gobbler. Always. Hungry. Eats. {Slime}. Fungus. Go.", npc, creature)
 			npcHandler:setTopic(playerId, 0)
 		end
 	end
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "The. Slime. Has. Entered. Our. Master. Has. Left! We. Must. Help.")
+npcHandler:setMessage(MESSAGE_GREET, "The. {Slime}. Has. Entered. Our. {Master}. Has. Left! We. Must. Help.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Goodbye. Human. Being!")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Goodbye. Human. Being!")
 

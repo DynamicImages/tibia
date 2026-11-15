@@ -46,13 +46,13 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
-keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "Ask me for {trade} and I'll show you my offers." })
-keywordHandler:addKeyword({ "wares" }, StdModule.say, { npcHandler = npcHandler, text = "Ask me for {trade} and I'll show you my offers." })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "Ask me for {trade} and I'll show you my {offers}." })
+keywordHandler:addKeyword({ "wares" }, StdModule.say, { npcHandler = npcHandler, text = "Ask me for {trade} and I'll show you my {offers}." })
 
-npcHandler:setMessage(MESSAGE_GREET, "Hello |PLAYERNAME|. I sell backpacks and tools. Say {trade} to see my offers!")
+npcHandler:setMessage(MESSAGE_GREET, "Hello |PLAYERNAME|. I sell backpacks and tools. Say {trade} to see my {offers}!")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Farewell, |PLAYERNAME|!")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Farewell, |PLAYERNAME|!")
-npcHandler:setMessage(MESSAGE_SENDTRADE, "Here is what I offer!")
+npcHandler:setMessage(MESSAGE_SENDTRADE, "Here is what I {offer}!")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {

@@ -60,10 +60,10 @@ keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, t
 -- Classic flavour keywords ported from data/npc/scripts/Hardek.lua
 -- (dialect-shadow sweep); 'job' above already matches the classic.
 keywordHandler:addKeyword({ "forestaller" }, StdModule.say, { npcHandler = npcHandler, text = "I am buying some weapons and armors." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am Hardek, the forestaller." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am Hardek, the {forestaller}." })
 keywordHandler:addKeyword({ "help" }, StdModule.say, { npcHandler = npcHandler, text = "I buy stuff. If you want to sell something, offer it to me, and we'll see if it catches my interest." })
 keywordHandler:addKeyword({ "thank" }, StdModule.say, { npcHandler = npcHandler, text = "You are welcome." })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It is |TIME|." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It is |{TIME}|." })
 
 
 -- npc-converter additions (add-only merge; per-line provenance in report.md)

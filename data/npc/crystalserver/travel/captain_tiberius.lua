@@ -52,12 +52,12 @@ end
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, |PLAYERNAME|.")
-keywordHandler:addKeyword({ "hi" }, StdModule.say, { npcHandler = npcHandler, text = "Hail. If you want to head back to the continent, just ask me for a passage." })
-keywordHandler:addKeyword({ "hello" }, StdModule.say, { npcHandler = npcHandler, text = "Hail. If you want to head back to the continent, just ask me for a passage." })
-keywordHandler:addKeyword({ "hail" }, StdModule.say, { npcHandler = npcHandler, text = "Hail. If you want to head back to the continent, just ask me for a passage." })
-keywordHandler:addKeyword({ "salutations" }, StdModule.say, { npcHandler = npcHandler, text = "Hail. If you want to head back to the continent, just ask me for a passage." })
-keywordHandler:addKeyword({ "dead" }, StdModule.say, { npcHandler = npcHandler, text = "Oh. Well, the sea's a harsh mistress, 'tis true. Break it gently to Sharon, will you? I'm not really the right person for that." })
-keywordHandler:addKeyword({ "corpse" }, StdModule.say, { npcHandler = npcHandler, text = "Oh. Well, the sea's a harsh mistress, 'tis true. Break it gently to Sharon, will you? I'm not really the right person for that." })
+keywordHandler:addKeyword({ "hi" }, StdModule.say, { npcHandler = npcHandler, text = "{Hail}. If you want to head back to the continent, just ask me for a {passage}." })
+keywordHandler:addKeyword({ "hello" }, StdModule.say, { npcHandler = npcHandler, text = "{Hail}. If you want to head back to the continent, just ask me for a {passage}." })
+keywordHandler:addKeyword({ "hail" }, StdModule.say, { npcHandler = npcHandler, text = "{Hail}. If you want to head back to the continent, just ask me for a {passage}." })
+keywordHandler:addKeyword({ "salutations" }, StdModule.say, { npcHandler = npcHandler, text = "{Hail}. If you want to head back to the continent, just ask me for a {passage}." })
+keywordHandler:addKeyword({ "dead" }, StdModule.say, { npcHandler = npcHandler, text = "Oh. Well, the sea's a harsh mistress, 'tis true. Break it gently to {Sharon}, will you? I'm not really the right person for that." })
+keywordHandler:addKeyword({ "corpse" }, StdModule.say, { npcHandler = npcHandler, text = "Oh. Well, the sea's a harsh mistress, 'tis true. Break it gently to {Sharon}, will you? I'm not really the right person for that." })
 keywordHandler:addKeyword({ "destination" }, StdModule.say, { npcHandler = npcHandler, text = "I can bring you back to the city where you came from when you arrived here. Even for free. Agreed?" })
 keywordHandler:addKeyword({ "go" }, StdModule.say, { npcHandler = npcHandler, text = "I can bring you back to the city where you came from when you arrived here. Even for free. Agreed?" })
 keywordHandler:addKeyword({ "passage" }, StdModule.say, { npcHandler = npcHandler, text = "I can bring you back to the city where you came from when you arrived here. Even for free. Agreed?" })
@@ -68,18 +68,18 @@ keywordHandler:addKeyword({ "trip" }, StdModule.say, { npcHandler = npcHandler, 
 keywordHandler:addKeyword({ "elgar" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = {
-		"Hm. Didn't really know him. Only time I talked to him was a long time ago, when he came to open up his business on Travora. Never set foot on the island myself, though. ...",
-		"When the waters swallowed Travora, we found Sharon and that dwarf stranded on a sand bank below. He didn't talk much then, either. Crawled into the belly of my ship to get dry again, and that's the last thing I know.",
+		"Hm. Didn't really know him. Only time I talked to him was a long time ago, when he came to open up his business on {Travora}. Never set foot on the island myself, though. ...",
+		"When the waters swallowed {Travora}, we found {Sharon} and that dwarf stranded on a sand bank below. He didn't talk much then, either. Crawled into the belly of my {ship} to get dry again, and that's the last thing I know.",
 	},
 })
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I transport my passengers back to the continent." })
-keywordHandler:addKeyword({ "map" }, StdModule.say, { npcHandler = npcHandler, text = "We have to keep track of changes in these waters of course, lest we navigate into a reef." })
+keywordHandler:addKeyword({ "map" }, StdModule.say, { npcHandler = npcHandler, text = "We have to keep track of {changes} in these waters of course, lest we navigate into a reef." })
 keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I'm Captain Tiberius, at your service." })
 keywordHandler:addKeyword({ "sharon" }, StdModule.say, { npcHandler = npcHandler, text = "Don't be shy to ask her for information if you need any. She doesn't bite." })
-keywordHandler:addKeyword({ "transfer" }, StdModule.say, { npcHandler = npcHandler, text = "Are you here for the character world transfer? Well, if you have any questions I suggest asking Sharon, below on the deck. She knows everything and more." })
-keywordHandler:addKeyword({ "travora" }, StdModule.say, { npcHandler = npcHandler, text = "Nothing much of an island when it was still there, to tell the truth. Only notable thing about it was the fact that the veil between worlds is thin here, hence the possibility to change worlds." })
-keywordHandler:addKeyword({ "world" }, StdModule.say, { npcHandler = npcHandler, text = "Not my field of expertise. If you want to know more or change to another world, talk to Sharon on the deck below." })
-keywordHandler:addKeyword({ "change" }, StdModule.say, { npcHandler = npcHandler, text = "Not my field of expertise. If you want to know more or change to another world, talk to Sharon on the deck below." })
+keywordHandler:addKeyword({ "transfer" }, StdModule.say, { npcHandler = npcHandler, text = "Are you here for the character {world} {transfer}? Well, if you have any questions I suggest asking {Sharon}, below on the deck. She knows everything and more." })
+keywordHandler:addKeyword({ "travora" }, StdModule.say, { npcHandler = npcHandler, text = "Nothing much of an island when it was still there, to tell the truth. Only notable thing about it was the fact that the veil between {worlds} is thin here, hence the possibility to {change} {worlds}." })
+keywordHandler:addKeyword({ "world" }, StdModule.say, { npcHandler = npcHandler, text = "Not my field of expertise. If you want to know more or {change} to another {world}, talk to {Sharon} on the deck below." })
+keywordHandler:addKeyword({ "change" }, StdModule.say, { npcHandler = npcHandler, text = "Not my field of expertise. If you want to know more or {change} to another {world}, talk to {Sharon} on the deck below." })
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

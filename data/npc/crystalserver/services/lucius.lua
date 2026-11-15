@@ -72,7 +72,7 @@ npcHandler:setMessage(MESSAGE_GREET, "Want to go back to {Temple} of Light for 5
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye then.")
 
-local travelKeyword = keywordHandler:addKeyword({ "temple" }, StdModule.say, { npcHandler = npcHandler, text = "Do you seek a passage to Temple of Light. for |TRAVELCOST|?", cost = 50 })
+local travelKeyword = keywordHandler:addKeyword({ "temple" }, StdModule.say, { npcHandler = npcHandler, text = "Do you seek a passage to {Temple} of Light. for |TRAVELCOST|?", cost = 50 })
 travelKeyword:addChildKeyword({ "yes" }, StdModule.travel, { npcHandler = npcHandler, premium = false, cost = 50, destination = Position(32441, 31844, 12) })
 travelKeyword:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, reset = true, text = "Oh well." })
 

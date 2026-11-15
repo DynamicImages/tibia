@@ -26,7 +26,7 @@ npcConfig.flags = {
 npcConfig.voices = {
 	interval = 15000,
 	chance = 50,
-	{ text = "Feel the wind in your hair during one of my carpet rides!" },
+	{ text = "Feel the wind in your hair during one of my carpet {rides}!" },
 }
 
 local keywordHandler = KeywordHandler:new()

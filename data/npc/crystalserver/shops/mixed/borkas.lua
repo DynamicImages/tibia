@@ -49,22 +49,22 @@ end
 -- Classic dialogue ported from Borkas.lua (dialect-shadow sweep):
 -- the crystal file answered none of these; wording is the classic's own.
 keywordHandler:addKeyword({ "container" }, StdModule.say, { npcHandler = npcHandler, text = "I seel wooden drawer, dresser, locker, large trunk, box, chest, crate, barrel and trough." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I'm into sellin' furniture. My grandfather was in that business, then my father, and so am I." })
-keywordHandler:addKeyword({ "shop" }, StdModule.say, { npcHandler = npcHandler, text = "I'm into sellin' furniture. My grandfather was in that business, then my father, and so am I." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I'm Borkas Flersson, but let's not waste precious tradin' time with smalltalk" })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I'm into sellin' {furniture}. My grandfather was in that business, then my father, and so am I." })
+keywordHandler:addKeyword({ "shop" }, StdModule.say, { npcHandler = npcHandler, text = "I'm into sellin' {furniture}. My grandfather was in that business, then my father, and so am I." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I'm Borkas Flersson, but let's not waste precious tradin' {time} with smalltalk" })
 keywordHandler:addKeyword({ "thank" }, StdModule.say, { npcHandler = npcHandler, text = "No prob." })
-keywordHandler:addKeyword({ "allen" }, StdModule.say, { npcHandler = npcHandler, text = "Hes my boss but he likes to be one of us and sells some of his wares personally." })
-keywordHandler:addKeyword({ "richardson" }, StdModule.say, { npcHandler = npcHandler, text = "Hes my boss but he likes to be one of us and sells some of his wares personally." })
-keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I'm selling containers here." })
-keywordHandler:addKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, text = "I'm selling containers here." })
-keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "I'm selling containers here." })
-keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "I'm selling containers here." })
-keywordHandler:addKeyword({ "furniture" }, StdModule.say, { npcHandler = npcHandler, text = "I'm selling containers here." })
-keywordHandler:addKeyword({ "equipment" }, StdModule.say, { npcHandler = npcHandler, text = "I'm selling containers here." })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Time is |TIME| now." })
+keywordHandler:addKeyword({ "allen" }, StdModule.say, { npcHandler = npcHandler, text = "Hes my boss but he likes to be one of us and {sells} some of his wares personally." })
+keywordHandler:addKeyword({ "richardson" }, StdModule.say, { npcHandler = npcHandler, text = "Hes my boss but he likes to be one of us and {sells} some of his wares personally." })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I'm selling {containers} here." })
+keywordHandler:addKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, text = "I'm selling {containers} here." })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "I'm selling {containers} here." })
+keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "I'm selling {containers} here." })
+keywordHandler:addKeyword({ "furniture" }, StdModule.say, { npcHandler = npcHandler, text = "I'm selling {containers} here." })
+keywordHandler:addKeyword({ "equipment" }, StdModule.say, { npcHandler = npcHandler, text = "I'm selling {containers} here." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "{Time} is |{TIME}| now." })
 
 npcHandler:setMessage(MESSAGE_GREET, "Hey |PLAYERNAME|, what'cha want?")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Thanks and see ya. Yeah, get lost...")
+npcHandler:setMessage(MESSAGE_FAREWELL, "{Thanks} and see ya. Yeah, get lost...")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Yeah, sod off...")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
@@ -101,14 +101,14 @@ npcType.onCheckItem = function(npc, player, clientId, subType) end
 npcConfig.voices = {
 	interval = 15000,
 	chance = 50,
-	{ text = "Get your furniture here. Or don't. Whatever." },
+	{ text = "Get your {furniture} here. Or don't. Whatever." },
 	{ text = "Welcome to the house of fashion, Iron Sparrow!" },
 }
 
 -- npc-converter additions (add-only merge; per-line provenance in report.md)
-keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "I'm selling containers here." })
-keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "I'm selling containers here." })
-keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = "I'm selling containers here." })
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "I'm selling {containers} here." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "I'm selling {containers} here." })
+keywordHandler:addKeyword({ "goods" }, StdModule.say, { npcHandler = npcHandler, text = "I'm selling {containers} here." })
 keywordHandler:addKeyword({ "thank you" }, StdModule.say, { npcHandler = npcHandler, text = "No prob." })
 keywordHandler:addKeyword({ "thanks" }, StdModule.say, { npcHandler = npcHandler, text = "No prob." })
 npcType:register(npcConfig)

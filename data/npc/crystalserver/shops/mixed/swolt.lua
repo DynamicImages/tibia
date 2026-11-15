@@ -64,7 +64,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		npcHandler:setTopic(playerId, 1)
 	elseif MsgContains(message, "yes") and npcHandler:getTopic(playerId) == 1 then
 		if player:getItemCount(10328) > 0 then
-			npcHandler:say(string.format("Here you go. %d rice balls. Hope you buy a beer with them at least.", player:getItemCount(10328) * 10), npc, creature)
+			npcHandler:say(string.format("Here you go. %d rice balls. Hope you {buy} a beer with them at least.", player:getItemCount(10328) * 10), npc, creature)
 			player:addItem(10329, player:getItemCount(10328) * 10)
 			player:removeItem(10328, player:getItemCount(10328))
 		else
@@ -101,8 +101,8 @@ end
 -- On check npc shop message (look item)
 npcType.onCheckItem = function(npc, player, clientId, subType) end
 -- Basic
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "Well, you see me standing behind a bar. Selling drinks. Food. And stuff. Now try figuring out what I could be making a living of down here." })
-keywordHandler:addKeyword({ "food" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you bread, cheese, ham, or meat. And as drinks we serve beer and water. If you'd like to see what we have to offer, just ask me for a trade." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "Well, you see me standing behind a bar. Selling {drinks}. {Food}. And {stuff}. Now try figuring out what I could be making a living of down here." })
+keywordHandler:addKeyword({ "food" }, StdModule.say, { npcHandler = npcHandler, text = "I can {offer} you bread, cheese, ham, or meat. And as {drinks} we serve beer and water. If you'd like to see what we have to {offer}, just ask me for a {trade}." })
 keywordHandler:addAliasKeyword({ "offer" })
 keywordHandler:addAliasKeyword({ "drinks" })
 keywordHandler:addAliasKeyword({ "buy" })

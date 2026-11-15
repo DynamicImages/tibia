@@ -60,7 +60,7 @@ local function creatureSayCallback(npc, creature, type, message)
 
 	-- The paradox tower quest
 	if MsgContains(message, "yenny the gentle") then
-		npcHandler:say("Ah, Yenny the Gentle was one of the founders of the druid order called Crunor's Caress, that has been originated in her hometown Carlin.", npc, creature)
+		npcHandler:say("Ah, {Yenny} the Gentle was one of the founders of the druid order called Crunor's Caress, that has been originated in her hometown {Carlin}.", npc, creature)
 		npcHandler:setTopic(playerId, 0)
 	elseif MsgContains(message, "crunor's caress") then
 		if player:getStorageValue(PlayerStorageKeys.paradoxTowerFearedHugo) == 1 then
@@ -70,19 +70,19 @@ local function creatureSayCallback(npc, creature, type, message)
 		npcHandler:say("A quite undruidic order of druids they were, as far as we know. I have no more enlightening knowledge about them though.", npc, creature)
 		npcHandler:setTopic(playerId, 0)
 	elseif MsgContains(message, "proof") then
-		npcHandler:say("... I cannot believe my eyes. You retrieved this hat from Ferumbras' remains? That is incredible. If you give it to me, I will grant you the right to wear this hat as addon. What do you say?", npc, creature)
+		npcHandler:say("... I cannot believe my eyes. You retrieved this hat from {Ferumbras}' remains? That is incredible. If you give it to me, I will grant you the right to wear this hat as addon. What do you say?", npc, creature)
 		npcHandler:setTopic(playerId, 1)
 	elseif npcHandler:getTopic(playerId) == 1 then
 		if player:getSex() == PLAYERSEX_MALE and not player:hasOutfit(130, 2) then
 			if MsgContains(message, "yes") then
 				if player:getItemCount(5903) == 1 then
-					npcHandler:say("I bow to you, |PLAYERNAME|, and hereby grant you the right to wear Ferumbras' hat as accessory. Congratulations!", npc, creature)
+					npcHandler:say("I bow to you, |PLAYERNAME|, and hereby grant you the right to wear {Ferumbras}' hat as accessory. Congratulations!", npc, creature)
 					player:removeItem(5903, 1)
 					player:addOutfitAddon(130, 2) -- male mage addon
 					player:addOutfitAddon(141, 2) -- female summoner addon
 					player:getPosition():sendMagicEffect(CONST_ME_MAGIC_RED)
 				else
-					npcHandler:say("Sorry you don't have the Ferumbras' hat.", npc, creature)
+					npcHandler:say("Sorry you don't have the {Ferumbras}' hat.", npc, creature)
 				end
 			else
 				npcHandler:say("This task is only available for male players who don't already have the addon.", npc, creature)
@@ -93,7 +93,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say({
 				"Bah, I know. I received some sort of 'nomination' from our outpost in Port Hope. ...",
 				"Usually it takes a little more than that for an award though. However, I honour Myra's word. ...",
-				"I hereby grant you the right to wear a special sign of honour, acknowledged by the academy of Edron. Since you are a woman, I guess you don't want manly stuff. There you go.",
+				"I hereby grant you the right to wear a special sign of honour, acknowledged by the academy of {Edron}. Since you are a woman, I guess you don't want manly stuff. There you go.",
 			}, npc, creature, 100)
 			player:addOutfitAddon(138, 2) -- female mage addon
 			player:addOutfitAddon(141, 2) -- female summoner addon
@@ -146,39 +146,39 @@ node11:addChildKeyword({ "yes" }, StdModule.learnSpell, { npcHandler = npcHandle
 local node12 = keywordHandler:addKeyword({ "wrath of nature" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to learn {wrath of nature} magic spell for 6000 gold?" })
 node12:addChildKeyword({ "yes" }, StdModule.learnSpell, { npcHandler = npcHandler, premium = false, spellName = "wrath of nature", vocation = { 2, 6 }, price = 6000, level = 55 })
 
-keywordHandler:addKeyword({ "spells" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I can teach you {support} and {attack} spells. What kind of spell do you wish to learn? I can also tell you which spells are available at your {level}." })
-keywordHandler:addKeyword({ "support" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Support spells: {Blood Rage} (Knight), {Protector} (Knight), {Sharpshooter} (Paladin), {Swift Foot} (Paladin)." })
-keywordHandler:addKeyword({ "attack" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Attack spells: {Eternal Winter} (Druid), {Hell's Core} (Sorcerer), {Rage of the Skies} (Sorcerer), {Ultimate Energy Strike} (Sorcerer), {Ultimate Flame Strike} (Sorcerer), {Ultimate Ice Strike} (Druid), {Ultimate Terra Strike} (Druid), {Wrath of Nature} (Druid)." })
+keywordHandler:addKeyword({ "spells" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I can teach you {support} and {attack} {spells}. What kind of spell do you wish to learn? I can also tell you which {spells} are available at your {level}." })
+keywordHandler:addKeyword({ "support" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "{Support} {spells}: {Blood Rage} (Knight), {Protector} (Knight), {Sharpshooter} (Paladin), {Swift Foot} (Paladin)." })
+keywordHandler:addKeyword({ "attack" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "{Attack} {spells}: {Eternal Winter} (Druid), {Hell's Core} (Sorcerer), {Rage of the Skies} (Sorcerer), {Ultimate Energy Strike} (Sorcerer), {Ultimate Flame Strike} (Sorcerer), {Ultimate Ice Strike} (Druid), {Ultimate Terra Strike} (Druid), {Wrath of Nature} (Druid)." })
 
-local nodeLevels = keywordHandler:addKeyword({ "level" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I have spells for level {100}, {90}, {60} and {55}." })
+local nodeLevels = keywordHandler:addKeyword({ "level" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I have {spells} for {level} {100}, {90}, {60} and {55}." })
 
-nodeLevels:addChildKeyword({ "100" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 100 I have {Ultimate Energy Strike} for 15000 gold and {Ultimate Ice Strike} for 15000 gold." })
-nodeLevels:addChildKeyword({ "90" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 90 I have {Ultimate Flame Strike} for 15000 gold and {Ultimate Terra Strike} for 15000 gold." })
-nodeLevels:addChildKeyword({ "60" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 60 I have {Blood Rage} for 8000 gold, {Eternal Winter} for 8000 gold, {Hell's Core} for 8000 gold and {Sharpshooter} for 8000 gold." })
-nodeLevels:addChildKeyword({ "55" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 55 I have {Protector} for 6000 gold, {Rage of the Skies} for 6000 gold, {Swift Foot} for 6000 gold and {Wrath of Nature} for 6000 gold." })
+nodeLevels:addChildKeyword({ "100" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For {level} 100 I have {Ultimate Energy Strike} for 15000 gold and {Ultimate Ice Strike} for 15000 gold." })
+nodeLevels:addChildKeyword({ "90" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For {level} 90 I have {Ultimate Flame Strike} for 15000 gold and {Ultimate Terra Strike} for 15000 gold." })
+nodeLevels:addChildKeyword({ "60" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For {level} 60 I have {Blood Rage} for 8000 gold, {Eternal Winter} for 8000 gold, {Hell's Core} for 8000 gold and {Sharpshooter} for 8000 gold." })
+nodeLevels:addChildKeyword({ "55" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For {level} 55 I have {Protector} for 6000 gold, {Rage of the Skies} for 6000 gold, {Swift Foot} for 6000 gold and {Wrath of Nature} for 6000 gold." })
 
 
 -- npc-converter additions (add-only merge; per-line provenance in report.md)
 keywordHandler:addKeyword({ "army" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "They rely too much on their brawn instead of their brain." })
-keywordHandler:addKeyword({ "carlin" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Carlin's druids waste the influence they have in enviromentalism." })
+keywordHandler:addKeyword({ "carlin" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "{Carlin}'s druids waste the influence they have in enviromentalism." })
 keywordHandler:addKeyword({ "edron" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Sciences are thriving on this isle." })
-keywordHandler:addKeyword({ "eremo" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "He is an old and wise man that has seen a lot of Tibia. He is also one of the best magicians. Visit him on his little island." })
+keywordHandler:addKeyword({ "eremo" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "He is an old and wise man that has seen a lot of {Tibia}. He is also one of the best magicians. {Visit} him on his little island." })
 keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You will need no weapon if you manipulate the essence of magic." })
 keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "A fallen sorcerer, indeed. What a shame." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am a teacher of the most powerful spells in Tibia." })
-keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "King Tibianus III was the founder of our academy." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am a teacher of the most powerful {spells} in {Tibia}." })
+keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "{King} {Tibianus} III was the founder of our academy." })
 keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I am known in this world as Zoltan." })
-keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I have no time for chit chat." })
-keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I have no time for chit chat." })
-keywordHandler:addKeyword({ "rumo" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I have no time for chit chat." })
-keywordHandler:addKeyword({ "rumors" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I have no time for chit chat." })
+keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I have no {time} for chit chat." })
+keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I have no {time} for chit chat." })
+keywordHandler:addKeyword({ "rumo" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I have no {time} for chit chat." })
+keywordHandler:addKeyword({ "rumors" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I have no {time} for chit chat." })
 keywordHandler:addKeyword({ "spellbook" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Don't bother me with that. Ask in the shops for it." })
-keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Thais is a place of barbary." })
+keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "{Thais} is a place of barbary." })
 keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "There is still much left to be explored in this world." })
-keywordHandler:addKeyword({ "tibianus" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "King Tibianus III was the founder of our academy." })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "It's |TIME|." })
-keywordHandler:addKeyword({ "visit" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You should visit Eremo on his little island. Just ask Pemaret on Cormaya for passage." })
-keywordHandler:addKeyword({ "yenny" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Yenny? Which Yenny? That is a common name." })
+keywordHandler:addKeyword({ "tibianus" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "{King} {Tibianus} III was the founder of our academy." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "It's |{TIME}|." })
+keywordHandler:addKeyword({ "visit" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "You should {visit} {Eremo} on his little island. Just ask Pemaret on Cormaya for passage." })
+keywordHandler:addKeyword({ "yenny" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "{Yenny}? Which {Yenny}? That is a common {name}." })
 npcHandler:setMessage(MESSAGE_GREET, "Welcome |PLAYERNAME|, student of the arcane arts. I teach the fiercest {spells} available.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Use your knowledge wisely, |PLAYERNAME|.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Use your knowledge wisely.")

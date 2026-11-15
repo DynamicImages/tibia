@@ -59,7 +59,7 @@ local config = {
 		storageValue = 1,
 		text = {
 			"Have you really managed to fulfil the task and brought me 100 pieces of ape fur?",
-			"Only ape fur is good enough to touch the feet of our Caliph.",
+			"Only ape fur is good enough to touch the feet of our {Caliph}.",
 			"Ahhh, this softness! I'm impressed, |PLAYERNAME|. You're on the best way to earn that turban. Now, please retrieve 100 fish fins.",
 		},
 	},
@@ -120,16 +120,16 @@ local function creatureSayCallback(npc, creature, type, message)
 		end
 	elseif MsgContains(message, "scarab cheese") then
 		if player:getStorageValue(Storage.Quest.U8_1.TheTravellingTrader.Mission03) == 1 then
-			npcHandler:say("Let me cover my nose before I get this for you... Would you REALLY like to buy scarab cheese for 100 gold?", npc, creature)
+			npcHandler:say("Let me cover my nose before I get this for you... Would you REALLY like to {buy} scarab cheese for 100 gold?", npc, creature)
 		elseif player:getStorageValue(Storage.Quest.U8_1.TheTravellingTrader.Mission03) == 2 then
-			npcHandler:say("Oh the last cheese molded? Would you like to buy another one for 100 gold?", npc, creature)
+			npcHandler:say("Oh the last cheese molded? Would you like to {buy} another one for 100 gold?", npc, creature)
 		end
 		npcHandler:setTopic(playerId, 4)
 	elseif MsgContains(message, "yes") then
 		if npcHandler:getTopic(playerId) == 1 then
 			npcHandler:say({
-				"Alright, then listen to the following requirements. We are currently in dire need of ape fur since the Caliph has requested a new bathroom carpet. ...",
-				"Thus, please bring me 100 pieces of ape fur. Secondly, it came to our ears that the explorer society has discovered a new undersea race of fishmen. ...",
+				"Alright, then listen to the following requirements. We are currently in dire need of ape fur since the {Caliph} has requested a {new} bathroom carpet. ...",
+				"Thus, please bring me 100 pieces of ape fur. Secondly, it came to our ears that the explorer society has discovered a {new} undersea race of fishmen. ...",
 				"Their fins are said to allow humans to walk on water! Please bring us 100 of these fish fin. ...",
 				"Third, if the plan of walking on water should fail, we need enchanted chicken wings to prevent the testers from drowning. Please bring me two. ...",
 				"Last but not least, just drop by with 100 pieces of blue cloth and I will happily show you how to make a turban. ...",
@@ -180,34 +180,34 @@ local function onReleaseFocus(npc, creature)
 	topic[playerId] = nil
 end
 
-keywordHandler:addKeyword({ "drink" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you lemonade, camel milk, and water. If you'd like to see my offers, ask me for a {trade}." })
-keywordHandler:addKeyword({ "food" }, StdModule.say, { npcHandler = npcHandler, text = "Are you looking for food? I have bread, cheese, ham, and meat. If you'd like to see my offers, ask me for a {trade}." })
+keywordHandler:addKeyword({ "drink" }, StdModule.say, { npcHandler = npcHandler, text = "I can {offer} you lemonade, camel milk, and water. If you'd like to see my {offers}, ask me for a {trade}." })
+keywordHandler:addKeyword({ "food" }, StdModule.say, { npcHandler = npcHandler, text = "Are you looking for {food}? I have bread, cheese, ham, and meat. If you'd like to see my {offers}, ask me for a {trade}." })
 
 
 -- npc-converter additions (add-only merge; per-line provenance in report.md)
-keywordHandler:addKeyword({ "buy" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you food and drinks." })
-keywordHandler:addKeyword({ "caliph" }, StdModule.say, { npcHandler = npcHandler, text = "Sadly the caliph does not visit this humble place." })
+keywordHandler:addKeyword({ "buy" }, StdModule.say, { npcHandler = npcHandler, text = "I can {offer} you {food} and {drinks}." })
+keywordHandler:addKeyword({ "caliph" }, StdModule.say, { npcHandler = npcHandler, text = "Sadly the {caliph} does not visit this humble place." })
 keywordHandler:addKeyword({ "carlin" }, StdModule.say, { npcHandler = npcHandler, text = "At least they shun alcohol over there." })
-keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you food and drinks." })
-keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you food and drinks." })
+keywordHandler:addKeyword({ "do you have" }, StdModule.say, { npcHandler = npcHandler, text = "I can {offer} you {food} and {drinks}." })
+keywordHandler:addKeyword({ "do you sell" }, StdModule.say, { npcHandler = npcHandler, text = "I can {offer} you {food} and {drinks}." })
 keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "Some foolish adventurers seek for it in the haunted ruins of Drefia." })
-keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, text = "Travellers talked to me about his evilness. Thrice damned be his name." })
-keywordHandler:addKeyword({ "frodo" }, StdModule.say, { npcHandler = npcHandler, text = "He's my cousin and lives in Thais." })
-keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you food and drinks." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am the owner of this tavern, this oasis for the thirst, home of shadow and relaxation." })
-keywordHandler:addKeyword({ "kazzan" }, StdModule.say, { npcHandler = npcHandler, text = "Sadly the caliph does not visit this humble place." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Miraia." })
+keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, text = "Travellers talked to me about his evilness. Thrice damned be his {name}." })
+keywordHandler:addKeyword({ "frodo" }, StdModule.say, { npcHandler = npcHandler, text = "He's my cousin and lives in {Thais}." })
+keywordHandler:addKeyword({ "have" }, StdModule.say, { npcHandler = npcHandler, text = "I can {offer} you {food} and {drinks}." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am the owner of this {tavern}, this oasis for the thirst, home of shadow and relaxation." })
+keywordHandler:addKeyword({ "kazzan" }, StdModule.say, { npcHandler = npcHandler, text = "Sadly the {caliph} does not visit this humble place." })
+keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My {name} is Miraia." })
 keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, just listen to the tales told by the other visitors." })
 keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, just listen to the tales told by the other visitors." })
-keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you food and drinks." })
+keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I can {offer} you {food} and {drinks}." })
 keywordHandler:addKeyword({ "rumo" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, just listen to the tales told by the other visitors." })
 keywordHandler:addKeyword({ "rumor" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, just listen to the tales told by the other visitors." })
 keywordHandler:addKeyword({ "rumour" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, just listen to the tales told by the other visitors." })
-keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you food and drinks." })
-keywordHandler:addKeyword({ "tavern" }, StdModule.say, { npcHandler = npcHandler, text = "I am the owner of this tavern, this oasis for the thirst, home of shadow and relaxation." })
-keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, text = "Thais is a place of evil and corruption." })
+keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "I can {offer} you {food} and {drinks}." })
+keywordHandler:addKeyword({ "tavern" }, StdModule.say, { npcHandler = npcHandler, text = "I am the owner of this {tavern}, this oasis for the thirst, home of shadow and relaxation." })
+keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, text = "{Thais} is a place of evil and corruption." })
 keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "Here we are far away from the temptations of the world." })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Don't worry about time right now." })
+keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Don't worry about {time} right now." })
 npcHandler:setMessage(MESSAGE_GREET, "Daraman's blessings, |PLAYERNAME|. Welcome to the Enlightened Oasis. Sit down, have a {drink} or some {food}!")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Daraman's blessings. Come back soon.")
 

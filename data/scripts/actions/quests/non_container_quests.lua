@@ -9,6 +9,8 @@ local quests = {
 	[56002] = { {count = 1, id = 3379} }, -- Rookgaard Doublet Quest -- Reward: Doublet
     [64131] = { {count = 1, id = 2984} }, -- Rookgaard Wasp Tower -- Reward: Honeyflower
     [65201] = { {count = 1, id = 2972, aid = 3980} }, -- Deeper Fibula Small Hole -- Reward: Deeper Fibula Key (Golden Key 3980)
+	[20003] = { {count = 1, id = 2822, text = "The map shows the original floor plan of this mine. You recognise your position and that the shaft to the south actually would reach much further. (In the lower right corner someone scribbled a note how to use the hoist on the first mine floor.)"} }, -- Formorgar Mines Hoist Quest Pile of Bones -- Reward: Map (2822)
+	[20004] = { {count = 1, id = 2820, text = ".... the lever points to the left, the hoist will bring you one level higher. If it points to the right you will go one level deeper. These are the construction plans of the hoist. You now understand the mechanism and can use it according to your wishes."} }, -- Formorgar Mines Hoist Quest Box -- Reward: Instructions (2820)
 }
 
 -- Quest-log stage (PlayerStorageKeys.blackKnightQuest) reached when the chest is looted.
@@ -19,6 +21,14 @@ local blackKnightQuestStages = {
 	[55001] = 1,
 	[55002] = 3,
 	[55003] = 3,
+}
+
+-- Formorgar Mines Hoist Quest progression: the hoist movement gates on
+-- BOTH storages (Canary movements_hoist.lua). The generic handler sets
+-- storage[uid]=1; these are the quest storages the hoist checks.
+local formorgarHoistStorages = {
+	[20003] = Storage.Quest.U8_0.TheIceIslands.FormorgarMinesHoistSkeleton,
+	[20004] = Storage.Quest.U8_0.TheIceIslands.FormorgarMinesHoistChest,
 }
 
 local action = Action()
@@ -58,6 +68,9 @@ function action.onUse(player, nonContainer, fromPosition, target, toPosition, is
 		if item.aid then
 			key:setActionId(item.aid)
 		end
+		if item.text then
+			key:setText(item.text)
+		end
 
         if contentDescription == "" then
             contentDescription = ItemType(item.id):getName()
@@ -68,6 +81,12 @@ function action.onUse(player, nonContainer, fromPosition, target, toPosition, is
 
     player:setStorageValue(questId, 1)
     player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("You have found a %s.", contentDescription))
+
+    -- Formorgar Mines Hoist Quest progression
+    local hoistStorage = formorgarHoistStorages[questId]
+    if hoistStorage then
+        player:setStorageValue(hoistStorage, 1)
+    end
 
     -- Black Knight Quest log progression
     local questLogStage = blackKnightQuestStages[questId]

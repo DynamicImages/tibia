@@ -22,7 +22,16 @@ function closingDoor.onStepIn(creature, item, position, fromPosition)
 
     for index, value in ipairs(QuestDoorTable) do
 		 if value.openDoor == item.itemid then
-			if player:getStorageValue(item.actionid) ~= -1 then
+			-- 2026-11-15 (hourly run 134): align with questDoor.onUse
+			-- (doors.lua), which opens for storage != -1 OR group
+			-- access. Without the access exemption here, a god
+			-- without the storage was opened onto the door tile by
+			-- onUse and then bounced to their login tile by this
+			-- handler with the "sealed" message (run 133 diags +
+			-- instrumented TFS log: access=true, OPEN branch,
+			-- stepIn from=login pos). Staff pass both handlers now;
+			-- the anti-carry guard still binds group-1 players.
+			if player:getStorageValue(item.actionid) ~= -1 or player:getGroup():getAccess() then
 				return true
 			else
 				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The door seems to be sealed against unwanted intruders.")
@@ -45,7 +54,12 @@ function closingDoor.onStepIn(creature, item, position, fromPosition)
 
 	for index, value in ipairs(LevelDoorTable) do
 		 if value.openDoor == item.itemid then
-			if item.actionid > 0 and player:getLevel() >= item.actionid - 1000 then
+			-- 2026-11-15 (hourly run 134): same alignment as the quest
+			-- branch above — levelDoor.onUse also opens for group
+			-- access, so this handler must admit staff too, or a god
+			-- is opened onto the tile and bounced with "Only the
+			-- worthy may pass."
+			if item.actionid > 0 and (player:getLevel() >= item.actionid - 1000 or player:getGroup():getAccess()) then
 				return true
 			else
 				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Only the worthy may pass.")

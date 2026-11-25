@@ -66832,4 +66832,252 @@
 <spawn centerx="32330" centery="31782" centerz="6" radius="1">
 		<npc name="Rashid" x="0" y="0" z="6" spawntime="60" />
 	</spawn>
+       Fire Axe DL spawn restoration: 94 missing dragon-family
+       spawns from J.Dre map-spawn.xml (run-349 part 1 section G),
+       tile-verified on J.Dre + OUR OTBM this run.
+       Deploy needs a W50 window + prover test. Merge into
+       data/world/World-spawn.xml only in that window. -->
+    <spawn centerx="33106" centery="31088" centerz="11" radius="1">
+      <monster name="Dragon" x="1" y="1" z="11" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33131" centery="31302" centerz="7" radius="3">
+      <monster name="Dragon" x="0" y="0" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33141" centery="31281" centerz="7" radius="3">
+      <monster name="Dragon" x="2" y="1" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33159" centery="31269" centerz="7" radius="3">
+      <monster name="Dragon" x="0" y="2" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33161" centery="31306" centerz="7" radius="3">
+      <monster name="Dragon" x="1" y="-2" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33166" centery="31324" centerz="7" radius="3">
+      <monster name="Dragon" x="1" y="2" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33182" centery="31282" centerz="7" radius="3">
+      <monster name="Dragon" x="-1" y="1" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33192" centery="31271" centerz="7" radius="3">
+      <monster name="Dragon" x="2" y="-1" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33192" centery="31299" centerz="7" radius="3">
+      <monster name="Dragon" x="1" y="-1" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33193" centery="31319" centerz="7" radius="3">
+      <monster name="Dragon" x="1" y="0" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33201" centery="31286" centerz="7" radius="3">
+      <monster name="Dragon" x="-2" y="-1" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33212" centery="31306" centerz="7" radius="3">
+      <monster name="Dragon" x="2" y="1" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33212" centery="31327" centerz="7" radius="3">
+      <monster name="Dragon" x="2" y="1" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33224" centery="31275" centerz="7" radius="3">
+      <monster name="Dragon" x="1" y="-2" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33234" centery="31309" centerz="7" radius="3">
+      <monster name="Dragon" x="2" y="-1" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33239" centery="31294" centerz="7" radius="3">
+      <monster name="Dragon" x="-1" y="0" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33242" centery="31272" centerz="7" radius="3">
+      <monster name="Dragon" x="0" y="0" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33252" centery="31305" centerz="7" radius="3">
+      <monster name="Dragon" x="-3" y="-1" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33253" centery="31281" centerz="7" radius="3">
+      <monster name="Dragon" x="1" y="0" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33265" centery="31305" centerz="7" radius="3">
+      <monster name="Dragon" x="1" y="0" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33280" centery="31274" centerz="7" radius="3">
+      <monster name="Dragon" x="-1" y="1" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33281" centery="31303" centerz="7" radius="3">
+      <monster name="Dragon" x="1" y="-1" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33284" centery="31320" centerz="7" radius="3">
+      <monster name="Dragon" x="1" y="-1" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33291" centery="31337" centerz="7" radius="3">
+      <monster name="Dragon" x="2" y="0" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33295" centery="31287" centerz="7" radius="3">
+      <monster name="Dragon" x="1" y="-1" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33302" centery="31276" centerz="7" radius="3">
+      <monster name="Dragon" x="-1" y="0" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33302" centery="31314" centerz="7" radius="3">
+      <monster name="Dragon" x="1" y="-1" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33032" centery="31208" centerz="7" radius="1">
+      <monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33053" centery="31148" centerz="7" radius="1">
+      <monster name="Dragon Hatchling" x="1" y="1" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33054" centery="31147" centerz="7" radius="1">
+      <monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33054" centery="31150" centerz="7" radius="1">
+      <monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33062" centery="31162" centerz="7" radius="1">
+      <monster name="Dragon Hatchling" x="0" y="1" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33063" centery="31165" centerz="7" radius="1">
+      <monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33064" centery="31141" centerz="7" radius="1">
+      <monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33066" centery="31243" centerz="7" radius="1">
+      <monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33066" centery="31245" centerz="7" radius="1">
+      <monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33068" centery="31140" centerz="7" radius="1">
+      <monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33068" centery="31247" centerz="7" radius="1">
+      <monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33078" centery="31180" centerz="7" radius="1">
+      <monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33078" centery="31199" centerz="7" radius="1">
+      <monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33084" centery="31201" centerz="7" radius="1">
+      <monster name="Dragon Hatchling" x="-1" y="1" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33084" centery="31250" centerz="7" radius="1">
+      <monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33086" centery="31253" centerz="7" radius="1">
+      <monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33090" centery="31108" centerz="10" radius="1">
+      <monster name="Dragon Hatchling" x="0" y="0" z="10" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33091" centery="31203" centerz="7" radius="1">
+      <monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33093" centery="31204" centerz="7" radius="1">
+      <monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33094" centery="31226" centerz="7" radius="1">
+      <monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33095" centery="31174" centerz="7" radius="1">
+      <monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33096" centery="31172" centerz="7" radius="1">
+      <monster name="Dragon Hatchling" x="-1" y="1" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33097" centery="31137" centerz="7" radius="1">
+      <monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33100" centery="31136" centerz="7" radius="1">
+      <monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33101" centery="31169" centerz="7" radius="1">
+      <monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33165" centery="31263" centerz="10" radius="1">
+      <monster name="Dragon Hatchling" x="1" y="0" z="10" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33218" centery="31223" centerz="7" radius="1">
+      <monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33221" centery="31222" centerz="7" radius="1">
+      <monster name="Dragon Hatchling" x="-1" y="1" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33252" centery="31202" centerz="7" radius="1">
+      <monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33254" centery="31202" centerz="7" radius="1">
+      <monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33257" centery="31239" centerz="7" radius="1">
+      <monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33259" centery="31198" centerz="7" radius="1">
+      <monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33260" centery="31199" centerz="7" radius="1">
+      <monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33277" centery="31194" centerz="7" radius="1">
+      <monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33292" centery="31169" centerz="7" radius="1">
+      <monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33296" centery="31210" centerz="8" radius="1">
+      <monster name="Dragon Hatchling" x="0" y="1" z="8" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33061" centery="31123" centerz="12" radius="1">
+      <monster name="Dragon Lord" x="1" y="0" z="12" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33066" centery="31122" centerz="10" radius="1">
+      <monster name="Dragon Lord" x="0" y="0" z="10" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33073" centery="31097" centerz="10" radius="1">
+      <monster name="Dragon Lord" x="0" y="0" z="10" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33076" centery="31087" centerz="10" radius="1">
+      <monster name="Dragon Lord" x="0" y="0" z="10" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33082" centery="31078" centerz="11" radius="1">
+      <monster name="Dragon Lord" x="1" y="0" z="11" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33082" centery="31108" centerz="10" radius="1">
+      <monster name="Dragon Lord" x="0" y="0" z="10" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33083" centery="31098" centerz="11" radius="1">
+      <monster name="Dragon Lord" x="1" y="0" z="11" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33092" centery="31093" centerz="11" radius="1">
+      <monster name="Dragon Lord" x="1" y="0" z="11" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33095" centery="31104" centerz="11" radius="1">
+      <monster name="Dragon Lord" x="1" y="0" z="11" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33104" centery="31091" centerz="11" radius="1">
+      <monster name="Dragon Lord" x="1" y="0" z="11" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33106" centery="31088" centerz="11" radius="1">
+      <monster name="Dragon Lord" x="1" y="0" z="11" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33052" centery="31099" centerz="10" radius="1">
+      <monster name="Dragon Lord Hatchling" x="0" y="0" z="10" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33055" centery="31116" centerz="10" radius="1">
+      <monster name="Dragon Lord Hatchling" x="0" y="0" z="10" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33066" centery="31096" centerz="10" radius="1">
+      <monster name="Dragon Lord Hatchling" x="0" y="0" z="10" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33069" centery="31116" centerz="10" radius="1">
+      <monster name="Dragon Lord Hatchling" x="0" y="0" z="10" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33082" centery="31095" centerz="11" radius="1">
+      <monster name="Dragon Lord Hatchling" x="1" y="0" z="11" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33095" centery="31094" centerz="11" radius="1">
+      <monster name="Dragon Lord Hatchling" x="1" y="0" z="11" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33109" centery="31105" centerz="10" radius="1">
+      <monster name="Dragon Lord Hatchling" x="0" y="0" z="10" spawntime="60"/>
+    </spawn>
 </spawns>

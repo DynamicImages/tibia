@@ -4671,8 +4671,8 @@
   <spawn centerx="33273" centery="31277" centerz="5" radius="2">
     <monster name="Dragon Lord Hatchling" x="-2" y="2" z="5" spawntime="60"/>
   </spawn>
-  <spawn centerx="32817" centery="31278" centerz="5" radius="1">
-    <npc name="Karith" x="-1" y="-1" z="5" spawntime="60"/>
+  <spawn centerx="32818" centery="31278" centerz="5" radius="1">
+    <npc name="Karith" x="0" y="0" z="5" spawntime="60"/>
   </spawn>
   <spawn centerx="33080" centery="31278" centerz="5" radius="1">
     <monster name="Lizard Zaogun" x="1" y="0" z="5" spawntime="60"/>
@@ -6952,8 +6952,8 @@
   <spawn centerx="32803" centery="31269" centerz="6" radius="2">
     <npc name="Guide Edna" x="1" y="0" z="6" spawntime="60"/>
   </spawn>
-  <spawn centerx="32804" centery="31271" centerz="6" radius="3">
-    <npc name="Captain Cookie" x="0" y="-1" z="6" spawntime="60"/>
+  <spawn centerx="32804" centery="31277" centerz="6" radius="3">
+    <npc name="Captain Cookie" x="0" y="0" z="6" spawntime="60"/>
   </spawn>
   <spawn centerx="33230" centery="31271" centerz="6" radius="4">
     <monster name="Dragon Hatchling" x="1" y="2" z="6" spawntime="60"/>
@@ -7793,8 +7793,8 @@
   <spawn centerx="32992" centery="32069" centerz="6" radius="1">
     <npc name="Borkas" x="0" y="-1" z="6" spawntime="61"/>
   </spawn>
-  <spawn centerx="32947" centery="32071" centerz="6" radius="4">
-    <npc name="Arnold" x="1" y="-1" z="6" spawntime="61"/>
+  <spawn centerx="32948" centery="32070" centerz="6" radius="4">
+    <npc name="Arnold" x="0" y="0" z="6" spawntime="61"/>
   </spawn>
   <spawn centerx="32729" centery="32073" centerz="6" radius="2">
     <monster name="Wyvern" x="0" y="-1" z="6" spawntime="60"/>
@@ -7921,11 +7921,11 @@
   <spawn centerx="32405" centery="32201" centerz="6" radius="3">
     <npc name="Gregor" x="1" y="0" z="6" spawntime="60"/>
   </spawn>
-  <spawn centerx="32319" centery="32206" centerz="6" radius="1">
-    <npc name="Guide Luke" x="1" y="0" z="6" spawntime="60"/>
+  <spawn centerx="32319" centery="32208" centerz="6" radius="1">
+    <npc name="Guide Luke" x="0" y="0" z="6" spawntime="60"/>
   </spawn>
-  <spawn centerx="32337" centery="32206" centerz="6" radius="1">
-    <npc name="Black Bert" x="1" y="0" z="6" spawntime="60"/>
+  <spawn centerx="32340" centery="32206" centerz="6" radius="1">
+    <npc name="Black Bert" x="0" y="0" z="6" spawntime="60"/>
   </spawn>
   <spawn centerx="33052" centery="32206" centerz="6" radius="2">
     <monster name="Elf Scout" x="0" y="-1" z="6" spawntime="60"/>
@@ -8070,8 +8070,8 @@
     <monster name="Novice Of The Cult" x="-3" y="0" z="6" spawntime="60"/>
     <monster name="Novice Of The Cult" x="0" y="3" z="6" spawntime="60"/>
   </spawn>
-  <spawn centerx="32532" centery="32777" centerz="6" radius="2">
-    <npc name="Guide Tiko" x="-1" y="0" z="6" spawntime="60"/>
+  <spawn centerx="32531" centery="32777" centerz="6" radius="2">
+    <npc name="Guide Tiko" x="0" y="0" z="6" spawntime="60"/>
   </spawn>
   <spawn centerx="32425" centery="32784" centerz="6" radius="3">
     <monster name="Novice Of The Cult" x="0" y="-2" z="6" spawntime="60"/>
@@ -9380,7 +9380,7 @@
   <spawn centerx="33323" centery="31094" centerz="7" radius="1">
     <monster name="Lizard High Guard" x="1" y="0" z="7" spawntime="60"/>
   </spawn>
-  <spawn centerx="32227" centery="31095" centerz="7" radius="1">
+  <spawn centerx="32228" centery="31096" centerz="7" radius="1">
     <npc name="Halvar" x="0" y="0" z="7" spawntime="60"/>
   </spawn>
   <spawn centerx="32850" centery="31095" centerz="7" radius="3">
@@ -11256,8 +11256,8 @@
     <monster name="Barbarian Headsplitter" x="-1" y="0" z="7" spawntime="60"/>
     <monster name="Barbarian Headsplitter" x="2" y="0" z="7" spawntime="60"/>
   </spawn>
-  <spawn centerx="32789" centery="31226" centerz="7" radius="2">
-    <npc name="Timothy" x="0" y="-1" z="7" spawntime="60"/>
+  <spawn centerx="32787" centery="31226" centerz="7" radius="2">
+    <npc name="Timothy" x="0" y="0" z="7" spawntime="60"/>
   </spawn>
   <spawn centerx="33051" centery="31226" centerz="7" radius="1">
     <monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60"/>
@@ -11546,8 +11546,8 @@
     <monster name="Frost Giant" x="5" y="1" z="7" spawntime="59"/>
     <monster name="Frost Giant" x="-2" y="3" z="7" spawntime="59"/>
   </spawn>
-  <spawn centerx="32814" centery="31247" centerz="7" radius="1">
-    <npc name="Lisander" x="0" y="-1" z="7" spawntime="60"/>
+  <spawn centerx="32813" centery="31243" centerz="7" radius="1">
+    <npc name="Lisander" x="0" y="0" z="7" spawntime="60"/>
   </spawn>
   <spawn centerx="33118" centery="31247" centerz="7" radius="1">
     <monster name="Lizard High Guard" x="1" y="0" z="7" spawntime="60"/>
@@ -13866,8 +13866,8 @@
   <spawn centerx="32128" centery="31660" centerz="7" radius="1">
     <npc name="Anderson" x="-1" y="0" z="7" spawntime="60"/>
   </spawn>
-  <spawn centerx="32669" centery="31660" centerz="7" radius="2">
-    <npc name="Anerui" x="0" y="1" z="7" spawntime="61"/>
+  <spawn centerx="32669" centery="31661" centerz="7" radius="2">
+    <npc name="Anerui" x="0" y="0" z="7" spawntime="61"/>
   </spawn>
   <spawn centerx="33204" centery="31660" centerz="7" radius="1">
     <monster name="Squirrel" x="1" y="0" z="7" spawntime="60"/>
@@ -13988,8 +13988,8 @@
   <spawn centerx="33211" centery="31713" centerz="7" radius="1">
     <monster name="Poacher" x="1" y="-1" z="7" spawntime="60"/>
   </spawn>
-  <spawn centerx="32661" centery="31716" centerz="7" radius="3">
-    <npc name="Ceiron" x="0" y="-1" z="7" spawntime="61"/>
+  <spawn centerx="32661" centery="31715" centerz="7" radius="3">
+    <npc name="Ceiron" x="0" y="0" z="7" spawntime="61"/>
   </spawn>
   <spawn centerx="33154" centery="31716" centerz="7" radius="1">
     <monster name="Wisp" x="1" y="-1" z="7" spawntime="60"/>
@@ -14162,8 +14162,8 @@
   <spawn centerx="33173" centery="31800" centerz="7" radius="1">
     <npc name="Ebenizer" x="0" y="1" z="7" spawntime="60"/>
   </spawn>
-  <spawn centerx="33278" centery="31805" centerz="7" radius="3">
-    <npc name="Telas" x="-2" y="-1" z="7" spawntime="60"/>
+  <spawn centerx="33276" centery="31804" centerz="7" radius="3">
+    <npc name="Telas" x="0" y="0" z="7" spawntime="60"/>
   </spawn>
   <spawn centerx="32335" centery="31806" centerz="7" radius="1">
     <npc name="Sarina" x="1" y="1" z="7" spawntime="60"/>
@@ -14433,8 +14433,8 @@
   <spawn centerx="32378" centery="32200" centerz="7" radius="2">
     <npc name="Gorn" x="-1" y="0" z="7" spawntime="60"/>
   </spawn>
-  <spawn centerx="32362" centery="32204" centerz="7" radius="1">
-    <npc name="Frodo" x="1" y="0" z="7" spawntime="60"/>
+  <spawn centerx="32355" centery="32209" centerz="7" radius="1">
+    <npc name="Frodo" x="0" y="0" z="7" spawntime="60"/>
   </spawn>
   <spawn centerx="32985" centery="32208" centerz="7" radius="2">
     <monster name="Wisp" x="1" y="1" z="7" spawntime="60"/>
@@ -14442,8 +14442,8 @@
   <spawn centerx="33010" centery="32208" centerz="7" radius="1">
     <monster name="Wisp" x="1" y="-1" z="7" spawntime="60"/>
   </spawn>
-  <spawn centerx="32369" centery="32212" centerz="7" radius="1">
-    <npc name="Aruda" x="0" y="-1" z="7" spawntime="60"/>
+  <spawn centerx="32369" centery="32211" centerz="7" radius="1">
+    <npc name="Aruda" x="0" y="0" z="7" spawntime="60"/>
   </spawn>
   <spawn centerx="32959" centery="32214" centerz="7" radius="2">
     <monster name="Blue Butterfly" x="2" y="-1" z="7" spawntime="60"/>
@@ -14474,11 +14474,11 @@
   <spawn centerx="32388" centery="32228" centerz="7" radius="3">
     <npc name="Donald McRonald" x="1" y="1" z="7" spawntime="60"/>
   </spawn>
-  <spawn centerx="32348" centery="32230" centerz="7" radius="1">
-    <npc name="Naji" x="1" y="0" z="7" spawntime="60"/>
+  <spawn centerx="32342" centery="32228" centerz="7" radius="1">
+    <npc name="Naji" x="0" y="0" z="7" spawntime="60"/>
   </spawn>
-  <spawn centerx="32369" centery="32237" centerz="7" radius="3">
-    <npc name="Quentin" x="0" y="-1" z="7" spawntime="60"/>
+  <spawn centerx="32369" centery="32240" centerz="7" radius="3">
+    <npc name="Quentin" x="0" y="0" z="7" spawntime="60"/>
   </spawn>
   <spawn centerx="32391" centery="32238" centerz="7" radius="3">
     <npc name="Sherry McRonald" x="0" y="-1" z="7" spawntime="60"/>
@@ -15793,8 +15793,8 @@
   <spawn centerx="32639" centery="32839" centerz="7" radius="1">
     <monster name="Butterfly" x="1" y="0" z="7" spawntime="60"/>
   </spawn>
-  <spawn centerx="32197" centery="32841" centerz="7" radius="3">
-    <npc name="Cameron" x="-1" y="-1" z="7" spawntime="60"/>
+  <spawn centerx="32196" centery="32840" centerz="7" radius="3">
+    <npc name="Cameron" x="0" y="0" z="7" spawntime="60"/>
   </spawn>
   <spawn centerx="32269" centery="32841" centerz="7" radius="1">
     <npc name="Charlotta" x="-1" y="0" z="7" spawntime="60"/>
@@ -16107,8 +16107,8 @@
     <monster name="Crimson Frog" x="2" y="3" z="7" spawntime="60"/>
     <monster name="Toad" x="4" y="3" z="7" spawntime="60"/>
   </spawn>
-  <spawn centerx="32164" centery="32941" centerz="7" radius="4">
-    <npc name="Jason" x="-1" y="0" z="7" spawntime="60"/>
+  <spawn centerx="32163" centery="32941" centerz="7" radius="4">
+    <npc name="Jason" x="0" y="0" z="7" spawntime="60"/>
   </spawn>
   <spawn centerx="32384" centery="32942" centerz="7" radius="3">
     <monster name="Toad" x="3" y="-2" z="7" spawntime="60"/>
@@ -21060,8 +21060,8 @@
     <monster name="Elf Scout" x="-1" y="2" z="9" spawntime="60"/>
     <monster name="Elf Scout" x="2" y="2" z="9" spawntime="60"/>
   </spawn>
-  <spawn centerx="32329" centery="32248" centerz="9" radius="1">
-    <npc name="Henricus" x="-1" y="0" z="9" spawntime="0"/>
+  <spawn centerx="32316" centery="32267" centerz="8" radius="1">
+    <npc name="Henricus" x="0" y="0" z="8" spawntime="0"/>
   </spawn>
   <spawn centerx="33254" centery="32260" centerz="9" radius="1">
     <monster name="Carrion Worm" x="-1" y="-1" z="9" spawntime="60"/>
@@ -32109,7 +32109,7 @@
   <spawn centerx="32063" centery="32180" centerz="7" radius="3">
     <npc name="Al Dee" x="0" y="0" z="7" spawntime="60"/>
   </spawn>
-  <spawn centerx="32034" centery="32187" centerz="7" radius="3">
+  <spawn centerx="32033" centery="32187" centerz="7" radius="3">
     <npc name="Loui" x="0" y="0" z="7" spawntime="60"/>
   </spawn>
   <spawn centerx="32103" centery="32195" centerz="7" radius="2">
@@ -32178,7 +32178,7 @@
   <spawn centerx="32102" centery="32129" centerz="4" radius="2">
     <npc name="Blind Orc" x="0" y="0" z="4" spawntime="90"/>
   </spawn>
-	<spawn centerx="33322" centery="31883" centerz="7" radius="1">
+	<spawn centerx="33327" centery="31882" centerz="7" radius="1">
 		<npc name="Eremo" x="0" y="0" z="7" spawntime="240" direction="2" />
 	</spawn>
 <spawn centerx="33360" centery="31397" centerz="9" radius="2">

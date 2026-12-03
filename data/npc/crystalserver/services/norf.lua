@@ -49,6 +49,20 @@ end
 local blessKeyword = keywordHandler:addKeyword({ "spiritual" }, StdModule.say, { npcHandler = npcHandler, text = "Here in the whiteflower temple you may receive the blessing of {spiritual} shielding. But we must ask of you to sacrifice |BLESSCOST| gold. Are you still interested?" })
 blessKeyword:addChildKeyword({ "yes" }, StdModule.bless, { npcHandler = npcHandler, text = "So receive the shielding of your spirit, pilgrim.", cost = "|BLESSCOST|", bless = 5 })
 blessKeyword:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "Ok. Suits me.", reset = true })
+-- Pilgrimage of Ashes (8.50): mission path, 1000 gp while on pilgrimage.
+-- Transcript: TibiaWiki Pilgrimage of Ashes Quest/Spoiler (read 2026-11-12).
+-- Offer fires only while on pilgrimage (storage 42511 == 1) and without
+-- the blessing; the yes-child grants via StdModule.bless at the flat
+-- pilgrimage price and marks the next sacred place on the player's map.
+local pilgrimageKeyword = keywordHandler:addKeyword({ "mission" }, StdModule.say, { npcHandler = npcHandler, text = "So you were sent on the {pilgrimage} of ashes... I see. Here in the whiteflower temple you may receive the blessing of {spiritual} shielding. But I still must ask of you to sacrifice 1000 gold. Are you still interested?" }, function(player)
+	return player:getStorageValue(Storage.Quest.U8_5.PilgrimageOfAshes.Questline) == 1 and not player:hasBlessing(5)
+end)
+pilgrimageKeyword:addChildKeyword({ "yes" }, StdModule.bless, { npcHandler = npcHandler, text = { "So receive the shielding of your spirit, pilgrim. This is the first of five available {blessings}. Let me tell you where you will find the second sacred place: ...", "North of Carlin lies a great stone circle. To the right of that, the druid Humphrey will provide you with the {embrace} of Tibia. I also mark the spot on your map. Good luck on your {pilgrimage}." }, cost = 1000, bless = 5, mark = { position = Position(32358, 31687, 6), id = MAPMARK_STAR, description = "Stone Circle" } })
+pilgrimageKeyword:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "Ok. Suits me.", reset = true })
+keywordHandler:addKeyword({ "mission" }, StdModule.say, { npcHandler = npcHandler, text = "You have already received the blessing of {spiritual} shielding." }, function(player)
+	return player:hasBlessing(5)
+end)
+keywordHandler:addKeyword({ "mission" }, StdModule.say, { npcHandler = npcHandler, text = "Speak with a city guide to begin the {pilgrimage} of ashes." })
 keywordHandler:addAliasKeyword({ "shield" })
 
 -- Healing

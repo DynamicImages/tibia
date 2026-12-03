@@ -126,4 +126,8 @@ monster.immunities = {
 	{ type = "bleed", condition = false },
 }
 
+monster.events = {
+	"BlackKnightQuestKill",
+}
+
 mType:register(monster)

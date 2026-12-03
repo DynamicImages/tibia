@@ -1327,6 +1327,36 @@ bool IOLoginData::savePlayerQueries(Player* player, const Player::BestiaryDirtyS
 			}
 		}
 
+		// DIAG-SAVE (run 263, diagnostic only, prover binary only): log the
+		// inventory snapshot captured at build time, so a lost container can
+		// be traced to the snapshot (empty here) vs the flush (present here,
+		// absent in DB). Remove before any live deploy.
+		{
+			std::string diag = fmt::format("[DIAG-SAVE] build guid={} name={} inv=[", player->getGUID(), player->getName());
+			bool first = true;
+			for (const auto& entry : itemList) {
+				if (!first) {
+					diag += ", ";
+				}
+				first = false;
+				diag += fmt::format("{}:{}", entry.first, entry.second->getID());
+				if (Container* c = entry.second->getContainer()) {
+					diag += "{";
+					bool cfirst = true;
+					for (const auto& ci : c->getItemList()) {
+						if (!cfirst) {
+							diag += ",";
+						}
+						cfirst = false;
+						diag += fmt::format("{}", ci->getID());
+					}
+					diag += "}";
+				}
+			}
+			diag += "]";
+			LOG_INFO(diag);
+		}
+
 		if (!saveItems(player, itemList, itemsQuery, propWriteStream)) {
 			return false;
 		}

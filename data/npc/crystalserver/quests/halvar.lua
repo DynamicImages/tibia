@@ -63,6 +63,19 @@ keywordHandler:addKeyword({ "general" }, StdModule.say, { npcHandler = npcHandle
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "My {job} is to explain about the {rules} and to get the {fee} from the competitors." })
 keywordHandler:addKeyword({ "mission" }, StdModule.say, { npcHandler = npcHandler, text = "Well I would rather call it an {Ultimate Challenge} than a {mission}." })
 
+-- Barbarian Arena price table (run 155, delivery turn): the serving
+-- Halvar references a global ARENA that exists nowhere on the fork —
+-- saying "fight" indexed nil and errored (prover TFS log, run 155).
+-- File-scope table with exactly the fields this callback uses
+-- (name / price / questLog); the pit scripts keep their own local
+-- copy with the creature lists + fee field. Prices + questLog keys
+-- match Canary's lib (price 1000/5000/10000, QuestLog 41153/41154/41155).
+local ARENA = {
+	[1] = { name = "Greenhorn", price = 1000, questLog = Storage.Quest.U8_0.BarbarianArena.QuestLogGreenhorn },
+	[2] = { name = "Scrapper", price = 5000, questLog = Storage.Quest.U8_0.BarbarianArena.QuestLogScrapper },
+	[3] = { name = "Warlord", price = 10000, questLog = Storage.Quest.U8_0.BarbarianArena.QuestLogWarlord },
+}
+
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()
@@ -99,6 +112,14 @@ local function creatureSayCallback(npc, creature, type, message)
 
 			if player:removeMoneyBank(ARENA[arenaId].price) then
 				player:setStorageValue(Storage.Quest.U8_0.BarbarianArena.PitDoor, 1)
+				-- Mirror the pay into the FLAT family (run 155, delivery
+				-- turn): the pit scripts + door table read flat Pit
+				-- (600295) / Arena (600294), this NPC reads U8_0
+				-- (41151/41152). Both families must agree or the paid
+				-- player bounces at the door/teleporter (Canary #3309
+				-- class: two writers, one state).
+				player:setStorageValue(Storage.SvargrondArena.Pit, 1)
+				player:setStorageValue(Storage.SvargrondArena.Arena, arenaId)
 				npcHandler:say("As you wish! You can pass the door now and enter the teleporter to the pits.", npc, creature)
 
 				local cStorage = ARENA[arenaId].questLog

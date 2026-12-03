@@ -69,6 +69,19 @@ local function creatureSayCallback(npc, creature, type, message)
 			-- callback previously answered nothing once the diary was handed in.
 			npcHandler:say("Thank you again for handing me that diary.", npc, creature)
 		end
+	elseif MsgContains(message, "passage") then
+		-- Leak (costello.npc:91): the abbot's permission grant, gated
+		-- on the investigation accepted (Diary == 1) and the warded-door
+		-- permission (Door == 1) — both set by the "fugio" yes-handler.
+		-- Sets AbbotPermission (62), read by Captain Jack. The old
+		-- static "passage" keyword (below) is deleted: keywords run
+		-- before the default callback, so it would swallow this branch.
+		if player:getStorageValue(Storage.Quest.U7_24.TheWhiteRavenMonastery.Diary) == 1 and player:getStorageValue(Storage.Quest.U7_24.TheWhiteRavenMonastery.Door) == 1 then
+			npcHandler:say("Oh of course, I will order Jack and the fisher Windtrouser to give you transportation if needed.", npc, creature)
+			player:setStorageValue(Storage.Quest.U7_24.TheWhiteRavenMonastery.AbbotPermission, 1)
+		else
+			npcHandler:say("You should not be here at all and I won't allow anyone to transport you from or to this {isle}.", npc, creature)
+		end
 	elseif MsgContains(message, "holy water") then
 		local cStorage = player:getStorageValue(Storage.Quest.U8_1.RestInHallowedGround.Questline)
 		if cStorage == 1 then
@@ -151,7 +164,6 @@ keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, 
 keywordHandler:addKeyword({ "tomb" }, StdModule.say, { npcHandler = npcHandler, text = "The {tombs} and crypts of the Thaian lineage are well protected deep beneath our abbey, {although} ... but surely this will not interest you." })
 keywordHandler:addKeyword({ "although" }, StdModule.say, { npcHandler = npcHandler, text = "In my dreams the dead are talking to me about torment and disturbance. But I might be {imagining} things." })
 keywordHandler:addKeyword({ "imagining" }, StdModule.say, { npcHandler = npcHandler, text = "Brother Fugio, the only one of our order who is allowed to enter the crypts, assures me everything is all right." })
-keywordHandler:addKeyword({ "passage" }, StdModule.say, { npcHandler = npcHandler, text = "You should not be here at all and I won't allow anyone to transport you from or to this isle." })
 keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, text = "Don't mention this servant of evil here." })
 keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "Sadly we have only little knowledge on this topic." })
 keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "Sorry, we rarely hear anything new here." })

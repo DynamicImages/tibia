@@ -1,21 +1,32 @@
 -- Hydra Egg Quest (Tiquanda hydra caves)
--- Registered on uniqueid: 15089 (the dedicated 7.4 "hydra-egg-quest.lua" chest uid).
+-- Registered on uniqueid: 12125 (the Hydra's Nest 5676 on our map at
+-- (32954,32695,8), aid 2001 -- the orts2 quest-system uid, whose entry
+-- grants the hydra egg; see research-inputs/orts2/data/actions/scripts/
+-- quests/system_orts.lua [12125] = {items = {{itemId = 4850}},
+-- storage = PlayerStorageKeys.HydraEggQuest}).
+--
+-- UID HISTORY (run 153, 2026-11-16): the 7.4 dedicated script used uid
+-- 15089 ("hydra-egg-quest.lua", storage 15089, reward 4850). A 4-map OTBM
+-- scan (J.Dre oracle, Angelion, OTG, ours) finds uid 15089 on NO map --
+-- the 7.4 chest uid is dead in 8.6, and the script as registered could
+-- never fire. The 8.6 trigger is the nest: our map holds 5676 "hydra
+-- eggs" x5, of which (32954,32695,8) carries uid 12125 + aid 2001 (the
+-- other four are unmarked decoration); J.Dre holds 43x 5676, all
+-- unmarked, none at the Tiquanda cluster -- so the uid-12125 nest is
+-- OUR map's own stamp, corroborated by orts2's uid, not by J.Dre.
+-- Tiquanda/Banuta DO exist on our map (hydra spawns incl. the lone
+-- (32951,32701,8) r1 guard 6 tiles south of the nest) -- the run-114
+-- "not on either map" note is corrected here.
 --
 -- Original behavior (7.4 "hydra-egg-quest.lua", actions.xml uid 15089):
---   * one-shot: storage 15089 set to 1 after looting; repeat use -> "it's empty."
+--   * one-shot: storage set to 1 after looting; repeat use -> "it's empty."
 --   * capacity gate: needs MORE than 50 oz free capacity
 --     ("You need 50 cap or more to loot this!")
 --   * reward: hydra egg (7.4 id 4850; 8.6 id 4839) x1
--- Alternate classic variants (same reward) exist in the 7.4 sources on uids
--- 8029 ("Old Quest file.lua", 5-cap gate) and 8079 ("quest.lua", 5-cap gate);
--- the dedicated script/uid pair is the most complete and is the one ported.
---
--- MAP NOTE (2026-10-09): neither data/world/world.otbm (4.1 MB, the map the
--- engine actually loads per config.lua mapName="world") nor data/world/World.otbm
--- (95 MB) contains any item with uniqueid 15089 (OTBM scan: zero hits).
--- Tiquanda/Banuta and the hydra caves do not exist in either map. This script
--- is registered and dormant until a chest with uniqueid 15089 is added to the
--- map; no coordinates were invented.
+-- Storage here is PlayerStorageKeys.hydraEggQuest (600545 in this tree),
+-- not the 7.4 storage 15089 -- this tree's storage namespace, consistent
+-- within the tree. A quests.xml entry (startstorageid 600545) rides with
+-- the fix so the quest shows in the log (Inukaya precedent).
 
 local action = Action()
 function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
@@ -37,5 +48,5 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	return true
 end
 
-action:uid(15089)
+action:uid(12125)
 action:register()

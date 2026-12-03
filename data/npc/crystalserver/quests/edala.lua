@@ -79,6 +79,21 @@ end
 local blessKeyword = keywordHandler:addKeyword({ "suns" }, StdModule.say, { npcHandler = npcHandler, text = "Would you like to receive that protection for a sacrifice of |BLESSCOST| gold, child?" })
 blessKeyword:addChildKeyword({ "yes" }, StdModule.bless, { npcHandler = npcHandler, text = "So receive the {fire} of the {suns}, pilgrim.", cost = "|BLESSCOST|", bless = 4 })
 blessKeyword:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "Fine. You are free to decline my offer.", reset = true })
+-- Pilgrimage of Ashes (8.50): mission path, 1000 gp while on pilgrimage.
+-- Transcript: TibiaWiki Pilgrimage of Ashes Quest/Spoiler (read 2026-11-12).
+-- Offer fires only while on pilgrimage (storage 42511 == 1), with the
+-- embrace already received and without the fire of the suns; the
+-- yes-child grants via StdModule.bless at the flat pilgrimage price and
+-- marks both Kazordoon temples on the player's map.
+local pilgrimageKeyword = keywordHandler:addKeyword({ "mission" }, StdModule.say, { npcHandler = npcHandler, text = "By the {name} of {Priyla}, daughter of the stars, would you like to receive the {fire} of the {suns} for 1000 gold coins?" }, function(player)
+	return player:getStorageValue(Storage.Quest.U8_5.PilgrimageOfAshes.Questline) == 1 and player:hasBlessing(6) and not player:hasBlessing(4)
+end)
+pilgrimageKeyword:addChildKeyword({ "yes" }, StdModule.bless, { npcHandler = npcHandler, text = { "So kneel down and receive the warmth of sunfire, pilgrim. This is the third of five available {blessings}. Let me tell you where you will find the fourth sacred place: ...", "Travel to Kazordoon and find the dwarven temples of earth and {fire}, tended by the priests Pydar and Kawill. Both are needed to cast the {spark} of the {phoenix} on you, first earth, then {fire}. I mark both locations on your map. Safe {pilgrimage}!" }, cost = 1000, bless = 4, mark = { { position = Position(32643, 31969, 12), id = MAPMARK_STAR, description = "Earth Temple" }, { position = Position(32650, 31894, 11), id = MAPMARK_STAR, description = "Fire Temple" } } })
+pilgrimageKeyword:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "Fine. You are free to decline my offer.", reset = true })
+keywordHandler:addKeyword({ "mission" }, StdModule.say, { npcHandler = npcHandler, text = "You have already received the {fire} of the {suns}." }, function(player)
+	return player:hasBlessing(4)
+end)
+keywordHandler:addKeyword({ "mission" }, StdModule.say, { npcHandler = npcHandler, text = "If you are on the {pilgrimage} of ashes, you must first receive the {embrace} of Tibia from the druid Humphrey north of Carlin. Otherwise speak with a city guide to begin the {pilgrimage}." })
 keywordHandler:addAliasKeyword({ "fire" })
 
 -- Healing

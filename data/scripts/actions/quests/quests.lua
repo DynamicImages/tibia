@@ -47,5 +47,11 @@ function action.onUse(player, chest, fromPosition, target, toPosition, isHotkey)
     return true
 end
 
-action:aid(2000)
+-- Generic once-only quest chests (aid 2000). Also the 15 Barbarian
+-- Arena reward chests (run 155): aids 26300 (Greenhorn) / 27300
+-- (Scrapper) / 28300 (Warlord), uids 4028-4042, contents already on
+-- the map. Full-map scan: those aids appear nowhere else, so they
+-- ride this grant (storage = uid). The Reward* storages (41156-41167)
+-- are NOT set — nothing on the fork reads them.
+action:aid(2000, 26300, 27300, 28300)
 action:register()

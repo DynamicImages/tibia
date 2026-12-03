@@ -56,6 +56,26 @@ end)
 blessKeyword:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "Ok. If you don't want it...", reset = true })
 keywordHandler:addAliasKeyword({ "spark" })
 keywordHandler:addAliasKeyword({ "phoenix" })
+-- Pilgrimage of Ashes (8.50): mission path, free earth part while on
+-- pilgrimage. Transcript: TibiaWiki Pilgrimage of Ashes Quest/Spoiler
+-- (read 2026-11-12). Offer fires only while on pilgrimage (storage
+-- 42511 == 1), with the fire of the suns already received and without
+-- the earth part; the yes-child sets KawillBlessing and marks the fire
+-- temple on the player's map. (The plain "spark of the phoenix" keyword
+-- above keeps its ungated behaviour; only the mission path is gated.)
+local pilgrimageKeyword = keywordHandler:addKeyword({ "mission" }, StdModule.say, { npcHandler = npcHandler, text = "The {Spark of the Phoenix} is given by me and by the great {pyromancer} in the nearby {fire} temple. Do you wish to receive my part of the {Spark of the Phoenix}?" }, function(player)
+	return player:getStorageValue(Storage.Quest.U8_5.PilgrimageOfAshes.Questline) == 1 and player:hasBlessing(4) and player:getStorageValue(Storage.KawillBlessing) ~= 1
+end)
+pilgrimageKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "So receive the blessing of the {life}-giving {earth}, pilgrim.", reset = true }, nil, function(player)
+	player:setStorageValue(Storage.KawillBlessing, 1)
+	player:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
+	player:addMapMark(Position(32650, 31894, 11), MAPMARK_STAR, "Fire Temple")
+end)
+pilgrimageKeyword:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "Ok. If you don't want it...", reset = true })
+keywordHandler:addKeyword({ "mission" }, StdModule.say, { npcHandler = npcHandler, text = "You have already received my part of the {Spark of the Phoenix}." }, function(player)
+	return player:getStorageValue(Storage.KawillBlessing) == 1
+end)
+keywordHandler:addKeyword({ "mission" }, StdModule.say, { npcHandler = npcHandler, text = "If you are on the pilgrimage of ashes, you must first receive the {fire} of the suns from the mystic Edala in the suntower near Ab'Dendriel. Otherwise speak with a city guide to begin the pilgrimage." })
 
 -- Basic
 keywordHandler:addKeyword({ "god" }, StdModule.say, { npcHandler = npcHandler, text = "The {gods} are treacherous and vain. They want to use us like they did in the past. Only the elements can be trusted, because all they want is for nature to run its set course." })

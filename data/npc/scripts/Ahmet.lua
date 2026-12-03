@@ -82,4 +82,58 @@ keywordHandler:addKeyword({'have'}, StdModule.say, {npcHandler = npcHandler, onl
 keywordHandler:addKeyword({'offer'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "I sell shovels, picks, scythes, bags, ropes, backpacks, plates, cups, scrolls, documents, parchments, lightsources and watches. Of course, I sell fishing rods and worms, too."})
 keywordHandler:addKeyword({'light'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "I sell torches, candlesticks, candelabra, and oil."})
 
+-- Steal From Thieves mission (ported 2026-11-10 from Canary
+-- data-otservbr-global/npc/ahmet.lua topics 2/3, adapted to the serving
+-- legacy NpcHandler style — cf. Avar Tar.lua. ONLY this mission is ported:
+-- Mission04 documents (topic 1) and ThreatenedDreams book (topic 5) are
+-- modern quests this tree does not serve, so they are left out.
+-- Flow: say {mission} with StealFromThieves (41727) < 1 -> topic 2;
+-- "yes" -> topic 0 + storage = 1. After looting the chest (storage = 2),
+-- say {mission} -> topic 3; "yes" with the bag (235) in inventory ->
+-- storage = 3 + 100x3031 + 100x3725. Without the bag: "Come back...".
+local function creatureSayCallback(cid, type, msg)
+	if not npcHandler:isFocused(cid) then
+		return false
+	end
+
+	local player = Player(cid)
+	local steal = Storage.Quest.U8_2.TheThievesGuildQuest.StealFromThieves
+
+	if msgcontains(msg, 'mission') or msgcontains(msg, 'quest') then
+		if player:getStorageValue(steal) < 1 then
+			npcHandler:say({
+				'What are you talking about?? I was robbed!!!! Someone catch those filthy thieves!!!!! GUARDS! ...',
+				'<nothing happens>....<SIGH> Like usual, they hide at the slightest sign of trouble! YOU! Want to earn some quick money?'
+			}, cid)
+			npcHandler.topic[cid] = 2
+		elseif player:getStorageValue(steal) == 1 or player:getStorageValue(steal) == 2 then
+			npcHandler:say('Did you find my stuff?', cid)
+			npcHandler.topic[cid] = 3
+		end
+	elseif msgcontains(msg, 'yes') then
+		if npcHandler.topic[cid] == 2 then
+			npcHandler:say({
+				'Of course you do! Go hunt down the thieves and bring back the stuff they have stolen from me. ...',
+				' I saw them running out of town and then to the north. Maybe they hide at the oasis.'
+			}, cid)
+			npcHandler.topic[cid] = 0
+			player:setStorageValue(steal, 1)
+		elseif npcHandler.topic[cid] == 3 then
+			if player:removeItem(235, 1) then
+				npcHandler:say('GREAT! If you ever need a job as my personal security guard, let me know. Here is the reward I promised you.', cid)
+				player:setStorageValue(steal, 3)
+				player:addItem(3031, 100)
+				player:addItem(3725, 100)
+				npcHandler.topic[cid] = 0
+			else
+				npcHandler:say('Come back when you find my stuff.', cid)
+				npcHandler.topic[cid] = 0
+			end
+		end
+	end
+	return true
+end
+
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+
 npcHandler:addModule(FocusModule:new())

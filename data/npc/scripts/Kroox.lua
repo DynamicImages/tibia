@@ -72,10 +72,11 @@ function creatureSayCallback(cid, type, msg)
 		return false
 	end
 	
-	if msgcontains(msg, 'sam') or msgcontains(msg, 'sen') and getPlayerStorageValue(cid, 289) == 1 then
+	if (msgcontains(msg, 'sam') or msgcontains(msg, 'sen')) and getPlayerStorageValue(cid, 40602) == 1 then
 	npcHandler:say('Oh, so its you, he wrote me about? Sadly I have no dwarven armor in stock. But I give you the permission to retrive one from the mines.', 1)
 	npcHandler:say('The problem is, some giant spiders made the tunnels where the storage is their new home. Good luck.', 5)
-	setPlayerStorageValue(cid, 290, 1)
+	setPlayerStorageValue(cid, 40602, 2)
+	setPlayerStorageValue(cid, 40603, 1)
 	
 	-- The Postman Missions Quest
 	elseif msgcontains(msg, 'measurements') and getPlayerStorageValue(cid,235) > 0 and getPlayerStorageValue(cid,237) < 1 then

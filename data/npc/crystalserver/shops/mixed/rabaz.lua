@@ -166,6 +166,17 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:setStorageValue(Storage.Quest.U8_1.TibiaTales.DefaultStart, 1)
 			player:setStorageValue(Storage.Quest.U8_6.AnInterestInBotany.Questline, 1)
 			player:setStorageValue(Storage.Quest.U8_6.AnInterestInBotany.ChestDoor, 0)
+			-- Hourly run 107: ChestDoor (42965) is the accept-time
+			-- unlock for the storage-room door, whose map aid was
+			-- stamped 12654 -> 42965 to match (stamp_botany_door.py).
+			-- The RL map keyed door AND chest by 12654, which is
+			-- self-contradictory under this engine: doors.lua opens a
+			-- quest door iff storage[aid] ~= -1, while the generic
+			-- aid-2000 chest grants iff storage[uid] == -1. Setting
+			-- 12654 = 0 here (v2 attempt) unlocked the door but made
+			-- the chest answer "It is empty." Canary separates the
+			-- keys (ChestDoor 42965 / BotanyAlmanach 42966); the stamp
+			-- restores that separation on our map.
 			npcHandler:say("Yes? Yes! That's the enthusiasm I need! Remember to bring a sharp knife to gather the samples, plants - even mutated deformed plants - are very sensitive you know. Off you go and be careful out there, Zao is no place for the feint hearted mind you.", npc, creature)
 			npcHandler:setTopic(playerId, 0)
 		elseif npcHandler:getTopic(playerId) == 2 then

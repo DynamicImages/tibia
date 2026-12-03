@@ -2685,6 +2685,44 @@ ReturnValue Game::internalMoveItem(Cylinder* fromCylinder, Cylinder* toCylinder,
 	int32_t itemIndex = fromCylinder->getThingIndex(item);
 	Item* updateItem = nullptr;
 	std::shared_ptr<Item> clonedMoveItem;
+	// DIAG-SAVE (run 264, diagnostic only): log every internalMoveItem
+	// that touches the Strong Potions bags (2853/2857). Run 263 proved
+	// the green bag is MOVED out of slot 5 (m = destination free
+	// capacity: 10, then 9 after the backpack out-and-back) — this names
+	// the destination cylinder + the trigger (actor). Filtered to the
+	// two bag ids so the idle prover log stays readable.
+	if (item->getID() == 2853 || item->getID() == 2857) {
+		auto describeCylinder = [](Cylinder* cyl) -> std::string {
+			if (!cyl) {
+				return "-";
+			}
+			if (Player* p = dynamic_cast<Player*>(cyl)) {
+				return "player:" + p->getName();
+			}
+			if (Container* c = dynamic_cast<Container*>(cyl)) {
+				std::string parent = "-";
+				if (Cylinder* par = c->getParent()) {
+					if (Player* pp = dynamic_cast<Player*>(par)) {
+						parent = "player:" + pp->getName();
+					} else if (Tile* pt = dynamic_cast<Tile*>(par)) {
+						parent = fmt::format("tile:({},{},{})", pt->getPosition().x, pt->getPosition().y,
+						                     pt->getPosition().z);
+					} else if (Container* pc = dynamic_cast<Container*>(par)) {
+						parent = fmt::format("container:{}", pc->getID());
+					}
+				}
+				return fmt::format("container:{}[{}]", c->getID(), parent);
+			}
+			if (Tile* t = dynamic_cast<Tile*>(cyl)) {
+				return fmt::format("tile:({},{},{})", t->getPosition().x, t->getPosition().y,
+				                   t->getPosition().z);
+			}
+			return "other";
+		};
+		LOG_INFO(fmt::format("[DIAG-SAVE] internalMoveItem item={} count={} m={} index={} fromIndex={} actor={} from={} to={}",
+		                     item->getID(), count, m, index, itemIndex, actor ? actor->getName() : "-",
+		                     describeCylinder(fromCylinder), describeCylinder(toCylinder)));
+	}
 	fromCylinder->removeThing(item, m);
 
 	// update item(s)
@@ -2881,6 +2919,23 @@ ReturnValue Game::internalRemoveItem(Item* item, int32_t count /*= -1*/, bool te
 	Cylinder* cylinder = item->getParent();
 	if (cylinder == nullptr) {
 		return RETURNVALUE_NOTPOSSIBLE;
+	}
+
+	// DIAG-SAVE (run 263, diagnostic only): name the caller path of every
+	// item removal (item id, count, actor, parent) — the Strong Potions bag
+	// is removed from slot 5 with count=10 between grant and logout save.
+	{
+		std::string parentDesc = "-";
+		if (Player* p = dynamic_cast<Player*>(cylinder)) {
+			parentDesc = "player:" + p->getName();
+		} else if (Container* c = dynamic_cast<Container*>(cylinder)) {
+			parentDesc = fmt::format("container:{}", c->getID());
+		} else if (dynamic_cast<Tile*>(cylinder)) {
+			parentDesc = "tile";
+		} else {
+			parentDesc = "other";
+		}
+		LOG_INFO(fmt::format("[DIAG-SAVE] internalRemoveItem item={} count={} actor={} parent={}", item->getID(), count, actor ? actor->getName() : "-", parentDesc));
 	}
 
 	std::shared_ptr<Tile> cylinderTile = getBrowseFieldTile(cylinder);

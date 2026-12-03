@@ -204,6 +204,9 @@
 	<quest name="Shards of Ancient Winters" startstorageid="41271" startstoragevalue="1">
 		<mission name="Inukaya" storageid="41271" startvalue="1" endvalue="1" description="You have found a shard of ancient winters." />
 	</quest>
+	<quest name="Hydra Egg Quest" startstorageid="600545" startstoragevalue="1">
+		<mission name="Hydra Egg" storageid="600545" startvalue="1" endvalue="1" description="You have found a hydra egg." />
+	</quest>
 	<quest name="Sea of Light" startstorageid="42616" startstoragevalue="1">
 		<mission name="Mission 1: The Plans" storageid="42617" startvalue="1" endvalue="4" description="" />
 		<mission name="Mission 2: The Collector" storageid="42618" startvalue="1" endvalue="3" description="" />

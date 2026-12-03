@@ -1,3 +1,10 @@
+-- Sam (Thais blacksmith) — 0.x-style script, kept as-is except:
+-- * Quest item id translated by name to this datapack's live client-id
+--   space (2026-11-10, receipt §5): orts2 3960 'old and used backpack'
+--   -> 3244 here (3960 is a 'branch' in our items.xml). All 4 uses.
+-- * Backpack turn-in now sets 40602 = 1 (was legacy key 289), aligning
+--   with quests.xml (Sam's Old Backpack mission 40602 1->3), Kroox
+--   (40602 = 2 + door permission 40603 = 1) and the chest (40602 = 3).
 local keywordHandler = KeywordHandler:new()
 local npcHandler = NpcHandler:new(keywordHandler)
 NpcSystem.parseParameters(npcHandler)
@@ -10,7 +17,7 @@ function onThink()				npcHandler:onThink()					end
 
 function greetCallback(cid)
 if getPlayerStorageValue(cid, 8111) == 0 then
-	if getPlayerItemCount(cid, 3960) >= 1 then
+	if getPlayerItemCount(cid, 3244) >= 1 then
 	npcHandler:setMessage(MESSAGE_GREET, "What is... is that my old backpack you've brought?")
 	npcHandler.topic[cid] = 101
 	return true
@@ -103,13 +110,13 @@ function creatureSayCallback(cid, type, msg)
 	npcHandler:say('What? Are you telling me you found my old adventurer\'s backpack that I lost years ago??')
 	npcHandler.topic[cid] = 5
 	
-	elseif msgcontains(msg, 'yes') and npcHandler.topic[cid] == 5 and getPlayerItemCount(cid, 3960) >= 1 then
+	elseif msgcontains(msg, 'yes') and npcHandler.topic[cid] == 5 and getPlayerItemCount(cid, 3244) >= 1 then
 	npcHandler:say('Thank you very much! This brings back good old memories! Please, as a reward, travel to kazordoon and ask my old friend Kroox to provide you a special dwarven armor. ...', 1)
 	npcHandler:say('I will mail him about you immediately. Just tell him, his old buddy sam is sending you.', 5)
-	setPlayerStorageValue(cid, 289, 1)
-	doPlayerRemoveItem(cid, 3960, 1)
+	setPlayerStorageValue(cid, 40602, 1)
+	doPlayerRemoveItem(cid, 3244, 1)
 	npcHandler.topic[cid] = 0
-	elseif msgcontains(msg, 'yes') and npcHandler.topic[cid] == 5 and getPlayerItemCount(cid, 3960) == 0 then
+	elseif msgcontains(msg, 'yes') and npcHandler.topic[cid] == 5 and getPlayerItemCount(cid, 3244) == 0 then
 	npcHandler:say('No, you don\'t have my old backpack. What a pity.')
 	npcHandler.topic[cid] = 0
 	elseif msgcontains(msg, 'no') and npcHandler.topic[cid] == 5 then

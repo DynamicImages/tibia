@@ -56,6 +56,22 @@ blessKeyword:addChildKeyword({ "yes" }, StdModule.bless, { npcHandler = npcHandl
 blessKeyword:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "Maybe another {time}.", reset = true })
 keywordHandler:addAliasKeyword({ "spark" })
 keywordHandler:addAliasKeyword({ "phoenix" })
+-- Pilgrimage of Ashes (8.50): mission path, 1000 gp while on pilgrimage.
+-- Transcript: TibiaWiki Pilgrimage of Ashes Quest/Spoiler (read 2026-11-12).
+-- Offer fires only while on pilgrimage (storage 42511 == 1), with the
+-- earth part already received and without the spark; the yes-child
+-- grants via StdModule.bless at the flat pilgrimage price (its own
+-- KawillBlessing gate still applies) and marks the isle of Cormaya on
+-- the player's map.
+local pilgrimageKeyword = keywordHandler:addKeyword({ "mission" }, StdModule.say, { npcHandler = npcHandler, text = "Blessed pilgrim seeking the {spark of the phoenix}, would you like to receive my part of the {blessing} for 1000 {gold} coins?" }, function(player)
+	return player:getStorageValue(Storage.Quest.U8_5.PilgrimageOfAshes.Questline) == 1 and player:getStorageValue(Storage.KawillBlessing) == 1 and not player:hasBlessing(3)
+end)
+pilgrimageKeyword:addChildKeyword({ "yes" }, StdModule.bless, { npcHandler = npcHandler, text = { "So receive the mark of the {flame} and be blessed by the {phoenix}, pilgrim. This is the fourth of five available {blessings}. Let me tell you where you will find the last sacred place: ...", "Travel to Edron, and from there use the ship to the island of Cormaya. Ask the ferryman Pemaret for a passage to the island of the hermit Eremo. I place a mark on your map. Safe travels!" }, cost = 1000, bless = 3, mark = { position = Position(33322, 31883, 7), id = MAPMARK_STAR, description = "Isle of Cormaya" } })
+pilgrimageKeyword:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "Maybe another {time}.", reset = true })
+keywordHandler:addKeyword({ "mission" }, StdModule.say, { npcHandler = npcHandler, text = "You have already received the {spark of the phoenix}." }, function(player)
+	return player:hasBlessing(3)
+end)
+keywordHandler:addKeyword({ "mission" }, StdModule.say, { npcHandler = npcHandler, text = "If you are on the {pilgrimage} of ashes, you must first receive the {blessing} of the {life}-giving earth from the {geomancer} Kawill in the earth temple. Otherwise speak with a city guide to begin the {pilgrimage}." })
 
 -- Basic
 keywordHandler:addKeyword({ "gods" }, StdModule.say, { npcHandler = npcHandler, text = "The ways of the {gods} are imprehensible to mortals. On the other hand, the elements are raw forces and can be understood and tamed." })
@@ -97,13 +113,13 @@ keywordHandler:addKeyword({ "pyromancer" }, StdModule.say, { npcHandler = npcHan
 keywordHandler:addKeyword({ "old" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "This mountain is said to be the oldest in the world. It is the place where {fire} and earth meet and separate at the same {time}." })
 keywordHandler:addKeyword({ "elves" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Stupid race. They have no understanding of the ways of the world." })
 keywordHandler:addKeyword({ "human" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "They took the place dwarves once held in the world. They don't see that they are destined to fall just like we did." })
-keywordHandler:addKeyword({ "orc" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The arch enemy. We could have destroyed them long ago, but this would have meant doing a favour to the gods which betrayed us." })
-keywordHandler:addKeyword({ "minotaur" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Another pawn the gods do not care for any longer. A discarded toy like all of the elder races." })
-keywordHandler:addKeyword({ "pyromanacer" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "We are the keepers and shepherds of the elemental force of fire." })
-keywordHandler:addKeyword({ "god" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The ways of the gods are imprehensible to mortals. On the other hand, the elements are raw forces and can be understood and tamed." })
-keywordHandler:addKeyword({ "flame" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Unlike the gods, the elements don't use mortals as toys, A skilled mind can understand and even control them to some extent." })
-keywordHandler:addKeyword({ "plant" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I don't care much about plants." })
-keywordHandler:addKeyword({ "citizen" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Many brave people are citizens of our town." })
+keywordHandler:addKeyword({ "orc" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The arch enemy. We could have destroyed them long ago, but this would have meant doing a favour to the {gods} which betrayed us." })
+keywordHandler:addKeyword({ "minotaur" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Another pawn the {gods} do not care for any longer. A discarded toy like all of the elder races." })
+keywordHandler:addKeyword({ "pyromanacer" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "We are the {keepers} and {shepherds} of the elemental force of {fire}." })
+keywordHandler:addKeyword({ "god" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The ways of the {gods} are imprehensible to mortals. On the other hand, the elements are raw forces and can be understood and tamed." })
+keywordHandler:addKeyword({ "flame" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Unlike the {gods}, the elements don't use mortals as toys, A skilled mind can understand and even control them to some extent." })
+keywordHandler:addKeyword({ "plant" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I don't care much about {plants}." })
+keywordHandler:addKeyword({ "citizen" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Many brave people are {citizens} of our town." })
 keywordHandler:addKeyword({ "gregor" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "The leader of the Thaian Knights' guild is a man of few words." })
 keywordHandler:addKeyword({ "emperor" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Our {emperor} has his halls in the upper caves." })
 keywordHandler:addKeyword({ "kruzak" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Our {emperor} has his halls in the upper caves." })

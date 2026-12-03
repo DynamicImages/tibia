@@ -23,7 +23,12 @@ local function creatureSayCallback(cid, type, msg)
 
 	local player = Player(cid)
 	if msgcontains(msg, "mission") then
-		if player:getStorageValue(Storage.TheWayToYalahar.QuestLine) < 1 and player:getStorageValue(Storage.ExplorerSociety.JoiningtheExplorers) >= 4 and player:getStorageValue(Storage.ExplorerSociety.QuestLine) >= 4 then
+		-- 2026-11-10 (quest-port cont. 6): Explorer Society family fix — the gate
+	-- used FLAT Storage.ExplorerSociety.* keys (600072/600073), which match
+	-- nothing in quests.xml (U7_6 keys 40631/40629). Standardized on
+	-- Storage.Quest.U7_6.ExplorerSociety.* (note the flat key was spelled
+	-- JoiningtheExplorers; the U7_6 key is JoiningTheExplorers).
+	if player:getStorageValue(Storage.TheWayToYalahar.QuestLine) < 1 and player:getStorageValue(Storage.Quest.U7_6.ExplorerSociety.JoiningTheExplorers) >= 4 and player:getStorageValue(Storage.Quest.U7_6.ExplorerSociety.QuestLine) >= 4 then
 			npcHandler:say({
 				"There is indeed something that needs our attention. In the far north, a new city named Yalahar was discovered. It seems to be incredibly huge. ...",
 				"According to travelers, it's a city of glory and wonders. We need to learn as much as we can about this city and its inhabitants. ...",

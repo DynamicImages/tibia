@@ -20,6 +20,18 @@ keywordHandler:addKeyword({'general'}, StdModule.say, {npcHandler = npcHandler, 
 keywordHandler:addKeyword({'job'}, StdModule.say, {npcHandler = npcHandler, text = 'My job is to explain about the rules and to get the fee from the competitors.'})
 keywordHandler:addKeyword({'mission'}, StdModule.say, {npcHandler = npcHandler, text = 'Well I would rather call it an {Ultimate Challenge} than a mission.'})
 
+-- Barbarian Arena price table (run 155): serving Halvar references a
+-- global ARENA that exists nowhere on the fork — saying "fight" indexed
+-- nil and errored. File-scope table with exactly the fields Halvar
+-- uses (name / price / questLog); the pit scripts keep their own local
+-- copy with the creature lists + fee field. Prices + questLog keys
+-- match Canary's lib (price 1000/5000/10000, QuestLog 41153/41154/41155).
+local ARENA = {
+	[1] = { name = "Greenhorn", price = 1000, questLog = Storage.Quest.U8_0.BarbarianArena.QuestLogGreenhorn },
+	[2] = { name = "Scrapper", price = 5000, questLog = Storage.Quest.U8_0.BarbarianArena.QuestLogScrapper },
+	[3] = { name = "Warlord", price = 10000, questLog = Storage.Quest.U8_0.BarbarianArena.QuestLogWarlord },
+}
+
 local function creatureSayCallback(cid, type, msg)
 	if not npcHandler:isFocused(cid) then
 		return false

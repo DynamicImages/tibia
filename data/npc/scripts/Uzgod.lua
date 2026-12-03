@@ -65,5 +65,60 @@ keywordHandler:addKeyword({'shield'}, StdModule.say, {npcHandler = npcHandler, o
 keywordHandler:addKeyword({'legs'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Me just sell weapons."})
 keywordHandler:addKeyword({'time'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Time is |TIME| now."})
 
+-- 2026-11-10 (quest-port cont. 6): Explorer Society join chain. The file
+-- called setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback) but
+-- NEVER defined creatureSayCallback (nil callback — the pickaxe mission
+-- could not start). Ported from Canary data-otservbr-global/npc/uzgod.lua
+-- (verbatim text + storage writes, U7_6 keys; pickaxe 4845, brooch 4834).
+-- The Travelling Trader crimson-sword branch and the Obsidian Knife
+-- draconian-steel branch are NOT ported here — they belong to other quests.
+-- Returns false for unhandled messages so the shop keywords above keep
+-- working (KeywordHandler runs before the default callback).
+local function creatureSayCallback(cid, type, msg)
+	if not npcHandler:isFocused(cid) then
+		return false
+	end
+	local player = Player(cid)
+	local ES = Storage.Quest.U7_6.ExplorerSociety
+
+	if msgcontains(msg, "pickaxe") then
+		if player:getStorageValue(ES.JoiningTheExplorers) == 1 and player:getStorageValue(ES.QuestLine) == 1 then
+			npcHandler:say("True dwarven pickaxes having to be maded by true weaponsmith! You wanting to get pickaxe for explorer society?", cid)
+			npcHandler.topic[cid] = 1
+		end
+	elseif msgcontains(msg, "brooch") then
+		if player:getStorageValue(ES.JoiningTheExplorers) == 3 and player:getStorageValue(ES.QuestLine) == 3 then
+			npcHandler:say("You got me brooch?", cid)
+			npcHandler.topic[cid] = 3
+		end
+	elseif msgcontains(msg, "yes") then
+		if npcHandler.topic[cid] == 1 then
+			npcHandler:say("Me order book quite full is. But telling you what: You getting me something me lost and Uzgod seeing that your pickaxe comes first. Jawoll! You interested?", cid)
+			npcHandler.topic[cid] = 2
+		elseif npcHandler.topic[cid] == 2 then
+			npcHandler:say("Good good. You listening: Me was stolen valuable heirloom. Brooch from my family. Good thing is, criminal was caught. Bad thing is, criminal now in dwarven prison of dwacatra is and must have taken brooch with him ...", cid)
+			npcHandler:say("To get into dwacatra you having to get several keys. Each key opening way to other key until you get key to dwarven prison ...", cid)
+			npcHandler:say("Last key should be in the generals quarter near armory. Only General might have key to enter there too. But me not knowing how to enter Generals private room at barracks. You looking on your own ...", cid)
+			npcHandler:say("When got key, then you going down to dwarven prison and getting me that brooch. Tell me that you got brooch when having it.", cid)
+			npcHandler.topic[cid] = 0
+			player:setStorageValue(ES.JoiningTheExplorers, 2)
+			player:setStorageValue(ES.DwacatraDoor, 1)
+			player:setStorageValue(ES.QuestLine, 2)
+		elseif npcHandler.topic[cid] == 3 then
+			if player:removeItem(4834, 1) then
+				npcHandler:say("Thanking you for brooch. Me guessing you now want your pickaxe?", cid)
+				npcHandler.topic[cid] = 4
+			end
+		elseif npcHandler.topic[cid] == 4 then
+			npcHandler:say("Here you have it.", cid)
+			player:addItem(4845, 1)
+			player:setStorageValue(ES.JoiningTheExplorers, 4)
+			player:setStorageValue(ES.QuestLine, 4)
+			npcHandler.topic[cid] = 0
+		end
+	end
+	return true
+end
+
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:addModule(FocusModule:new())

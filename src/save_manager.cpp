@@ -144,6 +144,10 @@ bool SaveManager::savePlayerSync(Player* player)
 			return false;
 		}
 		bool tracked = false;
+		// DIAG-SAVE (run 263, diagnostic only): a pending flush REPLACES any
+		// earlier pending snapshot for this guid — log when that overwrite
+		// drops a snapshot, so a lost container can be traced to it.
+		bool overwrite = pendingFlushes.contains(guid);
 		if (auto it = pendingFlushes.find(guid); it != pendingFlushes.end()) {
 			tracked = it->second.trackedBySaveAll;
 		}
@@ -151,6 +155,7 @@ bool SaveManager::savePlayerSync(Player* player)
 		if (!savePendingFlushToDB(guid, pending.save)) {
 			LOG_ERROR(fmt::format("[SaveManager] WAL write failed for pending flush guid={}, save may be lost", guid));
 		}
+		LOG_INFO(fmt::format("[DIAG-SAVE] sync guid={} name={} PENDING overwrite={}", guid, player->getName(), overwrite));
 		pendingFlushes[guid] = std::move(pending);
 		return false; // enqueued behind in-flight flush; save will complete via onPlayerFlushed
 	}
@@ -181,11 +186,16 @@ bool SaveManager::savePlayerSync(Player* player)
 
 	auto it = pendingFlushes.find(guid);
 	if (it != pendingFlushes.end()) {
+		// DIAG-SAVE (run 263, diagnostic only).
+		LOG_INFO(fmt::format("[DIAG-SAVE] sync guid={} name={} PENDING-DISPATCHED success={}", guid, player->getName(), success));
 		PendingPlayerFlush pending = std::move(it->second);
 		pendingFlushes.erase(it);
 		flushInFlight.insert(guid);
 		dispatchPlayerFlush(guid, std::move(pending));
 	}
+
+	// DIAG-SAVE (run 263, diagnostic only).
+	LOG_INFO(fmt::format("[DIAG-SAVE] sync guid={} name={} DIRECT success={}", guid, player->getName(), success));
 
 	return success;
 }
@@ -291,6 +301,8 @@ bool SaveManager::schedulePlayerFlush(Player* player, bool trackSaveAll /* = fal
 	const std::string name = player->getName();
 	if (flushInFlight.contains(guid)) {
 		bool oldTracked = false;
+		// DIAG-SAVE (run 263, diagnostic only): see savePlayerSync.
+		bool overwrite = pendingFlushes.contains(guid);
 		if (auto it = pendingFlushes.find(guid); it != pendingFlushes.end()) {
 			oldTracked = it->second.trackedBySaveAll;
 		}
@@ -302,6 +314,7 @@ bool SaveManager::schedulePlayerFlush(Player* player, bool trackSaveAll /* = fal
 		if (!savePendingFlushToDB(guid, pending.save)) {
 			LOG_ERROR(fmt::format("[SaveManager] WAL write failed for pending flush guid={}, save may be lost", guid));
 		}
+		LOG_INFO(fmt::format("[DIAG-SAVE] schedule guid={} name={} PENDING overwrite={}", guid, name, overwrite));
 		pendingFlushes[guid] = std::move(pending);
 		return true;
 	}

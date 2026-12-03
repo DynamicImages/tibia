@@ -191,6 +191,19 @@ if Modules == nil then
                     player:setStorageValue(kawillStorage, 0)
                 end
                 player:addBlessing(parameters.bless)
+                -- Pilgrimage of Ashes (8.50): an optional mark (or list of
+                -- marks) is placed on the player's map with the blessing.
+                -- Only pilgrimage mission children pass `mark`; every other
+                -- caller is unaffected.
+                local marks = parameters.mark
+                if marks then
+                    if marks.position then
+                        marks = { marks }
+                    end
+                    for _, mark in ipairs(marks) do
+                        player:addMapMark(mark.position, mark.id, mark.description)
+                    end
+                end
                 npcHandler:say(parameters.text or
                                    "You have been blessed by one of the five gods!",
                                cid)

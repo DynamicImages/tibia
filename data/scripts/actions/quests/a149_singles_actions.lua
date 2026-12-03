@@ -1,6 +1,6 @@
 -- COORDINATOR APPLY NOTE: 5556 Ghostship handler STRIPPED from this applied copy (GhostShipQuest key unminted, reward 3357 unconfirmed; handler owed, see staged original). Rest applied as staged.
 -- A149 B6 — Singles (actions)
--- Aids: 4225, 5556, 12505, 19910, 33216, 50237, 50238
+-- Aids: 4225, 5556, 12505, 33216, 50237, 50238 (+ uid 19913 chest, see below)
 -- Sources (mechanisms paraphrased):
 --   * research-inputs/orts2 data/scripts/movements/quests/sea_of_light.lua (4225)
 --   * research-inputs/orts2 data/scripts/movements/quests/ghostship_plate_armor.lua (5556)
@@ -33,9 +33,15 @@
 --   * 12505 key branch (Mission06 == 2, consume key, teleport
 --     (32359, 32788, 6)) is NOT in this file: it would duplicate the
 --     serving id(7934) bind. See b6_thieves_key_7934_COLLISION.lua.
---   * 19910 chest: our chest carries aid 19910 AND uid 19910 with
---     children 3031/3725 (confirmed on the live map at (33131, 32661, 7)).
---     Binding by aid; contents are never disturbed (no remove/transform
+--   * 19913 chest (was aid 19910, then aid 19911): box carries aid 19911
+--     AND uid 19913, children 3031/3725 (live map (33131, 32661, 7)).
+--     Bound by UID since 2026-11-10: the aid is shadowed in the running
+--     server by an unidentified prior registrant (boot warns duplicate
+--     aid 19910, then 19911 after the aid was moved; handler never fires,
+--     use swallowed silently); no file in the tree binds either aid.
+--     The engine looks up UID before aid, and uid 19913 is free on the
+--     map (19909/19911/19912 are taken by aid-2000 quest chests).
+--     Binding by uid; contents are never disturbed (no remove/transform
 --     on the chest itself).
 --   * 50237 stone mapping: row-major guess (1300/1301 top row,
 --     1302/1303 bottom row) — flagged; toggle behavior is unaffected.
@@ -76,10 +82,13 @@ end
 thievesDoor12505:aid(12505)
 thievesDoor12505:register()
 
--- 19910: Steal from thieves chest. First take gives a bag (235) and
+-- 19913: Steal from thieves chest. First take gives a bag (235) and
 -- sets StealFromThieves = 2; later takes report "It's empty."
-local stealFromThieves19910 = Action()
-function stealFromThieves19910.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+-- (Bound by UID 19913 since 2026-11-10; the aid is shadowed — see note
+-- above. UID 19913 is free on the map; the 1990x series are aid-2000
+-- quest chests, so this fits the series.)
+local stealFromThieves19913 = Action()
+function stealFromThieves19913.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	if player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.StealFromThieves) > 1 then
 		player:say("It's empty.", TALKTYPE_MONSTER_SAY)
 		return true
@@ -89,8 +98,8 @@ function stealFromThieves19910.onUse(player, item, fromPosition, target, toPosit
 	player:say("You found a bag.", TALKTYPE_MONSTER_SAY)
 	return true
 end
-stealFromThieves19910:aid(19910)
-stealFromThieves19910:register()
+stealFromThieves19913:uid(19913)
+stealFromThieves19913:register()
 
 -- 33216: Hunter piano. All four music sheets learned -> teleport to
 -- (32402, 32794, 9) with TELEPORT at the destination and SOUND_YELLOW

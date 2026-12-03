@@ -28,6 +28,13 @@ local function creatureSayCallback(cid, type, msg)
                 npcHandler.topic[cid] = 0
 		end
 	elseif msgcontains(msg, 'mission') or msgcontains(msg, 'quest') then
+		-- Blood Herb quest accept (2026-11-10 fix, mirrors the serving
+		-- crystalserver Wyda): nothing ever set BloodHerbQuest to 1, so
+		-- the == 1 turn-in gate was unreachable. Set 1 here; never reset
+		-- a completed 2.
+		if player:getStorageValue(Storage.BloodHerbQuest) < 1 then
+			player:setStorageValue(Storage.BloodHerbQuest, 1)
+		end
 		npcHandler:say({
 			"A quest? Well, if you\'re so keen on doing me a favour... Why don\'t you try to find a {blood herb}?",
 			"To be honest, I\'m drowning in blood herbs by now."
@@ -66,7 +73,10 @@ local function creatureSayCallback(cid, type, msg)
 			npcHandler:releaseFocus(cid)
 			npcHandler:resetNpc(cid)
 		elseif npcHandler.topic[cid] == 2 then
-			if player:removeItem(2798, 1) then
+			-- 2026-11-10 fix: the blood herb is item 3734 (dead-tree
+			-- reward, non_container_quests.lua uid 50032); 2798 is a
+			-- different item and the turn-in could never consume the herb.
+			if player:removeItem(3734, 1) then
 				player:setStorageValue(Storage.BloodHerbQuest, 2)
 				player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
 				player:addItem(2324, 1) -- witchesbroom

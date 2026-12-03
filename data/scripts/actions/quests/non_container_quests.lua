@@ -11,6 +11,8 @@ local quests = {
     [65201] = { {count = 1, id = 2972, aid = 3980} }, -- Deeper Fibula Small Hole -- Reward: Deeper Fibula Key (Golden Key 3980)
 	[20003] = { {count = 1, id = 2822, text = "The map shows the original floor plan of this mine. You recognise your position and that the shaft to the south actually would reach much further. (In the lower right corner someone scribbled a note how to use the hoist on the first mine floor.)"} }, -- Formorgar Mines Hoist Quest Pile of Bones -- Reward: Map (2822)
 	[20004] = { {count = 1, id = 2820, text = ".... the lever points to the left, the hoist will bring you one level higher. If it points to the right you will go one level deeper. These are the construction plans of the hoist. You now understand the mechanism and can use it according to your wishes."} }, -- Formorgar Mines Hoist Quest Box -- Reward: Instructions (2820)
+	[3062] = { {count = 1, id = 7528} }, -- Koshei the Deathless Quest Loose Board -- Reward: Piece of Broken Amulet (7528)
+	[3064] = { {count = 1, id = 7530} }, -- Koshei the Deathless Quest Kha'labal Sand -- Reward: Piece of Broken Amulet (7530)
 }
 
 -- Quest-log stage (PlayerStorageKeys.blackKnightQuest) reached when the chest is looted.

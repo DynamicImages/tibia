@@ -5183,6 +5183,11 @@ void Player::addThing(int32_t index, Thing* thing)
 	item->setParent(this);
 	inventory[index] = std::move(itemRef);
 
+	// DIAG-SAVE (run 263, diagnostic only): bracket the lifecycle of every
+	// top-level inventory slot write, so a slot that vanishes before the
+	// logout save can be traced to its removal.
+	LOG_INFO(fmt::format("[DIAG-SAVE] addThing player={} guid={} slot={} item={}", getName(), getGUID(), index, item->getID()));
+
 	// send to client
 	sendInventoryItem(static_cast<slots_t>(index), item);
 	scheduleAstraPlayerInventorySnapshot();
@@ -5277,6 +5282,9 @@ void Player::removeThing(Thing* thing, uint32_t count)
 	if (index == -1) {
 		return /*RETURNVALUE_NOTPOSSIBLE*/;
 	}
+
+	// DIAG-SAVE (run 263, diagnostic only): see Player::addThing.
+	LOG_INFO(fmt::format("[DIAG-SAVE] removeThing player={} guid={} slot={} item={} count={}", getName(), getGUID(), index, item->getID(), count));
 
 	if (item->isStackable()) {
 		if (count == item->getItemCount()) {

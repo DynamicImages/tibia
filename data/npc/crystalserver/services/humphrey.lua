@@ -54,6 +54,23 @@ end
 local blessKeyword = keywordHandler:addKeyword({ "embrace" }, StdModule.say, { npcHandler = npcHandler, text = "Would you like to receive that protection for a sacrifice of |BLESSCOST| gold, child?" })
 blessKeyword:addChildKeyword({ "yes" }, StdModule.bless, { npcHandler = npcHandler, text = "So receive the {embrace} of Tibia, pilgrim.", cost = "|BLESSCOST|", bless = 6 })
 blessKeyword:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "Fine. You are free to decline my offer.", reset = true })
+-- Pilgrimage of Ashes (8.50): mission path, 1000 gp while on pilgrimage.
+-- Transcript: TibiaWiki Pilgrimage of Ashes Quest/Spoiler (read 2026-11-12).
+-- Offer fires only while on pilgrimage (storage 42511 == 1), with the
+-- spiritual shielding already received and without the embrace; the
+-- yes-child grants via StdModule.bless at the flat pilgrimage price and
+-- marks the next sacred place on the player's map. (The transcript's
+-- grant text names no mark; the mark is added anyway, as at the other
+-- blessers — the guide's own mark establishes the quest's map marks.)
+local pilgrimageKeyword = keywordHandler:addKeyword({ "mission" }, StdModule.say, { npcHandler = npcHandler, text = "Child of nature on a blessed {pilgrimage}, would you like to receive the {embrace} of Tibia for 1000 gold coins?" }, function(player)
+	return player:getStorageValue(Storage.Quest.U8_5.PilgrimageOfAshes.Questline) == 1 and player:hasBlessing(5) and not player:hasBlessing(6)
+end)
+pilgrimageKeyword:addChildKeyword({ "yes" }, StdModule.bless, { npcHandler = npcHandler, text = { "So receive the {embrace} of Tibia, pilgrim. This is the second of five available {blessings}. Let me tell you where you will find the third sacred place: ...", "Southeast of the Ab'Dendriel gates stands an old tree. This tree holds the suntower, where the mystic Edala will provide you with the blessing of the two {suns}. Crunor bless you on your {pilgrimage}." }, cost = 1000, bless = 6, mark = { position = Position(32697, 31718, 2), id = MAPMARK_STAR, description = "Suntower" } })
+pilgrimageKeyword:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "Fine. You are free to decline my offer.", reset = true })
+keywordHandler:addKeyword({ "mission" }, StdModule.say, { npcHandler = npcHandler, text = "You have already received the {embrace} of Tibia." }, function(player)
+	return player:hasBlessing(6)
+end)
+keywordHandler:addKeyword({ "mission" }, StdModule.say, { npcHandler = npcHandler, text = "If you are on the {pilgrimage} of ashes, you must first receive the blessing of {spiritual} shielding from the monk Norf in the whiteflower temple south of Thais. Otherwise speak with a city guide to begin the {pilgrimage}." })
 
 -- Healing
 local function addHealKeyword(text, condition, effect)

@@ -138,6 +138,27 @@ function onUsePick(player, item, fromPosition, target, toPosition, isHotkey)
 
 		toPosition.z = toPosition.z + 1
 		tile:relocateTo(toPosition)
+		-- 2026-11-15 (hourly run 130, Alawar D2 design call): the
+		-- relocation lands the player on the tile below. If that tile
+		-- is itself a hole, the real game drops the player straight
+		-- through it -- TibiaWiki Alawar spoiler: "you'll fall two
+		-- levels down, with the second level being 1 sqm with only a
+		-- hole". relocateTo/teleportTo do not fire step-in, so fire
+		-- the hole fall here. Ordinary pick holes land on a cave
+		-- floor (no hole below), so they are unaffected. Rejected
+		-- alternative: engine firing step-in on teleportTo (global
+		-- blast radius + engine rebuild, for one quest tile).
+		local landingTile = Tile(toPosition)
+		if landingTile then
+			local landingGround = landingTile:getGround()
+			if landingGround and table.contains(holeId, landingGround:getId()) then
+				local playerPos = player:getPosition()
+				if playerPos.x == toPosition.x and playerPos.y == toPosition.y and playerPos.z == toPosition.z then
+					playerPos.z = playerPos.z + 1
+					player:teleportTo(playerPos)
+				end
+			end
+		end
 		return true
 	end
 

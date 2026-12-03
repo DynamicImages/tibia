@@ -87,6 +87,40 @@ blessKeyword:addChildKeyword({ "" }, StdModule.say, {
 	text = "Fine. You are free to decline my {offer}.",
 	reset = true,
 })
+-- Pilgrimage of Ashes (8.50): mission path, 1000 gp while on pilgrimage.
+-- Transcript: TibiaWiki Pilgrimage of Ashes Quest/Spoiler (read 2026-11-12).
+-- Offer fires only while on pilgrimage (storage 42511 == 1), with the
+-- spark of the phoenix already received and without the wisdom of
+-- solitude; the yes-child grants via StdModule.bless at the flat
+-- pilgrimage price. No map mark: the transcript sends the pilgrim back
+-- to any city guide, not onward.
+local pilgrimageKeyword = keywordHandler:addKeyword({ "mission" }, StdModule.say, {
+	npcHandler = npcHandler,
+	text = "I can provide you with the {wisdom} of {solitude}. Would you like to receive my blessing for 1000 gold?",
+}, function(player)
+	return player:getStorageValue(Storage.Quest.U8_5.PilgrimageOfAshes.Questline) == 1 and player:hasBlessing(3) and not player:hasBlessing(2)
+end)
+pilgrimageKeyword:addChildKeyword({ "yes" }, StdModule.bless, {
+	npcHandler = npcHandler,
+	text = { "So receive the {wisdom} of {solitude}, pilgrim. This is the last of five available {blessings}. If you have all of them when bad fate befalls you your losses will be minimal. ...", "You can complete your {pilgrimage} at any city guide. I wish you the best of luck and a blessed journey, pilgrim. Visit me again sometime." },
+	cost = 1000,
+	bless = 2,
+})
+pilgrimageKeyword:addChildKeyword({ "" }, StdModule.say, {
+	npcHandler = npcHandler,
+	text = "Fine. You are free to decline my {offer}.",
+	reset = true,
+})
+keywordHandler:addKeyword({ "mission" }, StdModule.say, {
+	npcHandler = npcHandler,
+	text = "You have already received the {wisdom} of {solitude}.",
+}, function(player)
+	return player:hasBlessing(2)
+end)
+keywordHandler:addKeyword({ "mission" }, StdModule.say, {
+	npcHandler = npcHandler,
+	text = "If you are on the {pilgrimage} of ashes, you must first receive the {spark} of the {phoenix} from the priests Kawill and Pydar in Kazordoon. Otherwise speak with a city guide to begin the {pilgrimage}.",
+})
 keywordHandler:addAliasKeyword({ "wisdom" })
 
 -- Healing
@@ -154,8 +188,8 @@ keywordHandler:addKeyword({ "pilgrimage" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "blessings" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "There are five blessings available in five sacred places: the {spiritual} shielding, \
-		the spark of the {phoenix}, the {embrace} of Tibia, the fire of the {suns} and the wisdom of {solitude}. \
+	text = "There are five {blessings} available in five sacred places: the {spiritual} shielding, \
+		the {spark} of the {phoenix}, the {embrace} of {Tibia}, the {fire} of the {suns} and the {wisdom} of {solitude}. \
 		Additionally, you can receive the {twist of fate} here.",
 })
 keywordHandler:addKeyword({ "spiritual" }, StdModule.say, {
@@ -180,8 +214,8 @@ end)
 keywordHandler:addAliasKeyword({ "fire" })
 keywordHandler:addKeyword({ "phoenix" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "I can sense that the spark of the phoenix already was given to you by \
-		the dwarven priests of earth and fire in Kazordoon.",
+	text = "I can sense that the {spark} of the {phoenix} already was given to you by \
+		the dwarven priests of earth and {fire} in Kazordoon.",
 }, function(player)
 	return player:hasBlessing(3)
 end)
@@ -207,8 +241,8 @@ keywordHandler:addKeyword({ "phoenix" }, StdModule.say, {
 keywordHandler:addAliasKeyword({ "spark" })
 keywordHandler:addKeyword({ "job" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "I teach some spells, provide one of the five blessings, and sell some amulets. \
-		Ask me for a trade if you like.",
+	text = "I teach some {spells}, provide one of the five {blessings}, and sell some amulets. \
+		Ask me for a {trade} if you like.",
 })
 keywordHandler:addKeyword({ "name" }, StdModule.say, {
 	npcHandler = npcHandler,

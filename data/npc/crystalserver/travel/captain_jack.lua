@@ -50,9 +50,36 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
-local travelNode = keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "Do you seek a passage back to Tibia?" })
-travelNode:addChildKeyword({ "yes" }, StdModule.travel, { npcHandler = npcHandler, premium = false, level = 0, cost = 0, destination = Position(32204, 31756, 6) })
-travelNode:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, reset = true, text = "We would like to serve you some time." })
+-- White Raven Monastery (leak ferrymanJack.npc, 2026-11-10 port):
+-- the sail back to the continent is gated on the abbot's permission
+-- (Costello's "passage" grant, AbbotPermission 62), costs 20 gp, and
+-- lands at (32205, 31756, 6). The old node was ungated, free, and one
+-- tile off (32204). "continent" is a separate keyword in the leak with
+-- its own offer/refusal lines; both keywords share the travel below.
+local function addJackOffer(keywords, text, condition)
+	local node = keywordHandler:addKeyword(keywords, StdModule.say, { npcHandler = npcHandler, text = text }, condition)
+	node:addChildKeyword({ "yes" }, StdModule.travel, { npcHandler = npcHandler, premium = false, level = 0, cost = 20, destination = Position(32205, 31756, 6) })
+	node:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, reset = true, text = "Well, I'll be here if you change your mind." })
+end
+
+local function abbotIs(value)
+	return function(player)
+		return player:getStorageValue(Storage.Quest.U7_24.TheWhiteRavenMonastery.AbbotPermission) == value
+	end
+end
+
+local function abbotBelow(value)
+	return function(player)
+		return player:getStorageValue(Storage.Quest.U7_24.TheWhiteRavenMonastery.AbbotPermission) < value
+	end
+end
+
+addJackOffer({ "tibia" }, "Friends of Dalbrect are my friends too! So you are looking for a passage to the continent for 20 gold?", abbotIs(2))
+addJackOffer({ "continent" }, "Friends of Dalbrect are my friends too! So you are looking for a passage to the continent for 20 gold?", abbotIs(2))
+addJackOffer({ "tibia" }, "Tibia is the main continent. Do you want a passage to the continent for 20 gold?", abbotIs(1))
+addJackOffer({ "continent" }, "Do you want a passage to the continent for 20 gold?", abbotIs(1))
+keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "Without the abbots permission I won't take you anywhere! Go and ask him for a {passage} first." }, abbotBelow(1))
+keywordHandler:addKeyword({ "continent" }, StdModule.say, { npcHandler = npcHandler, text = "Without the abbots permission I won't take {sail} you anywhere! Go and ask him for a {passage} first." }, abbotBelow(1))
 
 keywordHandler:addKeyword({ "passage" }, StdModule.say, { npcHandler = npcHandler, text = "I can travel you to {Tibia}." })
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I can travel you to {Tibia}." })

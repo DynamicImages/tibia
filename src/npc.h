@@ -12,6 +12,7 @@
 #include "creature.h"
 #include "luascript.h"
 #include "lua.hpp"
+#include "monsters.h"
 #include "observer_ptr.h"
 
 class Npc;
@@ -136,6 +137,14 @@ public:
 
 	std::map<std::string, std::string> parameters;
 
+	// NPC idle chatter (Canary npcConfig.voices model): table-level
+	// interval (ms) + chance (0-100), one random line per tick.
+	// Only the <voices interval chance> XML form fills these; the
+	// legacy per-line interval2 blocks stay silent (yellSpeedTicks 0).
+	std::vector<voiceBlock_t> voiceVector;
+	uint32_t yellChance = 0;
+	uint32_t yellSpeedTicks = 0;
+
 	std::string eventType;
 	std::unique_ptr<NpcEventsHandler> npcEventHandler = std::make_unique<NpcEventsHandler>();
 };
@@ -255,6 +264,7 @@ private:
 
 	void onCreatureSay(Creature* creature, SpeakClasses type, std::string_view text) override;
 	void onThink(uint32_t interval) override;
+	void onThinkYell(uint32_t interval);
 	std::string getDescription(int32_t lookDistance) const override;
 
 	bool isImmune(CombatType_t) const override { return !attackable; }
@@ -277,6 +287,7 @@ private:
 	Position masterPos;
 
 	uint32_t walkTicks;
+	uint32_t yellTicks = 0;
 	uint32_t baseSpeed;
 	std::weak_ptr<Player> m_focusCreature;
 	int32_t masterRadius;

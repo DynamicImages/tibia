@@ -463,6 +463,43 @@ int luaNpcTypeEmblem(lua_State* L)
 	return 1;
 }
 
+// npcType:voices({ interval = 15000, chance = 50, { text = "...", yell = false }, ... })
+// Crystal npcConfig.voices table form. Fills the same fields the XML
+// <voices> loader fills (NpcType::loadFromXml, npc.cpp); the engine tick
+// is Npc::onThinkYell. Without this, npcConfig.voices in the Lua files
+// is dead config -- the Lua register() has no way to set it.
+int luaNpcTypeVoices(lua_State* L)
+{
+	auto* npcType = getUserdata<NpcType>(L, 1);
+	if (!npcType || !lua_istable(L, 2)) {
+		lua_pushnil(L);
+		return 1;
+	}
+
+	npcType->yellSpeedTicks = getField<uint32_t>(L, 2, "interval", 0);
+	npcType->yellChance = getField<uint32_t>(L, 2, "chance", 0);
+	npcType->voiceVector.clear();
+	const int count = static_cast<int>(lua_rawlen(L, 2));
+	for (int i = 1; i <= count; ++i) {
+		lua_rawgeti(L, 2, i);
+		if (lua_istable(L, -1)) {
+			voiceBlock_t voiceBlock;
+			lua_getfield(L, -1, "text");
+			voiceBlock.text = lua_isstring(L, -1) ? lua_tostring(L, -1) : "";
+			lua_pop(L, 1);
+			lua_getfield(L, -1, "yell");
+			voiceBlock.yellText = lua_toboolean(L, -1) != 0;
+			lua_pop(L, 1);
+			if (!voiceBlock.text.empty()) {
+				npcType->voiceVector.push_back(voiceBlock);
+			}
+		}
+		lua_pop(L, 1);
+	}
+	pushBoolean(L, true);
+	return 1;
+}
+
 int luaNpcTypeOnCallback(lua_State* L)
 {
 	// npcType:onSay(callback) / onAppear / onDisappear / onMove / onPlayerCloseChannel / onPlayerEndTrade / onThink
@@ -504,6 +541,7 @@ void LuaScriptInterface::registerNpcType()
 	registerMethod("NpcType", "health", luaNpcTypeHealth);
 	registerMethod("NpcType", "maxHealth", luaNpcTypeMaxHealth);
 	registerMethod("NpcType", "emblem", luaNpcTypeEmblem);
+	registerMethod("NpcType", "voices", luaNpcTypeVoices);
 
 	registerMethod("NpcType", "onSay", luaNpcTypeOnCallback);
 	registerMethod("NpcType", "onDisappear", luaNpcTypeOnCallback);

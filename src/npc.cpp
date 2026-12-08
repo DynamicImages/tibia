@@ -677,6 +677,28 @@ bool NpcType::loadFromXml()
 		scriptFilename = scriptFile.as_string();
 	}
 
+	// NPC idle chatter: Canary interval/chance semantics. Only the
+	// table-level form (<voices interval="15000" chance="50">) is read;
+	// legacy per-line interval2 blocks are ignored on purpose, so only
+	// NPCs ported through the voice translator can speak.
+	pugi::xml_node voicesNode = npcNode.child("voices");
+	if (voicesNode) {
+		if ((attr = voicesNode.attribute("interval"))) {
+			yellSpeedTicks = pugi::cast<uint32_t>(attr.value());
+		}
+		if ((attr = voicesNode.attribute("chance"))) {
+			yellChance = pugi::cast<uint32_t>(attr.value());
+		}
+		for (auto& voiceNode : voicesNode.children("voice")) {
+			voiceBlock_t voiceBlock;
+			voiceBlock.text = voiceNode.attribute("text").as_string();
+			voiceBlock.yellText = voiceNode.attribute("yell").as_bool();
+			if (!voiceBlock.text.empty()) {
+				voiceVector.push_back(voiceBlock);
+			}
+		}
+	}
+
 	return true;
 }
 
@@ -854,6 +876,8 @@ void Npc::onThink(uint32_t interval)
 		npcEventHandler->onThink();
 	}
 
+	onThinkYell(interval);
+
 	auto focusedAfterThink = m_focusCreature.lock();
 	if (focusedAfterThink) {
 		turnToCreature(focusedAfterThink.get());
@@ -863,6 +887,42 @@ void Npc::onThink(uint32_t interval)
 		addEventWalk();
 	}
 
+}
+
+// Idle chatter, mirroring Monster::onThinkYell (monster.cpp) and
+// Canary Npc::onThinkYell: one random line per yellSpeedTicks, gated
+// by yellChance, only while players are near (onThink returns early
+// when idle, same as Canary's playerSpectators check).
+void Npc::onThinkYell(uint32_t interval)
+{
+	if (npcType->yellSpeedTicks == 0) {
+		return;
+	}
+
+	yellTicks += interval;
+	if (yellTicks >= npcType->yellSpeedTicks) {
+		yellTicks = 0;
+
+		if (!npcType->voiceVector.empty() &&
+		    (npcType->yellChance >= static_cast<uint32_t>(uniform_random(1, 100)))) {
+			uint32_t index = uniform_random(0, npcType->voiceVector.size() - 1);
+			const voiceBlock_t& vb = npcType->voiceVector[index];
+
+			// Finish drive (Jared decision): strip {keyword} braces.
+			// Crystalserver voice lines carry pack-added {keyword} markup
+			// Canary's source lacks; the engine speaks the bare line.
+			// Done here, the one choke point for XML + Lua voices.
+			std::string text = vb.text;
+			text.erase(std::remove(text.begin(), text.end(), '{'), text.end());
+			text.erase(std::remove(text.begin(), text.end(), '}'), text.end());
+
+			if (vb.yellText) {
+				g_game.internalCreatureSay(this, TALKTYPE_YELL, text, false);
+			} else {
+				g_game.internalCreatureSay(this, TALKTYPE_SAY, text, false);
+			}
+		}
+	}
 }
 
 std::vector<std::shared_ptr<Player>> Npc::getSpectators() const

@@ -1084,6 +1084,9 @@ do
 		if npcConfig.walkRadius ~= nil then
 			self:spawnRadius(npcConfig.walkRadius)
 		end
+		if npcConfig.voices then
+			self:voices(npcConfig.voices)
+		end
 		if npcConfig.outfit then
 			self:outfit(normalizeOutfit(npcConfig.outfit))
 		end

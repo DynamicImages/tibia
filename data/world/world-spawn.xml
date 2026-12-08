@@ -66930,6 +66930,27 @@
     <spawn centerx="33054" centery="31150" centerz="7" radius="1">
       <monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60"/>
     </spawn>
+    <!-- FINISH DRIVE 2026-12-08 (Jared delegated): Fire Axe 13-excluded review
+         (run 353) — the 5 coverage-adding spawns only, J.Dre-faithful except
+         radius bumped to the minimum fix radius (r2/r2/r3/r3/r3). The 5
+         near-duplicates + 3 dead ones are deliberately NOT here. Chest tile
+         NOT moved (unsourced). Prover-verified by
+         tools/prover/probe_fire_axe_dl_spawns_bump5.py. -->
+    <spawn centerx="33066" centery="31226" centerz="7" radius="2">
+      <monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33070" centery="31176" centerz="7" radius="2">
+      <monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33067" centery="31083" centerz="10" radius="3">
+      <monster name="Dragon Lord" x="0" y="0" z="10" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33073" centery="31107" centerz="11" radius="3">
+      <monster name="Dragon Lord Hatchling" x="1" y="0" z="11" spawntime="60"/>
+    </spawn>
+    <spawn centerx="33074" centery="31107" centerz="11" radius="3">
+      <monster name="Dragon Lord Hatchling" x="1" y="0" z="11" spawntime="60"/>
+    </spawn>
     <spawn centerx="33062" centery="31162" centerz="7" radius="1">
       <monster name="Dragon Hatchling" x="0" y="1" z="7" spawntime="60"/>
     </spawn>

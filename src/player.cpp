@@ -2617,12 +2617,16 @@ void Player::sendPing()
 	const bool inNoLogoutZone = getTile() && getTile()->hasFlag(TILESTATE_NOLOGOUT);
 
 	int32_t noPongKickTime = vocation->getNoPongKickTime();
-	if ((pzLocked || inProtectionZone) && noPongKickTime < 60000) {
+	if ((pzLocked || inProtectionZone || inNoLogoutZone) && noPongKickTime < 60000) {
+		// No-logout tiles delay the disconnect removal (60s floor, same as
+		// protection zone) instead of deferring it forever: a disconnected
+		// player left on a NOLOGOUT tile otherwise stays as a permanent
+		// ghost and can never log back in.
 		noPongKickTime = 60000;
 	}
 
 	if (noPongTime >= noPongKickTime) {
-		if (isConnecting || inNoLogoutZone || logoutRequested) {
+		if (isConnecting || logoutRequested) {
 			return;
 		}
 

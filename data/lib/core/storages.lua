@@ -3854,3 +3854,11 @@ GlobalStorageKeys.WrathOfTheEmperor.Light03 = 600590
 GlobalStorageKeys.WrathOfTheEmperor.Light04 = 600591
 GlobalStorageKeys.WrathOfTheEmperor.Mission03 = 600592
 GlobalStorageKeys.Yakchal = 600593
+-- Choose-one reward groups (2026-12-12, quest-grounding/ORPHAN-ID.md):
+-- orts2 storages 9050/12374/12513 in that numbering; serving namespace
+-- allocates fresh keys (600601+ verified free). POI weapon choice
+-- reuses pitsOfInfernoRewardWeaponChoice (600578), Annihilator reuses
+-- annihilatorReward (30015).
+PlayerStorageKeys.dreamersChallengeReward = 600601
+PlayerStorageKeys.wrathMainReward = 600602
+PlayerStorageKeys.thievesGuildReward = 600603

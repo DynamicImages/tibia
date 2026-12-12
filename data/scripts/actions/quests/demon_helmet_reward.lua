@@ -43,5 +43,9 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	return true
 end
 
-action:uid(4020, 4021, 4022)
-action:register()
+-- DORMANT 2026-12-12 (quest-grounding/ORPHAN-ID.md): uids 4020/4021 are
+-- POI weapon chests and 4022 is a Wrath reward box on the real map;
+-- this binding gave wrong rewards live. Real Demon Helmet chest
+-- uids/positions still ungrounded — re-register only on grounded ids.
+-- action:uid(4020, 4021, 4022)
+-- action:register()

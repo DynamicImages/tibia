@@ -31,5 +31,9 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	return true
 end
 
-action:uid(9011)
-action:register()
+-- DORMANT 2026-12-12 (quest-grounding/ORPHAN-ID.md): uid 9011 is the
+-- fourth Demon Oak chest (9008-9011 row, 32716,32393,8) on the real
+-- map; this binding gave the brooch there. Real brooch chest
+-- uid/position needs re-grounding — re-register only on grounded ids.
+-- action:uid(9011)
+-- action:register()

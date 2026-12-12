@@ -1,18 +1,18 @@
--- Annihilator reward chests (real 8.6 map, uniqueids 4015-4018)
--- One reward per player ever, gated by PlayerStorageKeys.annihilatorReward (30015).
--- Chest order west -> east: demon armor, magic sword, stonecutter axe, present.
-
-local rewards = {
-	[4015] = { id = 3388 }, -- demon armor
-	[4016] = { id = 3288 }, -- magic sword
-	[4017] = { id = 3319 }, -- stonecutter axe
-	[4018] = { id = 906, extra = 3213 }, -- present (+ annihilation bear)
-}
+-- Annihilator reward chests (real-map chests uid 4015-4018, aid 2215,
+-- 33227-33233,31656,13). One reward per player ever, gated by
+-- PlayerStorageKeys.annihilatorReward (30015). Chest order west -> east:
+-- demon armor, magic sword, stonecutter axe, present {annihilation bear}.
+--
+-- 2026-12-12 (quest-grounding/ORPHAN-ID.md): rebound uid -> aid 2215 to
+-- match orts2+klonera registration (specialQuests choose-one) and
+-- angelion-86 map uid/aid/position agreement; contents now cloned from
+-- the map chest (present is 2856 containing the bear, not the old
+-- handler-given 906 + separate bear). Other choose-one groups live in
+-- choose_one_rewards.lua; this one keeps its completion markers here.
 
 local action = Action()
-function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
-	local reward = rewards[item:getUniqueId()]
-	if not reward then
+function action.onUse(player, chest, fromPosition, target, toPosition, isHotkey)
+	if chest:getActionId() ~= 2215 then
 		return false
 	end
 
@@ -21,20 +21,21 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 		return true
 	end
 
-	local itemType = ItemType(reward.id)
-	if itemType:getId() == 0 then
-		return false
+	local items = chest:getItems()
+	if #items == 0 then
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "It is empty.")
+		return true
 	end
 
-	if player:getFreeCapacity() < itemType:getWeight() then
+	local totalWeight = 0
+	for _, item in pairs(items) do
+		totalWeight = totalWeight + item:getWeight()
+	end
+	if player:getFreeCapacity() < totalWeight then
 		player:sendCancelMessage(RETURNVALUE_NOTENOUGHCAPACITY)
 		return true
 	end
 
-	player:addItem(reward.id, 1)
-	if reward.extra then
-		player:addItem(reward.extra, 1)
-	end
 	player:setStorageValue(PlayerStorageKeys.annihilatorReward, 1)
 	-- Completion marker: the Edron door (a149_annihilator_door.lua,
 	-- aid 2214) stays sealed while Storage.AnnihilatorDone (600000)
@@ -51,9 +52,13 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	-- here. Trivially revertible: delete this one line.
 	player:setStorageValue(Storage.Quest.U7_24.TheAnnihilator.Reward, 1)
 	player:addAchievement("Annihilator")
-	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have found a " .. itemType:getName() .. ".")
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE,
+		string.format("You have found %s.", chest:getContentDescription()))
+	for _, item in pairs(items) do
+		player:addItemEx(item:clone(), true)
+	end
 	return true
 end
 
-action:uid(4015, 4016, 4017, 4018)
+action:aid(2215)
 action:register()

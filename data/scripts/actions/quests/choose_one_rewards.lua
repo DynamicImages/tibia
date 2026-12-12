@@ -71,8 +71,12 @@ function action.onUse(player, chest, fromPosition, target, toPosition, isHotkey)
 			player:sendCancelMessage(RETURNVALUE_NOTENOUGHCAPACITY)
 			return true
 		end
-		if not player:addItem(itemId, 1) then
-			return false
+		-- No map-drop (run 755 annihilator flaw): addItem defaults
+		-- canDropOnMap=true; a full player would lose the claim to
+		-- the ground. Deliver first, mark after.
+		if not player:addItem(itemId, 1, false) then
+			player:sendCancelMessage(RETURNVALUE_NOTENOUGHROOM)
+			return true
 		end
 		player:setStorageValue(group.storage, 1)
 		player:sendTextMessage(MESSAGE_EVENT_ADVANCE,
@@ -95,15 +99,29 @@ function action.onUse(player, chest, fromPosition, target, toPosition, isHotkey)
 		return true
 	end
 
+	-- Deliver first, mark after (run 755 annihilator pattern):
+	-- addItemEx(clone, true) drops on the map when the player has
+	-- no container/free hand while storage was already set,
+	-- permanently losing the claim. No-drop add + return check;
+	-- on failure roll back partial gives, mark nothing.
+	local given = {}
+	for _, item in pairs(items) do
+		if player:addItemEx(item:clone()) ~= RETURNVALUE_NOERROR then
+			for _, itemId in pairs(given) do
+				player:removeItem(itemId, 1)
+			end
+			player:sendCancelMessage(RETURNVALUE_NOTENOUGHROOM)
+			return true
+		end
+		given[#given + 1] = item:getId()
+	end
+
 	player:setStorageValue(group.storage, 1)
 	if group.complete then
 		player:setStorageValue(group.complete, 1)
 	end
 	player:sendTextMessage(MESSAGE_EVENT_ADVANCE,
 		string.format("You have found %s.", chest:getContentDescription()))
-	for _, item in pairs(items) do
-		player:addItemEx(item:clone(), true)
-	end
 	return true
 end
 

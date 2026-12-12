@@ -121,6 +121,9 @@ local function creatureSayCallback(npc, creature, type, message)
 		npcHandler:say("Well, I don't blame you for that. I am sure you did your best. Now we can just hope that peace remains. Here, take this small gratification for your effort to help and {Daraman} may bless you!", npc, creature)
 		player:setStorageValue(Storage.Quest.U8_1.TibiaTales.ToAppeaseTheMightyQuest, player:getStorageValue(Storage.Quest.U8_1.TibiaTales.ToAppeaseTheMightyQuest) + 1)
 		player:addItem(3035, 20)
+	elseif MsgContains(message, "mission") then
+		-- Fallback formerly a keyword; keyword shadowed the quest branch above.
+		npcHandler:say("I will not entrust foreigners with any {quest}. Live amongst us for some years and listen to {Daraman}'s teachings and we will see.", npc, creature)
 	end
 
 	return true
@@ -158,7 +161,6 @@ keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, t
 keywordHandler:addKeyword({ "kazordoon" }, StdModule.say, { npcHandler = npcHandler, text = "We have lost contact with the {dwarf} people of {Kazordoon}." })
 keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, text = "{Tibianus} is the shepherd of the lost souls of the so called Thaian empire." })
 keywordHandler:addKeyword({ "minotaur" }, StdModule.say, { npcHandler = npcHandler, text = "The {minotaurs} are another test we have to endure. They inhabit the pyramid which is {taboo} for our people, as {Daraman} taught us." })
-keywordHandler:addKeyword({ "mission" }, StdModule.say, { npcHandler = npcHandler, text = "I will not entrust foreigners with any {quest}. Live amongst us for some years and listen to {Daraman}'s teachings and we will see." })
 keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am Kazzan Ibn Gadral, {caliph} of Darama." })
 keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, text = "I don't give much attention to rumours." })
 keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "I don't give much attention to rumours." })

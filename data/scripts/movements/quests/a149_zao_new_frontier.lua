@@ -1,3 +1,10 @@
+-- DORMANT 2026-12-12 held-legs: duplicate-handler double-advance. Position
+-- handlers (new_frontier_prison_trap/minotaur_boss) + zao_way_out_jail_exit
+-- match serving crystal NPC numbering (canary family); this a149 aid set is
+-- angelion/orts numbering offset by 1 and double-fires after position
+-- handlers (trap 21->22 then aid8007 22->23; minotaur bounce + timer win).
+-- Registrations disabled, file kept for reference.
+do return end
 -- A149 B3 — New Frontier stepins (Zao / Farmine)
 -- Aids: 8000, 8007, 12135, 12138
 -- Source mechanism: research-inputs/orts2 data/scripts/movements/quests/the_new_frontier.lua

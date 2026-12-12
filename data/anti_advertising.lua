@@ -49,7 +49,13 @@ function antiAdvertising.checkText(text)
     end
     local normalizedText = antiAdvertising.normalizeText(text)
     for _, word in ipairs(antiAdvertising.blockedWords) do
-        if normalizedText:find(word, 1, true) then
+        -- Short tokens must match as whole words: substring match blocks
+        -- legit quest keywords ("brooch" contains "br", Mortimer hand-in).
+        if #word <= 3 then
+            if (" " .. normalizedText .. " "):find("[^%w]" .. word .. "[^%w]") then
+                return true, word
+            end
+        elseif normalizedText:find(word, 1, true) then
             return true, word
         end
     end

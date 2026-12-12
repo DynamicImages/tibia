@@ -81,11 +81,11 @@ local function creatureSayCallback(cid, type, msg)
 				npcHandler.topic[cid] = 2
 			end
 		elseif msgcontains(msg, 'helmet') then
-			if player:getStorageValue(Storage.AnnihilatorDone) == 2 and player:getStorageValue(Storage.DemonOak.Done) == 3 then
+			if player:getStorageValue(Storage.AnnihilatorDone) == 2 and player:getStorageValue(Storage.Quest.U8_2.TheDemonOak.Done) == 3 then
 				player:addOutfitAddon(541, 2)
 				player:addOutfitAddon(542, 2)
 				player:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
-				player:setStorageValue(Storage.DemonOak.Done, 4)
+				player:setStorageValue(Storage.Quest.U8_2.TheDemonOak.Done, 4)
 				npcHandler:say('Receive the helmet, |PLAYERNAME|.', cid)
 			else
 				npcHandler:say('The helmet is for those who have hunted down all 6666 demons and finished the demon oak as well, |PLAYERNAME|.', cid)

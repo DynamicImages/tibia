@@ -33,12 +33,54 @@ local formorgarHoistStorages = {
 	[20004] = Storage.Quest.U8_0.TheIceIslands.FormorgarMinesHoistChest,
 }
 
+-- Held-legs 2026-12-12: Djinn lamp exchange + Beregar Justice ring.
+-- Djinn datum >=2 era families (otservme-fam + otx2): counter static lamp
+-- uid2285 Gabel (33094,32524,1) / uid3024 Malor (33048,32630,1), exchange
+-- Fa'hradin lamp for sleeping lamp, Mission03 1->2 (serving completion gate).
+-- Carried sleeping lamp 3243 by elimination (static counter is 3263).
+-- Justice: crystal uid50125 (32613,31386,14) + ring 8777 + values grounded;
+-- setter script absent all witnesses, mechanism from questlog state 4.
+local djinnCounters = {
+	[2285] = Storage.Quest.U7_4.DjinnWar.EfreetFaction.Mission03,
+	[3024] = Storage.Quest.U7_4.DjinnWar.MaridFaction.Mission03,
+}
+
 local action = Action()
 function action.onUse(player, nonContainer, fromPosition, target, toPosition, isHotkey)
     local questId = nonContainer:getUniqueId()
     if questId == nil then
         return false
     end
+
+	local djinnMission = djinnCounters[questId]
+	if djinnMission then
+		if player:getStorageValue(djinnMission) ~= 1 then
+			return false
+		end
+		if not player:removeItem(3231, 1) then -- Fa'hradin lamp
+			player:sendCancelMessage("You need Fa'hradin's lamp.")
+			return true
+		end
+		player:addItem(3243, 1) -- sleeping gemmed lamp
+		player:setStorageValue(djinnMission, 2)
+		toPosition:sendMagicEffect(CONST_ME_MAGIC_GREEN)
+		return true
+	end
+
+	if questId == 50125 then -- Beregar large crystal, Rerun's ring
+		local justice = Storage.Quest.U8_4.TheHiddenCityOfBeregar.JusticeForAll
+		if player:getStorageValue(justice) ~= 3 then
+			return false
+		end
+		if player:getFreeCapacity() < ItemType(8777):getWeight() then
+			player:sendCancelMessage(RETURNVALUE_NOTENOUGHCAPACITY)
+			return true
+		end
+		player:addItem(8777, 1)
+		player:setStorageValue(justice, 4)
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have found a ring.")
+		return true
+	end
 
     local reward = quests[questId]
 	if not reward then

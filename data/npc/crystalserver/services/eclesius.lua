@@ -94,7 +94,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			if player:removeItem(10046, 1) then
 				npcHandler:say("Ooooh... it's wonderful... it's perfect even! I love it! Here's your reward! You are my number one favourite {assistant}! Until I forgot why, that is..", npc, creature)
 				player:setStorageValue(ScatterbrainedSorcerer, 3)
-				player:addItem(2152, 10)
+				player:addItem(3035, 10) -- platinum coins (era 2152 = pillar in serving xml)
 				player:addExperience(2000, true)
 			else
 				npcHandler:say("That's not the {hat} I asked for. Bring me the new {hat} from the {tailor} in {Venore}.", npc, creature)

@@ -148,7 +148,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	elseif npcHandler:getTopic(playerId) == 8 then
 		if MsgContains(message, "hestus") and MsgContains(message, "38") and MsgContains(message, "poison") and MsgContains(message, "134") then
 			npcHandler:say("That's right! Why didn't I see it? It's obvious, Netlios was right, and his stories are great! Wait, I'll give you something!", npc, creature)
-			local key = player:addItem(2088, 1)
+			local key = player:addItem(2969, 1) -- silver key (era 2088 = statue in serving xml)
 			if key then
 				key:setActionId(2016)
 			end

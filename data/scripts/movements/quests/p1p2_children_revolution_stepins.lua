@@ -1,7 +1,7 @@
 -- Children of the Revolution Quest: teleport pair + stairs + Zalamon door.
 -- Source mechanism (paraphrased): orts2 missions/children_of_the_revolution.lua.
 -- One MoveEvent per uid (canonical). Destinations are PACK-EVIDENCE.
-local CHILDREN = Storage.ChildrenoftheRevolution
+local CHILDREN = Storage.Quest.U8_54.ChildrenOfTheRevolution
 
 local function teleportPair(uid, destA, destB)
 	local step = MoveEvent()

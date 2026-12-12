@@ -11,7 +11,7 @@
 --   window keeps whichever trigger the game actually honours (or both —
 --   they set identical values under identical guards, so double-fire
 --   is idempotent, not corrupting).
-local C = Storage.ChildrenoftheRevolution
+local C = Storage.Quest.U8_54.ChildrenOfTheRevolution
 
 -- Mission 1 temple: step onto (33177,31193,7) (uid 3163, item 10180).
 -- Q4 -> 5, Mission01 = 2.

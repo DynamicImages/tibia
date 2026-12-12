@@ -40,6 +40,13 @@ function action.onUse(player, chest, fromPosition, target, toPosition, isHotkey)
     -- chest is a plain quest chest — no tutorial popup, no storage advance.
     -- The chest itself is already stamped in World.otbm at
     -- (32032, 32276, 5): id 7757, aid 2000, uid 50080, contains coat 3562.
+    -- Formorgar Mines paper trigger (CANDIDATE angelion map uid3058
+    -- (32027,31104,11) paper; ABSENT-DIG 2026-12-12): opening at
+    -- Questline 35 advances to 36 so Hjaern 'tylaf' can fire.
+    if questId == 3058 and player:getStorageValue(Storage.Quest.U8_0.TheIceIslands.Questline) == 35 then
+        player:setStorageValue(Storage.Quest.U8_0.TheIceIslands.Questline, 36)
+        player:setStorageValue(Storage.Quest.U8_0.TheIceIslands.Mission09, 2)
+    end
     if questId == 50080 and configManager.getBoolean(configKeys.ROOKGAARD_TUTORIAL_ENABLED) then
         player:sendTutorial(5)
         player:setStorageValue(Storage.Quest.U8_2.TheBeginningQuest.SantiagoNpcGreetStorage, 3)

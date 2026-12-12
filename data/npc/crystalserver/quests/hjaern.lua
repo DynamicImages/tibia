@@ -156,12 +156,13 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:setTopic(playerId, 4)
 		end
 	elseif MsgContains(message, "tylaf") then
-		if player:getStorageValue(Storage.Quest.U8_0.TheIceIslands.Questline) == 36 then
+		if player:getStorageValue(Storage.Quest.U8_0.TheIceIslands.Questline) == 36 or (player:getStorageValue(Storage.Quest.U8_0.TheIceIslands.Questline) == 35 and player:getStorageValue(3058) == 1) then
 			npcHandler:say({
 				"You encountered the restless ghost of my apprentice Tylaf in the old mines? We must find out what has happened to him. I enable you to talk to his spirit ...",
 				"Talk to him and then report to me about your mission.",
 			}, npc, creature)
 			player:setStorageValue(Storage.Quest.U8_0.TheIceIslands.Questline, 37)
+			player:setStorageValue(Storage.Quest.U8_0.TheIceIslands.Mission09, 2)
 			player:setStorageValue(Storage.Quest.U8_0.TheIceIslands.Mission10, 1) -- Questlog The Ice Islands Quest, Formorgar Mines 2: Ghostwhisperer
 			npcHandler:setTopic(playerId, 0)
 		end

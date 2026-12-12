@@ -67101,4 +67101,10 @@
     <spawn centerx="33109" centery="31105" centerz="10" radius="1">
       <monster name="Dragon Lord Hatchling" x="0" y="0" z="10" spawntime="60"/>
     </spawn>
+  <spawn centerx="32876" centery="31356" centerz="5" radius="1">
+    <npc name="Jimmy" x="0" y="0" z="5" spawntime="60"/>
+  </spawn>
+  <spawn centerx="33066" centery="32530" centerz="6" radius="1">
+    <npc name="Jean Pierre" x="0" y="0" z="6" spawntime="60"/>
+  </spawn>
 </spawns>

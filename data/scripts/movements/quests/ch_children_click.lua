@@ -17,7 +17,7 @@
 --   exist in our tree (constructs/eternal_guardian.lua, reptiles/
 --   lizard_chosen.lua) and are created via Game.createMonster, so no
 --   spawn file is needed.
-local C = Storage.ChildrenoftheRevolution
+local C = Storage.Quest.U8_54.ChildrenOfTheRevolution
 
 local config = {
 	positions = {

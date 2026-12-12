@@ -2,7 +2,7 @@
 -- Canary sources: actions_mission3_chest.lua, actions_mission3_poison_water.lua,
 --   actions_mission4_grease_oil.lua.
 -- Translation: Canary Storage.Quest.U8_54.ChildrenOfTheRevolution.* (42601-42615)
---   -> serving FLAT family Storage.ChildrenoftheRevolution.* (600009-600019),
+--   -> serving FLAT family Storage.Quest.U8_54.ChildrenOfTheRevolution.* (600009-600019),
 --   because the serving Zalamon NPC (data/npc/scripts/Zalamon.lua) reads ONLY
 --   the flat family. No new storage key. No quests.xml edit (entry already
 --   exists on the 42601 display family; display fork is coordinator-owned).
@@ -13,7 +13,7 @@
 --   — the Canary ids, present in our OTB (USEABLE/PICKUPABLE/MOVEABLE).
 --   This file uses the Canary ids. Branch file must be retired if this
 --   deploys (same :uid(3164) + same questline numbers would double-fire).
-local C = Storage.ChildrenoftheRevolution
+local C = Storage.Quest.U8_54.ChildrenOfTheRevolution
 
 -- Mission 3 chest (uid 3164, tile (33318,31410,8) item 2472 chest).
 local chest = Action()

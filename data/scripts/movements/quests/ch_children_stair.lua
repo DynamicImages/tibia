@@ -13,7 +13,7 @@
 --   deploy alongside p1p2_children_revolution_stepins.lua.
 --   PROVER STATUS: stair gate-negative proven (run 1); stair-via-click
 --   transition proven (run 1 click-stair); full click chain pending.
-local C = Storage.ChildrenoftheRevolution
+local C = Storage.Quest.U8_54.ChildrenOfTheRevolution
 
 local stairsPosition = Position(33265, 31116, 7)
 

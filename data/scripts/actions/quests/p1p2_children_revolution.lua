@@ -1,8 +1,9 @@
 -- Children of the Revolution Quest: unserved action steps (orts2, paraphrased).
--- Serving storage family: Storage.ChildrenoftheRevolution.* (flat, 600xxx).
+-- Serving storage family: Storage.Quest.U8_54.ChildrenOfTheRevolution.* (42601-42615, unified 2026-12-12).
+-- Chest/poison/grease retired here: ch_children_chest_poison_grease.lua owns uid3164 + items 10183/10189.
 -- Spy stepins (8009-8011) and lever puzzle (8013) are SERVED elsewhere
 -- and are NOT re-registered here.
-local CHILDREN = Storage.ChildrenoftheRevolution
+local CHILDREN = Storage.Quest.U8_54.ChildrenOfTheRevolution
 
 local function advance(player, questline, missionKey, missionValue)
 	player:setStorageValue(CHILDREN.Questline, questline)
@@ -10,26 +11,6 @@ local function advance(player, questline, missionKey, missionValue)
 		player:setStorageValue(CHILDREN[missionKey], missionValue)
 	end
 end
-
-local chest = Action()
-function chest.onUse(player, item, fromPosition, target, toPosition, isHotkey)
-	if player:getStorageValue(CHILDREN.Questline) == 9 then
-		advance(player, 10, nil, nil)
-	end
-	return true
-end
-chest:uid(3164)
-chest:register()
-
-local poisonWater = Action()
-function poisonWater.onUse(player, item, fromPosition, target, toPosition, isHotkey)
-	if player:getStorageValue(CHILDREN.Questline) == 10 then
-		advance(player, 11, "Mission03", 2)
-	end
-	return true
-end
-poisonWater:id(10760)
-poisonWater:register()
 
 local temple = Action()
 function temple.onUse(player, item, fromPosition, target, toPosition, isHotkey)
@@ -53,12 +34,3 @@ end
 symbols:uid(3166)
 symbols:register()
 
-local greaseOil = Action()
-function greaseOil.onUse(player, item, fromPosition, target, toPosition, isHotkey)
-	if player:getStorageValue(CHILDREN.Questline) == 13 then
-		advance(player, 14, "Mission04", 4)
-	end
-	return true
-end
-greaseOil:id(11106)
-greaseOil:register()

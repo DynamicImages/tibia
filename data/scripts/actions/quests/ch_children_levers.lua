@@ -17,7 +17,7 @@
 -- GATE: Questline must be 14, else the pull still flips the lever
 --   visually (Canary behaviour: the flip + revert happen inside the
 --   Q14 branch only — ungated pulls return true without any effect).
-local C = Storage.ChildrenoftheRevolution
+local C = Storage.Quest.U8_54.ChildrenOfTheRevolution
 
 local puzzlePositions = {
 	[1] = Position(33352, 31126, 5),

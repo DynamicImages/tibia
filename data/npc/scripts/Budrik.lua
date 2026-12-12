@@ -23,9 +23,10 @@ local function creatureSayCallback(cid, type, msg)
 			npcHandler.topic[cid] = 1
 
 		elseif player:getStorageValue(Storage.toOutfoxAFoxQuest) == 1 then
-			if player:removeItem(7497, 1) then
+			-- mining helmet era 7497 -> serving 139, spare era 7939 -> 875 (ITEM-ID-SCHEME.md)
+			if player:removeItem(139, 1) then
 				player:setStorageValue(Storage.toOutfoxAFoxQuest, 2)
-				player:addItem(7939, 1)
+				player:addItem(875, 1) -- spare mining helmet: era 7939 -> serving 875
 				npcHandler:say("I always said it to the others 'This brave fellow will bring me my mining helmet back' and here you are with it!! Here take my spare helmet, I don't need it anymore!", cid)
 			else
 				npcHandler:say("We presume the hideout of The Horned Fox is somewhere in the south-west near the coast, good luck finding my mining helmet!", cid)

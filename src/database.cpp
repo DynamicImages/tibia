@@ -422,6 +422,10 @@ bool Database::rollback()
 {
 	ConnectionContext& ctx = getContext();
 	if (!ctx.handle) {
+		// No live connection: any transaction died with it. Clear the flag
+		// and reconnect so the next operation on this thread starts clean.
+		ctx.inTransaction = false;
+		reconnect(ctx);
 		LOG_ERROR(">> Database: not initialized.");
 		return false;
 	}
@@ -430,6 +434,9 @@ bool Database::rollback()
 	if (!result) {
 		ctx.lastErrno = mysql_errno(ctx.handle.get());
 		LOG_ERROR(fmt::format("[Error - mysql_rollback] Message: {}", mysql_error(ctx.handle.get())));
+		if (isLostConnectionError(ctx.lastErrno)) {
+			reconnect(ctx);
+		}
 	}
 	ctx.inTransaction = false;
 	return result;
@@ -439,6 +446,11 @@ bool Database::commit()
 {
 	ConnectionContext& ctx = getContext();
 	if (!ctx.handle) {
+		// No live connection: the transaction was rolled back server-side
+		// when the connection died. Clear the flag and reconnect so the
+		// next operation on this thread starts clean.
+		ctx.inTransaction = false;
+		reconnect(ctx);
 		LOG_ERROR(">> Database: not initialized.");
 		return false;
 	}
@@ -447,6 +459,9 @@ bool Database::commit()
 	if (!result) {
 		ctx.lastErrno = mysql_errno(ctx.handle.get());
 		LOG_ERROR(fmt::format("[Error - mysql_commit] Message: {}", mysql_error(ctx.handle.get())));
+		if (isLostConnectionError(ctx.lastErrno)) {
+			reconnect(ctx);
+		}
 	}
 	ctx.inTransaction = false;
 	return result;
@@ -460,7 +475,7 @@ bool Database::executeQuery(std::string_view query)
 	}
 
 	ConnectionContext& ctx = getContext();
-	if (!ctx.handle) {
+	if (!ctx.handle && !reconnect(ctx)) {
 		LOG_ERROR(">> Database: not initialized.");
 		return false;
 	}
@@ -474,7 +489,15 @@ bool Database::executeQuery(std::string_view query)
 	if (!success) {
 		const unsigned int mysqlError = mysql_errno(ctx.handle.get());
 		ctx.lastErrno = mysqlError;
-		if (!ctx.inTransaction && isLostConnectionError(mysqlError)) {
+		if (ctx.inTransaction && isLostConnectionError(mysqlError)) {
+			// Connection died mid-transaction: it was rolled back
+			// server-side. Never blind-retry the write, but clear the
+			// stuck flag and reconnect so this thread recovers.
+			LOG_WARN(fmt::format(">> Database: lost connection during executeQuery in transaction (error {}), reconnecting...", mysqlError));
+			logQueryError(ctx.handle, query);
+			ctx.inTransaction = false;
+			reconnect(ctx);
+		} else if (!ctx.inTransaction && isLostConnectionError(mysqlError)) {
 			LOG_WARN(fmt::format(">> Database: lost connection during executeQuery (error {}), attempting reconnect...", mysqlError));
 			if (reconnect(ctx)) {
 				success = ::executeQuery(ctx.handle, query, false);
@@ -556,7 +579,7 @@ bool Database::executeQuery(std::string_view query)
 DBResult_ptr Database::storeQuery(std::string_view query)
 {
 	ConnectionContext& ctx = getContext();
-	if (!ctx.handle) {
+	if (!ctx.handle && !reconnect(ctx)) {
 		LOG_ERROR(">> Database: not initialized.");
 		return nullptr;
 	}
@@ -570,6 +593,15 @@ DBResult_ptr Database::storeQuery(std::string_view query)
 	if (!::executeQuery(ctx.handle, query, false)) {
 		const unsigned int mysqlError = mysql_errno(ctx.handle.get());
 		ctx.lastErrno = mysqlError;
+		if (ctx.inTransaction && isLostConnectionError(mysqlError)) {
+			// As in executeQuery: transaction died with the connection;
+			// clear the stuck flag and reconnect, never blind-retry.
+			LOG_WARN(fmt::format(">> Database: lost connection during storeQuery in transaction (error {}), reconnecting...", mysqlError));
+			logQueryError(ctx.handle, query);
+			ctx.inTransaction = false;
+			reconnect(ctx);
+			return nullptr;
+		}
 		if (ctx.inTransaction || !isLostConnectionError(mysqlError)) {
 			logQueryError(ctx.handle, query);
 			return nullptr;
@@ -666,7 +698,11 @@ std::string Database::escapeString(std::string_view s) const { return escapeBlob
 std::string Database::escapeBlob(const char* s, uint32_t length) const
 {
 	ConnectionContext& ctx = getContext();
-	if (!ctx.handle) {
+	if (!ctx.handle && !establishConnection(ctx, false)) {
+		// Single attempt only: escapeBlob is called per item while
+		// building a save query, so the retrying reconnect() would
+		// stall the thread for ~10s per blob while the DB is down.
+		// The transaction begin (executeQuery) does the patient retry.
 		LOG_ERROR(">> Database: connection not established, cannot escape blob.");
 		return "''";
 	}

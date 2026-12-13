@@ -10,13 +10,13 @@
 -- invented here: contents are read from the map, counts included.
 --
 --   Emperor's Cookies: chests (32605,31908,3) uid4001 key2970 aid3800,
---     (32648,31905,3) uid4002 bag{cookie130 x?, key2970 aid3801},
---     (32599,31923,6) uid4003 key2970 aid3802. Era: otx2 uid21979-81
---     same pos, angelion same pos contents copper key/bag/copper key.
---     Cookie count inside bag unresolved era-side; map count stands.
---     Canonical Cookies storage 40031 set on the bag chest only.
---     Door half NOT wired here: serving doors are closed-form (open
---     keyless); locked-form stamp held for map/cache window.
+--     (32648,31905,3) uid4002 bag{cookie130 x7, key2970 aid3801,
+--     cookie130 x20}, (32599,31923,6) uid4003 key2970 aid3802.
+--     Cookie count 27 = 20+7 SETTLED 2026-12-13 (held-legs packet
+--     section 2: angelion map bag{7,key3801,20} + otx2 handler same,
+--     wiki agrees); serving map bag verified exact 7/3801/20 by
+--     read-only scan, no map stamp. Canonical Cookies storage 40031
+--     set on the bag chest only. Locked doors stamped live W50.
 --   Explorer Brooch: dead human (32636,31873,10) uid2281 contents
 --     explorer brooch 4871. Era: otservme-fam+s3kk+otx2 uid8900
 --     explorer.lua storage8900; angelion same pos contents 4873
@@ -32,12 +32,17 @@
 --     serving ids; serving map contents match exactly. Canonical
 --     storage 40006 set on claim.
 --   Panpipe: chest (32644,32131,8) uid19912 contents bag{panpipes
---     2953, 3050, 3033} as already on serving map. Era: otx2 uid21977
---     same pos, angelion same pos contents bag; panpipe inside bag
---     UNCONFIRMED era-side, contents not invented or altered here.
---     Canonical storage 40036 set on claim. Second chest
---     (32652,32107,7) era uid21978: serving tile holds item 1777
---     with no aid/uid and era contents unknown -- HELD, not wired.
+--     2953, power ring 3050, small amethyst 3033 x2} verified exact
+--     on serving map 2026-12-13. Era: angelion bag{2074,2166,2150x2}
+--     + otx2 handler same (held-legs packet section 3); canonical
+--     storage 40036 set on claim. No second reward chest exists:
+--     otx2 uid21978 at (32652,32107,7) is the Key 4055 source, NOT
+--     stamped (single-family pos). Key source wired instead on the
+--     two-family rock: item1632 aid4055 already stamped serving map
+--     at (32643,32128,8) (angelion+otx2 pos/aid, wiki hollow rock);
+--     aid handler below grants silver key 2969 aid4055 once per
+--     character. Claim storage 21978 = CANDIDATE-ID (otx2 uid number
+--     reused as serving-assigned storage; no grade rests on it).
 --   Plate Armor: coffin (33327,32182,7) aid5556, empty, no uid.
 --     Era contents absent in both witnesses -- HELD, not wired here.
 
@@ -90,3 +95,33 @@ end
 
 action:uid(4001, 4002, 4003, 2281, 9202, 19912)
 action:register()
+
+-- Panpipe Key 4055 rock (32643,32128,8) item1632 aid4055: grant
+-- silver key 2969 aid4055 once per character (storage 21978,
+-- CANDIDATE-ID, see header). Era grant datum: otx2 handler
+-- [21978] {2088 silver key aid4055}; rock pos/aid two-family.
+local panpipeKeyStorage = 21978
+local keyAction = Action()
+function keyAction.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if player:getStorageValue(panpipeKeyStorage) ~= -1 then
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "It is empty.")
+		return true
+	end
+
+	if player:getFreeCapacity() < ItemType(2969):getWeight() then
+		player:sendCancelMessage(RETURNVALUE_NOTENOUGHCAPACITY)
+		return true
+	end
+
+	local key = player:addItem(2969, 1)
+	if not key then
+		return true
+	end
+	key:setActionId(4055)
+	player:setStorageValue(panpipeKeyStorage, 1)
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have found a silver key.")
+	return true
+end
+
+keyAction:aid(4055)
+keyAction:register()

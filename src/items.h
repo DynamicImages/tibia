@@ -466,7 +466,6 @@ public:
 	bool closingDoor = false;
 	bool specialDoor = false;
 	bool cache = false;
-	bool blockSolid = false;
 	bool preventDrop = false;
 	std::string ammoAction;
 	std::string text;

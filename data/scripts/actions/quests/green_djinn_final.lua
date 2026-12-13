@@ -1,3 +1,6 @@
+-- DORMANT 2026-12-13 (quest_lint fixes): uid 8501 registration commented out,
+-- file kept. No map item carries uid 8501; tower access is via the quest-door
+-- stamp aid 40432 (EfreetDoor storage), not this handler.
 -- Green Djinn Quest (final): tower access (uid 8501).
 -- Grants Green Djinn Tower access, sets storage, teleports the player.
 --
@@ -24,5 +27,5 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	return true
 end
 
-action:uid(8501)
-action:register()
+--action:uid(8501)
+--action:register()

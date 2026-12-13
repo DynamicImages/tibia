@@ -1,3 +1,5 @@
+-- DORMANT 2026-12-13 (quest_lint fixes): registration commented out, file kept.
+-- No map item carries this binding; re-register only with a grounded map stamp.
 -- The Pits of Inferno Quest: the completion lever in the treasure room.
 -- Registered on actionid 51954 (the 7.4 Full Global "completo" script).
 --
@@ -18,5 +20,5 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	return true
 end
 
-action:aid(51954)
-action:register()
+--action:aid(51954)
+--action:register()

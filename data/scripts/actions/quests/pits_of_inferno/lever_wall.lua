@@ -1,3 +1,5 @@
+-- DORMANT 2026-12-13 (quest_lint fixes): registration commented out, file kept.
+-- No map item carries this binding; re-register only with a grounded map stamp.
 -- The Pits of Inferno Quest: the 14 wall levers inside the nightmare-knight maze.
 -- Registered on actionids 51905, 51908, 51909, 51910, 51911, 51912, 51913,
 -- 51914, 51915, 51916, 51917, 51918, 51919, 51920 (the 7.4 Full Global
@@ -54,5 +56,5 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	return true
 end
 
-action:aid(51905, 51908, 51909, 51910, 51911, 51912, 51913, 51914, 51915, 51916, 51917, 51918, 51919, 51920)
-action:register()
+--action:aid(51905, 51908, 51909, 51910, 51911, 51912, 51913, 51914, 51915, 51916, 51917, 51918, 51919, 51920)
+--action:register()

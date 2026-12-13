@@ -1,3 +1,7 @@
+-- DISABLED 2026-12-13 (quest_lint fixes): renamed with '#' prefix; loader skips
+-- '#' filenames (src/script.cpp). Foreign duplicate Annihilator system: aid 1940
+-- has no map item, config coords (934,980,9) are a foreign arena. Serving
+-- annihilator is uid 30015 / aid 2215 choose-one. File kept.
 local config = {
     duration     = 1,
     level_req    = 100,

@@ -141,8 +141,11 @@ function lastDoor.onUse(player, item, fromPosition, target, toPosition, isHotkey
 	end
 	return true
 end
-lastDoor:aid(2026)
-lastDoor:register()
+-- DORMANT 2026-12-13 (quest_lint fixes): aid 2026 has no map item and its
+-- LastSeal==-1 gate would open for everyone; registration commented out only.
+-- File stays live; aids 2018 / uids 13311, 14997 held untouched.
+--lastDoor:aid(2026)
+--lastDoor:register()
 
 -- Costello door (aid 2018): opens iff CostelloDoor == 1.
 -- SETTER UNKNOWN (likely the White Raven diary step -- NOT invented).

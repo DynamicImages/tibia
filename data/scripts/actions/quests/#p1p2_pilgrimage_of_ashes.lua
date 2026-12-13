@@ -1,3 +1,7 @@
+-- DISABLED 2026-12-13 (quest_lint fixes): renamed with '#' prefix; loader skips
+-- '#' filenames (src/script.cpp). This is the modern 10.10 Gravedigger of Drefia
+-- port; its aids 4630/4631/4636/4650/4662/4669 + uid 4663 have no map items on
+-- the 8.6 map. File kept; rename back only with grounded map bindings.
 -- Pilgrimage of Ashes (Gravedigger of Drefia) -- quest mechanisms.
 -- Port-queue 2026-10-30. Authority: Klonera2 (OTLand 10.98) full modern form,
 -- data/actions/scripts/quests/gravedigger/*.lua (24 files) + actions.xml binds

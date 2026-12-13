@@ -31,7 +31,8 @@ function closingDoor.onStepIn(creature, item, position, fromPosition)
 			-- instrumented TFS log: access=true, OPEN branch,
 			-- stepIn from=login pos). Staff pass both handlers now;
 			-- the anti-carry guard still binds group-1 players.
-			if player:getStorageValue(item.actionid) ~= -1 or player:getGroup():getAccess() then
+			-- aid 100 = free sentinel (quest_lint 2026-12-13): align with questDoor.onUse
+			if item.actionid == 100 or player:getStorageValue(item.actionid) ~= -1 or player:getGroup():getAccess() then
 				return true
 			else
 				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The door seems to be sealed against unwanted intruders.")

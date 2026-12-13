@@ -1,3 +1,5 @@
+-- DORMANT 2026-12-13 (quest_lint fixes): registration commented out, file kept.
+-- No map item carries this binding; re-register only with a grounded map stamp.
 -- The Pits of Inferno Quest: the four vocation levers (one per vocation).
 -- Registered on actionids 51901, 51902, 51903, 51904 (the 7.4 Full Global
 -- "voc1..voc4" scripts, consolidated into one).
@@ -72,5 +74,5 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	return true
 end
 
-action:aid(51901, 51902, 51903, 51904)
-action:register()
+--action:aid(51901, 51902, 51903, 51904)
+--action:register()

@@ -1,3 +1,5 @@
+-- DORMANT 2026-12-13 (quest_lint fixes): uid 8604 registration commented out,
+-- file kept. No map item carries uid 8604; live report source is Rata'mari.
 -- Blue Djinn Quest part 1: the spy report (uid 8604).
 -- Gives the spy report (3232), sets storage, teleports the player back.
 --
@@ -34,5 +36,5 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	return true
 end
 
-action:uid(8604)
-action:register()
+--action:uid(8604)
+--action:register()

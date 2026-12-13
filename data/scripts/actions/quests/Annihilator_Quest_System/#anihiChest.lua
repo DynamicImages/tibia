@@ -1,3 +1,7 @@
+-- DISABLED 2026-12-13 (quest_lint fixes): renamed with '#' prefix; loader skips
+-- '#' filenames (src/script.cpp). Its uid 2000-2002 reward bindings sat on live
+-- wrong objects (uid 2002 = ground 431 at 32906,32287,12, unsteppable via its
+-- MoveEvent); serving annihilator reward is aid 2215 choose-one. File kept.
 local rewardItems = {
     [2000] = {id = 3388, count = 1},
     [2001] = {id = 3288, count = 1},

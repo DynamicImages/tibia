@@ -1,3 +1,5 @@
+-- DORMANT 2026-12-13 (quest_lint fixes): aid 51943 registration commented out,
+-- file kept. No map item carries aid 51943; re-register only with grounded stamp.
 -- The Pits of Inferno Quest: the wall mirror (espelho).
 -- Registered on actionid 51943 (the 7.4 Full Global "espelho" script).
 --
@@ -20,5 +22,5 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	return true
 end
 
-action:aid(51943)
-action:register()
+--action:aid(51943)
+--action:register()

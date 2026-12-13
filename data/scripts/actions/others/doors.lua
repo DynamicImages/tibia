@@ -235,8 +235,10 @@ local questDoor = Action()
 function questDoor.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	for _, value in ipairs(QuestDoorTable) do
 		if value.closedDoor == item.itemid then
-			if item.actionid > 0 and (player:getStorageValue(item.actionid) ~= -1 or
-				player:getGroup():getAccess()) then
+			-- aid 100 = free sentinel (era O+S convention, quest_lint 2026-12-13):
+			-- stamped quest doors that must open for everyone, no storage gate.
+			if item.actionid == 100 or (item.actionid > 0 and (player:getStorageValue(item.actionid) ~= -1 or
+				player:getGroup():getAccess())) then
 				item:transform(value.openDoor)
 				player:teleportTo(toPosition, true, CONST_ME_NONE)
 				return true

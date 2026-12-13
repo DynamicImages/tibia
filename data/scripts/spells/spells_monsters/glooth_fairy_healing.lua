@@ -10,6 +10,10 @@ function spell.onCastSpell(creature, var)
 	if creature:getHealth() < creature:getMaxHealth() * 0.1 and not creature:getCondition(CONDITION_REGENERATION, CONDITIONID_DEFAULT, 88888) then
 		creature:addCondition(condition)
 		addEvent(function(cid)
+			local creature = Creature(cid)
+			if not creature or creature:getHealth() <= 0 then
+				return true
+			end
 			creature:addHealth(math.random(7500, 8000))
 			creature:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
 			return true

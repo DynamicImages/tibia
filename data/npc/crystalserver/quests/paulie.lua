@@ -159,8 +159,17 @@ local function creatureSayCallback(npc, creature, type, message)
 	elseif npcHandler:getTopic(playerId) == 2 then
 		if MsgContains(message, "yes") then
 			if player:getStorageValue(Storage.Quest.U9_1.TheRookieGuard.Mission08) == 1 then
-				player:depositMoney(count[playerId])
-				Bank.credit(player, 50)
+				-- Cheat-hardening 2026-12-13: bonus only on a deposit that
+				-- actually succeeded (gold may have left inventory since
+				-- the amount was quoted); unchecked return minted 50gp.
+				if not player:depositMoney(count[playerId]) then
+					npcHandler:say("You do not have enough gold.", npc, creature)
+					npcHandler:setTopic(playerId, 0)
+					return true
+				end
+				-- Bank.credit was never defined in this datapack
+				-- (mortal proof 2026-12-13: lua error, bonus unpaid).
+				player:setBankBalance(player:getBankBalance() + 50)
 				npcHandler:say("Alright, we have added the amount of " .. count[playerId] .. " +50 gold to your {balance} - that is the {money} you deposited plus a bonus of 50 gold. \z
 				Thank you! You can withdraw your {money} anytime.", npc, creature)
 				player:setStorageValue(Storage.Quest.U9_1.TheRookieGuard.Mission08, 2)

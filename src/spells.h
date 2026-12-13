@@ -113,6 +113,13 @@ public:
 
 	void postCastSpell(Player* player, bool finishedCast = true, bool payCost = true) const;
 	static void postCastSpell(Player* player, uint32_t manaCost, uint32_t soulCost);
+	// Cheat-hardening 2026-12-13: reserve mana/soul + exhaust BEFORE the
+	// spell effect runs (effect-then-false was a free cast, reentrant
+	// casts saw no exhaust). settleCastCost refunds mana/soul on a
+	// failed cast; exhaust is kept so failure cannot be spam-probed.
+	// manaSpent is only credited on success.
+	void reserveCastCost(Player* player, uint32_t& manaCost, uint32_t& soulCost) const;
+	void settleCastCost(Player* player, uint32_t manaCost, uint32_t soulCost, bool success) const;
 
 	uint32_t getManaCost(const Player* player) const;
 	uint32_t getSoulCost() const { return soul; }

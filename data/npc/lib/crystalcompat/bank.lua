@@ -65,24 +65,33 @@ function Npc.parseBank(self, message, npc, creature, npcHandler)
 				local action, amount, name = st.action, st.amount, st.name
 				clear(cid)
 				if action == "deposit" then
-					if player:getMoney() < amount then
+					if player:getMoney() < amount or not player:depositMoney(amount) then
 						tell(npcHandler, creature, "You don't have enough money.")
 					else
-						player:depositMoney(amount)
 						tell(npcHandler, creature, "You have deposited " .. amount .. " gold coins into your bank account.")
 					end
 				elseif action == "withdraw" then
 					if player:getBankBalance() < amount then
 						tell(npcHandler, creature, "You don't have that much money in your bank.")
-					elseif not player:canCarryMoney(amount) then
+					elseif not player:canCarryMoney(amount) or not player:withdrawMoney(amount) then
 						tell(npcHandler, creature, "You can't carry that much money.")
 					else
-						player:withdrawMoney(amount)
 						tell(npcHandler, creature, "You have withdrawn " .. amount .. " gold coins.")
 					end
 				elseif action == "transfer" then
+					-- Cheat-hardening 2026-12-13: revalidate receiver at
+					-- commit. No self-transfer, no mainland money into
+					-- Rookgaard (rook town 6) -- that breaks the rook
+					-- economy and the Oracle gate. Rook-to-rook stays
+					-- legal; zone is town, not vocation (IoD town 20
+					-- players are vocation-none mainlanders).
 					local receiver = Player.getPlayerDatabaseInfo(name)
-					if receiver and player:transferMoneyTo(receiver, amount) then
+					local senderMainland = player:getVocation():getId() > 0
+						or player:getTown():getId() ~= 6
+					if receiver and (receiver.guid == player:getGuid()
+						or (senderMainland and receiver.town_id == 6)) then
+						tell(npcHandler, creature, "The transfer failed. Check the amount and the name.")
+					elseif receiver and player:transferMoneyTo(receiver, amount) then
 						tell(npcHandler, creature, "You have transferred " .. amount .. " gold coins to " .. name .. ".")
 					else
 						tell(npcHandler, creature, "The transfer failed. Check the amount and the name.")

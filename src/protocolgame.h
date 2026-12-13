@@ -477,6 +477,9 @@ private:
 		       isAstraClient || (isOTCv8 && supportsZoneWeather);
 	}
 	bool helperCastOnFootNextSay = false;
+	// Cheat-hardening 2026-12-13: per-opcode ExtendedOpcode cooldown
+	// (last accepted time per opcode byte, dispatcher-owned).
+	std::array<int64_t, 256> lastExtendedOpcodeTime = {};
 	OperatingSystem_t clientOperatingSystem = CLIENTOS_NONE;
 	bool useItemTierByte = false;
 	bool debugAssertSent = false;

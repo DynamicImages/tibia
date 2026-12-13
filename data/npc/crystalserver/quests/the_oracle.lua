@@ -141,6 +141,15 @@ local config = {
 	},
 }
 
+-- Cheat-hardening 2026-12-13: greet-time checks are not commit-time
+-- checks. Level/vocation can change mid-conversation (XP gain, another
+-- vocation grant), so both commit paths revalidate before teleporting.
+local function oracleCommitAllowed(player)
+	local level = player:getLevel()
+	return level >= 8 and level <= 10
+		and player:getVocation():getId() <= VOCATION.ID.NONE
+end
+
 local function greetCallback(npc, creature)
 	local playerId = creature:getId()
 	local player = Player(creature)
@@ -195,6 +204,11 @@ local function creatureSayIodCallback(npc, creature, type, message)
 		end
 	elseif npcHandler:getTopic(playerId) == 1 then
 		if MsgContains(message, "yes") then
+			if not oracleCommitAllowed(player) then
+				npcHandler:say("YOU ARE NOT READY TO FACE YOUR DESTINY!", npc, creature)
+				npcHandler:resetNpc(creature)
+				return true
+			end
 			npcHandler:say("SO BE IT!", npc, creature)
 			-- Town 20 at arrival (spec §4 Step 1, a spec decision, not
 			-- a transcript fact): death on IoD must respawn at the
@@ -256,6 +270,11 @@ local function creatureSayCallback(npc, creature, type, message)
 		end
 	elseif npcHandler:getTopic(playerId) == 3 then
 		if MsgContains(message, "yes") then
+			if not oracleCommitAllowed(player) then
+				npcHandler:say("YOU ARE NOT READY TO FACE YOUR DESTINY!", npc, creature)
+				npcHandler:resetNpc(creature)
+				return true
+			end
 			npcHandler:say("SO BE IT!", npc, creature)
 			-- Capture the chosen vocation BEFORE the teleport: this
 			-- handler's FocusModule releases the interaction the moment

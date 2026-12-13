@@ -3925,6 +3925,13 @@ void Game::playerUseItemEx(uint32_t playerId, const Position& fromPos, uint8_t f
 		player->sendCancelMessage(RETURNVALUE_CANNOTUSETHISOBJECT);
 		return;
 	}
+	// Cheat-hardening 2026-12-13: claimed sprite must match resolved
+	// item (move path already checks getClientID). spriteId 0 = no
+	// claim (legacy/prover), still allowed.
+	if (fromSpriteId != 0 && item->getClientID() != fromSpriteId) {
+		player->sendCancelMessage(RETURNVALUE_NOTPOSSIBLE);
+		return;
+	}
 
 	if (!InstanceUtils::isPlayerInSameInstance(player, item->getInstanceID())) {
 		player->sendCancelMessage(RETURNVALUE_NOTPOSSIBLE);
@@ -4053,6 +4060,10 @@ void Game::playerUseItem(uint32_t playerId, const Position& pos, uint8_t stackPo
 	Item* item = thing->getItem();
 	if (!item) {
 		player->sendCancelMessage(RETURNVALUE_CANNOTUSETHISOBJECT);
+		return;
+	}
+	if (spriteId != 0 && item->getClientID() != spriteId) {
+		player->sendCancelMessage(RETURNVALUE_NOTPOSSIBLE);
 		return;
 	}
 
@@ -4793,6 +4804,10 @@ void Game::playerUseWithCreature(uint32_t playerId, const Position& fromPos, uin
 		player->sendCancelMessage(RETURNVALUE_CANNOTUSETHISOBJECT);
 		return;
 	}
+	if (spriteId != 0 && item->getClientID() != spriteId) {
+		player->sendCancelMessage(RETURNVALUE_NOTPOSSIBLE);
+		return;
+	}
 
 	if (!InstanceUtils::isPlayerInSameInstance(player, item->getInstanceID())) {
 		player->sendCancelMessage(RETURNVALUE_NOTPOSSIBLE);
@@ -5394,6 +5409,22 @@ void Game::playerAcceptTrade(uint32_t playerId)
 			return;
 		}
 
+		// Cheat-hardening 2026-12-13: reverify at commit, not just at
+		// offer time. Each item must still be owned by its offerer
+		// (top parent), counts must be sane, partners still in range.
+		// Mutation normally cancels trade (player.cpp), this closes
+		// any path that bypasses that cancel.
+		if (playerTradeItem->getTopParent() != player ||
+		    partnerTradeItem->getTopParent() != tradePartner ||
+		    playerTradeItem->getItemCount() == 0 || partnerTradeItem->getItemCount() == 0 ||
+		    !player->getPosition().isInRange(tradePartner->getPosition(), Map::maxClientViewportX - 1,
+		                                     Map::maxClientViewportY - 1, 0)) {
+			internalCloseTrade(player, false);
+			player->sendCancelMessage(RETURNVALUE_NOTPOSSIBLE);
+			tradePartner->sendCancelMessage(RETURNVALUE_NOTPOSSIBLE);
+			return;
+		}
+
 		player->setTradeState(TRADE_TRANSFER);
 		tradePartner->setTradeState(TRADE_TRANSFER);
 
@@ -5435,11 +5466,22 @@ void Game::playerAcceptTrade(uint32_t playerId)
 					                                   playerTradeItem, playerTradeItem->getItemCount(), nullptr,
 					                                   FLAG_IGNOREAUTOSTACK, nullptr, partnerTradeItem);
 					if (tradePartnerRet == RETURNVALUE_NOERROR) {
-						internalMoveItem(partnerTradeItem->getParent(), player, INDEX_WHEREEVER, partnerTradeItem,
-						                 partnerTradeItem->getItemCount(), nullptr, FLAG_IGNOREAUTOSTACK);
-						playerTradeItem->onTradeEvent(ON_TRADE_TRANSFER, tradePartner);
-						partnerTradeItem->onTradeEvent(ON_TRADE_TRANSFER, player);
-						isSuccess = true;
+						// Cheat-hardening 2026-12-13: second move return
+						// was ignored and success reported regardless --
+						// one-way transfer. Honor it; on failure roll
+						// the first item back to its owner.
+						playerRet = internalMoveItem(partnerTradeItem->getParent(), player, INDEX_WHEREEVER,
+						                             partnerTradeItem, partnerTradeItem->getItemCount(), nullptr,
+						                             FLAG_IGNOREAUTOSTACK);
+						if (playerRet == RETURNVALUE_NOERROR) {
+							playerTradeItem->onTradeEvent(ON_TRADE_TRANSFER, tradePartner);
+							partnerTradeItem->onTradeEvent(ON_TRADE_TRANSFER, player);
+							isSuccess = true;
+						} else {
+							internalMoveItem(playerTradeItem->getParent(), player, INDEX_WHEREEVER,
+							                 playerTradeItem, playerTradeItem->getItemCount(), nullptr,
+							                 FLAG_IGNOREAUTOSTACK);
+						}
 					}
 				}
 			}

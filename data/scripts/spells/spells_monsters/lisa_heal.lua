@@ -11,6 +11,10 @@ function spell.onCastSpell(creature, var)
 		creature:say("Lisa takes a final breath before she's healing up!", TALKTYPE_MONSTER_SAY)
 		creature:addCondition(condition)
 		addEvent(function(cid)
+			local creature = Creature(cid)
+			if not creature or creature:getHealth() <= 0 then
+				return true
+			end
 			creature:addHealth(math.random(18000, 23000))
 			creature:say("Lisa healed up!", TALKTYPE_MONSTER_SAY)
 			creature:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)

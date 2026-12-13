@@ -6541,8 +6541,22 @@ void ProtocolGame::AddShopItem(NetworkMessage& msg, const ShopInfo& item)
 
 void ProtocolGame::parseExtendedOpcode(NetworkMessage& msg)
 {
+	// Cheat-hardening 2026-12-13: truncated/oversized packets dropped
+	// before any Lua dispatch; per-opcode 250ms cooldown stops flood
+	// amplification into opcode_status handlers (137/138 rebuild state).
+	if (getReadableBytes(msg) < 3) {
+		return;
+	}
 	uint8_t opcode = msg.getByte();
 	auto buffer = msg.getString();
+	if (msg.isOverrun() || buffer.size() > 4096) {
+		return;
+	}
+	const int64_t now = OTSYS_TIME();
+	if (now - lastExtendedOpcodeTime[opcode] < 250) {
+		return;
+	}
+	lastExtendedOpcodeTime[opcode] = now;
 
 	if (opcode == HELPER_OPCODE_CAST_ON_FOOT) {
 		helperCastOnFootNextSay = buffer.empty() || isEnabledHelperBuffer(buffer);

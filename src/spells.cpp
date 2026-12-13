@@ -882,6 +882,37 @@ void Spell::postCastSpell(Player* player, bool finishedCast /*= true*/, bool pay
 	}
 }
 
+void Spell::reserveCastCost(Player* player, uint32_t& manaCost, uint32_t& soulCost) const
+{
+	manaCost = getManaCost(player);
+	soulCost = getSoulCost();
+	if (manaCost > 0) {
+		player->changeMana(-static_cast<int32_t>(manaCost));
+	}
+	if (soulCost > 0 && !player->hasFlag(PlayerFlag_HasInfiniteSoul)) {
+		player->changeSoul(-static_cast<int32_t>(soulCost));
+	}
+	// Exhaust/cooldowns now, before the effect; payCost=false because
+	// mana/soul were just reserved above.
+	postCastSpell(player, true, false);
+}
+
+void Spell::settleCastCost(Player* player, uint32_t manaCost, uint32_t soulCost, bool success) const
+{
+	if (success) {
+		if (manaCost > 0) {
+			player->addManaSpent(manaCost);
+		}
+		return;
+	}
+	if (manaCost > 0) {
+		player->changeMana(static_cast<int32_t>(manaCost));
+	}
+	if (soulCost > 0 && !player->hasFlag(PlayerFlag_HasInfiniteSoul)) {
+		player->changeSoul(static_cast<int32_t>(soulCost));
+	}
+}
+
 void Spell::postCastSpell(Player* player, uint32_t manaCost, uint32_t soulCost)
 {
 	if (manaCost > 0) {
@@ -1084,10 +1115,11 @@ bool InstantSpell::playerCastInstant(Player* player, std::string& param, bool fo
 		}
 	}
 
+	uint32_t reservedMana = 0;
+	uint32_t reservedSoul = 0;
+	reserveCastCost(player, reservedMana, reservedSoul);
 	bool result = internalCastSpell(player, var);
-	if (result) {
-		postCastSpell(player);
-	}
+	settleCastCost(player, reservedMana, reservedSoul, result);
 
 	return result;
 }
@@ -1258,12 +1290,15 @@ bool RuneSpell::executeUse(Player* player, const std::shared_ptr<Item>& item, co
 
 	player->tryWheelRunicMastery(this);
 
+	uint32_t reservedMana = 0;
+	uint32_t reservedSoul = 0;
+	reserveCastCost(player, reservedMana, reservedSoul);
 	if (!internalCastSpell(player, var, isHotkey)) {
+		settleCastCost(player, reservedMana, reservedSoul, false);
 		player->clearWheelRunicMasteryBonus();
 		return false;
 	}
-
-	postCastSpell(player);
+	settleCastCost(player, reservedMana, reservedSoul, true);
 
 	if (var.isNumber()) {
 		auto targetRef = g_game.getCreatureByIDShared(var.getNumber());

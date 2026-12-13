@@ -10213,6 +10213,7 @@
   </spawn>
   <spawn centerx="33054" centery="31147" centerz="7" radius="1">
     <monster name="Lizard High Guard" x="0" y="1" z="7" spawntime="60"/>
+        <monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60"/>
   </spawn>
   <spawn centerx="33074" centery="31147" centerz="7" radius="1">
     <monster name="Lizard Legionnaire" x="1" y="0" z="7" spawntime="60"/>
@@ -11053,6 +11054,7 @@
   </spawn>
   <spawn centerx="33093" centery="31204" centerz="7" radius="1">
     <monster name="Lizard Legionnaire" x="1" y="0" z="7" spawntime="60"/>
+        <monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60"/>
   </spawn>
   <spawn centerx="33075" centery="31205" centerz="7" radius="1">
     <monster name="Lizard High Guard" x="1" y="0" z="7" spawntime="60"/>
@@ -11838,6 +11840,7 @@
   </spawn>
   <spawn centerx="33192" centery="31271" centerz="7" radius="3">
     <monster name="Lizard Legionnaire" x="3" y="3" z="7" spawntime="60"/>
+        <monster name="Dragon" x="2" y="-1" z="7" spawntime="60"/>
   </spawn>
   <spawn centerx="32002" centery="31272" centerz="7" radius="2">
     <monster name="Barbarian Skullhunter" x="0" y="-1" z="7" spawntime="60"/>
@@ -11934,6 +11937,7 @@
   </spawn>
   <spawn centerx="33253" centery="31281" centerz="7" radius="3">
     <monster name="Lizard Legionnaire" x="-1" y="-3" z="7" spawntime="60"/>
+        <monster name="Dragon" x="1" y="0" z="7" spawntime="60"/>
   </spawn>
   <spawn centerx="32073" centery="31282" centerz="7" radius="2">
     <monster name="Badger" x="2" y="-1" z="7" spawntime="60"/>
@@ -14825,6 +14829,7 @@
   </spawn>
   <spawn centerx="32968" centery="32452" centerz="7" radius="2">
     <monster name="Pirate Skeleton" x="0" y="-2" z="7" spawntime="60"/>
+      <monster name="Ghoul" x="0" y="0" z="7" spawntime="60"/>
   </spawn>
   <spawn centerx="33005" centery="32456" centerz="7" radius="3">
     <monster name="Skeleton Warrior" x="-1" y="-3" z="7" spawntime="60"/>
@@ -15706,6 +15711,8 @@
   <spawn centerx="33042" centery="32811" centerz="7" radius="4">
     <monster name="Nomad" x="2" y="-3" z="7" spawntime="59"/>
     <monster name="Nomad" x="-1" y="2" z="7" spawntime="59"/>
+      <monster name="Hyaena" x="4" y="-1" z="7" spawntime="60"/>
+    <monster name="Hyaena" x="0" y="0" z="7" spawntime="60"/>
   </spawn>
   <spawn centerx="32359" centery="32812" centerz="7" radius="1">
     <npc name="Berenice" x="0" y="0" z="7" spawntime="60"/>
@@ -17704,6 +17711,8 @@
   </spawn>
   <spawn centerx="32649" centery="31610" centerz="8" radius="7">
     <monster name="Elf Scout" x="5" y="2" z="8" spawntime="60"/>
+      <monster name="Elf" x="0" y="0" z="8" spawntime="60"/>
+    <monster name="Elf Arcanist" x="5" y="1" z="8" spawntime="60"/>
   </spawn>
   <spawn centerx="32630" centery="31614" centerz="8" radius="3">
     <monster name="Elf Scout" x="-1" y="-2" z="8" spawntime="60"/>
@@ -17830,6 +17839,7 @@
   <spawn centerx="32318" centery="31803" centerz="8" radius="3">
     <npc name="William" x="-1" y="-1" z="8" spawntime="60"/>
     <npc name="Toothless Tim" x="2" y="1" z="8" spawntime="60"/>
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
   </spawn>
   <spawn centerx="33054" centery="31808" centerz="8" radius="1">
     <monster name="undead mine worker" x="1" y="0" z="8" spawntime="60"/>
@@ -17874,6 +17884,9 @@
   <spawn centerx="33067" centery="31864" centerz="8" radius="2">
     <monster name="Goblin Assassin" x="0" y="-2" z="8" spawntime="60"/>
     <monster name="Goblin Scavenger" x="0" y="1" z="8" spawntime="60"/>
+      <monster name="Goblin" x="0" y="-2" z="8" spawntime="33024"/>
+    <monster name="Goblin" x="-3" y="0" z="8" spawntime="33024"/>
+    <monster name="Goblin" x="0" y="0" z="8" spawntime="60"/>
   </spawn>
   <spawn centerx="32231" centery="31865" centerz="8" radius="3">
     <monster name="Skeleton Warrior" x="-3" y="0" z="8" spawntime="60"/>
@@ -20889,6 +20902,9 @@
   </spawn>
   <spawn centerx="33087" centery="31821" centerz="9" radius="2">
     <monster name="Goblin Scavenger" x="2" y="-1" z="9" spawntime="60"/>
+      <monster name="Goblin" x="-5" y="-3" z="9" spawntime="33024"/>
+    <monster name="Goblin" x="-1" y="0" z="9" spawntime="33024"/>
+    <monster name="Goblin" x="0" y="0" z="9" spawntime="60"/>
   </spawn>
   <spawn centerx="33080" centery="31824" centerz="9" radius="2">
     <monster name="Goblin Scavenger" x="-1" y="0" z="9" spawntime="60"/>
@@ -20924,6 +20940,10 @@
   <spawn centerx="33082" centery="31856" centerz="9" radius="2">
     <monster name="Goblin Assassin" x="-2" y="0" z="9" spawntime="60"/>
     <monster name="Goblin Scavenger" x="2" y="0" z="9" spawntime="60"/>
+      <monster name="Goblin" x="4" y="-4" z="9" spawntime="33024"/>
+    <monster name="Goblin" x="-4" y="-2" z="9" spawntime="33024"/>
+    <monster name="Goblin" x="0" y="0" z="9" spawntime="60"/>
+    <monster name="Goblin" x="4" y="0" z="9" spawntime="33024"/>
   </spawn>
   <spawn centerx="32598" centery="31879" centerz="9" radius="2">
     <npc name="Humgolf" x="0" y="1" z="9" spawntime="60"/>
@@ -21068,6 +21088,9 @@
   </spawn>
   <spawn centerx="33165" centery="32266" centerz="9" radius="2">
     <monster name="Carrion Worm" x="0" y="1" z="9" spawntime="60"/>
+      <monster name="Rotworm" x="-3" y="-2" z="9" spawntime="60"/>
+    <monster name="Rotworm" x="0" y="0" z="9" spawntime="60"/>
+    <monster name="Rotworm" x="3" y="3" z="9" spawntime="60"/>
   </spawn>
   <spawn centerx="32472" centery="32273" centerz="9" radius="4">
     <monster name="Troll Champion" x="2" y="-2" z="9" spawntime="60"/>
@@ -21226,6 +21249,9 @@
   </spawn>
   <spawn centerx="33139" centery="32372" centerz="9" radius="1">
     <monster name="Carrion Worm" x="-1" y="1" z="9" spawntime="60"/>
+      <monster name="Rotworm" x="0" y="-1" z="9" spawntime="60"/>
+    <monster name="Rotworm" x="0" y="0" z="9" spawntime="60"/>
+    <monster name="Rotworm" x="-3" y="2" z="9" spawntime="60"/>
   </spawn>
   <spawn centerx="33042" centery="32373" centerz="9" radius="1">
     <monster name="Carrion Worm" x="-1" y="1" z="9" spawntime="60"/>
@@ -21278,6 +21304,7 @@
     <monster name="Skeleton Warrior" x="-3" y="-1" z="9" spawntime="60"/>
     <monster name="Skeleton Warrior" x="-1" y="2" z="9" spawntime="60"/>
     <monster name="Skeleton Warrior" x="3" y="2" z="9" spawntime="60"/>
+      <monster name="Ghoul" x="1" y="0" z="9" spawntime="60"/>
   </spawn>
   <spawn centerx="33176" centery="32472" centerz="9" radius="3">
     <monster name="Carrion Worm" x="0" y="1" z="9" spawntime="60"/>
@@ -22889,6 +22916,7 @@
   </spawn>
   <spawn centerx="33073" centery="31097" centerz="10" radius="1">
     <monster name="Dragon Lord Hatchling" x="1" y="0" z="10" spawntime="60"/>
+        <monster name="Dragon Lord" x="0" y="0" z="10" spawntime="60"/>
   </spawn>
   <spawn centerx="31915" centery="31098" centerz="10" radius="5">
     <monster name="Sea Serpent" x="-2" y="-4" z="10" spawntime="60"/>
@@ -23097,6 +23125,7 @@
   </spawn>
   <spawn centerx="33069" centery="31116" centerz="10" radius="1">
     <monster name="Lizard Dragon Priest" x="1" y="0" z="10" spawntime="60"/>
+        <monster name="Dragon Lord Hatchling" x="0" y="0" z="10" spawntime="60"/>
   </spawn>
   <spawn centerx="33251" centery="31116" centerz="10" radius="1">
     <monster name="lancer beetle" x="1" y="0" z="10" spawntime="60"/>
@@ -23689,6 +23718,7 @@
   </spawn>
   <spawn centerx="33165" centery="31263" centerz="10" radius="2">
     <monster name="Lizard High Guard" x="1" y="1" z="10" spawntime="60"/>
+        <monster name="Dragon Hatchling" x="1" y="0" z="10" spawntime="60"/>
   </spawn>
   <spawn centerx="32094" centery="31264" centerz="10" radius="4">
     <monster name="Acolyte Of the Cult" x="1" y="-2" z="10" spawntime="60"/>
@@ -24185,6 +24215,9 @@
     <monster name="Goblin Scavenger" x="-3" y="-1" z="10" spawntime="60"/>
     <monster name="Goblin Assassin" x="0" y="-1" z="10" spawntime="60"/>
     <monster name="Goblin Scavenger" x="0" y="3" z="10" spawntime="60"/>
+      <monster name="Goblin" x="3" y="-5" z="10" spawntime="60"/>
+    <monster name="Goblin" x="-1" y="0" z="10" spawntime="60"/>
+    <monster name="Bug" x="0" y="1" z="10" spawntime="60"/>
   </spawn>
   <spawn centerx="33245" centery="31866" centerz="10" radius="2">
     <monster name="Carrion Worm" x="1" y="0" z="10" spawntime="60"/>
@@ -26279,6 +26312,9 @@
     <monster name="Cyclops Smith" x="4" y="0" z="11" spawntime="60"/>
     <monster name="Cyclops Drone" x="-4" y="1" z="11" spawntime="60"/>
     <monster name="Cyclops Smith" x="0" y="4" z="11" spawntime="60"/>
+      <monster name="Cyclops" x="0" y="0" z="11" spawntime="60"/>
+    <monster name="Cyclops" x="-4" y="1" z="11" spawntime="60"/>
+    <monster name="Cyclops" x="1" y="5" z="11" spawntime="60"/>
   </spawn>
   <spawn centerx="33286" centery="31656" centerz="11" radius="1">
     <monster name="Cyclops Drone" x="0" y="1" z="11" spawntime="60"/>
@@ -26320,6 +26356,7 @@
   <spawn centerx="33321" centery="31666" centerz="11" radius="3">
     <monster name="Cyclops Smith" x="0" y="-2" z="11" spawntime="60"/>
     <monster name="Cyclops Smith" x="0" y="2" z="11" spawntime="60"/>
+      <monster name="Cyclops" x="0" y="0" z="11" spawntime="60"/>
   </spawn>
   <spawn centerx="33271" centery="31667" centerz="11" radius="1">
     <monster name="Cyclops Drone" x="-1" y="0" z="11" spawntime="60"/>
@@ -26395,6 +26432,21 @@
     <monster name="Lavahole" x="7" y="7" z="11" spawntime="60"/>
     <monster name="Lavahole" x="-4" y="9" z="11" spawntime="60"/>
     <monster name="Lavahole" x="4" y="9" z="11" spawntime="60"/>
+  		<monster name="Hell Hole" x="-4" y="-9" z="11" spawntime="180" />
+		<monster name="Hell Hole" x="0" y="-9" z="11" spawntime="180" />
+		<monster name="Hell Hole" x="4" y="-9" z="11" spawntime="180" />
+		<monster name="Hell Hole" x="-7" y="-7" z="11" spawntime="180" />
+		<monster name="Hell Hole" x="7" y="-7" z="11" spawntime="180" />
+		<monster name="Hell Hole" x="-9" y="-4" z="11" spawntime="180" />
+		<monster name="Hell Hole" x="9" y="-4" z="11" spawntime="180" />
+		<monster name="Hell Hole" x="-9" y="0" z="11" spawntime="180" />
+		<monster name="Hell Hole" x="9" y="0" z="11" spawntime="180" />
+		<monster name="Hell Hole" x="-9" y="4" z="11" spawntime="180" />
+		<monster name="Hell Hole" x="9" y="4" z="11" spawntime="180" />
+		<monster name="Hell Hole" x="-7" y="7" z="11" spawntime="180" />
+		<monster name="Hell Hole" x="7" y="7" z="11" spawntime="180" />
+		<monster name="Hell Hole" x="-4" y="9" z="11" spawntime="180" />
+		<monster name="Hell Hole" x="4" y="9" z="11" spawntime="180" />
   </spawn>
   <spawn centerx="33293" centery="31695" centerz="11" radius="1">
     <monster name="Cyclops Drone" x="1" y="0" z="11" spawntime="60"/>
@@ -29495,6 +29547,15 @@
     <monster name="Cyclops Smith" x="3" y="-3" z="13" spawntime="60"/>
     <monster name="Cyclops Smith" x="-2" y="3" z="13" spawntime="60"/>
     <monster name="Cyclops Smith" x="3" y="3" z="13" spawntime="60"/>
+      <monster name="Behemoth" x="-1" y="-3" z="13" spawntime="60"/>
+    <monster name="Priestess" x="2" y="-3" z="13" spawntime="60"/>
+    <monster name="Dragon" x="-3" y="-1" z="13" spawntime="60"/>
+    <monster name="Behemoth" x="-1" y="-1" z="13" spawntime="60"/>
+    <monster name="Behemoth" x="1" y="-1" z="13" spawntime="60"/>
+    <monster name="Dragon" x="4" y="-1" z="13" spawntime="60"/>
+    <monster name="Behemoth" x="3" y="1" z="13" spawntime="60"/>
+    <monster name="Cyclops" x="-2" y="2" z="13" spawntime="60"/>
+    <monster name="Cyclops" x="1" y="2" z="13" spawntime="60"/>
   </spawn>
   <spawn centerx="32785" centery="31686" centerz="13" radius="3">
     <npc name="A Wrinkled Beholder" x="0" y="-2" z="13" spawntime="61"/>
@@ -31078,6 +31139,13 @@
     <monster name="Shredderthrower" x="-5" y="3" z="14" spawntime="60"/>
     <monster name="Shredderthrower" x="0" y="3" z="14" spawntime="60"/>
     <monster name="Shredderthrower" x="2" y="3" z="14" spawntime="60"/>
+      <monster name="Magicthrower" x="-5" y="-3" z="14" spawntime="60"/>
+    <monster name="Magicthrower" x="0" y="-3" z="14" spawntime="60"/>
+    <monster name="Magicthrower" x="5" y="-1" z="14" spawntime="60"/>
+    <monster name="Morguthis" x="0" y="0" z="14" spawntime="60"/>
+    <monster name="Magicthrower" x="5" y="1" z="14" spawntime="60"/>
+    <monster name="Magicthrower" x="-5" y="3" z="14" spawntime="60"/>
+    <monster name="Magicthrower" x="0" y="3" z="14" spawntime="60"/>
   </spawn>
   <spawn centerx="33075" centery="32780" centerz="14" radius="1">
     <monster name="Demon (Goblin)" x="-1" y="0" z="14" spawntime="60"/>
@@ -31310,6 +31378,9 @@
   <spawn centerx="33305" centery="31697" centerz="15" radius="3">
     <monster name="Cyclops Smith" x="3" y="-1" z="15" spawntime="60"/>
     <monster name="Cyclops Smith" x="-1" y="3" z="15" spawntime="60"/>
+      <monster name="Cyclops" x="0" y="0" z="15" spawntime="60"/>
+    <monster name="Behemoth" x="4" y="1" z="15" spawntime="60"/>
+    <monster name="Cyclops" x="-4" y="5" z="15" spawntime="60"/>
   </spawn>
   <spawn centerx="33169" centery="31699" centerz="15" radius="8">
     <monster name="Hellfire Fighter" x="-3" y="-3" z="15" spawntime="60"/>
@@ -39671,9 +39742,6 @@
     <monster name="Ghost" x="0" y="0" z="7" spawntime="60"/>
     <monster name="Ghost" x="-5" y="1" z="7" spawntime="60"/>
   </spawn>
-  <spawn centerx="32968" centery="32452" centerz="7" radius="5">
-    <monster name="Ghoul" x="0" y="0" z="7" spawntime="60"/>
-  </spawn>
   <spawn centerx="33022" centery="32452" centerz="7" radius="5">
     <monster name="Ghoul" x="-2" y="-4" z="7" spawntime="60"/>
     <monster name="Skeleton" x="1" y="-2" z="7" spawntime="60"/>
@@ -41685,10 +41753,6 @@
   <spawn centerx="32972" centery="32811" centerz="7" radius="5">
     <monster name="Lizard Templar" x="4" y="5" z="7" spawntime="60"/>
   </spawn>
-  <spawn centerx="33042" centery="32811" centerz="7" radius="5">
-    <monster name="Hyaena" x="4" y="-1" z="7" spawntime="60"/>
-    <monster name="Hyaena" x="0" y="0" z="7" spawntime="60"/>
-  </spawn>
   <spawn centerx="32747" centery="32812" centerz="7" radius="5">
     <monster name="Cobra" x="0" y="0" z="7" spawntime="60"/>
   </spawn>
@@ -42421,10 +42485,6 @@
   </spawn>
   <spawn centerx="32436" centery="31609" centerz="8" radius="1">
     <monster name="Spider" x="1" y="0" z="8" spawntime="60"/>
-  </spawn>
-  <spawn centerx="32649" centery="31610" centerz="8" radius="5">
-    <monster name="Elf" x="0" y="0" z="8" spawntime="60"/>
-    <monster name="Elf Arcanist" x="5" y="1" z="8" spawntime="60"/>
   </spawn>
   <spawn centerx="32433" centery="31613" centerz="8" radius="1">
     <monster name="Spider" x="1" y="0" z="8" spawntime="60"/>
@@ -43312,84 +43372,230 @@
     <monster name="Bug" x="2" y="2" z="8" spawntime="60"/>
     <monster name="Bug" x="4" y="3" z="8" spawntime="60"/>
   </spawn>
-  <spawn centerx="32316" centery="31822" centerz="8" radius="100">
-    <monster name="Bug" x="11" y="-75" z="8" spawntime="60"/>
-    <monster name="Bug" x="17" y="-75" z="8" spawntime="60"/>
-    <monster name="Bug" x="8" y="-73" z="8" spawntime="60"/>
-    <monster name="Bug" x="27" y="-71" z="8" spawntime="60"/>
-    <monster name="Bug" x="3" y="-70" z="8" spawntime="60"/>
-    <monster name="Bug" x="40" y="-66" z="8" spawntime="60"/>
-    <monster name="Bug" x="41" y="-66" z="8" spawntime="60"/>
-    <monster name="Bug" x="-5" y="-65" z="8" spawntime="60"/>
-    <monster name="Bug" x="-3" y="-65" z="8" spawntime="60"/>
-    <monster name="Bug" x="9" y="-64" z="8" spawntime="60"/>
-    <monster name="Bug" x="59" y="-64" z="8" spawntime="60"/>
-    <monster name="Bug" x="61" y="-64" z="8" spawntime="60"/>
-    <monster name="Bug" x="56" y="-63" z="8" spawntime="60"/>
-    <monster name="Bug" x="5" y="-62" z="8" spawntime="60"/>
-    <monster name="Bug" x="6" y="-62" z="8" spawntime="60"/>
-    <monster name="Bug" x="12" y="-62" z="8" spawntime="60"/>
-    <monster name="Bug" x="24" y="-59" z="8" spawntime="60"/>
-    <monster name="Bug" x="58" y="-59" z="8" spawntime="32256"/>
-    <monster name="Bug" x="27" y="-58" z="8" spawntime="60"/>
-    <monster name="Bug" x="23" y="-57" z="8" spawntime="60"/>
-    <monster name="Bug" x="59" y="-57" z="8" spawntime="60"/>
-    <monster name="Bug" x="31" y="-52" z="8" spawntime="60"/>
-    <monster name="Bug" x="66" y="-52" z="8" spawntime="60"/>
-    <monster name="Bug" x="32" y="-51" z="8" spawntime="60"/>
-    <monster name="Bug" x="44" y="-50" z="8" spawntime="60"/>
-    <monster name="Bug" x="21" y="-34" z="8" spawntime="60"/>
-    <monster name="Bug" x="41" y="-34" z="8" spawntime="60"/>
-    <monster name="Bug" x="55" y="-34" z="8" spawntime="60"/>
-    <monster name="Bug" x="0" y="-33" z="8" spawntime="60"/>
-    <monster name="Bug" x="29" y="-30" z="8" spawntime="60"/>
-    <monster name="Bug" x="68" y="-30" z="8" spawntime="60"/>
-    <monster name="Bug" x="-23" y="-29" z="8" spawntime="60"/>
-    <monster name="Bug" x="-1" y="-29" z="8" spawntime="60"/>
-    <monster name="Bug" x="51" y="-28" z="8" spawntime="60"/>
-    <monster name="Bug" x="14" y="-23" z="8" spawntime="60"/>
-    <monster name="Bug" x="1" y="-21" z="8" spawntime="60"/>
-    <monster name="Bug" x="-2" y="-20" z="8" spawntime="60"/>
-    <monster name="Bug" x="6" y="-20" z="8" spawntime="60"/>
-    <monster name="Bug" x="2" y="-19" z="8" spawntime="60"/>
-    <monster name="Bug" x="14" y="-17" z="8" spawntime="60"/>
-    <monster name="Bug" x="13" y="-14" z="8" spawntime="60"/>
-    <monster name="Bug" x="14" y="-14" z="8" spawntime="60"/>
-    <monster name="Bug" x="52" y="-12" z="8" spawntime="60"/>
-    <monster name="Poison Spider" x="67" y="-11" z="8" spawntime="60"/>
-    <monster name="Spider" x="70" y="-11" z="8" spawntime="60"/>
-    <monster name="Bug" x="65" y="-10" z="8" spawntime="60"/>
-    <monster name="Spider" x="63" y="-9" z="8" spawntime="60"/>
-    <monster name="Spider" x="69" y="-9" z="8" spawntime="60"/>
-    <monster name="Spider" x="57" y="-8" z="8" spawntime="60"/>
-    <monster name="Bug" x="65" y="-8" z="8" spawntime="60"/>
-    <monster name="Bug" x="66" y="-8" z="8" spawntime="60"/>
-    <monster name="Poison Spider" x="68" y="-8" z="8" spawntime="60"/>
-    <monster name="Poison Spider" x="70" y="-8" z="8" spawntime="60"/>
-    <monster name="Bug" x="53" y="-7" z="8" spawntime="60"/>
-    <monster name="Bug" x="58" y="-7" z="8" spawntime="60"/>
-    <monster name="Bug" x="68" y="-7" z="8" spawntime="60"/>
-    <monster name="Spider" x="68" y="-5" z="8" spawntime="60"/>
-    <monster name="Bug" x="52" y="-3" z="8" spawntime="60"/>
-    <monster name="Bug" x="4" y="0" z="8" spawntime="60"/>
-    <monster name="Bug" x="5" y="0" z="8" spawntime="60"/>
-    <monster name="Bug" x="-2" y="1" z="8" spawntime="60"/>
-    <monster name="Bug" x="-1" y="1" z="8" spawntime="60"/>
-    <monster name="Bug" x="20" y="2" z="8" spawntime="60"/>
-    <monster name="Bug" x="39" y="2" z="8" spawntime="60"/>
-    <monster name="Bug" x="18" y="8" z="8" spawntime="60"/>
-    <monster name="Bug" x="20" y="8" z="8" spawntime="60"/>
-    <monster name="Ghoul" x="-75" y="11" z="8" spawntime="60"/>
-    <monster name="Bug" x="25" y="12" z="8" spawntime="60"/>
-    <monster name="Bug" x="16" y="13" z="8" spawntime="60"/>
-    <monster name="Bug" x="20" y="13" z="8" spawntime="60"/>
-    <monster name="Bug" x="29" y="14" z="8" spawntime="60"/>
-    <monster name="Bug" x="31" y="14" z="8" spawntime="60"/>
-    <monster name="Demon Skeleton" x="-85" y="15" z="8" spawntime="60"/>
-    <monster name="Skeleton" x="-96" y="38" z="8" spawntime="60"/>
-    <monster name="Poison Spider" x="-91" y="41" z="8" spawntime="60"/>
-    <monster name="Skeleton" x="-95" y="46" z="8" spawntime="60"/>
-    <monster name="Ghoul" x="-90" y="54" z="8" spawntime="60"/>
+  <spawn centerx="32327" centery="31747" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32333" centery="31747" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32324" centery="31749" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32343" centery="31751" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32319" centery="31752" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32356" centery="31756" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32357" centery="31756" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32311" centery="31757" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32313" centery="31757" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32325" centery="31758" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32375" centery="31758" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32377" centery="31758" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32372" centery="31759" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32321" centery="31760" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32322" centery="31760" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32328" centery="31760" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32340" centery="31763" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32374" centery="31763" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="32256"/>
+  </spawn>
+  <spawn centerx="32343" centery="31764" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32339" centery="31765" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32375" centery="31765" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32347" centery="31770" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32382" centery="31770" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32348" centery="31771" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32360" centery="31772" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32337" centery="31788" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32357" centery="31788" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32371" centery="31788" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32316" centery="31789" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32345" centery="31792" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32384" centery="31792" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32293" centery="31793" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32315" centery="31793" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32367" centery="31794" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32330" centery="31799" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32317" centery="31801" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32314" centery="31802" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32322" centery="31802" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32330" centery="31805" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32329" centery="31808" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32330" centery="31808" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32368" centery="31810" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32383" centery="31811" centerz="8" radius="2">
+    <monster name="Poison Spider" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32386" centery="31811" centerz="8" radius="2">
+    <monster name="Spider" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32381" centery="31812" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32379" centery="31813" centerz="8" radius="2">
+    <monster name="Spider" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32385" centery="31813" centerz="8" radius="2">
+    <monster name="Spider" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32373" centery="31814" centerz="8" radius="2">
+    <monster name="Spider" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32381" centery="31814" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32382" centery="31814" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32384" centery="31814" centerz="8" radius="2">
+    <monster name="Poison Spider" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32386" centery="31814" centerz="8" radius="2">
+    <monster name="Poison Spider" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32369" centery="31815" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32374" centery="31815" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32384" centery="31815" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32384" centery="31817" centerz="8" radius="2">
+    <monster name="Spider" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32368" centery="31819" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32320" centery="31822" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32321" centery="31822" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32314" centery="31823" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32315" centery="31823" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32336" centery="31824" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32355" centery="31824" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32334" centery="31830" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32336" centery="31830" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32241" centery="31833" centerz="8" radius="2">
+    <monster name="Ghoul" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32341" centery="31834" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32332" centery="31835" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32336" centery="31835" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32345" centery="31836" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32347" centery="31836" centerz="8" radius="2">
+    <monster name="Bug" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32231" centery="31837" centerz="8" radius="2">
+    <monster name="Demon Skeleton" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32225" centery="31863" centerz="8" radius="2">
+    <monster name="Poison Spider" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32221" centery="31868" centerz="8" radius="2">
+    <monster name="Skeleton" x="0" y="0" z="8" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32226" centery="31876" centerz="8" radius="2">
+    <monster name="Ghoul" x="0" y="0" z="8" spawntime="60"/>
   </spawn>
   <spawn centerx="33332" centery="31822" centerz="8" radius="5">
     <monster name="Rotworm" x="0" y="0" z="8" spawntime="60"/>
@@ -43498,14 +43704,10 @@
   </spawn>
   <spawn centerx="32220" centery="31860" centerz="8" radius="5">
     <monster name="Poison Spider" x="-5" y="3" z="8" spawntime="60"/>
+    <monster name="Skeleton" x="0" y="0" z="8" spawntime="60"/>
   </spawn>
   <spawn centerx="33095" centery="31863" centerz="8" radius="1">
     <monster name="Goblin" x="1" y="0" z="8" spawntime="60"/>
-  </spawn>
-  <spawn centerx="33067" centery="31864" centerz="8" radius="5">
-    <monster name="Goblin" x="0" y="-2" z="8" spawntime="33024"/>
-    <monster name="Goblin" x="-3" y="0" z="8" spawntime="33024"/>
-    <monster name="Goblin" x="0" y="0" z="8" spawntime="60"/>
   </spawn>
   <spawn centerx="33092" centery="31868" centerz="8" radius="1">
     <monster name="Goblin" x="0" y="-1" z="8" spawntime="60"/>
@@ -48036,62 +48238,170 @@
     <monster name="Troll" x="0" y="0" z="9" spawntime="60"/>
     <monster name="Troll" x="-2" y="4" z="9" spawntime="60"/>
   </spawn>
-  <spawn centerx="32364" centery="31748" centerz="9" radius="100">
-    <monster name="Bug" x="3" y="-2" z="9" spawntime="60"/>
-    <monster name="Bug" x="6" y="-2" z="9" spawntime="60"/>
-    <monster name="Bug" x="4" y="-1" z="9" spawntime="60"/>
-    <monster name="Bug" x="-16" y="0" z="9" spawntime="60"/>
-    <monster name="Bug" x="-4" y="0" z="9" spawntime="60"/>
-    <monster name="Bug" x="16" y="0" z="9" spawntime="60"/>
-    <monster name="Bug" x="-14" y="1" z="9" spawntime="60"/>
-    <monster name="Bug" x="-12" y="1" z="9" spawntime="60"/>
-    <monster name="Bug" x="15" y="1" z="9" spawntime="60"/>
-    <monster name="Bug" x="-14" y="2" z="9" spawntime="60"/>
-    <monster name="Bug" x="-9" y="2" z="9" spawntime="60"/>
-    <monster name="Bug" x="15" y="2" z="9" spawntime="32256"/>
-    <monster name="Bug" x="16" y="2" z="9" spawntime="60"/>
-    <monster name="Bug" x="-8" y="3" z="9" spawntime="60"/>
-    <monster name="Bug" x="-2" y="8" z="9" spawntime="60"/>
-    <monster name="Bug" x="-6" y="10" z="9" spawntime="60"/>
-    <monster name="Bug" x="-3" y="10" z="9" spawntime="60"/>
-    <monster name="Bug" x="-9" y="17" z="9" spawntime="60"/>
-    <monster name="Bug" x="-8" y="17" z="9" spawntime="60"/>
-    <monster name="Rotworm" x="-40" y="18" z="9" spawntime="400"/>
-    <monster name="Bug" x="-7" y="19" z="9" spawntime="60"/>
-    <monster name="Troll" x="29" y="23" z="9" spawntime="60"/>
-    <monster name="Troll" x="30" y="26" z="9" spawntime="60"/>
-    <monster name="Troll" x="27" y="28" z="9" spawntime="60"/>
-    <monster name="Rotworm" x="-62" y="33" z="9" spawntime="60"/>
-    <monster name="Troll" x="38" y="33" z="9" spawntime="60"/>
-    <monster name="Troll" x="60" y="38" z="9" spawntime="60"/>
-    <monster name="Troll" x="47" y="39" z="9" spawntime="60"/>
-    <monster name="Troll" x="64" y="39" z="9" spawntime="60"/>
-    <monster name="Troll" x="30" y="40" z="9" spawntime="60"/>
-    <monster name="Troll" x="70" y="40" z="9" spawntime="60"/>
-    <monster name="Troll" x="32" y="41" z="9" spawntime="60"/>
-    <monster name="Troll" x="46" y="42" z="9" spawntime="60"/>
-    <monster name="Troll" x="37" y="48" z="9" spawntime="60"/>
-    <monster name="Troll" x="27" y="51" z="9" spawntime="60"/>
-    <monster name="Troll" x="27" y="52" z="9" spawntime="60"/>
-    <monster name="Troll" x="40" y="57" z="9" spawntime="400"/>
-    <monster name="Troll" x="39" y="58" z="9" spawntime="60"/>
-    <monster name="Troll" x="26" y="62" z="9" spawntime="60"/>
-    <monster name="Troll" x="28" y="67" z="9" spawntime="60"/>
-    <monster name="Troll" x="30" y="67" z="9" spawntime="60"/>
-    <monster name="Troll" x="26" y="69" z="9" spawntime="60"/>
-    <monster name="Slime" x="-56" y="74" z="9" spawntime="60"/>
-    <monster name="Slime" x="-54" y="74" z="9" spawntime="60"/>
-    <monster name="Bug" x="-13" y="87" z="9" spawntime="60"/>
-    <monster name="Bug" x="-18" y="89" z="9" spawntime="60"/>
-    <monster name="Rotworm" x="-15" y="89" z="9" spawntime="60"/>
-    <monster name="Rotworm" x="-12" y="89" z="9" spawntime="60"/>
-    <monster name="Stalker" x="-97" y="90" z="9" spawntime="60"/>
-    <monster name="Bug" x="-26" y="91" z="9" spawntime="60"/>
-    <monster name="Rotworm" x="-33" y="92" z="9" spawntime="60"/>
-    <monster name="Rotworm" x="-31" y="92" z="9" spawntime="60"/>
-    <monster name="Bug" x="-21" y="92" z="9" spawntime="32256"/>
-    <monster name="Bug" x="-20" y="92" z="9" spawntime="60"/>
-    <monster name="Ghoul" x="-76" y="94" z="9" spawntime="60"/>
+  <spawn centerx="32367" centery="31746" centerz="9" radius="2">
+    <monster name="Bug" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32370" centery="31746" centerz="9" radius="2">
+    <monster name="Bug" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32368" centery="31747" centerz="9" radius="2">
+    <monster name="Bug" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32348" centery="31748" centerz="9" radius="2">
+    <monster name="Bug" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32360" centery="31748" centerz="9" radius="2">
+    <monster name="Bug" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32380" centery="31748" centerz="9" radius="2">
+    <monster name="Bug" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32350" centery="31749" centerz="9" radius="2">
+    <monster name="Bug" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32352" centery="31749" centerz="9" radius="2">
+    <monster name="Bug" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32379" centery="31749" centerz="9" radius="2">
+    <monster name="Bug" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32350" centery="31750" centerz="9" radius="2">
+    <monster name="Bug" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32355" centery="31750" centerz="9" radius="2">
+    <monster name="Bug" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32379" centery="31750" centerz="9" radius="2">
+    <monster name="Bug" x="0" y="0" z="9" spawntime="32256"/>
+  </spawn>
+  <spawn centerx="32380" centery="31750" centerz="9" radius="2">
+    <monster name="Bug" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32356" centery="31751" centerz="9" radius="2">
+    <monster name="Bug" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32362" centery="31756" centerz="9" radius="2">
+    <monster name="Bug" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32358" centery="31758" centerz="9" radius="2">
+    <monster name="Bug" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32361" centery="31758" centerz="9" radius="2">
+    <monster name="Bug" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32355" centery="31765" centerz="9" radius="2">
+    <monster name="Bug" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32356" centery="31765" centerz="9" radius="2">
+    <monster name="Bug" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32324" centery="31766" centerz="9" radius="2">
+    <monster name="Rotworm" x="0" y="0" z="9" spawntime="400"/>
+  </spawn>
+  <spawn centerx="32357" centery="31767" centerz="9" radius="2">
+    <monster name="Bug" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32393" centery="31771" centerz="9" radius="2">
+    <monster name="Troll" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32394" centery="31774" centerz="9" radius="2">
+    <monster name="Troll" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32391" centery="31776" centerz="9" radius="2">
+    <monster name="Troll" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32302" centery="31781" centerz="9" radius="2">
+    <monster name="Rotworm" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32402" centery="31781" centerz="9" radius="2">
+    <monster name="Troll" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32424" centery="31786" centerz="9" radius="2">
+    <monster name="Troll" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32411" centery="31787" centerz="9" radius="2">
+    <monster name="Troll" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32428" centery="31787" centerz="9" radius="2">
+    <monster name="Troll" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32394" centery="31788" centerz="9" radius="2">
+    <monster name="Troll" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32434" centery="31788" centerz="9" radius="2">
+    <monster name="Troll" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32396" centery="31789" centerz="9" radius="2">
+    <monster name="Troll" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32410" centery="31790" centerz="9" radius="2">
+    <monster name="Troll" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32401" centery="31796" centerz="9" radius="2">
+    <monster name="Troll" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32391" centery="31799" centerz="9" radius="2">
+    <monster name="Troll" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32391" centery="31800" centerz="9" radius="2">
+    <monster name="Troll" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32404" centery="31805" centerz="9" radius="2">
+    <monster name="Troll" x="0" y="0" z="9" spawntime="400"/>
+  </spawn>
+  <spawn centerx="32403" centery="31806" centerz="9" radius="2">
+    <monster name="Troll" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32390" centery="31810" centerz="9" radius="2">
+    <monster name="Troll" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32392" centery="31815" centerz="9" radius="2">
+    <monster name="Troll" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32394" centery="31815" centerz="9" radius="2">
+    <monster name="Troll" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32390" centery="31817" centerz="9" radius="2">
+    <monster name="Troll" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32308" centery="31822" centerz="9" radius="2">
+    <monster name="Slime" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32310" centery="31822" centerz="9" radius="2">
+    <monster name="Slime" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32351" centery="31835" centerz="9" radius="2">
+    <monster name="Bug" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32346" centery="31837" centerz="9" radius="2">
+    <monster name="Bug" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32349" centery="31837" centerz="9" radius="2">
+    <monster name="Rotworm" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32352" centery="31837" centerz="9" radius="2">
+    <monster name="Rotworm" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32267" centery="31838" centerz="9" radius="2">
+    <monster name="Stalker" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32338" centery="31839" centerz="9" radius="2">
+    <monster name="Bug" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32331" centery="31840" centerz="9" radius="2">
+    <monster name="Rotworm" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32333" centery="31840" centerz="9" radius="2">
+    <monster name="Rotworm" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32343" centery="31840" centerz="9" radius="2">
+    <monster name="Bug" x="0" y="0" z="9" spawntime="32256"/>
+  </spawn>
+  <spawn centerx="32344" centery="31840" centerz="9" radius="2">
+    <monster name="Bug" x="0" y="0" z="9" spawntime="60"/>
+  </spawn>
+  <spawn centerx="32288" centery="31842" centerz="9" radius="2">
+    <monster name="Ghoul" x="0" y="0" z="9" spawntime="60"/>
   </spawn>
   <spawn centerx="33062" centery="31753" centerz="9" radius="5">
     <monster name="Troll" x="1" y="0" z="9" spawntime="60"/>
@@ -48229,11 +48539,6 @@
   <spawn centerx="32623" centery="31818" centerz="9" radius="1">
     <monster name="Rotworm" x="1" y="0" z="9" spawntime="60"/>
   </spawn>
-  <spawn centerx="33087" centery="31821" centerz="9" radius="5">
-    <monster name="Goblin" x="-5" y="-3" z="9" spawntime="33024"/>
-    <monster name="Goblin" x="-1" y="0" z="9" spawntime="33024"/>
-    <monster name="Goblin" x="0" y="0" z="9" spawntime="60"/>
-  </spawn>
   <spawn centerx="32247" centery="31822" centerz="9" radius="5">
     <monster name="Demon Skeleton" x="0" y="0" z="9" spawntime="60"/>
   </spawn>
@@ -48352,12 +48657,6 @@
   </spawn>
   <spawn centerx="32195" centery="31854" centerz="9" radius="5">
     <monster name="Ghoul" x="0" y="0" z="9" spawntime="60"/>
-  </spawn>
-  <spawn centerx="33082" centery="31856" centerz="9" radius="5">
-    <monster name="Goblin" x="4" y="-4" z="9" spawntime="33024"/>
-    <monster name="Goblin" x="-4" y="-2" z="9" spawntime="33024"/>
-    <monster name="Goblin" x="0" y="0" z="9" spawntime="60"/>
-    <monster name="Goblin" x="4" y="0" z="9" spawntime="33024"/>
   </spawn>
   <spawn centerx="33203" centery="31858" centerz="9" radius="5">
     <monster name="Rotworm" x="-4" y="-4" z="9" spawntime="60"/>
@@ -50214,11 +50513,6 @@
   <spawn centerx="32779" centery="32266" centerz="9" radius="1">
     <monster name="Dragon" x="0" y="0" z="9" spawntime="60"/>
   </spawn>
-  <spawn centerx="33165" centery="32266" centerz="9" radius="5">
-    <monster name="Rotworm" x="-3" y="-2" z="9" spawntime="60"/>
-    <monster name="Rotworm" x="0" y="0" z="9" spawntime="60"/>
-    <monster name="Rotworm" x="3" y="3" z="9" spawntime="60"/>
-  </spawn>
   <spawn centerx="32622" centery="32267" centerz="9" radius="1">
     <monster name="Bug" x="1" y="0" z="9" spawntime="60"/>
   </spawn>
@@ -50783,11 +51077,6 @@
   <spawn centerx="32379" centery="32371" centerz="9" radius="5">
     <monster name="Skeleton" x="0" y="0" z="9" spawntime="60"/>
   </spawn>
-  <spawn centerx="33139" centery="32372" centerz="9" radius="5">
-    <monster name="Rotworm" x="0" y="-1" z="9" spawntime="60"/>
-    <monster name="Rotworm" x="0" y="0" z="9" spawntime="60"/>
-    <monster name="Rotworm" x="-3" y="2" z="9" spawntime="60"/>
-  </spawn>
   <spawn centerx="33020" centery="32375" centerz="9" radius="5">
     <monster name="Rotworm" x="1" y="-5" z="9" spawntime="60"/>
     <monster name="Rotworm" x="-3" y="-2" z="9" spawntime="60"/>
@@ -51255,9 +51544,6 @@
     <monster name="Mummy" x="0" y="3" z="9" spawntime="60"/>
     <monster name="Assassin" x="-4" y="5" z="9" spawntime="60"/>
     <monster name="Dark Monk" x="5" y="5" z="9" spawntime="60"/>
-  </spawn>
-  <spawn centerx="33052" centery="32469" centerz="9" radius="1">
-    <monster name="Ghoul" x="1" y="0" z="9" spawntime="60"/>
   </spawn>
   <spawn centerx="32616" centery="32471" centerz="9" radius="5">
     <monster name="Assassin" x="3" y="3" z="9" spawntime="60"/>
@@ -53548,11 +53834,6 @@
     <monster name="Rotworm" x="3" y="-4" z="10" spawntime="60"/>
     <monster name="Rotworm" x="1" y="1" z="10" spawntime="60"/>
     <monster name="Rotworm" x="-1" y="3" z="10" spawntime="60"/>
-  </spawn>
-  <spawn centerx="33108" centery="31866" centerz="10" radius="5">
-    <monster name="Goblin" x="3" y="-5" z="10" spawntime="60"/>
-    <monster name="Goblin" x="-1" y="0" z="10" spawntime="60"/>
-    <monster name="Bug" x="0" y="1" z="10" spawntime="60"/>
   </spawn>
   <spawn centerx="33284" centery="31866" centerz="10" radius="5">
     <monster name="Rotworm" x="-4" y="-3" z="10" spawntime="60"/>
@@ -57011,11 +57292,6 @@
     <monster name="Troll" x="-4" y="1" z="11" spawntime="60"/>
     <monster name="Troll" x="1" y="1" z="11" spawntime="60"/>
   </spawn>
-  <spawn centerx="33271" centery="31656" centerz="11" radius="5">
-    <monster name="Cyclops" x="0" y="0" z="11" spawntime="60"/>
-    <monster name="Cyclops" x="-4" y="1" z="11" spawntime="60"/>
-    <monster name="Cyclops" x="1" y="5" z="11" spawntime="60"/>
-  </spawn>
   <spawn centerx="32648" centery="31658" centerz="11" radius="5">
     <monster name="Troll" x="2" y="-2" z="11" spawntime="60"/>
     <monster name="Troll" x="3" y="-2" z="11" spawntime="60"/>
@@ -57039,9 +57315,6 @@
     <monster name="Troll" x="3" y="1" z="11" spawntime="60"/>
   </spawn>
   <spawn centerx="33306" centery="31666" centerz="11" radius="5">
-    <monster name="Cyclops" x="0" y="0" z="11" spawntime="60"/>
-  </spawn>
-  <spawn centerx="33321" centery="31666" centerz="11" radius="5">
     <monster name="Cyclops" x="0" y="0" z="11" spawntime="60"/>
   </spawn>
   <spawn centerx="32668" centery="31667" centerz="11" radius="5">
@@ -61500,17 +61773,6 @@
   <spawn centerx="32714" centery="31663" centerz="13" radius="5">
     <monster name="Demon Skeleton" x="0" y="0" z="13" spawntime="60"/>
   </spawn>
-  <spawn centerx="33296" centery="31664" centerz="13" radius="7">
-    <monster name="Behemoth" x="-1" y="-3" z="13" spawntime="60"/>
-    <monster name="Priestess" x="2" y="-3" z="13" spawntime="60"/>
-    <monster name="Dragon" x="-3" y="-1" z="13" spawntime="60"/>
-    <monster name="Behemoth" x="-1" y="-1" z="13" spawntime="60"/>
-    <monster name="Behemoth" x="1" y="-1" z="13" spawntime="60"/>
-    <monster name="Dragon" x="4" y="-1" z="13" spawntime="60"/>
-    <monster name="Behemoth" x="3" y="1" z="13" spawntime="60"/>
-    <monster name="Cyclops" x="-2" y="2" z="13" spawntime="60"/>
-    <monster name="Cyclops" x="1" y="2" z="13" spawntime="60"/>
-  </spawn>
   <spawn centerx="32764" centery="31665" centerz="13" radius="5">
     <monster name="Demon Skeleton" x="0" y="0" z="13" spawntime="60"/>
   </spawn>
@@ -64655,15 +64917,6 @@
   <spawn centerx="33105" centery="32693" centerz="14" radius="5">
     <monster name="Necromancer" x="0" y="0" z="14" spawntime="60"/>
   </spawn>
-  <spawn centerx="33169" centery="32694" centerz="14" radius="5">
-    <monster name="Magicthrower" x="-5" y="-3" z="14" spawntime="60"/>
-    <monster name="Magicthrower" x="0" y="-3" z="14" spawntime="60"/>
-    <monster name="Magicthrower" x="5" y="-1" z="14" spawntime="60"/>
-    <monster name="Morguthis" x="0" y="0" z="14" spawntime="60"/>
-    <monster name="Magicthrower" x="5" y="1" z="14" spawntime="60"/>
-    <monster name="Magicthrower" x="-5" y="3" z="14" spawntime="60"/>
-    <monster name="Magicthrower" x="0" y="3" z="14" spawntime="60"/>
-  </spawn>
   <spawn centerx="33048" centery="32695" centerz="14" radius="5">
     <monster name="Scorpion" x="0" y="0" z="14" spawntime="60"/>
   </spawn>
@@ -65502,11 +65755,6 @@
   </spawn>
   <spawn centerx="33285" centery="31697" centerz="15" radius="5">
     <monster name="Behemoth" x="0" y="0" z="15" spawntime="60"/>
-  </spawn>
-  <spawn centerx="33305" centery="31697" centerz="15" radius="5">
-    <monster name="Cyclops" x="0" y="0" z="15" spawntime="60"/>
-    <monster name="Behemoth" x="4" y="1" z="15" spawntime="60"/>
-    <monster name="Cyclops" x="-4" y="5" z="15" spawntime="60"/>
   </spawn>
   <spawn centerx="33087" centery="31699" centerz="15" radius="5">
     <monster name="Fire Elemental" x="4" y="-3" z="15" spawntime="60"/>
@@ -66627,23 +66875,6 @@
 <spawn centerx="32035" centery="32302" centerz="9" radius="1">
 		<monster name="Cockroach" x="0" y="0" z="9" spawntime="240" />
 	</spawn>
-<spawn centerx="33197" centery="31695" centerz="11" radius="10">
-		<monster name="Hell Hole" x="-4" y="-9" z="11" spawntime="180" />
-		<monster name="Hell Hole" x="0" y="-9" z="11" spawntime="180" />
-		<monster name="Hell Hole" x="4" y="-9" z="11" spawntime="180" />
-		<monster name="Hell Hole" x="-7" y="-7" z="11" spawntime="180" />
-		<monster name="Hell Hole" x="7" y="-7" z="11" spawntime="180" />
-		<monster name="Hell Hole" x="-9" y="-4" z="11" spawntime="180" />
-		<monster name="Hell Hole" x="9" y="-4" z="11" spawntime="180" />
-		<monster name="Hell Hole" x="-9" y="0" z="11" spawntime="180" />
-		<monster name="Hell Hole" x="9" y="0" z="11" spawntime="180" />
-		<monster name="Hell Hole" x="-9" y="4" z="11" spawntime="180" />
-		<monster name="Hell Hole" x="9" y="4" z="11" spawntime="180" />
-		<monster name="Hell Hole" x="-7" y="7" z="11" spawntime="180" />
-		<monster name="Hell Hole" x="7" y="7" z="11" spawntime="180" />
-		<monster name="Hell Hole" x="-4" y="9" z="11" spawntime="180" />
-		<monster name="Hell Hole" x="4" y="9" z="11" spawntime="180" />
-	</spawn>
 <spawn centerx="32746" centery="31449" centerz="12" radius="1">
 		<monster name="Troll Legionnaire" x="1" y="0" z="12" spawntime="90" />
 	</spawn>
@@ -66839,7 +67070,8 @@
        data/world/World-spawn.xml only in that window. -->
     <spawn centerx="33106" centery="31088" centerz="11" radius="1">
       <monster name="Dragon" x="1" y="1" z="11" spawntime="60"/>
-    </spawn>
+          <monster name="Dragon Lord" x="1" y="0" z="11" spawntime="60"/>
+  </spawn>
     <spawn centerx="33131" centery="31302" centerz="7" radius="3">
       <monster name="Dragon" x="0" y="0" z="7" spawntime="60"/>
     </spawn>
@@ -66857,9 +67089,6 @@
     </spawn>
     <spawn centerx="33182" centery="31282" centerz="7" radius="3">
       <monster name="Dragon" x="-1" y="1" z="7" spawntime="60"/>
-    </spawn>
-    <spawn centerx="33192" centery="31271" centerz="7" radius="3">
-      <monster name="Dragon" x="2" y="-1" z="7" spawntime="60"/>
     </spawn>
     <spawn centerx="33192" centery="31299" centerz="7" radius="3">
       <monster name="Dragon" x="1" y="-1" z="7" spawntime="60"/>
@@ -66891,9 +67120,6 @@
     <spawn centerx="33252" centery="31305" centerz="7" radius="3">
       <monster name="Dragon" x="-3" y="-1" z="7" spawntime="60"/>
     </spawn>
-    <spawn centerx="33253" centery="31281" centerz="7" radius="3">
-      <monster name="Dragon" x="1" y="0" z="7" spawntime="60"/>
-    </spawn>
     <spawn centerx="33265" centery="31305" centerz="7" radius="3">
       <monster name="Dragon" x="1" y="0" z="7" spawntime="60"/>
     </spawn>
@@ -66923,9 +67149,6 @@
     </spawn>
     <spawn centerx="33053" centery="31148" centerz="7" radius="1">
       <monster name="Dragon Hatchling" x="1" y="1" z="7" spawntime="60"/>
-    </spawn>
-    <spawn centerx="33054" centery="31147" centerz="7" radius="1">
-      <monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60"/>
     </spawn>
     <spawn centerx="33054" centery="31150" centerz="7" radius="1">
       <monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60"/>
@@ -66993,9 +67216,6 @@
     <spawn centerx="33091" centery="31203" centerz="7" radius="1">
       <monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60"/>
     </spawn>
-    <spawn centerx="33093" centery="31204" centerz="7" radius="1">
-      <monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60"/>
-    </spawn>
     <spawn centerx="33094" centery="31226" centerz="7" radius="1">
       <monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60"/>
     </spawn>
@@ -67013,9 +67233,6 @@
     </spawn>
     <spawn centerx="33101" centery="31169" centerz="7" radius="1">
       <monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60"/>
-    </spawn>
-    <spawn centerx="33165" centery="31263" centerz="10" radius="1">
-      <monster name="Dragon Hatchling" x="1" y="0" z="10" spawntime="60"/>
     </spawn>
     <spawn centerx="33218" centery="31223" centerz="7" radius="1">
       <monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60"/>
@@ -67053,9 +67270,6 @@
     <spawn centerx="33066" centery="31122" centerz="10" radius="1">
       <monster name="Dragon Lord" x="0" y="0" z="10" spawntime="60"/>
     </spawn>
-    <spawn centerx="33073" centery="31097" centerz="10" radius="1">
-      <monster name="Dragon Lord" x="0" y="0" z="10" spawntime="60"/>
-    </spawn>
     <spawn centerx="33076" centery="31087" centerz="10" radius="1">
       <monster name="Dragon Lord" x="0" y="0" z="10" spawntime="60"/>
     </spawn>
@@ -67077,9 +67291,6 @@
     <spawn centerx="33104" centery="31091" centerz="11" radius="1">
       <monster name="Dragon Lord" x="1" y="0" z="11" spawntime="60"/>
     </spawn>
-    <spawn centerx="33106" centery="31088" centerz="11" radius="1">
-      <monster name="Dragon Lord" x="1" y="0" z="11" spawntime="60"/>
-    </spawn>
     <spawn centerx="33052" centery="31099" centerz="10" radius="1">
       <monster name="Dragon Lord Hatchling" x="0" y="0" z="10" spawntime="60"/>
     </spawn>
@@ -67087,9 +67298,6 @@
       <monster name="Dragon Lord Hatchling" x="0" y="0" z="10" spawntime="60"/>
     </spawn>
     <spawn centerx="33066" centery="31096" centerz="10" radius="1">
-      <monster name="Dragon Lord Hatchling" x="0" y="0" z="10" spawntime="60"/>
-    </spawn>
-    <spawn centerx="33069" centery="31116" centerz="10" radius="1">
       <monster name="Dragon Lord Hatchling" x="0" y="0" z="10" spawntime="60"/>
     </spawn>
     <spawn centerx="33082" centery="31095" centerz="11" radius="1">

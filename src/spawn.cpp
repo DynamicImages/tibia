@@ -43,6 +43,27 @@ std::optional<Position> getSpawnPosition(const Position& centerPos, const pugi::
 
 	return Position(static_cast<uint16_t>(x), static_cast<uint16_t>(y), static_cast<uint8_t>(z));
 }
+
+// Parse spawntime (seconds) without int32 overflow: legacy datapacks use
+// sentinel values such as 33554432 (2^25) for effectively-never respawn.
+// Values above MAXSPAWN_INTERVAL clamp to MAX instead of overflowing
+// int32 when multiplied by 1000 and being dropped as "less than 10".
+std::optional<uint32_t> parseSpawnInterval(const pugi::xml_node& childNode, const Position& pos,
+                                           std::string_view context, std::string_view name = {})
+{
+	const int64_t seconds = pugi::cast<int64_t>(childNode.attribute("spawntime").value());
+	if (seconds * 1000 < MINSPAWN_INTERVAL) {
+		LOG_WARN(fmt::format("[Warning - {}] {}{} spawntime can not be less than {} seconds.", context,
+		                     name.empty() ? "" : fmt::format("{} ", name), pos, MINSPAWN_INTERVAL / 1000));
+		return std::nullopt;
+	}
+	if (seconds * 1000 > MAXSPAWN_INTERVAL) {
+		LOG_WARN(fmt::format("[Warning - {}] {}{} spawntime {} seconds clamped to {} seconds.", context,
+		                     name.empty() ? "" : fmt::format("{} ", name), pos, seconds, MAXSPAWN_INTERVAL / 1000));
+		return static_cast<uint32_t>(MAXSPAWN_INTERVAL);
+	}
+	return static_cast<uint32_t>(seconds * 1000);
+}
 } // namespace
 
 Spawns::~Spawns()
@@ -101,14 +122,11 @@ bool Spawns::loadFromXml(std::string_view filename)
 				}
 				const Position& pos = *spawnPos;
 
-				int32_t interval = pugi::cast<int32_t>(childNode.attribute("spawntime").value()) * 1000;
-				if (interval < MINSPAWN_INTERVAL) {
-					LOG_WARN(fmt::format("[Warning - Spawns::loadFromXml] {} spawntime can not be less than {} seconds.", pos, MINSPAWN_INTERVAL / 1000));
-					continue;
-				} else if (interval > MAXSPAWN_INTERVAL) {
-					LOG_WARN(fmt::format("[Warning - Spawns::loadFromXml] {} spawntime can not be more than {} seconds.", pos, MAXSPAWN_INTERVAL / 1000));
+				auto intervalOpt = parseSpawnInterval(childNode, pos, "Spawns::loadFromXml");
+				if (!intervalOpt) {
 					continue;
 				}
+				const uint32_t interval = *intervalOpt;
 
 				size_t monstersCount = std::distance(childNode.children().begin(), childNode.children().end());
 				if (monstersCount == 0) {
@@ -187,15 +205,8 @@ bool Spawns::loadFromXml(std::string_view filename)
 					continue;
 				}
 				const Position& pos = *spawnPos;
-				int32_t interval = pugi::cast<int32_t>(childNode.attribute("spawntime").value()) * 1000;
-				if (interval >= MINSPAWN_INTERVAL && interval <= MAXSPAWN_INTERVAL) {
-					spawn.addMonster(nameAttribute.as_string(), pos, dir, static_cast<uint32_t>(interval));
-				} else {
-					if (interval < MINSPAWN_INTERVAL) {
-						LOG_WARN(fmt::format("[Warning - Spawns::loadFromXml] {} {} spawntime can not be less than {} seconds.", nameAttribute.as_string(), pos, MINSPAWN_INTERVAL / 1000));
-					} else {
-						LOG_WARN(fmt::format("[Warning - Spawns::loadFromXml] {} {} spawntime can not be more than {} seconds.", nameAttribute.as_string(), pos, MAXSPAWN_INTERVAL / 1000));
-					}
+				if (auto interval = parseSpawnInterval(childNode, pos, "Spawns::loadFromXml", nameAttribute.as_string())) {
+					spawn.addMonster(nameAttribute.as_string(), pos, dir, *interval);
 				}
 			} else if (caseInsensitiveEqual(childNode.name(), "npc")) {
 				pugi::xml_attribute nameAttribute = childNode.attribute("name");
@@ -291,15 +302,8 @@ bool Spawns::loadFromMonsterNpcXml(std::string_view filename)
 					continue;
 				}
 				const Position& pos = *spawnPos;
-				int32_t interval = pugi::cast<int32_t>(childNode.attribute("spawntime").value()) * 1000;
-				if (interval >= MINSPAWN_INTERVAL && interval <= MAXSPAWN_INTERVAL) {
-					spawn.addMonster(nameAttribute.as_string(), pos, dir, static_cast<uint32_t>(interval));
-				} else {
-					if (interval < MINSPAWN_INTERVAL) {
-						LOG_WARN(fmt::format("[Warning - Spawns::loadFromMonsterNpcXml] {} {} spawntime can not be less than {} seconds.", nameAttribute.as_string(), pos, MINSPAWN_INTERVAL / 1000));
-					} else {
-						LOG_WARN(fmt::format("[Warning - Spawns::loadFromMonsterNpcXml] {} {} spawntime can not be more than {} seconds.", nameAttribute.as_string(), pos, MAXSPAWN_INTERVAL / 1000));
-					}
+				if (auto interval = parseSpawnInterval(childNode, pos, "Spawns::loadFromMonsterNpcXml", nameAttribute.as_string())) {
+					spawn.addMonster(nameAttribute.as_string(), pos, dir, *interval);
 				}
 			} else if (caseInsensitiveEqual(childNode.name(), "npc")) {
 				pugi::xml_attribute nameAttribute = childNode.attribute("name");

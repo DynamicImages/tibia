@@ -151,6 +151,38 @@ function skinning.onUse(player, item, fromPosition, target, toPosition, isHotkey
 			return true
 		end
 	end
+	-- Mutated Pumpkin skinning (2026-12-13): obsidian knife on slain
+	-- mutated pumpkin (8133). Era otservme/otx2 reward table converted
+	-- by name, cumulative thresholds. Catalog: 100% success, corpse
+	-- does not degrade, once per participant -- participant tracking
+	-- does not exist here, so once per player per year (storage
+	-- 600710 = year claimed). Corpse intentionally NOT transformed.
+	if item.itemid == 5908 and target and target:isItem() and target:getId() == 8133 then
+		local year = tonumber(os.date("%Y"))
+		if player:getStorageValue(600710) == year then
+			player:sendCancelMessage("You have already claimed your Halloween reward this year.")
+			return true
+		end
+		local rewards = {
+			{ 5000, 123, 1 }, -- toy mouse
+			{ 10000, 653, 1 }, -- costume bag
+			{ 20000, 6491, 1 }, -- bat decoration
+			{ 30000, 8032, 1 }, -- spiderwebs
+			{ 45000, 3594, 1 }, -- pumpkin
+			{ 60000, 2977, 1 }, -- pumpkinhead
+			{ 90000, 8177, 50 }, -- yummy gummy worm
+		}
+		local roll = math.random(1, 100000)
+		for _, reward in ipairs(rewards) do
+			if roll <= reward[1] then
+				player:addItem(reward[2], reward[3])
+				break
+			end
+		end
+		player:setStorageValue(600710, year)
+		toPosition:sendMagicEffect(CONST_ME_MAGIC_GREEN)
+		return true
+	end
 	local skin = config[item.itemid][target.itemid]
 	if not skin then
 		player:sendCancelMessage(RETURNVALUE_NOTPOSSIBLE)

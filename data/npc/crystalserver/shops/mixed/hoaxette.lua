@@ -13,7 +13,7 @@
 -- mirror (see below), never from the transcript.
 -- Jester doll (legacy script + transcript Special Dialogues 1-2): saying
 -- "jester"/"doll" asks whether the player found all six parts; "yes"
--- checks parts 9694-9699, removes them, gives a jester doll (9693);
+-- checks parts 8779-8784, removes them, gives a jester doll (8778);
 -- "no" gives the admittedly-fun line. These yes/no are context-gated
 -- children of "jester", never flat keywords.
 -- Shop (XML mirror, module_shop): buy Present (Explosive) 9074 @ 199,
@@ -107,12 +107,12 @@ end
 
 -- Context-gated children of "jester" (never flat keywords):
 local jesterParts = {
-    {id = 9694, count = 1}, -- The Head of a Jester Doll
-    {id = 9695, count = 1}, -- The Torso of a Jester Doll
-    {id = 9698, count = 1}, -- Part of a Jester Doll (Left Leg)
-    {id = 9699, count = 1}, -- Part of a Jester Doll (Right Leg)
-    {id = 9696, count = 1}, -- Part of a Jester Doll (Left Arm)
-    {id = 9697, count = 1}, -- Part of a Jester Doll (Right Arm)
+    {id = 8779, count = 1}, -- The Head of a Jester Doll
+    {id = 8780, count = 1}, -- The Torso of a Jester Doll
+    {id = 8783, count = 1}, -- Part of a Jester Doll (Left Leg)
+    {id = 8784, count = 1}, -- Part of a Jester Doll (Right Leg)
+    {id = 8781, count = 1}, -- Part of a Jester Doll (Left Arm)
+    {id = 8782, count = 1}, -- Part of a Jester Doll (Right Arm)
 }
 
 local jesterYes = jester:keyword("yes")
@@ -125,7 +125,7 @@ function jesterYes:callback(npc, player, message, handler)
     for _, part in ipairs(jesterParts) do
         player:removeItem(part.id, part.count)
     end
-    player:addItem(9693, 1) -- Jester Doll
+    player:addItem(8778, 1) -- Jester Doll
     player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
     return true, "Goodie! Here you are! <giggles>"
 end

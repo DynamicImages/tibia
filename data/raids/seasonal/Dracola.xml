@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<raid>
+  <!-- Dracola: angelion unannounced boss table pos 32837,32309,15
+       (single-family candidate, no announce per that system) -->
+  <singlespawn delay="1000" name="Dracola" x="32837" y="32309" z="15" />
+</raid>

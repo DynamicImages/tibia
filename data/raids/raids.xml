@@ -119,4 +119,11 @@
 
 	<!-- Wildlands/Other -->
 	<raid name="HunterFerngrims" file="wildlands/HunterFerngrimsGate.xml" interval2="500" margin="10"/>
+
+	<!-- Seasonal/boss events 2026-12-13. Seasonal interval2=525600 (1y):
+	     date trigger is seasonal_events.lua, random fire negligible. -->
+	<raid name="Mutated Pumpkin" file="seasonal/MutatedPumpkin.xml" interval2="525600" margin="60" />
+	<raid name="Dryad" file="seasonal/Dryad.xml" interval2="525600" margin="60" />
+	<raid name="Demodras" file="seasonal/Demodras.xml" interval2="1440" margin="60" />
+	<raid name="Dracola" file="seasonal/Dracola.xml" interval2="1440" margin="60" />
 </raids>

@@ -8,12 +8,12 @@ function onCreatureSay(cid, type, msg)		npcHandler:onCreatureSay(cid, type, msg)
 function onThink()		npcHandler:onThink()		end
 
 local jesterDoll = {
-    {id=9694, count=1},  -- The Head of a Jester Doll
-    {id=9695, count=1},  -- The Torso of a Jester Doll
-    {id=9698, count=1},  -- Part of a Jester Doll (Left Leg)
-    {id=9699, count=1},  -- Part of a Jester Doll (Right Leg)
-    {id=9696, count=1},  -- Part of a Jester Doll (Left Arm)
-    {id=9697, count=1}  -- Parte of a Jester Doll (Right Arm)
+    {id=8779, count=1},  -- The Head of a Jester Doll
+    {id=8780, count=1},  -- The Torso of a Jester Doll
+    {id=8783, count=1},  -- Part of a Jester Doll (Left Leg)
+    {id=8784, count=1},  -- Part of a Jester Doll (Right Leg)
+    {id=8781, count=1},  -- Part of a Jester Doll (Left Arm)
+    {id=8782, count=1}  -- Parte of a Jester Doll (Right Arm)
 }
 
 local function creatureSayCallback(cid, type, msg)
@@ -41,7 +41,7 @@ local function creatureSayCallback(cid, type, msg)
             end
 			npcHandler:say({'Goodie! Here you are! <giggles>'}, cid)
             player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
-            player:addItem(9693, 1)  -- Jester Doll
+            player:addItem(8778, 1)  -- Jester Doll
 			npcHandler.topic[cid] = 0
 		end	
 	elseif msgcontains(msg, 'no') and npcHandler.topic[cid] ~= 0 then

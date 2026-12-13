@@ -93,7 +93,7 @@ monster.loot = {
 	{ name = "star herb", chance = 8950 },
 	{ name = "witch broom", chance = 10000 },
 	{ name = "witch hat", chance = 80 },
-	{ name = "stuffed toad", chance = 10 },
+	{ name = "toad doll", chance = 10 },
 	{ name = "bag of apple slices", chance = 920 },
 }
 

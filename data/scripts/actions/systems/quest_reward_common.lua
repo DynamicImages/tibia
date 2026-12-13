@@ -191,12 +191,16 @@ function questReward.onUse(player, item, fromPosition, itemEx, toPosition)
 	return true
 end
 
-for uniqueRange = 5000, 9000 do
-	questReward:uid(uniqueRange)
-end
-
-for uniqueRange = 10000, 12000 do
-	questReward:uid(uniqueRange)
+-- Register only configured ChestUnique uids. The old blanket ranges
+-- (5000-9000, 10000-12000) first-won registration over 21 specific
+-- handlers (annihilator 5000, katana/bear rook levers 5637/5638,
+-- elvenbane 8058-8061, djinn 8501/8604, desert 8890, POI oil 10203,
+-- POI rewards 10544-10552) and this handler returns true when no
+-- ChestUnique setting exists, silently swallowing those uses.
+-- ChestUnique is currently empty, so nothing registers until a
+-- chest is configured in data/startup/tables/chest.lua.
+for uniqueId in pairs(ChestUnique) do
+	questReward:uid(uniqueId)
 end
 
 questReward:register()

@@ -98,7 +98,7 @@ monster.loot = {
 	{ name = "bunch of ripe rice", chance = 960 },
 	{ name = "zaoan shoes", chance = 450 },
 	{ name = "zaoan robe", chance = 300 },
-	{ name = "dragon priest's wandtip", chance = 9910 },
+	{ name = "dragon priest wandtip", chance = 9910 },
 }
 
 monster.attacks = {

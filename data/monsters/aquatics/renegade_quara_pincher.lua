@@ -78,7 +78,7 @@ monster.voices = {
 
 monster.loot = {
 	{ name = "platinum coin", chance = 80620, maxCount = 5 },
-	{ name = "quara pincers", chance = 18640, maxCount = 1 },
+	{ name = "quara pincer", chance = 18640, maxCount = 1 },
 	{ id = 238, chance = 10380, maxCount = 2 }, -- great mana potion
 	{ name = "great health potion", chance = 9340, maxCount = 2 },
 	{ name = "small ruby", chance = 7920, maxCount = 2 },

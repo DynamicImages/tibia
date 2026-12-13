@@ -96,7 +96,7 @@ monster.loot = {
 	{ name = "nightmare blade", chance = 380 },
 	{ id = 238, chance = 17000, maxCount = 3 }, -- great mana potion
 	{ name = "great health potion", chance = 18500, maxCount = 2 },
-	{ name = "traditional sai", chance = 1200 },
+	{ name = "sais", chance = 1200 },
 	{ name = "violet crystal shard", chance = 3000 },
 	{ name = "brown crystal splinter", chance = 12000, maxCount = 2 },
 	{ name = "red crystal fragment", chance = 7600 },

@@ -82,7 +82,7 @@ monster.loot = {
 	{ name = "crystal sword", chance = 5000 },
 	{ name = "serpent sword", chance = 5000 },
 	{ name = "rapier", chance = 5000 },
-	{ name = "lion's mane", chance = 5000 },
+	{ name = "lion mane", chance = 5000 },
 	{ name = "lightning headband", chance = 1500 },
 	{ name = "steel helmet", chance = 1500 },
 	{ name = "doublet", chance = 1500 },

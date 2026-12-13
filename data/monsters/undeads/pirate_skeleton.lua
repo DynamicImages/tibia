@@ -81,7 +81,7 @@ monster.loot = {
 	{ id = 3264, chance = 550 }, -- sword
 	{ name = "short sword", chance = 1003 },
 	{ name = "bone club", chance = 960 },
-	{ name = "spooky blue eye", chance = 4730 },
+	{ name = "spookey blue eye", chance = 4730 },
 }
 
 monster.attacks = {

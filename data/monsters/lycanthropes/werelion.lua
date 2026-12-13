@@ -75,7 +75,7 @@ monster.loot = {
 	{ name = "small enchanted ruby", chance = 5000, maxCount = 2 },
 	{ name = "meat", chance = 5000, maxCount = 2 },
 	{ name = "crystal sword", chance = 5000 },
-	{ name = "lion's mane", chance = 5000 },
+	{ name = "lion mane", chance = 5000 },
 	{ name = "silver brooch", chance = 1500 },
 	{ name = "small diamond", chance = 1500, maxCount = 2 },
 	{ name = "war hammer", chance = 1500 },

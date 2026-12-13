@@ -91,7 +91,7 @@ monster.loot = {
 	{ name = "terra rod", chance = 920 },
 	{ name = "snakebite rod", chance = 230 },
 	{ name = "cape", chance = 8640 },
-	{ name = "charmer's tiara", chance = 230 },
+	{ name = "charmer tiara", chance = 230 },
 	{ name = "lizard leather", chance = 1320 },
 	{ name = "lizard scale", chance = 860 },
 	{ name = "mana potion", chance = 860 },

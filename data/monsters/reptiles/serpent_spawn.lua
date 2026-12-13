@@ -94,7 +94,7 @@ monster.loot = {
 	{ name = "tower shield", chance = 920 },
 	{ name = "power bolt", chance = 6200 },
 	{ name = "green mushroom", chance = 18200 },
-	{ name = "charmer's tiara", chance = 180 },
+	{ name = "charmer tiara", chance = 180 },
 	{ name = "mercenary sword", chance = 2070 },
 	{ name = "noble axe", chance = 750 },
 	{ id = 238, chance = 2000 }, -- great mana potion

@@ -181,6 +181,16 @@ enum ItemParseAttributes_t
 	ITEM_PARSE_MALETRANSFORMTO,
 	ITEM_PARSE_FEMALETRANSFORMTO,
 	ITEM_PARSE_TRANSFORMTO,
+	ITEM_PARSE_TRANSFORMUSETO,
+	ITEM_PARSE_CLOSINGDOOR,
+	ITEM_PARSE_SPECIALDOOR,
+	ITEM_PARSE_AMMOACTION,
+	ITEM_PARSE_BREAKCHANCE,
+	ITEM_PARSE_CACHE,
+	ITEM_PARSE_TEXT,
+	ITEM_PARSE_WRITER,
+	ITEM_PARSE_BLOCKSOLID,
+	ITEM_PARSE_PREVENTDROP,
 	ITEM_PARSE_DESTROYTO,
 	ITEM_PARSE_ELEMENTICE,
 	ITEM_PARSE_ELEMENTEARTH,
@@ -447,6 +457,20 @@ public:
 
 	uint16_t transformToOnUse[2] = {0, 0};
 	uint16_t transformToFree = 0;
+	// Canary datapack attributes preserved on parse (warning-debt
+	// 2026-12-13); door pairs are driven by data/lib/core/doors.lua,
+	// these fields keep the xml values available instead of dropping
+	// them with an unknown-key warning.
+	uint16_t transformUseTo = 0;
+	uint8_t breakChance = 0;
+	bool closingDoor = false;
+	bool specialDoor = false;
+	bool cache = false;
+	bool blockSolid = false;
+	bool preventDrop = false;
+	std::string ammoAction;
+	std::string text;
+	std::string writer;
 	uint16_t destroyTo = 0;
 	uint16_t maxTextLen = 0;
 	uint16_t writeOnceItemId = 0;

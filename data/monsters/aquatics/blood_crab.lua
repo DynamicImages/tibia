@@ -77,7 +77,7 @@ monster.voices = {
 monster.loot = {
 	{ name = "gold coin", chance = 85680, maxCount = 20 },
 	{ id = 3578, chance = 15670 }, -- fish
-	{ name = "bloody pincers", chance = 5960 },
+	{ name = "bloody pincer", chance = 5960 },
 	{ name = "chain armor", chance = 5070 },
 	{ name = "brass legs", chance = 2100 },
 	{ name = "white pearl", chance = 540 },

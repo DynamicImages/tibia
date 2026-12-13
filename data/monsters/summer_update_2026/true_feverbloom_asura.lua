@@ -78,7 +78,7 @@ monster.loot = {
 	{ name = "platinum coin", chance = 42000, minCount = 1, maxCount = 8 },
 	{ name = "seeds", chance = 9800, minCount = 1, maxCount = 3 },
 	{ name = "demonic essence", chance = 9800, minCount = 1, maxCount = 2 },
-	{ name = "flask of demonic blood", chance = 9800 },
+	{ name = "concentrated demonic blood", chance = 9800 },
 	{ name = "golden lotus brooch", chance = 9800 },
 	{ name = "peacock feather fan", chance = 9800 },
 	{ name = "wild flowers", chance = 9800 },

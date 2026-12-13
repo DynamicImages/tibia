@@ -90,7 +90,7 @@ monster.loot = {
 	{ name = "terra hood", chance = 6400 },
 	{ name = "beastslayer axe", chance = 500 },
 	{ name = "black shield", chance = 3500 },
-	{ name = "bloody pincers", chance = 4200 },
+	{ name = "bloody pincer", chance = 4200 },
 	{ name = "dark shield", chance = 1500 },
 	{ name = "obsidian lance", chance = 1500 },
 	{ name = "sickle", chance = 1100 },

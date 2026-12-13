@@ -238,6 +238,16 @@ const std::unordered_map<std::string, ItemParseAttributes_t> ItemParseAttributes
     {"femaletransformto", ITEM_PARSE_FEMALETRANSFORMTO},
     {"femalesleeper", ITEM_PARSE_FEMALETRANSFORMTO},
     {"transformto", ITEM_PARSE_TRANSFORMTO},
+    {"transformuseto", ITEM_PARSE_TRANSFORMUSETO},
+    {"closingdoor", ITEM_PARSE_CLOSINGDOOR},
+    {"specialdoor", ITEM_PARSE_SPECIALDOOR},
+    {"ammoaction", ITEM_PARSE_AMMOACTION},
+    {"breakchance", ITEM_PARSE_BREAKCHANCE},
+    {"cache", ITEM_PARSE_CACHE},
+    {"text", ITEM_PARSE_TEXT},
+    {"writer", ITEM_PARSE_WRITER},
+    {"blocksolid", ITEM_PARSE_BLOCKSOLID},
+    {"preventdrop", ITEM_PARSE_PREVENTDROP},
     {"destroyto", ITEM_PARSE_DESTROYTO},
     {"elementice", ITEM_PARSE_ELEMENTICE},
     {"elementearth", ITEM_PARSE_ELEMENTEARTH},
@@ -323,6 +333,7 @@ const std::unordered_map<std::string, tileflags_t> TileStatesMap = {
     {"south", TILESTATE_FLOORCHANGE_SOUTH},      {"southalt", TILESTATE_FLOORCHANGE_SOUTH_ALT},
     {"west", TILESTATE_FLOORCHANGE_WEST},        {"east", TILESTATE_FLOORCHANGE_EAST},
     {"eastalt", TILESTATE_FLOORCHANGE_EAST_ALT},
+    {"southex", TILESTATE_FLOORCHANGE_SOUTH_ALT}, {"eastex", TILESTATE_FLOORCHANGE_EAST_ALT},
 };
 
 const std::unordered_map<std::string, RaceType_t> RaceTypesMap = {
@@ -2167,6 +2178,56 @@ void Items::parseItemNode(const pugi::xml_node& itemNode, uint16_t id)
 					break;
 				}
 
+				case ITEM_PARSE_TRANSFORMUSETO: {
+					it.transformUseTo = pugi::cast<uint16_t>(valueAttribute.value());
+					break;
+				}
+
+				case ITEM_PARSE_CLOSINGDOOR: {
+					it.closingDoor = valueAttribute.as_bool();
+					break;
+				}
+
+				case ITEM_PARSE_SPECIALDOOR: {
+					it.specialDoor = valueAttribute.as_bool();
+					break;
+				}
+
+				case ITEM_PARSE_AMMOACTION: {
+					it.ammoAction = valueAttribute.as_string();
+					break;
+				}
+
+				case ITEM_PARSE_BREAKCHANCE: {
+					it.breakChance = pugi::cast<uint8_t>(valueAttribute.value());
+					break;
+				}
+
+				case ITEM_PARSE_CACHE: {
+					it.cache = valueAttribute.as_bool();
+					break;
+				}
+
+				case ITEM_PARSE_TEXT: {
+					it.text = valueAttribute.as_string();
+					break;
+				}
+
+				case ITEM_PARSE_WRITER: {
+					it.writer = valueAttribute.as_string();
+					break;
+				}
+
+				case ITEM_PARSE_BLOCKSOLID: {
+					it.blockSolid = valueAttribute.as_bool();
+					break;
+				}
+
+				case ITEM_PARSE_PREVENTDROP: {
+					it.preventDrop = valueAttribute.as_bool();
+					break;
+				}
+
 				case ITEM_PARSE_DESTROYTO: {
 					it.destroyTo = pugi::cast<uint16_t>(valueAttribute.value());
 					break;
@@ -2411,7 +2472,7 @@ void Items::parseItemNode(const pugi::xml_node& itemNode, uint16_t id)
 	}
 
 	// check bed items
-	if ((it.transformToFree != 0 || it.transformToOnUse[PLAYERSEX_FEMALE] != 0 ||
+	if ((it.transformToOnUse[PLAYERSEX_FEMALE] != 0 ||
 	     it.transformToOnUse[PLAYERSEX_MALE] != 0) &&
 	    it.type != ITEM_TYPE_BED) {
 		LOG_WARN(fmt::format("[Warning - Items::parseItemNode] Item {} is not set as a bed-type", it.id));

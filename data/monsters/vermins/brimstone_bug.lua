@@ -85,7 +85,7 @@ monster.loot = {
 	{ name = "poisonous slime", chance = 50000 },
 	{ name = "lump of earth", chance = 20000 },
 	{ name = "sulphurous stone", chance = 14970 },
-	{ name = "brimstone fangs", chance = 5710 },
+	{ name = "brimstone fang", chance = 5710 },
 	{ name = "brimstone shell", chance = 10000 },
 }
 

@@ -93,8 +93,9 @@ local transformItems = {
 	[9066] = 9063, -- crystal pedestal
 	[9110] = 9111,
 	[9111] = 9110, -- lever
-	[9125] = 9126,
-	[9126] = 9125, -- lever
+	-- 9125/9126 lever pair intentionally absent: wrath mission01_lights
+	-- registers id 9125/9126 and flips the lever itself; registering
+	-- here first-won and silently disabled the lights puzzle.
 	[10054] = 10055,
 	[10055] = 10054, -- wall lamp
 	[10056] = 10057,

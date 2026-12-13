@@ -88,7 +88,7 @@ monster.loot = {
 	{ name = "orichalcum pearl", chance = 1400, maxCount = 4 },
 	{ id = 6299, chance = 330 }, -- death ring
 	{ name = "demonic essence", chance = 10600 },
-	{ name = "flask of demonic blood", chance = 35000 },
+	{ name = "concentrated demonic blood", chance = 35000 },
 	{ name = "nightmare blade", chance = 880 },
 	{ id = 238, chance = 10000 }, -- great mana potion
 	{ name = "glacier kilt", chance = 330 },

@@ -95,7 +95,7 @@ monster.loot = {
 	{ name = "soul orb", chance = 7230 },
 	{ id = 6299, chance = 120 }, -- death ring
 	{ name = "demonic essence", chance = 8000 },
-	{ name = "flask of demonic blood", chance = 25000, maxCount = 2 },
+	{ name = "concentrated demonic blood", chance = 25000, maxCount = 2 },
 	{ name = "magma coat", chance = 250 },
 	{ name = "magma monocle", chance = 430 },
 }

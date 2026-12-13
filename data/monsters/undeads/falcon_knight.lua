@@ -78,7 +78,7 @@ monster.loot = {
 	{ name = "soul orb", chance = 35000 },
 	{ id = 238, chance = 33000, maxCount = 3 }, -- great mana potion
 	{ name = "great health potion", chance = 33000, maxCount = 3 },
-	{ name = "flask of demonic blood", chance = 30000, maxCount = 4 },
+	{ name = "concentrated demonic blood", chance = 30000, maxCount = 4 },
 	{ name = "small amethyst", chance = 24950, maxCount = 3 },
 	{ name = "assassin star", chance = 24670, maxCount = 10 },
 	{ name = "small diamond", chance = 15700, maxCount = 3 },

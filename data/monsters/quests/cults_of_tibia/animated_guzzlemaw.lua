@@ -71,7 +71,7 @@ monster.loot = {
 	{ id = 3114, chance = 10400 }, -- skull
 	{ id = 3115, chance = 9200 }, -- bone
 	{ id = 3116, chance = 4500 }, -- big bone
-	{ name = "remains of a fish", chance = 10110 },
+	{ name = "fish remains", chance = 10110 },
 	{ name = "two handed sword", chance = 2700 },
 	{ id = 3578, chance = 7000, maxCount = 3 }, -- fish
 	{ name = "ham", chance = 10000 },
@@ -83,7 +83,7 @@ monster.loot = {
 	{ name = "nightmare blade", chance = 380 },
 	{ id = 238, chance = 17000, maxCount = 3 }, -- great mana potion
 	{ name = "great health potion", chance = 18500, maxCount = 2 },
-	{ name = "traditional sai", chance = 1200 },
+	{ name = "sais", chance = 1200 },
 	{ name = "violet crystal shard", chance = 3000 },
 	{ name = "brown crystal splinter", chance = 12000, maxCount = 2 },
 	{ name = "red crystal fragment", chance = 7600 },

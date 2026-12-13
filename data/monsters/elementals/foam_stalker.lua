@@ -77,7 +77,7 @@ monster.loot = {
 	{ name = "white pearl", chance = 6485 },
 	{ id = 3130, chance = 6355 }, -- twigs
 	{ id = 3289, chance = 6355 }, -- staff
-	{ name = "remains of a fish", chance = 5966 },
+	{ name = "fish remains", chance = 5966 },
 	{ name = "glacier shoes", chance = 5707 },
 	{ name = "coral branch", chance = 4929 },
 	{ name = "soul orb", chance = 4929 },

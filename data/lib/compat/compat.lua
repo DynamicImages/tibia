@@ -1068,6 +1068,7 @@ function setPlayerStorageValue(cid, key, value)
 	local p = Player(cid)
 	return p and p:setStorageValue(key, value) or false
 end
+doPlayerSetStorageValue = setPlayerStorageValue
 function doPlayerSetNameDescription()
 	debugPrint("Deprecated function, use Player:onLook event instead.")
 	return true
@@ -1563,6 +1564,19 @@ function hasProperty(uid, prop)
 		return item:hasProperty(prop)
 end
 
+function doItemSetAttribute(uid, key, value)
+	local item
+	if type(uid) == "number" then
+		item = Item(uid)
+	elseif type(uid) == "table" and uid.uid then
+		item = Item(uid.uid)
+	else
+		item = uid
+	end
+	if not item then return false end
+
+	return item:setAttribute(key, value)
+end
 function doSetItemText(uid, text, writer, date)
 	local item = Item(uid)
 	if item == nil then return false end
@@ -1728,6 +1742,16 @@ function doTeleportThing(uid, dest, pushMovement, magicEffect)
 	return false
 end
 
+function getDistanceBetween(fromPosition, toPosition)
+	local x, y = math.abs(fromPosition.x - toPosition.x), math.abs(fromPosition.y - toPosition.y)
+	local diff = math.max(x, y)
+	if fromPosition.z ~= toPosition.z then
+		diff = diff + 9 + 6
+	end
+
+	return diff
+end
+
 function getThingPos(uid)
 	local thing
 	if type(uid) ~= "userdata" then
@@ -1773,6 +1797,7 @@ function getThingfromPos(pos)
 	end
 	return pushThing(thing)
 end
+getThingFromPos = getThingfromPos
 
 function doRelocate(fromPos, toPos)
 	if fromPos == toPos then return false end

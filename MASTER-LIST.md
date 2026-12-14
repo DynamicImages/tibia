@@ -3746,4 +3746,5 @@ watchdog held, 0 players, death-gate, revert ready).
 
 - **Run 801 (2026-12-14 09:14 EST): verification, queue empty 102/0, census 93/27/7, TODO 11 no-repro on fresh boot.** Stack UP (serving 11317/7171, prover 12030/7181 + 11915/3311); write paths GREEN 7 B; MASTER-LIST symlink intact; blood-garlic re-records stand, sweep 102/0; smoke 7/7 x2; regressions 45/45 + runner 2/9. Log `quest-hourly/run-2026-12-14-0914.md`.
 
+- **Run 803 (2026-12-14 11:14 EST): verification, queue empty 102/0, census 93/27/7, TODO 11 no-repro fresh boot.** VM rebooted since 802; stack UP (serving 2966/7171, prover 3611/7181 + 3402/3311); write paths GREEN 7 B; MASTER-LIST symlink intact; smoke 7/7 x2; regressions 45/45 + runner 2/9. Log `quest-hourly/run-2026-12-14-1114.md`.
 - **Run 802 (2026-12-14 10:14 EST): verification, queue empty 102/0, census 93/27/7.** Same boot as 801; stack UP (serving 11317/7171, prover 12030/7181 + 11915/3311); write paths GREEN 7 B; MASTER-LIST symlink intact; smoke 7/7 x2; regressions 45/45 + runner 2/9. Log `quest-hourly/run-2026-12-14-1014.md`.

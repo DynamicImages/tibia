@@ -2,4 +2,4 @@
 <npc name="Captain Haba" script="Captain Haba.lua" walkinterval="2000" floorchange="0">
 	<health now="100" max="100" />
 	<look type="98" head="0" body="0" legs="0" feet="0" addons="0" />
-<parameters><parameter key="shop_sellable" value="Bait,8297,50" /></parameters></npc>
+<parameters><parameter key="shop_sellable" value="Bait,8297,50" /><parameter key="module_shop" value="1" /></parameters></npc>

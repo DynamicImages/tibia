@@ -606,9 +606,13 @@ if NpcHandler == nil then
         if self:isInRange(cid) then
             if not self:isFocused(cid) then
                 self:greet(cid)
-                return
             end
+            -- Keyword matched and handled: return true so the
+            -- MESSAGE_DEFAULT callback does not also fire (it released
+            -- focus on greet for e.g. Cillia).
+            return true
         end
+        return false
     end
 
     -- Simply calls the underlying unGreet function.

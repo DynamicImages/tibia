@@ -2,4 +2,4 @@
 <npc name="Azalea" script="Azalea.lua" walkinterval="2000" floorchange="0">
 	<health now="100" max="100" />
 	<look type="433" head="0" body="24" legs="27" feet="40" addons="3" />
-<parameters><parameter key="shop_sellable" value="Indoor Plant Kit,3937,8" /></parameters></npc>
+<parameters><parameter key="shop_sellable" value="Indoor Plant Kit,3937,8" /><parameter key="module_shop" value="1" /></parameters></npc>

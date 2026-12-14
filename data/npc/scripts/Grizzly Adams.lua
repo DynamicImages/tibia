@@ -150,7 +150,7 @@ local function creatureSayCallback(cid, type, msg)
 
 	local player = Player(cid)
 	msg = msg:gsub("(%l)(%w*)", function(a,b) return string.upper(a)..b end)
-	if msgcontains('trade', msg) then
+	if msgcontains(msg, 'trade') then
 		local tradeItems = {}
 		if player:getPawAndFurRank() >= 2 then
 			tradeItems = grizzlyAdamsConfig.ranks.huntsMan_rank
@@ -165,7 +165,7 @@ local function creatureSayCallback(cid, type, msg)
 		else
 			return npcHandler:say('You don\'t have any rank.', cid)
 		end
-	elseif (msgcontains('join', msg) or msgcontains('yes', msg))
+	elseif (msgcontains(msg, 'join') or msgcontains(msg, 'yes'))
 			and npcHandler.topic[cid] == 0
 			and player:getStorageValue(JOIN_STOR) ~= 1 then
 		player:setStorageValue(JOIN_STOR, 1)
@@ -214,7 +214,7 @@ local function creatureSayCallback(cid, type, msg)
 		npcHandler:say('Excellent! You can check the {status} of your task saying {report} to me. Also you can {cancel} tasks to.', cid)
 		choose[cid] = nil
 		npcHandler.topic[cid] = 0
-	elseif msgcontains('status', msg) then
+	elseif msgcontains(msg, 'status') then
 		local started = player:getStartedTasks()
 		if started and #started > 0 then
 			local text = ''
@@ -236,7 +236,7 @@ local function creatureSayCallback(cid, type, msg)
 		else
 			npcHandler:say('You haven\'t started any task yet.', cid)
 		end
-	elseif msgcontains('report', msg) then
+	elseif msgcontains(msg, 'report') then
 		local started = player:getStartedTasks()
 		local finishedAtLeastOne = false
 		local finished = 0

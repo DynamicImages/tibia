@@ -92,16 +92,19 @@ local function creatureSayCallback(cid, type, msg)
 		npcHandler.topic[cid] = 0
 	elseif msgcontains(msg, 'join') then
 		if player:getStorageValue(Storage.secretService.Quest) < 1 then
-			npcHandler:say({
-				player:getSex() == PLAYERSEX_FEMALE and
-				'The girls brigade is the foremost front on which we fight the numerous enemies of our city ...',
-				'It\'s a constant race to stay ahead of our enemies. Absolute loyalty and the willingness to put ones life at stake are attributes that are vital for this brigade ...',
-				'If you join, you dedicate your service to Carlin alone! Do you truly think that you are girl enough to join the brigade?'
-				or
-				'A man in the girls brigade? Come on this is hilarious, this is outright stupid, this is ...',
-				'exactly what no one would expect. Mhm, on second thought the element of surprise might offset your male inferiority.',
-				'If you join, you dedicate your service to Carlin alone! Do you truly think that you are girl enough to join the brigade?'
-			}, cid)
+			if player:getSex() == PLAYERSEX_FEMALE then
+				npcHandler:say({
+					'The girls brigade is the foremost front on which we fight the numerous enemies of our city ...',
+					'It\'s a constant race to stay ahead of our enemies. Absolute loyalty and the willingness to put ones life at stake are attributes that are vital for this brigade ...',
+					'If you join, you dedicate your service to Carlin alone! Do you truly think that you are girl enough to join the brigade?'
+				}, cid)
+			else
+				npcHandler:say({
+					'A man in the girls brigade? Come on this is hilarious, this is outright stupid, this is ...',
+					'exactly what no one would expect. Mhm, on second thought the element of surprise might offset your male inferiority.',
+					'If you join, you dedicate your service to Carlin alone! Do you truly think that you are girl enough to join the brigade?'
+				}, cid)
+			end
 			npcHandler.topic[cid] = 1
 		end
 	elseif msgcontains(msg, 'mission') then

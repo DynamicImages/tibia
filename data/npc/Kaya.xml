@@ -5,4 +5,4 @@
   <voices>
     <voice text="Good bye." interval2="120" margin="1" yell="no" />
   </voices>
-<parameters><parameter key="shop_sellable" value="Label,2599,1;Letter,3505,8" /></parameters></npc>
+<parameters><parameter key="shop_sellable" value="Label,2599,1;Letter,3505,8" /><parameter key="module_shop" value="1" /></parameters></npc>

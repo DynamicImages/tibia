@@ -327,19 +327,24 @@ if Modules == nil then
     -- Inits the module and associates handler to it.
     function FocusModule:init(handler)
         self.npcHandler = handler
-        for i, word in pairs(FOCUS_GREETWORDS) do
+        -- Instance words from addGreetMessage/addFarewellMessage
+        -- (customModules.lua) replace the global defaults when set;
+        -- previously ignored, so custom greet words never fired.
+        local greetWords = self.greetWords or FOCUS_GREETWORDS
+        for i, word in pairs(greetWords) do
             local obj = {}
             obj[#obj + 1] = word
-            obj.callback = FOCUS_GREETWORDS.callback or
+            obj.callback = greetWords.callback or
                                FocusModule.messageMatcher
             handler.keywordHandler:addKeyword(obj, FocusModule.onGreet,
                                               {module = self})
         end
 
-        for i, word in pairs(FOCUS_FAREWELLWORDS) do
+        local farewellWords = self.farewellWords or FOCUS_FAREWELLWORDS
+        for i, word in pairs(farewellWords) do
             local obj = {}
             obj[#obj + 1] = word
-            obj.callback = FOCUS_FAREWELLWORDS.callback or
+            obj.callback = farewellWords.callback or
                                FocusModule.messageMatcher
             handler.keywordHandler:addKeyword(obj, FocusModule.onFarewell,
                                               {module = self})

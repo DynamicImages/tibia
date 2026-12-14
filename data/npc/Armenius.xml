@@ -2,4 +2,4 @@
 <npc name="Armenius" script="Armenius.lua" walkinterval="2000" floorchange="0">
 <health now="100" max="100" />
 <look type="132" head="114" body="78" legs="113" feet="0" addons="0" />
-<parameters><parameter key="shop_sellable" value="Bread,2689,4;Ham,2671,8;Meat,2666,5;Mug,2012,10;Tomato,2685,3;Cheese,3607,6" /><parameter key="message_greet" value="Greetings, |PLAYERNAME|." /><parameter key="message_farewell" value="Farewell." /></parameters></npc>
+<parameters><parameter key="shop_sellable" value="Bread,2689,4;Ham,2671,8;Meat,2666,5;Mug,2012,10;Tomato,2685,3;Cheese,3607,6" /><parameter key="message_greet" value="Greetings, |PLAYERNAME|." /><parameter key="message_farewell" value="Farewell." /><parameter key="module_shop" value="1" /></parameters></npc>

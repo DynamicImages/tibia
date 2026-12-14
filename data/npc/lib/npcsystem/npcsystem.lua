@@ -18,6 +18,9 @@ if not NpcSystem then
 	dofile('data/npc/lib/npcsystem/keywordhandler.lua')
 	dofile('data/npc/lib/npcsystem/npchandler.lua')
 	dofile('data/npc/lib/npcsystem/modules.lua')
+	-- customModules defines FocusModule:addGreetMessage/addFarewellMessage
+	-- (24 scripts) + StdModule.kick; was loaded nowhere -> load crash.
+	dofile('data/npc/lib/npcsystem/customModules.lua')
 
 	-- Global npc constants:
 

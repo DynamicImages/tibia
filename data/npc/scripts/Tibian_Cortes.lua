@@ -1,6 +1,9 @@
-dofile('data/lib/QuestPoints/Quest.lua')
-dofile('data/lib/QuestPoints/Show.lua')
-dofile('data/lib/QuestPoints/BuyMarks.lua')
+-- QuestPoints libs are absent from this datapack (custom system, NPC not
+-- spawned). Load-safe: dialogue below still works, points/marks/benefits
+-- legs guard on Quest/ShowModal/buyMarks presence instead of crashing.
+pcall(dofile, 'data/lib/QuestPoints/Quest.lua')
+pcall(dofile, 'data/lib/QuestPoints/Show.lua')
+pcall(dofile, 'data/lib/QuestPoints/BuyMarks.lua')
 
 local keywordHandler = KeywordHandler:new()
 local npcHandler = NpcHandler:new(keywordHandler)
@@ -56,7 +59,7 @@ if not npcHandler:isFocused(cid) then
 			
 			
 			--Modal Windows Int		
-			ShowModal(player, playerSayCiudad)
+			if ShowModal then ShowModal(player, playerSayCiudad) end
 			
 		end
 				
@@ -65,7 +68,7 @@ if not npcHandler:isFocused(cid) then
 	elseif(msgcontains(msg, "Points")) then
 		local QuestPoints = 0
 		
-		for i = 0, #Quest do			
+		for i = 0, (Quest and #Quest or -1) do			
 			if player:getStorageValue(Quest[i].Store) >= Quest[i].Qvalue then
 				QuestPoints = QuestPoints +Quest[i].Points					
 			end				
@@ -92,7 +95,7 @@ if not npcHandler:isFocused(cid) then
 	
 	
 	elseif(npcHandler.topic[cid] == 3) then	
-			buyMarks(player,msg)
+			if buyMarks then buyMarks(player,msg) end
 	
 	
 	elseif(msgcontains(msg, "benefits")) then

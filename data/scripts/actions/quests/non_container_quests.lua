@@ -67,6 +67,25 @@ function action.onUse(player, nonContainer, fromPosition, target, toPosition, is
 		return true
 	end
 
+	if questId == 3162 then -- Children of the Revolution tactical map shelf
+		-- Datum: serving tile (33281,31219,7) uid3162 aid2001; angelion/orts2
+		-- same uid/aid, orts2 grants tactical map 11101 Questline 1->2;
+		-- era otservme/s3kk bookcase aid39550 same documents message.
+		local children = Storage.Quest.U8_54.ChildrenOfTheRevolution
+		if player:getStorageValue(children.Questline) ~= 1 then
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The bookcase is empty.")
+			return true
+		end
+		if not player:addItem(637, 1) then -- document (canary chain; 11101 addItem does not persist)
+			player:sendCancelMessage(RETURNVALUE_NOTENOUGHCAPACITY)
+			return true
+		end
+		player:setStorageValue(children.Questline, 2)
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "A batch of documents has been stashed in the shelf. These might be of interest to Zalamon.")
+		toPosition:sendMagicEffect(CONST_ME_POFF)
+		return true
+	end
+
 	if questId == 50125 then -- Beregar large crystal, Rerun's ring
 		local justice = Storage.Quest.U8_4.TheHiddenCityOfBeregar.JusticeForAll
 		if player:getStorageValue(justice) ~= 3 then

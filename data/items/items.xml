@@ -125,4 +125,4 @@
 		<attribute key="primarytype" value="quest items"/>
 		<attribute key="description" value="A very ornate key, made of solid copper"/>
 		<attribute key="weight" value="100"/>
-	</item></items>
+	</item><item article="a" name="tactical map" id="11101"><attribute key="description" value="A map showing recent troop movements and tactical instructions of parts of the Emperor's army." /><attribute key="weight" value="200" /></item></items>

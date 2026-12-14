@@ -67312,4 +67312,16 @@
   <spawn centerx="32876" centery="31356" centerz="5" radius="1">
     <npc name="Jimmy" x="0" y="0" z="5" spawntime="60"/>
   </spawn>
+  <!-- Pugwah: s3kk global-spawn.xml:15864 + angelion World-spawn.xml:17405
+       exact agree center 32809,31252,7 offset 1,-1 (census_partial_c) -->
+  <spawn centerx="32809" centery="31252" centerz="7" radius="1">
+    <npc name="Pugwah" x="1" y="-1" z="7" spawntime="60"/>
+  </spawn>
+  <!-- Isimov: angelion World-spawn.xml:69324 center 32652,31926,11 r1 off 1,0
+       = (32653,31926,11); s3kk/questlog west (32646,31925,11) conflict;
+       wiki adjudication fandom mapper 127.141/124.181/11=(32653,31925,11),
+       BR quest mapa 32650,31925,11 (census_missing_b) -->
+  <spawn centerx="32652" centery="31926" centerz="11" radius="1">
+    <npc name="Isimov" x="1" y="0" z="11" spawntime="60" direction="2"/>
+  </spawn>
 </spawns>

@@ -1643,6 +1643,9 @@ Storage = {
 					PigBank = 42728,
 				},
 				TomeofKnowledge = 42729,
+			-- CANDIDATE-ID serving assignment (census_partial_c 2026-12-14):
+			-- Cael 1 tome / 24h era gate (wiki+BR agree); no era storage known.
+			TomeofKnowledgeWaitTimer = 42767,
 				ZaoPalaceDoors = 42730, -- 10th Tome: Zao Palace
 				SnakeHeadTeleport = 42731, -- 7th Tome: Snake Head Teleport
 				CorruptionHole = 42732, -- 8th Tome: Corruption Hole

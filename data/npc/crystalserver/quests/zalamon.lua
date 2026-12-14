@@ -263,7 +263,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("Exzztraordinary. We are mozzt fortunate to have zzezze documentzz in our handzz now. Zzizz would zzertainly help me to build an effective rezzizztanzze. Will you give zzem to me? ", npc, creature)
 			npcHandler:setTopic(playerId, 4)
 		elseif npcHandler:getTopic(playerId) == 4 then
-			if player:removeItem(637, 1) then
+			if player:removeItem(637, 1) then -- document from shelf uid3162
 				npcHandler:say({
 					"Aaah, zzezze look zzertainly interezzting. Zzezze manuzzcriptzz show uzz zzeveral locationzz of zze enemy troopzz. ... ",
 					"I'm imprezzed, zzoftzzkin. Maybe you can be of zzome more help. ",

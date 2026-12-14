@@ -45,12 +45,20 @@
 --     reused as serving-assigned storage; no grade rests on it).
 --   Plate Armor: coffin (33327,32182,7) aid5556, empty, no uid.
 --     Era contents absent in both witnesses -- HELD, not wired here.
+--   Lone Medusa (2026-12-14 census-missing-A): skeleton
+--     (32406,32764,1) uid50078 aid2000 contents black pearl3027 x4
+--     on serving map. Era grounded >=3 fams pos+contents: otservme-fam
+--     + s3kk map uid51140 contents 2144x4, angelion map uid50078
+--     contents 2144x4, otx2 handler [51140] {2144x4} (parsers/out
+--     *-map.json; otx2 quests.lua Lone Medusa block). Canonical
+--     storage U8_5.LoneMedusa (42503) set on claim.
 
 local extraStorage = {
 	[4002] = Storage.Quest.U6_1.EmperorsCookies.Rewards.Cookies,
 	[2281] = Storage.Quest.U7_6.ExplorerSociety.ExplorerBrooch,
 	[9202] = Storage.Quest.PreU6_0.OrnamentedShield.Rewards.OrnamentedShield,
 	[19912] = Storage.Quest.U6_1.Panpipe.Rewards.Panpipe,
+	[50078] = Storage.Quest.U8_5.LoneMedusa,
 }
 
 local action = Action()
@@ -93,7 +101,7 @@ function action.onUse(player, chest, fromPosition, target, toPosition, isHotkey)
 	return true
 end
 
-action:uid(4001, 4002, 4003, 2281, 9202, 19912)
+action:uid(4001, 4002, 4003, 2281, 9202, 19912, 50078)
 action:register()
 
 -- Panpipe Key 4055 rock (32643,32128,8) item1632 aid4055: grant

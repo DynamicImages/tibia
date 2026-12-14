@@ -82,6 +82,14 @@ local function creatureSayCallback(npc, creature, type, message)
 	end
 
 	if MsgContains(message, "tome") or MsgContains(message, "knowledge") then
+		-- Era gate: Cael accepts 1 tome per 24h (wiki+BR agree,
+		-- quest-grounding/CONFLICT-ADJUDICATION.md Tomes; 20h is 9.83+).
+		-- Timer storage is a serving assignment, candidate-labelled in storages.lua.
+		if player:getStorageValue(TheNewFrontier.TomeofKnowledgeWaitTimer) > os.time() then
+			npcHandler:say("I'm still reading the last tome you brought me. Come back tomorrow.", npc, creature)
+			npcHandler:setTopic(playerId, 0)
+			return true
+		end
 		--The first 8 missions of The New Frontier Quest completed to be able to trade 6 Tomes of Knowledge with NPC Cael.
 		if player:getStorageValue(TheNewFrontier.Mission08) == 2 then
 			if player:getStorageValue(TheNewFrontier.TomeofKnowledge) < 1 then --tome1
@@ -107,6 +115,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		end
 	elseif MsgContains(message, "yes") and npcHandler:getTopic(playerId) >= 1 and npcHandler:getTopic(playerId) <= 13 then
 		if player:removeItem(10217, 1) then --remove tome
+			player:setStorageValue(TheNewFrontier.TomeofKnowledgeWaitTimer, os.time() + 24 * 60 * 60)
 			if npcHandler:getTopic(playerId) == 1 then --tome1
 				npcHandler:say("Thank you! I look forward to reading this interesting discovery of yours and learn a few things about {Zao}.", npc, creature)
 				player:setStorageValue(TheNewFrontier.TomeofKnowledge, 1)

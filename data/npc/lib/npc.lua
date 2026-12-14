@@ -599,6 +599,41 @@ do
 		function NpcHandler:say(message, focus, publicize, shallDelay, delay)
 			local actualFocus = focus
 			local actualPublicize = publicize
+			local legacyDelay = nil
+
+			-- Legacy 0.x calls: say(text) and say(text, delaySeconds).
+			-- A small number that is not a focused cid is a delay, not
+			-- a creature id; target is the current focus. Schedule
+			-- independently so sequenced lines (delay 1, then 5) do
+			-- not cancel each other via eventSay.
+			if focus == nil then
+				legacyDelay = self.talkDelayTime or 1
+				actualFocus = self:getFocus()
+			elseif type(focus) == "number" and focus <= 60 and
+			       not self:isFocused(focus) then
+				legacyDelay = focus
+				actualFocus = self:getFocus()
+			end
+
+			if legacyDelay ~= nil then
+				if not actualFocus then return end
+				message = parseSayMessage(self, message,
+					buildSayParseInfo(actualFocus))
+				if type(message) == "table" then
+					return compat.originalNpcHandlerSay(self, message,
+						actualFocus, actualPublicize, shallDelay,
+						legacyDelay * 1000)
+				end
+				return addEvent(function(npcId, msg, focusId)
+					local npc = Npc(npcId)
+					if npc == nil then return end
+					local player = Player(focusId)
+					if player then
+						npc:say(msg, TALKTYPE_PRIVATE_NP, false, player,
+							npc:getPosition())
+					end
+				end, legacyDelay * 1000, Npc():getId(), message, actualFocus)
+			end
 
 			if type(focus) ~= "number" then
 				if type(publicize) == "number" or type(publicize) == "userdata" then

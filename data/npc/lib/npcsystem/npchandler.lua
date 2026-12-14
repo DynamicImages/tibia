@@ -159,8 +159,16 @@ if NpcHandler == nil then
         setmetatable(obj.messages, self.messages)
         self.messages.__index = self.messages
 
-        setmetatable(obj, self)
-        self.__index = self
+        -- Legacy singular `focus` (0.x datapack API): first focused cid
+        -- for this NPC instance, nil when nobody is focused. Prefer
+        -- isFocused(cid) in new code: it is correct with multiple
+        -- simultaneous conversations, where singular focus is not.
+        setmetatable(obj, {
+            __index = function(t, k)
+                if k == "focus" then return obj:getFocus() end
+                return self[k]
+            end
+        })
         return obj
     end
 
@@ -196,7 +204,11 @@ if NpcHandler == nil then
             position = position + 1
         end
         focuses[position] = newFocus
-        self:getNpcState().topic[newFocus] = 0
+        -- Preserve a topic set by the greet callback (greet() runs it
+        -- before addFocus); only initialize when unset.
+        if self:getNpcState().topic[newFocus] == nil then
+            self:getNpcState().topic[newFocus] = 0
+        end
         local callback = self:getCallback(CALLBACK_ONADDFOCUS)
         if callback == nil or callback(newFocus) then
             self:processModuleCallback(CALLBACK_ONADDFOCUS, newFocus)

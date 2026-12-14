@@ -136,7 +136,7 @@ keywordHandler:addKeyword({'zerbrus'}, StdModule.say, {npcHandler = npcHandler, 
 keywordHandler:addKeyword({'pick'}, StdModule.say, {npcHandler = npcHandler, text = 'Picks are hard to come by. I trade them only in exchange for high quality small axes. Would you like to make that deal?'})
 
 function creatureSayCallback(cid, type, msg)
-	if(npcHandler.focus ~= cid) then
+	if(not npcHandler:isFocused(cid)) then
 		return false
 	end
 	

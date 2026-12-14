@@ -49,7 +49,7 @@ keywordHandler:addKeyword({'giant', 'spider'}, StdModule.say, {npcHandler = npcH
 keywordHandler:addKeyword({'minotaurs'}, StdModule.say, {npcHandler = npcHandler, text = "Very rich monsters. But they are too strong for me. However there are even strongers monsters."})
 
 function creatureSayCallback(cid, type, msg)
-	if(npcHandler.focus ~= cid) then
+	if(not npcHandler:isFocused(cid)) then
 		return false
 	end
 	

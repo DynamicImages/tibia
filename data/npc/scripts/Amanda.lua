@@ -57,7 +57,7 @@ keywordHandler:addKeyword({'phoenix'}, StdModule.say, {npcHandler = npcHandler, 
 keywordHandler:addKeyword({'solitude'}, StdModule.say, {npcHandler = npcHandler, text = 'I can sense you already talked to the hermit Eremo on the isle of Cormaya and received this blessing.'}, function(player) return player:hasBlessing(2) end)
 
 function creatureSayCallback(cid, type, msg)
-	if(cid ~= npcHandler.focus) then
+	if(not npcHandler:isFocused(cid)) then
 		return false
 	end
 

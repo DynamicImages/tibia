@@ -51,7 +51,7 @@ keywordHandler:addKeyword({'ammunition'}, StdModule.say, {npcHandler = npcHandle
 
 
 function creatureSayCallback(cid, type, msg)
-	if(npcHandler.focus ~= cid) then
+	if(not npcHandler:isFocused(cid)) then
 		return false
 	end
 	

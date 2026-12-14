@@ -46,7 +46,7 @@ keywordHandler:addKeyword({'salmon'}, StdModule.say, {npcHandler = npcHandler, t
 keywordHandler:addKeyword({'book'}, StdModule.say, {npcHandler = npcHandler, text = 'Do you bring me my notebook?'})
 
 function creatureSayCallback(cid, type, msg)
-	if(npcHandler.focus ~= cid) then
+	if(not npcHandler:isFocused(cid)) then
 		return false
 	end
 	

@@ -61,7 +61,7 @@ keywordHandler:addKeyword({'magic'}, StdModule.say, {npcHandler = npcHandler, on
 keywordHandler:addKeyword({'fluid'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "You will have to visit that spooky magic market for that stuff."})
 
 function creatureSayCallback(cid, type, msg)
-	if(npcHandler.focus ~= cid) then
+	if(not npcHandler:isFocused(cid)) then
 		return false
 	end
 

@@ -46,7 +46,7 @@ keywordHandler:addKeyword({'myth'}, StdModule.say, {npcHandler = npcHandler, tex
 keywordHandler:addKeyword({'yenny the gentle'}, StdModule.say, {npcHandler = npcHandler, text = "Yenny, known as the Gentle, was one of most powerfull magicwielders in ancient times and known throughout the world for her mercy and kindness."})
 
 function creatureSayCallback(cid, type, msg)
-	if(npcHandler.focus ~= cid) then
+	if(not npcHandler:isFocused(cid)) then
 		return false
 	end
 	

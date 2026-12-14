@@ -47,7 +47,7 @@ keywordHandler:addKeyword({'drink'}, StdModule.say, {npcHandler = npcHandler, on
 
 
 function creatureSayCallback(cid, type, msg)
-	if(npcHandler.focus ~= cid) then
+	if(not npcHandler:isFocused(cid)) then
 		return false
 	end
 	

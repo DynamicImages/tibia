@@ -43,7 +43,7 @@ keywordHandler:addKeyword({'magic'}, StdModule.say, {npcHandler = npcHandler, on
 keywordHandler:addKeyword({'spell'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "I teach 'Conjure Arrow', 'Poison Arrow', and 'Explosive Arrow'."})
 
 function creatureSayCallback(cid, type, msg) msg = string.lower(msg)
-	if(npcHandler.focus ~= cid) then
+	if(not npcHandler:isFocused(cid)) then
 		return false
 	end
 --name the spell--

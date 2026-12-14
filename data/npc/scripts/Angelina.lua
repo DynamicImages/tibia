@@ -39,12 +39,12 @@ keywordHandler:addKeyword({'assassin'}, StdModule.say, {npcHandler = npcHandler,
 keywordHandler:addKeyword({'dark monk'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "The dark monks are the teachers and seducers of this cult. They work covertly in the cities and train thieves and assassins in the underground base here."})
 
 function creatureSayCallback(cid, type, msg)
-	if(npcHandler.focus ~= cid) then
+	if(not npcHandler:isFocused(cid)) then
 		return false
 	end
 	
 --Give Destination--
-if msgcontains(msg, 'teleport') and npcHandler.focus == cid then
+if msgcontains(msg, 'teleport') and npcHandler:isFocused(cid) then
 	bcprice = 0
 	bcdestination = {x=32626, y=32402, z=10}
 	npcHandler:say("I am still gathering my strength for a teleport home, but some power already has returned. Do you wish to be teleported out of this cell?", 1)
@@ -52,7 +52,7 @@ if msgcontains(msg, 'teleport') and npcHandler.focus == cid then
 --End of Give Destination--
 	
 --System that does the job after confirm destination--
-elseif npcHandler.topic[cid] == 9166 and msgcontains(msg, 'yes') and npcHandler.focus == cid then
+elseif npcHandler.topic[cid] == 9166 and msgcontains(msg, 'yes') and npcHandler:isFocused(cid) then
 		if doPlayerRemoveMoney(cid, bcprice) == true then
 		doTeleportThing(cid, bcdestination)
 		doSendMagicEffect(bcdestination, 10)
@@ -65,17 +65,17 @@ elseif npcHandler.topic[cid] == 9166 and msgcontains(msg, 'yes') and npcHandler.
 --End of the System that does the job after confirm destination--
 
 
-elseif npcHandler.topic[cid] == 0 and msgcontains(msg, 'job') and npcHandler.focus == cid then
+elseif npcHandler.topic[cid] == 0 and msgcontains(msg, 'job') and npcHandler:isFocused(cid) then
 	npcHandler:say("I am a priestess and I travelled here to learn about that order of the humble path I heard about. ...", 1)
 	npcHandler:say('But when I started my investigations, this false monk Lorbas thought that I was suspicious and so he ordered his minions to take me as prisoner.', 5)
 
-elseif npcHandler.topic[cid] == 0 and msgcontains(msg, 'cult') and npcHandler.focus == cid then
+elseif npcHandler.topic[cid] == 0 and msgcontains(msg, 'cult') and npcHandler:isFocused(cid) then
 	npcHandler:say("The cult is secretly looking for the unsatisfied, disgrunteled and poor. Its members promise such sad individuals wealth, revenge and a cause. ...", 1)
 	npcHandler:say("They lure them into the cells of their cult. Here they learn how to undermine the authorities of their cities. They are trained as thieves, spies and smugglers first. ...", 5)
 	npcHandler:say("Those who prove themselves as the most promising candidates are recruited to a special hidden circle. There they learn the dark arts of poisoning and murder, or elocution and agitation to become assassins and recruiters for the cult. ...", 9)
 	npcHandler:say("I know nothing about their agenda but I am quite sure there has to be some higher power behind all of this.", 13)
 
-elseif npcHandler.topic[cid] == 0 and msgcontains(msg, 'cathedral') and npcHandler.focus == cid then
+elseif npcHandler.topic[cid] == 0 and msgcontains(msg, 'cathedral') and npcHandler:isFocused(cid) then
 	npcHandler:say("The cathedral was meant to be a centre of piety and believe. A prayer to the gods that had become solid. ...", 1)
 	npcHandler:say("The construction works started at the height of the Order of the Nightmare Knights, right after they had won a major battle near the place where the cathedral was to be built. ...", 5)
 	npcHandler:say("The cathedral was meant to become a monument of the victory of good over evil. ...", 9)

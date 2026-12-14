@@ -80,7 +80,7 @@ keywordHandler:addKeyword({'hugo'}, StdModule.say, {npcHandler = npcHandler, onl
 keywordHandler:addKeyword({'cousin'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "He died some years ago."})
 
 function creatureSayCallback(cid, type, msg)
-	if(npcHandler.focus ~= cid) then
+	if(not npcHandler:isFocused(cid)) then
 		return false
 	end
 	

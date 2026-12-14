@@ -91,7 +91,7 @@ keywordHandler:addKeyword({'heal'}, StdModule.say, {npcHandler = npcHandler, tex
 )
 
 function creatureSayCallback(cid, type, msg)
-	if(cid ~= npcHandler.focus) then
+	if(not npcHandler:isFocused(cid)) then
 		return false
 	end
 	

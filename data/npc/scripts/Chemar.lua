@@ -46,15 +46,15 @@ addTravelKeyword('femor', 60, CARPETPOS_FEMOR, 'Do you want to get a ride to the
 addTravelKeyword('edron', 40, CARPETPOS_EDRON, 'Do you want to get a ride to Edron for 40 gold?')
 
 function creatureSayCallback(cid, type, msg)
-	if(npcHandler.focus ~= cid) then
+	if(not npcHandler:isFocused(cid)) then
 		return false
 	end
 	
 
-	if msgcontains(msg, 'flying') and npcHandler.focus == cid then	
+	if msgcontains(msg, 'flying') and npcHandler:isFocused(cid) then	
 		npcHandler:say("Do you want to buy a flying carpet for 5000 platinum coins?", 1)
 		npcHandler.topic[cid] = 7358
-	elseif npcHandler.topic[cid] == 7358 and msgcontains(msg, 'yes') and npcHandler.focus == cid then
+	elseif npcHandler.topic[cid] == 7358 and msgcontains(msg, 'yes') and npcHandler:isFocused(cid) then
 		if getPlayerItemCount(cid,2160) >= 500 then
 			npcHandler:say("Oh, I am sorry, but you have no pilot licence.", 1)
 			npcHandler.topic[cid] = 0
@@ -63,21 +63,21 @@ function creatureSayCallback(cid, type, msg)
 			npcHandler.topic[cid] = 0
 		end
 	
-	elseif npcHandler.topic[cid] == 7358 and msgcontains(msg, 'no') and npcHandler.focus == cid then
+	elseif npcHandler.topic[cid] == 7358 and msgcontains(msg, 'no') and npcHandler:isFocused(cid) then
 		npcHandler:say("Maybe another day then, my friend.", 1)
 		npcHandler.topic[cid] = 0
 
-	elseif msgcontains(msg, 'mail') and npcHandler.focus == cid then
+	elseif msgcontains(msg, 'mail') and npcHandler:isFocused(cid) then
 		npcHandler:say("Our mail system is unique! And everyone can use it. Do you want to know more about it?", 1)
 		npcHandler.topic[cid] = 4278	
-	elseif npcHandler.topic[cid] == 4278 and msgcontains(msg, 'yes') and npcHandler.focus == cid then
+	elseif npcHandler.topic[cid] == 4278 and msgcontains(msg, 'yes') and npcHandler:isFocused(cid) then
 		npcHandler:say("The Darashian Airmail System enables you to send and receive letters and parcels. You can buy them here if you want.", 1)
 		npcHandler.topic[cid] = 0
 
-	elseif msgcontains(msg, 'parcel') and npcHandler.focus == cid then
+	elseif msgcontains(msg, 'parcel') and npcHandler:isFocused(cid) then
 		npcHandler:say("Do you want to buy a parcel for 15 gold?", 1)
 		npcHandler.topic[cid] = 3532
-	elseif npcHandler.topic[cid] == 3532 and msgcontains(msg, 'yes') and npcHandler.focus == cid then
+	elseif npcHandler.topic[cid] == 3532 and msgcontains(msg, 'yes') and npcHandler:isFocused(cid) then
 		if doPlayerRemoveMoney(cid, 15) == true then
 			Player(cid):addItem(2595, 1)
 			Player(cid):addItem(2599, 1)
@@ -87,7 +87,7 @@ function creatureSayCallback(cid, type, msg)
 			npcHandler:say("Oh, you have not enough gold to buy a parcel.", 1)
 			npcHandler.topic[cid] = 0
 		end
-	elseif msgcontains(msg, 'fly') and npcHandler.focus == cid then
+	elseif msgcontains(msg, 'fly') and npcHandler:isFocused(cid) then
 		npcHandler:say("I can fly you to Femor Hills or Edron if you like. Where do you want to go?", 1)
 		npcHandler.topic[cid] = 0	
 	end

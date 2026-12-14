@@ -19,7 +19,7 @@ function greetCallback(cid)
 if getPlayerStorageValue(cid, 8111) == 0 then
 	if getPlayerItemCount(cid, 3244) >= 1 then
 	npcHandler:setMessage(MESSAGE_GREET, "What is... is that my old backpack you've brought?")
-	npcHandler.topic[cid] = 101
+	npcHandler.topic[cid] = 5
 	return true
 	else
 	npcHandler:setMessage(MESSAGE_GREET, "Hi ".. getPlayerName(cid) ..". Can I do something for you?")
@@ -80,7 +80,7 @@ shopModule:addBuyableItem({'wooden shield'}, 2512, 15)
 shopModule:addBuyableItem({'chain legs'}, 2648, 80)
  
 function creatureSayCallback(cid, type, msg)
-	if(npcHandler.focus ~= cid) then
+	if(not npcHandler:isFocused(cid)) then
 		return false
 	end
 	

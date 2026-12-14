@@ -60,16 +60,16 @@ keywordHandler:addKeyword({'food'}, StdModule.say, {npcHandler = npcHandler, onl
 keywordHandler:addKeyword({'time'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "It is about |TIME|."})
 
 function creatureSayCallback(cid, type, msg)
-	if(npcHandler.focus ~= cid) then
+	if(not npcHandler:isFocused(cid)) then
 		return false
 	end
 
-if msgcontains(msg, 'hi maryza') and npcHandler.focus == cid or msgcontains(msg, 'hello maryza') and npcHandler.focus == cid then
+if msgcontains(msg, 'hi maryza') and npcHandler:isFocused(cid) or msgcontains(msg, 'hello maryza') and npcHandler:isFocused(cid) then
 npcHandler:say("Come back if you enjoyed my tavern, if not ... well, get eaten by a dragon, jawoll.", 1)
 npcHandler:releaseFocus()
 npcHandler:resetNpc()
 
-elseif msgcontains(msg, 'maryza') and npcHandler.focus == cid then
+elseif msgcontains(msg, 'maryza') and npcHandler:isFocused(cid) then
 npcHandler:say("She's a fine cook; likes it bloddy, though. Humans call her Bloody Mary, but don't mention that to her if you're smart.", 1)
 
 elseif msgcontains(msg, 'hi') or msgcontains(msg, 'Hi') or msgcontains(msg, 'hello') or msgcontains(msg, 'Hello') then

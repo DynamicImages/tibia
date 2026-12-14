@@ -60,7 +60,7 @@ keywordHandler:addKeyword({'enemy'}, StdModule.say, {npcHandler = npcHandler, te
 keywordHandler:addKeyword({'cornelia'}, StdModule.say, {npcHandler = npcHandler, text = "Cornelia is one of our local smiths. When you look for armor, look for Cornelia."})
 
 function creatureSayCallback(cid, type, msg) msg = string.lower(msg)
-	if(npcHandler.focus ~= cid) then
+	if(not npcHandler:isFocused(cid)) then
 		return false
 	end
 if msgcontains(msg, 'sell') or msgcontains(msg, 'Sell') then

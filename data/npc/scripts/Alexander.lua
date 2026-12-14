@@ -66,7 +66,7 @@ shopModule:addBuyableItem({'tempest rod'}, 2183, 15000)
 shopModule:addBuyableItem({'wand of inferno'}, 2187, 15000)
 
 function creatureSayCallback(cid, type, msg)
-	if(npcHandler.focus ~= cid) then
+	if(not npcHandler:isFocused(cid)) then
 		return false
 	end
 	

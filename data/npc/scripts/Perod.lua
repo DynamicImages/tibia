@@ -80,7 +80,7 @@ keywordHandler:addKeyword({'ammo'}, StdModule.say, {npcHandler = npcHandler, onl
 keywordHandler:addKeyword({'ammunition'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Do you need arrows for a bow, or bolts for a crossbow?"})
 
 function creatureSayCallback(cid, type, msg) msg = string.lower(msg)
-	if(npcHandler.focus ~= cid) then
+	if(not npcHandler:isFocused(cid)) then
 		return false
 	end
 if msgcontains(msg, 'name') or msgcontains(msg, 'Name') then

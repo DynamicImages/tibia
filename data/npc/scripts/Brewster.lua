@@ -68,7 +68,7 @@ keywordHandler:addKeyword({'blessing'}, StdModule.say, {npcHandler = npcHandler,
 keywordHandler:addKeyword({'bless'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "The vital force of this world is waning. There are no more blessings available on this world."})
 
 function creatureSayCallback(cid, type, msg)
-	if(cid ~= npcHandler.focus) then
+	if(not npcHandler:isFocused(cid)) then
 		return false
 	end
 

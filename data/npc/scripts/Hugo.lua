@@ -33,7 +33,7 @@ keywordHandler:addKeyword({'privilege'}, StdModule.say, {npcHandler = npcHandler
 keywordHandler:addKeyword({'gambling'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'I too love to gamble now and then in the Hard Rock tavern.'})
 
 function creatureSayCallback(cid, type, msg)
-	if(npcHandler.focus ~= cid) then
+	if(not npcHandler:isFocused(cid)) then
 		return false
 	end
 	

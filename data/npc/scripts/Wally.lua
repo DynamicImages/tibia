@@ -52,7 +52,7 @@ keywordHandler:addKeyword({'cap'}, StdModule.say, {npcHandler = npcHandler, only
 keywordHandler:addKeyword({'mailbox'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Our mailboxes are quite reliable but know and then one has to be fixed. Especually in the more rough climates.'})
 
 function creatureSayCallback(cid, type, msg)
-	if(npcHandler.focus ~= cid) then
+	if(not npcHandler:isFocused(cid)) then
 		return false
 	end
 

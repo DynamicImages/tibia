@@ -39,29 +39,29 @@ keywordHandler:addKeyword({'dworcs'}, StdModule.say, {npcHandler = npcHandler, o
 keywordHandler:addKeyword({'time'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "It is precisely |TIME|."})
 
 function creatureSayCallback(cid, type, msg)
-	if(npcHandler.focus ~= cid) then
+	if(not npcHandler:isFocused(cid)) then
 		return false
 	end
 
-	if msgcontains(msg, 'major') and npcHandler.focus == cid or msgcontains(msg, 'harbour') and npcHandler.focus == cid then
+	if msgcontains(msg, 'major') and npcHandler:isFocused(cid) or msgcontains(msg, 'harbour') and npcHandler:isFocused(cid) then
 		npcHandler:say("Well the harbours of thais, venore, carlin, edron, darashia and ankrahmun. Do you have any questions about one of those harbours?", 1)
 		npcHandler.topic[cid] = 921
-	elseif npcHandler.topic[cid] == 921 and msgcontains(msg, 'venore') and npcHandler.focus == cid and npcHandler.focus == cid then
+	elseif npcHandler.topic[cid] == 921 and msgcontains(msg, 'venore') and npcHandler:isFocused(cid) and npcHandler:isFocused(cid) then
 		npcHandler:say("The Venorans build fine ships. Enough said about them.", 1)
 		npcHandler.topic[cid] = 0		
-	elseif npcHandler.topic[cid] == 921 and msgcontains(msg, 'thais') and npcHandler.focus == cid and npcHandler.focus == cid then
+	elseif npcHandler.topic[cid] == 921 and msgcontains(msg, 'thais') and npcHandler:isFocused(cid) and npcHandler:isFocused(cid) then
 		npcHandler:say("Thais is the proud capital of the largest kingdom in the known world.", 1)
 		npcHandler.topic[cid] = 0
-	elseif npcHandler.topic[cid] == 921 and msgcontains(msg, 'carlin') and npcHandler.focus == cid and npcHandler.focus == cid then
+	elseif npcHandler.topic[cid] == 921 and msgcontains(msg, 'carlin') and npcHandler:isFocused(cid) and npcHandler:isFocused(cid) then
 		npcHandler:say("Rebellious women might be amusing for a while, but it is time for them to stop this nonsense and return to the kingdom.", 1)
 		npcHandler.topic[cid] = 0
-	elseif npcHandler.topic[cid] == 921 and msgcontains(msg, 'edron') and npcHandler.focus == cid and npcHandler.focus == cid then
+	elseif npcHandler.topic[cid] == 921 and msgcontains(msg, 'edron') and npcHandler:isFocused(cid) and npcHandler:isFocused(cid) then
 		npcHandler:say("The coastline of Edron is treacherous and it takes some skills to sail a ship safely into the harbour.", 1)
 		npcHandler.topic[cid] = 0
-	elseif npcHandler.topic[cid] == 921 and msgcontains(msg, 'darashia') and npcHandler.focus == cid and npcHandler.focus == cid then
+	elseif npcHandler.topic[cid] == 921 and msgcontains(msg, 'darashia') and npcHandler:isFocused(cid) and npcHandler:isFocused(cid) then
 		npcHandler:say("An unremarkable little town with a small harbour and quiet people.", 1)
 		npcHandler.topic[cid] = 0
-	elseif npcHandler.topic[cid] == 921 and msgcontains(msg, 'ankrahmun') and npcHandler.focus == cid and npcHandler.focus == cid then
+	elseif npcHandler.topic[cid] == 921 and msgcontains(msg, 'ankrahmun') and npcHandler:isFocused(cid) and npcHandler:isFocused(cid) then
 		npcHandler:say("The city is surely worth a look although its inhabitants are somewhat strange and their customs oddish.", 1)
 		npcHandler.topic[cid] = 0		
 	end

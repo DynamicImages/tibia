@@ -45,7 +45,7 @@ keywordHandler:addKeyword({''}, StdModule.say, {npcHandler = npcHandler, onlyFoc
 
 
 function creatureSayCallback(cid, type, msg) msg = string.lower(msg)
-	if(npcHandler.focus ~= cid) then
+	if(not npcHandler:isFocused(cid)) then
 		return false
 	end
 if msgcontains(msg, '') or msgcontains(msg, '') then

@@ -14,7 +14,7 @@ function greetCallback(cid)
 		npcHandler:setMessage(MESSAGE_GREET,'Hello, hello, '.. getPlayerName(cid) ..'! Please come in, look, and buy!')
 		return true
 	else
-		npcHandler:say('I\'m sorry '.. getPlayerName(cid) ..', but I only serve premium account customers.')
+		npcHandler:say('I\'m sorry '.. getPlayerName(cid) ..', but I only serve premium account customers.', cid)
 		return false
 	end
 end

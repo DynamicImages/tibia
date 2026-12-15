@@ -57,7 +57,10 @@ if not KeywordHandler then
 		local last = 0
 		for _, v in ipairs(self.keywords) do
 			if type(v) == 'string' then
-				local a, b = string.find(message, v)
+				-- message arrives lowercased; fragments may carry capitals
+				-- ({'Chuqua'}, {'Akh'}) which never matched. Plain find:
+				-- fragments are substrings, not Lua patterns.
+				local a, b = string.find(message, string.lower(v), 1, true)
 				if not a or not b or a < last then
 					return false
 				end

@@ -1,7 +1,12 @@
 -- Demon Oak Quest (8.2) - Full mission implementation
 -- Player uses Hallowed Axe (919) on Demon Oak tree parts (914-917)
--- Each of the 4 parts needs 11 axe blows; waves spawn at blows 5 and 10
--- After all 44 blows, tree is defeated; talk to Oldrak, then use gravestone for reward
+-- Each of the 4 parts needs 10 axe blows; waves spawn at blows 5 and 10
+-- After all 40 blows + 1 finish use, tree is defeated; talk to Oldrak,
+-- then use gravestone for reward. (Header said 11/44: storage-unit
+-- miscount, code always 10/part -- blows packet 2026-12-13.)
+-- Summons push2 2026-12-15: wiki+BR (tibiawiki.com.br stableid=114013,
+-- 2013 verified) table below; was post-8.6 Spectre/Plaguesmith/Hellhound
+-- shuffled across parts.
 -- Adapted from otservbr-global reference to TFS 1.x API
 -- DEMON-OAK-AXE-FIX 2026-11-03: ids translated back to this fork's item
 -- space. The staged batch carried angelion-86's numbering (axe 8293,
@@ -31,7 +36,7 @@ local sounds = {
 
 local bonebeastChance = 90 -- 10% chance per hit (roll >= 90)
 local bonebeastCount = 4
-local waves = 10 -- blows 1-10 per part, blow 11 finishes that part
+local waves = 10 -- blows 1-10 per part; storage ends 11/part
 
 local summonPositions = {
 	{x = 32714, y = 32348, z = 7},
@@ -45,21 +50,22 @@ local summonPositions = {
 }
 
 -- Wave summons per tree part at blow 5 and blow 10
+-- 914 bird, 915 left spiked ball, 916 right spiked ball, 917 face
 local summons = {
 	[914] = {
-		[5] = { "Spectre", "Blightwalker", "Braindeath", "Demon" },
-		[10] = { "Betrayed Wraith", "Betrayed Wraith" },
-	},
-	[915] = {
-		[5] = { "Plaguesmith", "Plaguesmith", "Blightwalker" },
+		[5] = { "Lich", "Lich", "Lich" },
 		[10] = { "Dark Torturer", "Blightwalker" },
 	},
+	[915] = {
+		[5] = { "Braindeath", "Braindeath", "Braindeath", "Bonebeast" },
+		[10] = { "Betrayed Wraith", "Betrayed Wraith" },
+	},
 	[916] = {
-		[5] = { "Banshee", "Plaguesmith", "Hellhound" },
+		[5] = { "Banshee", "Banshee", "Banshee" },
 		[10] = { "Grim Reaper" },
 	},
 	[917] = {
-		[5] = { "Plaguesmith", "Hellhound", "Hellhound" },
+		[5] = { "Giant Spider", "Giant Spider", "Lich" },
 		[10] = { "Undead Dragon", "Hand of Cursed Fate" },
 	},
 }

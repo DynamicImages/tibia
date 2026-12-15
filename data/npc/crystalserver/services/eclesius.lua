@@ -91,7 +91,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:setStorageValue(ScatterbrainedSorcerer, 1)
 			npcHandler:setTopic(playerId, 0)
 		elseif npcHandler:getTopic(playerId) == 2 then
-			if player:removeItem(10046, 1) then
+			if player:removeItem(9127, 1) then -- dark hat: era server 10046 -> client 9127 (angelion items.otb)
 				npcHandler:say("Ooooh... it's wonderful... it's perfect even! I love it! Here's your reward! You are my number one favourite {assistant}! Until I forgot why, that is..", npc, creature)
 				player:setStorageValue(ScatterbrainedSorcerer, 3)
 				player:addItem(3035, 10) -- platinum coins (era 2152 = pillar in serving xml)

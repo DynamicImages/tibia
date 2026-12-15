@@ -54,9 +54,9 @@ stairs:type("stepin")
 stairs:uid(3169)
 stairs:register()
 
--- Zalamon door uid3170: tile ABSENT serving map (era pos 33348,31412,8
--- item10790 aid100 no uid; orts2 uid3170). Bind inert until map stamp
--- (class C packet); gate = New Frontier M08>=2 + Wrath M11<2 (canary/orts2).
+-- Zalamon door: serving tile (33348,31412,8) item9868 exists (2026-12-15
+-- scan; prior "absent" stale). Gate implemented position-bound in
+-- actions/quests/children_zalamon_door.lua; uid3170 bind below inert.
 local zalamonDoor = MoveEvent()
 function zalamonDoor.onStepIn(creature, item, position, fromPosition)
 	return true

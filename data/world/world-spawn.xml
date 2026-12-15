@@ -2356,6 +2356,10 @@
   <spawn centerx="33281" centery="31845" centerz="3" radius="2">
     <npc name="Arkulius" x="-1" y="0" z="3" spawntime="61"/>
   </spawn>
+  <!-- Wyrdin: angelion+orts2 spawn agree center 33268,31835,6 r3 off -2,0 (census push2 partial-a 2026-12-15) -->
+  <spawn centerx="33268" centery="31835" centerz="6" radius="3">
+    <npc name="Wyrdin" x="-2" y="0" z="6" spawntime="60"/>
+  </spawn>
   <spawn centerx="32501" centery="32040" centerz="3" radius="3">
     <monster name="dark apprentice" x="-2" y="-3" z="3" spawntime="60"/>
     <monster name="dark apprentice" x="2" y="-1" z="3" spawntime="60"/>
@@ -14477,6 +14481,14 @@
   </spawn>
   <spawn centerx="32388" centery="32228" centerz="7" radius="3">
     <npc name="Donald McRonald" x="1" y="1" z="7" spawntime="60"/>
+  </spawn>
+  <!-- Pig NPC: canary spawn 32401,32232,7; BR farm area 32392,32234,7 (census push2 partial-a 2026-12-15) -->
+  <spawn centerx="32401" centery="32232" centerz="7" radius="1">
+    <npc name="Pig" x="0" y="0" z="7" spawntime="60"/>
+  </spawn>
+  <!-- A Dwarven Ghost: angelion+orts2+canary+BR agree 32407,31918,12 -->
+  <spawn centerx="32407" centery="31918" centerz="12" radius="1">
+    <npc name="A Dwarven Ghost" x="0" y="0" z="12" spawntime="60"/>
   </spawn>
   <spawn centerx="32342" centery="32228" centerz="7" radius="1">
     <npc name="Naji" x="0" y="0" z="7" spawntime="60"/>
@@ -67323,5 +67335,10 @@
        BR quest mapa 32650,31925,11 (census_missing_b) -->
   <spawn centerx="32652" centery="31926" centerz="11" radius="1">
     <npc name="Isimov" x="1" y="0" z="11" spawntime="60" direction="2"/>
+  </spawn>
+  <!-- Eclesius: angelion World-spawn.xml:27771 center 32290,32292,7 r1
+       off 1,0 = (32291,32292,7); BR quest mapa same coord (census_push2_missing_b) -->
+  <spawn centerx="32290" centery="32292" centerz="7" radius="1">
+    <npc name="Eclesius" x="1" y="0" z="7" spawntime="60"/>
   </spawn>
 </spawns>

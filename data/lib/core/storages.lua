@@ -3509,6 +3509,7 @@ Storage.Quest.U8_4.BloodBrothers.LersatioDoor = 600259
 Storage.Quest.U8_4.BloodBrothers.LibraryDoor = 600260
 Storage.Quest.U8_4.BloodBrothers.MapMarks = 600261
 Storage.Quest.U8_4.BloodBrothers.MapMarks_CastleEntrance = 600262
+Storage.Quest.U8_4.BloodBrothers.MapMarksMask = 600274 -- CANDIDATE-ID serving assignment 2026-12-15 (per-spot bitmask, census push2 partial-a)
 Storage.Quest.U8_4.BloodBrothers.MarzielDead = 600263
 Storage.Quest.U8_4.BloodBrothers.Mission05 = 600264
 Storage.Quest.U8_4.BloodBrothers.Mission06 = 600265

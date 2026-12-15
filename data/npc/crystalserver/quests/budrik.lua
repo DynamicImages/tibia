@@ -133,6 +133,9 @@ local function creatureSayCallback(npc, creature, type, message)
 				player:setStorageValue(Storage.Quest.U8_1.TibiaTales.DefaultStart, 1)
 			end
 			player:setStorageValue(Storage.Quest.U8_1.ToOutfoxAFoxQuest.Questline, 1)
+			-- Sealed hideout door (32467,31969,5) aid 50135, angelion map;
+			-- door/chest tiles exact in all era witness maps (raw OTBM scan).
+			player:setStorageValue(50135, 1)
 		elseif npcHandler:getTopic(playerId) == 2 then
 			npcHandler:say("Hussah! Let's bring war to those hoof-legged, dirt-necked, bull-headed minotaurs!! Come back to me when you are done with your {mission}.", npc, creature)
 			player:setStorageValue(JOIN_STOR, 1)

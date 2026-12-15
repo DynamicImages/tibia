@@ -206,7 +206,26 @@ local function creatureSayCallback(npc, creature, type, message)
 	local playerId = player:getId()
 	local playerSex = player:getSex()
 
-	if MsgContains(message, "fur") then
+	-- Scatterbrained Sorcerer mission 1 (angelion/brunowots Irmana.lua:108-128
+	-- storage 45215==1; wiki EN/BR: dark hat = 1 minotaur leather + 2 bat wings).
+	-- Serving storage 600246, dark hat 9127 (era 10046 -> client 9127).
+	if player:getStorageValue(Storage.Quest.U8_1.TibiaTales.ScatterbrainedSorcerer) == 1 and MsgContains(message, "dark hat") then
+		npcHandler:say("To create a dark hat, I need one piece of {minotaur leather} and two {bat wings}. Do you have those materials with you by coincidence?", npc, creature)
+		npcHandler:setTopic(playerId, 30)
+	elseif npcHandler:getTopic(playerId) == 30 and MsgContains(message, "yes") then
+		if player:getItemCount(5878) >= 1 and player:getItemCount(5894) >= 2 then
+			player:removeItem(5878, 1)
+			player:removeItem(5894, 2)
+			player:addItem(9127, 1)
+			player:setStorageValue(Storage.Quest.U8_1.TibiaTales.ScatterbrainedSorcerer, 2)
+			npcHandler:say("A little stitch here and a little stitch there... perfect! Here you are. With the best wishes to your master.", npc, creature)
+		else
+			npcHandler:say("To create a dark hat, I need {one} piece of minotaur leather and {two} bat wings. Do you have those materials with you by coincidence?", npc, creature)
+		end
+		npcHandler:setTopic(playerId, 0)
+	elseif player:getStorageValue(Storage.Quest.U8_1.TibiaTales.ScatterbrainedSorcerer) == 1 and MsgContains(message, "hat") then
+		npcHandler:say("Yes, I can help you with fabricating a {dark hat}.", npc, creature)
+	elseif MsgContains(message, "fur") then
 		if player:getStorageValue(ThreatenedDreams.Mission01[1]) == 7 and player:getStorageValue(ThreatenedDreams.Mission01.PoacherNotes) == 1 then
 			npcHandler:say({
 				"A wolf whelp fur? Well, some months ago a hunter came here - a rather scruffy, smelly guy. I would have thrown him out instantly, but he had to offer some fine pelts. One of them was the fur of a very young wolf. ...",

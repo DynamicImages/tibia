@@ -133,3 +133,31 @@ end
 
 keyAction:aid(4055)
 keyAction:register()
+
+-- Plate Armor / Ghostship coffin (33327,32182,7) serving item2474
+-- aid5556 empty. Era: angelion map same pos/item1742 aid5556 +
+-- storages.lua GhostShipQuest=5556; otx2 map same pos/item1742
+-- uid21964 aid2001 + quests.lua [21964] plate armor era2463 x1
+-- storage21964. BR + fandom spoilers: use coffin, receive plate
+-- armor. Serving plate armor = 3357 by name. Grant once, storage
+-- 5556 (angelion/orts2 key value; no serving consumer collision).
+local plateArmorAction = Action()
+function plateArmorAction.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if player:getStorageValue(5556) ~= -1 then
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "It is empty.")
+		return true
+	end
+	if player:getFreeCapacity() < ItemType(3357):getWeight() then
+		player:sendCancelMessage(RETURNVALUE_NOTENOUGHCAPACITY)
+		return true
+	end
+	if not player:addItem(3357, 1) then
+		return true
+	end
+	player:setStorageValue(5556, 1)
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have found a plate armor.")
+	return true
+end
+
+plateArmorAction:aid(5556)
+plateArmorAction:register()

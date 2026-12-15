@@ -45,8 +45,27 @@
 }
 
 ChestUnique = {
-	-- The annihilator quests
-	-- Demon armor
-	-- example
-	-- [5000] = {itemId = 1740, itemPos = {x = 16795, y = 17669, z = 13}, reward = {{2494, 1}}, storage = Storage.Quests.TheAnnihilator.Reward},
+	-- Skull of Ratha quest (crystalserver-zimbadev chest.lua:1214-1232
+	-- keys 6083/6084 there; serving map boxes already uid 9184/9183
+	-- aid2000, Dec14 probe claim storage=uid -- key by serving uid,
+	-- lua setAttribute uid is protected in this fork);
+	-- wiki spoiler rev749158: two boxes, bag white pearl+skull /
+	-- bag wolf tooth chain+dwarven ring). Bag1 setter for Angus/Mortimer
+	-- turn-in (storage 40660 == 1), Bag2 = 40661.
+	[9184] = {
+		itemId = 2469,
+		itemPos = { x = 32845, y = 31917, z = 6 },
+		container = 2853,
+		weight = 31.00,
+		reward = { { 3026, 1 }, { 3207, 1 } },
+		storage = Storage.Quest.U7_6.ExplorerSociety.SkullOfRatha.Bag1,
+	},
+	[9183] = {
+		itemId = 2469,
+		itemPos = { x = 32847, y = 31917, z = 6 },
+		container = 2853,
+		weight = 13.00,
+		reward = { { 3012, 1 }, { 3097, 1 } },
+		storage = Storage.Quest.U7_6.ExplorerSociety.SkullOfRatha.Bag2,
+	},
 }

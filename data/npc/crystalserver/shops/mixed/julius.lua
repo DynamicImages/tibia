@@ -287,8 +287,8 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:setStorageValue(Storage.Quest.U8_4.BloodBrothers.VengothAccess, 1)
 			npcHandler:setTopic(playerId, 0)
 		elseif npcHandler:getTopic(playerId) == 13 then
-			if player:getStorageValue(Storage.Quest.U8_4.BloodBrothers.MapMarks_CastleEntrance) == 1 then
-				local marks = player:getStorageValue(Storage.Quest.U8_4.BloodBrothers.MapMarks) or 0
+			local marks = math.max(player:getStorageValue(Storage.Quest.U8_4.BloodBrothers.MapMarks), 0)
+			if player:getStorageValue(Storage.Quest.U8_4.BloodBrothers.MapMarks_CastleEntrance) == 1 and marks >= 5 then
 				local text = "five"
 				if marks == 6 then
 					text = "six"
@@ -298,6 +298,10 @@ local function creatureSayCallback(npc, creature, type, message)
 					text = "eight"
 				end
 				npcHandler:say("Well done, you even marked " .. text .. " places! I'll grant you a little bonus for that. Come back later and ask me about your next mission. I have to think.", npc, creature)
+				-- Exp bonus per additional spot beyond five (wiki: 6=2500, 7=5000, 8=7500).
+				if marks > 5 then
+					player:addExperience((marks - 5) * 2500)
+				end
 				player:setStorageValue(Storage.Quest.U8_4.BloodBrothers.Mission04, 2)
 				npcHandler:setTopic(playerId, 0)
 			else

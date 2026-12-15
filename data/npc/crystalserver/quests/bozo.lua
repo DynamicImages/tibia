@@ -82,7 +82,7 @@ local config = {
 				"Take this special vial and fill it with the perfect stench. Then return {here} and we will talk about your mission.",
 			},
 		},
-		addItem = { itemId = 135 },
+		addItem = { itemId = 110 }, -- special flask (era 7478); 135 is flask with paint
 		updateStorages = {
 			{ key = Storage.Quest.U8_1.WhatAFoolishQuest.Mission2, value = 1 },
 			{ key = Storage.Quest.U8_1.WhatAFoolishQuest.Questline, value = 3 },
@@ -303,6 +303,7 @@ local config = {
 		updateStorages = {
 			{ key = Storage.Quest.U8_1.WhatAFoolishQuest.Mission7, value = 1 },
 			{ key = Storage.Quest.U8_1.WhatAFoolishQuest.QueenEloiseCatDoor, value = 1 },
+			{ key = 3918, value = 1 }, -- cat-room door (32316,31757,9) aid 3918, angelion map; door tile exact all era maps
 			{ key = Storage.Quest.U8_1.WhatAFoolishQuest.Questline, value = 19 },
 		},
 	},
@@ -396,7 +397,7 @@ local config = {
 			{ key = Storage.Quest.U8_1.WhatAFoolishQuest.Mission9, value = 1 },
 			{ key = Storage.Quest.U8_1.WhatAFoolishQuest.Questline, value = 26 },
 		},
-		addItem = { itemId = 135 },
+		addItem = { itemId = 110 }, -- special flask (era 7478); 135 is flask with paint
 	},
 	[26] = {
 		text = {
@@ -413,7 +414,7 @@ local config = {
 			{ key = Storage.Quest.U8_1.WhatAFoolishQuest.Mission9, value = 2 },
 			{ key = Storage.Quest.U8_1.WhatAFoolishQuest.Questline, value = 27 },
 		},
-		addItem = { itemId = 135 },
+		addItem = { itemId = 110 }, -- special flask (era 7478); 135 is flask with paint
 	},
 	[27] = {
 		text = {
@@ -422,7 +423,7 @@ local config = {
 			[3] = "Excellent. As a true fool you have of course no clue what these ingredients are good for, but I will enlighten you. Just ask about your next mission and I'll tell you everything you need to know.",
 		},
 		yes = true,
-		removeItem = { itemId = 9149 },
+		removeItem = { itemId = 126 }, -- quara ink flask (era 7489); 9149 is flask with paint
 		updateStorages = {
 			{ key = Storage.Quest.U8_1.WhatAFoolishQuest.Mission9, value = 3 },
 			{ key = Storage.Quest.U8_1.WhatAFoolishQuest.Questline, value = 28 },

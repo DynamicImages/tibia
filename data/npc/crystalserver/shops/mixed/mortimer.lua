@@ -562,6 +562,8 @@ local function creatureSayCallback(npc, creature, type, message)
 			if player:removeItem(3207, 1) then
 				npcHandler:say("Poor Ratha. Thank you for returning this skull to the society. We will see to a honourable burial of Ratha.", npc, creature)
 				player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.SkullOfRatha.Bag1, 2)
+				player:addItem(3035, 2) -- 2 platinum (angelion/brunowots 2152x2; wiki 250gp reward)
+				player:addItem(3031, 50) -- 50 gold (angelion/brunowots 2148x50)
 				npcHandler:setTopic(playerId, 0)
 			else
 				npcHandler:say("Come back when you find any information.", npc, creature)

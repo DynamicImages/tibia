@@ -72,8 +72,9 @@ function loadLuaMapUnique(tablename)
 				break
 			end
 			item = tile:getItemById(value.itemId)
-			-- If he found the item, add the unique id
-			if item then
+			-- If he found the item, add the unique id (skip if map
+			-- already carries it: setAttribute uid is protected)
+			if item and item.uid ~= index then
 				item:setAttribute(ITEM_ATTRIBUTE_UNIQUEID, index)
 			end
 		end

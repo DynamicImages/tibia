@@ -79,10 +79,12 @@ tomeAction:register()
 -- cosmic energy / 32 talons / phoenix egg). Chests uid1275-1278
 -- serving-present aid2000; generic handler allowed all 4. Handler-given
 -- era set, per-reward PlayerStorageKeys U7_24 Reward* 10108-10111,
--- shared count max 2. Egg serving id 3606 = serving chest contents
--- (3215 also named egg, unresolved by name; map lineage wins).
+-- shared count max 2. Egg = phoenix egg 3215 (push2 2026-12-15:
+-- wiki/BR reward phoenix egg; zimbadev chest egg 3215 in
+-- a149_paradox_questroom.lua header; item list 3215 phoenix egg /
+-- 3606 plain egg; 3606 is food.lua egg). Was 3606 plain egg.
 local paradox = {
-	[1275] = { item = 3606, count = 1, storage = 10108 }, -- egg
+	[1275] = { item = 3215, count = 1, storage = 10108 }, -- phoenix egg
 	[1276] = { item = 3035, count = 100, storage = 10109 }, -- platinum
 	[1277] = { item = 3034, count = 32, storage = 10110 }, -- talons
 	[1278] = { item = 3073, count = 1, storage = 10111 }, -- wand

@@ -71,6 +71,21 @@ function onUseMachete(player, item, fromPosition, target, toPosition, isHotkey)
 	local targetId = target.itemid
 	if not targetId then return true end
 
+	-- Kissing a Pig: Hoggle lawn (census push2 partial-a 2026-12-15).
+	-- Wiki: cut jungle grass in yard through sealed door (32542,32143,7),
+	-- specific tile 1N+7W of door = wall in serving map; serving yard
+	-- grass patch x32543-32550,y32137-32147,z7 (scan), eastern part per
+	-- BR/Realera. Any yard grass cut while accepted advances lawn mowing.
+	if toPosition.z == 7 and toPosition.x >= 32543 and toPosition.x <= 32550
+		and toPosition.y >= 32137 and toPosition.y <= 32147 then
+		local K = Storage.Quest.U8_1.KissingAPig
+		if player:getStorageValue(K.GardenAccepted) == 1
+			and player:getStorageValue(K.GardenDone) < 1 then
+			player:setStorageValue(K.GardenDone, 1)
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You advanced in lawn mowing.")
+		end
+	end
+
 	if table.contains(wildGrowth, targetId) then
 		toPosition:sendMagicEffect(CONST_ME_POFF)
 		target:remove()

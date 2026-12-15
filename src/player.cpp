@@ -5855,6 +5855,7 @@ void Player::setFightMode(fightMode_t stance, bool chase, bool secure)
 	secureMode = secure;
 
 	g_events->eventPlayerOnFightModeChanged(this, fightMode, chaseMode, secureMode);
+	sendFightModes();
 }
 
 void Player::onWalkAborted()

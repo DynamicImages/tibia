@@ -5005,6 +5005,7 @@ void ProtocolGame::sendAddCreature(const Creature* creature, const Position& pos
 
 	sendPlayerInventory();
 	player->restoreStances();
+	sendFightModes();
 
 	sendStats();
 	sendSkills();

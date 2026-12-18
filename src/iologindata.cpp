@@ -1659,12 +1659,18 @@ bool IOLoginData::loadAutoLootConfig(Player* player)
 	if (DBResult_ptr result = db.storeQuery(query.str())) {
 		unsigned long size;
 		std::string_view config = result->getStream("config", size);
+		// An empty/truncated blob must not brick login (run 895: a
+		// 0-byte config made the character unloadable). Autoloot is
+		// non-critical: fall back to defaults, next save rewrites it.
+		if (size == 0) {
+			return true;
+		}
 		PropStream propStream;
 		propStream.init(config.data(), size);
 
 		uint16_t itemListSize;
 		if (!propStream.read<uint16_t>(itemListSize)) {
-			return false;
+			return true;
 		}
 
 		uint16_t itemId;
@@ -1672,15 +1678,18 @@ bool IOLoginData::loadAutoLootConfig(Player* player)
 		uint8_t enabled;
 		for (int i = 0; i < itemListSize; i++) {
 			if (!propStream.read<uint16_t>(itemId)) {
-				return false;
+				player->autolootConfig = AutoLootConfig{};
+				return true;
 			}
 
 			if (!propStream.read<uint16_t>(backpackId)) {
-				return false;
+				player->autolootConfig = AutoLootConfig{};
+				return true;
 			}
 
 			if (!propStream.read<uint8_t>(enabled)) {
-				return false;
+				player->autolootConfig = AutoLootConfig{};
+				return true;
 			}
 
 			player->autolootConfig.itemList.insert(std::make_pair(itemId, std::make_pair(backpackId, enabled != 0)));
@@ -1688,7 +1697,8 @@ bool IOLoginData::loadAutoLootConfig(Player* player)
 
 		std::pair<std::string_view, bool> res = propStream.readString();
 		if (!res.second) {
-			return false;
+			player->autolootConfig = AutoLootConfig{};
+			return true;
 		}
 		std::string text(res.first);
 
@@ -1696,7 +1706,8 @@ bool IOLoginData::loadAutoLootConfig(Player* player)
 
 		uint8_t lootAnything;
 		if (!propStream.read<uint8_t>(lootAnything)) {
-			return false;
+			player->autolootConfig = AutoLootConfig{};
+			return true;
 		}
 
 		player->autolootConfig.lootAnything = lootAnything != 0;

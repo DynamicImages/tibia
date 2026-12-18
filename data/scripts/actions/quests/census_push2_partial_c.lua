@@ -157,3 +157,34 @@ function coffinAction.onUse(player, item, fromPosition, target, toPosition, isHo
 end
 coffinAction:id(7875, 1989)
 coffinAction:register()
+
+-- Vampire Hunter: BloodSkull chest, Vengoth Castle basement.
+-- Crystal chest.lua [6278]: item 1986 pos (32972,31461,10) reward
+-- blood skull 8532 storage BloodSkull 41732; our map tile holds
+-- chest 1987 at that exact pos (OTBM dump run 899). Wiki: chest in
+-- Vengoth Castle basement, ability from rank 6 (100 tokens); door
+-- gate is separate (Door 41731). Pos-bound like the coffin above.
+local bloodSkullAction = Action()
+function bloodSkullAction.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if toPosition.x ~= 32972 or toPosition.y ~= 31461 or toPosition.z ~= 10 then
+		return false
+	end
+	if player:getStorageValue(Storage.Quest.U8_2.VampireHunterQuest.BloodSkull) ~= -1 then
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "It is empty.")
+		return true
+	end
+	local itemType = ItemType(8532)
+	if player:getFreeCapacity() < itemType:getWeight() then
+		player:sendCancelMessage(RETURNVALUE_NOTENOUGHCAPACITY)
+		return true
+	end
+	if not player:addItem(8532, 1, false) then
+		player:sendCancelMessage(RETURNVALUE_NOTENOUGHROOM)
+		return true
+	end
+	player:setStorageValue(Storage.Quest.U8_2.VampireHunterQuest.BloodSkull, 1)
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have found a blood skull.")
+	return true
+end
+bloodSkullAction:id(1987)
+bloodSkullAction:register()

@@ -67341,4 +67341,8 @@
   <spawn centerx="32290" centery="32292" centerz="7" radius="1">
     <npc name="Eclesius" x="1" y="0" z="7" spawntime="60"/>
   </spawn>
+  <!-- Run 915: Curos spawn, angelion-86 + canary agree 33174,31394,7 (run 913 survey); prover-proven 3/3 -->
+  <spawn centerx="33174" centery="31394" centerz="7" radius="1">
+    <npc name="Curos" x="0" y="0" z="0" spawntime="180" direction="2"/>
+  </spawn>
 </spawns>

@@ -10,10 +10,10 @@
 		<mission name="The Kiss of the Banshee Queen" storageid="10087" startvalue="1" endvalue="1" description="The Banshee Queen kissed you. This meant your death, and part of your soul always belongs to her now. You broke the last seal." />
 		<mission name="The Final Battle" storageid="10090" startvalue="1" endvalue="1" description="You have braved all dangers of the Banshee Quest and escaped the dungeon alive. The end room is sealed for you from now on." />
 	</quest>
-	<quest name="The Paradox Tower" startstorageid="10103" startstoragevalue="1">
-		<mission name="The Feared Hugo" storageid="10104" startvalue="1" endvalue="4" description="" />
-		<mission name="Favorite colour: Green" storageid="10106" startvalue="1" endvalue="2" description="" />
-		<mission name="The Secret of Mathemagics" storageid="10107" startvalue="1" endvalue="2" description="" />
+	<quest name="The Paradox Tower" startstorageid="600564" startstoragevalue="1">
+		<mission name="The Feared Hugo" storageid="600562" startvalue="1" endvalue="4" description="" />
+		<mission name="Favorite colour" storageid="600561" startvalue="1" endvalue="2" description="" />
+		<mission name="The Secret of Mathemagics" storageid="600563" startvalue="1" endvalue="2" description="" />
 	</quest>
 	<quest name="Spike Task" startstorageid="44301" startstoragevalue="1">
 		<mission name="First Task" storageid="44302" startvalue="0" endvalue="100" description="" />

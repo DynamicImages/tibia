@@ -1727,6 +1727,10 @@ Storage = {
 				-- stays ahead so Mission 1 alone never reads complete.
 				Questline = 42971,
 				DecipherReadyAt = 42972, -- os.time() + 3600 on hand-in
+				-- Mission 2 minted run946 (same free range):
+				DiceCode = 42973, -- 3613 or 5261 once ritual done
+				DiceDigits = 42974, -- packed d1d2d3d4, starts 1111
+				MapPartTopRight = 42975, -- 1 = remains looted (9181)
 			},
 			WayfarerOutfits = {},
 			WrathOfTheEmperor = {

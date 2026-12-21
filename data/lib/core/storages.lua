@@ -1737,6 +1737,15 @@ Storage = {
 				MapPartLowerLeft = 42977, -- 1 = boat part looted (9184)
 				MapPartLowerRight = 42978, -- 1 = Mac Noodles part (9183)
 				Logbook = 42979, -- 1 = Klaus logbook chest opened
+				-- Mission 4 minted run948 (same free range):
+				-- Questline 6 = Waverider agreed to sail to Treasure
+				-- Hunt Island, 7 = both rewards claimed (complete).
+				SnakeSealReadyAt = 42980, -- os.time() + 25 on rum basin
+				PollyStep = 42981, -- parrot sequence progress, -1 idle
+				SkipStep = 42982, -- parrot sequence progress, -1 idle
+				GuardPassed = 42983, -- 1 = Skeleton Guard told 47
+				RewardIngots = 42984, -- 1 = 3x gold ingot claimed
+				RewardTelescope = 42985, -- 1 = telescope claimed
 			},
 			WayfarerOutfits = {},
 			WrathOfTheEmperor = {

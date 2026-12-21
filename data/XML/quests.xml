@@ -628,4 +628,7 @@
 	<quest name="The Scatterbrained Sorcerer" startstorageid="600246" startstoragevalue="1">
 		<mission name="Mission 1: The Dark Hat" storageid="600246" startvalue="1" endvalue="3" description="" />
 	</quest>
+	<quest name="To Outfox a Fox" startstorageid="41492" startstoragevalue="1">
+		<mission name="The Mining Helmet" storageid="41492" startvalue="1" endvalue="2" description="Budrik's mining helmet was stolen by The Horned Fox's gang. Find the hideout south-west near the coast and bring the helmet back to Budrik." />
+	</quest>
 </quests>

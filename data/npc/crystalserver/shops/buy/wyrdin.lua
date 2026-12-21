@@ -80,8 +80,9 @@ local function creatureSayCallback(npc, creature, type, message)
 	-- Treasure Hunt Mission 1 (run944, TibiaWiki transcript):
 	-- hand in old encrypted text (9186), wait one hour, then the
 	-- old pirate poem (9204) waits in the chest past the sealed
-	-- door. Poem-chest tile/handler held: serving-map tile near
-	-- Wyrdin unverified, no position invented.
+	-- door. Poem chest verified run945: chest (2472) at
+	-- (33272, 31838, 6), handler treasure_hunt_poem_chest.lua
+	-- uid 50175; map stamp + prover proof owed.
 	if MsgContains(message, "encrypted text") then
 		if player:getStorageValue(TreasureHunt.Questline) < 1 and player:removeItem(9186, 1) then
 			npcHandler:say("What have we got here? Ohhh, very interesting. I haven't seen this kind of encryption for a long time. Give me about an hour and I'll have it {decrypted} for you.", npc, creature)

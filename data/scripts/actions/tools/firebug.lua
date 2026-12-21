@@ -1,6 +1,14 @@
 local fireBug = Action()
 
 function fireBug.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	-- Treasure Hunt Mission 1 (run944): fire bug on a very old piece
+	-- of paper (9185) reveals the old encrypted text (9186).
+	-- Deterministic quest transform, before the random burn chances.
+	if target and target.itemid == 9185 then
+		toPosition:sendMagicEffect(CONST_ME_HITBYFIRE)
+		target:transform(9186)
+		return true
+	end
 	local chance = math.random(10)
 	if chance > 4 then -- Success 6% chance
 		if target.itemid == 182 then -- Destroy spider webs/North - South

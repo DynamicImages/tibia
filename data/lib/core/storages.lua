@@ -1564,7 +1564,8 @@ Storage = {
 			},
 			TheLightbearer = {},
 			TheScatterbrainedSorcerer = {},
-			TreasureHunt = {},
+			-- TreasureHunt minted run944 under U8_6 free range
+			-- (42971-42972); this U8_5 shell held no keys.
 		},
 		U8_54 = { -- update 8.54 - Reserved Storages 42551 - 42950
 			AnUneasyAlliance = {
@@ -1717,6 +1718,15 @@ Storage = {
 				Chest01 = 42968,
 				Chest02 = 42969,
 				Chest03 = 42970,
+			},
+			TreasureHunt = {
+				-- Minted run944 (42971-42999 free, verified):
+				-- Questline 1 = encrypted text handed to Wyrdin,
+				-- 2 = decryption ready (poem chest), 3 = poem taken.
+				-- Later missions extend past 3; quests.xml endvalue
+				-- stays ahead so Mission 1 alone never reads complete.
+				Questline = 42971,
+				DecipherReadyAt = 42972, -- os.time() + 3600 on hand-in
 			},
 			WayfarerOutfits = {},
 			WrathOfTheEmperor = {

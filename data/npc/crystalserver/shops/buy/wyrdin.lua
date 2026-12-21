@@ -68,6 +68,7 @@ npcType.onCloseChannel = function(npc, creature)
 end
 
 local TheNewFrontier = Storage.Quest.U8_54.TheNewFrontier
+local TreasureHunt = Storage.Quest.U8_6.TreasureHunt
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()
@@ -76,7 +77,32 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
-	if MsgContains(message, "mission") then
+	-- Treasure Hunt Mission 1 (run944, TibiaWiki transcript):
+	-- hand in old encrypted text (9186), wait one hour, then the
+	-- old pirate poem (9204) waits in the chest past the sealed
+	-- door. Poem-chest tile/handler held: serving-map tile near
+	-- Wyrdin unverified, no position invented.
+	if MsgContains(message, "encrypted text") then
+		if player:getStorageValue(TreasureHunt.Questline) < 1 and player:removeItem(9186, 1) then
+			npcHandler:say("What have we got here? Ohhh, very interesting. I haven't seen this kind of encryption for a long time. Give me about an hour and I'll have it {decrypted} for you.", npc, creature)
+			player:setStorageValue(TreasureHunt.Questline, 1)
+			player:setStorageValue(TreasureHunt.DecipherReadyAt, os.time() + 3600)
+			npcHandler:setTopic(playerId, 0)
+		end
+	elseif MsgContains(message, "decryption") or MsgContains(message, "decrypted") then
+		if player:getStorageValue(TreasureHunt.Questline) == 1 then
+			if os.time() >= player:getStorageValue(TreasureHunt.DecipherReadyAt) then
+				player:setStorageValue(TreasureHunt.Questline, 2)
+				npcHandler:say("Ohh, you again. The text you gave me. It wasn't very hard to decrypt. I put it in the chest over there. Just get it.", npc, creature)
+			else
+				npcHandler:say("I am still working on your text. Give me about an hour in total.", npc, creature)
+			end
+			npcHandler:setTopic(playerId, 0)
+		elseif player:getStorageValue(TreasureHunt.Questline) == 2 then
+			npcHandler:say("Ohh, you again. The text you gave me. It wasn't very hard to decrypt. I put it in the chest over there. Just get it.", npc, creature)
+			npcHandler:setTopic(playerId, 0)
+		end
+	elseif MsgContains(message, "mission") then
 		if player:getStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.TheWayToYalahar) < 1 and player:getStorageValue(Storage.Quest.U7_6.ExplorerSociety.QuestLine) >= 5 and player:getStorageValue(Storage.Quest.U7_6.ExplorerSociety.JoiningTheExplorers) >= 5 then
 			npcHandler:say({
 				"There is indeed something that needs our attention. In the far north, a new city named Yalahar was discovered. It seems to be incredibly huge. ...",

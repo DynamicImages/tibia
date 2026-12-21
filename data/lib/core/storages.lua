@@ -1710,7 +1710,14 @@ Storage = {
 				ChestDoor = 42965,
 				BotanyAlmanach = 42966,
 			},
-			TheSpiritWillGetYou = {},
+			TheSpiritWillGetYou = {
+				-- Minted run943 in the free U8_6 range (42967-42999
+				-- unused, verified): 1 = mission accepted, 2 = done.
+				Questline = 42967,
+				Chest01 = 42968,
+				Chest02 = 42969,
+				Chest03 = 42970,
+			},
 			WayfarerOutfits = {},
 			WrathOfTheEmperor = {
 				Questline = 43000,

@@ -561,7 +561,13 @@
 		<mission name="Mission 01: Gaining Trust" storageid="41902" startvalue="1" endvalue="4" description="" />
 		<mission name="Mission 02: Bad Eggs" storageid="41904" startvalue="1" endvalue="2" description="" />
 		<mission name="Mission 03: His True Face" storageid="41910" startvalue="1" endvalue="3" description="" />
-		<mission name="Mission 04: The Dark Lands" storageid="41911" startvalue="1" endvalue="1" description="" />
+		<mission name="Mission 04: The Dark Lands" storageid="41911" startvalue="1" endvalue="2" description="" />
+		<mission name="Mission 05: Inside the Castle" storageid="600264" startvalue="1" endvalue="4" description="" />
+		<mission name="Mission 06: A Dark History" storageid="600265" startvalue="1" endvalue="1" description="" />
+		<mission name="Mission 07: Boreth" storageid="600266" startvalue="1" endvalue="1" description="" />
+		<mission name="Mission 08: Lersatio" storageid="600267" startvalue="1" endvalue="1" description="" />
+		<mission name="Mission 09: Marziel" storageid="600268" startvalue="1" endvalue="1" description="" />
+		<mission name="Mission 10: Arthei" storageid="600269" startvalue="1" endvalue="1" description="" />
 	</quest>
 	<quest name="Grave Danger" startstorageid="46851" startstoragevalue="1">
 		<mission name="* Grave Danger - The Lich Knights" storageid="46851" startvalue="1" endvalue="2" description="" />

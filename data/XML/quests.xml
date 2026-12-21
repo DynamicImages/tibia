@@ -631,4 +631,7 @@
 	<quest name="To Outfox a Fox" startstorageid="41492" startstoragevalue="1">
 		<mission name="The Mining Helmet" storageid="41492" startvalue="1" endvalue="2" description="Budrik's mining helmet was stolen by The Horned Fox's gang. Find the hideout south-west near the coast and bring the helmet back to Budrik." />
 	</quest>
+	<quest name="Top of the City" startstorageid="41913" startstoragevalue="1">
+		<mission name="Jimmy's Crate" storageid="41913" startvalue="1" endvalue="3" description="You followed Jimmy across the rooftops of Yalahar and fought off his assassins. He asked you to steal a crate of food from the tavern cellar near the harbour and bring it to him in exchange for Iriana's chest." />
+	</quest>
 </quests>

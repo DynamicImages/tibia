@@ -1,0 +1,1658 @@
+{
+  "quests": {
+    "adorned-uh-rune:full-chain": {
+      "commit": "aa327737",
+      "date": "2026-12-13",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/quests.lua": "02e430e4650790458dcf227cebd2c0b3",
+        "tools/prover/prover_fixture.py": "43d9e567391597809a9d235bccad7105",
+        "tools/prover/session_recovery.py": "1fc4ea273e80f7a47c6d751723c9324f"
+      },
+      "log": "finish-drive/reprove2_probe_adorned_uh_rune_20261119_20261213.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_adorned_uh_rune_20261119.py",
+      "probe_md5": "a30d2b5239e700b94d30a26c398f82f2",
+      "result": "9/9",
+      "run": "reprove2-20261213"
+    },
+    "alawar:full-chain": {
+      "commit": "cba9afb8",
+      "date": "2026-12-15",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/others/doors.lua": "91e6cf2d3c3c1a1bfce1712ebc363718",
+        "mateuzkl-86/data/scripts/actions/quests/quests.lua": "02e430e4650790458dcf227cebd2c0b3",
+        "mateuzkl-86/data/scripts/lib/register_actions.lua": "0efbc6f9b9134bea2e890fc23bfd2209",
+        "mateuzkl-86/data/scripts/movements/quests/alawars_vault_teleports.lua": "e85d03804a22becc477953af3f9ea7a8",
+        "tools/prover/prover_fixture.py": "43d9e567391597809a9d235bccad7105",
+        "tools/prover/session_recovery.py": "1fc4ea273e80f7a47c6d751723c9324f"
+      },
+      "log": "quest-hourly/alawar_fullchain_run829.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_alawar_fullchain_20261115.py",
+      "probe_md5": "7ee50b8ffc18297f702baaa23248b81d",
+      "result": "53/53",
+      "run": "run829"
+    },
+    "alawar:pick-drop": {
+      "commit": "cba9afb8",
+      "date": "2026-12-15",
+      "files": {
+        "mateuzkl-86/data/scripts/lib/register_actions.lua": "0efbc6f9b9134bea2e890fc23bfd2209",
+        "tools/prover/prover_fixture.py": "43d9e567391597809a9d235bccad7105",
+        "tools/prover/session_recovery.py": "1fc4ea273e80f7a47c6d751723c9324f"
+      },
+      "log": "quest-hourly/alawar_pickdrop_run822.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_alawar_pickdrop_20261115.py",
+      "probe_md5": "4899cb6630667484a71005ff9df8be0d",
+      "result": "13/13",
+      "run": "run822"
+    },
+    "an-uneasy-alliance:curos-mission": {
+      "commit": "1661e507",
+      "date": "2026-12-19",
+      "files": {
+        "mateuzkl-86/data/lib/core/storages.lua": "6a25c0af862d956c2abd874c64069e98",
+        "mateuzkl-86/data/npc/crystalserver/quests/curos.lua": "60b870ceecdd666be2d34b986c3796fc"
+      },
+      "log": "quest-hourly/probe_curos_mission_run916.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_curos_mission_20261219.py",
+      "probe_md5": "21969e082e198c3ca404a2b6ccc6eb2b",
+      "result": "4/4",
+      "run": "run916"
+    },
+    "annihilator:full-chain": {
+      "commit": "aa327737",
+      "date": "2026-12-13",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/a149_annihilator_door.lua": "5834cffe0084dea0b9594fcab28f56f8",
+        "mateuzkl-86/data/scripts/actions/quests/annihilator.lua": "5193ed195959d11e75c08f3a705e8088",
+        "mateuzkl-86/data/scripts/actions/quests/annihilator_reward.lua": "57a0a7f4361a9f2660cde95ad7d16c78",
+        "tools/prover/prover_lib.py": "15190db33ccd8b5f95a2450a7c4da455"
+      },
+      "log": "finish-drive/reprove2_pass2a_annihilator_20261213.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/pass2a_annihilator.py",
+      "probe_md5": "7b7ba6e7810f51a1fe4870e35760fa7c",
+      "result": "36/36",
+      "run": "reprove2-20261213"
+    },
+    "annihilator:reward-aid2215": {
+      "commit": "aa327737",
+      "date": "2026-12-13",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/annihilator_reward.lua": "57a0a7f4361a9f2660cde95ad7d16c78"
+      },
+      "log": "finish-drive/reprove2_pass2a_annihilator_20261213.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/pass2a_annihilator.py",
+      "probe_md5": "7b7ba6e7810f51a1fe4870e35760fa7c",
+      "result": "36/36",
+      "run": "reprove2-20261213"
+    },
+    "barbarian-arena:full-chain": {
+      "commit": "aa327737",
+      "date": "2026-12-13",
+      "files": {
+        "mateuzkl-86/data/monsters/quests/svargrond_arena/greenhorn/achad.lua": "f1cf0b291fe087c78eb26b08db030135",
+        "mateuzkl-86/data/monsters/quests/svargrond_arena/greenhorn/axeitus_headbanger.lua": "d45880d808fe66dbec44d4a55bef07a7",
+        "mateuzkl-86/data/monsters/quests/svargrond_arena/greenhorn/bloodpaw.lua": "cc4fb08153cf3faef34fef5bd9339a5f",
+        "mateuzkl-86/data/monsters/quests/svargrond_arena/greenhorn/bovinus.lua": "dedf41491987c6661d10a54f5f602570",
+        "mateuzkl-86/data/monsters/quests/svargrond_arena/greenhorn/colerian_the_barbarian.lua": "625ad46a7ebdbbf064d8fc28d5c13f00",
+        "mateuzkl-86/data/monsters/quests/svargrond_arena/greenhorn/cursed_gladiator.lua": "579334f956caed9fc6ff75ef9a243789",
+        "mateuzkl-86/data/monsters/quests/svargrond_arena/greenhorn/frostfur.lua": "92819b465bb4a0b724a1917a3a982a32",
+        "mateuzkl-86/data/monsters/quests/svargrond_arena/greenhorn/orcus_the_cruel.lua": "56f91a2d5abbc32061d532e0ee03699c",
+        "mateuzkl-86/data/monsters/quests/svargrond_arena/greenhorn/rocky.lua": "406c3b90e3cc8ebba92b77b95c754d12",
+        "mateuzkl-86/data/monsters/quests/svargrond_arena/greenhorn/the_hairy_one.lua": "780927df436e4043ddbd07068b4d7c29",
+        "mateuzkl-86/data/monsters/quests/svargrond_arena/scrapper/avalanche.lua": "28701cefa63e1c0a9629dc552cb71dab",
+        "mateuzkl-86/data/monsters/quests/svargrond_arena/scrapper/drasilla.lua": "c4919d39c962367ac8225cdfd82cc691",
+        "mateuzkl-86/data/monsters/quests/svargrond_arena/scrapper/grimgor_guteater.lua": "77a8fbd918f8f2f79897207f2ec17f41",
+        "mateuzkl-86/data/monsters/quests/svargrond_arena/scrapper/kreebosh_the_exile.lua": "854e385cf8c7a30779eb54dbb0dc7d9d",
+        "mateuzkl-86/data/monsters/quests/svargrond_arena/scrapper/slim.lua": "3cc2ae5ae4e73e6e5e352fac6d6d6e4c",
+        "mateuzkl-86/data/monsters/quests/svargrond_arena/scrapper/spirit_of_earth.lua": "93ea9e7b823bc146c91c6009c929e870",
+        "mateuzkl-86/data/monsters/quests/svargrond_arena/scrapper/spirit_of_fire.lua": "57d262908e2188b606c09deee7b66975",
+        "mateuzkl-86/data/monsters/quests/svargrond_arena/scrapper/spirit_of_water.lua": "6df01982d8937d29613086b2083e39e2",
+        "mateuzkl-86/data/monsters/quests/svargrond_arena/scrapper/the_dark_dancer.lua": "4902fb4d70f389f898e0569d34eee5f4",
+        "mateuzkl-86/data/monsters/quests/svargrond_arena/scrapper/the_hag.lua": "46a6932ac326d7ecf8e14612f737386b",
+        "mateuzkl-86/data/monsters/quests/svargrond_arena/warlord/darakan_the_executioner.lua": "419f1df164b4269ebecc5514ceb7fcca",
+        "mateuzkl-86/data/monsters/quests/svargrond_arena/warlord/deathbringer.lua": "d572113d9e091d4f97f4bf35438c43bd",
+        "mateuzkl-86/data/monsters/quests/svargrond_arena/warlord/fallen_mooh'tah_master_ghar.lua": "2665064fa18a27e4c8976b054409631c",
+        "mateuzkl-86/data/monsters/quests/svargrond_arena/warlord/gnorre_chyllson.lua": "5f03dd479a01d2a24f1afb3b7e2b151a",
+        "mateuzkl-86/data/monsters/quests/svargrond_arena/warlord/norgle_glacierbeard.lua": "3c88d3fea45bf2fd0ccd797d00921d6d",
+        "mateuzkl-86/data/monsters/quests/svargrond_arena/warlord/svoren_the_mad.lua": "b84c27d83facc06dab8b885f528a661a",
+        "mateuzkl-86/data/monsters/quests/svargrond_arena/warlord/the_masked_marauder.lua": "e441e16d71ceaa4017d545c4756d7c84",
+        "mateuzkl-86/data/monsters/quests/svargrond_arena/warlord/the_obliverator.lua": "ae5e2743b7d72fdfb6991485eaf3d513",
+        "mateuzkl-86/data/monsters/quests/svargrond_arena/warlord/the_pit_lord.lua": "00f89b600206384fc9fb371109685e78",
+        "mateuzkl-86/data/monsters/quests/svargrond_arena/warlord/webster.lua": "6d31fe0db3ed9e5fd193264fee557bbb",
+        "mateuzkl-86/data/npc/crystalserver/quests/halvar.lua": "e7eddfa490e56fc95862b15b51e2654e",
+        "mateuzkl-86/data/scripts/actions/quests/a149_svargrond_arena_trophy.lua": "d9dc11c4e14956a522d81e46755fb8e4",
+        "mateuzkl-86/data/scripts/actions/quests/quests.lua": "02e430e4650790458dcf227cebd2c0b3",
+        "mateuzkl-86/data/scripts/creaturescripts/others/a149_svargrond_arena_kill.lua": "73eabed1029aad5c4502142d6349fdb6",
+        "mateuzkl-86/data/scripts/movements/quests/a149_svargrond_arena.lua": "1bc7f29ddc54ad851974e054df98a8dd",
+        "mateuzkl-86/data/startup/tables/door_quest.lua": "4b06a63555a9f2dbf4786b71e463efe4",
+        "tools/prover/prover_fixture.py": "43d9e567391597809a9d235bccad7105",
+        "tools/prover/session_recovery.py": "1fc4ea273e80f7a47c6d751723c9324f"
+      },
+      "log": "finish-drive/reprove2_probe_barbarian_arena_20261116_20261213.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_barbarian_arena_20261116.py",
+      "probe_md5": "15a50378a2f51e1b30c443dbb3a10b55",
+      "result": "93/93",
+      "run": "reprove2-20261213"
+    },
+    "barbarian-axe:claim": {
+      "commit": "534245b6",
+      "date": "2026-12-14",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/grounded_batch_a.lua": "a35f12d6e315bac6843e326b55fde589",
+        "mateuzkl-86/data/scripts/actions/quests/quests.lua": "02e430e4650790458dcf227cebd2c0b3"
+      },
+      "log": "finish-drive/reprove3_grounded_batch_a_20261212_20261213.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/grounded_batch_a_20261212.py",
+      "probe_md5": "e8c078c63c189d65d6a3a1a91ac3b921",
+      "result": "44/44",
+      "run": "reprove3-20261213"
+    },
+    "beregar:justice-ring": {
+      "commit": "cba9afb8",
+      "date": "2026-12-15",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/non_container_quests.lua": "9f9d132e8bb9b09de9fa5e9f8c1730eb"
+      },
+      "log": "quest-hourly/heldlegs_run826.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/held_legs_20261212.py",
+      "probe_md5": "4546d33f6e40b864400556eb4e098bd5",
+      "result": "26/26",
+      "run": "run826"
+    },
+    "berserker-treasure:claim": {
+      "commit": "534245b6",
+      "date": "2026-12-14",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/grounded_batch_a.lua": "a35f12d6e315bac6843e326b55fde589",
+        "mateuzkl-86/data/scripts/actions/quests/quests.lua": "02e430e4650790458dcf227cebd2c0b3"
+      },
+      "log": "finish-drive/reprove3_grounded_batch_a_20261212_20261213.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/grounded_batch_a_20261212.py",
+      "probe_md5": "e8c078c63c189d65d6a3a1a91ac3b921",
+      "result": "44/44",
+      "run": "reprove3-20261213"
+    },
+    "blackknight:full-chain": {
+      "commit": "00394eaa",
+      "date": "2026-12-14",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/non_container_quests.lua": "9f9d132e8bb9b09de9fa5e9f8c1730eb",
+        "mateuzkl-86/data/scripts/creaturescripts/others/black_knight_quest_kill.lua": "5e5f5923382f9f2c87d40c1cf36cdece",
+        "tools/prover/session_recovery.py": "1fc4ea273e80f7a47c6d751723c9324f"
+      },
+      "log": "quest-hourly/blackknight_run798.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_bk.py",
+      "probe_md5": "9f3a26dddd560f48ad397633a2cdd094",
+      "result": "12/12",
+      "run": "run798"
+    },
+    "blood-brothers:baking-chain": {
+      "commit": "445f737d",
+      "date": "2026-12-14",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/others/create_bread.lua": "b8c6fc8e25afa1a5b4d35c550cad005b"
+      },
+      "log": "finish-drive/blood_garlic_20261214_take2.log",
+      "probe": "tools/prover/absent_wire_20261212.py",
+      "probe_md5": "4d7458aebd7370d9a264cae8bbea161a",
+      "result": "2/2",
+      "run": "blood-garlic-20261214"
+    },
+    "bloodherb:full-chain": {
+      "commit": "aa327737",
+      "date": "2026-12-13",
+      "files": {
+        "mateuzkl-86/data/npc/crystalserver/quests/wyda.lua": "3e5389afd8dcbb4397ad77525cd3d5c8",
+        "mateuzkl-86/data/npc/scripts/Wyda.lua": "828dde54627469bd23a74efbc92ef9af",
+        "tools/prover/session_recovery.py": "1fc4ea273e80f7a47c6d751723c9324f"
+      },
+      "log": "finish-drive/reprove_b21_20261213.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_bh.py",
+      "probe_md5": "13cd854958d42d9505787903e719c8dd",
+      "result": "12/12",
+      "run": "reprove-push-20261213"
+    },
+    "children-revolution:dialogue-chest-unify": {
+      "commit": "445f737d",
+      "date": "2026-12-14",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/ch_children_chest_poison_grease.lua": "a781eb8a4cd317efcaa83e30f2e7135f"
+      },
+      "log": "finish-drive/blood_garlic_20261214_take2.log",
+      "probe": "tools/prover/absent_wire_20261212.py",
+      "probe_md5": "4d7458aebd7370d9a264cae8bbea161a",
+      "result": "4/4",
+      "run": "blood-garlic-20261214"
+    },
+    "darashia-dragon:claim": {
+      "commit": "cba9afb8",
+      "date": "2026-12-15",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/conflict_settled.lua": "006e151721fe9f47c29ce539e012fdbd"
+      },
+      "log": "quest-hourly/conflict_settled_run820_take2.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/conflict_settled_20261212.py",
+      "probe_md5": "6f6b2b41e532d86862382952bf6082aa",
+      "result": "93/93",
+      "run": "run820"
+    },
+    "dark-armor:claim": {
+      "commit": "cba9afb8",
+      "date": "2026-12-15",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/conflict_settled.lua": "006e151721fe9f47c29ce539e012fdbd"
+      },
+      "log": "quest-hourly/conflict_settled_run820_take2.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/conflict_settled_20261212.py",
+      "probe_md5": "6f6b2b41e532d86862382952bf6082aa",
+      "result": "93/93",
+      "run": "run820"
+    },
+    "demon-oak:entrance-kick": {
+      "commit": "f7569038",
+      "date": "2026-12-19",
+      "files": {
+        "mateuzkl-86/data/scripts/movements/others/demon_oak_entrance.lua": "46274994322dd3491d46341b3ae4cf9f"
+      },
+      "log": "quest-hourly/probe_demon_oak_entrance_run914.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_demon_oak_entrance_20261219.py",
+      "probe_md5": "07f42b76f0e3ce793acbb3661725234f",
+      "result": "5/5",
+      "run": "run914"
+    },
+    "demon-oak:full-fight": {
+      "commit": "71b5d36a",
+      "date": "2026-12-20",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/large/demon_oak.lua": "98233496ec695d1d4a74e65c09c7a2b6",
+        "mateuzkl-86/data/scripts/movements/others/demon_oak_entrance.lua": "46274994322dd3491d46341b3ae4cf9f"
+      },
+      "log": "quest-hourly/demon_oak_fullfight_run923_take7.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_demon_oak_fullfight_20261219.py",
+      "probe_md5": "11d5d4e19d9f06b363af9ef3c1e225c3",
+      "result": "8/8",
+      "run": "run923"
+    },
+    "demon-oak:reward-1of4": {
+      "commit": "cba9afb8",
+      "date": "2026-12-15",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/large/demon_oak_gravestone.lua": "25b0b1ec0b89a864b7bad6fefecdb95a",
+        "mateuzkl-86/data/scripts/actions/quests/large/demon_oak_reward.lua": "61d5ce603adadaa91bbd9ca22f184ae0"
+      },
+      "log": "quest-hourly/heldlegs_run826.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/held_legs_20261212.py",
+      "probe_md5": "4546d33f6e40b864400556eb4e098bd5",
+      "result": "26/26",
+      "run": "run826"
+    },
+    "djinn-war:lamp-exchange": {
+      "commit": "cba9afb8",
+      "date": "2026-12-15",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/non_container_quests.lua": "9f9d132e8bb9b09de9fa5e9f8c1730eb"
+      },
+      "log": "quest-hourly/heldlegs_run826.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/held_legs_20261212.py",
+      "probe_md5": "4546d33f6e40b864400556eb4e098bd5",
+      "result": "26/26",
+      "run": "run826"
+    },
+    "djinn-war:tower-doors": {
+      "commit": "aa327737",
+      "date": "2026-12-13",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/others/doors.lua": "91e6cf2d3c3c1a1bfce1712ebc363718",
+        "mateuzkl-86/data/scripts/movements/others/closing_door.lua": "67f9237f8c0252293a62bea3c9f6235b"
+      },
+      "log": "finish-drive/reprove2_quest_lint_fixes_20261213_20261213.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/quest_lint_fixes_20261213.py",
+      "probe_md5": "c1a9025ba28c143f4c9224a337f2cef4",
+      "result": "29/29",
+      "run": "reprove2-20261213"
+    },
+    "double-hero:full-chain": {
+      "commit": "02681726",
+      "date": "2026-12-14",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/quests.lua": "02e430e4650790458dcf227cebd2c0b3",
+        "tools/prover/prover_fixture.py": "43d9e567391597809a9d235bccad7105",
+        "tools/prover/session_recovery.py": "1fc4ea273e80f7a47c6d751723c9324f"
+      },
+      "log": "finish-drive/reprove3_probe_double_hero_20261119_20261213.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_double_hero_20261119.py",
+      "probe_md5": "ef88609bce1fc116a7387db7a2153bb6",
+      "result": "14/14",
+      "run": "reprove3-20261213"
+    },
+    "dragon-tower:claim": {
+      "commit": "cba9afb8",
+      "date": "2026-12-15",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/conflict_settled.lua": "006e151721fe9f47c29ce539e012fdbd"
+      },
+      "log": "quest-hourly/conflict_settled_run820_take2.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/conflict_settled_20261212.py",
+      "probe_md5": "6f6b2b41e532d86862382952bf6082aa",
+      "result": "93/93",
+      "run": "run820"
+    },
+    "dreamers-challenge:reward-choose-one": {
+      "commit": "aa327737",
+      "date": "2026-12-13",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/choose_one_rewards.lua": "ff42da824a970af941c657f19bad5ee9"
+      },
+      "log": "finish-drive/reprove2_orphan_choose_one_20261212_20261213.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/orphan_choose_one_20261212.py",
+      "probe_md5": "fd1404c7b1f50f7b7cf4fce8192b8186",
+      "result": "5/5",
+      "run": "reprove2-20261213"
+    },
+    "edron-goblin:claim": {
+      "commit": "0506fa69",
+      "date": "2026-12-14",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/grounded_batch_a.lua": "a35f12d6e315bac6843e326b55fde589",
+        "mateuzkl-86/data/scripts/actions/quests/quests.lua": "02e430e4650790458dcf227cebd2c0b3"
+      },
+      "log": "finish-drive/reprove3_grounded_edron_only_20261213_20261213.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/grounded_edron_only_20261213.py",
+      "probe_md5": "d9b9de44f3a2ae0c552f8110e730cd8b",
+      "result": "8/8",
+      "run": "reprove3-20261213"
+    },
+    "elemental-spheres:arkulius-dialogue": {
+      "commit": "445f737d",
+      "date": "2026-12-14",
+      "files": {
+        "mateuzkl-86/data/npc/crystalserver/shops/mixed/arkulius.lua": "17676c76a65ee3b382b177944454c582"
+      },
+      "log": "finish-drive/blood_garlic_20261214_take2.log",
+      "probe": "tools/prover/absent_wire_20261212.py",
+      "probe_md5": "4d7458aebd7370d9a264cae8bbea161a",
+      "result": "3/3",
+      "run": "blood-garlic-20261214"
+    },
+    "elephant-tusk:claim": {
+      "commit": "cba9afb8",
+      "date": "2026-12-15",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/conflict_settled.lua": "006e151721fe9f47c29ce539e012fdbd"
+      },
+      "log": "quest-hourly/conflict_settled_run820_take2.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/conflict_settled_20261212.py",
+      "probe_md5": "6f6b2b41e532d86862382952bf6082aa",
+      "result": "93/93",
+      "run": "run820"
+    },
+    "emperors-cookies:grounded-claim": {
+      "commit": "cba9afb8",
+      "date": "2026-12-15",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/grounded_batch_c.lua": "50c7723d47feac070062ca7200fcb673"
+      },
+      "log": "quest-hourly/emperor_panpipe_run821.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/emperor_panpipe_settle_20261213.py",
+      "probe_md5": "76a41ff9e24af1564754869da2a40b0a",
+      "result": "51/51",
+      "run": "run821"
+    },
+    "emperors-cookies:locked-doors": {
+      "commit": "7a397536",
+      "date": "2026-12-14",
+      "files": {
+        "mateuzkl-86/data/cache/maps/World.tfsmc": "03704c5704607f23d39826c02f7b3c1a",
+        "mateuzkl-86/data/world/World.otbm": "5f15d83a141db8af68ea596ecdf391ea"
+      },
+      "log": "quest-hourly/stamp_batch_run797.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/map_stamp_batch_20261212.py",
+      "probe_md5": "4f67e43df87a0c52e59f0f5de246b9b5",
+      "result": "19/19",
+      "run": "run797"
+    },
+    "explorer-brooch:grounded-setter": {
+      "commit": "cba9afb8",
+      "date": "2026-12-15",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/grounded_batch_c.lua": "50c7723d47feac070062ca7200fcb673"
+      },
+      "log": "quest-hourly/emperor_panpipe_run821.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/emperor_panpipe_settle_20261213.py",
+      "probe_md5": "76a41ff9e24af1564754869da2a40b0a",
+      "result": "51/51",
+      "run": "run821"
+    },
+    "explorer-society:brooch-handin": {
+      "commit": "cba9afb8",
+      "date": "2026-12-15",
+      "files": {
+        "mateuzkl-86/data/anti_advertising.lua": "1b14c851a3a9aa1ef306646aafeb9fd7",
+        "mateuzkl-86/data/npc/crystalserver/shops/mixed/mortimer.lua": "46a3288d398fe437dc6d5c02f0516499"
+      },
+      "log": "quest-hourly/heldlegs_run826.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/held_legs_20261212.py",
+      "probe_md5": "4546d33f6e40b864400556eb4e098bd5",
+      "result": "26/26",
+      "run": "run826"
+    },
+    "explorer-society:full-chain": {
+      "commit": "cba9afb8",
+      "date": "2026-12-15",
+      "files": {
+        "mateuzkl-86/data/npc/crystalserver/shops/mixed/angus.lua": "7c2cad9565c32d0b99affa495f8fdfeb",
+        "mateuzkl-86/data/npc/crystalserver/shops/mixed/lurik.lua": "125a2925cda30c01f741b376b0974ada",
+        "mateuzkl-86/data/npc/crystalserver/shops/mixed/mortimer.lua": "46a3288d398fe437dc6d5c02f0516499",
+        "mateuzkl-86/data/npc/crystalserver/shops/mixed/uzgod.lua": "5925ebb9288bf3b2b1bd3bf0e07c2242",
+        "mateuzkl-86/data/scripts/actions/quests/explorer_society_botanist.lua": "56c6d30fb94fea56c30c1e3b17dcf8c7",
+        "mateuzkl-86/data/scripts/actions/quests/explorer_society_butterfly.lua": "8a80669a6982b3144a5b9ca842aa1fb2",
+        "mateuzkl-86/data/scripts/actions/quests/explorer_society_ectoplasm.lua": "cd1e71c4fd393b69f186ed5e60f2e591",
+        "mateuzkl-86/data/scripts/actions/quests/explorer_society_icicle.lua": "6b62ff0e9d446bd7b5f63e680eefdd8b",
+        "mateuzkl-86/data/scripts/actions/quests/explorer_society_tracing_paper.lua": "9c27ac805c78f7eb4ec951bc53553900",
+        "mateuzkl-86/data/scripts/actions/quests/p1p2_explorer_society_items.lua": "cb0726dca6b1f6fd5727ef3dabfd18e8",
+        "mateuzkl-86/data/scripts/movements/quests/explorer_society_carving_teleport.lua": "b6dea777cbe6e33330f1f45720e1c4c4",
+        "tools/prover/prover_client.py": "7fc95790aeae4f11443f45b33f575064",
+        "tools/prover/prover_fixture.py": "43d9e567391597809a9d235bccad7105",
+        "tools/prover/session_recovery.py": "1fc4ea273e80f7a47c6d751723c9324f"
+      },
+      "log": "quest-hourly/es_run824.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/pass2f_explorer_society.py",
+      "probe_md5": "f8a7a8ea1ba1f2902c06d900c8407622",
+      "result": "182/182",
+      "run": "run824"
+    },
+    "fathersburden:gm-door-access": {
+      "commit": "aa327737",
+      "date": "2026-12-13",
+      "files": {
+        "mateuzkl-86/data/scripts/movements/others/closing_door.lua": "67f9237f8c0252293a62bea3c9f6235b",
+        "prover-server/tree/data/scripts/movements/others/closing_door.lua": "67f9237f8c0252293a62bea3c9f6235b",
+        "tools/prover/prover_fixture.py": "43d9e567391597809a9d235bccad7105",
+        "tools/prover/session_recovery.py": "1fc4ea273e80f7a47c6d751723c9324f"
+      },
+      "log": "finish-drive/reprove2_probe_gm_door_fix3_20261115_20261213.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_gm_door_fix3_20261115.py",
+      "probe_md5": "02d141f5c9e9c3869e7a7ad812447502",
+      "result": "23/23",
+      "run": "reprove2-20261213"
+    },
+    "fire-axe:grounded-claim": {
+      "commit": "20836ff3",
+      "date": "2026-12-12",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/grounded_batch_b.lua": "aecc93c92dd060fb83de149819e6eb5f"
+      },
+      "log": "finish-drive/grounded_batch_b_prover.log",
+      "probe": "finish-drive/probe_batchb_grounded_20261212.py",
+      "probe_md5": "76190667e1157673d3bd380e99f3bbb1",
+      "result": "52/53 (time-elven second-denied empty on mob death; passed prior run same session)",
+      "run": "batchb-20261212"
+    },
+    "fireaxe:chest-mechanism": {
+      "commit": "d733da3a",
+      "date": "2026-12-14",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/fire_axe.lua": "b7f03d600cbf8209000e07eab700f955",
+        "quest-hourly/fire_axe_diag2_run345.py": "7af2669c9e7aab142531bfd8dfedd78c",
+        "tools/prover/prover_client.py": "7fc95790aeae4f11443f45b33f575064",
+        "tools/prover/prover_fixture.py": "43d9e567391597809a9d235bccad7105",
+        "tools/prover/prover_lib.py": "15190db33ccd8b5f95a2450a7c4da455"
+      },
+      "log": "finish-drive/reprove4r_fireaxe_chest.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "quest-hourly/fire_axe_diag3_run345.py",
+      "probe_md5": "aae117c4ccb9f59f5c4faeabfbeea02f",
+      "result": "10/10",
+      "run": "reprove4-20261213"
+    },
+    "fireaxe:dl-spawns": {
+      "commit": "1661e507",
+      "date": "2026-12-19",
+      "files": {
+        "mateuzkl-86/data/world/world-spawn.xml": "5aa6e3a038de207757708b43e6a6408a",
+        "tools/prover/prover_client.py": "7fc95790aeae4f11443f45b33f575064",
+        "tools/prover/prover_lib.py": "15190db33ccd8b5f95a2450a7c4da455"
+      },
+      "log": "quest-hourly/fireaxe_dl_run916.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_fire_axe_dl_spawns.py",
+      "probe_md5": "60aa0962899f40c90ff4abe2004d2dcc",
+      "result": "83/83",
+      "run": "run916"
+    },
+    "fishing-box:stamp-claim": {
+      "commit": "7a397536",
+      "date": "2026-12-14",
+      "files": {
+        "mateuzkl-86/data/cache/maps/World.tfsmc": "03704c5704607f23d39826c02f7b3c1a",
+        "mateuzkl-86/data/world/World.otbm": "5f15d83a141db8af68ea596ecdf391ea"
+      },
+      "log": "quest-hourly/stamp_batch_run797.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/map_stamp_batch_20261212.py",
+      "probe_md5": "4f67e43df87a0c52e59f0f5de246b9b5",
+      "result": "19/19",
+      "run": "run797"
+    },
+    "foolish:kitty-basket-bozo": {
+      "commit": "445f737d",
+      "date": "2026-12-14",
+      "files": {
+        "mateuzkl-86/data/monsters/mammals/kitty.lua": "6d8b3a156dba6f874ddd29899867b089"
+      },
+      "log": "finish-drive/blood_garlic_20261214_take2.log",
+      "probe": "tools/prover/absent_wire_20261212.py",
+      "probe_md5": "4d7458aebd7370d9a264cae8bbea161a",
+      "result": "2/2",
+      "run": "blood-garlic-20261214"
+    },
+    "formorgar:paper-tylaf": {
+      "commit": "445f737d",
+      "date": "2026-12-14",
+      "files": {
+        "mateuzkl-86/data/npc/crystalserver/quests/hjaern.lua": "f900e9f1d6ee7659752dda0df3d2f3b3"
+      },
+      "log": "finish-drive/blood_garlic_20261214_take2.log",
+      "probe": "tools/prover/absent_wire_20261212.py",
+      "probe_md5": "4d7458aebd7370d9a264cae8bbea161a",
+      "result": "3/3",
+      "run": "blood-garlic-20261214"
+    },
+    "hot-cuisine:jean-pierre-spawn": {
+      "commit": "1661e507",
+      "date": "2026-12-19",
+      "files": {
+        "mateuzkl-86/data/scripts/globalevents/seasonal_events.lua": "f9f1a032e3742c65a7b9379d760c2fcb",
+        "mateuzkl-86/data/world/world-spawn.xml": "5aa6e3a038de207757708b43e6a6408a",
+        "prover-server/start-tfs.sh": "21be2a6814f658487835656244263a31"
+      },
+      "log": "quest-hourly/hotcuisine_run916.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_hot_cuisine_20261213.py",
+      "probe_md5": "fa7c66abcd5aba71378f5ecd8a473813",
+      "result": "2/2",
+      "run": "run916"
+    },
+    "hydra-egg:full-chain": {
+      "commit": "aa327737",
+      "date": "2026-12-13",
+      "files": {
+        "mateuzkl-86/data/XML/quests.xml": "bab4a2bb0d379560f06e8ca03415718b",
+        "mateuzkl-86/data/scripts/actions/quests/hydra_egg.lua": "641a8c3d53faf05ccb710b73f086377c",
+        "tools/prover/prover_fixture.py": "43d9e567391597809a9d235bccad7105",
+        "tools/prover/session_recovery.py": "1fc4ea273e80f7a47c6d751723c9324f"
+      },
+      "log": "finish-drive/reprove2_probe_hydra_egg_20261116_20261213.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_hydra_egg_20261116.py",
+      "probe_md5": "03600b77879ef3e2049418ad41de1f9c",
+      "result": "12/12",
+      "run": "reprove2-20261213"
+    },
+    "inukaya:capacity": {
+      "commit": "aa327737",
+      "date": "2026-12-13",
+      "files": {
+        "mateuzkl-86/data/XML/quests.xml": "bab4a2bb0d379560f06e8ca03415718b",
+        "mateuzkl-86/data/scripts/actions/quests/p1p2_inukaya_chest.lua": "146ad7f704943548718aef7f58f9e01d",
+        "tools/prover/prover_fixture.py": "43d9e567391597809a9d235bccad7105",
+        "tools/prover/session_recovery.py": "1fc4ea273e80f7a47c6d751723c9324f"
+      },
+      "log": "finish-drive/reprove2_probe_capacity_inukaya6_20261213.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_capacity_inukaya6.py",
+      "probe_md5": "ff025152853d508c701c5867ce6dd755",
+      "result": "15/15",
+      "run": "reprove2-20261213"
+    },
+    "iron-hammer:claim": {
+      "commit": "534245b6",
+      "date": "2026-12-14",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/grounded_batch_a.lua": "a35f12d6e315bac6843e326b55fde589",
+        "mateuzkl-86/data/scripts/actions/quests/quests.lua": "02e430e4650790458dcf227cebd2c0b3"
+      },
+      "log": "finish-drive/reprove3_grounded_batch_a_20261212_20261213.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/grounded_batch_a_20261212.py",
+      "probe_md5": "e8c078c63c189d65d6a3a1a91ac3b921",
+      "result": "44/44",
+      "run": "reprove3-20261213"
+    },
+    "isle:proof4": {
+      "commit": "aa327737",
+      "date": "2026-12-13",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/p1p2_isle_of_evil.lua": "572ed3efdfc19dced4341159da59863e"
+      },
+      "log": "finish-drive/reprove_b13_20261213.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/isle_proof4_20261109.py",
+      "probe_md5": "9d3e70f0e430a4ad4fcc0d88f1733a3e",
+      "result": "13/13",
+      "run": "reprove-push-20261213"
+    },
+    "killing:crocodile-natural": {
+      "commit": "a977f106",
+      "date": "2026-12-19",
+      "files": {
+        "mateuzkl-86/data/lib/functions/killing_in_the_name_of.lua": "aa054b28ca3fb1ac3cc0d9b3be3dde9e",
+        "mateuzkl-86/data/scripts/creaturescripts/others/killing_in_the_name_of.lua": "4cc773acae91cee795676475d84197bb"
+      },
+      "log": "quest-hourly/probe_grizzly_croc_run911b.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_grizzly_croc_natural_20261219.py",
+      "probe_md5": "e10f2b0f05c4a44810edd0384d343e4e",
+      "result": "4/4",
+      "run": "run911"
+    },
+    "killing:snapper-tp": {
+      "commit": "445f737d",
+      "date": "2026-12-14",
+      "files": {
+        "mateuzkl-86/data/scripts/movements/quests/killing_snapper_boss.lua": "d846823ea17957b778793fd13cd642ba"
+      },
+      "log": "finish-drive/blood_garlic_20261214_take2.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/absent_wire_20261212.py",
+      "probe_md5": "4d7458aebd7370d9a264cae8bbea161a",
+      "result": "2/2",
+      "run": "blood-garlic-20261214"
+    },
+    "koshei:amulet-parts": {
+      "commit": "aa327737",
+      "date": "2026-12-13",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/quests.lua": "02e430e4650790458dcf227cebd2c0b3",
+        "tools/prover/prover_fixture.py": "43d9e567391597809a9d235bccad7105",
+        "tools/prover/session_recovery.py": "1fc4ea273e80f7a47c6d751723c9324f"
+      },
+      "log": "finish-drive/reprove2_probe_koshei_parts_20261119_20261213.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_koshei_parts_20261119.py",
+      "probe_md5": "33fa7c41c0ff31000eb4cb67401823ed",
+      "result": "16/16",
+      "run": "reprove2-20261213"
+    },
+    "koshei:amulet-parts-2001": {
+      "commit": "2b7f23a6",
+      "date": "2026-12-14",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/non_container_quests.lua": "9f9d132e8bb9b09de9fa5e9f8c1730eb",
+        "tools/prover/prover_fixture.py": "43d9e567391597809a9d235bccad7105",
+        "tools/prover/session_recovery.py": "1fc4ea273e80f7a47c6d751723c9324f"
+      },
+      "log": "quest-hourly/koshei2001_run799.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_koshei_3062_3064_20261119.py",
+      "probe_md5": "ee7ea326f8f9ea3b38cd66a4555a6c7f",
+      "result": "16/16",
+      "run": "run799"
+    },
+    "koshei:boss-gate": {
+      "commit": "aa327737",
+      "date": "2026-12-13",
+      "files": {
+        "mateuzkl-86/data/npc/crystalserver/shops/buy/a_sweaty_cyclops.lua": "5b54cb08e6cafb616c23ae20ca91f578",
+        "mateuzkl-86/data/scripts/actions/quests/koshei_boss.lua": "4abf15f6b8891d5d8af41779bcde47bc",
+        "mateuzkl-86/data/startup/tables/door_quest.lua": "4b06a63555a9f2dbf4786b71e463efe4",
+        "prover-server/tree/data/scripts/talkactions/test/test_gatekv.lua": "c923c4fe745373329b9f7357557a2301",
+        "prover-server/tree/data/scripts/talkactions/test/test_setstorage.lua": "1e1123db7cfd53a8701ec69138ce534c",
+        "tools/prover/prover_lib.py": "15190db33ccd8b5f95a2450a7c4da455"
+      },
+      "log": "finish-drive/reprove2_probe_koshei_bossgate_20261119_20261213.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_koshei_bossgate_20261119.py",
+      "probe_md5": "3bf75ef79be9759f2456fe6e9cc22470",
+      "result": "5/5",
+      "run": "reprove2-20261213"
+    },
+    "koshei:reward-door": {
+      "commit": "445f737d",
+      "date": "2026-12-14",
+      "files": {
+        "mateuzkl-86/data/startup/tables/door_quest.lua": "4b06a63555a9f2dbf4786b71e463efe4"
+      },
+      "log": "finish-drive/blood_garlic_20261214_take2.log",
+      "probe": "tools/prover/absent_wire_20261212.py",
+      "probe_md5": "4d7458aebd7370d9a264cae8bbea161a",
+      "result": "2/2",
+      "run": "blood-garlic-20261214"
+    },
+    "koshei:switch-positive": {
+      "commit": "aa327737",
+      "date": "2026-12-13",
+      "files": {
+        "prover-server/tree/data/scripts/actions/quests/koshei_switch.lua": "3d70b769dc855f34e87cfc81c865e9ce",
+        "tools/prover/prover_fixture.py": "43d9e567391597809a9d235bccad7105",
+        "tools/prover/session_recovery.py": "1fc4ea273e80f7a47c6d751723c9324f"
+      },
+      "log": "finish-drive/reprove2_probe_koshei_switch_20261119_20261213.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_koshei_switch_20261119.py",
+      "probe_md5": "aaec23fa74a769300089cfa4d5d0149a",
+      "result": "18/18",
+      "run": "reprove2-20261213"
+    },
+    "medusa-shield:full-chain": {
+      "commit": "aa327737",
+      "date": "2026-12-13",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/quests.lua": "02e430e4650790458dcf227cebd2c0b3",
+        "tools/prover/prover_fixture.py": "43d9e567391597809a9d235bccad7105",
+        "tools/prover/session_recovery.py": "1fc4ea273e80f7a47c6d751723c9324f"
+      },
+      "log": "finish-drive/reprove2_probe_medusa_shield_20261119_20261213.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_medusa_shield_20261119.py",
+      "probe_md5": "9af4a84a8814139082f0500814648571",
+      "result": "11/11",
+      "run": "reprove2-20261213"
+    },
+    "new-frontier:trap-single-advance": {
+      "commit": "cba9afb8",
+      "date": "2026-12-15",
+      "files": {
+        "mateuzkl-86/data/scripts/movements/quests/new_frontier_prison_trap.lua": "c86faee74a351ad6a3d5f42ed078b7df"
+      },
+      "log": "quest-hourly/heldlegs_run826.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/held_legs_20261212.py",
+      "probe_md5": "4546d33f6e40b864400556eb4e098bd5",
+      "result": "26/26",
+      "run": "run826"
+    },
+    "oracle:off": {
+      "commit": "d733da3a",
+      "date": "2026-12-14",
+      "files": {
+        "mateuzkl-86/data/npc/crystalserver/quests/the_oracle.lua": "d90bb5449d874f2d049b63c4aed786c4",
+        "mateuzkl-86/data/scripts/talkactions/god/server/iod.lua": "4f5348a3cd1ce727a176d48efae7c116",
+        "tools/prover/prover_client.py": "7fc95790aeae4f11443f45b33f575064",
+        "tools/prover/prover_fixture.py": "43d9e567391597809a9d235bccad7105",
+        "tools/prover/session_recovery.py": "1fc4ea273e80f7a47c6d751723c9324f"
+      },
+      "log": "finish-drive/reprove4_oracle_off.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_flags.py",
+      "probe_md5": "8100b90e93fd3773dedce0b3217f1f90",
+      "result": "11/11",
+      "run": "reprove4-20261213"
+    },
+    "oracle:on": {
+      "commit": "d733da3a",
+      "date": "2026-12-14",
+      "files": {
+        "tools/prover/pass2a_annihilator.py": "7b7ba6e7810f51a1fe4870e35760fa7c",
+        "tools/prover/prover_client.py": "7fc95790aeae4f11443f45b33f575064",
+        "tools/prover/prover_fixture.py": "43d9e567391597809a9d235bccad7105",
+        "tools/prover/session_recovery.py": "1fc4ea273e80f7a47c6d751723c9324f"
+      },
+      "log": "finish-drive/reprove4s_oracle_on.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_flags.py",
+      "probe_md5": "8100b90e93fd3773dedce0b3217f1f90",
+      "result": "8/8",
+      "run": "reprove4-20261213"
+    },
+    "orc-fortress:claim": {
+      "commit": "534245b6",
+      "date": "2026-12-14",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/grounded_batch_a.lua": "a35f12d6e315bac6843e326b55fde589",
+        "mateuzkl-86/data/scripts/actions/quests/quests.lua": "02e430e4650790458dcf227cebd2c0b3"
+      },
+      "log": "finish-drive/reprove3_grounded_batch_a_20261212_20261213.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/grounded_batch_a_20261212.py",
+      "probe_md5": "e8c078c63c189d65d6a3a1a91ac3b921",
+      "result": "44/44",
+      "run": "reprove3-20261213"
+    },
+    "orc-fortress:knightarmor-second-denied": {
+      "commit": "cba9afb8",
+      "date": "2026-12-15",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/grounded_batch_a.lua": "a35f12d6e315bac6843e326b55fde589"
+      },
+      "log": "quest-hourly/heldlegs_run826.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/held_legs_20261212.py",
+      "probe_md5": "4546d33f6e40b864400556eb4e098bd5",
+      "result": "26/26",
+      "run": "run826"
+    },
+    "ornamented-shield:grounded-claim": {
+      "commit": "cba9afb8",
+      "date": "2026-12-15",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/grounded_batch_c.lua": "50c7723d47feac070062ca7200fcb673"
+      },
+      "log": "quest-hourly/emperor_panpipe_run821.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/emperor_panpipe_settle_20261213.py",
+      "probe_md5": "76a41ff9e24af1564754869da2a40b0a",
+      "result": "51/51",
+      "run": "run821"
+    },
+    "panpipe:grounded-claim": {
+      "commit": "cba9afb8",
+      "date": "2026-12-15",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/grounded_batch_c.lua": "50c7723d47feac070062ca7200fcb673"
+      },
+      "log": "quest-hourly/emperor_panpipe_run821.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/emperor_panpipe_settle_20261213.py",
+      "probe_md5": "76a41ff9e24af1564754869da2a40b0a",
+      "result": "51/51",
+      "run": "run821"
+    },
+    "panpipe:key4055-rock": {
+      "commit": "cba9afb8",
+      "date": "2026-12-15",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/grounded_batch_c.lua": "50c7723d47feac070062ca7200fcb673"
+      },
+      "log": "quest-hourly/emperor_panpipe_run821.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/emperor_panpipe_settle_20261213.py",
+      "probe_md5": "76a41ff9e24af1564754869da2a40b0a",
+      "result": "51/51",
+      "run": "run821"
+    },
+    "paradox-tower:entry-negative": {
+      "commit": "cba9afb8",
+      "date": "2026-12-15",
+      "files": {
+        "mateuzkl-86/data/scripts/movements/quests/paradox_entrance.lua": "8ff80266882fe77427d7d66c76be405e"
+      },
+      "log": "quest-hourly/heldlegs_run826.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/held_legs_20261212.py",
+      "probe_md5": "4546d33f6e40b864400556eb4e098bd5",
+      "result": "26/26",
+      "run": "run826"
+    },
+    "paradox-tower:entry-positive": {
+      "commit": "0506fa69",
+      "date": "2026-12-14",
+      "files": {
+        "mateuzkl-86/data/scripts/movements/quests/paradox_entrance.lua": "8ff80266882fe77427d7d66c76be405e"
+      },
+      "log": "finish-drive/reprove3_probe_paradox_positive_20261213_20261213.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_paradox_positive_20261213.py",
+      "probe_md5": "60dc72f9928a810e0bba755b1fdf84d0",
+      "result": "27/27",
+      "run": "reprove3-20261213"
+    },
+    "paradox-tower:riddler-seals": {
+      "commit": "f10c1124",
+      "date": "2026-12-20",
+      "files": {
+        "mateuzkl-86/data/XML/quests.xml": "fb17585913ec747bc121a08706dda827",
+        "mateuzkl-86/data/npc/crystalserver/quests/riddler.lua": "51cbecd7dd5f21783203b91f240e4b79"
+      },
+      "log": "quest-hourly/probe_riddler_run926.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_paradox_riddler_20261220.py",
+      "probe_md5": "da595cfecde4d4f2acbf1e8e63b4e2fb",
+      "result": "7/7",
+      "run": "run926"
+    },
+    "paradox-tower:switches": {
+      "commit": "ff158736",
+      "date": "2026-12-20",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/paradox_tower_switches.lua": "865b6ce9058c1b7f3ca52b7c1ffd92cf"
+      },
+      "log": "quest-hourly/paradox_switches_run925.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_paradox_switches_20261220.py",
+      "probe_md5": "9f3511194e61ef873019bd71bb4d1a0f",
+      "result": "33/33",
+      "run": "run925"
+    },
+    "paradox:reward-choose2": {
+      "commit": "cba9afb8",
+      "date": "2026-12-15",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/conflict_settled.lua": "006e151721fe9f47c29ce539e012fdbd"
+      },
+      "log": "quest-hourly/conflict_settled_run820_take2.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/conflict_settled_20261212.py",
+      "probe_md5": "6f6b2b41e532d86862382952bf6082aa",
+      "result": "93/93",
+      "run": "run820"
+    },
+    "pits-of-inferno:vocation-fire": {
+      "commit": "aa327737",
+      "date": "2026-12-13",
+      "files": {
+        "mateuzkl-86/data/scripts/movements/quests/poi_vocation_fire.lua": "477c3baef4e585cba2861f7024687e70"
+      },
+      "log": "finish-drive/reprove2_quest_lint_fixes_20261213_20261213.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/quest_lint_fixes_20261213.py",
+      "probe_md5": "c1a9025ba28c143f4c9224a337f2cef4",
+      "result": "29/29",
+      "run": "reprove2-20261213"
+    },
+    "pits-of-inferno:weapon-choose-one": {
+      "commit": "aa327737",
+      "date": "2026-12-13",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/choose_one_rewards.lua": "ff42da824a970af941c657f19bad5ee9"
+      },
+      "log": "finish-drive/reprove2_orphan_choose_one_20261212_20261213.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/orphan_choose_one_20261212.py",
+      "probe_md5": "fd1404c7b1f50f7b7cf4fce8192b8186",
+      "result": "7/7",
+      "run": "reprove2-20261213"
+    },
+    "poison-daggers:claim": {
+      "commit": "aa327737",
+      "date": "2026-12-13",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/grounded_batch_a.lua": "a35f12d6e315bac6843e326b55fde589",
+        "mateuzkl-86/data/scripts/actions/quests/quests.lua": "02e430e4650790458dcf227cebd2c0b3"
+      },
+      "log": "finish-drive/reprove2_grounded_poison_only_20261213_20261213.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/grounded_poison_only_20261213.py",
+      "probe_md5": "e63120f11ab5775dacd43005da85655f",
+      "result": "6/6",
+      "run": "reprove2-20261213"
+    },
+    "quest-doors:aid100-free": {
+      "commit": "aa327737",
+      "date": "2026-12-13",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/others/doors.lua": "91e6cf2d3c3c1a1bfce1712ebc363718",
+        "mateuzkl-86/data/scripts/movements/others/closing_door.lua": "67f9237f8c0252293a62bea3c9f6235b"
+      },
+      "log": "finish-drive/reprove2_quest_lint_fixes_20261213_20261213.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/quest_lint_fixes_20261213.py",
+      "probe_md5": "c1a9025ba28c143f4c9224a337f2cef4",
+      "result": "29/29",
+      "run": "reprove2-20261213"
+    },
+    "quest-lint:dormant-uid2002-lamp": {
+      "commit": "aa327737",
+      "date": "2026-12-13",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/#p1p2_pilgrimage_of_ashes.lua": "ac6d2533491e4e1a72ff9bc260f200c6",
+        "mateuzkl-86/data/scripts/actions/quests/Annihilator_Quest_System/#anihiChest.lua": "08c1b46ba2b011bd31fac5df24694f97",
+        "mateuzkl-86/data/scripts/actions/quests/Annihilator_Quest_System/#anihiLever.lua": "1382f968d7628a0088e2bbfa0c5c0056"
+      },
+      "log": "finish-drive/reprove2_quest_lint_fixes_20261213_20261213.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/quest_lint_fixes_20261213.py",
+      "probe_md5": "c1a9025ba28c143f4c9224a337f2cef4",
+      "result": "29/29",
+      "run": "reprove2-20261213"
+    },
+    "ring-quest:full-chain": {
+      "commit": "aa327737",
+      "date": "2026-12-13",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/quests.lua": "02e430e4650790458dcf227cebd2c0b3",
+        "tools/prover/prover_fixture.py": "43d9e567391597809a9d235bccad7105",
+        "tools/prover/session_recovery.py": "1fc4ea273e80f7a47c6d751723c9324f"
+      },
+      "log": "finish-drive/reprove2_probe_ring_quest_20261119_20261213.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_ring_quest_20261119.py",
+      "probe_md5": "ed7acbdc11b2849520b09cc9c225c523",
+      "result": "14/14",
+      "run": "reprove2-20261213"
+    },
+    "rooking:off": {
+      "commit": "d733da3a",
+      "date": "2026-12-14",
+      "files": {
+        "mateuzkl-86/data/scripts/systems/rooking.lua": "0d92d9e72cffdca0ca7de2d5d639169a",
+        "tools/prover/prover_client.py": "7fc95790aeae4f11443f45b33f575064",
+        "tools/prover/prover_fixture.py": "43d9e567391597809a9d235bccad7105",
+        "tools/prover/session_recovery.py": "1fc4ea273e80f7a47c6d751723c9324f"
+      },
+      "log": "finish-drive/reprove4s_rooking_off.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_flags.py",
+      "probe_md5": "8100b90e93fd3773dedce0b3217f1f90",
+      "result": "7/7",
+      "run": "reprove4-20261213"
+    },
+    "rooking:on": {
+      "commit": "d733da3a",
+      "date": "2026-12-14",
+      "files": {
+        "mateuzkl-86/data/scripts/systems/rooking.lua": "0d92d9e72cffdca0ca7de2d5d639169a",
+        "tools/prover/prover_client.py": "7fc95790aeae4f11443f45b33f575064",
+        "tools/prover/prover_fixture.py": "43d9e567391597809a9d235bccad7105",
+        "tools/prover/session_recovery.py": "1fc4ea273e80f7a47c6d751723c9324f"
+      },
+      "log": "finish-drive/reprove4_rooking_on.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_flags.py",
+      "probe_md5": "8100b90e93fd3773dedce0b3217f1f90",
+      "result": "18/18",
+      "run": "reprove4-20261213"
+    },
+    "sam:capacity-legs": {
+      "commit": "aa327737",
+      "date": "2026-12-13",
+      "files": {
+        "mateuzkl-86/data/XML/quests.xml": "bab4a2bb0d379560f06e8ca03415718b",
+        "mateuzkl-86/data/scripts/actions/quests/dwarven_armor.lua": "96de9ce2d433fb8fcecde93485a18a08",
+        "mateuzkl-86/data/scripts/actions/quests/dwarven_armor_door.lua": "8a8c34ad45ebc6a591805a46f0c7722a",
+        "mateuzkl-86/data/scripts/actions/quests/p1p2_inukaya_chest.lua": "146ad7f704943548718aef7f58f9e01d",
+        "tools/prover/prover_fixture.py": "43d9e567391597809a9d235bccad7105",
+        "tools/prover/session_recovery.py": "1fc4ea273e80f7a47c6d751723c9324f"
+      },
+      "log": "finish-drive/reprove2_probe_capacity_mortal5_20261213.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_capacity_mortal5.py",
+      "probe_md5": "dc97450bb33eb83afa0b9cc9e54ecf86",
+      "result": "35/35",
+      "run": "reprove2-20261213"
+    },
+    "sam:full-chain": {
+      "commit": "aa327737",
+      "date": "2026-12-13",
+      "files": {
+        "mateuzkl-86/data/npc/crystalserver/shops/mixed/kroox.lua": "b5df116254e158a3e4230a863f4336ad",
+        "mateuzkl-86/data/npc/crystalserver/shops/mixed/sam.lua": "68b2cb3a4d3b60bca33385c2bf0f17b5",
+        "mateuzkl-86/data/scripts/actions/quests/dwarven_armor.lua": "96de9ce2d433fb8fcecde93485a18a08",
+        "mateuzkl-86/data/scripts/actions/quests/dwarven_armor_door.lua": "8a8c34ad45ebc6a591805a46f0c7722a",
+        "tools/prover/prover_fixture.py": "43d9e567391597809a9d235bccad7105",
+        "tools/prover/session_recovery.py": "1fc4ea273e80f7a47c6d751723c9324f"
+      },
+      "log": "finish-drive/reprove2_pass2e_sams_20261213.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/pass2e_sams.py",
+      "probe_md5": "f461c5984433338a6ef140f0464810bb",
+      "result": "30/30",
+      "run": "reprove2-20261213"
+    },
+    "sam:grant-control-2a": {
+      "commit": "aa327737",
+      "date": "2026-12-13",
+      "files": {
+        "mateuzkl-86/data/XML/quests.xml": "bab4a2bb0d379560f06e8ca03415718b",
+        "mateuzkl-86/data/scripts/actions/quests/dwarven_armor.lua": "96de9ce2d433fb8fcecde93485a18a08",
+        "mateuzkl-86/data/scripts/actions/quests/dwarven_armor_door.lua": "8a8c34ad45ebc6a591805a46f0c7722a",
+        "tools/prover/prover_fixture.py": "43d9e567391597809a9d235bccad7105",
+        "tools/prover/session_recovery.py": "1fc4ea273e80f7a47c6d751723c9324f"
+      },
+      "log": "finish-drive/reprove2_probe_capacity_sam2a_20261213.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_capacity_sam2a.py",
+      "probe_md5": "86bd2c0c72d2ed561dff94e6342b860d",
+      "result": "16/16",
+      "run": "reprove2-20261213"
+    },
+    "serpentine:full-chain": {
+      "commit": "aa327737",
+      "date": "2026-12-13",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/white_pearl.lua": "067470c7da1ec6ffadeaf6628a74f665",
+        "mateuzkl-86/data/scripts/movements/quests/a149_dreamer.lua": "edb00f9feeeb83611adce5db181afeac",
+        "tools/prover/overwatch_tower_z8_20261116.py": "a3a425a1e4746d9d52b7809b711d9046",
+        "tools/prover/prover_fixture.py": "43d9e567391597809a9d235bccad7105",
+        "tools/prover/session_recovery.py": "1fc4ea273e80f7a47c6d751723c9324f"
+      },
+      "log": "finish-drive/reprove2_probe_serpentine_v10_20261116_20261213.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_serpentine_v10_20261116.py",
+      "probe_md5": "af2a8db372d02ad419ffc5b6701aadf3",
+      "result": "108/108",
+      "run": "reprove2-20261213"
+    },
+    "serpentine:lever-off": {
+      "commit": "aa327737",
+      "date": "2026-12-13",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/white_pearl.lua": "067470c7da1ec6ffadeaf6628a74f665",
+        "mateuzkl-86/data/scripts/movements/quests/a149_dreamer.lua": "edb00f9feeeb83611adce5db181afeac"
+      },
+      "log": "finish-drive/reprove2_probe_serpentine_v10_20261116_20261213.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_serpentine_v10_20261116.py",
+      "probe_md5": "af2a8db372d02ad419ffc5b6701aadf3",
+      "result": "108/108",
+      "run": "reprove2-20261213"
+    },
+    "serpentine:phase-a": {
+      "commit": "aa327737",
+      "date": "2026-12-13",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/white_pearl.lua": "067470c7da1ec6ffadeaf6628a74f665",
+        "mateuzkl-86/data/scripts/movements/quests/a149_dreamer.lua": "edb00f9feeeb83611adce5db181afeac"
+      },
+      "log": "finish-drive/reprove2_probe_serpentine_v10_20261116_20261213.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_serpentine_v10_20261116.py",
+      "probe_md5": "af2a8db372d02ad419ffc5b6701aadf3",
+      "result": "108/108",
+      "run": "reprove2-20261213"
+    },
+    "shaman-treasure:grounded-claim": {
+      "commit": "20836ff3",
+      "date": "2026-12-12",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/grounded_batch_b.lua": "aecc93c92dd060fb83de149819e6eb5f"
+      },
+      "log": "finish-drive/grounded_batch_b_prover.log",
+      "probe": "finish-drive/probe_batchb_grounded_20261212.py",
+      "probe_md5": "76190667e1157673d3bd380e99f3bbb1",
+      "result": "52/53 (time-elven second-denied empty on mob death; passed prior run same session)",
+      "run": "batchb-20261212"
+    },
+    "shattered-isles:barrier-aid4000": {
+      "commit": "7a397536",
+      "date": "2026-12-14",
+      "files": {
+        "mateuzkl-86/data/cache/maps/World.tfsmc": "03704c5704607f23d39826c02f7b3c1a",
+        "mateuzkl-86/data/world/World.otbm": "5f15d83a141db8af68ea596ecdf391ea"
+      },
+      "log": "quest-hourly/stamp_batch_run797.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/map_stamp_batch_20261212.py",
+      "probe_md5": "4f67e43df87a0c52e59f0f5de246b9b5",
+      "result": "19/19",
+      "run": "run797"
+    },
+    "silver-amulet:grounded-claim": {
+      "commit": "20836ff3",
+      "date": "2026-12-12",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/grounded_batch_b.lua": "aecc93c92dd060fb83de149819e6eb5f"
+      },
+      "log": "finish-drive/grounded_batch_b_prover.log",
+      "probe": "finish-drive/probe_batchb_grounded_20261212.py",
+      "probe_md5": "76190667e1157673d3bd380e99f3bbb1",
+      "result": "52/53 (time-elven second-denied empty on mob death; passed prior run same session)",
+      "run": "batchb-20261212"
+    },
+    "sinatuki:full-chain": {
+      "commit": "0e4e255a",
+      "date": "2026-12-12",
+      "files": {
+        "mateuzkl-86/data/npc/crystalserver/quests/sinatuki.lua": "0ae3d74689d250f630bd5b4195fcd20b"
+      },
+      "log": "finish-drive/prover_only_quests_run.log",
+      "probe": "tools/prover/prove_sinatuki_appease_20261212.py",
+      "probe_md5": "8c8bb37e82ea1d4184b92f257e432074",
+      "result": "4/4",
+      "run": "proveronly-20261212"
+    },
+    "staff:full-chain": {
+      "commit": "aa327737",
+      "date": "2026-12-14",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/quests.lua": "02e430e4650790458dcf227cebd2c0b3",
+        "tools/prover/prover_fixture.py": "43d9e567391597809a9d235bccad7105",
+        "tools/prover/session_recovery.py": "1fc4ea273e80f7a47c6d751723c9324f"
+      },
+      "log": "finish-drive/reprove2_probe_east_hero_20261119_20261213.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_east_hero_20261119.py",
+      "probe_md5": "e1d51baf6364d9e21469ea5270e4b14c",
+      "result": "27/27",
+      "run": "reprove2-20261213"
+    },
+    "steal-from-thieves:full-chain": {
+      "commit": "aa327737",
+      "date": "2026-12-13",
+      "files": {
+        "mateuzkl-86/data/npc/scripts/Ahmet.lua": "729bf67441a6f5db4f973cc40f57fefe",
+        "mateuzkl-86/data/scripts/actions/quests/a149_singles_actions.lua": "15ddaaf2eac6bf302833f6b0027b4ca3",
+        "tools/prover/pass2a_annihilator.py": "7b7ba6e7810f51a1fe4870e35760fa7c",
+        "tools/prover/prover_lib.py": "15190db33ccd8b5f95a2450a7c4da455"
+      },
+      "log": "finish-drive/reprove2_pass2c_ahmet_e2e_20261213.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/pass2c_ahmet_e2e.py",
+      "probe_md5": "98e91597a5375eda20c3f60aaefe63c5",
+      "result": "20/20",
+      "run": "reprove2-20261213"
+    },
+    "stealth-ring:full-chain": {
+      "commit": "aa327737",
+      "date": "2026-12-13",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/quests.lua": "02e430e4650790458dcf227cebd2c0b3",
+        "tools/prover/prover_fixture.py": "43d9e567391597809a9d235bccad7105",
+        "tools/prover/session_recovery.py": "1fc4ea273e80f7a47c6d751723c9324f"
+      },
+      "log": "finish-drive/reprove2_probe_stealth_ring_20261119_20261213.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_stealth_ring_20261119.py",
+      "probe_md5": "93feb3a10fc9d85246046734b003e680",
+      "result": "14/14",
+      "run": "reprove2-20261213"
+    },
+    "steel-helmet:grounded-claim": {
+      "commit": "20836ff3",
+      "date": "2026-12-12",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/grounded_batch_b.lua": "aecc93c92dd060fb83de149819e6eb5f"
+      },
+      "log": "finish-drive/grounded_batch_b_prover.log",
+      "probe": "finish-drive/probe_batchb_grounded_20261212.py",
+      "probe_md5": "76190667e1157673d3bd380e99f3bbb1",
+      "result": "52/53 (time-elven second-denied empty on mob death; passed prior run same session)",
+      "run": "batchb-20261212"
+    },
+    "strong-potions:full-chain": {
+      "commit": "aa327737",
+      "date": "2026-12-14",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/quests.lua": "02e430e4650790458dcf227cebd2c0b3",
+        "tools/prover/prover_fixture.py": "43d9e567391597809a9d235bccad7105",
+        "tools/prover/session_recovery.py": "1fc4ea273e80f7a47c6d751723c9324f"
+      },
+      "log": "finish-drive/reprove2_probe_east_hero_20261119_20261213.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_east_hero_20261119.py",
+      "probe_md5": "e1d51baf6364d9e21469ea5270e4b14c",
+      "result": "27/27",
+      "run": "reprove2-20261213"
+    },
+    "thais-lighthouse:stair-stamp": {
+      "commit": "7a397536",
+      "date": "2026-12-14",
+      "files": {
+        "mateuzkl-86/data/cache/maps/World.tfsmc": "03704c5704607f23d39826c02f7b3c1a",
+        "mateuzkl-86/data/world/World.otbm": "5f15d83a141db8af68ea596ecdf391ea"
+      },
+      "log": "quest-hourly/stamp_batch_run797.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/map_stamp_batch_20261212.py",
+      "probe_md5": "4f67e43df87a0c52e59f0f5de246b9b5",
+      "result": "19/19",
+      "run": "run797"
+    },
+    "thieves-guild:reward-choose-one": {
+      "commit": "aa327737",
+      "date": "2026-12-13",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/choose_one_rewards.lua": "ff42da824a970af941c657f19bad5ee9"
+      },
+      "log": "finish-drive/reprove2_orphan_choose_one_20261212_20261213.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/orphan_choose_one_20261212.py",
+      "probe_md5": "fd1404c7b1f50f7b7cf4fce8192b8186",
+      "result": "7/7",
+      "run": "reprove2-20261213"
+    },
+    "time-ring:grounded-claim": {
+      "commit": "20836ff3",
+      "date": "2026-12-12",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/grounded_batch_b.lua": "aecc93c92dd060fb83de149819e6eb5f"
+      },
+      "log": "finish-drive/grounded_batch_b_prover.log",
+      "probe": "finish-drive/probe_batchb_grounded_20261212.py",
+      "probe_md5": "76190667e1157673d3bd380e99f3bbb1",
+      "result": "52/53 (time-elven second-denied empty on mob death; passed prior run same session)",
+      "run": "batchb-20261212"
+    },
+    "to-appease-the-mighty:full-chain": {
+      "commit": "0e4e255a",
+      "date": "2026-12-12",
+      "files": {
+        "mateuzkl-86/data/npc/crystalserver/quests/kazzan.lua": "4f8e03a2e8a5a97526d9d2300e27937b",
+        "mateuzkl-86/data/npc/crystalserver/quests/ubaid.lua": "ca1a57284e561a2d8463842f8793fbb9",
+        "mateuzkl-86/data/npc/crystalserver/quests/umar.lua": "1f8912d58b9acdea2f94a4d1d5c43e14"
+      },
+      "log": "finish-drive/prover_only_quests_run.log",
+      "probe": "tools/prover/prove_sinatuki_appease_20261212.py",
+      "probe_md5": "8c8bb37e82ea1d4184b92f257e432074",
+      "result": "7/7",
+      "run": "proveronly-20261212"
+    },
+    "to-outfox-a-fox:budrik-modern-ids": {
+      "commit": "cba9afb8",
+      "date": "2026-12-15",
+      "files": {
+        "mateuzkl-86/data/lib/core/storages.lua": "6a25c0af862d956c2abd874c64069e98",
+        "mateuzkl-86/data/npc/crystalserver/quests/budrik.lua": "94d77a6eb7a9a551d40dcd10c088ecb8"
+      },
+      "log": "quest-hourly/outfox_run822.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_outfox_budrik_20261213.py",
+      "probe_md5": "10a9f97b7a399eebfdd5914047be6711",
+      "result": "6/6",
+      "run": "run822"
+    },
+    "tomes-of-knowledge:curos-spawn": {
+      "commit": "c2c2833a",
+      "date": "2026-12-19",
+      "files": {
+        "mateuzkl-86/data/world/world-spawn.xml": "5aa6e3a038de207757708b43e6a6408a",
+        "prover-server/tree/data/world/world-spawn.xml": "a026eaac78fb70eafa81b8e37000eb41"
+      },
+      "log": "quest-hourly/probe_curos_spawn_run915c.log",
+      "probe": "tools/prover/probe_curos_spawn_20261219.py",
+      "probe_md5": "984a6bff3c5fa7e43c0fd9bcd036ded9",
+      "result": "3/3",
+      "run": "run915"
+    },
+    "tomes:chest-set": {
+      "commit": "cba9afb8",
+      "date": "2026-12-15",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/conflict_settled.lua": "006e151721fe9f47c29ce539e012fdbd"
+      },
+      "log": "quest-hourly/conflict_settled_run820_take2.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/conflict_settled_20261212.py",
+      "probe_md5": "6f6b2b41e532d86862382952bf6082aa",
+      "result": "93/93",
+      "run": "run820"
+    },
+    "top-of-the-city:jimmy-crate": {
+      "commit": "445f737d",
+      "date": "2026-12-14",
+      "files": {
+        "mateuzkl-86/data/npc/crystalserver/services/jimmy.lua": "2ad9fea68391ff5ab1a609157fff8c9d"
+      },
+      "log": "finish-drive/blood_garlic_20261214_take2.log",
+      "probe": "tools/prover/absent_wire_20261212.py",
+      "probe_md5": "4d7458aebd7370d9a264cae8bbea161a",
+      "result": "1/1",
+      "run": "blood-garlic-20261214"
+    },
+    "troll-cave:grounded-claim": {
+      "commit": "20836ff3",
+      "date": "2026-12-12",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/grounded_batch_b.lua": "aecc93c92dd060fb83de149819e6eb5f"
+      },
+      "log": "finish-drive/grounded_batch_b_prover.log",
+      "probe": "finish-drive/probe_batchb_grounded_20261212.py",
+      "probe_md5": "76190667e1157673d3bd380e99f3bbb1",
+      "result": "52/53 (time-elven second-denied empty on mob death; passed prior run same session)",
+      "run": "batchb-20261212"
+    },
+    "tutorial:off": {
+      "commit": "d733da3a",
+      "date": "2026-12-14",
+      "files": {
+        "mateuzkl-86/data/npc/crystalserver/quests/santiago.lua": "6eb365fa54f493ed56a80a064a46460f",
+        "mateuzkl-86/data/npc/crystalserver/quests/zirella.lua": "16766eb8aee91ad3138b54f6c22ff168",
+        "mateuzkl-86/data/npc/crystalserver/shops/mixed/carlos.lua": "067105213f69ac6d804250d8c176b89c",
+        "mateuzkl-86/data/scripts/actions/quests/fathers_burden_corpses.lua": "f8baae02a6f8e6288306d32cd8970600",
+        "mateuzkl-86/data/scripts/actions/quests/quests.lua": "02e430e4650790458dcf227cebd2c0b3",
+        "tools/prover/prover_client.py": "7fc95790aeae4f11443f45b33f575064",
+        "tools/prover/prover_fixture.py": "43d9e567391597809a9d235bccad7105",
+        "tools/prover/session_recovery.py": "1fc4ea273e80f7a47c6d751723c9324f"
+      },
+      "log": "finish-drive/reprove4s_tutorial_off.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_flags.py",
+      "probe_md5": "8100b90e93fd3773dedce0b3217f1f90",
+      "result": "15/15",
+      "run": "reprove4-20261213"
+    },
+    "tutorial:on": {
+      "commit": "d733da3a",
+      "date": "2026-12-14",
+      "files": {
+        "mateuzkl-86/data/npc/crystalserver/quests/santiago.lua": "6eb365fa54f493ed56a80a064a46460f",
+        "mateuzkl-86/data/npc/crystalserver/quests/zirella.lua": "16766eb8aee91ad3138b54f6c22ff168",
+        "mateuzkl-86/data/npc/crystalserver/shops/mixed/carlos.lua": "067105213f69ac6d804250d8c176b89c",
+        "mateuzkl-86/data/scripts/actions/quests/fathers_burden_corpses.lua": "f8baae02a6f8e6288306d32cd8970600",
+        "mateuzkl-86/data/scripts/actions/quests/quests.lua": "02e430e4650790458dcf227cebd2c0b3",
+        "tools/prover/prover_client.py": "7fc95790aeae4f11443f45b33f575064",
+        "tools/prover/prover_fixture.py": "43d9e567391597809a9d235bccad7105",
+        "tools/prover/session_recovery.py": "1fc4ea273e80f7a47c6d751723c9324f"
+      },
+      "log": "finish-drive/reprove4_tutorial_on.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_flags.py",
+      "probe_md5": "8100b90e93fd3773dedce0b3217f1f90",
+      "result": "12/12",
+      "run": "reprove4-20261213"
+    },
+    "tutorial:santiago-stage2": {
+      "commit": "cba9afb8",
+      "date": "2026-12-15",
+      "files": {
+        "mateuzkl-86/data/lib/core/storages.lua": "6a25c0af862d956c2abd874c64069e98",
+        "mateuzkl-86/data/npc/crystalserver/quests/santiago.lua": "6eb365fa54f493ed56a80a064a46460f",
+        "mateuzkl-86/data/scripts/actions/quests/fathers_burden_corpses.lua": "f8baae02a6f8e6288306d32cd8970600",
+        "mateuzkl-86/data/scripts/actions/quests/quests.lua": "02e430e4650790458dcf227cebd2c0b3",
+        "tools/prover/prover_client.py": "7fc95790aeae4f11443f45b33f575064",
+        "tools/prover/prover_fixture.py": "43d9e567391597809a9d235bccad7105",
+        "tools/prover/session_recovery.py": "1fc4ea273e80f7a47c6d751723c9324f"
+      },
+      "log": "quest-hourly/santiago_run822.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "quest-hourly/santiago_stage2_run754.py",
+      "probe_md5": "d4e4e05ddab649c1954ed1129e17f43e",
+      "result": "14/14",
+      "run": "run822"
+    },
+    "vampire-hunter:bloodskull-chest": {
+      "commit": "cb63965a",
+      "date": "2026-12-18",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/census_push2_partial_c.lua": "08e546393ff46a6b9abbdbd45ab67d16"
+      },
+      "log": "quest-hourly/bloodskull_run901_sp1.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_bloodskull_run901.py",
+      "probe_md5": "d450669f0fc054ce0285ba98837bad40",
+      "result": "5/5",
+      "run": "run901"
+    },
+    "vampire-hunter:coffin-garlic-weakened": {
+      "commit": "339a02e0",
+      "date": "2026-12-18",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/census_push2_partial_c.lua": "08e546393ff46a6b9abbdbd45ab67d16"
+      },
+      "log": "quest-hourly/coffin_garlic_run900.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_count_garlic_run898.py",
+      "probe_md5": "9270c57fe90399bc748eb3d474356ffd",
+      "result": "6/6",
+      "run": "run900"
+    },
+    "vampire-hunter:coffin-summon": {
+      "commit": "339a02e0",
+      "date": "2026-12-18",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/census_push2_partial_c.lua": "08e546393ff46a6b9abbdbd45ab67d16"
+      },
+      "log": "quest-hourly/coffin_diag_run900.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_count_coffin_diag_run897.py",
+      "probe_md5": "e2140392c7ef345689ff5193580874ff",
+      "result": "1/1",
+      "run": "run900"
+    },
+    "vampire-hunter:rank-loop": {
+      "commit": "445f737d",
+      "date": "2026-12-14",
+      "files": {
+        "mateuzkl-86/data/npc/crystalserver/quests/storkus.lua": "28e1da58226bb01e53e7328a00d529ce"
+      },
+      "log": "finish-drive/blood_garlic_20261214_take2.log",
+      "probe": "tools/prover/absent_wire_20261212.py",
+      "probe_md5": "4d7458aebd7370d9a264cae8bbea161a",
+      "result": "3/3",
+      "run": "blood-garlic-20261214"
+    },
+    "vampire-hunter:rank6-handin": {
+      "commit": "3348a088",
+      "date": "2026-12-19",
+      "files": {
+        "mateuzkl-86/data/npc/crystalserver/quests/storkus.lua": "28e1da58226bb01e53e7328a00d529ce"
+      },
+      "log": "quest-hourly/vh_rank6_run908.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_vh_rank6_20261218.py",
+      "probe_md5": "dab076cbba3590310f0ec8c62049a80a",
+      "result": "8/8",
+      "run": "run908"
+    },
+    "vampire-shield:full-chain": {
+      "commit": "aa327737",
+      "date": "2026-12-13",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/vampire_shield.lua": "baea5ac0956bcf470fc8118a5d0c05f9",
+        "tools/prover/prover_fixture.py": "43d9e567391597809a9d235bccad7105",
+        "tools/prover/session_recovery.py": "1fc4ea273e80f7a47c6d751723c9324f"
+      },
+      "log": "finish-drive/reprove2_probe_vampire_shield_20261116_20261213.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_vampire_shield_20261116.py",
+      "probe_md5": "2a3eff7b5e9619ae6a4abd16bc2e0536",
+      "result": "28/28",
+      "run": "reprove2-20261213"
+    },
+    "voodoo-doll:claim": {
+      "commit": "cba9afb8",
+      "date": "2026-12-15",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/conflict_settled.lua": "006e151721fe9f47c29ce539e012fdbd"
+      },
+      "log": "quest-hourly/conflict_settled_run820_take2.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/conflict_settled_20261212.py",
+      "probe_md5": "6f6b2b41e532d86862382952bf6082aa",
+      "result": "93/93",
+      "run": "run820"
+    },
+    "wedding-ring:full-chain": {
+      "commit": "aa327737",
+      "date": "2026-12-14",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/quests.lua": "02e430e4650790458dcf227cebd2c0b3",
+        "tools/prover/prover_fixture.py": "43d9e567391597809a9d235bccad7105",
+        "tools/prover/session_recovery.py": "1fc4ea273e80f7a47c6d751723c9324f"
+      },
+      "log": "finish-drive/reprove2_probe_east_hero_20261119_20261213.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_east_hero_20261119.py",
+      "probe_md5": "e1d51baf6364d9e21469ea5270e4b14c",
+      "result": "27/27",
+      "run": "reprove2-20261213"
+    },
+    "white-raven:full-chain": {
+      "commit": "cba9afb8",
+      "date": "2026-12-15",
+      "files": {
+        "mateuzkl-86/data/lib/core/doors.lua": "a43a193339c86c2dca8af60edc5b110b",
+        "mateuzkl-86/data/lib/core/storages.lua": "6a25c0af862d956c2abd874c64069e98",
+        "mateuzkl-86/data/npc/crystalserver/quests/costello.lua": "f652550c935024d476f25964fb5427c7",
+        "mateuzkl-86/data/npc/crystalserver/quests/dalbrect.lua": "859f9e1c4c5821d3e65b03512ec395b5",
+        "mateuzkl-86/data/npc/crystalserver/quests/dedoras.lua": "65b3e988f250aa6a0ac1b64242f1d4fe",
+        "mateuzkl-86/data/npc/crystalserver/services/milos.lua": "5e2be5c2f00cc413d2589d10e3c0a6d4",
+        "mateuzkl-86/data/npc/crystalserver/travel/captain_jack.lua": "88dc8c3402b5f6d784b093325719c5d2",
+        "mateuzkl-86/data/scripts/actions/others/doors.lua": "91e6cf2d3c3c1a1bfce1712ebc363718",
+        "mateuzkl-86/data/scripts/movements/others/closing_door.lua": "67f9237f8c0252293a62bea3c9f6235b",
+        "tools/prover/prover_fixture.py": "43d9e567391597809a9d235bccad7105",
+        "tools/prover/session_recovery.py": "1fc4ea273e80f7a47c6d751723c9324f"
+      },
+      "log": "quest-hourly/whiteraven_run822.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/probe_wr.py",
+      "probe_md5": "e3217e77726d4a4f41645d2a76e0d7ab",
+      "result": "20/20",
+      "run": "run822"
+    },
+    "wrath-of-the-emperor:contents-stamp": {
+      "commit": "7a397536",
+      "date": "2026-12-14",
+      "files": {
+        "mateuzkl-86/data/cache/maps/World.tfsmc": "03704c5704607f23d39826c02f7b3c1a",
+        "mateuzkl-86/data/world/World.otbm": "5f15d83a141db8af68ea596ecdf391ea"
+      },
+      "log": "quest-hourly/stamp_batch_run797.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/map_stamp_batch_20261212.py",
+      "probe_md5": "4f67e43df87a0c52e59f0f5de246b9b5",
+      "result": "19/19",
+      "run": "run797"
+    },
+    "wrath-of-the-emperor:main-reward-choose-one": {
+      "commit": "aa327737",
+      "date": "2026-12-13",
+      "files": {
+        "mateuzkl-86/data/scripts/actions/quests/choose_one_rewards.lua": "ff42da824a970af941c657f19bad5ee9"
+      },
+      "log": "finish-drive/reprove2_orphan_choose_one_20261212_20261213.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/orphan_choose_one_20261212.py",
+      "probe_md5": "fd1404c7b1f50f7b7cf4fce8192b8186",
+      "result": "5/5",
+      "run": "reprove2-20261213"
+    },
+    "yalahar:lastfight-entrance": {
+      "commit": "aa327737",
+      "date": "2026-12-13",
+      "files": {
+        "mateuzkl-86/data/scripts/movements/others/yalahar_last_fight_teleport.lua": "4ec2b6493dae41712a589f3473b0532b"
+      },
+      "log": "finish-drive/reprove_b09_20261213.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/sweep.py",
+      "probe_md5": "521796de20a47476c4bc5ffbd8cbffcc",
+      "result": "10/10",
+      "run": "reprove-push-20261213"
+    },
+    "yalahar:lastfight-exit": {
+      "commit": "aa327737",
+      "date": "2026-12-13",
+      "files": {
+        "mateuzkl-86/data/scripts/movements/others/yalahar_last_fight_teleport.lua": "4ec2b6493dae41712a589f3473b0532b"
+      },
+      "log": "finish-drive/reprove_b09_20261213.log",
+      "map_md5": "5f15d83a141db8af68ea596ecdf391ea",
+      "probe": "tools/prover/sweep.py",
+      "probe_md5": "521796de20a47476c4bc5ffbd8cbffcc",
+      "result": "10/10",
+      "run": "reprove-push-20261213"
+    }
+  },
+  "version": 1
+}

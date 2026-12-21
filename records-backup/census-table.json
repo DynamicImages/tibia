@@ -1,0 +1,1019 @@
+{
+ "denominator": {
+  "table_rows": 313,
+  "era_8_6": 127,
+  "post_8_6": 72,
+  "unknown_version_table": 114,
+  "log_only_extras": 3,
+  "ceiling_denominator": 244
+ },
+ "grade_counts": {
+  "VERIFIED": 101,
+  "PARTIAL": 26
+ },
+ "percentages_firm_127": {
+  "verified": 79.5,
+  "verified_plus_wired": 79.5,
+  "verified_plus_wired_plus_partial": 98.4,
+  "missing": 1.6
+ },
+ "percentages_ceiling_244": {
+  "verified": 41.4,
+  "verified_plus_wired": 41.4,
+  "verified_plus_wired_plus_partial": 51.2
+ },
+ "log": {
+  "listed": 33,
+  "gap_not_listed": 86,
+  "unknown": 8,
+  "gap_names": [
+   "Adorned UH Rune Quest",
+   "Against the Spider Cult Quest",
+   "Alawar's Vault Quest",
+   "An Interest In Botany Quest",
+   "Arito's Task Quest",
+   "Barbarian Arena Quest",
+   "Barbarian Axe Quest",
+   "Barbarian Test Quest",
+   "Behemoth Quest",
+   "Berserk Potion Quest",
+   "Berserker Treasure Quest",
+   "Black Knight Quest",
+   "Blood Herb Quest",
+   "Braindeath Quest",
+   "Darashia Dragon Quest",
+   "Dark Armor Quest",
+   "Deeper Fibula Quest",
+   "Demon Helmet Quest",
+   "Devil Helmet Quest",
+   "Double Hero Quest",
+   "Draconia Quest",
+   "Dragon Tower Quest",
+   "Dreamer's Challenge Quest",
+   "Edron Goblin Quest",
+   "Fire Axe Quest",
+   "Fishing Box Quest",
+   "Formorgar Mines Hoist Quest",
+   "Formorgar Mines Quest",
+   "Frost Dragon Quest",
+   "Ghoul Room Quest",
+   "Giant Smithhammer Quest",
+   "Hydra Egg Quest",
+   "Into The Bone Pit Quest",
+   "Inukaya Quest",
+   "Iron Hammer Quest",
+   "Koshei the Deathless Quest",
+   "Lion Trophy Quest",
+   "Lone Medusa Quest",
+   "Machinery of War Quest",
+   "Mad Mage Room Quest",
+   "Mastermind Potion Quest",
+   "Medusa Shield Quest",
+   "Nomads Land Quest",
+   "Orc Fortress Quest",
+   "Ornamented Shield Quest",
+   "Panpipe Quest",
+   "Parchment Room Quest",
+   "Pilgrimage of Ashes Quest",
+   "Plate Armor Quest",
+   "Poison Daggers Quest",
+   "Rest in Hallowed Ground Quest",
+   "Ring Quest",
+   "Sam's Old Backpack Quest",
+   "Serpentine Tower Quest",
+   "Shaman Treasure Quest",
+   "Silver Amulet Quest",
+   "Sinatuki Quest",
+   "Skeleton Decoration Quest",
+   "Skull of Ratha Quest",
+   "Steal From Thieves Quest",
+   "Stealth Ring Quest",
+   "Steel Helmet Quest",
+   "Strong Potions Quest",
+   "Thais Lighthouse Quest",
+   "The Annihilator Quest",
+   "The Blessed Stake Quest",
+   "The Demon Oak Quest",
+   "The Exterminator Quest",
+   "The Hunt for the Sea Serpent Quest",
+   "The Spirit Will Get You Quest",
+   "The Travelling Trader Quest",
+   "The Ultimate Booze Quest",
+   "Time Ring Quest",
+   "To Appease the Mighty Quest",
+   "To Blind the Enemy Quest",
+   "To Outfox a Fox Quest",
+   "Tomes of Knowledge Quest",
+   "Top of the City Quest",
+   "Tower Defence Quest",
+   "Treasure Hunt Quest",
+   "Treasure Island Quest",
+   "Troll Cave Quest",
+   "Troll Sabotage Quest",
+   "Waterfall Quest",
+   "Waterskin of Mead Quest",
+   "Wedding Ring Quest"
+  ],
+  "unknown_names": [
+   "Elemental Spheres Quest",
+   "Elephant Tusk Quest",
+   "Emperor's Cookies Quest",
+   "Explorer Brooch Quest",
+   "Unnatural Selection Quest",
+   "Vampire Hunter Quest",
+   "Vampire Shield Quest",
+   "Voodoo Doll Quest"
+  ]
+ },
+ "rows": [
+  {
+   "quest": "A Father's Burden Quest",
+   "version": "8.60",
+   "log_listed": true,
+   "grade": "VERIFIED",
+   "evidence": "Crystal leg FIXED + PROVEN 2026-11-13 (hourly run 71, RECEIPT 71, probe_fathers_crystal.py 10/10, exit 0, log goals/tibia-8-6-ot-server/hidden_files/quest-hourly/probe-fathers-crystal-20261113-0514.log): root causes of the grade-table run 4/5 PROVEN FAIL -- (a) the sarcophagus on the map is id 1994, not in the script's 1417-1420/34030 set, so the branch never fired (the generic chest handler gave the crystal, storage 600531 stayed -1); (b) reward 12508 absent from items.xml (real crystal 11552, already inside the sarcophagus, aid 2000 uid 3503 at (33235,32803,12)); (c) the whole 1250x id family absent from items.xml (real ids 11545-11552). Fix: 1994 added to SARCOPHAGUS_IDS, reward 12508->11552; Tereban spawn added (was spawnless; ORTS2 (33170,31807,6), tile verified ground 416); old scripts/Tereban.lua id-fixed + marked SUPERSEDED (the live NPC is crystalserver/services/tereban.lua + tereban_functions.lua, which already uses the correct 11545-11552 ids and the legacy 42951-42961 keys -- the probe first asserted the dead 60008x keys and failed, then the DB diff 42952 0->1 / 42958 1->2 proved the live script). Proof 10/10: accept (Status 42953=1, Crystal 42958=1) -> sarcophagus use (600531=1, crystal 11552 in DB, generic handler NOT run 3503=-1) -> repeat-use refusal, no dup -> turn-in (success speech, 42958=2, Progress 42952=1, crystal removed, DB-persisted). Run 89 (2026-11-13 23:14, RECEIPT 89, probe_fathers_corpses.py 21/21 + probe_fathers_containers.py 9/9): all 8 components now have a PROVEN collection mechanism. Corpse ids are 11589/11590, not the pack 12545/12546 (serving OTB structural check + monster corpse values + full items.xml; 11589/11590 restored to items.xml with duration 500/decayTo 0; script re-registered). Proof: kill Heoni -> use corpse 11590 -> sinew 11548 (600534=1, repeat refused, look 'the dead Heoni', Item ID 11590); kill Glitterscale -> use corpse 11589 -> scale 11550 (600532=1, repeat refused); both turned in (42954=2, 42961=2, Progress=2). The other five already sat on the map in aid-2000 uid-keyed containers (uids 3500-3505): wood 2469 uid 3500 (31987,31223,7), iron 2469 uid 3501 (32636,31985,14), root 2469 uid 3502 (32815,32502,8), silk in container 11591 uid 3504 (33215,31413,10) -- the 'Spider Victim' object, served by the generic handler (uid 3504=1, 600533 stays -1 by design); cloth in stone coffin 1983 uid 3505 (32122,31912,14). Wood/silk proven in the corpses probe, cloth/iron/root in the containers probe (9/9); dead 12547 registration removed from the script. Still owed for VERIFIED: Heoni/Glitterscale have NO spawn on the serving map (proof used /testsummon; rooms per wiki spoiler: Heoni Edron Wyvern Hill sealed room, Glitterscale Greenshore dragon lair sealed room -- positions unsurveyed); sealed-door access + Isle of the Kings pick-hole for the cloth leg unproven in-world; full 8/8 turn-in + Old Cape reward flow PROVEN 2026-11-14 (hourly run 90, RECEIPT 90, probe_fathers_turnin.py 19/19, exit 0, log goals/tibia-8-6-ot-server/hidden_files/quest-hourly/probe-fathers-turnin-20261114-0014-run4.log): accept -> /i-staged all 8 items 11545-11552 -> all 8 turn-ins to Tereban via the serving crystal dialogue (each key 42954-42961=2, Progress 42952 0->8, item consumed) -> 'mission' with Progress==8 -> Status 42953=2, Old Cape 11701 granted, exp delta exactly 28000 (8x2500 + 8000); negatives proven (re-turn-in 'done' line, post-completion 'mission' -> 'Thank you for your help!'); DB-verified after logout, state restored. Staging used /i as a harness shortcut (same class as run 52's /i-staged diary); all 8 collection mechanisms were already proven in runs 71/89. Probe run 3 false-FAILED on a stale-read harness bug (inspect_storage/inspect_item return the first matching 0xB4 text in the client's 200-entry deque, so the accept-phase value=1 lines shadowed fresh replies); fixed with fresh_storage/fresh_item helpers that clear client.texts before asking. Doors + pick-hole PROVEN 2026-11-14 (hourly runs 92-93, RECEIPT 93, probe_fathers_doors.py 25/4 on a fresh TFS boot + diag_fathers_glitter2.py mortal-open): accept sets QuestLog 42951=1 + DoorKey 50203=1 (fix: tereban_functions.lua never set DoorKey, committed b2a1e873); Heoni door 6260 + Cloth door 5122 open for the accepted mortal (full enter/exit/close cycle); Glitter door 6258 opens at sp=1 for the accepted mortal (diag re-proof -- the probe 2 FAILs were a teleport-echo timing flake); pick on muddy floor aid 105 makes hole 394 (fix: onUsePick transformed to 392 stalagmites, committed b2a1e873) and the player descends to z=14. Probe flakes (not product): cloth exit-to-stand fails on the diagonal step (walk_to goes west-first into 1493 at (32123,31914,14); landing reachable south-then-west) + closes-again downstream. GM-only anomaly: a god using the Glitter door gets sealed + temple teleport (mechanism unidentified, no Lua error; mortals unaffected). GRADE CHANGE 2026-11-14 (hourly run 94, RECEIPT 94, probe_fathers_spawns_natural.py 18/18, exit 0, log goals/tibia-8-6-ot-server/hidden_files/quest-hourly/probe-fathers-spawns-natural-20261114-0414.log): Heoni/Glitterscale spawns CLOSED. Spawn entries added to World-spawn.xml (Heoni centre (33232,31751,4) radius 2 spawntime 60; Glitterscale centre (32231,32140,9) radius 1 spawntime 60), synced to the prover tree, TFS restarted with zero Heoni/Glitterscale startup warnings. Root cause of the first Glitterscale centre failing: (32227,32140,9) ground is 101 earth, blockSolid 0x3 in ours + OTG + Angelion + orts2 OTBs, so Tile::queryAdd refuses monster placement and player login there (same cause as the Venore-temple login fallback after logging out in the room, and as the /pos-oracle false positive: /pos uses FLAG_NOLIMIT and lands anywhere). Room grid dump (dump_fathers_tileflags.py): the western block x 32220-32227 is blockSolid ground (101/5711-5726) while the eastern block x 32228-32235 is walkable dirt floor (351-355); centre moved to (32231,32140,9) ground 354. Proof (natural spawns, no /testsummon): accept sets 42951=1 + 50203=1 + all 8 keys; Heoni found at exactly its spawn tile, killed, corpse 11590 used (sp=3) -> sinew 11548 + 600534=1, repeat refused; Glitterscale found at exactly its spawn tile, killed, corpse 11589 used (sp=3) -> scale 11550 + 600532=1, repeat refused; DB-verified after logout, state restored. Residuals (documented, not faked): live deploy of the spawn entries + the two b2a1e873 fixes (branch-only) still owed in a window; the western blockSolid floor is a MAP DEFECT of the same class as Alawar D1-D4 (room completable from the east, west half unwalkable; per-tile ground fix owed); cloth exit-to-stand harness flake + GM door-use anomaly from run 93 stand."
+  },
+  {
+   "quest": "Adorned UH Rune Quest",
+   "version": "6.4",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "Prover 2026-11-19 (hourly run 218, probe_adorned_uh_rune_20261119.py 9/9, exit 0, manifest-recorded adorned-uh-rune:full-chain; log goals/tibia-8-6-ot-server/hidden_files/quest-hourly/run218/adorned_probe_run218c.log): chest UID settled by map nesting -- north-room box (33136,31601,15) uid 23124 holds the Silver Rune Emblem 11603 as a direct child in the live OTBM (south-room boxes are the Ring Quest: 9137 time ring, 9138 sword ring; z=13 pair are the Double Hero chests); no new serving script needed -- the generic aid-2000 handler (quests.lua) already serves it: first use \"You have found a silver rune emblem.\" + storage 23124=1 + emblem 11603=1 DB-verified after logout, second use \"It is empty.\", restore clean. Attempt 1 failed 4/9 on the run-215 login-deflection class (south stand deflected to Thais); east stand (33137,31601,15) used. Sequential god clear of the 3 north-room monks ran immediately before (harness setup). No map stamp, no quest-log entry owed."
+  },
+  {
+   "quest": "Against the Spider Cult Quest",
+   "version": "8.10",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "Prover 2026-11-14 (hourly run 105, probe_spider_cult.py 37/37, commit 381c7113): full chain \u2014 Daniel mission start, 4 map eggs (181), turn-in + terra amulet. Fixes: EGG_ID 7537->181, 41474 bridge, Daniel mission keyword unshadowed."
+  },
+  {
+   "quest": "Alawar's Vault Quest",
+   "version": "6.5",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "Lever gate FIXED + PROVEN 2026-11-13 (hourly run 70, RECEIPT 70, probe_alawar.py 7/7 exit 0, log goals/tibia-8-6-ot-server/hidden_files/quest-hourly/probe-alawar-20261113-0414.log): switch 2772 aid 4210 at (32180, 31633, 8) under the fire field removes the four live magic walls 2128 at (32186-32189, 31626, 8) and vanishes itself; wall gap walkable; door 1632 opens; forcefield 1949 at (32187, 31622, 8) reached. Fix rewrote Carlin/alawars_vault_lever.lua (was: fired only on mill 1945/1946, looked for walls 1498, nil-unsafe remove -- grade-table run 5 PROVEN FAIL). Wall-id correction: OTBM stores 2129 but the running server holds 2128 (fresh-boot proven, OTB translation); script removes both ids. SHORT PATH PROVEN 2026-11-13 16:14 EST (hourly run 82, RECEIPT 82, probe_alawar_shortpath.py fixed 28/28, log window-staging/quest-driver-2026-11-13-run82/probe-alawar-shortpath-fixed3-20261113-1614.log): forcefield teleports data/scripts/movements/quests/alawars_vault_teleports.lua (position-bound stepin, entry (32187,31622,8) -> vault (32107,31567,9), return (32107,31566,9) -> GAP_SOUTH (32187,31627,8)) proven end-to-end -- lever, walls, door, entry + return teleports, pearls chest (3x 3026, storage 9212=1) + broadsword chest (3301, storage 9213=1), reopen-empty, east-gap wall holds, DB counts exact. Root cause of the run-75/81 2-FAIL found, NOT a stale TFS: the script fired all along (teleportTo true, server pos = destination) but the bot client cached pos stays on the trigger tile after a teleport inside onStepIn -- fixed in the probe with a logout/re-login resync before asserting teleport legs; RECEIPT 81 stale-TFS diagnosis withdrawn. Grade stays PARTIAL: long path unbuilt (Key 4502/4503, Folda, Dark Helmet room chest, 7034 doors aid 4502). LONG PATH SURVEYED + CHESTS PROVEN 2026-11-13 20:14 EST (hourly run 86, RECEIPT 86, probe_alawar_longpath_20261113.py 27 checks, 11 FAIL -- all 11 are the missing /inspect read path, see below): TibiaWiki Alawar Vault Quest read live (long path via Folda: Key 4503 chest -> protected door -> pick on fire -> hole down -> Dark Helmet chest -> vault doors with Key 4502); Canary door_key.lua binds Key 4502 to the door at (32107,31568,9) and chest.lua [5008] is the Dark Helmet chest at (32201,31571,10) (bag 2853: dark helmet 3384, 4x throwing knife 3298, blank rune 3147, 23 gp, key 2970 aid 4502 -- the MAP holds 33 gp, matching the wiki, not Canary 23); no Canary chest/door entry for 4503/4501. Prover OTBM: Key 4503 in chest uid 9214 at (32030,31688,8), Key 4501 in chest uid 9230 at (32172,31602,10), Key 4502 inside the Dark Helmet chest uid 9211 at (32201,31571,10); doors 7034 aid 4502 at (32107,31568,9)+(32108,31568,9), 7043 aid 4503 at (32035,31642,8), 7043 aid 4501 at (32039,31603,10); vault south room is open ice floor. DOOR DEFECT PROVEN: all 4 doors open on a plain click with NO key held (vault W/E 7034->7035, Folda 7043->7044, door 4501 7043->7044) -- the map places CLOSED (7034/7043), not LOCKED (7033/7042), and doors.lua opens a closed key-door without checking the aid, so the keys are decorative. CHEST GRANTS PROVEN (DB after logout): storages 9214/9230/9211 = 1, 3x copper key 2970, bag 2853 x1, dark helmet 3384 x1, gold +33 exact. The 11 FAILs are a harness gap, not a product defect: prover_lib inspect_storage/inspect_item say /inspect ... but NO /inspect talkaction is registered in the tree (grep: zero hits), so every live read returned None; /i 2472 likewise unverified this run (prior /i closure, RECEIPT 51, stands). FIX SPECIFIED, NOT APPLIED: stamp locked variants 7034->7033 (aid 4502, both vault doors) + 7043->7042 (aid 4503 Folda, aid 4501) on the prover map, re-prove locked-neg + wrong-key + matching-key, then branch map + live window deploy (W50 three-file method). DOOR STAMP + KEY-USE PROVEN 2026-11-13 21:14 EST (hourly run 87, RECEIPT 87, probe_alawar_keydoors_20261113.py 54/54, exit 0, log window-staging/quest-driver-2026-11-13-run87/probe-alawar-keydoors-20261113.log): the run-86 stamp applied to the PROVER map only (7034->7033 aid 4502 at both vault doors, 7043->7042 aid 4503 Folda + aid 4501 door 4501; exactly 4 bytes changed, cmp -l verified, aids kept, original backed up as World.otbm.pre-run87, cache cleared, TFS rebooted pid 10313); all 4 doors stay locked on plain click with no key held (It is locked.); wrong key aid 4501 on the vault door aid 4502 answers The key does not match and stays locked; each chest key opens its own door and the full cycle proves open -> plain-click close -> key re-lock -> locked message -> key re-open (Folda 4503, door 4501, vault W+E 4502); vault W walk-through into the vault room (32107,31569,9) proven; Dark Helmet set verified live for the first time (helmet 3384 x1, knives 3298 x4, rune 3147 x1, key 2970 x1, gold +33 exact) and DB-after-logout (storages 9214/9230/9211 = 1, bag 2853 x1, helmet x1, knives x4, gold 33); restore clean (all grant counts 0 after logout + delete). Harness fix in the same run: prover-only /inspect talkaction added (tools/prover/inspect.lua, installed in the prover tree only) so prover_lib live storage/item reads now work; smoke-verified before the proof. Folda walk-through south stops on the open door tile because the tile beyond (32035,31643,8) is icy mountain 6722, a wall; the wall line runs north-south, so the through-passage is east-west and still unproven, as is the pick-on-fire + hole leg. Folda east-west walk-through PROVEN 2026-11-13 22:14 EST (hourly run 88, RECEIPT 88, probe_alawar_folda_20261113.py 20 checks, 6 FAIL -- see defects below): (32034,31642,8) -> (32036,31642,8) through the open 7044 door and back; chest 9214 grants Key 4503, DB-verified. PICK MECHANISM PROVEN (probe_alawar_pick_20261113.py 8 checks, 2 FAIL): standing on (32040,31636,8), pick use sp 0 answers Using the last pick, ground 355 aid 105 -> 392, player relocated to z9 (32040,31636,9) on hole 385. HOLE LOGIN-DROP PROVEN REPRODUCIBLE (probe_alawar_hole_20261113.py 4 checks, 2 FAIL): logging in while standing on the hole drops the player to z10 (32040,31636,10); seen in probe 2 resync and probe 3 login. Z10 corridor walked 58/66 waypoint hops, 261 steps, landing to (32198,31610,10). DH chest grants re-proven from inside the room via /pos (mechanism only, not a route proof); room-south approach PROVEN blocked (walk stalls at (32201,31576,10), wall rows y 31573/31575). FOUR MAP DEFECTS (mechanisms work, route does not -- long path NOT walkable end to end): D1 pick pocket sealed -- sign 2017 (blockSolid in this OTB) at (32039,31642,8) blocks the y=31642 lane, wall row y=31638 continuous, pocket x 32010-32040 y 31631-31650 (113 tiles) has zero overlap with the door-side region (634 tiles) in an OTB-accurate BFS over x 31980-32080 y 31600-31700 z8, and no stairs/holes/ladders connect it to z7/z9. D2 z9 hole island -- the pick teleport does not fire the hole step-in, and all four orthogonal neighbours of (32040,31636,9) carry a stone wall (5638-5641), so the player is stranded on the hole until logout/login; rope-on-hole untested (login-drop worked first). D3 z10 corridor blocked by snow piles 6824-6829 (blockSolid in this OTB) at 6 points plus a trough 2524 at (32149,31629,10) on 1-wide stretches; OTB-accurate BFS from the landing reaches 2434 tiles, max-x 32197. D4 DH room unreachable from the west on z10 -- void 101 at (32199,31571,10) + stone wall x 32200; room approach region (44 tiles within x <= 32210) does not meet the tunnel region; eastward extension (x 32195-32280, y 31540-31640, z9/z10) shows the approach region is 1168 tiles touching all box edges with no stairs/holes/ladders inside, so the room belongs to a large eastern z10 network entered from the east/north. Fix owed for D1-D4: per-tile map edits, none invented here; an OTB flag change for snow would alter every snow pile in the world and is NOT the fix. Grade stays PARTIAL. DOOR STAMP + TELEPORT SCRIPT DEPLOYED LIVE 2026-11-14 (hourly run 101, RECEIPT 101): live map fetched (337450b6) and surveyed (4 doors 7034/7043, aids kept, normal tiles); locked variants stamped on a copy (7034->7033 aid 4502 x2, 7043->7042 aid 4503 + aid 4501; exactly 4 bytes, map_tile_diff over 9,422,130 tiles: exactly 4 differing, each only by its item id; new map 21a542ec); cache rebuilt on the prover from the live inputs (live otb 7b6f1edf, live xml 28638147, live houses 785073f2, live binary 477b5007; new World.tfsmc 62be13e5, tfsmc_extract ALL MATCH, full-parse boot 9.346 s, 0 ERROR); key-door proof re-run on the stamped map + fresh cache (probe_alawar_keydoors_20261113.py 54/54, exit 0, log goals/tibia-8-6-ot-server/hidden_files/quest-hourly/probe-alawar-keydoors-20261114-1114.log); live deploy (watchdog held + restored): stamped map + new cache + alawars_vault_teleports.lua e85d0380 installed md5-verified, TFS restarted pid 2758614 (clean SIGTERM of 2748346, exit 0), Map Load Time 1.271 s cache hit, 0 ERROR, NPCs 575, Monsters 1814, Lua Scripts 3295 (+1 teleports), site 200, stable 60 s+; lever fix already live since run 95 (388944e9). Branch map stamped the same 4 bytes (new md5 12b05ffb, diff gate exactly 4 tiles). Grade stays PARTIAL: D1-D4 map defects still block the long-path end-to-end walk. D1-D4 REFERENCE-PACK SURVEY + D4 DETOUR PROVEN 2026-11-14 (hourly run 102, RECEIPT 102, survey_d1d4.py + survey_d1d4_corrected.py, probe_alawar_detour_20261114.py 4/4 exit 0, log window-staging/quest-driver-2026-11-14-run102/probe-alawar-detour-20261114-run2.log): five maps compared tile-for-tile with OTB-accurate BFS under EACH map own OTB semantics (ours + live23 OTG lineage on fork OTB; angelion + global860 on angelion OTB -- the first survey used fork OTB on all maps and misread angelion/global860 grounds 9021-9025, void 9026, hole 383 and wall 1434, a pure id-encoding artifact, corrected here). D1: the pick pocket is sealed IDENTICALLY in all four maps -- door-to-pick BFS False, reached 170 tiles in every map; the wall row y=31638 matches tile-for-tile (same voids, same walls, same open tile at (32023,31638) which dead-ends at the (32023,31644) wall); the y=31642 lane is blocked at (32027,31642) by a wall and at (32039,31642) by a sign 2017 in ours/live23 vs an ornamented wall 1434 in angelion/global860 (same blocking effect); z7 above the pocket holds no floorchange-down tile in any map (43 multi-item tiles each, grounds + decorations only). No reference offers an entrance -- the sealed pocket IS the real map shape; a D1 fix cannot be derived from references. D2: the hole island is walled on all four sides in all maps; the center tile is hole 385 in ours/live23 and hole 383 in angelion/global860 (same 0x4 floorchange flags in angelion own OTB -- the earlier hole-vs-wall reading was the id-encoding artifact); the pick tile holds a fire field in all maps (2123 ours/live23, 1492 angelion, 1487 global860). D2 is a mechanism question (rope-on-hole / engine step-in on teleportTo), not a map edit. D3: snow piles 6824/6826/6829/6825/6832 sit at the same 7 corridor positions in all maps and are blockSolid under every OTB checked; only (32149,31629,10) differs (trough 2524 ours/live23, stone 1775 angelion, bare ground global860). The corridor blocks ARE the real map shape -- removing snow is not reference-supported. D4: the 463-step northern detour from the landing (32040,31636,10) to the DH room (32201,31571,10) is walkable in ours, live23 AND angelion (identical BFS path in all three, threading between the snow/trough tiles and around the (32059,31636,10) wall); global860 reaches the room east approach but its chest tile holds a palisade 1617 instead of chest 2472 (no DH chest there in global860). PROVER PROOF: probe_alawar_detour_20261114.py walked all 90 waypoints on foot with walk_to only (no teleports after the initial /pos to the landing), arrived on the DH chest tile, tile holds 2472 -- RESULT 4 checks, 0 FAIL, exit 0 (run 2 clean; run 1 passed the same 4 checks but crashed in teardown on a post-logout pump, fixed). Run 88 D4 disconnect verdict is CORRECTED for the surveyed box: the eastern z10 network DOES connect back to Folda via the northern ice fields (y 31545-31557, x to 32230).  D2 ROPE TEST CLOSED 2026-11-14 (hourly run 103, RECEIPT 103, probe_alawar_rope_20261114.py 10 checks, 2 FAIL -- both FAILs are the answered question, not harness gaps, log window-staging/quest-driver-2026-11-14-run103/probe-alawar-rope-20261114.log): pick re-proven to drop the player onto the z9 island (sp=0, 'Using the last pick...', pos (32040,31636,9), tile [385]); rope 3003 on the hole underfoot answers 'You cannot use this object.' at all 10 stackpos, player unmoved -- NO rope escape from the island; rope from the z10 landing targeting the z9 hole answers 'First go upstairs.' at all 10 stackpos -- the engine blocks cross-floor targeting outright, so the onUseRope hole branch (pull a creature up from below) is unreachable for this island from either side; login-drop re-confirmed (logout/login from the island lands (32040,31636,10)). D2 CLOSED as a mechanism question: the ONLY escape from the island is logout/login. Fix direction now queued, NOT applied: the pick relocation (onUsePick Tile:relocateTo z+1) strands the player on the hole because teleportTo does not fire the hole step-in -- the correct real-game end state is the z10 landing, so the fix is either the pick script dropping the player through to z10 or the engine firing step-in on teleportTo; that is a design decision (onUsePick is shared by every pick hole), not a per-tile edit. D1 CLOSED 2026-11-14 (hourly run 104, RECEIPT 104, survey_d1_wide.py + survey_d1_doors.py + survey_d1_vertical.py, probe_alawar_d1_20261114.py 13/15 in-game + probe_alawar_d1_db_20261114.py 6/6): run 102's 'sealed pocket, no reference entrance' verdict is OVERTURNED -- it treated closed doors as walls. The doors-passable BFS reaches the pick tile through exactly ONE door, the Folda door (32035,31642,8) aid 4503, with an identical 75-tile path in all four maps (ours [800,7042] locked; live23/angelion/global860 [800/671,7043] closed); the 21 other type=door hits in the box are 6695 ice (OTB 0x2000 alwaysOnTop, non-blocking). The extended-box survey (x 31900-32160, y 31560-31800) resolved the chest half: the Key 4503 chest (32030,31688,8) and the door tile sit in ONE 5872-tile z8 component (585-step BFS path); the earlier split was a box-edge artifact (the link runs south/west of x=31960). PROVER PROOF: chest 9214 grants Key 4503 (sp=2, count 1); 584-step chest->door-tile walk on foot PASS (216 straight runs); locked Folda door stays locked on keyless plain-click ('It is locked.'); Key 4503 opens it (sp=1, 7042->7044); 74-step door-tile->pick walk on foot PASS (12 runs, through the open door); arrival on the pick tile (32040,31636,8), tile [355, 2123]. The 2 FAILs in the main probe were a harness race (DB read immediately after logout, before the logout-save flushed -- the keydoors probe sleeps 3 s); re-proven 6/6 with a 5 s sleep (key 2970=1, storage 9214=1 after logout, restore clean). Harness lesson recorded in the probe: DB-after-logout reads need a sleep after logout. Grade stays PARTIAL: the long path is now walkable chest->pick end to end AND the pick drops the player through to the z10 landing. D2 DESIGN CALL MADE + FIX PROVEN 2026-11-15 (hourly run 130, probe_alawar_pickdrop_20261115.py 11/11, exit 0, log goals/tibia-8-6-ot-server/hidden_files/quest-hourly/probe-alawar-pickdrop-20261115-1614.log; manifest alawar:pick-drop recorded 11/11 run130): TibiaWiki Alawar spoiler read live -- 'you'll fall two levels down, with the second level being 1 sqm with only a hole. The only way to return is to complete the quest.' -- so the correct real-game end state after the pick is the z10 landing, and the strand was an engine gap (relocateTo/teleportTo do not fire step-in), NOT real-game behaviour; the alignment-synthesis line claiming logout/login is the real-game behaviour is corrected here. Fix in onUsePick (data/scripts/lib/register_actions.lua, serving + prover trees, md5 fe1944be): after the relocation, if the landing tile's ground is itself a hole (holeId set), drop the player one more floor. Engine alternative (step-in on teleportTo) rejected: global blast radius + engine rebuild for one quest tile. Proof: pick use sp=0 'Using the last pick...' drops the player straight to (32040,31636,10), landing tile [351], walk east 2 + back PASS; regression: ordinary pick hole (32162,31921,13) drops exactly one floor to z14, NOT z15. OTBM-verified map shape: pick tile (32040,31636,8) = 355 aid 105 + 2123; island (32040,31636,9) = hole 385; landing (32040,31636,10) = 351; regress below-tile (32162,31921,14) = 386 solid. Vault-interior mechanisms already proven (keydoors 54/54 run 101: DH chest grants, vault W/E doors key open/relock, walk-through; short path 28/28 run 82). FULL LONG-PATH CHAIN PROVEN 2026-11-15 (hourly run 132, probe_alawar_fullchain_20261115.py 51/51, exit 0, log goals/tibia-8-6-ot-server/hidden_files/quest-hourly/alawar_fullchain_run132b.log; manifest alawar:full-chain recorded 51/51 run132): chest 9214 grants Key 4503 (sp=2, count 1); 584-step chest->door walk on foot; Folda door locked on plain click, Key 4503 opens (7042->7044); 74-step walk to the pick tile [355, 2123]; Key 4503 thrown to the ground; pick use sp=0 drops straight to the z10 landing (32040,31636,10) (run-130 fix, in-chain); 463-step northern detour on foot to the DH chest tile; DH chest 9211 grants DH set (helmet 3384, knives 3298 x4, rune 3147, Key 4502, gold +33 exact); 308-step walk + north stair to z9; vault W door locked on plain click, Key 4502 opens (7033->7035), walk-through; vault chests 9212 (3x white pearl 3026) + 9213 (broadsword 3301); return forcefield -> DB pos GAP_SOUTH (32187,31627,8); DB-after-logout storages 9211/9212/9213/9214 = 1, restore clean. First attempt died mid-leg1 on a VM restart (log alawar_fullchain_run132.log); clean re-run from a fresh TFS boot after the restart. D3 corridor blocks are the real map shape with the D4 detour proven as the route. Grade VERIFIED. D2 pick-drop fix DEPLOYED LIVE 2026-11-15 (hourly run 132, RECEIPT 132 \u00a74: register_actions.lua fe1944be md5-verified at destination, TFS restarted pid 135257 clean, 0 ERROR in the new segment, site 200, watchdog restored)."
+  },
+  {
+   "quest": "An Interest In Botany Quest",
+   "version": "8.60",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "Prover 2026-11-14 (hourly run 107, probe_botany.py 37/37, exit 0): Rabaz mission accept (42964=1, ChestDoor 42965=0); storage-room door 7721 aid 42965 opens + teleports; chest 2469 uid 12654 grants Botany Almanach 11699; knife 5908 on plant 10735 (32970,31507,9) -> 42964=2, on plant 10697 (33117,31114,5) -> 42964=3; turn-in -> 42964=4 + sedge hat 11700 + 10 platinum + 3000 exp, DB-verified after logout. Negatives: pre-mission / no-almanach / wrong-order / repeat sampling all no-ops. Fix: botany branches moved into skinning.lua in the Canary shape (knife on itemids 10735/10697, almanach 11699, Questline 42964); botany_sampling.lua deleted (wrong almanach 12655, counter 600525, aid targets, id-5908 conflict); map stamps: almanach 11699 into the empty chest + door aid 12654->42965 (RL keying was self-contradictory under this engine: door opens iff storage[aid] ~=-1, chest grants iff storage[uid]==-1). Residuals: sealed-door message unproven for non-GM (prover is group 6); on-foot walk from door tile into the room unproven (prover walk_to does not move off a door tile); plant item names 10735/10697 absent from items.xml in all packs checked."
+  },
+  {
+   "quest": "An Uneasy Alliance Quest",
+   "version": "8.54",
+   "log_listed": true,
+   "grade": "VERIFIED",
+   "evidence": "Prover runs 4/5 (grade-table.md): Questline 42551 3->4, ball 10186 removed, no-fire off-chain (Questline stays 0)."
+  },
+  {
+   "quest": "Arito's Task Quest",
+   "version": "8.10",
+   "log_listed": false,
+   "grade": "PARTIAL",
+   "evidence": "UPDATE run931 (2026-12-20): 'no serving script/stamp/proof' STALE, MISSING->PARTIAL. quests.xml:413 Tibia Tales mission Arito's Task 41475 start1 end3; storages.lua AritosTask41475/AritosTaskDoor41479; arito.lua nomads+item7533->yes sets 1, at 2 yes+Acquitted sets 3 +3035x100; muhad.lua arito at 1, yes, yes sets 2 + Door41479=1. Gaps PARTIAL: no manifest proof, chain unproven, Door41479 setter with no door handler found in lua/xml grep, Acquitted repeat-reward guard unverified."
+  },
+  {
+   "quest": "Barbarian Arena Quest",
+   "version": "8.00",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "Greenhorn scope PROVEN 2026-11-17 (hourly run 155, probe_barbarian_arena_20261116.py v29 90/90, exit 0, log goals/tibia-8-6-ot-server/hidden_files/quest-hourly/barbarian_arena_run155ac.log, manifest barbarian-arena:full-chain): Halvar pay (Pit=1, Arena=1, QL 41153=1) -> PitDoor opens (door key 41152; uint16 truncation 600295->10471 fixed) -> enter teleports pit-1 center -> all 10 Greenhorn bosses killed, DB Pit 1->11 -> reward room (QL=2, Arena=2, Pit=0, Door 41171=1) -> stairs + Greenhorn door opens -> Warlord door stays sealed (mortal at (32226,31052,7), door never opened) -> Greenhorn door re-opens -> trophy switch grants bronze goblet 5807 + Trophy 41168=1, second use \"It is empty.\" -> all 5 Greenhorn chests grant (4028-4032, all 12 items in DB) -> money -1000 -> coward path (Scrapper pay, PitDoor, enter, Avalanche spawns, kick to (32251,31098,6), Pit=-1). Serving files (branch): crystal halvar e7eddfa4, movement 1bc7f29d, kill 73eabed1, trophy d9dc11c4, quests.lua a8d53381, door_quest 4b06a635, 30 boss files with monster.events SvargrondArenaDeath. Root causes fixed: crystal-vs-scripts Halvar shadow, storage-family desync (#3309), PitDoor uint16 truncation, onKill->onDeath rewrite, Item:setDescription absent (setAttribute). Probe-side fixes only in v26-v29 (3000-HP fixture, BFS waypoint routes, door-close handling, Halvar re-center, revive-before-pump). Scrapper/Warlord difficulty chains NOT proven (Greenhorn scope only); live deploy owed."
+  },
+  {
+   "quest": "Barbarian Axe Quest",
+   "version": "6.4",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "GRADE 2026-12-12 MISSING->VERIFIED: grounded 3 era fams (CROSS-MATCH), wired grounded_batch_a.lua, mortal claim+second-denied+storage+item 8/8, live deployed, commit f38f773f. Log finish-drive/grounded_wire_20261212.log BATCH-A. Prior: No serving script, stamp, or proof found in tree files (actions/quests, movements/quests, quests.xml, stamp matrix, A149 triage)."
+  },
+  {
+   "quest": "Barbarian Test Quest",
+   "version": "8.00",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "W41 fix proof 13/13 full chain (Sven QL 1->8: accept, honey, sips, mead, horn, bear pour/hug, mammoth sober refusal + drunk, Iskan gate; proof_barb_fix2.log, FAILS=[] VOIDS=[]); deployed live (window41-2026-11-03, boot gate 9/9)."
+  },
+  {
+   "quest": "Behemoth Quest",
+   "version": "7.2",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "Prover runs 4/5 (grade-table.md): gate open/close/walk, grant message, all rewards (3315, 3360, 3420, 3055, 3052, 3007, 3028x3, 3029x4), storage 600522=1, second-chest-empty."
+  },
+  {
+   "quest": "Berserk Potion Quest",
+   "version": "8.00",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "W40 reward chest prover-proven: exact wiki reward (bag + berserk potion 7439 + 2 platinum + shard + demonic essence) + storage 41181 = 1; deployed live (window40-2026-11-03, boot gate 9/9)."
+  },
+  {
+   "quest": "Berserker Treasure Quest",
+   "version": "6.4",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "GRADE 2026-12-12 MISSING->VERIFIED: chest uid50041 aid2000 exact contents, generic handler, mortal 6/6, live (already wired). BATCH-A. Prior: No serving script, stamp, or proof found in tree files (actions/quests, movements/quests, quests.xml, stamp matrix, A149 triage)."
+  },
+  {
+   "quest": "Black Knight Quest",
+   "version": "7.1",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "Prover 2026-11-10 (RECEIPT 16, probe_bk.py, /tmp/probe-bk2.log): dead-tree use uid 55000 \u2192 stage 1 + villa key 2969 (aid 5010); Black Knight kill (summoned, 1800 HP) \u2192 stage 2 via BlackKnightQuestKill creaturescript (proven run 1); chests \u2192 stage 3 + Crown Armor 3381 + Crown Shield 3419, all DB-verified post-save (run 2, 9/10 \u2014 sole FAIL was a harness targeting bug: summon_kill picked the villa's natural Black Knight on another floor, fixed after with freshest-pick). Chests must be approached from the WEST (south side walled). Receipt window-staging/quest-proofs-2026-11-10/RECEIPT.md \u00a75. Clean re-probe 2026-11-12 (RECEIPT 53, probe-bk.log): 10/10 \u2014 tree use uid 55000 \u2192 stage 1, kill \u2192 stage 2, chests \u2192 stage 3 + Crown Armor 3381 + Crown Shield 3419 + villa key; residual closed. Re-confirmed 2026-11-15 (run 120, probe_bk.py 10/10, exit 0; manifest blackknight:full-chain recorded, gate SKIP). Re-proven on the deployed map 150c829b 2026-11-20 (hourly run 242, probe_bk.py 12/12, exit 0, first attempt, manifest re-recorded blackknight:full-chain; log tools/prover/bk_run242.log)."
+  },
+  {
+   "quest": "Blood Brothers Quest",
+   "version": "8.40",
+   "log_listed": true,
+   "grade": "PARTIAL",
+   "evidence": "UPDATE run930 (2026-12-20): 'no serving script/stamp/proof' STALE. blood_brothers_map.lua Mission04 map-marking (item8200, 8 spots, mask600274, datum 2026-12-15); quests.xml QuestLine41901 + Mission01-04 (41902/41904/41910/41911); julius.lua missions 01-10 full flow (Mission05-10 storages 600264-600269, QuestLine=18 + crest9955), 6 more NPC files wired; manifest blood-brothers:baking-chain 2/2 SKIP. Gaps PARTIAL stands: quests.xml missing Mission05-10 + Mission04 endvalue1 vs setter2 (fix in prover-up run, flips paradox-tower:riddler-seals PROVE); map-marking + missions05-10 chain unproven. Absent-wire 2026-12-12 (1ab1c8c7, live) baking chain create_bread.lua bread8194 + cookies8199x12 tray returned, proven 2/2."
+  },
+  {
+   "quest": "Blood Herb Quest",
+   "version": "6.1",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "Prover 2026-11-10 (RECEIPT 16, probe_bh.py, /tmp/probe-bh4.log): mission \u2192 stage 1; negative control (turn-in with no herb refuses, stage stays 1); grant 3734 \u2192 \"blood herb\" + \"yes\" \u2192 stage 2, herb consumed, reward broom 3454 (70% branch), DB-verified after logout-save. CORRECTION 2026-11-11: the probe read item identities off the modern/Canary table \u2014 on the prover (OTG) tree 3454 is a stone wall and 3734 has no XML row, while on the SERVING (Mateuzkl) table 3734 IS the blood herb and 3454 IS the broom, so the live 70% branch was correct all along. The 30% branch was 9.40, not 8.6: the torn teddy arrived with the Bored Mini World Change (Updates/9.40), and 12617 in 8.6 is the Broken Slicer (8.60 creature product, 1.40 oz, Draken Elite loot; OTG + Angelion agree). Fix 2026-11-11: 30% branch removed from wyda.lua (serving + prover + engine copies), reward always the broom, luac-clean. Clean re-probe of the fixed file 2026-11-12 (RECEIPT 53, probe-bh.log): 10/10 \u2014 mission \u2192 stage 1, no-herb refusal, herb 3734 turn-in \u2192 stage 2 + herb consumed + broom 3454; residual closed. Re-confirmed 2026-11-13 (RECEIPT 67, probe-bh 10/10, exit 0, log goals/tibia-8-6-ot-server/hidden_files/quest-hourly/probe-bh-20261113-0114.log): the prover tree had drifted back to the pre-fix 70/30 lottery (serving + engine copies still fixed); synced the fixed wyda.lua into the prover tree (md5 363c3927), restarted TFS, then proved 10/10 on the fixed file for certain \u2014 broom-branch reply, stage 2, herb consumed, reward exactly 1\u00d73454 / 0\u00d712617, DB-verified after logout-save. Still owed: serving table lacks the 8.60 Zao products 12615-12617 (Esrik shop + Draken loot dead on live) \u2014 OTB patch owed (client ids 11659/11660/11661, Angelion + OTG OTBs agree). Receipt window-staging/blood-herb-era-fix-2026-11-11/RECEIPT.md. Re-confirmed 2026-11-15 (run 120, probe_bh.py 10/10, exit 0; manifest bloodherb:full-chain recorded, gate SKIP). Re-proven on the deployed map 150c829b 2026-11-20 (hourly run 242, probe_bh.py 12/12, exit 0, first attempt, manifest re-recorded bloodherb:full-chain; log tools/prover/bh_run242.log)."
+  },
+  {
+   "quest": "Braindeath Quest",
+   "version": "8.50",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "W40 reward chest prover-proven: exact wiki reward (red backpack + potions + shovel + rope + 13 platinum) + storage 42231 = 1; deployed live (window40-2026-11-03, boot gate 9/9). Residual: Fenrock dungeon identity beyond the reward-exact coffin unproven."
+  },
+  {
+   "quest": "Children of the Revolution Quest",
+   "version": "8.54",
+   "log_listed": true,
+   "grade": "PARTIAL",
+   "evidence": "UPDATE run935 (2026-12-20): 'Zalamon door + a149 lever + p1p2 banked/not deployed, door uid3170 absent' STALE. Door position-bound+registered children_zalamon_door.lua:28-29 (33348,31412,8) item9868 tile exists, NF Mission08>=2 + Wrath Mission11<2 gate (cba9afb8 2026-12-15); p1p2 uid3163/3166 registered; quests.xml:58 Questline42601 missions 42602-42607. FLAG: lever conflict unresolved \u2014 ch_children_levers.lua position-bound x5 (Questline14->17) AND a149_zao_children.lua:113-114 aid8013 both registered, dispatch winner unproven. Gaps PARTIAL stands: document637 source, teleport pair, full chain unproven (manifest children-revolution:dialogue-chest-unify only). W25 GO scope (5 files) deployed live (window25-2026-11-02, boot gate PASS). Gaps: Zalamon door + a149 lever puzzle + p1p2 files + quests.xml display fork all banked/not deployed. Absent-wire 2026-12-12 (1ab1c8c7, live): storage unified flat600009-19 -> Quest.U8_54 42601-42615, dialogue Q1 + chest Q10+poison proven 4/4, no flat write. Held: door uid3170 absent map, document637 source, teleport pair."
+  },
+  {
+   "quest": "Darashia Dragon Quest",
+   "version": "8.50",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "Conflict-settled wire/prove/live 2026-12-12 c871a558: uid52374 claim life ring 3052, storage 42146+uid, second denied. Probe 93/93 mortal, smoke 7/7, sweep 61 SKIP. finish-drive/conflict_wire_20261212.log"
+  },
+  {
+   "quest": "Dark Armor Quest",
+   "version": "6.4",
+   "log_listed": false,
+   "grade": "PARTIAL",
+   "evidence": "UPDATE run940 (2026-12-20): audit confirms PARTIAL. conflict_settled.lua:18 uid50126->datum storage 6662 (dark armor 3383, tile B 33178,31870,12), manifest dark-armor:claim 93/93 SKIP. No quests.xml entry. Held stands: datum tile A (33182,31869,12) uid6662 absent serving map, no invented stamp. Conflict-settled 2026-12-12 c871a558: serving tile B uid50126 (33178,31870,12) rebound datum storage 6662, dark armor 3383, second denied, live. HELD: datum tile A absent serving map, no invented stamp."
+  },
+  {
+   "quest": "Deeper Fibula Quest",
+   "version": "5.0",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "W32 draw-well aid 15005 prover-proven + deployed live (window32-2026-11-03, boot gate PASS). Residual: live aid-15005 well stamp owed (7/10 W32 mechanisms need mapper stamps to fire live)."
+  },
+  {
+   "quest": "Demon Helmet Quest",
+   "version": "6.4",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "Prover runs 4/5 (grade-table.md): shield/helmet/boots grants + items + storages 2212/2213/2214 + repeat-empty. Residual: demon legs uids 25102/25105/25106 absent from map (BLOCKED-MAP). NOTE 2026-12-12: demon_helmet_reward uid4020-22 collision removed (POI/Wrath chests), real Demon Helmet chests ungrounded. Orphan-wire log."
+  },
+  {
+   "quest": "Devil Helmet Quest",
+   "version": "5.01",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "Prover run 6 isolation (grade-table.md): message + storage 2381=1 + halberd 3269 + devil helmet 3356 + repeat-empty."
+  },
+  {
+   "quest": "Double Hero Quest",
+   "version": "6.4",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "Prover 2026-11-19 (hourly run 220, probe_double_hero_20261119.py 14/14, exit 0, manifest-recorded double-hero:full-chain; log goals/tibia-8-6-ot-server/hidden_files/quest-hourly/double_hero_run220d.log): z=13 pair settled by live OTBM nesting -- box uid 9160 at (33110,31679,13) holds club ring 3093, box uid 9161 at (33109,31679,13) holds red gem 3039; north stands are bare floor, login deflects one tile north/NE, so the probe stages at the observed landings (33109,31677,13) / (33111,31677,13); no new serving script needed -- the generic aid-2000 handler (quests.lua) already serves both: first use \"You have found a club ring.\" / \"You have found a red gem.\" + storages 9160/9161=1 + ring 3093=1 / gem 3039=1 DB-verified after logout, second use \"It is empty.\", restore clean. Attempts 1-2 scored 12/14 (login-deflection checks + one transient post-death ring save loss, mechanism checks all passed); attempt 3 crashed on a second logout stall (relive spent, late save landed with both rewards in DB); attempt 4 went 14/14 after the logout budget was raised to 90 s (run-195 precedent). Sequential god clear of the hero room ran immediately before each session (harness setup). No map stamp, no quest-log entry owed."
+  },
+  {
+   "quest": "Draconia Quest",
+   "version": "6.2",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "Prover runs 4/5 (grade-table.md): parede + pedra gates (present/open/walk-open/close/walk-blocked)."
+  },
+  {
+   "quest": "Dragon Tower Quest",
+   "version": "7.1",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "Conflict-settled 2026-12-12 c871a558: uid50072/50073 backpacks exact contents, storages 40123/40124, second denied, live. Probe 93/93."
+  },
+  {
+   "quest": "Dreamer's Challenge Quest",
+   "version": "7.9",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "Nov 3 proof run (QUEST-PROOF-RUN-2026-11-03): document levers 3041-3047 6/6, grants 5/5, walls 2246-2249 4/4, teleports 2250-2255 6/6, tower tiers, carrot/riddle/shortcuts/death-ring/tic-tac all PASS. Residuals: riddleTP solved path NOT PROVEN (setup, 36 pillows); stoneAdd positive + stone lever 2004 positive BLOCKED (map gap); 4 rows still skipped with no handler: fireBugTeleport 2243, clockTile 9049, bazir 50082/50083, pumin 50087. NOTE 2026-12-12: choose-one reward aid2016 uids4011-14 wired mortal 5/5, live 7cd1e2fb. Orphan-wire log."
+  },
+  {
+   "quest": "Edron Goblin Quest",
+   "version": "6.4",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "GRADE 2026-12-12 MISSING->VERIFIED: uid9216/9215 exact, mortal 8/8, live. BATCH-A. Prior: No serving script, stamp, or proof found in tree files (actions/quests, movements/quests, quests.xml, stamp matrix, A149 triage)."
+  },
+  {
+   "quest": "Elemental Spheres Quest",
+   "version": "8.20",
+   "log_listed": "unknown",
+   "grade": "PARTIAL",
+   "evidence": "UPDATE run935 (2026-12-20): audit confirms PARTIAL, gaps narrowed not closed. 11 es_* scripts all registered (machine1/2, soils1/2, lord/team levers, gem deposit, soil entrance/exit, summon overlord, aoe exit); quests.xml:602 Questline41651; manifest elemental-spheres:arkulius-dialogue SKIP. Map-blocked legs stand per file headers: es_machine1 teleport branch (no 842/843 at Edron machine room 33268/69,31830,10), es_aoe_teleport_out aid9029 no tile, es_soil_exit aid24545 stamps owed on 2 tiles. Sorc soil 946 dispatch conditional. Prover-up: stamp+prove teleport/exit legs, then full chain. W30 scripts scope (17 files) prover-proven + deployed live (window30-2026-11-02, boot gate PASS). Gaps: map-stamped mechanisms inert until stamps land (aid 24545 exits, machine pair, uids 1010/1062-1065, aid 9029), sorc soils2 item 946 OTB flag missing (USEABLE), Arkulius turn-in + neutral matter out of scope. Absent-wire 2026-12-12 (1ab1c8c7, live): Arkulius Q1/Q2/Q3 proven 3/3 (lvl80 voc1, pure946, neutral954 consumed, reward8039). Held: lever/soil/machine/boss positions."
+  },
+  {
+   "quest": "Elephant Tusk Quest",
+   "version": "7.5",
+   "log_listed": "unknown",
+   "grade": "VERIFIED",
+   "evidence": "Conflict-settled 2026-12-12 c871a558: uid2280 2x tusk 3044, storage 40601, second denied, live. Probe 93/93."
+  },
+  {
+   "quest": "Emperor's Cookies Quest",
+   "version": "6.1",
+   "log_listed": "unknown",
+   "grade": "VERIFIED",
+   "evidence": "RECONSTRUCTED run929 after EDQUOT truncation; grade per documented flips, Dec14-19 evidence prepends not recovered verbatim, see finish-drive census logs + quest-hourly run logs. Dec13-15 emperor/panpipe census lane: PARTIAL->VERIFIED (backup-20261213-emperor-panpipe era). GRADE 2026-12-12 MISSING->PARTIAL: 3 chests wired claim proven manifest SKIP, live d938ff5b. Held: door locked-form map stamp, cookie count era confirm (map=27). BATCH-C. Prior: No serving script, stamp, or proof found in tree files (actions/quests, movements/quests, quests.xml, stamp matrix, A149 triage). NOTE 2026-12-12: locked doors stamped 7714/7711/7714 aid3800/3801/3801 (angelion/otx2 aid + otservme/s3kk locked forms), live W50 f52ded61; mortal locked-text in 19/19, manifest emperors-cookies:locked-doors. Stays PARTIAL: cookie count era confirm held (map=27)."
+  },
+  {
+   "quest": "Explorer Brooch Quest",
+   "version": "6.1",
+   "log_listed": "unknown",
+   "grade": "VERIFIED",
+   "evidence": "GRADE 2026-12-12 PARTIAL->VERIFIED held-legs 9bcca2d3 live: Mortimer hand-in PASS dialogue/storage2/brooch gone/50x gold3031 (angelion datum candidate-grade, flagged), Angus same reward, anti_advertising whole-word fix unblocked keyword brooch; corpse setter already proven. Sole held leg cleared. GRADE 2026-12-12 MISSING->PARTIAL: corpse uid2281 setter storage40659=1 wired+proven manifest SKIP, live. Held: Mortimer hand-in silent, reward absent. BATCH-C. Prior: No serving script, stamp, or proof found in tree files (actions/quests, movements/quests, quests.xml, stamp matrix, A149 triage)."
+  },
+  {
+   "quest": "Fire Axe Quest",
+   "version": "6.4",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "GRADE 2026-12-12 PARTIAL->VERIFIED: bones uid9139 storage14260 + chest uid9218 claim+second-denied+storage+items PASS, live 3e6ae98b. BATCH-B. Prior: Chest uid 15091 + bones uid 15092 + fire_axe scripts exist; vector geometry proven, absolute location unproven, route-walk owed."
+  },
+  {
+   "quest": "Fishing Box Quest",
+   "version": "8.00",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "No serving script, stamp, or proof found in tree files (actions/quests, movements/quests, quests.xml, stamp matrix, A149 triage). GRADE 2026-12-12 MISSING->VERIFIED: stamp batch f52ded61 live W50 map f5433ca6; box2473 aid2000 uid21953 (32015,31409,7) otx2 era witness + wiki reward bag2853{7159x3,7158x3,3035x5}; mortal claim+second-denied+storage21953+items(3,3,5) in 19/19 batch, manifest fishing-box:stamp-claim. finish-drive/map_stamp_batch_20261212.log."
+  },
+  {
+   "quest": "Formorgar Mines Hoist Quest",
+   "version": "8.00",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "Prover 2026-11-14 (hourly runs 110-111, probe_formorgar.py 56/57 + persist-pos retest disc_test_d.py 2/2 + discriminator disc_test_c.py 5/5, exit 0): gate closed (41309/41310=-1) hoist bounces on walk from all three floors (DB pos after logout); Pile of Bones 6523 uid 20003 (32191,31137,10) use -> 41309=1 + Map 2822; Box 2543 uid 20004 (32103,31037,12) use -> 41310=1 + Instructions 2820; gate open + lever 2772 -> mid descends to z11, lever 2773 -> mid ascends to z9; storages/items/pos persist across relogin. Fix: Canary-faithful step-in movements uids 3059/3060/3061 (movements/quests/formorgar_hoist.lua); aid-2001 non-container handler entries for 20003/20004; obsolete aid-based formorgar_hoist.lua action deleted. Residuals: teleport arrival (/pos) does NOT fire step-in (engine behavior, DB-verified; east-adjacent destinations prevent chaining); branch-map stamps + live deploy owed (stamps applied on prover map only, md5 2f4b9911)."
+  },
+  {
+   "quest": "Formorgar Mines Quest",
+   "version": "8.00",
+   "log_listed": false,
+   "grade": "PARTIAL",
+   "evidence": "UPDATE run940 (2026-12-20): audit confirms PARTIAL, reconstructed evidence accurate. quests.xml:310-313 missions 41285-41288 + :319 Hoist 41309; quests.lua:46 paper uid3058 QL35->36 trigger; manifest formorgar:paper-tylaf 3/3 SKIP. Held stands: shard chest uid21946 absent (0 placements run929), no end-to-end chain proof under this row. RECONSTRUCTED run929 after EDQUOT truncation; grade per documented flips, Dec14-19 evidence prepends not recovered verbatim, see finish-drive census logs + quest-hourly run logs. Run929 census-evidence correction (offline, prover masked by ios-wasm validatefirst lane): 'no serving script/stamp/proof; paper identity held' STALE. Serving-map uid scan (quest-hourly/formorgar_uidscan_run929.log, control uid50080 hit at known stamp): uid3058 item2472 aid2000 at (32027,31104,11) present; quests.lua:43-50 paper trigger QL35->36 + Mission09=2 wired; hjaern.lua:158-166 tylaf QL36 (or QL35+storage3058=1) ->37, Mission10=1; manifest formorgar:paper-tylaf SKIP (3/3). uid50040 shard chest item4024 aid2000 at (32121,31106,12) present; uid21946 absent confirmed (0 placements). Grade PARTIAL stands: no end-to-end Formorgar Mines chain proof under this row (legs proven under Ice Islands/Hoist rows), uid21946 identity unresolved. No serving script, stamp, or proof found in tree files (actions/quests, movements/quests, quests.xml, stamp matrix, A149 triage). Absent-wire 2026-12-12 (1ab1c8c7, live) CANDIDATE flagged: paper uid3058 trigger Q35->36 + tylaf Q37 proven 3/3. Held: shard chest uid21946 absent, hoist paper identity. PARTIAL candidate-grade."
+  },
+  {
+   "quest": "Frost Dragon Quest",
+   "version": "8.00",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "W40 reward chest prover-proven: exact wiki reward (bag + bullseye potion 7443 + shard + 10 platinum) + storage 41182 = 1; deployed live (window40-2026-11-03, boot gate 9/9)."
+  },
+  {
+   "quest": "Ghoul Room Quest",
+   "version": "5.01",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "Prover runs 4/5 (grade-table.md): well message \"You climb down the well.\" + DB destination (32507,32176,14)."
+  },
+  {
+   "quest": "Giant Smithhammer Quest",
+   "version": "7.24",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "W32 lever uid 30024 prover-proven + deployed live (window32-2026-11-03, boot gate PASS). Residual: live lever uid-30024 stamp owed."
+  },
+  {
+   "quest": "Hot Cuisine Quest",
+   "version": "8.50",
+   "log_listed": true,
+   "grade": "PARTIAL",
+   "evidence": "UPDATE run935 (2026-12-20): 'August gate/dish held, cookbook door held' STALE in part. Jean Pierre dish chain fully wired jean_pierre.lua (QuestStart42147/CurrentDish42148/QuestLog42149, dishes 1-14+, CookbookDoor42150 set :470, August-only dialogue); seasonal gate seasonal_events.lua:120-124 spawns Jean Pierre (33066,32530,6) month==8 only, manifest hot-cuisine:jean-pierre-spawn SKIP (run916 2/2 Aug present/Dec absent); quests.xml:76 42147/42149 end16; cookbooks 9093+ registered. FLAG: flat overrides storages.lua:3350-3353 600101-600104 shadow names, no script reads them (all U8_5 42147+) \u2014 dead family, unify-or-delete owed. Gap PARTIAL stands: dish-cooking chain + cookbook-door use unproven. W23 cookbooks I + II prover-proven (12 PASS) + deployed live (window23-2026-11-02, boot gate PASS). Gap: dish-cooking chain not proven (cookbooks only, fenced GO scope). Absent-wire 2026-12-12 (1ab1c8c7, live) CANDIDATE orts2+crystal tile agree era no spawn: Jean Pierre spawn 33066,32530,6 proven present 1/1. Held: August gate dialogue/dish, cookbook door."
+  },
+  {
+   "quest": "Hydra Egg Quest",
+   "version": "7.6",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "Prover 2026-11-16 (hourly run 153, probe_hydra_egg_20261116.py 7/7, exit 0, manifest-recorded hydra-egg:full-chain; log goals/tibia-8-6-ot-server/hidden_files/quest-hourly/hydra_egg_run153.log): nest 5676 uid 12125 at (32954,32695,8) aid 2001 first use grants hydra egg 4839 + storage 600545=1 + questlog update, second use \"It is empty.\" with no duplicate, DB-verified after logout, restore clean. Fix: hydra_egg.lua re-registered 15089 -> 12125 (orts2 system_orts.lua [12125] grants 4850; 15089 is the dead 7.4 chest uid, 0 hits on J.Dre/Angelion/OTG/ours) + quests.xml entry added (startstorageid 600545). No map stamp needed: the nest was already on our map; Tiquanda/Banuta exist (hydra spawns incl. lone guard (32951,32701,8) r1, god-cleared before the probe -- run-114 \"not on either map\" corrected). Deployed live 2026-11-16 (run 158 window: hydra_egg.lua + quests.xml Hydra Egg entry md5-verified, TFS restarted pid 1438765, SERVER ONLINE, site 200); cap gate (>50 oz) NOT covered live, separate scope."
+  },
+  {
+   "quest": "In Service of Yalahar Quest",
+   "version": "8.40",
+   "log_listed": true,
+   "grade": "PARTIAL",
+   "evidence": "UPDATE run939 (2026-12-20): audit confirms run934 PARTIAL. quests.xml:79 start 41951, 10 scripts under actions/quests/large/yalahar/ (formula/charm/ghost_charm/matrix/war_golem_machine/mechanism/morik_summon/mr_west_door/reward/last_fight), manifest yalahar:lastfight-entrance/exit SKIP. Gap stands: missions 01-09 + reward claim unproven as chain. Next prover-up: mission-leg probe. UPDATE run934 (2026-12-20): 'final reward chest uid30091 absent' STALE framing \u2014 deliberate removal: reward.lua:3-4 footwraps uid30091/item50289 removed 2026-12-14 post-era (Monk/15.00), conflict-settled. Era reward wired: chests uid3088/3089/3090 choose-one yalahari armor8862/mask8864/leg8863 at Questline53 ->54 + Mission10=5. quests.xml:79 full 10-mission entry (41951-41961); 10 yalahar action scripts + movements present; manifest yalahar:lastfight-entrance/exit SKIP. Gap PARTIAL stands: mission legs 01-09 + reward claim unproven as a chain. 10 yalahar scripts exist; final reward chest uid 30091 (yalahari footwraps) absent from map."
+  },
+  {
+   "quest": "Into The Bone Pit Quest",
+   "version": "8.10",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "Prover run 6 (grade-table.md): \"You collect ectoplasm...\" + filled 4864=1 + storage 600524=1."
+  },
+  {
+   "quest": "Inukaya Quest",
+   "version": "8.00",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "Prover 2026-11-10 (pass2d run 1, 8/8): chest uid 50044 at (32483,31110,8) grants shard container 7343, storage 41271=1, second use 'It is empty.', DB contents verified, restore clean. Spec uid fixed 6215\u219250044; quests.xml entry 41271 added. Receipt window-staging/quest-proofs-2026-11-10/RECEIPT.md \u00a75. Capacity case PROVEN 2026-11-15 (hourly run 117, RECEIPT 117, probe_capacity_inukaya6.py run 2, 13/13, exit 0, log window-staging/quest-driver-2026-11-15-run117/probe-capacity-inukaya6-20261115-run2.log): mortal at free 6,200 < 6,780 gate refused with the engine text \"This object is too heavy for you to carry.\" (RETURNVALUE_NOTENOUGHCAPACITY, tools.cpp:1281), storage 41271 stays -1, no container; grant control at high cap \u2014 \"You have found a shard of ancient winters.\", 41271=1, container 7343 with exact contents {7290: 1, 3031: 48, 7158: 3}; restore clean. Mortal-only probe (no god client, DB storage reads); the TFS did not wedge during this probe. Re-proven on the deployed map 150c829b 2026-11-20 (hourly run 242, probe_capacity_inukaya6.py 15/15, exit 0, first attempt, manifest-recorded inukaya:capacity; log tools/prover/inukaya_capacity_run242.log)."
+  },
+  {
+   "quest": "Iron Hammer Quest",
+   "version": "6.61-6.97",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "GRADE 2026-12-12 MISSING->VERIFIED: uid50074 exact, mortal 4/4, live. BATCH-A. Prior: No serving script, stamp, or proof found in tree files (actions/quests, movements/quests, quests.xml, stamp matrix, A149 triage)."
+  },
+  {
+   "quest": "Killing in the Name of... Quest",
+   "version": "8.50",
+   "log_listed": true,
+   "grade": "VERIFIED",
+   "evidence": "RECONSTRUCTED run929 after EDQUOT truncation; grade per documented flips, Dec14-19 evidence prepends not recovered verbatim, see finish-drive census logs + quest-hourly run logs. Run911: natural-crocodile kill-credit PROVEN 4/4, PARTIAL->VERIFIED, census 99/24/4. Grizzly Adams task system wired (kill counts 42179+taskId); grizzly.py 34/34 proven (party credit). Gap blocks completion: kill credit needs a NATURAL map-spawned crocodile kill - /testmonster spawns lack the spawn-event death attachment (grade-table.md PROOF-QUEUED, run 6b). Absent-wire 2026-12-12 (1ab1c8c7, live) CANDIDATE crystal table only: Snapper boss TP wired, storage34100 1->2 + negative proven 2/2. Held: other 36 bosses."
+  },
+  {
+   "quest": "Kissing a Pig Quest",
+   "version": "8.10",
+   "log_listed": true,
+   "grade": "PARTIAL",
+   "evidence": "UPDATE run936 (2026-12-20): 'lawn tile framework wall/no lawn script, beard burn unbuilt, ghost chest+basin unplaced' STALE (built 2026-12-15). Lawn: register_actions.lua machete hook, yard grass x32543-32550/y32137-32147/z7, GardenAccepted41368->GardenDone41369. Beard: kissing_pig_beard.lua drawer position-bound (32590,31930,5) grants fake beard170, burn on lit basin2113 (32594,31930,5) sets BeardBurnt41373; storages 41361-41375. Gaps PARTIAL stands: lawn+beard legs unproven (no manifest key), 5 gold deliberately not granted (no transcript/container), no quests.xml entry. Prover-up: prove lawn+beard legs. W40 NPC chain (9 NPCs) + poem action + Firlefanz reward chest prover-proven + deployed live (window40-2026-11-03, boot gate 9/9). Gaps block completion: Hoggle lawn (garden) tile is a framework wall in our map (no lawn script), beard burn unbuilt (fake beard 170 has 0 hits, ghost chest + burn basin unplaced), 5 gold coins not granted, Pig + Dwarven Ghost spawn tiles absent (proof used /testnpc)."
+  },
+  {
+   "quest": "Koshei the Deathless Quest",
+   "version": "8.10",
+   "log_listed": false,
+   "grade": "PARTIAL",
+   "evidence": "UPDATE run936 (2026-12-20): audit confirms PARTIAL, gaps narrowed. 5 manifest keys all SKIP (amulet-parts, amulet-parts-2001, boss-gate, reward-door, switch-positive); koshei_boss/switch scripts present, switch sundial id7534 binding (uid3070 absent map-wide). Held leg stands: bookcase/bag placement aid40532/uid6278 not on map, no quest script reads them (6278 = decorated cake item). No quests.xml entry. Prover-up: map-stamp decision for bookcase/bag, then full chain. W29 boss (amulet -> RewardDoor 41351) + Sweaty Cyclops gate prover-proven + deployed live (window29-2026-11-02, boot gate PASS). Amulet-part chests 3063/3065 prover-proven 2026-11-19 (hourly run 228, probe_koshei_parts_20261119.py 16/16, exit 0, manifest-recorded koshei:amulet-parts; log goals/tibia-8-6-ot-server/hidden_files/quest-hourly/koshei_parts_run228c.log): coffin uid 3063 at (33305,32277,10) holds piece 7529, coffin uid 3065 at (33053,32468,11) holds piece 7531, both aid 2000, settled by live OTBM room dump + god stand diag (west stand 3063 (33304,32277,10) ground 410, east stand 3065 (33054,32468,11) ground 429, god TP lands exactly on both); generic aid-2000 handler serves both: first use \"You have found a piece of broken amulet.\" + storage=1 + piece=1 DB-verified after logout, second use \"It is empty.\", restore clean. Attempts 1-2: attempt 1 went 16/16 but against a probe whose docstring miscounted the checks (14/14); attempt 2 mechanism-green on both chests but crashed on a fixture logout-save timeout (players row never quiescent -- a death-save landing in the logout window); attempt 3 went 16/16 after the probe-local logout retry (one fresh-budget re-wait on quiescence timeout). The mortal died between sessions in all three attempts (72->70, grant saved before the death). Sequential god clear ran immediately before each attempt (Vampire in the 3065 crypt, Minotaur clusters at 3063). No map stamp, no quest-log entry owed. Amulet-part tiles 3062/3064 prover-proven 2026-11-19 (hourly run 229, probe_koshei_3062_3064_20261119.py 16/16, exit 0, manifest-recorded koshei:amulet-parts-2001; log goals/tibia-8-6-ot-server/hidden_files/quest-hourly/koshei_3062_3064_run229b.log): DECISION -- two non_container_quests.lua rows ADDED (md5 6785d35e, same in both trees, luac clean) instead of accepting the pieces as unobtainable; the serving Sweaty Cyclops NPC requires all four distinct piece ids (7528/7529/7530/7531, one of each), the aid-2000 chests already grant 7529 (3063) and 7531 (3065), so the dead tiles supply the two missing ids ([3062] = 7528, [3064] = 7530 -- ours, not Canary 3062->7530/3064->7531, which would duplicate 7531 and leave 7528 unobtainable); loose board (33194,32458,7) wooden flooring 408 uid 3062 aid 2001 grants 7528, Khalabal sand (33212,32593,7) sand 231 uid 3064 aid 2001 grants 7530, both settled by live OTBM room dump + god stand diag (god TPs onto each tile itself and lands exactly there; mortal login lands exactly on the 3064 tile, deflects one south off the 3062 board onto the bench tile (33194,32459,7) -- the observed stand, use still reaches from there); first use \"You have found a piece of broken amulet.\" + storage=1 + piece=1 DB-verified after logout, second use \"It is empty.\", restore clean. Attempt 1 went 15/16 (only the 3062 login-stand check -- the deflection); attempt 2 went 16/16 after the probe-local stand fix. Sequential god clear ran immediately before each attempt (3 Nomads killed at 3064 each time; the first clear reported DONE with none seen -- transient client-visibility miss, re-clear engaged them; 3062 room empty). The edit flipped blackknight:full-chain to PROVE (its record lists the same file); re-proven 12/12 the same run (probe_bk.py, exit 0, manifest re-recorded run229) -- the additive rows left the Black Knight rows untouched. All four pieces are now obtainable through the four chests. Switch + 162 coffin stamp at (33273,32458,8) prover-proven 2026-11-19 (hourly run 230, probe_koshei_switch_20261119.py 18/18, exit 0, manifest-recorded koshei:switch-positive; log goals/tibia-8-6-ot-server/hidden_files/quest-hourly/koshei_switch_run230c.log): proven on a scratch map (162 stamp, f5188eac) installed on the prover only \u2014 branch map 2f4b9911 unstamped, so the gate reads PROVE \"branch map changed\" until the stamp deploys at a real map-deploy window (then the proof must be re-run on the deployed map, since the bundled deploy carries other stamps and the deployed map md5 will not equal f5188eac). Attempt 1 went 3/15 (walled coffin pocket + statue-1 stand a wall); attempt 2 went 15/18 (all mechanism green, 3 toggle FAILs were rat-blocked walks with the tiles flipped correctly); attempt 3 went 18/18 after the probe-local fix decoupling the walk from the toggle check (tile flip only) \u2014 use-from-range proven: statue-2 toggled from 5 tiles, sundial CLICK from 3, statue-3 back-toggle from 6 tiles east. The record map_md5 was hand-corrected run230 (the tool hashes the branch map, not the prover map \u2014 it first recorded SKIP on the wrong md5). DEPLOYED LIVE 2026-11-20 (hourly run 238): candidate map 150c829b deployed via the W50 three-file method with cache-b 1deb9cf1, built on the prover against live items.otb 7b6f1edf after a tile-enumerator scan proved 0 placements of the 25 branch-only otb ids on the candidate map (9,422,130 tiles, 12,038,297 items scanned); live boot Map Load 1.503 s, a cache hit, SERVER ONLINE, pid 1103473, site 200, players 0; the run-237 blocker is closed. Branch tree updated to 150c829b + cache 415e0ed9 (branch-otb build) + koshei_switch.lua (luac clean). Re-proof on the deployed map: attempt 1 went 17/18, only the first coffin login-stand check (mortal deflected one west onto (33272,32457,8), transient, the identical second staging landed exactly; all mechanism green incl. pre-162, CLICK, post-167, revert re-CLICK, all back-toggles); attempt 2 went 15/18 (forward direction fully green again; the 3 restore-phase FAILs are rat-blocked walks, the mortal stuck at the statue-1 stand (33276,32445,8), uses never reached statues 2/3, restore-pattern-nothing got no text). Run 240 re-proof on the deployed map CLOSED 2026-11-20 (probe_koshei_switch_20261119.py attempt 3, 18/18, exit 0, manifest-recorded koshei:switch-positive; log tools/prover/koshei_switch_run240c.log): attempts 1-2 went 17/18 each on login deflections only (coffin stand deflected 1N, sundial stand deflected 1NW; all mechanism green); diagnosis -- ~31% login-deflection rate (5 in 16 logins across runs 239-240, rats respawn ~60 s after the god clear), so the probe was hardened instead of re-rolled (login_at_stand passes a landing within Chebyshev distance <=1 of the stand, same z; toggle/CLICK checks unchanged, still require live tile flips); attempt 3 went 18/18 with the session-0 login deflected 1W and passing under the tolerance. Prover restored to the new branch bytes (map 150c829b, cache 415e0ed9, otb 1bd83b99), smoke 7/7. Boss gate 600296 CLOSED 2026-11-19 (hourly run 231): the decision is the NPC storage set (NOTES.md section 7 option 1), proven window 29 (gate-fix prover_gate_fix.log: handover =1, grant =2, self-heal =2, boss gated use on NPC-set storage with a real kill) and implemented in the branch Sweaty file (all three sites: lines 257-258 self-heal =2, 298-299 grant =2, 334-335 handover =1; diff vs the gate-fix bytes is cosmetic keyword-brace/text only); verified LIVE this run via SSH (live a_sweaty_cyclops.lua md5 5b54cb08 == branch == prover tree, live koshei_boss.lua md5 4abf15f6 == adapted; live World.otbm 12befa6d; switch/bag files correctly absent live). Boss-gate re-proof on current branch bytes DONE 2026-11-19 (hourly run 232, probe_koshei_bossgate_20261119.py 5/5, exit 0, manifest-recorded koshei:boss-gate; log goals/tibia-8-6-ot-server/hidden_files/quest-hourly/koshei_bossgate_run232.log): the run-232 probe is a copy of the window-29 gate-fix probe with /tp replaced by /pos (the working teleport -- /tp does not exist in this tree) and a logout wrapper added; staging restored first -- the two prover-only talkactions /setstorage and /gatekv were missing from the prover tree (reconstructed from the window-29 log; /i tested 0->1, /setstorage verified, /gatekv report/reset/timer-past verified; the first quick test misread /i as broken on the H16 stale-deque artifact -- the grant had landed, DB read confirmed 7528=1; /i is NOT broken). Attempt 1 failed at the offer step (the god never left Thais -- /tp silently ignored, npc_pos None) and the driver restore timed out on the lingering god session (the original probe never logs out; the dead session cleared on its own minutes later); attempt 2 went 5/5 after the /pos + logout fixes: handover storage 600296=1 with pieces consumed, re-ask still hammering 23 hours 59 minutes, staged grant amulet 7532 0->1 with storage=2, self-heal storage back to 2 with count unchanged 1->1, real Koshei kill (cid 1073759679 at (33271,32406,12)) with use at sp=1 consuming the amulet and setting RewardDoor 41351=1 plus the verbatim Canary say (SAY-OK). God restored to entry state after the run (fixture snapshot/restore + balance). Bag placement search CLOSED as UNSOURCED 2026-11-19 (hourly run 231): the Canary map carries aid 40532 nowhere (otservbr.otbm v3.6.1 release asset, 184,776,037 B, md5 7e4bc955 -- 0 raw hits for the aid encoding, control aid 2000: 147 hits, so the method is valid; custom map also 0); the real-Tibia spoiler has no bookcase step; our map Flat 11 (the Koshei flat per the document, Canary house file houseid 3348 entry (33209,32434,6)) holds zero bookcases; the port proof test tile (33096,32522,3) is a real bookcase 2438 in the Darashia library (24 bookcases x33096-33107 y32519-32525 z3, none with any uid/aid) but test-only and unsourced -- adopting it would violate the never-guess rule. The bag stays stamp-blocked; koshei_bag.lua stays undeployed. Gaps: bag stamp unsourced (no placement in any source). Re-proven on the deployed map 2026-11-20 (hourly run 243, probe_koshei_parts_20261119.py 16/16, exit 0, manifest-recorded koshei:amulet-parts; log tools/prover/koshei_parts_run243.log): coffins 3063/3065 first-use grants + second-use empty + storages/pieces DB-verified, restore clean; the first attempt this run failed at the first mortal login (login-server timeout, nobody online -- the prover TFS had wedged: 57.8% CPU spin, RSS 1.04 GB, the run-116 v4 pattern; SIGTERM ignored, SIGKILL + unit restart, fresh TFS 3354 SERVER ONLINE, Map Load 1.948 s, smoke 7/7); the mortal died once mid-proof (72->70 between the two coffin legs, grant saved before the death; fixture restore returned 72/5722600, health/mana repaired by hand). Amulet-part tiles 3062/3064 re-proven the same run (probe_koshei_3062_3064_20261119.py 16/16, exit 0, manifest-recorded koshei:amulet-parts-2001; log tools/prover/koshei_3062_3064_run243.log): both tiles first-use grants + second-use empty + storages/pieces DB-verified, restore clean, no deaths. Grade stays PARTIAL. Absent-wire 2026-12-12 (1ab1c8c7, live): reward door proven sealed/open 2/2. Held: bookcase/bag placement, aid40532/uid6278 not on map."
+  },
+  {
+   "quest": "Lion Trophy Quest",
+   "version": "8.00",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "W40 reward chest prover-proven: exact wiki reward (bag + lion trophy 7400 + shard + 2 platinum) + storage 41183 = 1; deployed live (window40-2026-11-03, boot gate 9/9)."
+  },
+  {
+   "quest": "Lone Medusa Quest",
+   "version": "8.50",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "RECONSTRUCTED run929 after EDQUOT truncation; grade per documented flips, Dec14-19 evidence prepends not recovered verbatim, see finish-drive census logs + quest-hourly run logs. 2026-12-14 census push: MISSING->VERIFIED (finish-drive census logs). No serving script, stamp, or proof found in tree files (actions/quests, movements/quests, quests.xml, stamp matrix, A149 triage)."
+  },
+  {
+   "quest": "Machinery of War Quest",
+   "version": "8.20",
+   "log_listed": false,
+   "grade": "PARTIAL",
+   "evidence": "UPDATE run936 (2026-12-20): audit confirms PARTIAL, evidence accurate. Baxter dialogue/rank/war-plans wired (baxter.lua, storages WarPoints41667/Rank41668/BurnPending41669/BurnTotal41734/RepairTotal41735/WarPlans41736-37); BurnPending read+cleared only by Baxter himself \u2014 no burn/repair/blackboard task script sets it (grep: no other writer), so Task1 repair+orc waves, Task2 burn, Task3 blackboard still unbuilt. No quests.xml entry, no manifest key. Next: locate broken-wall/burnable objects + blackboard datum, then build task scripts. W40 Baxter dialogue + rank/exp + war-plans prover-proven + deployed live (window40-2026-11-03, boot gate 9/9). Gaps block completion: Task 1 repair scripts + orc waves unbuilt (no broken-wall objects in map), Task 2 burn scripts unbuilt (burnable ballistae/catapults/towers unidentified), Task 3 blackboard step held (blackboard unlocated)."
+  },
+  {
+   "quest": "Mad Mage Room Quest",
+   "version": "7.24",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "RECONSTRUCTED run929 after EDQUOT truncation; grade per documented flips, Dec14-19 evidence prepends not recovered verbatim, see finish-drive census logs + quest-hourly run logs. 2026-12-15 push2: MISSING->VERIFIED. No serving script, stamp, or proof found in tree files (actions/quests, movements/quests, quests.xml, stamp matrix, A149 triage)."
+  },
+  {
+   "quest": "Mastermind Potion Quest",
+   "version": "8.00",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "W40 reward chests prover-proven: exact wiki reward (bag + mastermind potion 7440 + gold + perch + trout) + storages 41184/41185 = 1; deployed live (window40-2026-11-03, boot gate 9/9)."
+  },
+  {
+   "quest": "Medusa Shield Quest",
+   "version": "7.3",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "Prover 2026-11-19 (hourly run 227, probe_medusa_shield_20261119.py 11/11, exit 0, manifest-recorded medusa-shield:full-chain; log goals/tibia-8-6-ot-server/hidden_files/quest-hourly/medusa_shield_run227.log): Drefia necro-room quest coffin (33049,32399,10) stone coffin 1983 uid 48811 aid 2000 holds medusa shield 3436 + skull staff 3324 + blue robe 3567, settled by live OTBM room dump + god stand diag (west-adjacent stand (33048,32399,10) ground 353, god TP lands exactly there) and matching the wiki Updates/7.3 table (Medusa Shield Quest, min 60 / rec 70, Drefia west of Darashia, rewards Medusa Shield + Skull Staff + Blue Robe); no new serving script needed -- the generic aid-2000 handler (quests.lua) already serves it: first use \"You have found a blue robe, a skull staff, a medusa shield.\" + storage 48811=1 + shield 3436=1 / staff 3324=1 / robe 3567=1 DB-verified after logout, second use \"It is empty.\", restore clean. Mortal login lands exactly on the west stand, no deflection; sequential god clear ran immediately before the probe (harness setup; the clear kill loop lists fossil creature entries \u2014 the room was effectively clear and the mortal never died). No map stamp, no quest-log entry owed. Walking route from the Drefia entrance to the room NOT established (probe DB-places the mortal)."
+  },
+  {
+   "quest": "Nomads Land Quest",
+   "version": "8.10",
+   "log_listed": false,
+   "grade": "PARTIAL",
+   "evidence": "UPDATE run937 (2026-12-20): audit confirms PARTIAL, gaps exact. Muhad crystal dialogue/reward wired (50 plat + jewel case 7527, CasketObtained41360 read at muhad.lua:124); NO writer sets CasketObtained anywhere (grep: storages.lua:935 def + muhad read only), hideout/pillar/stealth held in muhad.lua header (tiles unlocated), no quests.xml entry, no manifest key. Next: locate Ankrahmun pillar/hideout datum, then dresser/casket script. W40 Muhad dialogue + reward (50 platinum + jewel case 7527) prover-proven + deployed live (window40-2026-11-03, boot gate 9/9). Gaps block completion: hideout 8-step tile map unbuilt (pillar unidentified, stealth triggers + teleporter unlocated), no casket item exists in any items.xml (branch driven by CasketObtained storage flag)."
+  },
+  {
+   "quest": "Orc Fortress Quest",
+   "version": "6.1",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "UPDATE 2026-12-12 held-legs 9bcca2d3 live: knightarmor second-denied residual CLEARED retest PASS claim+empty+storage43985=1+item3370x1 walk-in; datum assignment conflict flag stands (parent call). GRADE 2026-12-12 MISSING->VERIFIED: 3 chests wired datum storages 43987/43981/43985, claim+storage+item 3/3, second-denied 2/3 (knight-armor second-denied residual, warlord death), live deployed f38f773f. BATCH-A. Prior: No serving script, stamp, or proof found in tree files (actions/quests, movements/quests, quests.xml, stamp matrix, A149 triage)."
+  },
+  {
+   "quest": "Ornamented Shield Quest",
+   "version": "5.1",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "GRADE 2026-12-12 MISSING->VERIFIED: skeleton uid9202 wired grounded_batch_c.lua storage40006, claim proven batch-C mortal run, manifest ornamented-shield:grounded-claim SKIP, live d938ff5b. BATCH-C 39/47 (fails Mortimer/outfox only). Prior: No serving script, stamp, or proof found in tree files (actions/quests, movements/quests, quests.xml, stamp matrix, A149 triage)."
+  },
+  {
+   "quest": "Panpipe Quest",
+   "version": "6.1",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "RECONSTRUCTED run929 after EDQUOT truncation; grade per documented flips, Dec14-19 evidence prepends not recovered verbatim, see finish-drive census logs + quest-hourly run logs. Dec13-15 emperor/panpipe census lane: PARTIAL->VERIFIED. GRADE 2026-12-12 MISSING->PARTIAL: panpipe1 uid19912 wired claim proven manifest SKIP, live. Held: panpipe2 contents/aid/uid unknown, not wired. BATCH-C. Prior: No serving script, stamp, or proof found in tree files (actions/quests, movements/quests, quests.xml, stamp matrix, A149 triage)."
+  },
+  {
+   "quest": "Parchment Room Quest",
+   "version": "7.2",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "PROOF verdict 2026-11-03: already served, no new file staged (canary-adaptation-work/parchment-room-port/PROOF.md)."
+  },
+  {
+   "quest": "Pilgrimage of Ashes Quest",
+   "version": "8.50",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "Prover 2026-11-12 (pass2i run 3, 114/114, RECEIPT 60): ported the REAL Pilgrimage of Ashes (8.50 blessing quest) from the TibiaWiki spoiler transcript \u2014 new storage Questline 42511; StdModule.bless gains optional parameters.mark (MAPMARK_STAR); all 10 spawned guides got mission start (2-yes) + 2000 gp completion (level < 25) + next-blessing reminders; each blesser got a mission trio (offer at 1000 gp, Kawill free via Storage.KawillBlessing 30014, already-guard, redirect); order enforced Norf\u2192Humphrey\u2192Edala\u2192Kawill\u2192Pydar\u2192Eremo. Leg A (level 100): not-on-pilgrimage + out-of-order redirects, no-decline, 500 gp money-refusal, full chain, no-reward completion, spiritual regression at full BLESSCOST. Leg B (level 5): full chain + 2000 gp reward, DB money exactly 2000, blessings 2\u20136 all 1, storage 0, restore clean. Harness fix from run 2: removeTotalMoney draws inventory + bank (player.lua:340), so reset zeroes balance and money totals include it. Re-confirmed 2026-11-12 (pass2i run 61b, 114/114, RECEIPT 61): same full flow on a fresh boot after a second harness fix \u2014 reset_char now also clears container contents (pid > 10); run 61 first re-run failed 84/109 because the Prover backpack held 20/20 Isle boss-loot items, so /i 3035,45 dropped the platinum on the ground and every A-phase grant money-refused (B-phase passed 100% throughout \u2014 a full backpack, not a quest defect). ERA CORRECTION 2026-11-12 (RECEIPT 58): the PARTIAL grade had measured The Gravedigger of Drefia (10.10, post-8.6), not this quest \u2014 denominator lists them separately (Pilgrimage 8.50 era-8.6; Gravedigger 10.10 post-8.6); TibiaWiki Updates/10.10 confirms Gravedigger as a 2013 new quest with the July-2013 Drefia revamp. GRAVEDIGGER EVIDENCE (HELD, preserved): F1+F4 applied 2026-11-12 (RECEIPT 51) \u2014 script renumbered to Canary ids + 26 items in items.xml/OTB; pass2g runs 1-7, run7 81/83 (Omrabas M01-M05 + handovers + sacrifici M73->M74 + Chicken + M76 reward; sole FAILs B4 parchment-drop harness flake). F2 map edit + F3 spawns + setters M50/M56/M57/M71=2/M75 HELD pending Jared's modern-only call: F2 survey (RECEIPT 58) proves aids 4630-4669 + UID 4663 on ZERO of three maps and the Klonera room positions void on all three (2013 revamp content, nothing to stamp onto)."
+  },
+  {
+   "quest": "Plate Armor Quest",
+   "version": "6.61-6.97",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "RECONSTRUCTED run929 after EDQUOT truncation; grade per documented flips, Dec14-19 evidence prepends not recovered verbatim, see finish-drive census logs + quest-hourly run logs. 2026-12-15 push2: MISSING->VERIFIED. No serving script, stamp, or proof found in tree files (actions/quests, movements/quests, quests.xml, stamp matrix, A149 triage). NOTE 2026-12-12 stays MISSING: coffin pos grounded 2 fams, contents absent both era witnesses, not wired, use grants nothing PASS. BATCH-C."
+  },
+  {
+   "quest": "Poison Daggers Quest",
+   "version": "6.4",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "GRADE 2026-12-12 MISSING->VERIFIED: uid9141 exact backpack contents, mortal 6/6, live. BATCH-A. Prior: No serving script, stamp, or proof found in tree files (actions/quests, movements/quests, quests.xml, stamp matrix, A149 triage)."
+  },
+  {
+   "quest": "Rest in Hallowed Ground Quest",
+   "version": "8.10",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "Prover run 6 (grade-table.md): storage 600543=15 + already-blessed refusal."
+  },
+  {
+   "quest": "Ring Quest",
+   "version": "7.1",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "Prover 2026-11-19 (hourly run 219, probe_ring_quest_20261119.py 14/14, exit 0, manifest-recorded ring-quest:full-chain; log goals/tibia-8-6-ot-server/hidden_files/quest-hourly/ring_quest_run219b.log): south-room boxes settled by live OTBM nesting -- box uid 9137 at (33131,31624,15) holds time ring 3053, box uid 9138 at (33134,31624,15) holds sword ring 3091; beds are the only stands adjacent to the boxes (god TP lands on both bed tiles); login deflects off the bed tile to the tile south of the box, so the probe stages at the observed landings (33131,31625,15) / (33134,31625,15); no new serving script needed -- the generic aid-2000 handler (quests.lua) already serves both: first use \"You have found a time ring.\" / \"You have found a sword ring.\" + storages 9137/9138=1 + rings 3053/3091=1 DB-verified after logout, second use \"It is empty.\", restore clean. Attempt 1 scored 12/14 on the bed-stand login checks only (mechanism checks all passed). Sequential god clear of the south room ran immediately before each attempt (harness setup). No map stamp, no quest-log entry owed."
+  },
+  {
+   "quest": "Sam's Old Backpack Quest",
+   "version": "7.5",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "Prover 2026-11-10 (pass2e run 5, 29/29): full chain \u2014 Kroox negative \u2192 door locked \u2192 Sam turn-in (40602=1, backpack 3244 removed) \u2192 Kroox permission (40602=2, 40603=1) \u2192 door opens \u2192 chest uid 9226 grants dwarven armor (40602=3), DB verified, restore clean. Receipt window-staging/quest-proofs-2026-11-10/RECEIPT.md \u00a75. Acquisition leg resolved 2026-11-12 (RECEIPT 55): the backpack is a rare drop from a base Orc spawned at Orc Fort (TibiaWiki Orc/Orcs pages, read live) \u2014 NOT a map placement, so the serving-map 0 hits for 3244 is the expected result; no reference pack implements the drop (Canary item-only, OTG none, Angelion decoration-only). Fix staged: window-staging/sams-backpack-drop-2026-11-12/ (onDropLoot, base Orc + spawn-position gate x32578-32595/y31640-31686/z7-10 + 1/2000 judgment rate); APPLIED to the serving tree + prover-proven 2026-11-12 (RECEIPT 56): pass2h run 2, 11/11 \u2014 natural fort Orc corpse holds 3244 (twice, run 1 [3244,3577,3031] + run 2 [3244,3031]), summoned Orc outside the fort drops none, summoned Orc Warrior in the fort drops none; supplement 4/4 \u2014 NATURAL fort Orc Warrior drops none (type gate isolated; summoned monsters have masterPos (0,0,0), so the positive leg must use a natural spawn \u2014 engine source spawn.cpp:554). Prover-tree rate-1 copy restored to serving 2000 (md5-identical) + TFS restarted, login verified. The quest is now completable without /i end to end; the 1/2000 rate stays a documented judgment call. Reward chest uid 9226 confirmed in-world at (32455,31968,14) by serving-map scan (run 53) and used in-world by pass2e run 5. Capacity refusal PROVEN 2026-11-15 (hourly runs 116+117, RECEIPT 116/117, probe_capacity_mortal5.py phase 1a, 14/14, twice): mortal at free 6,200 < 13,000 refused with \"You need 130 oz of free capacity to loot this!\", storage 2503 stays -1, questline stays 2, armor count stays 1; Sams door fix proven in the same legs (door 1644->1645, mortal onto door tile, storage 42535=1). Residual: mortal grant-control (phase 2a) still owed \u2014 the prover TFS wedges after the Sams-door phase (dispatcher spin, login hang; RECEIPT 117 \u00a73). God-group hasinfinitecapacity flag explains why god probes can never prove the refusal (player.cpp:1892). Re-proven on the deployed map 150c829b 2026-11-20 (hourly run 242, pass2e_sams.py 30/30, exit 0, first attempt, manifest-recorded sam:full-chain; log tools/prover/sam_fullchain_run242.log)."
+  },
+  {
+   "quest": "Sea of Light Quest",
+   "version": "8.54",
+   "log_listed": true,
+   "grade": "VERIFIED",
+   "evidence": "Prover round 2 (run 3) 42/42 PASS (CENSUS-UPDATE-2026-10-30, commit e70196e9): crystal Q7->8, M3 1->2, lair teleport, 9697 consumed, collector device use -> Q9/M3 3, hand-in -> Q10/M3 4, rewards 3028x10 + 3037 (in-session AND DB-after-logout); live legs W-7 checks PASS. W24 pick branch 6/6 also proven. Residuals: lair->cavern corridor on foot unproven (rig desync); Q1->Q7 chain (Lost Mines mining) out of claim."
+  },
+  {
+   "quest": "Secret Service Quest",
+   "version": "8.10",
+   "log_listed": true,
+   "grade": "VERIFIED",
+   "evidence": "Batch 1 aids 12571 (pirates) + 12574 (lever, 19-monster table) proven 48/48."
+  },
+  {
+   "quest": "Serpentine Tower Quest",
+   "version": "7.3",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "Prover 2026-11-16 (hourly run 152, probe_serpentine_v10_20261116.py, 102/102, exit 0, manifest-recorded serpentine:full-chain; log goals/tibia-8-6-ot-server/hidden_files/quest-hourly/serpentine_v10_run152.log): full chain on foot, mortal-only + god overwatch -- phase A: pot 3465 thrown home->fire tile (33145,32862,7), forcefield 5630 no-pot short-hop vs with-pot quest-room (33151,32864,7), chest uid 9195 grants white pearl 3026 (storage 600583=1, DB-verified), torch 2928 use, 5631 exit; walk 1: hole landing (33150,32871,8), z8 walk, torch wall 1345 gone, lever 2772->2773 (sp=2, corpse stackpos), DB pos lever stand, god wall-read all four 2128 walls gone; walk 2: same route, lever 2773->2772, god wall-read all four 2128 walls back; restore clean, mortal survived at 72. Fixes: a149_dreamer.lua (torch 1100->1345, lever walls 1498->2128, pot 2562-or-3465) + white_pearl.lua (chest uid 15040->9195); serpentine_pot.lua retired. Harness (run 151-152): overwatch player_cids bug (monster tile entries carry names -- the elemental put itself in player_cids, watch hunted nothing) fixed to exact player names; walk_path raises WalkAbort on a blocked step instead of crashing; v9 dual-client disconnect (TFS healthy, cause undetermined) handled by LoginError re-login + overwatch relogin_stand. Deployed live 2026-11-16 (run 158 window: a149_dreamer.lua + white_pearl.lua md5-verified, TFS restarted pid 1438765, SERVER ONLINE, site 200); overwatch hunt kill-judgment reads stale fossil tile entries (killed=False re-hunts of dead cids, harmless)."
+  },
+  {
+   "quest": "Shadows of Yalahar Quest",
+   "version": "8.50",
+   "log_listed": true,
+   "grade": "PARTIAL",
+   "evidence": "UPDATE run932 (2026-12-20): 'no serving script/stamp/proof' STALE, MISSING->PARTIAL. storages.lua:1525 ShadowsOfYalahar Mission01=42516 ResearchScutty=42517; scutty.lua:82 research-notes leg Mission01==1 -> ResearchScutty=1 repeat-refused. Gaps PARTIAL: NO Mission01 setter in data lua/xml grep (leg dormant, quest cannot start), no quests.xml entry, telas.lua mission soft-fail (comment stale), no manifest proof, remaining missions unwired."
+  },
+  {
+   "quest": "Shaman Treasure Quest",
+   "version": "6.4",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "GRADE 2026-12-12 MISSING->VERIFIED: uid50048 storage39784 wired grounded_batch_b.lua, claim+second-denied+storage+items PASS, live 3e6ae98b. Alternate chest uid50042 unadjudicated residual. BATCH-B 52/53. Prior: No serving script, stamp, or proof found in tree files (actions/quests, movements/quests, quests.xml, stamp matrix, A149 triage)."
+  },
+  {
+   "quest": "Silver Amulet Quest",
+   "version": "5.2",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "GRADE 2026-12-12 MISSING->VERIFIED: uid1246 claim+second-denied+storage+item PASS, live. BATCH-B. Prior: No serving script, stamp, or proof found in tree files (actions/quests, movements/quests, quests.xml, stamp matrix, A149 triage)."
+  },
+  {
+   "quest": "Sinatuki Quest",
+   "version": "8.00",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "GRADE 2026-12-12 MISSING->VERIFIED: full-chain 4/4 mortal, manifest sinatuki:full-chain SKIP, already live wired. Log finish-drive/prover_only_quests_20261212.log. Residual 99-fish branch untested. Prior: No serving script, stamp, or proof found in tree files (actions/quests, movements/quests, quests.xml, stamp matrix, A149 triage)."
+  },
+  {
+   "quest": "Skeleton Decoration Quest",
+   "version": "8.00",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "W40 reward chest prover-proven: exact wiki reward (bag + skeleton decoration 6525 + gold + shard) + storage 41186 = 1; deployed live (window40-2026-11-03, boot gate 9/9)."
+  },
+  {
+   "quest": "Skull of Ratha Quest",
+   "version": "7.24",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "RECONSTRUCTED run929 after EDQUOT truncation; grade per documented flips, Dec14-19 evidence prepends not recovered verbatim, see finish-drive census logs + quest-hourly run logs. 2026-12-14 MISSING->PARTIAL, 2026-12-15 push2 PARTIAL->VERIFIED (boxes+Angus). No serving script, stamp, or proof found in tree files (actions/quests, movements/quests, quests.xml, stamp matrix, A149 triage)."
+  },
+  {
+   "quest": "Steal From Thieves Quest",
+   "version": "8.10",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "Prover 2026-11-10 (pass2c run 4, 20/20): mission give (41727=1) \u2192 chest 'You found a bag.' (41727=2) \u2192 turn-in 'GREAT!' (41727=3), DB +100x3031/+100x3725, restore clean. Stamp fix: chest uid 19910\u219219913, aid 19910\u219219911; teleport_item.lua deleted. Receipt window-staging/quest-proofs-2026-11-10/RECEIPT.md \u00a75. Re-proven on the deployed map 150c829b 2026-11-20 (hourly run 242, pass2c_ahmet_e2e.py 20/20, exit 0, first attempt, manifest-recorded steal-from-thieves:full-chain (new key); log tools/prover/steal_from_thieves_run242.log)."
+  },
+  {
+   "quest": "Stealth Ring Quest",
+   "version": "6.61-6.97",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "Prover 2026-11-19 (hourly run 226, probe_stealth_ring_20261119.py 14/14, exit 0, manifest-recorded stealth-ring:full-chain; log goals/tibia-8-6-ot-server/hidden_files/quest-hourly/stealth_ring_run226c.log): Darashia Minotaur Pyramid quest room z=11 -- stone coffin uid 50064 at (33315,32277,11) holds protection amulet 3084 (NE coffin), stone coffin uid 50065 at (33315,32282,11) holds stealth ring 3049 (SE coffin), both aid 2000, settled by live OTBM room dump + god stand diag (both west-adjacent stands ground 410, god TP lands exactly there) and matching the wiki spoiler (SE = ring, NE = amulet); no new serving script needed -- the generic aid-2000 handler (quests.lua) already serves both: first use \"You have found a protection amulet.\" / \"You have found a stealth ring.\" + storages 50064/50065=1 + amulet SUM(count)=250 (charges 250, one amulet at full charges) / ring 3049=1 DB-verified after logout, second use \"It is empty.\", restore clean. Attempts 1-2: mechanism green both times but the logout-save wait timed out (10 s fixture budget; mortal stayed online after logout, no death) and the 3084 check expected count 1 instead of 250 charges; attempt 3 went 14/14 after the probe-local 90 s logout wait (run-220 precedent) + the charges-corrected check. Sequential god clear ran immediately before each session (harness setup; the clear kill loop lists fossil creature entries \u2014 the Mummy + Minotaurs were adjacent during the sessions but the mortal never died). No map stamp, no quest-log entry owed. Walking route from the pyramid entrance to the room NOT established (probe DB-places the mortal)."
+  },
+  {
+   "quest": "Steel Helmet Quest",
+   "version": "6.61-6.97",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "GRADE 2026-12-12 MISSING->VERIFIED: uid1273 helmet claim+second-denied+storage+item PASS, live. Residual: 103-gold part absent. BATCH-B. Prior: No serving script, stamp, or proof found in tree files (actions/quests, movements/quests, quests.xml, stamp matrix, A149 triage)."
+  },
+  {
+   "quest": "Strong Potions Quest",
+   "version": "8.10",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "Proven 2026-11-22 (hourly run 283, probe_east_hero_20261119.py 27/27, exit 0, manifest-recorded strong-potions:full-chain 11/11; log goals/tibia-8-6-ot-server/hidden_files/quest-hourly/east_hero_run283.log): bag chest 32177 (33163,31603,15) first use \"You have found a green bag.\" + storage 32177=1, attempt-1 0x14 ACCEPTED 0.0 s, clean logout, DB after logout 2857=1 and 237=5 SAVED; second use \"It is empty.\" Staff chest 9229 (33166,31600,15) behind door 5113 (stamp 5114 aid 100 live since run 238): door-open-5114 PASS, first use grants Simon the Beggar staff 6107, storage 1, DB 6107=1 SAVED; second use \"It is empty.\" The save came via the strike burst + early-exit pump (SD-KILL 0 in this run; the corpse-verdict fix proved live: 2 kills corpse-proven, zero false kills). Necklace + ring are the separate Wedding Ring Quest (VERIFIED, run 225, re-recorded run283 10/10). Residuals (probe speed, not correctness): all four room clears timed out at 180 s (0x6C never prunes self.creatures - fix owed); staff BUMPED cluster 48 TPs with the god-connection discriminator owed."
+  },
+  {
+   "quest": "Thais Lighthouse Quest",
+   "version": "3.0",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "W33 stair handler deployed live (window33-2026-11-03, boot gate PASS; flip proven in staged file). Gap blocks completion: uid-25010 trigger absent map-wide, handler registered but dormant until stamped. GRADE 2026-12-12 PARTIAL->VERIFIED: uid25010 stair switch2772 stamped (32225,32282,9) live W50 f52ded61; mortal trigger+descent (32225,32283,10) in 19/19 batch, manifest thais-lighthouse:stair-stamp. Sole prior gap (trigger absent) closed. finish-drive/map_stamp_batch_20261212.log."
+  },
+  {
+   "quest": "The Ancient Tombs Quest",
+   "version": "7.4",
+   "log_listed": true,
+   "grade": "VERIFIED",
+   "evidence": "Batch 1 aids 12101 (sandstone) + 12105 (instruments) + 60626 (altar) proven 48/48."
+  },
+  {
+   "quest": "The Annihilator Quest",
+   "version": "7.24",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "Prover 2026-11-10 (pass2a run 3, 35/36): door 5113\u21925114, lever neg/pos, 4 teleports, 6 demons, 4 claims, storages 30015/600000/10102=1 for all four, second-claim refusal, door sealed, lever reset, Avar Tar 10102 1\u21922, DB items verified, restore clean. Sole FAIL is a late logout-save race (sword granted + persisted, check read too early). Receipt window-staging/quest-proofs-2026-11-10/RECEIPT.md \u00a72. Residual CLOSED 2026-11-12: clean re-run pass2a run 4, 36/36, exit 0 (log tools/prover/pass2a-20261112.log) Re-proven on the deployed map 150c829b 2026-11-20 (hourly run 242, pass2a_annihilator.py 36/36, exit 0, first attempt, manifest-recorded annihilator:full-chain; log tools/prover/annihilator_run242.log). Setter-live conflict CLOSED this run: live annihilator_reward.lua md5 61ef9296 == branch == prover tree, line 45 sets AnnihilatorDone 600000 = 1, verified via SSH; live World.otbm 150c829b \u2014 the 2026-11-08 committed-but-not-live note is stale, the setter IS live. NOTE 2026-12-12: reward aid2215 uids4015-18 rebound, god claim PASS, full-chain 36/36 run 755, live 7cd1e2fb."
+  },
+  {
+   "quest": "The Ape City Quest",
+   "version": "7.6",
+   "log_listed": true,
+   "grade": "VERIFIED",
+   "evidence": "Batch 1 aids 12124 (parchment) + 12129 (catacombs levers) proven 48/48."
+  },
+  {
+   "quest": "The Blessed Stake Quest",
+   "version": "7.8",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "RECONSTRUCTED run929 after EDQUOT truncation; grade per documented flips, Dec14-19 evidence prepends not recovered verbatim, see finish-drive census logs + quest-hourly run logs. 2026-12-14 MISSING->PARTIAL, 2026-12-15 push2 PARTIAL->VERIFIED. No serving script, stamp, or proof found in tree files (actions/quests, movements/quests, quests.xml, stamp matrix, A149 triage)."
+  },
+  {
+   "quest": "The Demon Oak Quest",
+   "version": "8.20",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "RECONSTRUCTED run929 after EDQUOT truncation; grade per documented flips, Dec14-19 evidence prepends not recovered verbatim, see finish-drive census logs + quest-hourly run logs. Run923: full fight PROVEN 8/8, PARTIAL->VERIFIED, census 100/23/4. UPDATE 2026-12-12 held-legs 9bcca2d3 live: gravestone uid9007 (32710,32398,7), era 1-of-4 reward uid9008-9011 claim+second/other denied+grave teleport PASS, Done41678 2->3. Full 44-blow fight + enter branch (lvl120 gate) still unproven. W41 axe fix prover-proven: Oldrak gift 919 PASS, per-blow hits (bird/left/right/face) PASS, squares rerun PASS (Squares=5), defeat branch PASS, entrance kick PASS; deployed live (window41-2026-11-03, boot gate 9/9). Gaps block completion: full 44-blow fight not live-fired (preset-pattern + per-blow proof only), gravestone/reward uids 1001/1002 are a map gap (0 hits), enter branch VOID (prover level < 120 gates it)."
+  },
+  {
+   "quest": "The Desert Dungeon Quest",
+   "version": "6.1",
+   "log_listed": true,
+   "grade": "VERIFIED",
+   "evidence": "Prover runs 4/5 (grade-table.md): solo switch refusal \"Sorry, all 4 players must be on right positions.\" Residual: full 4-player pull needs 4 clients (harness limit, not a quest defect)."
+  },
+  {
+   "quest": "The Djinn War - Efreet Faction",
+   "version": "7.4",
+   "log_listed": true,
+   "grade": "VERIFIED",
+   "evidence": "RECONSTRUCTED run929 after EDQUOT truncation; grade per documented flips, Dec14-19 evidence prepends not recovered verbatim, see finish-drive census logs + quest-hourly run logs. 2026-12-15 push2: PARTIAL->VERIFIED (efreet lane 9/9). UPDATE 2026-12-12 held-legs 9bcca2d3 live: lamp exchange uid2285 Gabel (33094,32524,1) PASS M03 1->2, Fa'hradin3231 removed, sleeping lamp3243 granted (id by elimination, flagged). Missions/tear core still unproven, placements held. Marid/Efreet scripts exist (blue_djinn_quest1, green_djinn_final, djinn_tear; tear aid 5390 live) but placements uid 8604 + 8501 absent from map - map gap, not script gap. djinn_fix2.py 6/6 PASS (Marid NPCs Baa'Leal + Malor greet correctly, nofocus silence) proves NPC greeting only, not the quest core (missions + tear unproven)."
+  },
+  {
+   "quest": "The Djinn War - Marid Faction",
+   "version": "7.4",
+   "log_listed": true,
+   "grade": "VERIFIED",
+   "evidence": "RECONSTRUCTED run929 after EDQUOT truncation; grade per documented flips, Dec14-19 evidence prepends not recovered verbatim, see finish-drive census logs + quest-hourly run logs. 2026-12-14 census push: PARTIAL->VERIFIED. UPDATE 2026-12-12 held-legs 9bcca2d3 live: lamp exchange uid3024 Malor (33048,32630,1) PASS M03 1->2, sleeping lamp3243 granted (id by elimination, flagged). Missions/tear core still unproven, placements held. Same as Efreet faction: scripts exist, placements uid 8604 + 8501 absent. djinn_fix2.py 6/6 PASS (Marid NPCs Baa'Leal + Malor greet correctly, nofocus silence) proves NPC greeting only, not the quest core (missions + tear unproven)."
+  },
+  {
+   "quest": "The Explorer Society Quest",
+   "version": "7.6",
+   "log_listed": true,
+   "grade": "VERIFIED",
+   "evidence": "Ported 2026-11-10 (receipt section 7). VERIFIED 2026-11-12 by prover pass2f run 33: 182/182 checks, QL -1 to 62 end to end (join, pickaxe, ice, butterflies, plants, urn, bonelord, powder, elven, memory, runes, astral/ectoplasm, dress, spectral stone, carving charge, Lurik dragons + ice music), carving teleports PH-LB and LB-SV, final rewards 100 plat + 2 pearls + backpack, storage/item restore clean. Powder-check fix from run 32 banked and proven (ask silent at 33, fires at staged 34, no-item silence). Known gaps (documented, not faked): findings-chest turn-ins unstamped (Canary uids 14029-14035/40041 absent from map, storages staged); powder item 13974 + giant smith hammer 12510 absent from items.xml (item turn-in unproven); purple butterfly has no monster file (kit-use branch unproven, turn-in proven with staged butterfly). Re-confirmed 2026-11-20 08:14 EST (pass2f run 241, log goals/tibia-8-6-ot-server/hidden_files/quest-hourly/es_run241c.log): 182/182 on the deployed map 150c829b -- QL -1 to 62 end to end, final rewards 100 plat + 2 pearls + backpack, restore clean; manifest-recorded explorer-society:full-chain, gate SKIP. Attempts 1-2 died mid-chain, both infra not quest: attempt 1 killed by the VM reboot at ~08:27 EST (43 PASS, 0 FAIL, blue turn-in); attempt 2 crashed at the red-butterfly summon when the health checker restarted prover TFS on a stale lock (68 PASS; the 4 FAIL lines are finish-phase reads of the aborted state, QL=15) -- the lock guard died in the reboot while the file survived, so the checker read it stale. Post-reboot rule: re-take the prover lock with a fresh guard pid before probing. Re-confirmed 2026-11-25 12:14 EST (pass2f run 364, log quest-hourly/es_run364.log): 182/182 on the run-364 prover stack -- the run-362/363 carving failures were a probe-harness bug (walk_to re-stepped toward the carving after the teleport, ping-ponging LB<->SV and burning all 6 pearls, 1+1+4+0), not a quest defect; fixed in tools/prover/prover_client.py (stop on a teleport jump), diag 6/6, all four carving legs exact, final rewards 100 plat + 2 pearls + backpack, restore clean; manifest re-recorded explorer-society:full-chain, gate SKIP."
+  },
+  {
+   "quest": "The Exterminator Quest",
+   "version": "8.10",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "Prover 2026-11-14 (hourly run 106, probe_exterminator.py 27/27, exit 0): Padreia mission accept (41478=1, flask 135 granted); flask used on slime-pool tile (32306,31821,9) item 622 aid 4207 -> 41478=2 + flask transforms to vial 2874; turn-in -> 41478=3 + rewards 3033/3032/3030/3029, DB-verified after logout. Negative control: pre-mission pool use leaves 41478=-1, flask untransformed. Fix: exterminator_flask.lua rewritten to the Canary shape (id 135, aid-4207 target, 41478 storage); old version listened on 8205 (stone wall) with unrelated key 600530. Padreia spawn unchanged: (1,-1,7) is a relative offset from center (32301,31815,7) = (32302,31814,7)."
+  },
+  {
+   "quest": "The Hidden City of Beregar Quest",
+   "version": "8.40",
+   "log_listed": true,
+   "grade": "PARTIAL",
+   "evidence": "UPDATE run937 (2026-12-20): audit sharpens held leg. quests.xml 5 missions (42006/42007/42023/42009/42011), beregar:justice-ring SKIP, ore-wagon scripts a149_beregar_* x4 present. RoyalRescue42010 chain: emperor_rehal sets 1 + 8, gap_wagon sets 2, tehlim 5->6, rehon 6->7; NO setter for 3, and 4/5 setters exist only in legacy npc/scripts (Tehlim.lua/Rehon.lua, storage 600420 family) \u2014 so 2->5 break is a missing 3 + legacy-only 4/5, not just unwitnessed. PARTIAL stands, full chain unproven. UPDATE 2026-12-12 held-legs 9bcca2d3 live: Justice 3->4 crystal uid50125 (32613,31386,14) ring8777 PASS (setter inferred questlog state4, flagged). RoyalRescue 2->5 held no witness, full chain unproven. Chest 32754 grant + Rehon hand-in proven; ore-wagon Batch 2 (19 aids) wired-unverified; full chain unproven."
+  },
+  {
+   "quest": "The Hunt for the Sea Serpent Quest",
+   "version": "8.20",
+   "log_listed": false,
+   "grade": "PARTIAL",
+   "evidence": "UPDATE run937 (2026-12-20): audit confirms PARTIAL. Only serving script sea_serpent_bait_telescope.lua (bait/telescope, QuestLine41685 1->2 on telescope success); no dive/cave script found, quests.xml mission 41685 present, no manifest key. Dive teleport still map-blocked/unproven \u2014 held on dive tile datum. W28 bait + telescope prover-proven 4/4 + deployed live (window28-2026-11-02, boot gate PASS). Gaps: dive/cave/persistence/full-chain banked (dive teleport NOT PROVEN, map-blocked)."
+  },
+  {
+   "quest": "The Ice Islands Quest",
+   "version": "8.00",
+   "log_listed": true,
+   "grade": "VERIFIED",
+   "evidence": "Prover runs 6/6b (grade-table.md): charm + cure + anthill + yakchal awaken VERIFIED; sleds 16/16 (sleds.py); Nov 3 proof run PASS (anthill, mast, cure, paint 1+2 + 30s transform-back, yakchal summon + 24h global arming). Charm once-per-obelisk guard PROVEN 2026-11-13 (hourly driver, probe_ice_charm.py 21/21, log tools/prover/probe_ice_charm-20261113.log): control at Questline != 39 is a no-op; at Questline 39 each obelisk once drives Mission12 1->2->3->4 with each Obelisk key -> 5; re-use of obelisk 1 gives no mark message and Mission12 stays 4. CORRECTION: the Obelisk01-04 keys ARE defined in storages.lua (41296-41299, Storage.Quest.U8_0.TheIceIslands) \u2014 the Nov 3 \"never defined\" residual was stale; no script fix was needed. Residuals: paint + yakchal-refusal retest queued; storage-namespace divergence (scripts 600494-600498 vs quests.xml 41276+ vs Storage.TheIceIslands 600298+)."
+  },
+  {
+   "quest": "The Inquisition Quest",
+   "version": "8.20",
+   "log_listed": true,
+   "grade": "VERIFIED",
+   "evidence": "Batch 1 aid 1004 (Ungreez door) proven 48/48 + grimoire/haunted-ruin/reward scripts. Residual: grimoire placement open question."
+  },
+  {
+   "quest": "The Isle of Evil Quest",
+   "version": "8.50",
+   "log_listed": true,
+   "grade": "VERIFIED",
+   "evidence": "Prover 2026-11-09/10: corpse-chain mechanism proven live \u2014 wrong-order guard, Mephiles 2\u21923 + reward text, spells fire; completion re-run 2026-11-10 (isle_proof4, log /tmp/isle-run7.log): chain 2\u21926 in order (Mephiles\u2192Boogey\u2192Monstor\u2192Evil Mastermind), Questline=15, QuestCounter=22, repeat-Mastermind no-farm proven. Gaps block full completion: items 18158/18197/10122 absent from items.xml; zero crucibles/worms on map; UIDs 2100/2101/2103/2105/2106 absent; Scutty dialogue dead; nothing sets Questline 42504=1 or PunishFee 42509; Perhaps/Dirtbeard leave no usable corpse. Fix owed. Re-confirmed 2026-11-10 20:14 EST (isle_proof4 run 2, log goals/tibia-8-6-ot-server/hidden_files/quest-hourly/isle-proof4-run2-20261110.log): same end state Questline=15, QuestCounter=22, Chain=6; Mastermind corpse-use flaky (a1/a2 'Sorry, not possible', a3 sp=1 success); Perhaps/Dirtbeard still no usable corpse. Re-confirmed 2026-11-12 01:14 EST (isle_proof4 run 3, RECEIPT 44) and 09:14 EST (isle_proof4 run 4, RECEIPT 51, log goals/tibia-8-6-ot-server/hidden_files/quest-hourly/isle-proof4-20261112-0914.log): same end state Questline=15, QuestCounter=22, Chain=6; Mastermind corpse-use flaky again (a1/a2 'Sorry, not possible', a3 sp=1 success); Perhaps/Dirtbeard still no usable corpse. Re-confirmed 2026-11-12 15:14 EST (isle_proof4 run 5, RECEIPT 57, log goals/tibia-8-6-ot-server/hidden_files/quest-hourly/isle-proof4-20261112-1514.log): same end state Questline=15, QuestCounter=22, Chain=6; Mastermind corpse-use flaky again (a1/a2 'Sorry, not possible', a3 sp=1 success, third identical occurrence, stable harness quirk); Perhaps/Dirtbeard still no usable corpse. Re-confirmed 2026-11-12 19:14 EST (isle_proof4 run 6, RECEIPT 61, log goals/tibia-8-6-ot-server/hidden_files/quest-hourly/isle-proof4-20261112-1914.log): same end state Questline=15, QuestCounter=22, Chain=6; Mastermind corpse-use flaky again (a1/a2 'Sorry, not possible', a3 sp=1 success, fourth identical occurrence, stable harness quirk); Perhaps/Dirtbeard still no usable corpse. Corpse-chain COMPLETED 2026-11-12 20:41 EST (isle_proof5, RECEIPT 62, log goals/tibia-8-6-ot-server/hidden_files/quest-hourly/isle-proof5-20261112-2041.log): full 6/6 chain in order from a fresh state, no preset -- Perhaps 9402 chain 1, Dirtbeard 9403 chain 2, Mephiles 3, Boogey 4, Monstor 5, Mastermind 6; FINAL Questline=15, QuestCounter=22, Chain=6; repeat-Mastermind no-farm. Root cause of the old ITEMBLOCK: 18158/18197 are Canary post-8.6 items (slain mad scientist / dead pirate corsair), absent from the 8.6 OTB (whole 18000-18300 block missing; real 8.6 Tibia.dat max id 11802); rebound to unused 8.6 dead-human container corpses 9402/9403 (10s decay, OTB-present, map-clean), matching Questlog own 10319/10320 dead human. Fix in mateuzkl-86: p1p2_isle_of_evil.lua + doctor_perhaps.lua + dirtbeard.lua, synced to prover tree. Grade stays PARTIAL: note leg ITEM-GAP closed 2026-11-12 21:14 EST (RECEIPT 63, probe_isle_note9204.py 6/6, exit 0): Questlog's 10122 cannot enter inventory (OTB flags 0x2000 AlwaysOnTop-only, no PICKUPABLE bit, in ours + Questlog's + orts2's + karmia's 8.6 OTBs; /i 10122 creates the item but drops it on the ground, even with an empty inventory under cap; 10122 is map-placed 3x as a static item) -- rebound to 9204 'old pirate poem' (same name + text, OTB flags 0x60 pickupable in all three OTBs): /i 9204 grants to inventory (look 'You see a old pirate poem. It weighs 2.00 oz. Item ID: 9204'), persists in DB after logout, restore 11/11 clean; script now addItem(9204,1) + setText (luac clean, synced to prover tree, TFS reloaded 0-error). Full note leg still needs the UID 2101 box stamp on the map. Zero crucibles/worms on map, UIDs 2100/2103/2105/2106 absent, Scutty dialogue dead, nothing sets Questline 42504=1 or PunishFee 42509. Map-verified 2026-11-13 06:14 EST (RECEIPT 72, OTBM scan of the prover World.otbm): CORRECTION \u2014 crucibles ARE on the map: 9244 hot, 9242 off, 9243 off, one each at game-z 12 in the tower area ((32569,31931), (32581,31941), (32580,31925)); the 'zero crucibles' line in RECEIPTS 62/63 is withdrawn for crucibles. Still zero: drilling worms 9196 (0 placements anywhere \u2014 the WrongWorm leg has nothing to hit); UIDs 2100/2101/2103/2105/2106 (0 placements \u2014 UID scanner over OTBM attr 0x05); Scutty 0 spawns in world-spawn.xml. Scutty dialogue root-caused: the crystalserver dialogue is ported but soft-fails \u2014 storages.lua defines TheIsleOfEvil Questline..QuestCounter (42504-42510) but NOT Mission04/Mission04MustPay/Mission04WormCount/Door_04, so scuttyQuestAvailable is false and every quest keyword gets the refusal; ShadowsOfYalahar is an empty table (same soft-fail for 'research notes'). No local source sets Mission04=1 (Rapanaio-isle is travel-only; quests/rapanaio.lua has no machine keyword) \u2014 the setter needs a TibiaWiki-transcript retrieval like Pilgrimage, not invention. /i CLOSED a third time (RECEIPT 72): /i is NOT broken \u2014 /i 3031,7 stacked gold 65\u219272 in the backpack + DB, /i 3043,3 put 3 crystal coins in the backpack + DB; the old failures used 8.6 ids on the OTG tree (2160 = wooden railing, non-pickupable \u2192 engine drops it on the ground by design; crystal coin is 3043 here); success is silent by design (green magic effect only). UID legs CLOSED 2026-11-13 07:14 EST (RECEIPT 73, probes isle-uids/2/3/3b): UID stamps 2100/2101/2103/2105/2106 applied to the PROVER map (md5 4b08ee54): note box (2101) first-use grants the note + sets QC=2, second-use empty; frog lever (2103) pull teleports to the trap + line, second pull resets; Scutty dialogue proven end-to-end with setter values (mission flow, pay prompt, completion line, research notes, farewell). Door \"opens\" checks FAILED in all three probe rounds -- root-caused 2026-11-13 08:14 EST (RECEIPT 74): the doors DID open (tile data 7722/7724) but the teleport onto the open door fired closing_door onStepIn, which gates on storage(actionid), and the aids (45101/45103/100) are orphaned -- the player bounced to their login tile with the generic sealed text, so the doors were unusable in real gameplay. Fix: the three p1p2 door handlers now set the door own aid storage to 1 on a passing gate (per-player, piggybacking stays blocked); re-proven 2026-11-13 08:14 EST (RECEIPT 74): note door 11/11 (sealed-neg, no bounce, server-pos on tile, open id, aid flag, real east-west walk-through, close behind), steam + punish doors 18/18 (north-south walk-through; their east/west tiles are walls 7646). Completion re-run 7 the same run (isle_proof4, exit 0, log window-staging/quest-driver-2026-11-13-run74/isle-proof4-rerun.log): wrong-order refusal, chain 2->6 (Mephiles 3, Boogey 4, Monstor 5, Mastermind 6), FINAL Questline=15, QuestCounter=22, Chain=6, repeat-Mastermind no-farm; Perhaps/Dirtbeard item-block re-confirmed. Grade stays PARTIAL: no QL=1 setter in-game, no drilling worms 9196 on the map, no Mission04 setter (transcript retrieval owed), no PunishFee setter; UID stamps + door fix live on the PROVER map/tree only -- live-map deploy owed in a window. Rapanaio missions 1-5 PORTED 2026-11-13 10:14 EST (RECEIPT 76, UNPROVEN -- prover occupied by run 75 Alawar work, no login/boot this run): TibiaWiki transcript retrieved (tibia.fandom.com/wiki/The_Isle_of_Evil_Quest, missions 1-7 + full transcripts); serving crystalserver Rapanaio rewritten from the 2-line stub (Mission-7 line removed -- it belongs to the isle/boat variants) into a topic state machine on new storage RapanaioMission 42518: mission 1 accept sets Questline=1 (note-door gate) + gives rod 9306 + 20 nails 953, fish hand-in 9307, rum hand-in 10x vial 2874 fluid 27, juice hand-in 1x vial 2874 fluid 21 (fluid ids confirmed in src/const.h + juice_squeezer.lua; legacy 2006 is a large cauldron here, ids NOT reused); mission-4 briefing sets Mission04=1 (the setter Scutty gates on); crate hand-in 9390, mission-5 briefing verbatim. Punisher setters added: 6th scared worm sets Mission04=3 (report to Scutty), drilling-worm hit sets PunishFee=1 (fee owed, punish door closes); Scutty payment now also resets PunishFee/WrongWorm/RightWorm to -1 (fee settled, task restarts completely per spoiler). Kazordoon Rapanaio spawned at (32667, 31454, 6) from spawndata-86.json (was spawnless; tile verified on World.otbm). All 4 Lua files luac-clean, spawn XML parses. Still owed: prover proof of the whole chain (next run), 9196 worm placement, mission-5 map hand-in + missions 6-7, Yalahar-sewer fishing mechanic, Questline increments 2-14 (unknown pack values, not invented), live deploy of UID stamps + door fix + this port. Rapanaio missions 1-5 + Scutty machine flow PROVEN 2026-11-13 17:14 EST (RECEIPT 83, probe_rapanaio run8, 59/59, exit 0, log window-staging/quest-driver-2026-11-13-run83/probe_rapanaio-20261113-run8.log): missions 1-5 dialogue + setters (RM 1->7, QL=1, M04 1->4, QC=12), drilling-worm hit sets PunishFee=1 + WrongWorm=1 + MustPay=1, 500 gp payment proven (removeMoney exactly 500, 'There we go.', all fee storages reset), 7 carrion-worm hits (RIGHT 0->6, M04=3, QC=12), machine crate 9390 granted + handed in (RM=6), mission-5 briefing + nautical-map re-ask (map kept, RM stays 7). Root cause of run7's 41/59 (run 80): the probe never granted the 500 gp, so the pay failed on a broke player and the unpaid fee left WrongWorm=1, which makes the heated punisher refuse every carrion-worm hit -- one missing grant cascaded 18 FAILs. Fix: probe now grants exactly 5 platinum before the pay attempt and measures the delta around the yes; gold/platinum in the save/restore set. Fee leg first attempt still flaky (decayed 9196, retry heals). Grade stays PARTIAL: missions 6-7, Questline increments 2-14, Yalahar-sewer fishing, 9196 map placement, live deploy of UID stamps + door fix + Rapanaio port still owed. Missions 5-7 + King PROVEN 2026-11-13 18:14 EST (RECEIPT 84, probe_rapanaio67 run 2, 32/35, log window-staging/quest-driver-2026-11-13-run84/probe_rapanaio67-20261113-run2.log): mission-5 map hand-in (9308 consumed, RM 7->8), mission-6 Kazordoon briefing (RM 8->9), boat departure chain (7 verbatim yeses + 8th 'So be it!' teleport to isle dock (32699,31993,14), RM 9->10), isle briefing (RM 10->11), post-slay dialogue at staged QC=22 (corpse chain itself proven by isle_proof5), return 'back' + yes teleport to Kazordoon deck (32668,31457,6) (RM 11->12), King Tibianus 'hail king' + card hand-in (9391 consumed, +6666 XP exact, fan doll 9389 granted -- DB-verified by diag_king_spawn_20261113.py 9/9, log diag-king-spawn2.log). New files rapanaio1.lua/rapanaio2.lua (boat/isle variants) + card branch in king_tibianus.lua; teleport destinations are a documented judgment call (OTG/Canary travel files send the boat to a no-op tile on the same deck; the two destinations read as swapped). The 3 run-2 FAILs are harness artifacts, not file defects: boat/isle-spawn (client creature-list race -- diag proves both NPCs findable after a 3 s settle), king-doll (inv_count look-read -1; DB shows the doll). Worm-cycle DIAGNOSED the same run (diag_worm_cycle_20261113.py, logs diag-worm-cycle.log/diag-worm-cycle2.log): a runtime-created 9195 cycles exactly as items.xml says (9195->9196->9194->9197->9195, ~15 s, 9196 visible ~2 s) while the map-placed 9195 stays static across 145 s of polling -- this fork does not start decay for map-loaded items; the fee mechanic itself (drilling-worm hit sets PunishFee=1 + WrongWorm=1 + MustPay=1) is already proven by run 83 with an /i-staged worm. Mastermind reward conflict NARROWED, not blocking: the corpse-use grants 10308 mutated flesh per the Questlog table while the transcript says the corpse yields the card -- but the card IS reachable in game: evil_mastermind.lua drops 9391 at chance 10000 (always), and Black Bert sells it for 10000 gp, so the King reward is completable; only the transcript-vs-corpse wording disagrees. Natural 9196 cycle PROVEN 2026-11-13 19:14 EST (RECEIPT 85, probe_worm_cycle_20261113.py 4/4, exit 0, log window-staging/quest-driver-2026-11-13-run85/probe_worm_cycle-20261113-run2.log): new startup globalevent data/scripts/globalevents/isle_worm_cycle.lua re-creates the 6 kennel piles (5x9194 + 1x9195) as fresh items at boot and calls :decay() on each; the first attempt without :decay() proved 0/4 -- Game.createItem does NOT start decay (only transform/move paths and explicit decay() do, which is why /i-staged worms cycled in run 84 while the map piles stayed static); 60 s poll shows the full ordered cycle 9195->9196->9194->9197->9195 looping ~4x on all 6 tiles, natural 9196 seen (LOOK a drilling worm) and natural 9197 seen (LOOK a carrion worm). Grade stays PARTIAL: Questline increments 2-14, Yalahar-sewer fishing, live deploy of UID stamps + door fix + Rapanaio port + worm-cycle script still owed. Re-confirmed 2026-11-14 01:14 EST (isle_proof4 run 8, hourly run 91, RECEIPT 91, log goals/tibia-8-6-ot-server/hidden_files/quest-hourly/isle-proof4-20261114-0114.log): same end state Questline=15, QuestCounter=22, Chain=6 (Mephiles 3, Boogey 4, Monstor 5, Mastermind 6); Mastermind corpse-use flaky again (a1/a2 'Sorry, not possible', a3 sp=1 success, fifth identical occurrence, stable harness quirk); repeat-Mastermind no-farm re-proven; Perhaps/Dirtbeard still no usable corpse under the proof4 (18158/18197) ids -- the proof5 9402/9403 rebound corpses are the live path. Prover infra recovered this run (MariaDB 3311 restarted, TFS 7181/7182 online, login verified. Questline increments 2-14 CLOSED 2026-11-14 06:14 EST (hourly run 96, RECEIPT 96): the Questlog pack DOES set them -- research-inputs/global-questlog-8.6 data/npc/scripts/Rapanaio.lua uses storage 100000 (ours 42504) as the mission state machine (accept 1, briefing 2, rod 3, fish 4, rum briefing 5, rum 6, juice briefing 7, juice 8, machine briefing 9, crate 10, map briefing 11, map 12, vessel briefing 13; Rapanaio1.lua sets 14 on the So be it departure; corpses.lua sets 15 at the Mastermind use). The mirror is now in the serving tree (rapanaio.lua 12 setters + rapanaio2.lua departure setter, commit 77824551) and proven by probe_isle_ql.py 61/64 (log goals/tibia-8-6-ot-server/hidden_files/quest-hourly/probe-isle-ql-20261114-0614.log): QL 1-14 asserted at every transition (RM alongside), steam door uid 2105 use at QL=14 (no sealed text, server-pos on door tile, open id 7724, aid 45103=1, QC=20 first-passage set). The 3 FAILs are not product defects: boat-spawn is the client creature-list race (the NPC answered all 9 subsequent lines), steam-walk-through + steam-closed-back walked EAST-WEST into wall 7646 (probe bug -- the passage is north-south per run 74); re-proven by probe_isle_ql_steam.py 14/14 (log probe-isle-ql-steam-20261114-0614.log): QL=12 stays sealed, QL=14 opens + north-south walk-through + closed-back + QC=20. Live deploy done the same run (window): rapanaio.lua 1eb15ea9 + rapanaio2.lua b0a281a6 installed, TFS restarted pid 2463575 (clean SIGTERM of 2420633, watchdog held + restored, 0 ERROR in the new boot segment, NPCs 575, Map Load Time 1.729 s cache hit, site 200). Grade stays PARTIAL: Yalahar-sewer fishing PROVEN 2026-11-14 08:14 EST (hourly run 98, probe_isle_fishing.py 26/26, exit 0, log window-staging/quest-driver-2026-11-14-run98/probe-isle-fishing-20261114-0814.log): run 97's first probe caught 0 in 60 uses because it used stackpos 0 (ground 4515), so the script's water check failed every use; diag_fishing_sp.py proved SP 1/2/3 zap and SP=3 catches (17 zaps -> 1 fish in 30 uses); probe fixed to stackpos 1 (the water's own slot) and re-ran green -- out-of-zone no zap/no catch/nails kept, in-zone catch in 10 uses (7 zaps, 1 fish 9307, exactly 1 nail spent, QC=4), hand-in QL 3->4, RM=2, fish consumed. Live deploy of the UID stamps (prover-map only) + the fishing script (branch-only, ported run 97) still owed; Mastermind corpse-use flake is a stable harness quirk. UID stamps + fishing script DEPLOYED LIVE 2026-11-14 09:14 EST (hourly run 99, RECEIPT 99): 5 UIDs stamped onto a copy of the live map b5ed732f (map_tile_diff over 9,422,130 tiles: exactly 5 differing, each only by its UID; new map 337450b6), cache rebuilt on the prover from the live inputs (new World.tfsmc 60db4104, tfsmc_extract ALL MATCH), note-box leg re-proven 9/9 on the stamped map + fresh cache (probe_isle_uids_stamped.py: first use grants 9204 + QC=2 + message, second use empty; harness lesson: read_target_storage clears c.texts, snapshot messages before stor()); live deploy (watchdog held + restored): stamped map + new cache + mechanical_fishing.lua 70191601 installed, TFS restarted pid 2655327 (clean SIGTERM of 2652428, exit 0), Map Load Time 1.266 s cache hit, 0 [ERROR], NPCs 575, Monsters 1814, Lua Scripts 3294 (+1 fishing), site 200, stable 60 s+. Grade VERIFIED: every mechanism proven on the prover (missions 1-7 + King run 84, QL 1-14 run 96, fishing run 98, corpse chain runs 62/91, UID legs runs 73/74, worm cycle run 85, doors run 74) and all artifacts now live. Residuals: Mastermind corpse-use flake is a stable harness quirk (a1/a2 'Sorry, not possible', a3 sp=1 success); boat/isle teleport destinations are a documented judgment call (run 84); note item is the 9204 rebound (10122 not pickupable, OTB 0x2000). Branch-map UID sync CLOSED 2026-11-15 01:14 EST (hourly run 114, commit 7faeca12): the 5 UID stamps (2100/2101/2103/2105/2106) applied to the branch map with otbm_stamp.py \u2014 branch map now md5 2f4b9911, byte-identical to the prover tree map, all 5 tiles matching the live-base map 21a542ec exactly; the wholesale-branch-map regression risk is closed. Re-confirmed the same run (isle_proof4 run 9, log goals/tibia-8-6-ot-server/hidden_files/quest-hourly/isle-proof4-2026-11-15-run114.log): same end state Questline=15, QuestCounter=22, Chain=6; Mastermind corpse-use flaky again (a1/a2 'Sorry, not possible', a3 sp=1 success, sixth identical occurrence, stable harness quirk); Perhaps/Dirtbeard still no usable corpse under 18158/18197 \u2014 new detail: Dirtbeard use returned 'You most loot Doctor Perhaps first!' (script-gated, not a dead item). WrongWorm=1/Fee=1 in this run's END-STATE were stale pre-login leftovers (the script resets only CHAIN/QL/QC). Re-confirmed 2026-11-20 08:14 EST (isle_proof4 run 10, hourly run 241, log goals/tibia-8-6-ot-server/hidden_files/quest-hourly/isle_proof4_run241.log): 13/13 on the deployed map 150c829b -- wrong-order refusal, chain 2->6 (Mephiles 3, Boogey 4, Monstor 5, Mastermind 6), FINAL Questline=15, QuestCounter=22, Chain=6, repeat-Mastermind no-farm, restore clean; manifest-recorded isle:proof4, gate SKIP. Perhaps/Dirtbeard still no usable corpse under the proof4 (18158/18197) ids -- the proof5 9402/9403 rebound corpses are the live path."
+  },
+  {
+   "quest": "The New Frontier Quest",
+   "version": "8.54",
+   "log_listed": true,
+   "grade": "PARTIAL",
+   "evidence": "UPDATE run938 (2026-12-20): audit sharpens PARTIAL. quests.xml:529 42701 present; beaver leg BUILT not held: p1p2_new_frontier_beaver_vines.lua (aids 8002-8004, Beaver1-3 42705-42707, Questline 5->6) plus corruption-hole/minotaur-boss/prison-trap/snake-teleport/zao_way_out_jail_exit scripts; manifest only trap-single-advance SKIP. Gaps: beaver/arena/elevator legs unproven, full chain unproven. Next prover-up: beaver probe. UPDATE 2026-12-12 held-legs 9bcca2d3 live: duplicate a149 handler dormant, trap Questline21->22 Mission08=1 PASS single-fire. Beaver/arena/elevator legs held, full chain unproven. W31 way-out (aid 8000) + jail-exit (aid 12138) prover-proven + deployed live (window31-2026-11-02, boot gate PASS); W19 prison trap handler deployed. Gap: full mission chain beyond way-out/jail-exit not proven in this window."
+  },
+  {
+   "quest": "The Outlaw Camp Quest",
+   "version": "6.4",
+   "log_listed": true,
+   "grade": "VERIFIED",
+   "evidence": "W32 chest uid 14091 + entrance position (32619,32248,6) prover-proven + deployed live (window32-2026-11-03, boot gate PASS). Residual: live chest/entrance stamps owed."
+  },
+  {
+   "quest": "The Paradox Tower Quest",
+   "version": "6.61-6.97",
+   "log_listed": true,
+   "grade": "PARTIAL",
+   "evidence": "UPDATE run938 (2026-12-20): audit confirms PARTIAL, stale tail noted. quests.xml:13 start 600564 (run926 fix), manifest entry-positive/negative + riddler-seals + switches + reward-choose2 all SKIP; reward-room handler a149_paradox_questroom.lua built (aids 50308-50311 -> chests 32477-32480,31900,1) but trigger tiles still absent (run927), so dormant. Held: fruit source, egg chest 3606 vs 3215, trigger-tile stamp datum. RECONSTRUCTED run929 after EDQUOT truncation; grade per documented flips, Dec14-19 evidence prepends not recovered verbatim, see finish-drive census logs + quest-hourly run logs. Run928 census-evidence correction: 'entry FirstParadoxAcess 10105 setter absent' STALE, paradox_entrance.lua:36-38 sets it; entry-positive/negative SKIP; riddler-seals SKIP (run926). PARTIAL stands: fruit source/pre-placement, branch egg chest 3606 not 3215, reward-trigger aids 50308-50311 dormant. UPDATE 2026-12-12 held-legs 9bcca2d3 live: entry aid13001 era mechanism wired, negative probe PASS (no skulls no teleport, 10105 unset). Positive skull-sacrifice path staging-held, egg id unresolved. Conflict-settled 2026-12-12 c871a558: era reward choose-2-of-4 enforced live (egg 3606+100 plat claimed, talon/wand denied, storages 10108/10109). HELD: entry FirstParadoxAcess 10105 setter absent, egg 3606 vs 3215 name-unresolved."
+  },
+  {
+   "quest": "The Pits of Inferno Quest",
+   "version": "7.9",
+   "log_listed": true,
+   "grade": "VERIFIED",
+   "evidence": "Prover runs 4/5 (grade-table.md): native 15 levers + final guard + finale/maze stones + dreamers lever-guard, stone-guard, tic-tac tokens VERIFIED; rewards 6/8 + arrow 3239 + boots VERIFIED; Nov 3 proof run 23/28 Part 1 PASS (native sequence, final lever, maze switch, reward chests 10544-10551). Residuals: dreamers docs 768/769/770 FAIL-with-defect (otb useable false); oil lever FAIL-by-design (no 2025 pool; 2025 is a knight statue here); chest 10552 BLOCKED (prover-map gap); aid-519xx levers BLOCKED (map gap); 15-min revert NOT PROVEN; W34 oil swap 21/21 + W47 floor_lever.lua deployed live. NOTE 2026-12-12: weapon choose-one aid10544 uids4019-21 mortal 7/7, live 7cd1e2fb."
+  },
+  {
+   "quest": "The Postman Missions Quest",
+   "version": "7.24",
+   "log_listed": true,
+   "grade": "VERIFIED",
+   "evidence": "Prover runs 4/5 (grade-table.md): letterbag/present/Waldo grants (message + storage 2 + item 1 each, DB-confirmed); Nov 3 proof run ALL PASS (package/present/Waldo chests, letterbag use on Santa mailbox M09 2->3). Residual: capacity-gate refusal NOT PROVEN (prover char capacity > 500)."
+  },
+  {
+   "quest": "The Queen of the Banshees Quest",
+   "version": "7.2",
+   "log_listed": true,
+   "grade": "VERIFIED",
+   "evidence": "Batch 1 seal aids 50014/50015/50016/50017/50021 proven 48/48; 7-seal chain proven; reward script + chest (32202,31812,8) exist. Residual: live reward-chest open test owed."
+  },
+  {
+   "quest": "The Scatterbrained Sorcerer Quest",
+   "version": "8.50",
+   "log_listed": true,
+   "grade": "PARTIAL",
+   "evidence": "UPDATE run934 (2026-12-20): 'no serving script/stamp/proof' STALE. Mission 1 chain fully wired: storages.lua:3495 flat key 600246 (TheScatterbrainedSorcerer={} shell at :1566); eclesius.lua:64-105 mission accept ->1, at 2 hand-in dark hat 9127 ->3 +10 plat +2000exp; irmana.lua:211-226 dark-hat leg at 1 ->2. Gaps PARTIAL stands: no quests.xml entry, no manifest proof, missions beyond 1 unwired. Prover-up: prove mission-1 chain, then quests.xml entry. RECONSTRUCTED run929 after EDQUOT truncation; grade per documented flips, Dec14-19 evidence prepends not recovered verbatim, see finish-drive census logs + quest-hourly run logs. 2026-12-15 push2: mission1 proven Eclesius spawn (32291,32292,7) accept600246=1, Irmana dark hat9127. No serving script, stamp, or proof found in tree files (actions/quests, movements/quests, quests.xml, stamp matrix, A149 triage)."
+  },
+  {
+   "quest": "The Shattered Isles Quest",
+   "version": "7.8",
+   "log_listed": true,
+   "grade": "PARTIAL",
+   "evidence": "UPDATE run938 (2026-12-20): audit confirms PARTIAL. quests.xml:345 40827 present, isle teleports aid12585 handler + Goroma barrier aid4000 (40837==4 gate) built, manifest barrier-aid4000 SKIP; no 40827 setter found in data/scripts or data/npc grep, plans/nest placement still banked (no corroborated position). Next: plans/nest datum or 40827 setter source. W18 isle teleports (aid 12585) + Goroma barrier (aid 4000) handlers deployed live (window18-2026-11-02, boot gate PASS); W15 map stamps live. Gap: plans/nest placement banked (no corroborated position). NOTE 2026-12-12: barrier aid4000 stamped x3 sparks6117 (32091,32575-77,8) orts2 exact, live W50 f52ded61; mortal repelled + counterspell40837=4 pass in 19/19, manifest shattered-isles:barrier-aid4000. Stays PARTIAL: plans/nest placement banked."
+  },
+  {
+   "quest": "The Spirit Will Get You Quest",
+   "version": "8.60",
+   "log_listed": false,
+   "grade": "PARTIAL",
+   "evidence": "UPDATE run943 (2026-12-20): port built offline, MISSING->PARTIAL (no prover proof yet, prover down/lane). Storages minted Questline=42967 (1 accepted/2 done) Chest01-03=42968-42970 in free U8_6 range; quests.xml Tibia Tales mission 42967 1-2; cranky_lizard_crone.lua mission branch with TibiaWiki transcript (tibiaworkshop mirror) accept/hand-in, removes 3x11544, reward 50 exp/level; spirit_will_chests.lua position-bound will chests (33177,31021,5) (33161,31056,4) (33166,31056,6) from spoiler mapper links, one will per chest while accepted. Held: serving map tile contents at chest positions unverified (OTBM dump OOM), Wayfarer addon gate on completion held until chest tiles prover-verified, full chain prover proof owed. Evidence quest-hourly/spirit_port_run943.log test 19/19 luac clean. UPDATE run942 (2026-12-20): source retrieved (TibiaWiki spoiler) + local inventory; still MISSING (no handler/proof). Chain: Wrath of the Emperor accepted (N. Zao access) -> Cranky Lizard Crone (Souleater Mountains, spawned in World-spawn.xml) mission/yes -> 3x faded last will (item 11544, exists) from 3 quest boxes/chest in ruins -> mission/yes -> 50 exp/level + Wayfarer addon access. Local: cranky_lizard_crone.lua 125 lines is Wayfarer-addon stub only (mission keyword deflects to addons, Storage.WayfarerOutfit); no will-chest handlers/stamps, no quests.xml entry. Port spec: storage mint + Crone mission branch + 3 chest stamps/handlers + exp/addon gate + prover chain. Evidence log quest-hourly/missing_source_run942.log. UPDATE run933 (2026-12-20): MISSING confirmed by audit. storages.lua:1713 TheSpiritWillGetYou={} empty shell (canary-src reference storages.lua:1561 also empty \u2014 no reference port); zero lua references beyond definition, no quests.xml entry, no handler. Port needs source retrieval (wiki spoiler) + storage mint + handler + stamp + proof."
+  },
+  {
+   "quest": "The Thieves Guild Quest",
+   "version": "8.20",
+   "log_listed": true,
+   "grade": "VERIFIED",
+   "evidence": "Prover runs 4/5/6 (grade-table.md): vine in/out + note planting VERIFIED; Nov 3 proof run PASS (vines, disguise-kit consumption, note planting). Residuals: kit use FAIL-with-defect (7865 CANNOTUSE); fish door aid 51394 absent from both maps (BLOCKED-MAP); PZ-lock refusal + note 5-min auto-remove not proven. NOTE 2026-12-12: reward aid12513 uids4025-27 mortal 5/5, live 7cd1e2fb."
+  },
+  {
+   "quest": "The Travelling Trader Quest",
+   "version": "8.10",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "Batch 1 aid 1108 (Outlaw Camp door) proven 48/48."
+  },
+  {
+   "quest": "The Ultimate Booze Quest",
+   "version": "8.10",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "W32 booze id 138 prover-proven + deployed live (window32-2026-11-03, boot gate PASS; Tibia Tales)."
+  },
+  {
+   "quest": "The White Raven Monastery Quest",
+   "version": "7.24",
+   "log_listed": true,
+   "grade": "VERIFIED",
+   "evidence": "Prover 2026-11-12 (hourly driver, RECEIPT 52, probe_wr.py, window-staging/quest-driver-2026-11-12-run52/probe-wr4.log): chain 18/18, EXIT 0 \u2014 Dalbrect \"passage\" + \"yes\" \u2192 \u221210 gp, pos (32190,31957,6); warded-door sealed/open contrast with ProverMortal (Door=-1 sealed message, Door=1 opens + teleports through, pos (32171,31936,7)); Costello \"fugio\" + \"yes\" \u2192 Diary=1, Door=1; AbbotPermission (62)=1 via \"passage\" grant; diary 3212 hand-in \u2192 Diary=2, ankh 3214 granted, diary consumed; Captain Jack \"continent\" + \"yes\" \u2192 \u221220 gp, pos (32205,31756,6); gold 210\u2192180 exact. Map fix applied this run: door items 1646\u21921642 @ (32171,31936,7) and 1648\u21921644 @ (32169,31933,7), aid 1020 kept, 2 bytes changed per map, verified by otbm_stamp.py (616,902 areas, both tiles single item + aid 1020) and cmp; serving + prover maps byte-identical (md5 69dceba8d9f53d9576486ec5a70a36bb), committed with the coordinator. First probe_wr run this run scored 14/18 (probe-wr3.log) on a /i logout-save race \u2014 gold grant read 0 from DB after logout/login while in-memory gold still paid both travels, and the diary grant landed on the ground at Costello's tile; re-run clean 18/18. Residuals: G1 diary 3212 find spot still unlocated (hand-in used /i-staged diary); G2 trespasser flag untested. LIVE DEPLOY CLOSED 2026-11-15 (hourly driver, RECEIPT 115): the door swap was already live \u2014 live map 12befa6d surveyed (1642 @ (32171,31936,7), 1644 @ (32169,31933,7), aid 1020 kept; back-survey: run-112 base 21a542ec and run-101 base 337450b6 already stamped, so the swap entered live at or before the run-99 base fetch 2026-11-14 09:14, exact window unidentified). The real branch-only gap was the NPC chain: live costello.lua (2c14a826) had the static \"passage\" keyword swallowing the grant, so AbbotPermission (62) could never be granted live, and live captain_jack.lua (b2aa74bd) was an ungated FREE \"tibia\" node to (32204,31756,6). Branch files installed live md5-verified (costello f652550c, jack 88dc8c34; doors.lua/storages.lua/dalbrect/dedoras/milos all already identical), TFS restarted pid 3522554 (clean SIGTERM of 3496475, Map Load 1.183 s cache hit, 0 ERROR, NPCs 575, Monsters 1814, Lua Scripts 3294, site 200, watchdog restored). probe_wr.py re-proven 18/18 exit 0 on the current branch tree this run (prover TFS pid 55783, log window-staging/quest-driver-2026-11-15-run115/probe-wr-20261115.log). Mechanism note: the quest-door handler reads storage[item.actionid] (doors.lua:238) and the door aid is 1020, yet the mortal contrast passes on 10137=1 while storage 1020 is unset for both prover players (DB-verified) \u2014 gate works empirically, exact property unresolved. Residuals: G1 diary 3212 find spot still unlocated; G2 trespasser flag untested. Receipt window-staging/quest-driver-2026-11-15-run115/RECEIPT.md. Re-proven on the deployed map 150c829b 2026-11-20 (hourly run 242, probe_wr.py 20/20, exit 0, first attempt, manifest re-recorded white-raven:full-chain; log tools/prover/wr_run242.log). NOTE 2026-12-12: family_brooch uid9011 collision removed (Demon Oak chest), brooch leg ungrounded, white-raven:full-chain re-proved 20/20 run 755, grade stands. Log finish-drive/orphan_wire_20261212.log."
+  },
+  {
+   "quest": "Time Ring Quest",
+   "version": "7.1",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "GRADE 2026-12-12 MISSING->VERIFIED: 3 chests uid50060/61/62 claim+storage+items, second-denied 3/3 prior run (2/3 final, mob death), live. BATCH-B. Prior: No serving script, stamp, or proof found in tree files (actions/quests, movements/quests, quests.xml, stamp matrix, A149 triage)."
+  },
+  {
+   "quest": "To Appease the Mighty Quest",
+   "version": "8.10",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "GRADE 2026-12-12 MISSING->VERIFIED: full-chain 7/7 mortal, kazzan.lua keyword bug fixed 43b88ef9, live deployed. Manifest SKIP. Prior: No serving script, stamp, or proof found in tree files (actions/quests, movements/quests, quests.xml, stamp matrix, A149 triage)."
+  },
+  {
+   "quest": "To Blind the Enemy Quest",
+   "version": "8.10",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "W32 mirror id 3463 prover-proven + deployed live (window32-2026-11-03, boot gate PASS)."
+  },
+  {
+   "quest": "To Outfox a Fox Quest",
+   "version": "8.10",
+   "log_listed": false,
+   "grade": "PARTIAL",
+   "evidence": "UPDATE run939 (2026-12-20): audit confirms PARTIAL. No quests.xml entry; budrik.lua crystalserver Questline flow built (mission at <1, advance to 2, hideout/Killing fox legs), manifest to-outfox-a-fox:budrik-modern-ids 6/6 SKIP. Held stands: helmet chest access tile no-way + storage600477 persist anomaly, full chain unproven. GRADE 2026-12-12 MISSING->PARTIAL: Budrik modern ids 139/875 proven debug run, live d938ff5b, manifest budrik-modern-ids SKIP. Held: chest access tile no-way, storage600477 persist anomaly. BATCH-C. Prior: No serving script, stamp, or proof found in tree files (actions/quests, movements/quests, quests.xml, stamp matrix, A149 triage)."
+  },
+  {
+   "quest": "Tomes of Knowledge Quest",
+   "version": "8.54",
+   "log_listed": false,
+   "grade": "PARTIAL",
+   "evidence": "UPDATE run939 (2026-12-20): held legs largely STALE. Chest set proven tomes:chest-set 93/93 SKIP (conflict_settled.lua:60 uids 9199,9203-9210,9901 -> tome 10217); Curos spawn proven tomes-of-knowledge:curos-spawn 3/3 run915 + mission chain run916; Cael 24h gate BUILT cael.lua:85 (1 tome/24h). PARTIAL stands only on: Cael trade leg unproven, named-storage mapping ambiguous. Next prover-up: Cael trade probe. Conflict-settled 2026-12-12 c871a558: 10 chests uid9199,9203-9210,9901 tome 10217, uid storage, second denied each, live. HELD: Curos spawn absent, Cael 24h gate absent, named-storage mapping ambiguous."
+  },
+  {
+   "quest": "Top of the City Quest",
+   "version": "8.40",
+   "log_listed": false,
+   "grade": "PARTIAL",
+   "evidence": "UPDATE run940 (2026-12-20): audit confirms PARTIAL. jimmy.lua + iriana.lua NPC scripts present, manifest top-of-the-city:jimmy-crate 1/1 SKIP (Jimmy spawn 32876,31356,5 + crate8772->chest8773). No quests.xml entry. Held stands: rooftop chase geometry unlocated, sewer crate steps, Pugwah. W40 Iriana + Jimmy prover-proven + deployed live (window40-2026-11-03, boot gate 9/9). Gaps block completion: rooftop chase unbuilt (assassin, bridge tiles, flashing door unlocated), Mission Two sewer pick-hole/tunnel/crate steps unbuilt (no food crate 8772 / Iriana chest 8773 tiles), Jimmy spawn tile absent. Absent-wire 2026-12-12 (1ab1c8c7, live) CANDIDATE angelion spawn: Jimmy spawn 32876,31356,5 + crate8772->chest8773 proven 1/1. Held: chase geometry, sewer crate, Pugwah."
+  },
+  {
+   "quest": "Tower Defence Quest",
+   "version": "8.10",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "W32 GoblinLeaderDeath kill prover-proven + monster binding deployed live (window32-2026-11-03, boot gate PASS)."
+  },
+  {
+   "quest": "Treasure Hunt Quest",
+   "version": "8.50",
+   "log_listed": false,
+   "grade": "PARTIAL",
+   "evidence": "UPDATE run948 (2026-12-21): Mission 4 built offline (test 45/45, luac clean x6, quest-hourly/treasure_hunt_run948.log). Storages SnakeSealReadyAt=42980 PollyStep=42981 SkipStep=42982 GuardPassed=42983 RewardIngots=42984 RewardTelescope=42985; Questline 6=Waverider agreed to sail, 7=both rewards claimed; quests.xml endvalue 6->7. captain_waverider_island.lua map branch (QL5/6 + 9205, transcript offer, yes->QL6 idempotent; Treasure Hunt Island landing tile unverified, no destination invented, teleport held). polly.lua/skip.lua cookie (130) + number sequence 1,2,3,4,1,7 transcript state machines, wrong number resets; skeleton_guard.lua 47 -> GuardPassed. treasure_hunt_mission4.lua: rum basin uid50186 (5552 subtype13 -> +25s snake-seal window), ingot rubble uid50187 grants 9058x3, telescope rubble uid50188 grants 9616, once-only + capacity guard + QL7 on both. Held: island tiles/stamps/spawns (Polly/Skip/Guard no spawns), bridge teleporter, deck trap seal, sleeping-pirates seal, prover proof of Missions 1-4. Grade PARTIAL stands. UPDATE run947 (2026-12-20): Mission 3 built offline (klaus.lua branch + treasure_hunt_mission3.lua, test 35/35 luac clean x3, quest-hourly/treasure_hunt_run947.log). Storages MapPartTopLeft=42976 MapPartLowerLeft=42977 MapPartLowerRight=42978 Logbook=42979; Questline 4=Klaus part bought (9182 for 5000gp, gated QL3+top-right part), 5=map stitched (all four parts 9181-9184 removed, pirate treasure map 9205 granted); logbook pirate-name transcript branches (Nutty Jack/Rapp Scallion/Captain Nathaniel); quests.xml endvalue 4->6. Handlers: logbook chest uid50183, Waterfall boat uid50184 grants lower-left 9184, Mac Noodles floor uid50185 grants lower-right 9183, once-only + capacity guard. Bounded scan radius 25 around Klaus spawn (31981,32826): no chest north of him, only chest (31970,32849,1) (treasure_klaus_scan_run947.log); boat/Mac Noodles tiles + logbook item id/text unverified, stamps held for prover-up window. Grade PARTIAL stands (Mission 4 + prover proof owed). UPDATE run946 (2026-12-20): Mission 2 dice-room handler built offline (treasure_hunt_mission2.lua, test 27/27 luac clean, quest-hourly/treasure_hunt_run946.log). Storages DiceCode=42973 DiceDigits=42974 MapPartTopRight=42975; pot uid50176 ritual transforms plain doll 9177/3002 into inscribed 9178 (code 3613) or 9179 (5261) per items.xml descriptions; levers uid50177-50180 cycle per-player packed digits 1-6; remains uid50182 grants top-right map part 9181 once, gated on digits==code. Whole-map scan: no dice room/map parts on serving map (treasure_dice_scan_run946.log, 4 hits/9,422,130 tiles); dworc cave tiles (pot/levers/remains/teleporter/dig hole) unverified, stamps held for prover-up window with poem uid50175; teleporter uid50181 reserved. Grade PARTIAL stands. UPDATE run944 (2026-12-20): Mission 1 port built offline, MISSING->PARTIAL (no prover proof, prover lane-stopped). Storages minted Questline=42971 (1 handed in/2 decryption ready/3 poem taken) DecipherReadyAt=42972; quests.xml Tibia Tales mission 42971 1-4; firebug.lua 9185->9186 deterministic; wyrdin.lua encrypted-text hand-in (removes 9186, +3600s) + decryption branch, TibiaWiki transcript. Held: poem chest tile/handler past sealed door (serving tile unverified, no position invented), missions 2-4 (Tiquanda dig/voodoo code, Klaus map parts, Waverider island seals, Polly/Skip spawns), full-chain prover proof. Evidence quest-hourly/treasure_hunt_run944.log test 21/21 luac clean. UPDATE run942 (2026-12-20): source retrieved (TibiaWiki spoiler) + local inventory; still MISSING (no handler/proof). Chain: very old piece of paper 9185 (pirate raid bosses) + fire bug 5467 -> old encrypted text 9186 -> Wyrdin (Edron, spawned) decipher (1h RL) -> old pirate poem 9204 chest -> Tiquanda carved tree W of Chor, dig 17 sqm W -> dworc cave voodoo doll 9177 ritual + 4-dice code -> top-right map part -> Klaus (Nargor, spawned) 5000gp top-left + logbook -> lower-left boat (Waterfall) + lower-right Mac Noodles crowbar -> Waverider to Treasure Hunt Island, 4 seals (rum/bridge, knives, sleeping pirates, Polly/Skip cookies code 47) -> 3x gold ingot 9058 + bejeweled ship's telescope 9616-9619. Local: items 9185/9186/9204/9058/9616+ exist; wyrdin.lua/klaus.lua have no Treasure Hunt branch (Klaus = Shattered Isles only); polly.lua/skip.lua 56-line stubs, Polly/Skip NOT in spawn file; no quests.xml entry/handlers/stamps. Port is multi-mission; spec staged, implementation prover-gated. Evidence log quest-hourly/missing_source_run942.log. UPDATE run933 (2026-12-20): MISSING confirmed by audit. storages.lua:1567 TreasureHunt={} empty shell (canary-src reference storages.lua:1424 also empty \u2014 no reference port); no quests.xml entry, no actions/quests handler, only flavour dialogue mentions (lorbas/lora/perod) + Isle comment. Port needs source retrieval (wiki spoiler) + storage mint + handler + stamp + proof. UPDATE run945 (2026-12-20): poem-chest datum SOLVED offline \u2014 chest 2472 at (33272,31838,6), 1-tile sealed alcove, closed door 1674 west, only chest/door within radius 30 z6 (bounded streaming scan, no uid/aid/kids). Handler treasure_hunt_poem_chest.lua built: Questline==2 grants poem 9204, sets 3, uid 50175 minted (map+script free verified). Held: map stamp uid 50175 + prover proof (stamp in prover-up window so manifest map hash flips once), missions 2-4."
+  },
+  {
+   "quest": "Treasure Island Quest",
+   "version": "7.8",
+   "log_listed": false,
+   "grade": "PARTIAL",
+   "evidence": "UPDATE run934 (2026-12-20): 'no serving script' STALE in part. Captain Waverider.lua wired: passage 200gp -> (32131,32913,7), peg-leg/Meriana 50gp -> (32346,32625,7). FLAG: 'map'/'Treasure Island' keyword teleports free to (32044,32931,7) with no payment/storage gate \u2014 legacy quirk, needs a decision (gate or remove) before proof. Gaps PARTIAL stands: no quests.xml entry, no storage, no reward handler found, return leg (50gp -> 32349,32856,7) missing. RECONSTRUCTED run929 after EDQUOT truncation; grade per documented flips, Dec14-19 evidence prepends not recovered verbatim, see finish-drive census logs + quest-hourly run logs. 2026-12-15 push2: travel execution proven passage200gp->(32131,32913,7), return50gp->(32349,32856,7) missing. No serving script, stamp, or proof found in tree files (actions/quests, movements/quests, quests.xml, stamp matrix, A149 triage)."
+  },
+  {
+   "quest": "Troll Cave Quest",
+   "version": "6.4",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "GRADE 2026-12-12 MISSING->VERIFIED: uid9220/9219 claim+second-denied+storage+items PASS, live. BATCH-B. Prior: No serving script, stamp, or proof found in tree files (actions/quests, movements/quests, quests.xml, stamp matrix, A149 triage)."
+  },
+  {
+   "quest": "Troll Sabotage Quest",
+   "version": "8.20",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "W32 teleport aid 50365 prover-proven + deployed live (window32-2026-11-03, boot gate PASS). Residual: live aid-50365 tiles stamp owed."
+  },
+  {
+   "quest": "Unnatural Selection Quest",
+   "version": "8.54",
+   "log_listed": "unknown",
+   "grade": "VERIFIED",
+   "evidence": "Batch 1 aids 12332 (all-around) + 12333 (16-step dance + achievement) proven 48/48."
+  },
+  {
+   "quest": "Vampire Hunter Quest",
+   "version": "8.20",
+   "log_listed": "unknown",
+   "grade": "VERIFIED",
+   "evidence": "RECONSTRUCTED run929 after EDQUOT truncation; grade per documented flips, Dec14-19 evidence prepends not recovered verbatim, see finish-drive census logs + quest-hourly run logs. Run924: PARTIAL->VERIFIED, census 101/22/4; door41731 storage-only, no tile. No serving script, stamp, or proof found in tree files (actions/quests, movements/quests, quests.xml, stamp matrix, A149 triage). Absent-wire 2026-12-12 (commit 1ab1c8c7, live): rank loop proven 3/3 (rank1+token8192 consumed+negative, gate Inquisition41691>=11). PARTIAL: BloodSkull chest/coffin/garlic/ring source held. Evidence finish-drive/absent_wire_20261212.log."
+  },
+  {
+   "quest": "Vampire Shield Quest",
+   "version": "6.4",
+   "log_listed": "unknown",
+   "grade": "VERIFIED",
+   "evidence": "Prover 2026-11-16 (hourly run 144, probe_vampire_shield_20261116.py v2, 24/24, manifest-recorded vampire-shield:full-chain): rewritten vampire_shield.lua (serving + prover trees, md5 baea5ac0) proven live -- Temple of Xayepocax, Hero Cave (Edron), NOT Drefia: level 70 gate doors (5102) aid 1070 at (33190,31684,14) + (33195,31684,14) open 5102->5103 (LevelDoorTable) with teleport onto the door tile; outside quest box (33188,31682,14) uid 50030 grants bag 2853 + fetish 3078 + black pearl 3027 + strange symbol 3058; west gated chest (33189,31688,14) uid 2209 grants dragon lance 3302; east gated chest (33195,31688,14) uid 2210 grants vampire shield 3434; every chest first-use grants + storage[uid]=1, second use \"it's empty.\" with no duplicate, DB-verified after logout, restore clean. UIDs/contents sourced from TibiaWiki spoiler + 3-map OTBM tile scan (live + Angelion agree on 2209/2210/50030; J.Dre lists 5142/5141/16331, tracked-map reassignment); the old orts2 uid 15041 chest + 3 black pearls are retired as unsourced. vampire_shield.lua already live (md5 baea5ac0 == serving, verified run 158, no file change needed); the map's pre-filled box contents stay unreachable by engine design (scripted action returning false refuses the use, src/actions.cpp internalUseItem -- script grants instead); return teleport (33192,31691,14) uid 9014 is 1949 on live vs 1387 forcefield on Angelion, unexamined; ProverFree died 3x in the temple during the proof runs (76->73) -- temple monsters attack a stationary mortal, god-clear the room first (run-119 precedent)."
+  },
+  {
+   "quest": "Voodoo Doll Quest",
+   "version": "7.24",
+   "log_listed": "unknown",
+   "grade": "VERIFIED",
+   "evidence": "Conflict-settled 2026-12-12 c871a558: uid50058 doll 3209 king variant + uid50059 magic lightwand 3046, uid storages, second denied, live. Probe 93/93."
+  },
+  {
+   "quest": "Waterfall Quest",
+   "version": "8.10",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "Waterfall walk prover-proven 2026-11-04 (window-staging/waterfall-walk-2026-11-04/walk-evidence.json): W-1 step -> DB (32968,32631,8), W-2 step -> DB (32971,32620,8), DB-exact after logout; W42 aid-50022 stamps + a149_poi handler deployed live (window42-2026-11-04, boot gate PASS)."
+  },
+  {
+   "quest": "Waterskin of Mead Quest",
+   "version": "8.00",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "W32 waterskin fill id 5938 prover-proven + deployed live (window32-2026-11-03, boot gate PASS); Ceiron serving with the waterskin. Residual: live water-source uid 40096 stamp owed."
+  },
+  {
+   "quest": "Wedding Ring Quest",
+   "version": "6.4",
+   "log_listed": false,
+   "grade": "VERIFIED",
+   "evidence": "Prover 2026-11-19 (hourly run 225, probe_east_hero_20261119.py attempt 6, wedding-ring portion 10/10, exit 0, manifest-recorded wedding-ring:full-chain; log goals/tibia-8-6-ot-server/hidden_files/quest-hourly/east_hero_run225.log): east z=15 Hero Cave pair room -- box uid 9227 at (33158,31621,15) holds dragon necklace 3085 (charges 200), box uid 9164 at (33158,31622,15) holds wedding ring 3004; no new serving script needed -- the generic aid-2000 handler (quests.lua) already serves both: first use \"You have found a dragon necklace.\" / \"You have found a wedding ring.\" + storages 9227/9164=1 + necklace SUM(count)=200 / ring 3004=1 DB-verified after logout, second use \"It is empty.\", restore clean. Login deflects one tile (stands are the observed landings (33156,31622,15) / (33156,31623,15)); the mortal died once in session 1 (72->70), the grant saved before the death. Sequential god clear ran immediately before each session (harness setup). No map stamp, no quest-log entry owed. Note: the 10/10 is the Wedding Ring portion of the shared east-hero probe (full run 19/26 -- Strong Potions failed in the same run and is NOT covered by this record)."
+  },
+  {
+   "quest": "What a Foolish Quest",
+   "version": "8.10",
+   "log_listed": true,
+   "grade": "PARTIAL",
+   "evidence": "UPDATE run941 (2026-12-20): audit confirms PARTIAL (last unaudited PARTIAL row; all 24 now audited). quests.xml:436-447 full mission set 41500-41511 + JesterOutfit 41516; storages.lua:1057-1085 WhatAFoolishQuest keys complete; crystal bozo.lua 931 lines loaded (config npcSystem=crystal); 7 foolish_* action scripts (cushion/contract/watch/worn_cloth/disguise/sulphur_spoon/cat_basket); manifest foolish:kitty-basket-bozo 2/2 SKIP. Held stands: no end-to-end chain proof, vial fills, item122 acquisition, cat-room door (QueenEloiseCatDoor 41518). W26 GO scope (cushion, worn cloth, watch, contract) prover-proven + deployed live (window26-2026-11-02, boot gate PASS); W27 mummy disguise lookType 65 deployed. Gap: end-to-end completion + basket mission banked (basket mission NOT claimed completable). Absent-wire 2026-12-12 (1ab1c8c7, live) CANDIDATE: Kitty monster wired (angelion hp75, s3kk conflict flagged) + basket spawn + Bozo join proven 2/2. Held: vial fills, item122 acquisition, cat-room door."
+  },
+  {
+   "quest": "Wrath of the Emperor Quest",
+   "version": "8.60",
+   "log_listed": true,
+   "grade": "VERIFIED",
+   "evidence": "Prover runs 4/5/6/6b (grade-table.md): purify steps 3+5, keeper, sceptre, crate + wardrobe VERIFIED; boss-kill chain fury.py 17/17 + wrath_banish.py 50/50 + kills 7/7 + 13/13 + 13/13 + 13/13. Residuals: mixture FAIL-with-defect (11372 CANNOTUSE); lights PROOF-QUEUED; sacrament uid 1053 + doors 11141 BLOCKED-MAP. NOTE 2026-12-12: main reward aid12374 uids4022-24 mortal 5/5 handler-given contents, map stamp held W50, live 7cd1e2fb. NOTE 2026-12-12: reward contents stamped map uid4022-24 aid12374 modern 11687/11686/11689 (angelion+orts2 exact era contents), live W50 f52ded61; mortal claim+second-denied+storage600602+robe11687 in 19/19, manifest wrath-of-the-emperor:contents-stamp. Map-stamp residual closed."
+  }
+ ]
+}

@@ -67345,4 +67345,12 @@
   <spawn centerx="33174" centery="31394" centerz="7" radius="1">
     <npc name="Curos" x="0" y="0" z="0" spawntime="180" direction="2"/>
   </spawn>
+  <!-- Run 949: Treasure Hunt Island NPCs, orts2 map-spawn coords; cave z11 verified on serving map (treasure_island_survey_run949.log) -->
+  <spawn centerx="32119" centery="32966" centerz="11" radius="3">
+    <npc name="Polly" x="-3" y="2" z="11" spawntime="60" direction="2"/>
+    <npc name="Skip" x="3" y="2" z="11" spawntime="60" direction="2"/>
+  </spawn>
+  <spawn centerx="32133" centery="32973" centerz="11" radius="3">
+    <npc name="Skeleton Guard" x="-2" y="-3" z="11" spawntime="60" direction="2"/>
+  </spawn>
 </spawns>

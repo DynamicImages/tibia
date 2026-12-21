@@ -82,7 +82,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		-- Check if the message contains "yes"
 	elseif MsgContains(message, "yes") then
 		local topic = npcHandler:getTopic(playerId)
-		if topic == 1 then
+		if topic == 1 and AritosTask <= 0 then
 			npcHandler:say({
 				"Thank you thousand {times}! Well, I think I start telling you what I think they are after...",
 				"You have to know, I was one of them before I opened that shop here. Sure they fear about their hideout being revealed by me. Please go to the north, there is a small cave in the mountains with a rock in the middle. ...",
@@ -94,15 +94,17 @@ local function creatureSayCallback(npc, creature, type, message)
 				player:setStorageValue(Storage.Quest.U8_1.TibiaTales.DefaultStart, 1)
 			end
 			player:setStorageValue(Storage.Quest.U8_1.TibiaTales.AritosTask, 1)
+			npcHandler:setTopic(playerId, 0)
 		elseif AritosTask == 2 then
 			npcHandler:say("And what did they say?? Do I have to give up everything here? Come on tell me!!", npc, creature)
 			npcHandler:setTopic(playerId, 2)
 		end
 		-- Check if the message contains "Acquitted" and topic is 2
-	elseif MsgContains(message, "Acquitted") and npcHandler:getTopic(playerId) == 2 then
+	elseif MsgContains(message, "Acquitted") and npcHandler:getTopic(playerId) == 2 and AritosTask == 2 then
 		npcHandler:say("These are great {news}!! Thank you for your help! I don't have much, but without you I wouldn't have anything so please take this as a reward.", npc, creature)
 		player:setStorageValue(Storage.Quest.U8_1.TibiaTales.AritosTask, 3)
 		player:addItem(3035, 100)
+		npcHandler:setTopic(playerId, 0)
 	end
 
 	return true

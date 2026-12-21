@@ -173,7 +173,7 @@
    "version": "8.10",
    "log_listed": false,
    "grade": "PARTIAL",
-   "evidence": "UPDATE run931 (2026-12-20): 'no serving script/stamp/proof' STALE, MISSING->PARTIAL. quests.xml:413 Tibia Tales mission Arito's Task 41475 start1 end3; storages.lua AritosTask41475/AritosTaskDoor41479; arito.lua nomads+item7533->yes sets 1, at 2 yes+Acquitted sets 3 +3035x100; muhad.lua arito at 1, yes, yes sets 2 + Door41479=1. Gaps PARTIAL: no manifest proof, chain unproven, Door41479 setter with no door handler found in lua/xml grep, Acquitted repeat-reward guard unverified."
+   "evidence": "UPDATE run951 (2026-12-21): repeat-reward bug FIXED offline (arito.lua both trees cd9b214f, luac clean, test_arito_guard_run951.py 10/10): Acquitted branch gated only on topic==2, topic never reset, so 3035x100 was farmable after task 2->3; now requires AritosTask==2 + topic reset. Topic-1 yes gated AritosTask<=0 + reset (stale topic could reset task 2->1). Door41479: whole-map scan zero aid41479/uid41479/aid41475 tiles (arito_door_scan_run951.log) — storage-only, no gate tile, stamp datum held none invented. PARTIAL stands: chain unproven, no manifest proof (prover lane-stopped). UPDATE run931 (2026-12-20): 'no serving script/stamp/proof' STALE, MISSING->PARTIAL. quests.xml:413 Tibia Tales mission Arito's Task 41475 start1 end3; storages.lua AritosTask41475/AritosTaskDoor41479; arito.lua nomads+item7533->yes sets 1, at 2 yes+Acquitted sets 3 +3035x100; muhad.lua arito at 1, yes, yes sets 2 + Door41479=1. Gaps PARTIAL: no manifest proof, chain unproven, Door41479 setter with no door handler found in lua/xml grep, Acquitted repeat-reward guard unverified."
   },
   {
    "quest": "Barbarian Arena Quest",

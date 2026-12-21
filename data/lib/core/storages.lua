@@ -1731,6 +1731,12 @@ Storage = {
 				DiceCode = 42973, -- 3613 or 5261 once ritual done
 				DiceDigits = 42974, -- packed d1d2d3d4, starts 1111
 				MapPartTopRight = 42975, -- 1 = remains looted (9181)
+				-- Mission 3 minted run947 (same free range):
+				-- Questline 4 = Klaus part bought, 5 = map stitched.
+				MapPartTopLeft = 42976, -- 1 = bought from Klaus (9182)
+				MapPartLowerLeft = 42977, -- 1 = boat part looted (9184)
+				MapPartLowerRight = 42978, -- 1 = Mac Noodles part (9183)
+				Logbook = 42979, -- 1 = Klaus logbook chest opened
 			},
 			WayfarerOutfits = {},
 			WrathOfTheEmperor = {
